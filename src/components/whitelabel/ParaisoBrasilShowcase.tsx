@@ -18,11 +18,11 @@ export function ParaisoBrasilShowcase({ preview = false }: { preview?: boolean }
   const origin = catalogEnabled ? finalOrigin : "https://id-preview--3a5bd0b3-d2c3-446b-b9ce-466b00f6db14.lovable.app";
   const link = catalogEnabled ? finalOrigin + "/" + (uf ? "?uf=" + encodeURIComponent(uf) : "") : null;
   return (
-    <section id="brasil-sofisticado" aria-labelledby="brasil-sofisticado-titulo" className="scroll-mt-28 bg-background py-14 md:py-20">
+    <section id="brasil-sofisticado" aria-labelledby="brasil-sofisticado-titulo" className="scroll-mt-28 bg-[#faf8f4] py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-5">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Curadoria Paraíso</p>
-        <h2 id="brasil-sofisticado-titulo" className="mt-3 font-display text-4xl text-foreground md:text-5xl">Brasil Sofisticado</h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">Hotéis, pousadas e refúgios escolhidos pela Paraíso Viagens. Selecione um estado para explorar a nossa curadoria.</p>
+        <h2 id="brasil-sofisticado-titulo" className="mt-3 font-display text-4xl text-[#2D3053] md:text-5xl">Brasil Sofisticado</h2>
+        <p className="mt-4 max-w-2xl text-muted-foreground">152 hospedagens selecionadas pela Paraíso Viagens, do litoral nordestino à Amazônia, das serras ao Sul.</p>
         <div className="mt-9 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
             <svg viewBox={BRAZIL_VIEWBOX} className="mx-auto block h-auto w-full max-w-md" role="group" aria-label="Mapa do Brasil por estado">
@@ -36,18 +36,23 @@ export function ParaisoBrasilShowcase({ preview = false }: { preview?: boolean }
                   onKeyDown={(e) => { if (total && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(); } }}
                   className={total ? "group cursor-pointer outline-none" : ""}>
                   <title>{label}{total ? " · " + total : ""}</title>
-                  <path d={shape.d} strokeWidth={1.5} strokeLinejoin="round" className={"stroke-background transition-colors " + (!total ? "fill-muted" : active ? "fill-primary" : "fill-primary/25 group-hover:fill-primary/50 group-focus-visible:fill-primary/60")} />
-                  {total > 0 && <g className="pointer-events-none"><circle cx={shape.cx} cy={shape.cy} r={17} className={active ? "fill-background" : "fill-primary"} />
-                    <text x={shape.cx} y={shape.cy} dy=".35em" textAnchor="middle" fontSize={15} fontWeight={700} className={active ? "fill-primary" : "fill-primary-foreground"}>{total}</text></g>}
+                  <path d={shape.d} strokeWidth={1.5} strokeLinejoin="round" className={"stroke-background transition-colors " + (!total ? "fill-[#eeece6]" : active ? "fill-[#2D3053]" : uf ? "fill-[#e6e3dc] group-hover:fill-[#aaa8b7] group-focus-visible:fill-[#aaa8b7]" : "fill-[#dedbd2] group-hover:fill-[#aaa8b7] group-focus-visible:fill-[#aaa8b7]")} />
+                  {total > 0 && <g className="pointer-events-none"><circle cx={shape.cx} cy={shape.cy} r={17} className={active ? "fill-[#A8CC44]" : "fill-[#2D3053]"} />
+                    <text x={shape.cx} y={shape.cy} dy=".35em" textAnchor="middle" fontSize={15} fontWeight={700} className={active ? "fill-[#22243b]" : "fill-white"}>{total}</text></g>}
                 </g>;
               })}
             </svg>
-            <label className="mx-auto mt-5 block max-w-xs text-sm text-foreground">Escolher estado
-              <select value={uf} onChange={e => setUf(e.target.value)} className="mt-2 block w-full rounded-md border border-border bg-background p-2">
-                <option value="">Todos os estados</option>
-                {Object.keys(states).sort((a,b) => states[a].localeCompare(states[b], "pt-BR")).map(key => <option key={key} value={key}>{states[key]}</option>)}
-              </select>
-            </label>
+            <p className="mt-3 text-center text-sm text-muted-foreground">
+              {uf ? <><strong className="text-[#2D3053]">{states[uf]}</strong> · {counts[uf]} {counts[uf] === 1 ? "hospedagem" : "hospedagens"} ·{" "}
+                <button type="button" onClick={() => setUf("")} className="text-[#2D3053] underline underline-offset-4">ver todos</button></> : "Os números indicam a quantidade de hospedagens por estado. Clique para filtrar."}
+            </p>
+            <div className="mt-5 flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Filtrar por estado">
+              {[["", "Todos"], ...Object.entries(states).sort((a, b) => counts[b[0]] - counts[a[0]])].map(([key, name]) =>
+                <button key={key} type="button" aria-pressed={uf === key} onClick={() => setUf(uf === key ? "" : key)}
+                  className={"shrink-0 rounded-full border px-4 py-1.5 text-sm focus-visible:outline focus-visible:outline-offset-2 " + (uf === key ? "border-[#2D3053] bg-[#2D3053] text-white" : "border-[#dedcd4] bg-white text-[#2D3053] hover:border-[#2D3053]")}>
+                  {name}{key ? " " + counts[key] : ""}
+                </button>)}
+            </div>
           </div>
           <div className="min-w-0">
             <p aria-live="polite" className="mb-4 text-sm text-muted-foreground">{uf ? states[uf] + " · " + items.length + " em destaque" : "Destaques pelo Brasil"}</p>
@@ -58,7 +63,7 @@ export function ParaisoBrasilShowcase({ preview = false }: { preview?: boolean }
                 {link ? <a className="block h-full transition hover:bg-primary/5 focus-visible:outline-offset-[-2px]" href={finalOrigin + "/hotel/" + encodeURIComponent(h.slug)}>{body}</a> : body}
               </li>;
             })}</ul>}
-            {link ? <a href={link} className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground">{uf ? "Ver todos os hotéis do estado" : "Explorar o catálogo completo"} <ArrowRight size={16} aria-hidden /></a> :
+            {link ? <a href={link} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#2D3053] px-5 py-2.5 text-sm text-white">{uf ? "Ver todos os hotéis do estado" : "Explorar o catálogo completo"} <ArrowRight size={16} aria-hidden /></a> :
               <p className="mt-5 text-sm text-muted-foreground">Prévia: os links serão ativados quando o catálogo estiver no ar.</p>}
           </div>
         </div>
