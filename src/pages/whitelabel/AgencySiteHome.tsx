@@ -1,3 +1,4 @@
+import { ParaisoBrasilShowcase } from "@/components/whitelabel/ParaisoBrasilShowcase";
 import { ClubMedSnowHomeSection } from "@/components/whitelabel/ClubMedSnowHomeSection";
 import immLesteEuropeu from "@/assets/imm-leste-europeu-budapeste.png.asset.json";
 import curtiCaribeCancun from "@/assets/whitelabel/curti-caribe-cancun.png.asset.json";
@@ -2554,6 +2555,7 @@ export default function AgencySiteHome({
             <div key={section.key} className={`wl-paraiso-home-surface${tinted ? " wl-paraiso-home-tint" : ""}`}
               style={index === 0 && editorial ? { paddingTop: bottomOverlap } : undefined}>
               {node}
+              {section.key === "destinations" && <ParaisoBrasilShowcase />}
             </div>
           );
         }
