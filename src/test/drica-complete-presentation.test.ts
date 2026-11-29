@@ -60,7 +60,7 @@ it("reorganiza somente o cabeçalho público da Drica e retira os quatro cartõe
     ["Orlando", "/#ingressos-orlando"], ["Cruzeiros 26/27", "/#autoridade"], ["Resorts no Brasil", "/#resorts"],
   ]);
   expect(specialties?.[0]?.children?.map(x => x.to)).toEqual(["/disney", "/universal", "/#ingressos-orlando"]);
-  expect(official.sections?.sports?.enabled).toBe(true);
+  expect(official.sections?.sports).toMatchObject({ enabled: true });
   expect(resolveSections(official.sections).slice(0, 4).map(({ key }) => key))
     .toEqual(["signature", "highlights", "destinations", "orlando"]);
   expect(official.about?.title).toBe("Há 16 anos realizando sonhos");

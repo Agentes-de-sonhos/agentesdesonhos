@@ -19,7 +19,7 @@ describe("Shopping Viagens official site", () => {
     const links = profile.nav?.flatMap(item => [item, ...(item.children ?? [])]).map(item => item.to);
     expect(links).not.toContain("/#campanhas");
     expect(links).toEqual(expect.arrayContaining(["/#resorts", "/#autoridade", "/#faq"]));
-    expect(SHOPPING_PREVIEW_PROFILE.sections?.modules?.enabled).toBe(true);
+    expect(SHOPPING_PREVIEW_PROFILE.sections?.modules).toMatchObject({ enabled: true });
     expect(SHOPPING_PREVIEW_PROFILE.textualWordmark).toBe(true);
   });
 });
