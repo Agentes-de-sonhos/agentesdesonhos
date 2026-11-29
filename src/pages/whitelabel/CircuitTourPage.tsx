@@ -263,7 +263,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
                 <AccordionItem key={f.q} value={`f${i}`}><AccordionTrigger className="text-left">{f.q}</AccordionTrigger><AccordionContent className="leading-7 text-muted-foreground">{f.a}</AccordionContent></AccordionItem>
               ))}
             </Accordion>
-            {faqWhatsapp && <AgencyFaqContact destination={{ kind: "whatsapp", address: faqWhatsapp }} agencyName="Curti Viagens" buttonClassName="circuit-price-quote" />}
+            {faqWhatsapp && <AgencyFaqContact destination={{ kind: "whatsapp", address: faqWhatsapp }} agencyName="Curti Viagens" compact />}
           </div>
         </div>
       </section>
