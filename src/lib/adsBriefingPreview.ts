@@ -1707,6 +1707,22 @@ export const CURTI_VIAGENS_OFFICIAL_PROFILE: AgencySiteProfile = {
   ...CURTI_VIAGENS_PREVIEW_PROFILE,
   key: "curtiViagensOfficial",
   presentation: false,
+  headerNav: CURTI_VIAGENS_PREVIEW_PROFILE.nav?.map((item) =>
+    item.label === "Especialidades" ? {
+      ...item,
+      children: item.children?.map((child) =>
+        child.to === "/ingressos-orlando" ? {
+          label: "Orlando",
+          to: "/#ingressos-orlando",
+          children: [
+            { label: "Disney", to: "/disney" },
+            { label: "Universal", to: "/universal" },
+            { label: "Parques e Ingressos", to: "/#ingressos-orlando" },
+          ],
+        } : child,
+      ),
+    } : item,
+  ),
   authority: CURTI_VIAGENS_PREVIEW_PROFILE.authority ? {
     ...CURTI_VIAGENS_PREVIEW_PROFILE.authority,
     companies: CURTI_VIAGENS_PREVIEW_PROFILE.authority.companies ? {
