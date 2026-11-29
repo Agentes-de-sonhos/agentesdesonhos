@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -11,6 +11,8 @@ import { buildGeneratorPreview } from "@/lib/siteGeneratorProfile";
 import { registerGeneratorPreview } from "@/lib/siteGeneratorPreviewRegistry";
 import NotFound from "@/pages/NotFound";
 import europa from "@/assets/whitelabel/destino-europa.jpg";
+import { BARDELLI_XCARET_REWRITES, GENERIC_XCARET_SLOTS } from "@/lib/adsBriefingPreview";
+import { defaultOnSecondaryColor } from "@/lib/brandTheme";
 
 const Home = lazy(() => import("@/pages/whitelabel/AgencySiteHome"));
 const Xcaret = lazy(() => import("@/pages/whitelabel/XcaretLandingPage"));
@@ -23,7 +25,6 @@ const Snow = lazy(() => import("@/pages/whitelabel/clubMedSnow/ClubMedSnowCollec
 const ResortPage = lazy(() => import("@/pages/whitelabel/AgencyResortPage"));
 const SnowResort = lazy(() => import("@/pages/whitelabel/clubMedSnow/ClubMedSnowResortPage"));
 const Cruises = lazy(() => import("@/pages/whitelabel/CruiseSeasonPage"));
-const Ship = lazy(() => import("@/pages/whitelabel/CruiseShipRoutePage"));
 
 export default function SiteGeneratorPreviewPage() {
   const { id } = useParams<{ id: string }>();
@@ -33,8 +34,13 @@ export default function SiteGeneratorPreviewPage() {
   const [ready, setReady] = useState(false);
   const [path, setPath] = useState("/");
   const [notice, setNotice] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
   const host = window.location.hostname;
   const allowed = host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host.endsWith(".localhost") || host.startsWith("id-preview--") && host.endsWith(".lovable.app");
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntroDone(true), 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
   useLayoutEffect(() => {
     if (!value || !allowed) return;
     const cleanup = registerGeneratorPreview(value);
@@ -83,13 +89,13 @@ export default function SiteGeneratorPreviewPage() {
   const resort = /^\/resorts-brasil\/([a-z0-9-]+)$/.exec(path)?.[1];
   const snowResort = /^\/club-med-neve\/([a-z0-9-]+)$/.exec(path)?.[1];
   const itinerary = d.itineraries.find((it) => path === `/roteiros/${it.id}`);
-  if (path === "/xcaret") content = <Xcaret info={value.info} noindex slots={{ portraitJuliana: null, trainingPhoto: null, julianaExtra: null, expertBadge: null, julianaAtDestination: null }} />;
-  else if (path === "/visto-americano") content = <Visa info={value.info} noindex presentation />;
+  if (path === "/xcaret") content = <Xcaret info={value.info} noindex slots={GENERIC_XCARET_SLOTS} textRewrites={BARDELLI_XCARET_REWRITES.map(([from, to]) => [from, to.replace(/Bardelli Viagens|Equipe Bardelli|Bardelli/g, value.info.agency_name || "a agência")])} />;
+  else if (path === "/visto-americano") content = <Visa info={value.info} presentation />;
   else if (path === "/disney" || path === "/universal") {
     const consultant = path === "/disney" ? d.consultants.disney : d.consultants.universal;
     content = <>{(consultant.name || consultant.photo) && <div className="mx-auto flex max-w-6xl items-center gap-5 px-5 py-6">{consultant.photo && <img src={consultant.photo} alt={consultant.name || "Consultor"} className="h-20 w-20 rounded-full object-cover" />}<p className="text-lg font-semibold">{consultant.name ? `Oi, eu sou ${consultant.name}, vou te ajudar.` : "Consultoria para a sua viagem"}</p></div>}{path === "/disney" ? <Disney info={value.info} embedded /> : <Universal info={value.info} noindex embedded />}</>;
   }
-  else if (path === "/dmc-portugal") content = <Dmc info={value.info} noindex presentation />;
+  else if (path === "/dmc-portugal") content = <Dmc info={value.info} presentation />;
   else if (path === "/resorts-brasil") content = <div className="mx-auto max-w-6xl px-5 py-12"><Resorts resortHref={(slug) => `/resorts-brasil/${slug}`} /></div>;
   else if (resort) content = <ResortPage info={value.info} slug={resort} />;
   else if (path === "/club-med-neve") content = <Snow info={value.info} />;
@@ -107,8 +113,10 @@ export default function SiteGeneratorPreviewPage() {
   const rules = `.sg-preview{--sg-primary:${d.identity.primary};--sg-secondary:${d.identity.secondary};--sg-heading-font:'${d.identity.headingFont}';--sg-body-font:'${d.identity.bodyFont}';${colorTokens(d.identity.style)}}` + d.sections.map((s) => {
     if (!GENERATOR_SECTION_LABELS[s.key]) return "";
     const surface = s.background === "primary" ? "var(--sg-primary)" : s.background === "secondary" ? "var(--sg-secondary)" : "hsl(var(--card))";
-    return `.sg-preview [data-generator-section="${s.key}"]{--sg-surface:${surface};${s.style ? colorTokens(s.style) : ""}}` + (s.background === "soft" ? `.sg-preview [data-generator-section="${s.key}"]{--sg-surface:linear-gradient(180deg,hsl(var(--card)),color-mix(in srgb,var(--sg-primary) 1%,hsl(var(--card))));}` : "");
+    const onColor = s.background === "primary" || s.background === "secondary" ? defaultOnSecondaryColor(s.background === "primary" ? d.identity.primary : d.identity.secondary) : null;
+    const contrast = onColor ? `--sg-title:${onColor};--sg-description:${onColor};--sg-kicker:${onColor};--sg-subtitle:${onColor};` : "";
+    return `.sg-preview [data-generator-section="${s.key}"]{--sg-surface:${surface};${s.style ? colorTokens(s.style) : contrast}}` + (s.background === "soft" ? `.sg-preview [data-generator-section="${s.key}"]{--sg-surface:linear-gradient(180deg,hsl(var(--card)),color-mix(in srgb,var(--sg-primary) 1%,hsl(var(--card))));}` : "");
   }).join("");
-  return <div className="sg-preview"><SEO noindex exactTitle title={`Prévia — ${value.info.agency_name}`} /><style>{rules}</style><div role="status" className="sticky top-0 z-50 flex items-center justify-between gap-3 bg-foreground px-4 py-2 text-xs text-background"><span>Prévia restrita · conteúdo editorial em revisão{notice ? " · ação externa bloqueada" : ""}</span>{path !== "/" && <Button size="sm" variant="secondary" onClick={() => setPath("/")}><ArrowLeft />Início</Button>}</div><Suspense fallback={<div className="grid min-h-64 place-items-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}><AgencySiteLayout info={value.info} navOverride={value.profile.headerNav}>{content}</AgencySiteLayout></Suspense></div>;
+  return <div className="sg-preview"><SEO noindex exactTitle title={`Prévia — ${value.info.agency_name}`} /><style>{rules}</style>{!introDone && d.identity.intro && d.identity.logo && path === "/" && <div className="pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-card motion-reduce:hidden" aria-hidden="true"><img src={d.identity.logo} alt="" className="h-32 w-48 animate-pulse object-contain" /></div>}<div role="status" className="sticky top-0 z-50 flex items-center justify-between gap-3 bg-foreground px-4 py-2 text-xs text-background"><span>Prévia restrita · conteúdo editorial em revisão{notice ? " · ação externa bloqueada" : ""}</span>{path !== "/" && <Button size="sm" variant="secondary" onClick={() => setPath("/")}><ArrowLeft />Início</Button>}</div><Suspense fallback={<div className="grid min-h-64 place-items-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}><AgencySiteLayout info={value.info} navOverride={value.profile.headerNav}>{content}</AgencySiteLayout></Suspense></div>;
 }
 type SiteGeneratorDraftStyle = { kicker?: string; title?: string; subtitle?: string; description?: string; button?: string };

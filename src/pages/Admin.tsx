@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Button } from "@/components/ui/button";
-import { Mail } from "lucide-react";
+import { Mail, Globe } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { AdminNewsManager } from "@/components/admin/AdminNewsManager";
 import { AdminTradeUpdatesManager } from "@/components/admin/AdminTradeUpdatesManager";
@@ -269,10 +269,13 @@ export default function Admin() {
                 {TAB_LABELS[activeTab] || "Gestão"}
               </p>
             </div>
+            <div className="flex flex-wrap gap-2">
+            <Button onClick={() => navigate("/admin/gerar-sites")} size="sm" variant="outline"><Globe />Gerar sites</Button>
             <Button onClick={() => navigate("/admin/crm")} size="sm" className="gap-2">
               <Mail className="h-4 w-4" />
               CRM / Emails
             </Button>
+            </div>
           </div>
 
           {/* Tab content */}

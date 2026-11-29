@@ -3,8 +3,10 @@
 @tailwind utilities;
 
 /* Administrative site drafts: styles exist only in the isolated preview iframe. */
-.sg-preview { font-family: var(--sg-body-font), sans-serif; letter-spacing: 0; }
-.sg-preview h1, .sg-preview h2 { font-family: var(--sg-heading-font), sans-serif; letter-spacing: 0; }
+.sg-preview { font-family: var(--sg-body-font), sans-serif; letter-spacing: 0; overflow-x: clip; }
+.sg-preview .wl-editorial, .sg-preview .wl-editorial p { font-family: var(--sg-body-font), sans-serif !important; }
+.sg-preview .wl-editorial h1, .sg-preview .wl-editorial h2 { font-family: var(--sg-heading-font), sans-serif !important; letter-spacing: 0; }
+.sg-preview .wl-editorial { --wl-font-heading: var(--sg-heading-font); --wl-font-body: var(--sg-body-font); }
 .sg-preview .sg-home-section { background: var(--sg-surface, hsl(var(--card))); }
 .sg-preview .sg-home-section > section,
 .sg-preview .sg-home-section > div > section { background: var(--sg-surface, hsl(var(--card))) !important; }

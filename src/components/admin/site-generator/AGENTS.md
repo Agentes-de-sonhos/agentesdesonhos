@@ -1,0 +1,3 @@
+- The site generator's first phase stores validated drafts per authenticated administrator in localStorage; it never updates live agency records. Why: approval covers local review only.
+- Preview uses the shared gold-standard home, theme and product pages with one exact synthetic host and a route-scoped transient registry; auth/admin checks happen before backend blocking. Why: reuse approved layouts without tenant or credential leakage.
+- Sharing passwords, private version persistence, official imports and publication are separate later phases requiring explicit approval. Why: no local draft may become a live site implicitly.
