@@ -1,4 +1,5 @@
 import { ClubMedSnowHomeSection } from "@/components/whitelabel/ClubMedSnowHomeSection";
+import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
 import immLesteEuropeu from "@/assets/imm-leste-europeu-budapeste.png.asset.json";
 import curtiCaribeCancun from "@/assets/whitelabel/curti-caribe-cancun.png.asset.json";
 import curtiFozIguacu from "@/assets/whitelabel/curti/curti-foz-iguacu.png.asset.json";
@@ -579,6 +580,7 @@ export default function AgencySiteHome({
 
   // Perfil editorial (seções, ordem e conteúdo) resolvido centralmente pelo host.
   const profile = useMemo(() => resolveSiteProfile(hostname), [hostname]);
+  const generatorPreview = generatorPreviewContext(hostname);
   const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
   const liveKaribuOffers = profile.key === "karibuOfficial";
@@ -647,6 +649,13 @@ export default function AgencySiteHome({
       overrides.blog = typeof cur === "object" ? { ...cur, enabled: true } : { enabled: true };
     }
     const resolved = resolveSections(overrides);
+    if (generatorPreview) {
+      for (const key of ["visa", "social"]) {
+        const index = generatorPreview.draft.sections.findIndex((s) => s.key === key && s.enabled);
+        if (index >= 0) resolved.push({ key: `generator-${key}` as AgencySectionKey, label: key, enabled: true, order: index });
+      }
+      resolved.sort((a, b) => a.order - b.order);
+    }
     // O Mundo em Cores: resumo das Oportunidades de Novembro logo antes do Xcaret.
     if (profile.key === "mundoEmCoresBriefing14") {
       const at = resolved.findIndex((s) => s.key === "modules");
@@ -751,7 +760,7 @@ export default function AgencySiteHome({
         info.cover_image_url,
         profile.hero,
         HERO_IMAGES[profile.heroImage ?? "praia"] ?? heroPraia,
-        DESTINATION_IMAGES,
+        { ...DESTINATION_IMAGES, ...generatorPreview?.images },
       ),
     [name, info.cover_image_url, profile],
   );
@@ -934,6 +943,7 @@ export default function AgencySiteHome({
       case "blog": {
         const real = realBlogList ? [realBlogList.featured, ...realBlogList.items].filter(Boolean).slice(0, 3) : [];
         const posts = presentationBlogPosts(hostname) ?? real.map((r) => ({ slug: r!.slug, title: r!.title, text: r!.excerpt, image: r!.cover_url ?? "" }));
+        if (!posts?.length && generatorPreview) return <section key={key} id="blog" className="bg-background"><div className={`${container} py-14 md:py-20`}><SectionHeading eyebrow={copyFor("blog").kicker || "BLOG"} title={copyFor("blog").title || "Ideias e dicas para a sua próxima viagem"} subtitle={copyFor("blog").subtitle} editorial={editorial} /><p className="mt-5 text-muted-foreground">Novos conteúdos serão publicados em breve.</p></div></section>;
         if (!posts?.length) return null;
         return (
           <section key={key} id="blog" className="bg-background">
@@ -2014,6 +2024,7 @@ export default function AgencySiteHome({
         );
 
       case "avaliacoes":
+        if (generatorPreview) return <section key={key} id="avaliacoes" className="bg-background"><div className={`${container} py-14 md:py-20`}><SectionHeading eyebrow={copyFor("avaliacoes").kicker || "AVALIAÇÕES"} title={copyFor("avaliacoes").title || "Avaliações de quem viaja"} editorial={editorial} /><p className="mt-5 text-muted-foreground">Avaliações do Google ainda não vinculadas.</p></div></section>;
         if (profile.presentation && !googleReviews) return <AgencyGoogleReviewsSection key={key} hostname={hostname} container={container} copy={copyFor("avaliacoes")} compactSpacing={compactSpacing} illustrative />;
         if (!googleReviews) return null;
         {
@@ -2542,6 +2553,17 @@ export default function AgencySiteHome({
       {/* Apresentação comercial: o laboratório não mostra mapa do catálogo nem
           etiquetas internas entre seções (só o conteúdo das próprias seções). */}
       {(() => { let rendered = 0; let afterCruise = false; return sections.map((section, index) => {
+        if (generatorPreview) {
+          const key = String(section.key).replace("generator-", "");
+          let previewNode = renderSection(section.key);
+          if (key === "visa") previewNode = <section id="visto-americano" className="bg-background"><div className={`${container} py-14 md:py-20`}><UsVisaHomeTeaser presentation /></div></section>;
+          if (key === "social") {
+            const links = (["instagram", "facebook", "tiktok", "youtube"] as const).flatMap((network) => { const url = generatorPreview.draft.institutional[network]; return url ? [{ network, url }] : []; });
+            previewNode = <section id="redes-sociais" className="bg-background">{links.length ? <SocialStrip strip={{ title: generatorPreview.draft.sections.find((s) => s.key === "social")?.title || "Acompanhe a agência nas redes sociais", links }} /> : <div className={`${container} py-14`}><SectionHeading eyebrow="REDES SOCIAIS" title="Acompanhe a agência" editorial={editorial} /><p className="mt-5 text-muted-foreground">Canais oficiais em preparação.</p></div>}</section>;
+          }
+          if (!previewNode) return null;
+          return <div key={section.key} className="sg-home-section" data-generator-section={key} style={index === 0 && editorial ? { paddingTop: bottomOverlap } : undefined}>{previewNode}</div>;
+        }
         const node = renderSection(section.key);
         if (!node) return null;
         let tagged = node;

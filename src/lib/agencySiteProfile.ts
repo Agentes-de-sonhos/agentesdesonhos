@@ -1,4 +1,5 @@
 import bagagemClubMedVideo from "@/assets/whitelabel/club-med-all-inclusive-ski-vacations.mp4.asset.json";
+import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
 import exploraMonaco from "@/assets/paraiso/explora-monaco.jpg";
 import exploraVideo from "@/assets/paraiso/explora-i-desktop.mp4.asset.json";
 import momentFamily from "@/assets/100limites-moment-family.jpg";
@@ -1609,10 +1610,10 @@ function normalizeHost(hostname?: string | null): string {
 }
 
 export function resolveProfileKey(hostname?: string | null): AgencySiteProfileKey {
-  return PROFILE_BY_HOSTNAME[normalizeHost(hostname)] ?? "classic";
+  return generatorPreviewContext(hostname)?.profile.key ?? PROFILE_BY_HOSTNAME[normalizeHost(hostname)] ?? "classic";
 }
 
 /** Perfil editorial completo do hostname (default: `classic`, sem overrides). */
 export function resolveSiteProfile(hostname?: string | null): AgencySiteProfile {
-  return PROFILES[resolveProfileKey(hostname)];
+  return generatorPreviewContext(hostname)?.profile ?? PROFILES[resolveProfileKey(hostname)];
 }

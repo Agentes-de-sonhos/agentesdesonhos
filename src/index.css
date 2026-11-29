@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Administrative site drafts: styles exist only in the isolated preview iframe. */
+.sg-preview { font-family: var(--sg-body-font), sans-serif; letter-spacing: 0; }
+.sg-preview h1, .sg-preview h2 { font-family: var(--sg-heading-font), sans-serif; letter-spacing: 0; }
+.sg-preview .sg-home-section { background: var(--sg-surface, hsl(var(--card))); }
+.sg-preview .sg-home-section > section,
+.sg-preview .sg-home-section > div > section { background: var(--sg-surface, hsl(var(--card))) !important; }
+.sg-preview .sg-home-section h2 { color: var(--sg-title); font-weight: 600; }
+.sg-preview .sg-home-section .wl-kicker { color: var(--sg-kicker); letter-spacing: 0; }
+.sg-preview .sg-home-section p { color: var(--sg-description); }
+.sg-preview .sg-home-section h2 + p { color: var(--sg-subtitle); }
+.sg-preview .sg-home-section button.bg-primary { background: var(--sg-button); }
+.sg-preview footer { background: linear-gradient(180deg,hsl(var(--card)),color-mix(in srgb,var(--sg-primary) 1%,hsl(var(--card)))); }
+.sg-preview footer p:last-child { color: hsl(var(--foreground)); }
+
 /* Keep nested Kanban menus inside the mobile viewport regardless of the
    horizontally scrolled card position calculated by Radix Popper. */
 @media (max-width: 767px) {

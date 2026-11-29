@@ -9,6 +9,7 @@ import certJu from "@/assets/whitelabel/certificado-cadastur-destinos-com-a-ju.j
 import certCurti from "@/assets/whitelabel/certificado-cadastur-curti.jpg.asset.json";
 import certEssya from "@/assets/whitelabel/certificado-cadastur-essyatur.jpg.asset.json";
 import certPristur from "@/assets/whitelabel/certificado-cadastur-pristur.png.asset.json";
+import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
 
 interface CadasturCertificate {
   url: string;
@@ -18,6 +19,8 @@ interface CadasturCertificate {
 
 /** Certificado por agência autorizada (hostname). */
 export function cadasturCertificateFor(hostname?: string | null): CadasturCertificate | null {
+  const generator = generatorPreviewContext(hostname);
+  if (generator) return generator.draft.navigation.cadastur && (generator.draft.institutional.cadastur || generator.draft.institutional.certificate) ? { url: generator.draft.institutional.certificate || "", agency: generator.profile.about?.title || "Agência" } : null;
   const h = hostname ?? "";
   if (h === "innovati.tur.br" || h === "www.innovati.tur.br") return {
     url: "/innovati-travel/certificado-cadastur.webp",
@@ -112,7 +115,7 @@ export function CadasturSeal({ className, lazy, hostname }: { className: string;
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
-              {/\.pdf$/i.test(certificate.url) ? (
+              {/\.pdf$/i.test(certificate.url) || certificate.url.startsWith("data:application/pdf;") ? (
                 <iframe
                   src={`${certificate.url}#view=FitH&toolbar=0`}
                   title={`Certificado Cadastur da ${certificate.agency}`}

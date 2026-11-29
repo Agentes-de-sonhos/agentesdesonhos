@@ -10,6 +10,8 @@
  * IMPORTANTE: `luxuryEditorial` reaproveita integralmente o LAYOUT editorial —
  * apenas troca tokens, tipografia e acabamento.
  */
+import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
+
 export type AgencySiteThemeKey =
   | "classic"
   | "travelEditorial"
@@ -88,7 +90,7 @@ function normalizeHost(hostname?: string | null): string {
 }
 
 export function resolveSiteTheme(hostname?: string | null): AgencySiteThemeKey {
-  return THEME_BY_HOSTNAME[normalizeHost(hostname)] ?? "classic";
+  return generatorPreviewContext(hostname)?.theme ?? THEME_BY_HOSTNAME[normalizeHost(hostname)] ?? "classic";
 }
 
 /**

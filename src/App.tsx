@@ -45,6 +45,8 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const StartDashboard = lazy(() => import("./pages/StartDashboard"));
 const Admin = lazy(() => import("./pages/Admin"));
 const AdminCRM = lazy(() => import("./pages/AdminCRM"));
+const SiteGeneratorPage = lazy(() => import("./pages/admin/SiteGeneratorPage"));
+const SiteGeneratorPreviewPage = lazy(() => import("./pages/admin/SiteGeneratorPreviewPage"));
 const FerramentasIA = lazy(() => import("./pages/FerramentasIA"));
 const GerarOrcamento = lazy(() => import("./pages/GerarOrcamento"));
 const CriarRoteiro = lazy(() => import("./pages/CriarRoteiro"));
@@ -294,6 +296,8 @@ const App = () => {
             <Route path="/cadastro-guia" element={<CadastroGuia />} />
             <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
             <Route path="/admin/crm" element={<AdminRoute><AdminCRM /></AdminRoute>} />
+            <Route path="/admin/gerar-sites" element={<AdminRoute><SiteGeneratorPage /></AdminRoute>} />
+            <Route path="/admin/gerar-sites/previa/:id" element={<AdminRoute><SiteGeneratorPreviewPage /></AdminRoute>} />
             <Route path="/roteiro/:token" element={<RoteiroPublico />} />
             <Route path="/viagem/:token" element={<ViagemPublica />} />
             <Route path="/c/:slug" element={<CarteiraPublica />} />
