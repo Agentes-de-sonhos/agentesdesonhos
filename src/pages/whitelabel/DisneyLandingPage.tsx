@@ -2,7 +2,7 @@ import { mundoSeoPage } from "@/lib/mundoSeo";
 import disneyGoogle from "@/components/landing/disney/disneyHotelsGoogleData.json";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink, Map as MapIcon, Ticket } from "lucide-react";
+import { ArrowRight, Map as MapIcon, Ticket } from "lucide-react";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { agencyContextHref } from "@/lib/agencyContextLink";
 import { siteThemeRootClass } from "@/lib/agencySiteTheme";
@@ -16,8 +16,8 @@ import { useNoindex } from "@/hooks/useNoindex";
 import { DisneyParkMapTrigger } from "@/components/orlando/DisneyParkMapDialog";
 import { DisneyTicketsConfigurator } from "@/components/landing/disney/DisneyTicketsConfigurator";
 import {
-  DISNEY_CONTENT_REVIEWED_AT, DISNEY_EVENTS, DISNEY_FAQ, DISNEY_HERO, DISNEY_HOTEL_BENEFITS, DISNEY_HOTEL_BENEFITS_SOURCE,
-  DISNEY_LOGOS, DISNEY_SPRINGS, DISNEY_THEME_PARK_CARDS, DISNEY_WATER_CALENDAR_URL, DISNEY_WATER_PARK_CARDS, EVENT_STATUS_LABEL,
+  DISNEY_CONTENT_REVIEWED_AT, DISNEY_EVENTS, DISNEY_FAQ, DISNEY_HERO, DISNEY_HOTEL_BENEFITS,
+  DISNEY_LOGOS, DISNEY_SPRINGS, DISNEY_THEME_PARK_CARDS, DISNEY_WATER_PARK_CARDS, EVENT_STATUS_LABEL,
   type DisneyPark,
 } from "@/components/landing/disney/content";
 import { DISNEY_FUTURE_HOTELS, DISNEY_HOTELS, DISNEY_HOTEL_TABS, KIND_LABEL, OFFICIAL_CATEGORY_LABEL } from "@/components/landing/disney/disneyHotelsCatalog";
@@ -106,9 +106,7 @@ function Hero() {
 
 function PhotoCredit({ p, className = "" }: { p: DisneyPhoto; className?: string }) {
   const label = `Foto: ${p.credit}`;
-  return p.source
-    ? <a href={p.source} target="_blank" rel="noopener noreferrer" className={`absolute z-10 max-w-[80%] truncate rounded bg-foreground/60 px-2 py-0.5 text-[10px] text-background hover:underline ${className}`}>{label}</a>
-    : <span className={`absolute z-10 max-w-[80%] truncate rounded bg-foreground/60 px-2 py-0.5 text-[10px] text-background ${className}`}>{label}</span>;
+  return <span className={`absolute z-10 max-w-[80%] truncate rounded bg-foreground/60 px-2 py-0.5 text-[10px] text-background ${className}`}>{label}</span>;
 }
 
 function ParkCard({ p }: { p: DisneyPark }) {
@@ -128,7 +126,6 @@ function ParkCard({ p }: { p: DisneyPark }) {
         <DisneyParkMapTrigger park={p.id} ariaLabel={`Explorar o mapa de ${p.name}`} className="flex h-11 w-fit items-center gap-2 rounded-md border border-border bg-background px-5 text-sm font-medium hover:border-primary/60 hover:text-primary">
           <MapIcon className="h-4 w-4" aria-hidden /> Explorar mapa
         </DisneyParkMapTrigger>
-        <a href={p.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary">Fonte oficial <ExternalLink className="h-3 w-3" /></a>
       </div>
       </div>
     </article>
@@ -199,7 +196,7 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
             <div className="mt-4 grid gap-6 md:grid-cols-2">{DISNEY_THEME_PARK_CARDS.map((p) => <ParkCard key={p.id} p={p} />)}</div>
             <h3 className="mt-12 text-xl font-semibold">Parques aquáticos</h3>
             <div className="mt-4 grid gap-6 md:grid-cols-2">{DISNEY_WATER_PARK_CARDS.map((p) => <ParkCard key={p.id} p={p} />)}</div>
-            <p className="mt-6 rounded-md bg-muted/60 p-4 text-sm leading-6 text-muted-foreground">Os dois parques aquáticos não funcionam necessariamente ao mesmo tempo: reformas, clima, capacidade e calendário alteram a operação. <a href={DISNEY_WATER_CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="text-primary underline">Consulte o calendário oficial</a>.</p>
+            <p className="mt-6 rounded-md bg-muted/60 p-4 text-sm leading-6 text-muted-foreground">Os dois parques aquáticos não funcionam necessariamente ao mesmo tempo: reformas, clima, capacidade e calendário alteram a operação. Confirme o funcionamento para as datas da sua viagem com a agência.</p>
           </div>
         </section>
 
@@ -244,7 +241,6 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
                     <span className={`rounded-full px-3 py-1 text-xs font-semibold ${e.ticket === "separate" ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}>{e.ticket === "separate" ? "Ingresso separado" : "Incluído no ingresso do EPCOT"}</span>
                     <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{EVENT_STATUS_LABEL[e.status]}</span>
                   </div>
-                  <a href={e.source} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary">Fonte oficial <ExternalLink className="h-3 w-3" /></a>
                 </article>
               ))}
             </div>
@@ -256,7 +252,6 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
           <div className={W}>
             <Intro kicker="Hospedagem" title="Hotéis do Walt Disney World Resort"><p>31 opções nas cinco categorias oficiais: Econômica, Moderada, Deluxe, Villas Deluxe e Acampamento. Villas compartilham complexo com hotéis, mas são acomodações próprias.</p></Intro>
             <ul className="mx-auto mt-6 max-w-3xl space-y-2 text-sm leading-6 text-muted-foreground">{DISNEY_HOTEL_BENEFITS.map((b) => <li key={b}>• {b}</li>)}</ul>
-            <p className="mt-2 text-center text-xs"><a href={DISNEY_HOTEL_BENEFITS_SOURCE} target="_blank" rel="noopener noreferrer" className="text-muted-foreground underline">Fonte oficial dos benefícios</a></p>
             <HotelsGallery />
             <div className="mx-auto mt-10 max-w-[1120px] rounded-md border border-dashed border-border p-5">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Em breve · fora do catálogo atual</p>

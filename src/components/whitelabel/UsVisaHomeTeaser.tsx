@@ -57,7 +57,7 @@ export function UsVisaHomeTeaser({ presentation = false, agencyName = "Curti Via
             loading="lazy"
             className="hidden aspect-[1.46/1] w-full rounded-2xl object-cover md:block"
           />
-          <div>
+          <div data-visa-intro="">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--brand-primary)] wl-kicker">
               Visto americano
             </p>
@@ -84,7 +84,7 @@ export function UsVisaHomeTeaser({ presentation = false, agencyName = "Curti Via
             )}
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg">
-                <a href={agencySiteHref("/visto-americano")}>
+                <a data-visa-cta="" href={agencySiteHref("/visto-americano")}>
                   Conhecer a assessoria completa <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </a>
               </Button>

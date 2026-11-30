@@ -54,6 +54,7 @@ it.each(["innovati.tur.br", "www.innovati.tur.br"])("mantém uma abertura branca
   const logo = splash?.querySelector("img");
   expect(logo).toHaveAttribute("src", expect.stringContaining("briefing-24-v1-logo.png"));
   expect(logo).toHaveClass("animate-brand-breathe", "motion-reduce:animate-none");
+  expect(logo).toHaveAttribute("fetchpriority", "high");
   expect(container.querySelector("[data-bagagem-startup]")).toBeNull();
   resolveDomain({ hostname, agency_name: "Innovati Travel", user_id: "fixture", phone: null });
   const ready = await screen.findByRole("button", { name: "Página pronta" });

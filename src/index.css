@@ -1854,14 +1854,38 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-innovati-official #atendimento .wl-steps-card h3 {
   color: #000 !important;
 }
-.wl-editorial.wl-mundo.wl-innovati-official #topo h1[data-innovati-cruise-headline] {
-  display: block;
-  max-width: none;
-  white-space: nowrap;
-  font-size: clamp(0.7rem, 4.15vw, 1.625rem);
+/* Keep mobile startup centered in the stable viewport as browser chrome and content settle. */
+[data-innovati-startup] {
+  align-items: flex-start;
+  padding-top: max(0px, calc(50svh - 2.5rem));
+}
+@media (max-width: 767.98px) {
+  /* The invisible tooltip still contributes to scroll width if centered near the menu. */
+  .wl-innovati-official > header .wl-cadastur-tooltip {
+    left: auto;
+    right: 0;
+    transform: none;
+    width: min(16rem, calc(100vw - 7rem));
+  }
+  .wl-innovati-official #visto-americano [data-visa-intro] {
+    min-width: 0;
+  }
+  .wl-innovati-official #visto-americano [data-visa-cta] {
+    height: auto;
+    min-height: 2.75rem;
+    padding-block: 0.625rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .wl-innovati-official #visto-americano [data-visa-cta] svg {
+    flex-shrink: 0;
+  }
 }
 @media (min-width: 768px) {
   .wl-editorial.wl-mundo.wl-innovati-official #topo h1[data-innovati-cruise-headline] {
+    display: block;
+    max-width: none;
+    white-space: nowrap;
     font-size: clamp(1.75rem, 3.85vw, 3.25rem);
   }
 }
