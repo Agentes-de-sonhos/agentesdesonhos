@@ -105,8 +105,8 @@ img {
     --muted: 210 20% 96%;
     --muted-foreground: 215 16% 47%;
 
-    /* Accent - Coral/warm for CTAs */
-    --accent: 16 100% 66%;
+    /* Accent - same brand blue as primary / Notícias do Trade numbering */
+    --accent: 201 94% 44%;
     --accent-foreground: 0 0% 100%;
 
     /* Success - Fresh green */
@@ -138,7 +138,7 @@ img {
 
     /* Custom gradients */
     --gradient-primary: linear-gradient(135deg, hsl(201 94% 44%) 0%, hsl(187 92% 48%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(16 100% 66%) 0%, hsl(28 100% 64%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(201 94% 44%) 0%, hsl(199 88% 56%) 100%);
     --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
 
     /* Shadows */
@@ -199,7 +199,7 @@ img {
     --muted: 217 33% 17%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 16 100% 66%;
+    --accent: 201 94% 54%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 63% 31%;
