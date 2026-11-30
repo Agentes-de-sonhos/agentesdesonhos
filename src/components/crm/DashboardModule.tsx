@@ -16,7 +16,6 @@ import {
   Clock,
   TrendingUp,
   ArrowRight,
-  Plus,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -159,26 +158,9 @@ export function DashboardModule() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Quick actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold">Visão geral</h2>
-          <p className="text-sm text-muted-foreground capitalize">
-            {format(now, "MMMM 'de' yyyy", { locale: ptBR })}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" onClick={() => navigate(nav.crm("clientes"))}>
-            <Plus className="h-4 w-4 mr-1" /> Novo Cliente
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => navigate(nav.crm("funil"))}>
-            <Plus className="h-4 w-4 mr-1" /> Nova Oportunidade
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => navigate(nav.crm("operacoes"))}>
-            <Plus className="h-4 w-4 mr-1" /> Nova Operação
-          </Button>
-        </div>
-      </div>
+      <h2 className="text-xl font-bold">
+        {format(now, "MMMM 'de' yyyy", { locale: ptBR }).replace(/^./, (letter) => letter.toUpperCase())}
+      </h2>
 
       {/* KPI cards */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

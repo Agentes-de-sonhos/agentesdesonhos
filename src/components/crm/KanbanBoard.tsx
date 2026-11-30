@@ -3,9 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { format, differenceInDays, differenceInHours, isPast, isToday } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Plus, Search, Maximize2, Minimize2, Download, Target, ChevronsLeftRight } from "lucide-react";
+import { Plus, Download, Target, ChevronsLeftRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -50,6 +49,7 @@ import { usePermissions } from "@/hooks/usePermissions";
 import { useKanbanMaximize } from "@/components/crm/kanban/KanbanMaximizeContext";
 import { KanbanScrollArea } from "@/components/crm/kanban/KanbanScrollArea";
 import { KanbanToolbarSlot } from "@/components/crm/kanban/KanbanToolbarSlot";
+import { CrmSearchField, CrmMaximizeButton, crmCreateButtonClass } from "./CrmToolbarControls";
 
 import { toast } from "sonner";
 import { DENY_MESSAGE } from "@/hooks/usePermissions";
@@ -123,7 +123,6 @@ export function KanbanBoard() {
   } = usePipelineStages();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
   const [filterClient] = useState<string>("all");
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<{ stageId: string; targetId: string | null; before: boolean } | null>(null);
@@ -635,29 +634,7 @@ export function KanbanBoard() {
       <div className="flex min-h-0 flex-1 flex-col gap-3">
 
         <KanbanToolbarSlot>
-          <Button
-            variant="outline"
-            size="icon"
-            className={`h-10 w-10 shrink-0 md:h-8 md:w-8 xl:hidden ${searchOpen ? "hidden" : ""} ${search ? "border-primary text-primary" : ""}`}
-            title="Buscar"
-            aria-label="Buscar"
-            onClick={() => setSearchOpen(true)}
-          >
-            <Search className="h-3.5 w-3.5" />
-          </Button>
-          <div className={`relative w-[170px] shrink-0 lg:w-[190px] ${searchOpen ? "block" : "hidden xl:block"}`}>
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-            <Input
-              placeholder="Buscar"
-              aria-label="Buscar oportunidades"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              autoFocus={searchOpen}
-              onBlur={() => { if (!search) setSearchOpen(false); }}
-              onKeyDown={(e) => { if (e.key === "Escape") { setSearch(""); setSearchOpen(false); } }}
-              className="h-10 pl-8 text-sm md:h-8 md:text-xs"
-            />
-          </div>
+          <CrmSearchField value={search} onChange={setSearch} label="Buscar oportunidades" />
           <Dialog open={isDialogOpen} onOpenChange={(o) => { setIsDialogOpen(o); if (!o) { setVoicePrefill(null); setTargetStage(null); } }}>
             <DialogContent
               className="h-[100dvh] max-h-[100dvh] w-screen max-w-none flex flex-col rounded-none px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] sm:h-auto sm:max-h-[90vh] sm:w-full sm:max-w-4xl sm:rounded-lg sm:p-6 overflow-y-auto bg-muted border-0 sm:p-4"
@@ -694,33 +671,15 @@ export function KanbanBoard() {
           {canCreateOpp && (
             <Button
               size="sm"
-              className="h-10 min-h-11 shrink-0 gap-1.5 px-3 text-sm md:h-8 md:min-h-0 md:px-2.5 md:text-xs"
+              className={`${crmCreateButtonClass} w-44`}
               title="Nova oportunidade"
               aria-label="Nova oportunidade"
               onClick={() => { setVoicePrefill(null); setTargetStage(null); setIsDialogOpen(true); }}
             >
-              <Plus className="h-3.5 w-3.5" /> <span className="hidden 2xl:inline">Nova Oportunidade</span>
+              <Plus className="h-3.5 w-3.5" /> <span>Nova oportunidade</span>
             </Button>
           )}
-          <div className="flex h-10 shrink-0 items-center rounded-md border bg-background md:h-8">
-            <VoiceOpportunityButton
-              getContext={getVoiceContext}
-              onCommand={handleVoiceCommand}
-              label="Comando por voz: mover cartão, follow-up, anotação ou nova oportunidade"
-              onResult={(p) => { setVoicePrefill(p); setTargetStage(null); setIsDialogOpen(true); }}
-            />
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-10 min-h-11 shrink-0 gap-1.5 px-3 text-sm md:h-8 md:min-h-0 md:px-2.5 md:text-xs"
-            onClick={toggleMaximize}
-            title={isMaximized ? "Minimizar" : "Maximizar"}
-            aria-label={isMaximized ? "Minimizar" : "Maximizar"}
-          >
-            {isMaximized ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-            <span className="hidden 2xl:inline">{isMaximized ? "Minimizar" : "Maximizar"}</span>
-          </Button>
+          <CrmMaximizeButton isMaximized={isMaximized} onClick={toggleMaximize} />
         </KanbanToolbarSlot>
 
         <ImportQuoteAsOpportunityDialog

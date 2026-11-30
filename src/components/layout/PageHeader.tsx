@@ -11,9 +11,10 @@ interface PageHeaderProps {
   adminTab?: string;
   children?: React.ReactNode;
   titleAfter?: React.ReactNode;
+  className?: string;
 }
 
-export function PageHeader({ pageKey, title, subtitle, icon: Icon, adminTab, children, titleAfter }: PageHeaderProps) {
+export function PageHeader({ pageKey, title, subtitle, icon: Icon, adminTab, children, titleAfter, className }: PageHeaderProps) {
   const { data: bannerUrl } = useQuery({
     queryKey: ["page-banner", pageKey],
     queryFn: async () => {
@@ -28,7 +29,7 @@ export function PageHeader({ pageKey, title, subtitle, icon: Icon, adminTab, chi
   });
 
   return (
-    <div className="space-y-4">
+    <div className={className ? `space-y-4 ${className}` : "space-y-4"}>
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <div className="shrink-0 min-w-0">
           <h1 className="text-3xl font-bold flex flex-wrap items-center gap-3">

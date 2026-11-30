@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Plus, Search, Maximize2, Minimize2, ChevronsLeftRight } from "lucide-react";
+import { Plus, ChevronsLeftRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useOperations } from "@/hooks/useOperations";
@@ -15,6 +14,7 @@ import { usePermissions } from "@/hooks/usePermissions";
 import { useKanbanMaximize } from "@/components/crm/kanban/KanbanMaximizeContext";
 import { KanbanScrollArea } from "@/components/crm/kanban/KanbanScrollArea";
 import { KanbanToolbarSlot } from "@/components/crm/kanban/KanbanToolbarSlot";
+import { CrmSearchField, CrmMaximizeButton, crmCreateButtonClass } from "../CrmToolbarControls";
 
 import { toast } from "sonner";
 import { DENY_MESSAGE } from "@/hooks/usePermissions";
@@ -47,7 +47,6 @@ export function OperationsModule() {
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<{ stageKey: string; targetId: string | null; before: boolean } | null>(null);
   const [createStageKey, setCreateStageKey] = useState<string | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [draggedHeight, setDraggedHeight] = useState(72);
   // Preferência manual por coluna; sem preferência, coluna vazia recolhe sozinha.
   const [collapseOverrides, setCollapseOverrides] = useState<Record<string, boolean>>(() => {
@@ -283,40 +282,13 @@ export function OperationsModule() {
     <div className="flex min-h-0 flex-1 flex-col gap-3">
 
       <KanbanToolbarSlot>
-        {searchOpen || search ? (
-          <div className="relative w-[150px] shrink-0 lg:w-[190px]">
-            <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              autoFocus
-              placeholder="Buscar"
-              aria-label="Buscar operações"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onBlur={() => { if (!search) setSearchOpen(false); }}
-              className="h-10 pl-8 text-sm md:h-8 md:text-xs"
-            />
-          </div>
-        ) : (
-          <Button variant="outline" size="sm" className="h-10 min-h-11 shrink-0 px-2.5 md:h-8 md:min-h-0" onClick={() => setSearchOpen(true)} title="Buscar" aria-label="Buscar operações">
-            <Search className="h-3.5 w-3.5" />
-          </Button>
-        )}
+        <CrmSearchField value={search} onChange={setSearch} label="Buscar operações" />
         {canCreate && (
-          <Button size="sm" className="h-10 min-h-11 shrink-0 gap-1.5 px-3 text-sm md:h-8 md:min-h-0 md:px-2.5 md:text-xs" onClick={() => openCreate(null)} title="Nova operação" aria-label="Nova operação">
-            <Plus className="h-3.5 w-3.5" /> <span className="hidden 2xl:inline">Nova Operação</span>
+          <Button size="sm" className={`${crmCreateButtonClass} w-44`} onClick={() => openCreate(null)} title="Nova operação" aria-label="Nova operação">
+            <Plus className="h-3.5 w-3.5" /> <span>Nova operação</span>
           </Button>
         )}
-        <Button
-          variant="outline"
-          size="sm"
-          className="h-10 min-h-11 shrink-0 gap-1.5 px-3 text-sm md:h-8 md:min-h-0 md:px-2.5 md:text-xs"
-          onClick={toggleMaximize}
-          title={isMaximized ? "Minimizar" : "Maximizar"}
-          aria-label={isMaximized ? "Minimizar" : "Maximizar"}
-        >
-          {isMaximized ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-          <span className="hidden 2xl:inline">{isMaximized ? "Minimizar" : "Maximizar"}</span>
-        </Button>
+        <CrmMaximizeButton isMaximized={isMaximized} onClick={toggleMaximize} />
       </KanbanToolbarSlot>
 
 

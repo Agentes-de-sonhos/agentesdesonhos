@@ -1,5 +1,6 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Users, Kanban, Briefcase, LayoutDashboard } from "lucide-react";
@@ -20,17 +21,17 @@ import { useAdminNav, type CrmTab } from "@/lib/agencyAdminNav";
 
 /** Botões coloridos no padrão da Gestão Financeira (reaproveita os tokens --fin-*). */
 const CRM_TABS = [
-  { key: "clientes", label: "Clientes", icon: Users, perm: "clients.view", color: "--fin-vendas" },
-  { key: "funil", label: "Oportunidades", icon: Kanban, perm: "opportunities.view", color: "--fin-notas" },
-  { key: "operacoes", label: "Operações", icon: Briefcase, perm: "operations.view", color: "--fin-entradas" },
-  { key: "dashboard", label: "Visão Geral", icon: LayoutDashboard, perm: "dashboard.view", color: "--fin-dashboard" },
+  { key: "clientes", label: "Clientes", icon: Users, perm: "clients.view", color: "[--crm-tab-color:var(--fin-vendas)]" },
+  { key: "funil", label: "Oportunidades", icon: Kanban, perm: "opportunities.view", color: "[--crm-tab-color:var(--fin-notas)]" },
+  { key: "operacoes", label: "Operações", icon: Briefcase, perm: "operations.view", color: "[--crm-tab-color:var(--fin-entradas)]" },
+  { key: "dashboard", label: "Visão Geral", icon: LayoutDashboard, perm: "dashboard.view", color: "[--crm-tab-color:var(--fin-dashboard)]" },
 ] as const;
 
 /** Título e subtítulo identificam a área ativa. */
 const HEADER: Record<string, { title: string; subtitle: string; icon: typeof Users }> = {
   clientes: { title: "Gestão de Clientes", subtitle: "Base de contatos, histórico e cadastro de viajantes.", icon: Users },
-  funil: { title: "Oportunidades", subtitle: "Negociações, orçamentos e fechamento de viagens.", icon: Kanban },
-  operacoes: { title: "Operações", subtitle: "Reservas, emissões, embarques e pós-viagem.", icon: Briefcase },
+  funil: { title: "Gestão de Oportunidades", subtitle: "Negociações, orçamentos e fechamento de viagens.", icon: Kanban },
+  operacoes: { title: "Gestão de Operações", subtitle: "Reservas, emissões, embarques e pós-viagem.", icon: Briefcase },
   dashboard: { title: "Visão Geral", subtitle: "Resumo do desempenho: atendimento, conversão e metas.", icon: LayoutDashboard },
 };
 
@@ -119,57 +120,57 @@ function KanbanTabsSurface({
         className={cn("flex w-full min-h-0 flex-1 flex-col")}
       >
 
-        {/* Título à esquerda; abas e ações da aba ativa no canto superior direito */}
-        <div className="mb-2 flex flex-wrap items-start justify-between gap-3">
-          <div className="shrink-0 flex-1 basis-auto">
+        {/* Cabeçalho único; ações da aba ativa em uma linha independente abaixo. */}
+        <div className="mb-2 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="min-w-0">
             <PageHeader
               pageKey="gestao-clientes"
               title={HEADER[currentTab]?.title ?? HEADER.clientes.title}
               subtitle={HEADER[currentTab]?.subtitle ?? HEADER.clientes.subtitle}
               icon={HEADER[currentTab]?.icon ?? Users}
+              className="[&>div:first-child>div:first-child]:w-full [&>div:first-child>div:first-child]:shrink [&_h1]:flex-nowrap [&_h1]:items-start [&_h1]:text-2xl [&_h1]:leading-8 [&_h1>span]:min-w-0 [&_h1>span]:break-words [&_h1+p]:text-sm"
             />
           </div>
-        <div className="-mx-1 flex flex-nowrap items-center justify-end gap-2 px-1 md:mx-0">
+        <div className="flex items-start justify-end">
           <TooltipProvider delayDuration={80}>
           <div role="tablist" aria-label="Seções do CRM" className="flex shrink-0 flex-nowrap items-center gap-2">
             {CRM_TABS.filter(t => can(t.perm)).map(t => {
               const Icon = t.icon;
               const active = currentTab === t.key;
-              const v = `var(${t.color})`;
               return (
                 <Tooltip key={t.key}>
                   <TooltipTrigger asChild>
-                    <button
+                    <Button
                       type="button"
                       role="tab"
                       value={t.key}
                       aria-selected={active}
                       aria-label={t.label}
                       onClick={() => onTabChange(t.key)}
-                      className="flex h-16 min-w-16 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl px-4 text-base font-semibold transition-all hover:-translate-y-0.5 hover:shadow-md 2xl:px-4"
-                      style={active
-                        ? { backgroundColor: `hsl(${v})`, color: "hsl(var(--primary-foreground))", boxShadow: `0 6px 16px -6px hsl(${v} / 0.6)` }
-                        : { backgroundColor: `hsl(${v} / 0.1)`, color: `hsl(${v})` }}
+                      variant="ghost"
+                      size="icon"
+                      className={cn("h-14 w-14 shrink-0 rounded-lg [&_svg]:size-7", t.color,
+                        active ? "bg-[hsl(var(--crm-tab-color))] text-primary-foreground shadow-sm hover:bg-[hsl(var(--crm-tab-color)/0.9)] hover:text-primary-foreground"
+                          : "bg-[hsl(var(--crm-tab-color)/0.1)] text-[hsl(var(--crm-tab-color))] hover:bg-[hsl(var(--crm-tab-color)/0.2)] hover:text-[hsl(var(--crm-tab-color))]")}
                     >
-                      <Icon className="h-8 w-8 shrink-0 2xl:h-7 2xl:w-7" />
-                      <span className="hidden 2xl:inline">{t.label}</span>
-                    </button>
+                      <Icon />
+                    </Button>
                   </TooltipTrigger>
-                  <TooltipContent side="bottom" className="font-medium 2xl:hidden">{t.label}</TooltipContent>
+                  <TooltipContent side="bottom" className="font-medium">{t.label}</TooltipContent>
                 </Tooltip>
               );
             })}
           </div>
           </TooltipProvider>
+        </div>
+        </div>
 
-          {/* Ações da aba ativa (busca, + Nova, Maximizar, Importar) */}
+          {/* Ações alinhadas ao início do conteúdo, sem depender do título. */}
           <div
             ref={setToolbarEl}
             data-testid="crm-toolbar-slot"
-            className="flex min-w-0 flex-nowrap items-center justify-end gap-1.5"
+            className="flex w-full min-w-0 items-center empty:hidden"
           />
-        </div>
-        </div>
 
 
 

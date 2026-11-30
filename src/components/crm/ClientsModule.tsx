@@ -21,8 +21,6 @@ import {
   Cake,
   Upload,
   Loader2,
-  Maximize2,
-  Minimize2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -91,7 +89,7 @@ import { ClientAreaAccessSection } from "@/components/crm/ClientAreaAccessSectio
 import { ClientDocumentsPanel } from "@/components/crm/TravelersSection";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { KanbanToolbarSlot } from "@/components/crm/kanban/KanbanToolbarSlot";
-import { useKanbanMaximize } from "@/components/crm/kanban/KanbanMaximizeContext";
+import { CrmSearchField, crmCreateButtonClass } from "./CrmToolbarControls";
 
 function ClientStatusBadge({ status }: { status: ClientStatus }) {
   const label = CLIENT_STATUS_LABELS[status] || "Lead";
@@ -176,7 +174,6 @@ export function ClientsModule() {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [statusFilter] = useState<string>("all");
-  const { isMaximized, toggle: toggleMaximize } = useKanbanMaximize();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(CLIENTS_DEFAULT_PAGE_SIZE);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -440,33 +437,15 @@ export function ClientsModule() {
     );
   }
 
-  const [searchOpen, setSearchOpen] = useState(false);
   return (
     <TooltipProvider delayDuration={200}>
       <div className="space-y-4">
         <KanbanToolbarSlot>
-          {searchOpen || search ? (
-            <div className="relative w-[150px] shrink-0 lg:w-[190px]">
-              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                autoFocus
-                placeholder="Buscar"
-                aria-label="Buscar clientes"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                onBlur={() => { if (!search) setSearchOpen(false); }}
-                className="h-10 pl-8 text-sm md:h-8 md:text-xs"
-              />
-            </div>
-          ) : (
-            <Button variant="outline" size="sm" className="h-10 min-h-11 shrink-0 px-2.5 md:h-8 md:min-h-0" onClick={() => setSearchOpen(true)} title="Buscar" aria-label="Buscar clientes">
-              <Search className="h-3.5 w-3.5" />
-            </Button>
-          )}
+          <CrmSearchField value={search} onChange={setSearch} label="Buscar clientes" placeholder="Buscar clientes" />
           {canCreate && (
             <Button
               size="sm"
-              className="h-10 min-h-11 shrink-0 gap-1 px-3 text-sm md:h-8 md:min-h-0 md:px-2.5 md:text-xs"
+              className={crmCreateButtonClass}
               onClick={() =>
                 contactView === "empresas"
                   ? setCompanyCreateRequested(true)
@@ -480,21 +459,11 @@ export function ClientsModule() {
             </Button>
           )}
 
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-10 min-h-11 shrink-0 gap-1.5 px-3 text-sm md:h-8 md:min-h-0 md:px-2.5 md:text-xs"
-            onClick={toggleMaximize}
-            title={isMaximized ? "Minimizar" : "Maximizar"}
-          >
-            {isMaximized ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-            {isMaximized ? "Minimizar" : "Maximizar"}
-          </Button>
           {canCreate && (
             <Button
               variant="outline"
               size="sm"
-              className="ml-auto h-10 min-h-11 shrink-0 gap-1.5 px-3 text-sm md:h-8 md:min-h-0 md:px-2.5 md:text-xs"
+              className={crmCreateButtonClass}
               onClick={() => setIsImportOpen(true)}
               title="Importar contatos"
               aria-label="Importar contatos"
