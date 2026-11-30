@@ -55,7 +55,7 @@ describe("Shopping Viagens official site", () => {
 
   it("replaces the removed building block with an Orlando section without modifying the briefing preview", () => {
     const profile = resolveSiteProfile("shoppingviagens.com.br");
-    expect(profile.sections).toEqual({ ...SHOPPING_PREVIEW_PROFILE.sections, modules: { enabled: false }, orlando: { enabled: true, order: 2.5 } });
+    expect(profile.sections).toEqual({ ...SHOPPING_PREVIEW_PROFILE.sections, modules: { enabled: false }, orlando: { enabled: true, order: 2.5 }, newsletter: { enabled: true, order: 100 } });
     expect(profile.nav?.map(item => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Sobre"]);
     expect(siteNavLinks("www.shoppingviagens.com.br").map(item => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Sobre"]);
     expect(siteNavLinks("www.shoppingviagens.com.br")[2].children?.find(item => item.label === "Cruzeiros 26/27")?.to).toBe("/#autoridade");

@@ -98,7 +98,7 @@ describe("modal e CTA", () => {
   it("CTA editorial usa secundária dinâmica e o quadro usa a primária", () => {
     expect(home).toContain('copy.surface === "navy" ? "bg-[hsl(var(--wl-navy))]" : "bg-[var(--brand-primary)]"');
     expect(home).toContain("Quero receber inspirações");
-    expect(home).toContain("groupUrl={bagagemOfficial ? undefined : info.whatsapp_group_url ||");
+    expect(home).toContain("groupUrl={bagagemOfficial || innovatiOfficial || shoppingHero ? undefined : info.whatsapp_group_url ||");
   });
 
   it("modal é acessível (labels e alertas)", () => {

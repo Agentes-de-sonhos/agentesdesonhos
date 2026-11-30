@@ -43,6 +43,26 @@ export function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
+export type InspirationChannel = "email" | "whatsapp";
+
+/** Signup opt-in: require only the contact details for the chosen channel. */
+export function validateInspirationSignup(form: InspirationLeadForm, channel: InspirationChannel) {
+  const errors = validateInspirationLead(form);
+  if (channel === "email") delete errors.phone;
+  else delete errors.email;
+  return errors;
+}
+
+export function buildInspirationSignupPayload(form: InspirationLeadForm, channel: InspirationChannel) {
+  return {
+    ...buildInspirationPayload({ ...form, phone: channel === "whatsapp" ? form.phone : "", email: channel === "email" ? form.email : "" }),
+    service_label: "Site — Cadastro para novidades",
+    preferred_channel: channel,
+    summary: "Cadastro para receber novidades e ofertas de viagem.",
+    notes: "Cadastro para receber novidades e ofertas de viagem.",
+  };
+}
+
 /** Os três campos são obrigatórios. Mensagens prontas para exibição. */
 export function validateInspirationLead(form: InspirationLeadForm): Partial<Record<keyof InspirationLeadForm, string>> {
   const errors: Partial<Record<keyof InspirationLeadForm, string>> = {};

@@ -13,9 +13,12 @@ import { Label } from "@/components/ui/label";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import {
   buildInspirationPayload,
+  buildInspirationSignupPayload,
   maskBrazilianPhone,
   safeWhatsappGroupUrl,
   validateInspirationLead,
+  validateInspirationSignup,
+  type InspirationChannel,
   type InspirationLeadForm,
 } from "@/lib/agencyInspirationLead";
 import { isSiteLabDemoHost } from "@/lib/sitelabModels";
@@ -39,6 +42,7 @@ export function AgencyInspirationDialog({
   description,
   submitLabel,
   notice,
+  chooseChannel = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -51,15 +55,18 @@ export function AgencyInspirationDialog({
   description?: string;
   submitLabel?: string;
   notice?: string;
+  chooseChannel?: boolean;
 }) {
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
   const [form, setForm] = useState<InspirationLeadForm>({ first_name: "", phone: "", email: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof InspirationLeadForm, string>>>({});
+  const [channel, setChannel] = useState<InspirationChannel>("email");
+  const [consented, setConsented] = useState(false);
   const [done, setDone] = useState(false);
   const [confirmedGroup, setConfirmedGroup] = useState<string | null>(null);
   const [groupError, setGroupError] = useState(false);
   const submittingRef = useRef(false);
-  const safeUrl = safeWhatsappGroupUrl(groupUrl);
+  const safeUrl = chooseChannel ? null : safeWhatsappGroupUrl(groupUrl);
   // Site Lab: tenant sintético, sem endpoint real, sem dados e sem redirecionamento.
   const isDemo = isSiteLabDemoHost(hostname);
 
@@ -68,6 +75,8 @@ export function AgencyInspirationDialog({
     setForm({ first_name: "", phone: "", email: "" });
     setErrors({});
     setDone(false);
+    setChannel("email");
+    setConsented(false);
     setConfirmedGroup(null);
     setGroupError(false);
     submittingRef.current = false;
@@ -78,7 +87,8 @@ export function AgencyInspirationDialog({
     async (event: React.FormEvent) => {
       event.preventDefault();
       if (submittingRef.current) return; // duplo envio bloqueado
-      const found = validateInspirationLead(form);
+      if (chooseChannel && !consented) return;
+      const found = chooseChannel ? validateInspirationSignup(form, channel) : validateInspirationLead(form);
       setErrors(found);
       if (Object.keys(found).length) return;
 
@@ -89,7 +99,7 @@ export function AgencyInspirationDialog({
         submittingRef.current = false;
         return;
       }
-      const payload = buildInspirationPayload(form);
+      const payload = chooseChannel ? buildInspirationSignupPayload(form, channel) : buildInspirationPayload(form);
       const result = requireCrmGroupAccess || requireInnovatiCrmGroupAccess
         ? await submit(
             { ...payload, service_label: "Grupo de oportunidades no WhatsApp" },
@@ -119,7 +129,7 @@ export function AgencyInspirationDialog({
       setDone(true);
       submittingRef.current = false;
     },
-    [form, isDemo, requireCrmGroupAccess, requireInnovatiCrmGroupAccess, safeUrl, submit],
+    [channel, chooseChannel, consented, form, isDemo, requireCrmGroupAccess, requireInnovatiCrmGroupAccess, safeUrl, submit],
   );
 
   const submitting = state === "submitting";
@@ -148,7 +158,7 @@ export function AgencyInspirationDialog({
               aria-hidden="true"
             />
             <p className="mt-3 text-base font-semibold text-[var(--brand-primary)]">
-              {confirmedGroup ? "Dados confirmados. Você já pode abrir o grupo." : "Pronto! Você receberá nossas próximas inspirações."}
+              {confirmedGroup ? "Dados confirmados. Você já pode abrir o grupo." : chooseChannel ? "Cadastro confirmado. Você receberá as novidades pelo canal que escolheu." : "Pronto! Você receberá nossas próximas inspirações."}
             </p>
             {confirmedGroup ? (
               <Button asChild className={requireCrmGroupAccess ? "bagagem-group-button mt-5" : "mt-5"}>
@@ -177,7 +187,22 @@ export function AgencyInspirationDialog({
               )}
             </div>
 
-            <div className="space-y-1.5">
+            {chooseChannel && (
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium">Como você prefere receber?</legend>
+                <div className="flex flex-wrap gap-4">
+                  {(["email", "whatsapp"] as const).map((choice) => (
+                    <label key={choice} className="inline-flex min-h-9 items-center gap-2 text-sm">
+                      <input type="radio" name="inspiration-channel" checked={channel === choice}
+                        onChange={() => { setChannel(choice); setErrors({}); }}
+                        className="accent-[var(--brand-primary)]" />
+                      {choice === "email" ? "E-mail" : "WhatsApp"}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            {(!chooseChannel || channel === "whatsapp") && <div className="space-y-1.5">
               <Label htmlFor="inspiration-phone">WhatsApp</Label>
               <Input
                 id="inspiration-phone"
@@ -194,9 +219,9 @@ export function AgencyInspirationDialog({
                   {errors.phone}
                 </p>
               )}
-            </div>
+            </div>}
 
-            <div className="space-y-1.5">
+            {(!chooseChannel || channel === "email") && <div className="space-y-1.5">
               <Label htmlFor="inspiration-email">E-mail</Label>
               <Input
                 id="inspiration-email"
@@ -213,8 +238,15 @@ export function AgencyInspirationDialog({
                   {errors.email}
                 </p>
               )}
-            </div>
+            </div>}
 
+            {chooseChannel && (
+              <label className="flex items-start gap-2 text-sm leading-5 text-muted-foreground">
+                <input type="checkbox" className="mt-1 accent-[var(--brand-primary)]" checked={consented}
+                  onChange={(event) => setConsented(event.target.checked)} />
+                Quero receber novidades e ofertas pelo canal escolhido.
+              </label>
+            )}
             {groupError && (
               <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
                 Não foi possível confirmar o acesso ao grupo agora. Tente novamente em instantes.
@@ -229,8 +261,8 @@ export function AgencyInspirationDialog({
             <Button
               type="submit"
               size="lg"
-              disabled={submitting}
-              className={requireCrmGroupAccess ? "bagagem-group-button w-full" : "w-full bg-[var(--brand-secondary)] text-[var(--brand-on-secondary)] hover:bg-[var(--brand-secondary-hover)]"}
+              disabled={submitting || (chooseChannel && !consented)}
+              className={requireCrmGroupAccess ? "bagagem-group-button w-full" : chooseChannel ? "w-full bg-[var(--brand-primary)] text-white hover:brightness-90" : "w-full bg-[var(--brand-secondary)] text-[var(--brand-on-secondary)] hover:bg-[var(--brand-secondary-hover)]"}
             >
               {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
               {submitLabel ?? "Confirmar"}

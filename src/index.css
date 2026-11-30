@@ -2875,3 +2875,22 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-shopping-official main:is([data-shopping-universal], [data-shopping-disney]) :is(.wl-universal-plan, .wl-disney-quote, [data-testid="disney-submit"]):is(:hover, :focus-visible):not(:disabled) {
   background-color: color-mix(in srgb, var(--shopping-brand-red) 90%, black);
 }
+
+.wl-shopping-official #novidades .wl-shopping-newsletter {
+  background: #fff !important;
+  border: 1px solid #eadadd;
+}
+.wl-shopping-official #novidades .wl-shopping-newsletter :is(h2, p:not(.wl-kicker)) {
+  color: hsl(var(--wl-ink));
+}
+.wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta {
+  background: var(--shopping-brand-red);
+  border-color: var(--shopping-brand-red);
+}
+.wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta,
+.wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta svg {
+  color: #fff;
+}
+.wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--shopping-brand-red) 90%, black);
+}

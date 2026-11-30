@@ -1,6 +1,6 @@
 import { HelmetProvider } from "react-helmet-async";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { BAGAGEM_NA_MAO_PREVIEW_INFO } from "@/lib/adsBriefingPreview";
@@ -328,4 +328,35 @@ it("personaliza a Disney da Shopping e retira o rodapé de revisão do modelo co
   rerender(renderFor("www.curtiviagens.com.br"));
   expect(container.querySelector("main[data-shopping-disney]")).toBeNull();
   expect(within(container.querySelector("main")!).queryByText(/Conteúdo revisado em fontes oficiais/)).toBeNull();
+});
+
+it.each(["E-mail", "WhatsApp"] as const)("cadastra novidades da Shopping por %s, com consentimento e sem grupo", async (channel) => {
+  const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.shoppingviagens.com.br", agency_name: "Shopping Viagens", phone: "11947148466", whatsapp_group_url: "https://chat.whatsapp.com/OtherAgency" };
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  submitRequest.mockClear();
+  submitRequest.mockResolvedValueOnce({ success: true });
+  const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
+  const newsletter = container.querySelector("#novidades")!;
+  const instagram = within(container.querySelector("main")!).getByRole("link", { name: "Instagram da agência" });
+  expect(instagram).toHaveAttribute("href", "https://www.instagram.com/shoppingviagens/");
+  expect(newsletter.compareDocumentPosition(instagram) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  fireEvent.click(within(newsletter).getByRole("button", { name: "Quero receber novidades" }));
+  const dialog = within(screen.getByRole("dialog", { name: "Receba as novidades" }));
+  const button = dialog.getByRole("button", { name: "Cadastrar" });
+  expect(button).toBeDisabled();
+  fireEvent.click(dialog.getByRole("radio", { name: channel }));
+  fireEvent.change(dialog.getByLabelText("Primeiro nome"), { target: { value: "Ana" } });
+  const byEmail = channel === "E-mail";
+  expect(dialog.queryByRole("textbox", { name: byEmail ? "WhatsApp" : "E-mail" })).toBeNull();
+  fireEvent.change(dialog.getByRole("textbox", { name: channel }), { target: { value: byEmail ? "ana@example.com" : "11999999999" } });
+  fireEvent.click(dialog.getByRole("checkbox"));
+  fireEvent.click(button);
+  await waitFor(() => expect(dialog.getByRole("status")).toHaveTextContent("Cadastro confirmado"));
+  expect(submitRequest).toHaveBeenCalledWith(expect.objectContaining({
+    service_key: "inspiracoes", lead_name: "Ana", consent: true,
+    lead_email: byEmail ? "ana@example.com" : "",
+    lead_phone: byEmail ? "" : "11999999999",
+    preferred_channel: byEmail ? "email" : "whatsapp",
+  }));
+  expect(dialog.queryByRole("link", { name: /grupo/ })).toBeNull();
 });

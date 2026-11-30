@@ -1634,6 +1634,13 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
       ...SHOPPING_PREVIEW_PROFILE.sections,
       modules: { enabled: false },
       orlando: { enabled: true, order: 2.5 },
+      newsletter: { enabled: true, order: 100 },
+    },
+    inspirationDialog: {
+      title: "Receba as novidades",
+      subtitle: "Escolha e-mail ou WhatsApp para receber novidades e ofertas da Shopping Viagens.",
+      submitLabel: "Cadastrar",
+      notice: "Você pode pedir à agência para parar de receber as mensagens a qualquer momento.",
     },
     footer: {
       ...SHOPPING_PREVIEW_PROFILE.footer,
@@ -1657,6 +1664,12 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     ],
     copy: {
       ...SHOPPING_PREVIEW_PROFILE.copy,
+      newsletter: {
+        kicker: "Novidades da Shopping Viagens",
+        title: "Receba as novidades",
+        subtitle: "Cadastre-se para receber, de tempos em tempos, novidades e ofertas de viagem pelo canal que você preferir.",
+        cta: "Quero receber novidades",
+      },
       destinations: { ...SHOPPING_PREVIEW_PROFILE.copy?.destinations, kicker: "DESTAQUES" },
     },
     nav: [
