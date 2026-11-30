@@ -15,17 +15,17 @@ const HUMAN_MESSAGES: Array<{ code: string; message: string }> = [
   {
     code: "MULTIPLE_ACTIVE_TRAVEL_FILES",
     message:
-      "Esta oportunidade tem mais de um processo de reserva em andamento. Deixe apenas um ativo na Central de Reservas antes de confirmar a venda.",
+      "Esta oportunidade tem mais de um processo de reserva em andamento. Deixe apenas um ativo na Central de Solicitações antes de confirmar a venda.",
   },
   {
     code: "WORKFLOW_LINK_CONFLICT",
     message:
-      "Este processo já está ligado a outra operação ou venda. Revise os vínculos na Central de Reservas antes de confirmar.",
+      "Este processo já está ligado a outra operação ou venda. Revise os vínculos na Central de Solicitações antes de confirmar.",
   },
   {
     code: "LEGACY_AMBIGUOUS_LINK",
     message:
-      "Encontramos registros antigos parecidos para esta venda. Revise-os na Central de Reservas para sabermos qual deve ser usado.",
+      "Encontramos registros antigos parecidos para esta venda. Revise-os na Central de Solicitações para sabermos qual deve ser usado.",
   },
   {
     code: "SERVICES_PENDING",
@@ -49,7 +49,7 @@ const HUMAN_MESSAGES: Array<{ code: string; message: string }> = [
 ];
 
 const FALLBACK_MESSAGE =
-  "Não foi possível confirmar a venda agora. Revise o processo na Central de Reservas e tente novamente.";
+  "Não foi possível confirmar a venda agora. Revise o processo na Central de Solicitações e tente novamente.";
 
 /** Código interno encontrado na mensagem (apenas para telemetria). */
 export function extractWorkflowCode(raw: unknown): string | null {

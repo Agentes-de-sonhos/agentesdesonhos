@@ -373,7 +373,7 @@ export function KanbanBoard() {
       );
       if (resolution.kind === "multiple") {
         toast.error(
-          "Esta oportunidade tem mais de um processo de reserva ativo. Revise os processos na Central de Reservas e mantenha apenas um ativo.",
+          "Esta oportunidade tem mais de um processo de reserva ativo. Revise os processos na Central de Solicitações e mantenha apenas um ativo.",
           {
             action: {
               label: "Abrir processo",

@@ -85,8 +85,8 @@ export const PERMISSION_GROUPS: PermissionGroup[] = [
     ['operations.delete', 'Excluir operações', true],
     ['operations.assign', 'Definir responsável'],
   ]),
-  g('reservations', 'Central de Reservas', 'Processos de reserva (files) entre solicitação, reconfirmação, venda e operação.', [
-    ['reservations.view', 'Visualizar a Central de Reservas'],
+  g('reservations', 'Central de Solicitações', 'Processos de reserva (files) entre solicitação, reconfirmação, venda e operação.', [
+    ['reservations.view', 'Visualizar a Central de Solicitações'],
     ['reservations.manage', 'Alterar etapas, dados operacionais e notas'],
     ['reservations.assign', 'Definir responsáveis comercial e de operação'],
     ['reservations.financial.manage', 'Alterar valores financeiros da reserva', true],

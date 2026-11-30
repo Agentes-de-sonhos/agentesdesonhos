@@ -254,7 +254,7 @@ export function describeFileEvent(
       return `${payload.service_name || "Serviço"}: valores atualizados`;
     // Histórico das reservas cadastradas na Central (origem manual).
     case "file_created_manual":
-      return "Reserva cadastrada na Central de Reservas";
+      return "Reserva cadastrada na Central de Solicitações";
     case "file_data_changed":
       return "Dados da reserva atualizados";
     case "file_service_added":

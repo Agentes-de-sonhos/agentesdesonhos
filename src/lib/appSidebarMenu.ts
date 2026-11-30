@@ -79,7 +79,7 @@ export const APP_MANAGEMENT_ITEMS: AppSidebarItem[] = [
   { key: "gestao_clientes", title: "Clientes", url: "/gestao-clientes/clientes", icon: Users, requiredFeature: "crm_basic", requiredPermission: "clients.view" },
   { key: "oportunidades", title: "Oportunidades", url: "/gestao-clientes/funil", icon: ShoppingCart, requiredFeature: "crm_basic", requiredPermission: "opportunities.view" },
   { key: "operacoes", title: "Operações", url: "/gestao-clientes/operacoes", icon: FolderOpen, requiredFeature: "crm_basic", requiredPermission: "operations.view" },
-  { key: "reservas", title: "Reservas", url: "/reservas", icon: ClipboardList, requiredFeature: "crm_basic", requiredPermission: "reservations.view" },
+  { key: "reservas", title: "Central de Solicitações", url: "/reservas", icon: ClipboardList, requiredFeature: "crm_basic", requiredPermission: "reservations.view" },
   { key: "financeiro", title: "Financeiro", url: "/financeiro?tab=dashboard", icon: Wallet, requiredFeature: "financial", requiredPermission: "financial.access", activePrefix: "/financeiro" },
 ];
 

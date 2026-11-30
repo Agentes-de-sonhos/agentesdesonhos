@@ -38,7 +38,7 @@ describe("menu lateral Agentes de Sonhos", () => {
       "Clientes",
       "Oportunidades",
       "Operações",
-      "Reservas",
+      "Central de Solicitações",
       "Financeiro",
     ]);
     expect(APP_OTHER_ITEMS).toEqual([]);

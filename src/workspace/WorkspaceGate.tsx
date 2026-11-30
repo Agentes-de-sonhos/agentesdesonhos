@@ -13,6 +13,7 @@ import { WorkspaceProvider } from "./WorkspaceProvider";
 import { WorkspaceShell } from "./WorkspaceShell";
 import { buildPlatformPinnedGuard } from "./pinnedRestoreGuard";
 import { LoadingScreen } from "@/components/auth/LoadingScreen";
+import { titleForPath } from "./routeTitle";
 
 interface Props {
   children: ReactNode;
@@ -120,6 +121,7 @@ export function resolveHomePath({
 
 function deriveInitialTitle(pathname: string): string {
   const normalized = pathname.replace(/\/$/, "");
+  if (normalized === "/reservas") return titleForPath(normalized);
   if (normalized === "" || normalized === "/dashboard") return "Inicial";
   const last = normalized.split("/").filter(Boolean).pop();
   if (!last) return "Inicial";

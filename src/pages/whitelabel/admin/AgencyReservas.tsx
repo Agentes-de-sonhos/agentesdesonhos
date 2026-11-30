@@ -17,7 +17,7 @@ export default function AgencyReservas() {
           <Ticket className="h-5 w-5 text-primary" />
         </div>
         <div className="min-w-0">
-          <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">Reservas</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">Central de Solicitações</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">
             Acompanhe as solicitações de reserva recebidas dos seus clientes.
           </p>

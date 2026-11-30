@@ -187,7 +187,7 @@ const clientesSection: MenuSection = {
 // Central de Reservas: entra depois da Gestão de Clientes e antes do
 // Financeiro, com a mesma lista compartilhada do painel da agência.
 const reservasSection: MenuSection = {
-  title: "CENTRAL DE RESERVAS",
+  title: "CENTRAL DE SOLICITAÇÕES",
   key: "section_reservas",
   icon: ClipboardList,
   hoverColor: "hover:bg-indigo-600 hover:text-white",
@@ -199,7 +199,7 @@ const reservasSection: MenuSection = {
   items: [
     {
       key: "central_reservas",
-      title: "Reservas",
+      title: "Central de Solicitações",
       url: "/reservas",
       icon: ClipboardList,
       requiredFeature: "crm_basic",

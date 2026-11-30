@@ -32,12 +32,14 @@ import {
   Calendar,
   Star,
   Plus,
+  Images,
 } from "lucide-react";
 import { Ticket, Tag } from "lucide-react";
-import { ReservasTab } from "@/components/reservas/ReservasTab";
+import BibliotecaImagens from "@/pages/BibliotecaImagens";
+import { usePermissions } from "@/hooks/usePermissions";
 import { OffersTab } from "@/components/offers/OffersTab";
 import { useOffersEnabled } from "@/hooks/useOffers";
-import { useTravelFilesSummary, useQuoteFileNumbers } from "@/hooks/useTravelFiles";
+import { useQuoteFileNumbers } from "@/hooks/useTravelFiles";
 import { useBookingRequestCapability } from "@/hooks/useBookingRequestCapability";
 import { ClientAvatar, getPersonInitials } from "@/components/shared/ClientAvatar";
 import {
@@ -247,7 +249,8 @@ export default function MeusProjetos() {
    * No painel white label a página mostra apenas Orçamentos, Roteiros,
    * Carteiras e Modelos. Na plataforma tradicional nada muda.
    */
-  const isAgencyAdmin = nav.isAgencyAdmin;
+  const { can } = usePermissions();
+  const canUseImageLibrary = can("quotes.view") || can("wallet.view");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortOrder, setSortOrder] = useState<SortOrder>("recent");
@@ -276,12 +279,11 @@ export default function MeusProjetos() {
     const tabs: string[] = [];
     if (!isStartPlan) tabs.push("orcamentos");
     if (!isStartPlan) tabs.push("carteiras");
-    tabs.push("roteiros", "modelos");
-    if (!isAgencyAdmin && canUseBookingRequests) tabs.push("reservas");
+    tabs.push("roteiros", "outros", "modelos");
     if (!isStartPlan) tabs.push("bloco-notas");
     if (!isStartPlan && offersEnabled) tabs.push("offers");
     return tabs;
-  }, [isStartPlan, isAgencyAdmin, canUseBookingRequests, offersEnabled]);
+  }, [isStartPlan, offersEnabled]);
 
   const defaultTab = isStartPlan ? "roteiros" : "orcamentos";
   const requestedTab = searchParams.get("tab");
@@ -308,18 +310,19 @@ export default function MeusProjetos() {
    * Textos Prontos). Links antigos com ?tab=bloco-notas continuam abrindo
    * direto em Textos Prontos, sem alterar rota, dados ou tabela.
    */
-  const isModelosTab = activeTab === "modelos" || activeTab === "bloco-notas";
-  const tabsValue = isModelosTab ? "modelos" : activeTab;
+  const isModelosTab = activeTab === "outros" || activeTab === "modelos" || activeTab === "bloco-notas";
+  const tabsValue = isModelosTab ? "outros" : activeTab;
   const isProjectTab =
     activeTab === "orcamentos" || activeTab === "carteiras" || activeTab === "roteiros";
   /** Textos Prontos segue apenas a limitação de plano/assinatura do Bloco de Notas. */
   const canUseTextosProntos = !isStartPlan;
-  const [modelosSub, setModelosSub] = useState<"roteiros" | "textos">(
+  const [modelosSub, setModelosSub] = useState<"roteiros" | "textos" | "imagens">(
     activeTab === "bloco-notas" && canUseTextosProntos ? "textos" : "roteiros"
   );
 
-  const { counts: travelFileCounts, unreadCount: filesUnread } =
-    useTravelFilesSummary(canUseBookingRequests);
+  useEffect(() => {
+    if (activeTab === "bloco-notas" && canUseTextosProntos) setModelosSub("textos");
+  }, [activeTab, canUseTextosProntos]);
   const { quoteFiles } = useQuoteFileNumbers(canUseBookingRequests);
 
   const normalized = useMemo(
@@ -419,8 +422,6 @@ export default function MeusProjetos() {
         return normalized.itineraries.length;
       case "modelos":
         return templates.length;
-      case "reservas":
-        return travelFileCounts.all;
       case "bloco-notas":
         return notes.length;
       default:
@@ -623,7 +624,7 @@ export default function MeusProjetos() {
                     className="relative h-auto rounded-none border-0 bg-transparent px-1 pb-3 pt-2 text-sm font-medium text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:after:opacity-100"
                   >
                     <Wallet className="h-4 w-4" />
-                    <span className="hidden sm:inline">Carteiras</span>
+                    <span className="hidden sm:inline">Carteiras digitais</span>
                     <Badge variant="secondary" className="text-[10px] px-1.5 py-0 ml-1">
                       {getTabCount("carteiras")}
                     </Badge>
@@ -640,11 +641,11 @@ export default function MeusProjetos() {
                   </Badge>
                 </TabsTrigger>
                 <TabsTrigger
-                  value="modelos"
+                  value="outros"
                   className="relative h-auto rounded-none border-0 bg-transparent px-1 pb-3 pt-2 text-sm font-medium text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:after:opacity-100"
                 >
                   <Star className="h-4 w-4" />
-                  <span className={cn(isStartPlan ? "inline" : "hidden sm:inline")}>Modelos</span>
+                  <span className={cn(isStartPlan ? "inline" : "hidden sm:inline")}>Outros</span>
                   <Badge variant="secondary" className="text-[10px] px-1.5 py-0 ml-1">
                     {getTabCount("modelos")}
                   </Badge>
@@ -656,21 +657,6 @@ export default function MeusProjetos() {
                   >
                     <Tag className="h-4 w-4" />
                     <span className="hidden sm:inline">Ofertas</span>
-                  </TabsTrigger>
-                )}
-                {!isAgencyAdmin && canUseBookingRequests && (
-                  <TabsTrigger
-                    value="reservas"
-                    className="relative h-auto rounded-none border-0 bg-transparent px-1 pb-3 pt-2 text-sm font-medium text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:after:opacity-100"
-                  >
-                    <Ticket className="h-4 w-4" />
-                    <span className="hidden sm:inline">Reservas</span>
-                    <Badge
-                      variant={filesUnread > 0 ? "default" : "secondary"}
-                      className="text-[10px] px-1.5 py-0 ml-1"
-                    >
-                      {filesUnread > 0 ? filesUnread : getTabCount("reservas")}
-                    </Badge>
                   </TabsTrigger>
                 )}
               </TabsList>
@@ -845,22 +831,24 @@ export default function MeusProjetos() {
                 {renderList()}
               </Card>
             </TabsContent>
-            <TabsContent value="modelos" className="mt-5 space-y-5">
+            <TabsContent value="outros" className="mt-5 space-y-5">
               <div>
-                <h2 className="font-display text-xl font-semibold text-foreground">Modelos</h2>
+                <h2 className="font-display text-xl font-semibold text-foreground">Outros</h2>
                 <p className="text-sm text-muted-foreground mt-0.5">
-                  Organize e reutilize roteiros e textos para criar seus projetos com mais agilidade.
+                  Modelos de roteiro, textos prontos e imagens da sua agência.
                 </p>
               </div>
               <Tabs
                 value={modelosSub}
-                onValueChange={(v) => setModelosSub(v as "roteiros" | "textos")}
+                onValueChange={(v) => {
+                  if (v === "roteiros" || (v === "textos" && canUseTextosProntos) || (v === "imagens" && canUseImageLibrary)) setModelosSub(v);
+                }}
               >
                 <div className="border-b border-border/60">
                   <TabsList className="h-auto w-full sm:w-auto bg-transparent p-0 gap-4 sm:gap-6 rounded-none justify-start overflow-x-auto overflow-y-hidden [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     <TabsTrigger value="roteiros" className="relative h-auto rounded-none border-0 bg-transparent px-1 pb-3 pt-2 text-sm font-medium text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:after:opacity-100">
                       <Route className="h-4 w-4" />
-                      Roteiros
+                      Modelos de Roteiro
                       <Badge variant="secondary" className="text-[10px] px-1.5 py-0 ml-1">
                         {getTabCount("modelos")}
                       </Badge>
@@ -874,6 +862,12 @@ export default function MeusProjetos() {
                         </Badge>
                       </TabsTrigger>
                     )}
+                    {canUseImageLibrary && (
+                      <TabsTrigger value="imagens" className="relative h-auto rounded-none border-0 bg-transparent px-1 pb-3 pt-2 text-sm font-medium text-muted-foreground shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none after:absolute after:bottom-[-1px] after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-primary after:opacity-0 after:transition-opacity data-[state=active]:after:opacity-100">
+                        <Images className="h-4 w-4" />
+                        Biblioteca de Imagens
+                      </TabsTrigger>
+                    )}
                   </TabsList>
                 </div>
                 <TabsContent value="roteiros" className="mt-5">
@@ -884,16 +878,16 @@ export default function MeusProjetos() {
                     <BlocoNotasContent variant="texts" />
                   </TabsContent>
                 )}
+                {canUseImageLibrary && (
+                  <TabsContent value="imagens" className="mt-5">
+                    <BibliotecaImagens embedded />
+                  </TabsContent>
+                )}
               </Tabs>
             </TabsContent>
             {offersEnabled && !isStartPlan && (
               <TabsContent value="offers" className="mt-5">
                 <OffersTab />
-              </TabsContent>
-            )}
-            {!isAgencyAdmin && canUseBookingRequests && (
-              <TabsContent value="reservas" className="mt-5">
-                <ReservasTab />
               </TabsContent>
             )}
           </Tabs>

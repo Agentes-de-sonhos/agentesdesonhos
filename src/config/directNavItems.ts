@@ -48,7 +48,7 @@ export const CLIENTES_DIRECT_ITEM: DirectNavItemConfig = {
  */
 export const RESERVAS_DIRECT_ITEM: DirectNavItemConfig = {
   key: "section_reservas",
-  title: "CENTRAL DE RESERVAS",
+  title: "CENTRAL DE SOLICITAÇÕES",
   url: "/reservas",
   activePrefix: "/reservas",
   requiredFeature: "crm_basic",

@@ -125,7 +125,7 @@ export const MANAGEMENT_ITEMS: MenuItemDef[] = [
     permission: "operations.view",
   },
   {
-    label: "Reservas",
+    label: "Central de Solicitações",
     to: "/gestao/reservas",
     icon: Ticket,
     match: (p) => p.startsWith("/gestao/reservas"),

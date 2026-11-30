@@ -16,7 +16,7 @@ describe("menu lateral da gestão (compartilhado)", () => {
       "Clientes",
       "Oportunidades",
       "Operações",
-      "Reservas",
+      "Central de Solicitações",
       "Financeiro",
     ]);
     expect(MANAGEMENT_ITEMS.find((i) => i.label === "Financeiro")?.permission).toBe(

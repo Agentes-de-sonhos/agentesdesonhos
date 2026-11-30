@@ -210,8 +210,8 @@ describe("Meus Projetos — listagem padronizada", () => {
     expect(page).toContain("buildProjectPublicUrl");
   });
 
-  it("aba Modelos e funcionalidade de salvar modelo seguem existindo", () => {
+  it("modelos em Outros e funcionalidade de salvar modelo seguem existindo", () => {
     expect(page).toContain("SaveAsTemplateDialog");
-    expect(page).toContain('value="modelos"');
+    expect(page).toContain("<TemplatesGrid />");
   });
 });
