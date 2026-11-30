@@ -3,10 +3,11 @@ import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./cruiseShipPage.css";
 import type { CruiseShipContent } from "@/lib/cruiseShips/types";
-import { buildItineraryGroups, dateLabel, variantCalls, variantMonths, type ItineraryGroup } from "@/lib/cruiseShips/itineraryGroups";
+import { buildItineraryGroups, dateLabel, variantCalls, variantMonths, withCurrentSailingDates, type ItineraryGroup } from "@/lib/cruiseShips/itineraryGroups";
 import { cruiseQuotePayload, HELP_LABEL, validCruiseQuote, type CruiseQuoteForm } from "@/lib/cruiseShips/quoteRequest";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { Input } from "@/components/ui/input";
+import { brazilToday } from "@/lib/cruiseShips/season";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 
 /**
@@ -103,8 +104,19 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
   const exp = ship.experiences.tabs.find((t) => t.key === tab)!;
 
   /* ---------------- Itineraries ---------------- */
-  const groups = useMemo(() => buildItineraryGroups(ship.routes.feed.sailings, ship.routes), [ship]);
-  const announcements = useMemo(() => ship.routes.announcements ?? [], [ship]);
+  const [today, setToday] = useState(brazilToday);
+  useEffect(() => {
+    const refresh = () => setToday(brazilToday());
+    const timer = window.setInterval(refresh, 60_000);
+    window.addEventListener("focus", refresh);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", refresh); };
+  }, []);
+  const sourceGroups = useMemo(() => buildItineraryGroups(ship.routes.feed.sailings, ship.routes), [ship]);
+  const groups = useMemo(() => withCurrentSailingDates(sourceGroups, today), [sourceGroups, today]);
+  const announcements = useMemo(() => (ship.routes.announcements ?? []).map(item => ({
+    ...item,
+    dates: item.dates.filter(date => date >= today),
+  })), [ship, today]);
   const entry = useMemo(() => {
     const query = new URLSearchParams(window.location.search);
     const selected = groups.find(g => g.id === query.get("itinerary"));
@@ -221,6 +233,7 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
   const [routeChoice, setRouteChoice] = useState<string>(entry.group?.id ?? "");
   const [routeVariant, setRouteVariant] = useState<number | null>(entry.group ? entry.variant : null);
   const [routeDate, setRouteDate] = useState<string>("");
+  const [expiredSelection, setExpiredSelection] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const inFlight = useRef(false);
   const presentation = hostname.endsWith(".preview.local") || hostname.endsWith(".demo.local");
@@ -249,6 +262,14 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmit || inFlight.current) return;
+    const currentDate = brazilToday();
+    if (routeDate && (routeDate < currentDate || !dateOptions.includes(routeDate))) {
+      setToday(currentDate);
+      setRouteDate("");
+      setExpiredSelection(true);
+      return;
+    }
+    setExpiredSelection(false);
     inFlight.current = true;
     try {
       const payload = cruiseQuotePayload(ship, { group: chosenGroup, variantIndex: chosenGroup ? routeVariant : null, date: routeDate || null }, form, honeypot);
@@ -372,12 +393,12 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
                 <div className="eyebrow">{group.n} NOITES · SAÍDA DE {variant.ports[0]}</div>
                 <h3>{group.title}</h3>
                 <p>Embarque em {variant.ports[0]} e desembarque em {variant.ports.at(-1)}.</p>
-                <div className="route-months"><strong>Meses com saídas encontradas</strong><p>{months.join(" · ")}</p></div>
+                <div className="route-months"><strong>Meses com saídas encontradas</strong><p>{months.length ? months.join(" · ") : "Sem próximas datas publicadas. Consulte a agência."}</p></div>
                 <ol className="day-list">{variant.ports.map((p, i) => <li key={`${p}-${i}`}><span>{i === 0 ? "Início" : i === variant.ports.length - 1 ? "Fim" : i}</span><b>{p}</b></li>)}</ol>
                 <p className="note">Sequência de portos. Dias de navegação não estão representados nesta lista.</p>
                 {[...new Set(variant.sailings.flatMap(s => s.note ? [s.note] : []))].map(note => <p className="note" key={note}>{note}</p>)}
                 <button className="button" onClick={quoteThisRoute}>Quero orçamento deste roteiro</button>
-                <details className="variant-note"><summary>Datas desta opção +</summary><p>{variant.sailings.map((s) => dateLabel(s.date)).join(" · ")}</p><p>Consulte a agência para confirmar as escalas e a disponibilidade no período desejado.</p></details>
+                {variant.sailings.length > 0 && <details className="variant-note"><summary>Datas desta opção +</summary><p>{variant.sailings.map((s) => dateLabel(s.date)).join(" · ")}</p><p>Consulte a agência para confirmar as escalas e a disponibilidade no período desejado.</p></details>}
               </>)}
             </div>
           </div>
@@ -435,11 +456,12 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
                     </select></label>
                   )}
                   {chosenGroup && (
-                    <label>Data de saída<select name="data" value={routeDate} onChange={(e) => setRouteDate(e.target.value)}>
-                      <option value="">Qualquer data desta opção</option>
+                    <label>Data de saída<select name="data" disabled={dateOptions.length === 0} value={dateOptions.includes(routeDate) ? routeDate : ""} onChange={(e) => { setRouteDate(e.target.value); setExpiredSelection(false); }}>
+                      <option value="">{dateOptions.length ? "Qualquer data desta opção" : "Sem próximas datas publicadas"}</option>
                       {dateOptions.map((d) => <option key={d} value={d}>{dateLabel(d)}</option>)}
                     </select></label>
                   )}
+                  {expiredSelection && <p role="status" className="note">A data escolhida não está mais disponível. Escolha outra data ou solicite uma consulta sem data definida.</p>}
                   <label>Adultos<input type="number" min={1} max={20} name="adultos" required value={form.adults} onChange={(e) => change("adults", Math.max(0, Math.floor(Number(e.target.value) || 0)))} /></label>
                   <label>Crianças<input type="number" min={0} max={10} name="criancas" required value={form.children} onChange={(e) => changeChildren(e.target.value)} /></label>
                   <label>Preferência de cabine<select name="cabine" value={form.cabin} onChange={(e) => change("cabin", e.target.value)}>

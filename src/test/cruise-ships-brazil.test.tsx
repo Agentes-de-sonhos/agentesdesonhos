@@ -27,6 +27,29 @@ describe('Brazilian cruise pages', () => {
     expect(document.querySelector('select[name="ordem"]')).toHaveValue('1');
     window.history.replaceState({}, '', '/');
   });
+  it('hides expired dates in itinerary and quote while keeping today’s departure and the original route link', () => {
+    vi.setSystemTime(new Date('2026-11-30T13:00:00Z'));
+    const ship = ships.find(s => s.shipSlug === 'msc-musica')!;
+    const source = buildItineraryGroups(ship.routes.feed.sailings, ship.routes);
+    const selected = source.find(group => group.variants.some(v => v.sailings.some(s => s.date === '2026-11-30')))!;
+    const originalUrl = window.location.pathname + window.location.search;
+    try {
+      window.history.replaceState({}, '', `/?itinerary=${selected.id}&variant=0`);
+      const { container } = render(<CruiseShipPage ship={ship} hostname="review.preview.local" />);
+      expect(screen.getByLabelText('Roteiro de interesse')).toHaveValue(selected.id);
+      expect(screen.getByTestId('route-details')).toHaveTextContent('30/11/2026');
+      expect(screen.getByTestId('route-details')).not.toHaveTextContent('23/11/2026');
+      const values = () => Array.from(container.querySelectorAll<HTMLOptionElement>('select[name="data"] option'), opt => opt.value);
+      expect(values()).toContain('2026-11-30');
+      for (const group of source) {
+        fireEvent.change(screen.getByLabelText('Roteiro de interesse'), { target: { value: group.id } });
+        expect(values().filter(Boolean).every(date => date >= '2026-11-30')).toBe(true);
+      }
+    } finally {
+      vi.useRealTimers();
+      window.history.replaceState({}, '', originalUrl);
+    }
+  });
   it('registers eight distinct routes and resolves every referenced photo', () => {
     expect(ships).toHaveLength(8);
     expect(new Set(ships.map(cruiseShipPath)).size).toBe(8);

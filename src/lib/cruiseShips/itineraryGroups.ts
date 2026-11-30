@@ -35,6 +35,17 @@ export function buildItineraryGroups(sailings: CruiseSailing[], routes: Pick<Cru
   return [...byGroup.values()];
 }
 
+/** Filter public dates after grouping, keeping published route IDs and variant indices stable. */
+export function withCurrentSailingDates(groups: ItineraryGroup[], today: string): ItineraryGroup[] {
+  return groups.map(group => ({
+    ...group,
+    variants: group.variants.map(variant => ({
+      ...variant,
+      sailings: variant.sailings.filter(sailing => sailing.date >= today),
+    })),
+  }));
+}
+
 export const dateLabel = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("pt-BR", { timeZone: "UTC" });
 export const monthLabel = (d: string) =>
   new Date(`${d.slice(0, 7)}-01T12:00:00Z`).toLocaleDateString("pt-BR", { month: "short", year: "numeric", timeZone: "UTC" });
