@@ -1636,6 +1636,10 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
       descriptionHidden: true,
       whatsappLabel: "Falar por WhatsApp",
     },
+    about: SHOPPING_PREVIEW_PROFILE.about && {
+      ...SHOPPING_PREVIEW_PROFILE.about,
+      title: "Há mais de duas décadas cuidando dos detalhes da sua viagem",
+    },
     destinations: [
       ...(SHOPPING_PREVIEW_PROFILE.destinations ?? []).map((destination) => {
         if (destination.key === "resorts-nordeste") return { ...destination, image: "nordesteResort" as const };

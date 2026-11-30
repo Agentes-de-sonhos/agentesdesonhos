@@ -50,6 +50,8 @@ describe("Shopping Viagens official site", () => {
     ]);
     expect(profile.nav?.[3].children?.map(item => item.label)).toEqual(["Quem somos", "Dúvidas frequentes"]);
     expect(profile.copy?.destinations?.kicker).toBe("DESTAQUES");
+    expect(profile.about?.title).toBe("Há mais de duas décadas cuidando dos detalhes da sua viagem");
+    expect(profile.about?.badge?.value).toBe("Desde 2002");
     const links = profile.nav?.flatMap(item => [item, ...(item.children ?? [])]).map(item => item.to);
     expect(links).not.toContain("/#campanhas");
     expect(links).toEqual(expect.arrayContaining(["/#resorts", "/#autoridade", "/#faq", "/#ingressos-orlando"]));

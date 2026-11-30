@@ -2765,10 +2765,10 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --brand-tertiary: var(--shopping-brand-tint) !important;
   --brand-tertiary-hsl: 0 75% 98% !important;
   --brand-on-primary: #fff !important;
-  --primary: var(--shopping-brand-red-hsl);
+  --primary: var(--shopping-brand-red-hsl) !important;
   --primary-foreground: 0 0% 100%;
   --ring: var(--shopping-brand-red-hsl) !important;
-  --wl-accent-red: var(--shopping-brand-red-hsl);
+  --wl-accent-red: var(--shopping-brand-red-hsl) !important;
   --wl-red: var(--shopping-brand-red-hsl);
 }
 /* Preserve the blue cruise band and its established neutral/white accents. */
