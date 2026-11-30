@@ -1,3 +1,4 @@
+import { useAgencyStartupContent } from "@/components/public/PublicAgencyStartup";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -19,6 +20,7 @@ export default function PublicCodeResolver() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const loaderBrand = usePublicLoaderBrand(agencySlug);
+  useAgencyStartupContent(!loading && !!error, loaderBrand.logoUrl);
 
   useEffect(() => {
     const hostname = window.location.hostname;

@@ -1,3 +1,4 @@
+import { useAgencyStartupContent } from "@/components/public/PublicAgencyStartup";
 import { buildSquareIcon } from "@/lib/squareIcon";
 import { AgencyBrandLoader } from "@/components/public/AgencyBrandLoader";
 import { useEffect, useState, useRef, lazy, Suspense } from "react";
@@ -594,6 +595,9 @@ export default function CarteiraPublicaV2({
       setLoading(false);
     }
   };
+
+  useAgencyStartupContent(!agencySlug || !accessCode || (needsPassword && !tripData) || isLocked || (!loading && !tripData),
+    branding?.agency_logo_url ?? tripData?.agentProfile?.agency_logo_url);
 
   if (!agencySlug || !accessCode) {
     return (

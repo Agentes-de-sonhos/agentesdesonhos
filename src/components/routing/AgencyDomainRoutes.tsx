@@ -1,3 +1,4 @@
+import { AgencyStartupReady, useAgencyStartupFinish } from "@/components/public/PublicAgencyStartup";
 import { INNOVATI_STORY_PATH, InnovatiFounderStory } from "@/components/whitelabel/InnovatiFounder";
 import { MundoSEO } from "@/components/seo/MundoSEO";
 import AgencyResortPage from "@/pages/whitelabel/AgencyResortPage";
@@ -165,6 +166,7 @@ export default function AgencyDomainRoutes({
   basePath?: string;
   onStartupReady?: () => void;
 }) {
+  const finishStartup = useAgencyStartupFinish() ?? onStartupReady;
   const base = (basePath || "").replace(/\/+$/, "");
   /** Caminho interno (sem o prefixo do slug) usado nas decisões de rota. */
   const internalPath =
@@ -189,8 +191,8 @@ export default function AgencyDomainRoutes({
 
   return (
     <BrowserRouter basename={base || undefined}>
-      <Suspense fallback={onStartupReady ? null : <Fallback />}>
-        <AgencyDomainRoutesInner info={info} onStartupReady={onStartupReady} />
+      <Suspense fallback={finishStartup ? null : <Fallback />}>
+        <AgencyDomainRoutesInner info={info} onStartupReady={finishStartup} />
       </Suspense>
     </BrowserRouter>
   );
@@ -233,13 +235,15 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             <Route
               path="/"
               element={
-                resolveConstructionVariant(info.hostname) === "destinosComAJu" ? (
-                  <DestinosComAJuComingSoon />
-                ) : resolveConstructionVariant(info.hostname) === "essyaTur" ? (
-                  <EssyaTurComingSoon />
-                ) : (
-                  <AgencyUnderConstruction info={info} />
-                )
+                <AgencyStartupReady>
+                  {resolveConstructionVariant(info.hostname) === "destinosComAJu" ? (
+                    <DestinosComAJuComingSoon />
+                  ) : resolveConstructionVariant(info.hostname) === "essyaTur" ? (
+                    <EssyaTurComingSoon />
+                  ) : (
+                    <AgencyUnderConstruction info={info} />
+                  )}
+                </AgencyStartupReady>
               }
             />
           )}

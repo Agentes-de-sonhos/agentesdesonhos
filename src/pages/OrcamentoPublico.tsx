@@ -1,3 +1,4 @@
+import { useAgencyStartupContent } from "@/components/public/PublicAgencyStartup";
 import { isInfoOnlyService, countCommercialServices } from "@/lib/quoteInfoOnly";
 import { ModernQuoteShell } from "@/components/quote/modern/ModernQuoteShell";
 import { isModernQuotePreview } from "@/lib/quoteModernPreview";
@@ -1615,6 +1616,7 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
   } : null);
 
   const loaderLogo = (brandProfile as any)?.agency_logo_url ?? null;
+  useAgencyStartupContent(!isLoading, loaderLogo);
   const showBrandLoader = useBrandLoaderHold(isLoading, loaderLogo);
 
   if (showBrandLoader) {

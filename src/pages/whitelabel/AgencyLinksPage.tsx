@@ -1,3 +1,4 @@
+import { useManagedAgencyStartup } from "@/components/public/PublicAgencyStartup";
 import { suppressInnovatiInternalLoader } from "@/lib/innovatiStartup";
 import type React from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -29,6 +30,8 @@ export default function AgencyLinksPage({ info, cardSlug, fallback }: { info: Ag
     },
   });
 
+  const managedStartup = useManagedAgencyStartup();
+  if (isLoading && managedStartup) return null;
   if (isLoading) {
     if (suppressInnovatiInternalLoader()) return null;
     return (

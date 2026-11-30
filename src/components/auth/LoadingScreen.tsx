@@ -1,3 +1,4 @@
+import { useManagedAgencyStartup } from "@/components/public/PublicAgencyStartup";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 
@@ -31,12 +32,15 @@ export function LoadingScreen({
   escalatedMessage = "Ainda estamos carregando seus dados. Tente atualizar a página se demorar muito.",
   escalateAfterMs = 6000,
 }: Props) {
+  const managedStartup = useManagedAgencyStartup();
   const [escalated, setEscalated] = useState(false);
 
   useEffect(() => {
     const t = window.setTimeout(() => setEscalated(true), escalateAfterMs);
     return () => window.clearTimeout(t);
   }, [escalateAfterMs]);
+
+  if (managedStartup) return null;
 
   // Links públicos de clientes nunca exibem textos da área interna.
   if (isPublicClientPath()) {

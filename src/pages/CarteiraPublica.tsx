@@ -1,3 +1,4 @@
+import { useAgencyStartupContent } from "@/components/public/PublicAgencyStartup";
 import { AgencyBrandLoader } from "@/components/public/AgencyBrandLoader";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { setOgMeta, GENERIC_PUBLIC_META } from "@/lib/ogMeta";
@@ -145,6 +146,9 @@ export default function CarteiraPublica() {
       setLoading(false);
     }
   };
+
+  useAgencyStartupContent(!slug || (needsPassword && !tripData) || isLocked || (!loading && !tripData),
+    tripData?.agentProfile?.agency_logo_url);
 
   if (!slug) {
     return (

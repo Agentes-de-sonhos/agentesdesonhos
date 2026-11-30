@@ -1,3 +1,4 @@
+import { useAgencyStartupContent, useManagedAgencyStartup } from "@/components/public/PublicAgencyStartup";
 import { descriptionToPlainText } from "@/lib/richDescription";
 import { FormattedText } from "@/components/ui/formatted-text";
 import { useNoindex } from "@/hooks/useNoindex";
@@ -1678,6 +1679,7 @@ export default function ViagemPublica({ preLoadedTrip, preLoadedAgent, preLoaded
   const [v2Destination, setV2Destination] = useState<string | undefined>(undefined);
   const [gateAttempts, setGateAttempts] = useState(0);
   const [gateLocked, setGateLocked] = useState(false);
+  const [gateBrandPending, setGateBrandPending] = useState(!!token && !hasPreData);
   const [gateBranding, setGateBranding] = useState<AgentProfile | null>(null);
   const [walletSettings, setWalletSettings] = useState<AgencyWalletSettings>({ ...DEFAULT_WALLET_SETTINGS });
 
@@ -1690,9 +1692,12 @@ export default function ViagemPublica({ preLoadedTrip, preLoadedAgent, preLoaded
         const result = data as any;
         if (result?.agent_profile) setGateBranding(result.agent_profile);
         if (result?.is_locked) setGateLocked(true);
-      } catch {}
+      } catch {} finally { setGateBrandPending(false); }
     })();
   }, [token, authenticated]);
+
+  const managedStartup = useManagedAgencyStartup();
+  useAgencyStartupContent(!gateBrandPending, agentProfile?.agency_logo_url ?? gateBranding?.agency_logo_url);
 
   // Fetch itinerary activities when trip is loaded
   useEffect(() => {
@@ -2004,6 +2009,8 @@ export default function ViagemPublica({ preLoadedTrip, preLoadedAgent, preLoaded
       </div>
     );
   }
+
+  if (managedStartup && gateBrandPending) return null;
 
   if (!authenticated) {
     const brand = gateBranding;

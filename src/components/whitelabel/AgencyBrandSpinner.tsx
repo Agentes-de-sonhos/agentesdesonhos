@@ -1,3 +1,4 @@
+import { useManagedAgencyStartup } from "@/components/public/PublicAgencyStartup";
 /**
  * Indicador de carregamento com a marca do tenant.
  *
@@ -179,7 +180,9 @@ export function AgencyBrandSpinner({
   size = "md",
   fallbackClassName = "h-8 w-8 animate-spin text-primary",
 }: AgencyBrandSpinnerProps) {
+  const managedStartup = useManagedAgencyStartup();
   const ctxHost = resolveContextHostname(hostname);
+  if (managedStartup) return null;
   if (HOME_AND_PUBLIC_ONLY.has(ctxHost) && typeof window !== "undefined") {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
     if (path !== "/" && !isAgencyPublicToolPath(path)) return <span aria-busy="true" />;

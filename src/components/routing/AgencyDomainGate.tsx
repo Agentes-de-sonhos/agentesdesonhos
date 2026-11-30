@@ -1,5 +1,4 @@
-import { isInnovatiHost } from "@/lib/innovatiStartup";
-import { lazy, Suspense, useCallback, useState } from "react";
+import { lazy, Suspense } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
 import {
@@ -15,10 +14,10 @@ import {
 import { resolveConstructionVariant } from "@/lib/agencySiteStatus";
 import { canonicalRedirectHost, withSiteContacts } from "@/lib/agencySiteContacts";
 import PublicDomainRoot, { publicDomainRootLabel } from "@/components/routing/PublicDomainRoot";
-import { resolveAgencyFaviconUrl } from "@/lib/agencySiteBrand";
-import { AgencyBrandSpinner, AgencyStartupOverlay, agencyLoaderBackdropClass, isAgencyLoaderSuppressed, isAgencyStartupPath } from "@/components/whitelabel/AgencyBrandSpinner";
+import { resolveAgencyFaviconUrl, resolveAgencyLogoUrl } from "@/lib/agencySiteBrand";
+import { resolveAgencySpinnerMark } from "@/components/whitelabel/AgencyBrandSpinner";
 
-import { CurtiItineraryStartup, CurtiItineraryStartupContext, isCurtiItineraryStartup } from "@/components/public/CurtiItineraryStartup";
+import { AgencyStartupBoundary, agencyDocumentKind, isPlatformDocumentPath } from "@/components/public/PublicAgencyStartup";
 
 import { useNoindex } from "@/hooks/useNoindex";
 import { useAgencyFavicon } from "@/hooks/useAgencyFavicon";
@@ -28,14 +27,6 @@ const AgencyDomainRoutes = lazy(() => import("@/components/routing/AgencyDomainR
 const EssyaTurComingSoon = lazy(() => import("@/pages/whitelabel/EssyaTurComingSoon"));
 const MundoEmCoresComingSoon = lazy(() => import("@/pages/whitelabel/MundoEmCoresComingSoon"));
 const BardelliViagensComingSoon = lazy(() => import("@/pages/whitelabel/BardelliViagensComingSoon"));
-
-/** Mesma camada fixa em todas as etapas do 1º carregamento: o logo nunca muda de posição. */
-const Spinner = () =>
-  isAgencyLoaderSuppressed() ? null : (
-    <div className={`fixed inset-0 z-50 flex items-center justify-center ${agencyLoaderBackdropClass()}`}>
-      <AgencyBrandSpinner size="lg" />
-    </div>
-  );
 
 /** Host compartilhado sem slug válido: nada é revelado sobre os tenants. */
 function SharedHostIndex() {
@@ -79,13 +70,6 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
     typeof window === "undefined" || shared
       ? null
       : agencyHostFromLocation(browserHost, window.location.search);
-
-  // The Innovati editor preview uses the same single opening as the custom domain.
-  const startupHostname = isInnovatiHost(host) ? host! : browserHost;
-  const [brandedEntry] = useState(() => isAgencyStartupPath(startupHostname, browserPath));
-  const [curtiItineraryEntry] = useState(() => isCurtiItineraryStartup(host, browserPath));
-  const [entryVisible, setEntryVisible] = useState(brandedEntry || curtiItineraryEntry);
-  const finishEntry = useCallback(() => setEntryVisible(false), []);
 
   const { data, isLoading } = useQuery({
     queryKey: ["agency-domain", host],
@@ -153,71 +137,47 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
     }
   }
 
+  const cacheKey = `startup:${host ?? browserHost}:${browserPath}`;
+
   if (shared) {
-    /**
-     * Host compartilhado. No host CANÔNICO (`vitrine.tur.br`) a ausência de
-     * Sites ADS ativo para o slug preserva integralmente o comportamento
-     * antigo: as rotas da plataforma seguem servindo a Vitrine de Ofertas.
-     * No host técnico interno nada é revelado sobre os tenants.
-     */
     const canonical = isCanonicalAgencySiteHost(browserHost);
     const noAgency = canonical ? <>{children}</> : <SharedHostIndex />;
-    if (!slug) return noAgency;
-    if (slugLoading) return <Spinner />;
-    if (bySlug === null && canonical) {
-      // Old Vitrine quote links also exist for accounts without a registered
-      // agency site. The quote RPC still verifies slug, code and publication.
-      const match = /^\/[a-z0-9-]+\/orcamento\/([A-Za-z0-9_-]+)\/?$/.exec(browserPath);
-      if (match) return (
-        <BrowserRouter>
-          <Suspense fallback={<Spinner />}>
-            <OrcamentoPublicoV2 agencySlugOverride={slug} accessCodeOverride={match[1]} />
-          </Suspense>
-        </BrowserRouter>
+    const relativePath = slugLocation ? browserPath.slice(slugLocation.basePath.length) || "/" : browserPath;
+    const sharedHome = relativePath.replace(/\/+$/, "") === "";
+    const sharedDoc = agencyDocumentKind(relativePath);
+    const legacyQuote = /^\/[a-z0-9-]+\/orcamento\/([A-Za-z0-9_-]+)\/?$/.exec(browserPath);
+
+    if (slug && (slugLoading || bySlug || (bySlug === null && canonical && legacyQuote))) {
+      return (
+        <AgencyStartupBoundary key={cacheKey} cacheKey={cacheKey}
+          enabled={sharedHome || !!sharedDoc}
+          initialLogo={bySlug ? resolveAgencyLogoUrl(bySlug) : null}>
+          {bySlug ? (
+            <Suspense fallback={null}><AgencyDomainRoutes info={withSiteContacts(bySlug)} basePath={slugLocation?.basePath} /></Suspense>
+          ) : !slugLoading && canonical && legacyQuote ? (
+            <BrowserRouter><Suspense fallback={null}><OrcamentoPublicoV2 agencySlugOverride={slug} accessCodeOverride={legacyQuote[1]} /></Suspense></BrowserRouter>
+          ) : null}
+        </AgencyStartupBoundary>
       );
     }
-    if (!bySlug) return noAgency;
+    return canonical && isPlatformDocumentPath(browserHost, browserPath)
+      ? <AgencyStartupBoundary key={cacheKey} cacheKey={cacheKey}>{noAgency}</AgencyStartupBoundary>
+      : noAgency;
+  }
+
+  if (host && (isLoading || data)) {
+    const home = browserPath.replace(/\/+$/, "") === "";
     return (
-      <Suspense fallback={<Spinner />}>
-        <AgencyDomainRoutes info={withSiteContacts(bySlug)} basePath={slugLocation?.basePath} />
-      </Suspense>
+      <AgencyStartupBoundary key={cacheKey} cacheKey={cacheKey}
+        enabled={home || !!agencyDocumentKind(browserPath)}
+        initialLogo={data ? resolveAgencyLogoUrl(data) ?? resolveAgencySpinnerMark(host) : resolveAgencySpinnerMark(host)}>
+        {data && <Suspense fallback={null}><AgencyDomainRoutes info={withSiteContacts(data)} /></Suspense>}
+      </AgencyStartupBoundary>
     );
   }
 
-
-  // Uma só camada branca sobre as etapas de DNS/roteamento e acesso.
-  // Mantém o mesmo nó enquanto chegam o perfil e o JS da página.
-  if (curtiItineraryEntry && host && (isLoading || data)) {
-    return (
-      <CurtiItineraryStartupContext.Provider value={finishEntry}>
-        {entryVisible && <CurtiItineraryStartup />}
-        {data && <Suspense fallback={null}>
-          <AgencyDomainRoutes info={withSiteContacts(data)} onStartupReady={finishEntry} />
-        </Suspense>}
-      </CurtiItineraryStartupContext.Provider>
-    );
+  if (!host && isPlatformDocumentPath(browserHost, browserPath)) {
+    return <AgencyStartupBoundary key={cacheKey} cacheKey={cacheKey}>{children}</AgencyStartupBoundary>;
   }
-
-  if (brandedEntry && host && (isLoading || data)) {
-    return (
-      <>
-        {entryVisible && <AgencyStartupOverlay hostname={startupHostname} />}
-        {data && <Suspense fallback={null}>
-          <AgencyDomainRoutes info={withSiteContacts(data)} onStartupReady={finishEntry} />
-        </Suspense>}
-      </>
-    );
-  }
-
-  if (host && isLoading) return <Spinner />;
-
-  if (host && data) {
-    return (
-      <Suspense fallback={<Spinner />}>
-        <AgencyDomainRoutes info={withSiteContacts(data)} />
-      </Suspense>
-    );
-  }
-
   return <>{children}</>;
 }

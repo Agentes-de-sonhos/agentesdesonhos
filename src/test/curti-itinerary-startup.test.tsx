@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { expect, it, vi } from "vitest";
 import { AgencyDomainGate } from "@/components/routing/AgencyDomainGate";
-import { isCurtiItineraryStartup } from "@/components/public/CurtiItineraryStartup";
+import { agencyDocumentKind, isPlatformDocumentPath, useAgencyStartupContent } from "@/components/public/PublicAgencyStartup";
 
 const mocks = vi.hoisted(() => ({
   domain: vi.fn(),
@@ -27,12 +27,12 @@ vi.mock("@/components/routing/AgencyDomainRoutes", async () => {
 
 vi.mock("@/pages/RoteiroPublico", async () => {
   const { useEffect, useState } = await import("react");
-  const { useCurtiItineraryStartup } = await import("@/components/public/CurtiItineraryStartup");
+  const { useAgencyStartupContent } = await import("@/components/public/PublicAgencyStartup");
   return {
     default: function FakeContent() {
       const [done, setDone] = useState(false);
       useEffect(() => { void mocks.state.content?.then(() => setDone(true)); }, []);
-      useCurtiItineraryStartup(done);
+      useAgencyStartupContent(done);
       return done ? <p>Roteiro carregado</p> : <span data-testid="reading-itinerary" />;
     },
   };
@@ -44,10 +44,10 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-function renderGate() {
+function renderGate(pathname = "/roteiro/abc") {
   Object.defineProperty(window, "location", {
     configurable: true,
-    value: { hostname: "www.curtiviagens.com.br", pathname: "/roteiro/abc", search: "", hash: "", protocol: "https:" },
+    value: { hostname: "www.curtiviagens.com.br", pathname, search: "", hash: "", protocol: "https:" },
   });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const view = <QueryClientProvider client={client}><AgencyDomainGate><p>Sem agência</p></AgencyDomainGate></QueryClientProvider>;
@@ -78,7 +78,7 @@ it("keeps exactly the same logo on screen across domain, code and itinerary load
 
   await act(async () => content.resolve());
   await screen.findByText("Roteiro carregado");
-  expect(screen.queryByRole("status")).toBeNull();
+  await waitFor(() => expect(screen.queryByRole("status")).toBeNull());
 });
 
 it("removes the logo if the link is unavailable", async () => {
@@ -86,13 +86,48 @@ it("removes the logo if the link is unavailable", async () => {
   mocks.code.mockResolvedValueOnce({ data: { error: "Roteiro não encontrado" }, error: null });
   renderGate();
   await screen.findByText("Roteiro não encontrado");
-  expect(screen.queryByRole("status")).toBeNull();
+  await waitFor(() => expect(screen.queryByRole("status")).toBeNull());
 });
 
-it("never scopes the effect to other domains or document types", () => {
-  expect(isCurtiItineraryStartup("curtiviagens.com.br", "/roteiro/abc/")).toBe(true);
-  expect(isCurtiItineraryStartup("www.curtiviagens.com.br", "/orcamento/abc")).toBe(false);
-  expect(isCurtiItineraryStartup("www.curtiviagens.com.br", "/")).toBe(false);
-  expect(isCurtiItineraryStartup("vitrine.tur.br", "/roteiro/abc")).toBe(false);
-  expect(isCurtiItineraryStartup("other.tur.br", "/roteiro/abc")).toBe(false);
+it("distinguishes public documents from ordinary agency routes", () => {
+  expect(agencyDocumentKind("/roteiro/abc/")).toBe("roteiro");
+  expect(agencyDocumentKind("/orcamento/abc")).toBe("orcamento");
+  expect(agencyDocumentKind("/carteira/abc")).toBe("carteira");
+  expect(agencyDocumentKind("/")).toBeNull();
+  expect(agencyDocumentKind("/blog/destinos")).toBeNull();
+  expect(agencyDocumentKind("/fatura/abc")).toBeNull();
+  expect(isPlatformDocumentPath("seuorcamento.tur.br", "/agencia/PUBLIC_CODE123")).toBe(true);
+  expect(isPlatformDocumentPath("vitrine.tur.br", "/c/old-wallet")).toBe(true);
+  expect(isPlatformDocumentPath("agentesdesonhos.com.br", "/financeiro/minhas-configuracoes")).toBe(false);
+});
+
+it("shows no substitute or replacement brand for an unregistered agency on a dedicated public host", async () => {
+  Object.defineProperty(window, "location", {
+    configurable: true,
+    value: { hostname: "seuorcamento.tur.br", pathname: "/sem-site/TEST_CODE1234", search: "", hash: "", protocol: "https:" },
+  });
+  const client = new QueryClient();
+  function Quote({ finished }: { finished: boolean }) {
+    useAgencyStartupContent(finished, finished ? "/terra-logo.png" : null);
+    return finished ? <p>Orçamento</p> : null;
+  }
+  const view = (finished: boolean) => <QueryClientProvider client={client}><AgencyDomainGate><Quote finished={finished} /></AgencyDomainGate></QueryClientProvider>;
+  const { rerender } = render(view(false));
+  const stage = screen.getByRole("status");
+  expect(stage.children).toHaveLength(0);
+  rerender(view(true));
+  expect(screen.getByRole("status")).toBe(stage);
+  expect(stage.querySelector("img")).toHaveAttribute("src", "/terra-logo.png");
+  expect(stage.children).toHaveLength(1);
+  await waitFor(() => expect(screen.queryByRole("status")).toBeNull());
+  expect(screen.getByText("Orçamento")).toBeVisible();
+});
+
+it("pulses on the home entry but never on an agency's internal URL", () => {
+  mocks.domain.mockReturnValue(new Promise(() => {}));
+  const home = renderGate("/");
+  expect(screen.getByRole("status").querySelector("img")).toHaveClass("animate-brand-breathe");
+  home.unmount();
+  renderGate("/blog/destinos");
+  expect(screen.queryByRole("status")).toBeNull();
 });

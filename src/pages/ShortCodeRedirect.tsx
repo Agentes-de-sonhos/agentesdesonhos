@@ -1,3 +1,4 @@
+import { useAgencyStartupContent, useManagedAgencyStartup } from "@/components/public/PublicAgencyStartup";
 import { useNoindex } from "@/hooks/useNoindex";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -36,6 +37,8 @@ export default function ShortCodeRedirect() {
     resolve();
   }, [code, navigate]);
 
+  const managedStartup = useManagedAgencyStartup();
+  useAgencyStartupContent(!!error);
   if (error) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
@@ -46,6 +49,8 @@ export default function ShortCodeRedirect() {
       </div>
     );
   }
+
+  if (managedStartup) return null;
 
   return (
     <div className="min-h-screen flex items-center justify-center">

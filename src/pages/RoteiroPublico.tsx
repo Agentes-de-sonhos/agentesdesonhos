@@ -1,5 +1,5 @@
 import { AgencyBrandLoader, useBrandLoaderHold } from "@/components/public/AgencyBrandLoader";
-import { useCurtiItineraryStartup } from "@/components/public/CurtiItineraryStartup";
+import { useAgencyStartupContent } from "@/components/public/PublicAgencyStartup";
 import { useEffect, useState } from "react";
 import { BrandText } from "@/components/ui/brand-text";
 import { setOgMeta, GENERIC_PUBLIC_META } from "@/lib/ogMeta";
@@ -248,10 +248,9 @@ export default function RoteiroPublico({ tokenOverride }: { tokenOverride?: stri
   const loaderLogo = (agentProfile as any)?.agency_logo_url || (itineraryBrand as any)?.agency_logo_url || null;
   const profilePending = !!itinerary?.userId && profileLoading;
   const pending = isLoading || profilePending;
-  const singleCurtiLoader = useCurtiItineraryStartup(!pending);
-  const showBrandLoader = useBrandLoaderHold(pending, singleCurtiLoader ? null : loaderLogo);
+  useAgencyStartupContent(!pending, loaderLogo);
+  const showBrandLoader = useBrandLoaderHold(pending, loaderLogo);
   if (showBrandLoader) {
-    if (singleCurtiLoader) return null;
     return (
       <AgencyBrandLoader
         logoUrl={loaderLogo}

@@ -1,3 +1,4 @@
+import { useAgencyStartupContent } from "@/components/public/PublicAgencyStartup";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,6 +65,7 @@ export default function OrcamentoPublicoV2({
   }, [agencySlug, accessCode]);
 
   const loaderLogo = (agentProfile as any)?.agency_logo_url || loaderBrand.logoUrl;
+  useAgencyStartupContent(!loading && (!!error || !quote), loaderLogo);
   const showBrandLoader = useBrandLoaderHold(loading, loaderLogo);
 
   if (showBrandLoader) {
