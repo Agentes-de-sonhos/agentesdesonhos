@@ -440,20 +440,29 @@ export function ClientsModule() {
     );
   }
 
+  const [searchOpen, setSearchOpen] = useState(false);
   return (
     <TooltipProvider delayDuration={200}>
       <div className="space-y-4">
         <KanbanToolbarSlot>
-          <div className="relative w-full min-w-[150px] shrink-0 sm:w-[150px] lg:w-[190px]">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-            <Input
-              placeholder="Buscar"
-              aria-label="Buscar clientes"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="h-10 pl-8 text-sm md:h-8 md:text-xs"
-            />
-          </div>
+          {searchOpen || search ? (
+            <div className="relative w-[150px] shrink-0 lg:w-[190px]">
+              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                autoFocus
+                placeholder="Buscar"
+                aria-label="Buscar clientes"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onBlur={() => { if (!search) setSearchOpen(false); }}
+                className="h-10 pl-8 text-sm md:h-8 md:text-xs"
+              />
+            </div>
+          ) : (
+            <Button variant="outline" size="sm" className="h-10 min-h-11 shrink-0 px-2.5 md:h-8 md:min-h-0" onClick={() => setSearchOpen(true)} title="Buscar" aria-label="Buscar clientes">
+              <Search className="h-3.5 w-3.5" />
+            </Button>
+          )}
           {canCreate && (
             <Button
               size="sm"

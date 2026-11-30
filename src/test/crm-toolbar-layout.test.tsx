@@ -34,7 +34,7 @@ describe("Toolbar compartilhada do CRM (Gestão de Clientes)", () => {
   it("título identifica Oportunidades e Operações; CRM fica em Clientes/Visão Geral", () => {
     expect(page).toContain('funil: { title: "Oportunidades"');
     expect(page).toContain('operacoes: { title: "Operações"');
-    expect(page).toContain('clientes: { title: "Gestão de Relacionamento com Clientes"');
+    expect(page).toContain('clientes: { title: "Gestão de Clientes"');
   });
 
   it("abas são botões coloridos separados, sem menu cinza único", () => {

@@ -28,10 +28,10 @@ const CRM_TABS = [
 
 /** Título e subtítulo identificam a área ativa. */
 const HEADER: Record<string, { title: string; subtitle: string; icon: typeof Users }> = {
-  clientes: { title: "Gestão de Relacionamento com Clientes", subtitle: "Base de contatos, histórico e cadastro de viajantes.", icon: Users },
+  clientes: { title: "Gestão de Clientes", subtitle: "Base de contatos, histórico e cadastro de viajantes.", icon: Users },
   funil: { title: "Oportunidades", subtitle: "Negociações, orçamentos e fechamento de viagens.", icon: Kanban },
   operacoes: { title: "Operações", subtitle: "Reservas, emissões, embarques e pós-viagem.", icon: Briefcase },
-  dashboard: { title: "Gestão de Relacionamento com Clientes", subtitle: "Indicadores de atendimento, conversão e metas.", icon: LayoutDashboard },
+  dashboard: { title: "Visão Geral", subtitle: "Resumo do desempenho: atendimento, conversão e metas.", icon: LayoutDashboard },
 };
 
 export default function GestaoClientes() {
@@ -146,12 +146,12 @@ function KanbanTabsSurface({
                       aria-selected={active}
                       aria-label={t.label}
                       onClick={() => onTabChange(t.key)}
-                      className="flex h-10 min-w-10 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-md 2xl:px-4"
+                      className="flex h-16 min-w-16 items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl px-4 text-base font-semibold transition-all hover:-translate-y-0.5 hover:shadow-md 2xl:px-4"
                       style={active
                         ? { backgroundColor: `hsl(${v})`, color: "hsl(var(--primary-foreground))", boxShadow: `0 6px 16px -6px hsl(${v} / 0.6)` }
                         : { backgroundColor: `hsl(${v} / 0.1)`, color: `hsl(${v})` }}
                     >
-                      <Icon className="h-5 w-5 shrink-0 2xl:h-[18px] 2xl:w-[18px]" />
+                      <Icon className="h-8 w-8 shrink-0 2xl:h-7 2xl:w-7" />
                       <span className="hidden 2xl:inline">{t.label}</span>
                     </button>
                   </TooltipTrigger>
@@ -186,13 +186,13 @@ function KanbanTabsSurface({
           <PermissionGate permission="operations.view"><OperationsModule /></PermissionGate>
         </TabsContent>
 
-        <TabsContent value="clientes" className="mt-6">
+        <TabsContent value="clientes" className="mt-3">
           <PermissionGate permission="clients.view"><ClientsModule /></PermissionGate>
         </TabsContent>
-        <TabsContent value="dashboard" className="mt-6">
+        <TabsContent value="dashboard" className="mt-3">
           <PermissionGate permission="dashboard.view"><DashboardModule /></PermissionGate>
         </TabsContent>
-        <TabsContent value="metas" className="mt-6">
+        <TabsContent value="metas" className="mt-3">
           <PermissionGate permission="goals.view"><SalesGoalsModule /></PermissionGate>
         </TabsContent>
       </Tabs>
