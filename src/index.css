@@ -2814,14 +2814,14 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   color: var(--shopping-brand-red) !important;
 }
 .wl-shopping-official main :is(
-  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a), #ingressos-orlando .wl-orlando-home-cta:not(article *),
+  #faq .wl-faq-contact-inline :is(button, a),
   #atendimento .wl-step-num, #atendimento ol > li > span[aria-hidden="true"]
 ) {
   background-color: var(--shopping-brand-red) !important;
   color: #fff !important;
 }
 .wl-shopping-official main :is(
-  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a), #ingressos-orlando .wl-orlando-home-cta:not(article *), #cotacao .wl-qq-submit
+  #faq .wl-faq-contact-inline :is(button, a), #cotacao .wl-qq-submit
 ):is(:hover, :focus-visible):not(:disabled) {
   background-color: color-mix(in srgb, var(--shopping-brand-red) 88%, black) !important;
 }
@@ -2834,6 +2834,9 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 .wl-editorial.wl-mundo.wl-shopping-official > #rodape > div:has(> .wl-footer-copyright) {
   border-top-color: #000;
+}
+.wl-shopping-official #rodape .wl-footer-copyright {
+  padding-block: .5rem;
 }
 .wl-shopping-official #rodape .wl-footer-contact svg,
 .wl-shopping-official #rodape svg.lucide-map-pin,
@@ -2879,31 +2882,59 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 
 .wl-shopping-official #novidades .wl-shopping-newsletter {
-  background: #fff !important;
+  background: var(--shopping-brand-tint) !important;
   border: 1px solid #eadadd;
 }
 .wl-shopping-official #novidades .wl-shopping-newsletter :is(h2, p:not(.wl-kicker)) {
   color: hsl(var(--wl-ink));
 }
-.wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta {
-  background: var(--shopping-brand-red);
-  border-color: var(--shopping-brand-red);
-}
-.wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta,
-.wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta svg {
-  color: #fff;
-}
-.wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--shopping-brand-red) 90%, black);
-}
-
-/* Cards de Orlando: contorno de marca, com preenchimento só ao interagir. */
-.wl-shopping-official main #ingressos-orlando article .wl-orlando-home-cta {
+/* One outlined action treatment for Orlando, the resorts and the newsletter. */
+.wl-shopping-official main :is(
+  #ingressos-orlando .wl-orlando-home-cta,
+  #resorts .wl-resorts-btn,
+  #novidades .wl-newsletter-cta
+) {
   background-color: #fff !important;
-  border-color: var(--shopping-brand-red) !important;
+  border: 1px solid var(--shopping-brand-red) !important;
   color: var(--shopping-brand-red) !important;
 }
-.wl-shopping-official main #ingressos-orlando article .wl-orlando-home-cta:is(:hover, :focus-visible) {
+.wl-shopping-official main :is(
+  #ingressos-orlando .wl-orlando-home-cta:not(article *),
+  #resorts .wl-resorts-btn,
+  #novidades .wl-newsletter-cta
+) {
+  min-height: 3rem;
+  border-radius: .75rem;
+}
+.wl-shopping-official main :is(
+  #ingressos-orlando .wl-orlando-home-cta,
+  #resorts .wl-resorts-btn,
+  #novidades .wl-newsletter-cta
+):is(:hover, :focus-visible) {
   background-color: var(--shopping-brand-red) !important;
   color: #fff !important;
+}
+.wl-shopping-official #novidades .wl-newsletter-cta svg {
+  color: currentColor !important;
+}
+.wl-shopping-official main a[aria-label="Instagram da agência"] {
+  background-color: var(--shopping-brand-red);
+  border-color: var(--shopping-brand-red);
+  color: #fff;
+}
+.wl-shopping-official main a[aria-label="Instagram da agência"]:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--shopping-brand-red) 90%, black);
+  color: #fff;
+}
+.wl-shopping-official #autoridade p:has(+ #cruise-home-title) > span[aria-hidden="true"] {
+  background-color: #fff;
+}
+/* The old gap is only 32 px on mobile and 48 px on desktop. Keep a safe gutter. */
+.wl-shopping-official #autoridade > [data-testid="cruise-season-companies"] {
+  padding-bottom: 12px;
+}
+@media (min-width: 768px) {
+  .wl-shopping-official #autoridade > [data-testid="cruise-season-companies"] {
+    padding-bottom: 16px;
+  }
 }
