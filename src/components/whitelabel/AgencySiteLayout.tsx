@@ -659,7 +659,7 @@ export function AgencyFooter({
             </ul>
           </div>
 
-          <div>
+          <div className="wl-footer-contact">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[hsl(var(--wl-ink)_/_0.7)]">Atendimento</p>
             <ul className="mt-5 space-y-3">
               {footerWhatsapp ? (

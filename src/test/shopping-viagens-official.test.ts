@@ -4,6 +4,7 @@ import { resolveAgencyHeaderBrandPreset, resolveAgencyLogoUrl, resolveAgencySite
 import { siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { isUniversalLandingEnabled } from "@/lib/universalLandingAccess";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
+import { siteNavLinks } from "@/components/whitelabel/AgencySiteLayout";
 
 describe("Shopping Viagens official site", () => {
   it.each(["shoppingviagens.com.br", "www.shoppingviagens.com.br"])("shows the transparent web logo on %s without changing the account image", hostname => {
@@ -56,6 +57,8 @@ describe("Shopping Viagens official site", () => {
     const profile = resolveSiteProfile("shoppingviagens.com.br");
     expect(profile.sections).toEqual({ ...SHOPPING_PREVIEW_PROFILE.sections, modules: { enabled: false }, orlando: { enabled: true, order: 2.5 } });
     expect(profile.nav?.map(item => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Sobre"]);
+    expect(siteNavLinks("www.shoppingviagens.com.br").map(item => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Sobre"]);
+    expect(siteNavLinks("www.shoppingviagens.com.br")[2].children?.find(item => item.label === "Cruzeiros 26/27")?.to).toBe("/#autoridade");
     expect(profile.nav?.[2].children?.map(item => item.label)).toEqual(["Orlando", "Resorts no Brasil", "Cruzeiros 26/27"]);
     expect(profile.nav?.[2].children?.[0].children?.map(item => [item.label, item.to])).toEqual([
       ["Disney", "/disney"], ["Universal", "/universal"], ["Parques e Ingressos", "/#ingressos-orlando"],

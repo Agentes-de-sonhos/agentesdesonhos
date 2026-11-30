@@ -1621,6 +1621,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
   shoppingOfficial: {
     ...SHOPPING_PREVIEW_PROFILE,
     key: "shoppingOfficial",
+    cruiseSeasonInNav: false,
     demo: false,
     presentation: false,
     textualWordmark: false,

@@ -2830,6 +2830,11 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-shopping-official > #rodape > div:last-child {
   background: var(--shopping-brand-tint) !important;
 }
+.wl-editorial.wl-mundo.wl-shopping-official > #rodape > div:has(> .wl-footer-copyright) {
+  border-top-color: #000;
+}
+.wl-shopping-official #rodape .wl-footer-contact svg,
+.wl-shopping-official #rodape svg.lucide-map-pin,
 .wl-shopping-official #rodape .wl-footer-copyright,
 .wl-shopping-official #rodape .wl-footer-copyright * {
   color: #000 !important;
