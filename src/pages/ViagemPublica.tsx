@@ -135,16 +135,17 @@ function TripCoverHero({
 
 // ===== Cruise visual helpers (premium UI inspired by reference design) =====
 
-function BoardingFact({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
+function BoardingFact({ icon: Icon, label, value, formatted = false }: { icon: any; label: string; value: string; formatted?: boolean }) {
   const isMuted = /^a confirmar$/i.test(value);
+  const valueClass = cn("text-[12.5px] leading-snug mt-0.5 [overflow-wrap:anywhere]", isMuted ? "text-muted-foreground/80 italic" : "text-muted-foreground");
   return (
     <div className="flex items-start gap-2.5 min-w-0">
       <Icon className="h-[18px] w-[18px] text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
       <div className="min-w-0">
         <p className="text-[12px] font-semibold text-foreground leading-tight">{label}</p>
-        <p className={cn('text-[12.5px] leading-snug mt-0.5', isMuted ? 'text-muted-foreground/80 italic' : 'text-muted-foreground')}>
-          {value}
-        </p>
+        {formatted ? (
+          <div className={valueClass}><FormattedText>{value}</FormattedText></div>
+        ) : <p className={valueClass}>{value}</p>}
       </div>
     </div>
   );
@@ -741,7 +742,7 @@ function ServiceSection({
 }
 
 // Service Card for Public View
-function PublicServiceCard({ service, locale = "pt-BR" }: { service: TripService; locale?: PublicLocale }) {
+export function PublicServiceCard({ service, locale = "pt-BR" }: { service: TripService; locale?: PublicLocale }) {
   const t = tWallet(locale);
   const { title, details, dates } = getServiceDetails(service, locale);
   const data = service.service_data as any;
@@ -851,7 +852,7 @@ function PublicServiceCard({ service, locale = "pt-BR" }: { service: TripService
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-4">
               <BoardingFact icon={Building2} label={t("fldTerminal")} value={data.boarding_terminal || t("attrConfirmarPending")} />
-              <BoardingFact icon={FileText} label={t("fldDocumentos")} value={data.required_documents || t("cruiseDocsDefault")} />
+              <BoardingFact icon={FileText} label={t("fldDocumentos")} value={data.required_documents || t("cruiseDocsDefault")} formatted />
               <BoardingFact icon={Shirt} label={t("fldDressCode")} value={data.dress_code || t("cruiseDressDefault")} />
               <BoardingFact icon={Users} label={t("fldChegada")} value={data.recommended_arrival || t("cruiseArrivalDefault")} />
               <BoardingFact icon={Briefcase} label={t("fldBagagem")} value={data.baggage_policy || t("attrConfirmarPending")} />

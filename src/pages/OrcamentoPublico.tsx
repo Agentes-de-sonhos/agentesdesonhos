@@ -1,3 +1,4 @@
+import { getQuoteOptionLabel } from "@/lib/quoteOptionLabel";
 import { useAgencyStartupContent } from "@/components/public/PublicAgencyStartup";
 import { isInfoOnlyService, countCommercialServices } from "@/lib/quoteInfoOnly";
 import { ModernQuoteShell } from "@/components/quote/modern/ModernQuoteShell";
@@ -1001,6 +1002,7 @@ function CollapsibleServiceCard({
     return out;
   };
 
+  const optionLabel = getQuoteOptionLabel(service);
   const detailItems = details.flatMap(parseDetail);
   const chipItems = detailItems.filter(d => d.label);
   const freeItems = detailItems.filter(d => !d.label);
@@ -1029,10 +1031,10 @@ function CollapsibleServiceCard({
         <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
           <div className="flex w-full min-w-0 flex-row flex-wrap items-center gap-x-1 gap-y-1 sm:gap-x-2">
             <span className="min-w-0 max-w-full shrink-0 break-words text-[13px] sm:text-sm font-bold uppercase tracking-normal text-left leading-snug" data-service-title>{getServiceLabel(service)}</span>
-            {service.option_label && (
+            {optionLabel && (
               <Badge variant="secondary" className="max-w-full shrink-0 px-2 sm:px-2.5 text-[11px] sm:text-xs gap-1 tracking-normal ring-1 ring-black/10" style={{ background: "var(--brand-tertiary)", color: "var(--brand-on-tertiary)" }}>
                 <Tag className="h-3 w-3 shrink-0" />
-                {service.option_label}
+                {optionLabel}
               </Badge>
             )}
           </div>
