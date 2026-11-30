@@ -1,4 +1,5 @@
 import { AgencyBrandLoader, useBrandLoaderHold } from "@/components/public/AgencyBrandLoader";
+import { useCurtiItineraryStartup } from "@/components/public/CurtiItineraryStartup";
 import { useEffect, useState } from "react";
 import { BrandText } from "@/components/ui/brand-text";
 import { setOgMeta, GENERIC_PUBLIC_META } from "@/lib/ogMeta";
@@ -99,10 +100,11 @@ export default function RoteiroPublico({ tokenOverride }: { tokenOverride?: stri
   useEffect(() => {
     setOgMeta(GENERIC_PUBLIC_META.itinerary);
     if (token) loadItinerary(token);
+    else setIsLoading(false);
   }, [token]);
 
 
-  const { data: agentProfile } = useQuery({
+  const { data: agentProfile, isPending: profileLoading } = useQuery({
     queryKey: ["agent-profile-itinerary", itinerary?.userId],
     queryFn: async () => {
       if (!itinerary?.userId) return null;
@@ -244,9 +246,12 @@ export default function RoteiroPublico({ tokenOverride }: { tokenOverride?: stri
   };
 
   const loaderLogo = (agentProfile as any)?.agency_logo_url || (itineraryBrand as any)?.agency_logo_url || null;
-  const profilePending = !!itinerary?.userId && agentProfile === undefined;
-  const showBrandLoader = useBrandLoaderHold(isLoading || profilePending, loaderLogo);
+  const profilePending = !!itinerary?.userId && profileLoading;
+  const pending = isLoading || profilePending;
+  const singleCurtiLoader = useCurtiItineraryStartup(!pending);
+  const showBrandLoader = useBrandLoaderHold(pending, singleCurtiLoader ? null : loaderLogo);
   if (showBrandLoader) {
+    if (singleCurtiLoader) return null;
     return (
       <AgencyBrandLoader
         logoUrl={loaderLogo}

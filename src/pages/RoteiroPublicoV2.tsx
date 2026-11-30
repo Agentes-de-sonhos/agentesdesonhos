@@ -2,7 +2,7 @@ import { AgencyBrandLoader } from "@/components/public/AgencyBrandLoader";
 import { usePublicLoaderBrand } from "@/hooks/usePublicLoaderBrand";
 import { useEffect, useState, lazy, Suspense } from "react";
 import { useParams } from "react-router-dom";
-import { Loader2 } from "lucide-react";
+import { useCurtiItineraryStartup } from "@/components/public/CurtiItineraryStartup";
 import { supabase } from "@/integrations/supabase/client";
 import { itineraryTranslator } from "@/i18n/publicMaterials/itinerary";
 
@@ -23,6 +23,7 @@ export default function RoteiroPublicoV2({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const singleCurtiLoader = useCurtiItineraryStartup(!loading && (!!error || !shareToken));
   const t = itineraryTranslator(null);
   const loaderBrand = usePublicLoaderBrand(agencySlug);
   const cacheKey = agencySlug && accessCode ? `c:${agencySlug}/${accessCode}` : null;
@@ -58,6 +59,7 @@ export default function RoteiroPublicoV2({
   }, [agencySlug, accessCode]);
 
   if (loading) {
+    if (singleCurtiLoader) return null;
     return (
       <AgencyBrandLoader logoUrl={loaderBrand.logoUrl} agencyName={loaderBrand.agencyName} brandColor={loaderBrand.primaryColor} cacheKey={cacheKey} />
     );
@@ -75,7 +77,7 @@ export default function RoteiroPublicoV2({
   }
 
   return (
-    <Suspense fallback={<AgencyBrandLoader logoUrl={loaderBrand.logoUrl} agencyName={loaderBrand.agencyName} brandColor={loaderBrand.primaryColor} cacheKey={cacheKey} />}>
+    <Suspense fallback={singleCurtiLoader ? null : <AgencyBrandLoader logoUrl={loaderBrand.logoUrl} agencyName={loaderBrand.agencyName} brandColor={loaderBrand.primaryColor} cacheKey={cacheKey} />}>
       <RoteiroPublico tokenOverride={shareToken} />
     </Suspense>
   );

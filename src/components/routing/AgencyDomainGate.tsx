@@ -18,6 +18,8 @@ import PublicDomainRoot, { publicDomainRootLabel } from "@/components/routing/Pu
 import { resolveAgencyFaviconUrl } from "@/lib/agencySiteBrand";
 import { AgencyBrandSpinner, AgencyStartupOverlay, agencyLoaderBackdropClass, isAgencyLoaderSuppressed, isAgencyStartupPath } from "@/components/whitelabel/AgencyBrandSpinner";
 
+import { CurtiItineraryStartup, CurtiItineraryStartupContext, isCurtiItineraryStartup } from "@/components/public/CurtiItineraryStartup";
+
 import { useNoindex } from "@/hooks/useNoindex";
 import { useAgencyFavicon } from "@/hooks/useAgencyFavicon";
 
@@ -81,7 +83,8 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
   // The Innovati editor preview uses the same single opening as the custom domain.
   const startupHostname = isInnovatiHost(host) ? host! : browserHost;
   const [brandedEntry] = useState(() => isAgencyStartupPath(startupHostname, browserPath));
-  const [entryVisible, setEntryVisible] = useState(brandedEntry);
+  const [curtiItineraryEntry] = useState(() => isCurtiItineraryStartup(host, browserPath));
+  const [entryVisible, setEntryVisible] = useState(brandedEntry || curtiItineraryEntry);
   const finishEntry = useCallback(() => setEntryVisible(false), []);
 
   const { data, isLoading } = useQuery({
@@ -184,6 +187,17 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
 
   // Uma só camada branca sobre as etapas de DNS/roteamento e acesso.
   // Mantém o mesmo nó enquanto chegam o perfil e o JS da página.
+  if (curtiItineraryEntry && host && (isLoading || data)) {
+    return (
+      <CurtiItineraryStartupContext.Provider value={finishEntry}>
+        {entryVisible && <CurtiItineraryStartup />}
+        {data && <Suspense fallback={null}>
+          <AgencyDomainRoutes info={withSiteContacts(data)} onStartupReady={finishEntry} />
+        </Suspense>}
+      </CurtiItineraryStartupContext.Provider>
+    );
+  }
+
   if (brandedEntry && host && (isLoading || data)) {
     return (
       <>
