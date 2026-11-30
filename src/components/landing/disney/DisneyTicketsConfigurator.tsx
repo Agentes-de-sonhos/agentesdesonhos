@@ -33,7 +33,7 @@ const formatPhone = (v: string) => {
 function Step({ label, title, children, innerRef }: { label: string; title: string; children: React.ReactNode; innerRef?: (el: HTMLDivElement | null) => void }) {
   return (
     <div ref={innerRef} className="scroll-mt-28 rounded-xl border border-border bg-card p-5 shadow-sm md:p-8">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{label}</p>
+      <p data-disney-kicker className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{label}</p>
       <h3 className="mt-2 text-balance text-2xl font-semibold leading-tight md:text-3xl">{title}</h3>
       <div className="mt-6">{children}</div>
     </div>

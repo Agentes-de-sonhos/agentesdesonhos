@@ -10,6 +10,7 @@ import { AgencySiteLayout } from "@/components/whitelabel/AgencySiteLayout";
 import { InnovatiFounderStory } from "@/components/whitelabel/InnovatiFounder";
 import AgencySiteHome from "@/pages/whitelabel/AgencySiteHome";
 import UniversalLandingPage from "@/pages/whitelabel/UniversalLandingPage";
+import DisneyLandingPage from "@/pages/whitelabel/DisneyLandingPage";
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { rpc: vi.fn(async () => ({ data: [], error: null })), auth: { getSession: vi.fn(async () => ({ data: { session: null } })) } },
@@ -295,4 +296,23 @@ it("personaliza a Universal só na Shopping e mantém o filtro de hospedagem fun
   rerender(renderFor("www.curtiviagens.com.br"));
   expect(container.querySelector("main[data-shopping-universal]")).toBeNull();
   expect(within(container.querySelector("main")!).queryByText("Gastronomia e entretenimento")).toBeNull();
+});
+
+it("personaliza a Disney da Shopping e retira o rodapé de revisão do modelo compartilhado", () => {
+  const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.shoppingviagens.com.br", agency_name: "Shopping Viagens", phone: "11947148466" };
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const renderFor = (hostname: string) => <HelmetProvider><QueryClientProvider client={client}><MemoryRouter><DisneyLandingPage info={{ ...info, hostname }} /></MemoryRouter></QueryClientProvider></HelmetProvider>;
+  const { container, rerender } = render(renderFor(info.hostname));
+  const disney = container.querySelector("main[data-shopping-disney]")!;
+  expect(disney.querySelector("[data-testid='disney-configurator'] [data-disney-kicker]")).toHaveTextContent("Etapa 1 de 4");
+  expect(within(disney).getByRole("link", { name: "Solicitar cotação", exact: true })).toHaveClass("wl-disney-quote");
+  const hotels = within(disney.querySelector("#hoteis")!);
+  const moderate = hotels.getByRole("tab", { name: /^Moderada/ });
+  fireEvent.click(moderate);
+  expect(moderate).toHaveAttribute("aria-selected", "true");
+  expect(within(disney).queryByText(/Conteúdo revisado em fontes oficiais/)).toBeNull();
+  expect(within(disney).getAllByText(/^Foto:/).length).toBeGreaterThan(0);
+  rerender(renderFor("www.curtiviagens.com.br"));
+  expect(container.querySelector("main[data-shopping-disney]")).toBeNull();
+  expect(within(container.querySelector("main")!).queryByText(/Conteúdo revisado em fontes oficiais/)).toBeNull();
 });

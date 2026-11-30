@@ -2844,29 +2844,29 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   }
 }
 
-/* Universal: Shopping accent on editorial labels and actionable hotel filters. */
-.wl-shopping-official main[data-shopping-universal] [data-universal-kicker] {
+/* Orlando park pages: Shopping accent on editorial labels and hotel filters. */
+.wl-shopping-official main:is([data-shopping-universal], [data-shopping-disney]) :is([data-universal-kicker], [data-disney-kicker]) {
   color: var(--shopping-brand-red);
 }
-.wl-shopping-official main[data-shopping-universal] [data-universal-kicker="hero"] {
+.wl-shopping-official main:is([data-shopping-universal], [data-shopping-disney]) :is([data-universal-kicker="hero"], [data-disney-kicker="hero"]) {
   display: inline-block;
   border-radius: 0.25rem;
   background: var(--shopping-brand-tint);
   padding: 0.3rem 0.55rem;
 }
-.wl-shopping-official main[data-shopping-universal] #hoteis [role="tab"] {
+.wl-shopping-official main:is([data-shopping-universal], [data-shopping-disney]) #hoteis [role="tab"] {
   border-color: var(--shopping-brand-red);
   color: var(--shopping-brand-red);
 }
-.wl-shopping-official main[data-shopping-universal] #hoteis [role="tab"][aria-selected="false"]:is(:hover, :focus-visible) {
+.wl-shopping-official main:is([data-shopping-universal], [data-shopping-disney]) #hoteis [role="tab"][aria-selected="false"]:is(:hover, :focus-visible) {
   background-color: var(--shopping-brand-tint);
 }
-.wl-shopping-official main[data-shopping-universal] :is(
-  #hoteis [role="tab"][aria-selected="true"], .wl-universal-plan
+.wl-shopping-official main:is([data-shopping-universal], [data-shopping-disney]) :is(
+  #hoteis [role="tab"][aria-selected="true"], .wl-universal-plan, .wl-disney-quote, [data-testid="disney-submit"]
 ) {
   background-color: var(--shopping-brand-red);
   color: #fff;
 }
-.wl-shopping-official main[data-shopping-universal] .wl-universal-plan:is(:hover, :focus-visible) {
+.wl-shopping-official main:is([data-shopping-universal], [data-shopping-disney]) :is(.wl-universal-plan, .wl-disney-quote, [data-testid="disney-submit"]):is(:hover, :focus-visible):not(:disabled) {
   background-color: color-mix(in srgb, var(--shopping-brand-red) 90%, black);
 }

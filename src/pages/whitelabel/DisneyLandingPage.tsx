@@ -16,7 +16,7 @@ import { useNoindex } from "@/hooks/useNoindex";
 import { DisneyParkMapTrigger } from "@/components/orlando/DisneyParkMapDialog";
 import { DisneyTicketsConfigurator } from "@/components/landing/disney/DisneyTicketsConfigurator";
 import {
-  DISNEY_CONTENT_REVIEWED_AT, DISNEY_EVENTS, DISNEY_FAQ, DISNEY_HERO, DISNEY_HOTEL_BENEFITS,
+  DISNEY_EVENTS, DISNEY_FAQ, DISNEY_HERO, DISNEY_HOTEL_BENEFITS,
   DISNEY_LOGOS, DISNEY_SPRINGS, DISNEY_THEME_PARK_CARDS, DISNEY_WATER_PARK_CARDS, EVENT_STATUS_LABEL,
   type DisneyPark,
 } from "@/components/landing/disney/content";
@@ -30,7 +30,7 @@ const body = "text-pretty text-[16px] leading-7 text-muted-foreground md:text-[1
 function Intro({ kicker, title, children }: { kicker?: string; title: string; children?: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      {kicker && <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">{kicker}</p>}
+      {kicker && <p data-disney-kicker className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">{kicker}</p>}
       <h2 className={heading}>{title}</h2>
       {children ? <div className={`mt-5 space-y-4 ${body}`}>{children}</div> : null}
     </div>
@@ -85,7 +85,7 @@ function Hero() {
                 <div className={`${W} relative flex h-full flex-col justify-end pb-16 md:justify-center md:pb-0`}>
                   <div className="max-w-xl text-background">
                     <img src={DISNEY_LOGOS[s.park]} alt="" className="mb-5 h-16 w-auto object-contain brightness-0 invert drop-shadow md:h-20" data-testid="hero-logo" />
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-background/80">{s.kicker}</p>
+                    <p data-disney-kicker="hero" className="text-xs font-bold uppercase tracking-[0.2em] text-background/80">{s.kicker}</p>
                     <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight md:text-6xl">{s.title}</h1>
                     <p className="mt-4 text-pretty text-base leading-7 text-background/90 md:text-lg">{s.subtitle}</p>
                   </div>
@@ -180,12 +180,14 @@ function HotelsGallery() {
 export default function DisneyLandingPage({ info, embedded = false }: { info: AgencyDomainInfo; embedded?: boolean }) {
   useAgencySiteThemeOnBody(info.hostname);
   const mundoSeo = !!mundoSeoPage(info.hostname, "/disney");
-  useNoindex(!mundoSeo && resolveSiteProfile(info.hostname).key !== "arenaOfficial");
+  const profile = resolveSiteProfile(info.hostname);
+  const shopping = profile.key === "shoppingOfficial";
+  useNoindex(!mundoSeo && profile.key !== "arenaOfficial");
   useEffect(() => { if (mundoSeo) return; document.title = `Walt Disney World Resort | ${info.agency_name ?? "Ingressos e hotéis"}`; }, [info.agency_name, mundoSeo]);
   return (
     <div className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
-      {!embedded && ((resolveSiteProfile(info.hostname).headerNav || resolveSiteProfile(info.hostname).key === "shoppingOfficial") ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
-      <main>
+      {!embedded && (profile.headerNav || shopping ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
+      <main data-shopping-disney={shopping || undefined}>
         <Hero />
         <section id="ingressos" className="scroll-mt-24 wl-alt-gradient py-16 md:py-20"><div className={W}><DisneyTicketsConfigurator hostname={info.hostname} /></div></section>
 
@@ -254,7 +256,7 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
             <ul className="mx-auto mt-6 max-w-3xl space-y-2 text-sm leading-6 text-muted-foreground">{DISNEY_HOTEL_BENEFITS.map((b) => <li key={b}>• {b}</li>)}</ul>
             <HotelsGallery />
             <div className="mx-auto mt-10 max-w-[1120px] rounded-md border border-dashed border-border p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Em breve · fora do catálogo atual</p>
+              <p data-disney-kicker className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">Em breve · fora do catálogo atual</p>
               {DISNEY_FUTURE_HOTELS.map((h) => (
                 <p key={h.slug} className="mt-2 text-sm"><Link to={agencyContextHref(`/disney/hoteis/${h.slug}`)} className="font-semibold text-primary hover:underline">{h.name}</Link> — Deluxe, inauguração anunciada para {h.opening}.</p>
               ))}
@@ -264,10 +266,9 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
 
         <section id="duvidas" className="scroll-mt-24 bg-background py-16 md:py-24">
           <div className={`${W} max-w-3xl`}>
-            <Intro title="Dúvidas frequentes" />
+            <Intro kicker={shopping ? "Antes de solicitar" : undefined} title="Dúvidas frequentes" />
             <div className="mt-10 space-y-3">{DISNEY_FAQ.map(([q, a]) => <details key={q} className="rounded-md border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-sm leading-6 text-muted-foreground">{a}</p></details>)}</div>
-            <div className="mt-10 flex justify-center"><a href="#ingressos"><Button size="lg" className="rounded-md">Solicitar cotação</Button></a></div>
-            <p className="mt-10 text-center text-xs text-muted-foreground">Conteúdo revisado em fontes oficiais Disney em {DISNEY_CONTENT_REVIEWED_AT.split("-").reverse().join("/")}. Disponibilidade, preços e operação são confirmados na cotação. Sem afiliação oficial com a Disney.</p>
+            <div className="mt-10 flex justify-center"><Button asChild size="lg" className="wl-disney-quote rounded-md"><a href="#ingressos">Solicitar cotação</a></Button></div>
           </div>
         </section>
       </main>
