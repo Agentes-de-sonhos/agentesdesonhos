@@ -1,18 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { SHOPPING_PREVIEW_INFO, SHOPPING_PREVIEW_PROFILE } from "@/lib/adsBriefingPreview";
-import { resolveAgencyHeaderBrandPreset, resolveAgencyLogoUrl } from "@/lib/agencySiteBrand";
+import { resolveAgencyHeaderBrandPreset, resolveAgencyLogoUrl, resolveAgencySiteLogoOverride, resolveAgencySiteLogoUrl } from "@/lib/agencySiteBrand";
 import { siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { isUniversalLandingEnabled } from "@/lib/universalLandingAccess";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 
 describe("Shopping Viagens official site", () => {
-  it.each(["shoppingviagens.com.br", "www.shoppingviagens.com.br"])("uses the account's registered logo on %s", hostname => {
+  it.each(["shoppingviagens.com.br", "www.shoppingviagens.com.br"])("shows the transparent web logo on %s without changing the account image", hostname => {
     const logo = "https://cdn.example.com/shopping/logo.jpg";
     const profile = resolveSiteProfile(hostname);
     expect(profile.key).toBe("shoppingOfficial");
     expect(isUniversalLandingEnabled(hostname)).toBe(true);
     expect(profile.textualWordmark).toBe(false);
     expect(resolveAgencyLogoUrl({ ...SHOPPING_PREVIEW_INFO, hostname, logo_url: logo })).toBe(logo);
+    expect(resolveAgencySiteLogoUrl({ ...SHOPPING_PREVIEW_INFO, hostname, logo_url: logo })).toBe("/shopping-viagens/logo-transparente.webp");
+    expect(resolveAgencySiteLogoOverride(hostname)).toBe("/shopping-viagens/logo-transparente.webp");
     expect(resolveAgencyHeaderBrandPreset(hostname).logoOnly).toBe(true);
   });
 
@@ -22,6 +24,7 @@ describe("Shopping Viagens official site", () => {
     }
     for (const host of ["www.immturismo.com.br", "www.innovati.tur.br", SHOPPING_PREVIEW_INFO.hostname]) {
       expect(siteThemeRootClass(host).split(" ")).not.toContain("wl-shopping-official");
+      expect(resolveAgencySiteLogoOverride(host)).toBeNull();
     }
   });
 

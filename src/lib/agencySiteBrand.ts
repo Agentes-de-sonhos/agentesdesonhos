@@ -203,11 +203,21 @@ const DRICA_HEADER_BRAND_PRESET: AgencyHeaderBrandPreset = {
  * with different proportions can be sized independently without affecting any
  * other tenant or the footer/public documents.
  */
+const SHOPPING_SITE_LOGO = "/shopping-viagens/logo-transparente.webp";
+
+export function resolveAgencySiteLogoOverride(hostname?: string | null): string | null {
+  const host = normalizeBrandHost(hostname);
+  return host === "shoppingviagens.com.br" || host === "www.shoppingviagens.com.br" ? SHOPPING_SITE_LOGO : null;
+}
+
+export function resolveAgencySiteLogoUrl(info: AgencyDomainInfo): string | null {
+  return resolveAgencySiteLogoOverride(info.hostname) ?? resolveAgencyLogoUrl(info);
+}
+
 const SHOPPING_HEADER_BRAND_PRESET: AgencyHeaderBrandPreset = {
   logoOnly: true,
   headerClassName: "h-20",
-  // The account's original image has large white margins; frame it without modifying the file.
-  logoClassName: "h-14 w-[170px] max-w-full object-cover md:w-[200px]",
+  logoClassName: "h-12 w-auto max-w-[128px] object-contain md:h-14 md:max-w-[168px]",
 };
 
 const HEADER_BRAND_BY_HOSTNAME: Record<string, AgencyHeaderBrandPreset> = {

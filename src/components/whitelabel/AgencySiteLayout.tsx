@@ -53,7 +53,7 @@ import { useAgencyBrandTheme } from "@/lib/useAgencyBrandTheme";
 import {
   logoIncludesWordmark,
   resolveAgencyHeaderBrandPreset,
-  resolveAgencyLogoUrl,
+  resolveAgencySiteLogoUrl,
 } from "@/lib/agencySiteBrand";
 import { resolveSiteContacts } from "@/lib/agencySiteContacts";
 import { resolveSiteProfile, type AgencySiteNavItem } from "@/lib/agencySiteProfile";
@@ -166,7 +166,7 @@ export function AgencyBrandBar({
   const [open, setOpen] = useState(false);
   const name = agencyDisplayName(info);
   const editorial = isEditorialTheme(info.hostname);
-  const logoUrl = resolveAgencyLogoUrl(info);
+  const logoUrl = resolveAgencySiteLogoUrl(info);
   const headerBrand = resolveAgencyHeaderBrandPreset(info.hostname);
   const headerLogoUrl = headerBrand.logoUrl ?? logoUrl;
   const blogStatus = usePublicBlogStatus(navOverride || resolveSiteProfile(info.hostname).presentation ? null : info.hostname).data;
@@ -390,7 +390,7 @@ export function AgencyFooter({
   const location = [info.city, info.state].filter(Boolean).join(" · ");
   const editorial = isEditorialTheme(info.hostname);
   const luxury = isLuxuryTheme(info.hostname);
-  const logoUrl = resolveAgencyLogoUrl(info);
+  const logoUrl = resolveAgencySiteLogoUrl(info);
   /* Paraíso: rodapé com selos IATA/Cadastur e endereço no lugar da descrição. */
   const paraisoFooter = /paraisoviagens\.com$/i.test(info.hostname ?? "");
   /* Canais extras declarativos (e-mail público / Instagram) — vazio por padrão. */

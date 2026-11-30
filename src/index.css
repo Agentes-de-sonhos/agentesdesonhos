@@ -2752,10 +2752,29 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-paraiso-newsletter-photo { grid-area: 1 / 2 / 3 / 3; min-height: 21rem; }
 }
 
-/* Shopping Viagens: red from the registered agency brand, on the homepage only. */
-.wl-shopping-official {
-  --shopping-brand-red: #EB131B;
+/* Shopping Viagens: a deeper public-site accent, without touching the account palette or logo. */
+.wl-editorial.wl-mundo.wl-shopping-official {
+  --shopping-brand-red: #B91C24;
+  --shopping-brand-red-hsl: 357 74% 42%;
+  --shopping-map-tint: #F1D5D6;
   --shopping-brand-tint: #FEF8F8;
+  --brand-primary: var(--shopping-brand-red) !important;
+  --brand-primary-hsl: var(--shopping-brand-red-hsl) !important;
+  --brand-secondary: #F2CED0 !important;
+  --brand-secondary-hsl: 357 58% 88% !important;
+  --brand-tertiary: var(--shopping-brand-tint) !important;
+  --brand-tertiary-hsl: 0 75% 98% !important;
+  --brand-on-primary: #fff !important;
+  --primary: var(--shopping-brand-red-hsl);
+  --primary-foreground: 0 0% 100%;
+  --ring: var(--shopping-brand-red-hsl) !important;
+  --wl-accent-red: var(--shopping-brand-red-hsl);
+  --wl-red: var(--shopping-brand-red-hsl);
+}
+/* Preserve the blue cruise band and its established neutral/white accents. */
+.wl-shopping-official #autoridade {
+  --brand-primary: #0F1729;
+  --primary: 222 47% 11%;
 }
 .wl-shopping-official main:has(> #topo)
   :is(.wl-kicker, .wl-orlando-step-kicker):not(#topo *, #autoridade *),
@@ -2763,12 +2782,12 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   :is(.wl-kicker, .wl-orlando-step-kicker):not(#topo *, #autoridade *) svg {
   color: var(--shopping-brand-red) !important;
 }
-.wl-shopping-official main #cotacao :is(.wl-qq-heading, .wl-qq-tab-active) {
+.wl-shopping-official main #cotacao :is(.wl-qq-heading, .wl-qq-tab-active, .wl-qq-submit) {
   background-color: var(--shopping-brand-red) !important;
   border-color: var(--shopping-brand-red) !important;
   color: #fff !important;
 }
-.wl-shopping-official main #cotacao .wl-qq-tab-active svg {
+.wl-shopping-official main #cotacao :is(.wl-qq-tab-active, .wl-qq-submit) svg {
   color: #fff !important;
 }
 .wl-shopping-official main #cotacao .wl-qq-tab-idle {
@@ -2795,13 +2814,15 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   color: var(--shopping-brand-red) !important;
 }
 .wl-shopping-official main :is(
-  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a),
+  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a), #ingressos-orlando .wl-orlando-home-cta,
   #atendimento .wl-step-num, #atendimento ol > li > span[aria-hidden="true"]
 ) {
   background-color: var(--shopping-brand-red) !important;
   color: #fff !important;
 }
-.wl-shopping-official main :is(#resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a)):is(:hover, :focus-visible):not(:disabled) {
+.wl-shopping-official main :is(
+  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a), #ingressos-orlando .wl-orlando-home-cta, #cotacao .wl-qq-submit
+):is(:hover, :focus-visible):not(:disabled) {
   background-color: color-mix(in srgb, var(--shopping-brand-red) 88%, black) !important;
 }
 .wl-editorial.wl-mundo.wl-shopping-official > header,

@@ -12,9 +12,9 @@ const PALETTES = {
     marker: "fill-[#254F87]",
   },
   shopping: {
-    available: "fill-[#FAD0D1] [@media(hover:hover)]:group-hover:fill-[#EB131B] group-focus-visible:fill-[#EB131B]",
-    hover: "fill-[#EB131B]",
-    active: "fill-[#EB131B]",
+    available: "fill-[var(--shopping-map-tint,#F1D5D6)] [@media(hover:hover)]:group-hover:fill-[var(--shopping-brand-red,#B91C24)] group-focus-visible:fill-[var(--shopping-brand-red,#B91C24)]",
+    hover: "fill-[var(--shopping-brand-red,#B91C24)]",
+    active: "fill-[var(--shopping-brand-red,#B91C24)]",
     marker: "fill-black",
   },
 } as const;

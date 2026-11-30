@@ -259,6 +259,8 @@ it("mantém as setas da Shopping à direita e acima do solicitador", () => {
   expect(nav.getByRole("button", { name: "Ir para o destaque 1" })).toHaveAttribute("aria-current", "true");
   expect(container.querySelector("header [aria-label='Ver certificado Cadastur']")).not.toBeNull();
   expect(container.querySelector("footer [aria-label='Ver certificado Cadastur']")).not.toBeNull();
+  expect(container.querySelector("header img[alt='Logo Shopping Viagens']")).toHaveAttribute("src", "/shopping-viagens/logo-transparente.webp");
+  expect(container.querySelector("footer img[alt='Logo Shopping Viagens']")).toHaveAttribute("src", "/shopping-viagens/logo-transparente.webp");
   expect(container.querySelector("#resorts svg")).toHaveAttribute("data-map-palette", "shopping");
   const highlights = container.querySelector("#destinos")!;
   expect(highlights.querySelectorAll("[data-destination]")).toHaveLength(6);
