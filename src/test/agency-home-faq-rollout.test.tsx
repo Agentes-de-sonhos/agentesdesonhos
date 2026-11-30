@@ -118,11 +118,17 @@ it("coloca Visto Americano depois de Especialidades e ancora a seção da home d
   expect(visaLink).toHaveAttribute("href", "/#visto-americano");
   const specialties = nav.getByText("Especialidades", { exact: true });
   expect(specialties.compareDocumentPosition(visaLink) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(container.querySelectorAll("#visto-americano")).toHaveLength(1);
   const section = within(container.querySelector("#visto-americano")! as HTMLElement);
-  expect(section.getByRole("heading", { name: "Vai viajar para os Estados Unidos?" })).toBeInTheDocument();
-  fireEvent.click(section.getByRole("button", { name: "Pedir orientação sobre o visto" }));
-  expect(section.getByRole("textbox", { name: "WhatsApp" })).toBeInTheDocument();
-  expect(section.queryByLabelText(/passaporte|documento/i)).toBeNull();
+  expect(section.getByRole("heading", { name: "Quanto tempo falta para a sua entrevista?" })).toBeInTheDocument();
+  expect(section.getByText(/A Innovati Travel orienta/)).toBeInTheDocument();
+  expect(section.queryByText(/Curti Viagens/)).toBeNull();
+  expect(section.getByRole("link", { name: "Conhecer a assessoria completa" })).toHaveAttribute("href", "/visto-americano");
+  const recife = section.getByRole("tab", { name: "Recife" });
+  fireEvent.click(recife);
+  expect(recife).toHaveAttribute("aria-selected", "true");
+  expect(section.getByRole("heading", { name: "Recife" })).toBeInTheDocument();
+  expect(container.querySelector("#resorts svg")).toHaveAttribute("data-map-palette", "innovati");
 });
 
 it("mantém os controles da Innovati à esquerda no fluxo do banner, acima da cotação", () => {

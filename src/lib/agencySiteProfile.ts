@@ -1558,12 +1558,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         vision: "Que todas as pessoas possam ter a experiência de vivenciar lugares diferentes da sua realidade, ampliando assim sua capacidade de entender o mundo e o lugar onde vive",
       },
     },
-    visaConsult: {
-      kicker: "Visto Americano",
-      title: "Vai viajar para os Estados Unidos?",
-      text: "Converse com a Innovati Travel sobre os primeiros passos para solicitar o visto de turismo. A decisão sobre a emissão do visto é da autoridade consular.",
-      cta: "Pedir orientação sobre o visto",
-    },
+    visaHome: true,
     newsletterDirectGroupUrl: "https://chat.whatsapp.com/KzyQhTCtZGy6iVfgRcOUbI?mode=r_c",
     partners: [{ name: "Cativa Operadora", logo: "/innovati-travel/cativa-operadora.png" }],
     seo: { title: "Innovati Travel", description: "Consultoria personalizada de viagens em família: Orlando, cruzeiros, resorts, Brasil, Estados Unidos e Canadá com a Innovati Travel." },

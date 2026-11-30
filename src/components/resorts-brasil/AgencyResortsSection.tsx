@@ -19,13 +19,16 @@ export function AgencyResortsSection({
   title = "Explore os resorts do Brasil",
   curation = EMPTY_CURATION,
   agencyName,
+  mapPalette,
 }: {
   allHref: string;
   resortHref: (slug: string) => string;
   title?: string;
   curation?: ResortCuration;
   agencyName?: string;
+  mapPalette?: "innovati";
 }) {
+  const innovatiPalette = mapPalette === "innovati";
   const visible = useMemo(() => applyCuration(BRAZIL_RESORTS, curation), [curation]);
   const featured = useMemo(() => new Set(curation.featured), [curation]);
   const counts = useMemo(() => {
@@ -55,7 +58,7 @@ export function AgencyResortsSection({
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
         {/* Mapa + botão único */}
         <div className="flex flex-col items-center gap-6">
-        <svg viewBox={BRAZIL_VIEWBOX} className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" role="group" aria-label="Mapa do Brasil por estado">
+        <svg viewBox={BRAZIL_VIEWBOX} data-map-palette={mapPalette} className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" role="group" aria-label="Mapa do Brasil por estado">
           {STATES.map(([uf, name]) => {
             const shape = BRAZIL_STATE_PATHS[uf];
             if (!shape) return null;
@@ -64,8 +67,8 @@ export function AgencyResortsSection({
             return (
               <g
                 key={uf}
-                data-region={n ? REGION_OF[uf] : undefined}
-                data-map-region={REGION_OF[uf]}
+                data-region={!innovatiPalette && n ? REGION_OF[uf] : undefined}
+                data-map-region={innovatiPalette ? undefined : REGION_OF[uf]}
                 data-active={active || undefined}
                 role={n ? "button" : undefined}
                 tabIndex={n ? 0 : -1}
@@ -81,17 +84,21 @@ export function AgencyResortsSection({
                   strokeWidth={1.5}
                   strokeLinejoin="round"
                   className={cn(
-                    "stroke-card transition-colors duration-200",
-                    !n && "fill-muted",
-                    n > 0 && !active && "fill-primary/20 group-hover:fill-primary/45 group-focus-visible:fill-primary/45",
-                    active && "fill-primary",
+                    "transition-colors duration-200",
+                    innovatiPalette
+                      ? cn("stroke-white", !n ? "fill-[#F0F2F5]" : active ? "fill-[#FFBE85]"
+                        : "fill-[#C7DCF1] [@media(hover:hover)]:group-hover:fill-[#8DB5DF] group-focus-visible:fill-[#8DB5DF]")
+                      : cn("stroke-card", !n && "fill-muted",
+                        n > 0 && !active && "fill-primary/20 group-hover:fill-primary/45 group-focus-visible:fill-primary/45",
+                        active && "fill-primary"),
                   )}
                 />
                 {n > 0 && (
                   <g className="pointer-events-none">
-                    <circle cx={shape.cx} cy={shape.cy} r={17} className={active ? "fill-background" : "fill-primary"} />
-                    <text x={shape.cx} y={shape.cy} dy="0.35em" textAnchor="middle" fontSize={15} fontWeight={700}
-                      className={active ? "fill-primary" : "fill-primary-foreground"}>{n}</text>
+                    <circle cx={shape.cx} cy={shape.cy} r={innovatiPalette ? 18 : 17} strokeWidth={innovatiPalette ? 2 : undefined}
+                      className={innovatiPalette ? "fill-[#254F87] stroke-white" : active ? "fill-background" : "fill-primary"} />
+                    <text x={shape.cx} y={shape.cy} dy="0.35em" textAnchor="middle" fontSize={innovatiPalette ? 23 : 15} fontWeight={700}
+                      className={innovatiPalette ? "fill-white" : active ? "fill-primary" : "fill-primary-foreground"}>{n}</text>
                   </g>
                 )}
               </g>

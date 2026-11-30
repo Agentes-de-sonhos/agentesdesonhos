@@ -1373,9 +1373,11 @@ export default function AgencySiteHome({
                 )}
               </div>
             </section>
-            {profile.visaConsult && (
+            {profile.key === "innovatiOfficial" && profile.visaHome ? (
+              <UsVisaHomeTeaser agencyName={name} />
+            ) : profile.visaConsult ? (
               <AgencyVisaConsultSection hostname={hostname ?? ""} content={profile.visaConsult} />
-            )}
+            ) : null}
             </Fragment>
           );
         }
@@ -1991,6 +1993,7 @@ export default function AgencySiteHome({
                 resortHref={(slug) => agencySiteHref(`/resorts-brasil/${slug}`)}
                 curation={resortCuration}
                 agencyName={name}
+                mapPalette={profile.key === "innovatiOfficial" ? "innovati" : undefined}
               />
             </div>
           </section>
@@ -2003,7 +2006,7 @@ export default function AgencySiteHome({
         return (
           <Fragment key={key}>
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
-            {(profile.key === "editorialDmc" || profile.visaHome) && (
+            {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
               // (o invólucro pai traz o degradê da seção Orlando).
               <div className="wl-alt-surface bg-card">

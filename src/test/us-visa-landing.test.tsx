@@ -46,3 +46,10 @@ describe("landing visto americano 100 Limites", () => {
     expect(screen.queryByRole("link", { name: /Falar com a Amanda/ })).toBeNull();
   });
 });
+
+it("personaliza a página e o WhatsApp para a Innovati sem mostrar a marca de outra agência", () => {
+  render(<MemoryRouter><HelmetProvider><UsVisaLandingPage info={{ hostname: "www.innovati.tur.br", agency_name: "Innovati Travel", phone: "11918578547" } as any} /></HelmetProvider></MemoryRouter>);
+  expect(screen.getByText("Assessoria Innovati Travel")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Falar pelo WhatsApp" })).toHaveAttribute("href", expect.stringContaining("https://wa.me/5511918578547?"));
+  expect(document.body.textContent).not.toMatch(/Curti Viagens|100 Limites|Amanda/);
+});
