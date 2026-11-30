@@ -21,6 +21,7 @@ import {
   Users,
   RefreshCw,
   X,
+  ChevronDown,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -75,7 +76,8 @@ interface CommunitySocialFeedProps {
 
 const DASHBOARD_PAGE_SIZE = 5;
 
-export function CommunitySocialFeed(_props: CommunitySocialFeedProps = {}) {
+export function CommunitySocialFeed({ defaultExpanded = false }: CommunitySocialFeedProps = {}) {
+  const [open, setOpen] = useState(defaultExpanded);
   const { user } = useAuth();
   const { role } = useUserRole();
   const { can } = usePermissions();
@@ -134,23 +136,34 @@ export function CommunitySocialFeed(_props: CommunitySocialFeedProps = {}) {
     <Card className="mx-0 w-full overflow-visible border-0 shadow-card md:rounded-none md:border-x-0 md:shadow-none lg:rounded-lg lg:border-x">
       <CardContent className="min-w-0 space-y-3 px-0 pb-5 pt-3 lg:px-6 lg:pt-5">
         <div
-          className="flex min-w-0 flex-col gap-3 px-3 sm:px-4 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-x-6 lg:gap-y-3 lg:px-0"
+          className="flex min-w-0 items-start gap-3 px-3 sm:px-4 lg:items-center lg:px-0"
           data-dashboard-community-header-row
         >
-          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <div className="min-w-0 flex-1 lg:flex-none">
             <MobileTopBar embedded />
           </div>
           {can("online_users.view") && (
-            <div
-              className="relative z-20 shrink-0 lg:col-start-3 lg:row-start-1 lg:justify-self-end"
-              data-dashboard-online-users
-            >
+            <div className="relative z-20 shrink-0" data-dashboard-online-users>
               <OnlineAgentsStrip compact />
             </div>
           )}
-          <div className="min-w-0 lg:col-start-2 lg:row-start-1" data-dashboard-community-actions>
-            <CommunityComposerLauncher compact onSubmit={createPost} isCreating={isCreating} />
-          </div>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-expanded={open}
+            aria-label={open ? "Recolher Comunidade" : "Expandir Comunidade"}
+            onClick={() => setOpen((v) => !v)}
+            className="ml-auto h-9 w-9 shrink-0 text-muted-foreground"
+            data-dashboard-community-toggle
+          >
+            <ChevronDown className={`h-5 w-5 transition-transform ${open ? "rotate-180" : ""}`} />
+          </Button>
+        </div>
+
+        {open && (<>
+        <div className="min-w-0 px-3 sm:px-4 lg:w-[88%] lg:px-0 xl:w-[78%]" data-dashboard-community-actions>
+          <CommunityComposerLauncher compact onSubmit={createPost} isCreating={isCreating} />
         </div>
 
         {/* Coluna de leitura ampla, alinhada ao título no dashboard Agentes de Sonhos. */}
@@ -227,6 +240,7 @@ export function CommunitySocialFeed(_props: CommunitySocialFeedProps = {}) {
           </div>
         )}
         </div>
+        </>)}
 
         {/* Galeria em tela cheia */}
         <PostLightbox

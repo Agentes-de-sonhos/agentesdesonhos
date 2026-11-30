@@ -146,9 +146,7 @@ export default function Dashboard() {
             </div>
             {can("community.public.view") && (
               <div className="min-w-0" data-dashboard-section="community">
-                <MobileCollapsibleSection title="Comunidade" icon={Users} iconClassName="text-primary" collapseOnDesktop>
-                  <CommunitySocialFeed />
-                </MobileCollapsibleSection>
+                <CommunitySocialFeed />
               </div>
             )}
           </section>
