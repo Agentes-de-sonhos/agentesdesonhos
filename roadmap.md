@@ -1,4 +1,5 @@
 # Roadmap
+- [x] CRM opção B: respiro de 25px entre subtítulo e ações, divisor sutil de 1px e controles de 38px; quatro testes aprovados, buscas e três páginas conferidas desktop/celular sem overflow ou erros; conteúdo preservado, sem publicar.
 - [x] Cabeçalhos e ações do CRM padronizados nas quatro páginas; 34 testes aprovados, navegação em posições idênticas, buscas, formulários sem gravar e maximização conferidos na conta real; desktop/celular sem overflow ou erros, conteúdo interno preservado, sem publicar.
 - [x] Dashboard: Notícias do Trade recolhida com abertura por todo o bloco e fechamento só pela seta; menu da conta fecha ao abrir/trocar abas; conferidos na sessão real, 75 testes aprovados, sem publicação.
 - [ ] Suporte: fila privada aplicada e avisos para Fernando com saudação à Nina preparados pelo Resend existente; 3 testes aprovados, chamado real de teste criado e encerrado. Bloqueio: função em produção ainda executa versão anterior, implantação manual indisponível nas ferramentas; aviso permanece pending com zero tentativas, entrega não confirmada. Chamados antigos preservados, sem reenvio retroativo.

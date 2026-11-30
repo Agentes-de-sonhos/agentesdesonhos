@@ -121,7 +121,7 @@ function KanbanTabsSurface({
       >
 
         {/* Cabeçalho único; ações da aba ativa em uma linha independente abaixo. */}
-        <div className="mb-2 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="mb-3 grid grid-cols-1 items-start gap-4 border-b border-border/40 pb-3 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="min-w-0">
             <PageHeader
               pageKey="gestao-clientes"
@@ -169,31 +169,31 @@ function KanbanTabsSurface({
           <div
             ref={setToolbarEl}
             data-testid="crm-toolbar-slot"
-            className="flex w-full min-w-0 items-center empty:hidden"
+            className="flex w-full min-w-0 items-center empty:hidden [&_button]:h-[38px] [&_input]:h-[38px]"
           />
 
 
 
         <TabsContent
           value="funil"
-          className="mt-3 flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
+          className="mt-4 flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
         >
           <PermissionGate permission="opportunities.view"><KanbanBoard /></PermissionGate>
         </TabsContent>
         <TabsContent
           value="operacoes"
-          className="mt-3 flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
+          className="mt-4 flex min-h-0 flex-1 flex-col data-[state=inactive]:hidden"
         >
           <PermissionGate permission="operations.view"><OperationsModule /></PermissionGate>
         </TabsContent>
 
-        <TabsContent value="clientes" className="mt-3">
+        <TabsContent value="clientes" className="mt-4">
           <PermissionGate permission="clients.view"><ClientsModule /></PermissionGate>
         </TabsContent>
-        <TabsContent value="dashboard" className="mt-3">
+        <TabsContent value="dashboard" className="mt-4">
           <PermissionGate permission="dashboard.view"><DashboardModule /></PermissionGate>
         </TabsContent>
-        <TabsContent value="metas" className="mt-3">
+        <TabsContent value="metas" className="mt-4">
           <PermissionGate permission="goals.view"><SalesGoalsModule /></PermissionGate>
         </TabsContent>
       </Tabs>
