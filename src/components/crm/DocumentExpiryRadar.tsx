@@ -24,10 +24,11 @@ const FILTERS: { key: DocumentStatusKey | "todos"; label: string }[] = [
   { key: "em_dia", label: "Em dia" },
 ];
 
-export function DocumentExpiryRadar() {
+export function DocumentExpiryRadar({ search: externalSearch }: { search?: string }) {
   const { data = [], isLoading } = useDocumentExpiryRadar();
   const [filter, setFilter] = useState<DocumentStatusKey | "todos">("todos");
-  const [search, setSearch] = useState("");
+  const [localSearch, setSearch] = useState("");
+  const search = externalSearch ?? localSearch;
 
   const rows = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -74,12 +75,12 @@ export function DocumentExpiryRadar() {
             </button>
           );
         })}
-        <Input
+        {externalSearch === undefined && <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Buscar cliente, viajante ou documento..."
           className="h-9 w-full max-w-xs"
-        />
+        />}
       </div>
 
       {isLoading ? (

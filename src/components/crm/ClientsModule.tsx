@@ -173,6 +173,8 @@ export function ClientsModule() {
   const canDelete = can('clients.delete');
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
+  const [companySearch, setCompanySearch] = useState("");
+  const [documentSearch, setDocumentSearch] = useState("");
   const [statusFilter] = useState<string>("all");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(CLIENTS_DEFAULT_PAGE_SIZE);
@@ -441,8 +443,13 @@ export function ClientsModule() {
     <TooltipProvider delayDuration={200}>
       <div className="space-y-4">
         <KanbanToolbarSlot>
-          <CrmSearchField value={search} onChange={setSearch} label="Buscar clientes" placeholder="Buscar clientes" />
-          {canCreate && (
+          <CrmSearchField
+            value={contactView === "empresas" ? companySearch : contactView === "documentos" ? documentSearch : search}
+            onChange={contactView === "empresas" ? setCompanySearch : contactView === "documentos" ? setDocumentSearch : setSearch}
+            label={contactView === "empresas" ? "Buscar empresas" : contactView === "documentos" ? "Buscar cliente, viajante ou documento" : "Buscar clientes"}
+            placeholder={contactView === "empresas" ? "Buscar empresas" : contactView === "documentos" ? "Buscar cliente, viajante ou documento" : "Buscar clientes"}
+          />
+          {canCreate && contactView !== "documentos" && (
             <Button
               size="sm"
               className={crmCreateButtonClass}
@@ -459,7 +466,7 @@ export function ClientsModule() {
             </Button>
           )}
 
-          {canCreate && (
+          {canCreate && contactView === "pessoas" && (
             <Button
               variant="outline"
               size="sm"
@@ -792,9 +799,11 @@ export function ClientsModule() {
       </div>
 
       {contactView === "documentos" ? (
-        <DocumentExpiryRadar />
+        <DocumentExpiryRadar search={documentSearch} />
       ) : contactView === "empresas" ? (
         <AgencyCompaniesPanel
+          search={companySearch}
+          hideToolbar
           createRequested={companyCreateRequested}
           onCreateHandled={() => setCompanyCreateRequested(false)}
         />

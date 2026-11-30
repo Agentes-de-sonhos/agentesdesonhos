@@ -26,16 +26,21 @@ import { toast } from "sonner";
 export function AgencyCompaniesPanel({
   createRequested = false,
   onCreateHandled,
+  search: externalSearch,
+  hideToolbar = false,
 }: {
   /** Pedido de abertura do cadastro vindo da ação principal da área. */
   createRequested?: boolean;
   /** Confirma o consumo do pedido: ele nunca reabre sozinho depois. */
   onCreateHandled?: () => void;
+  search?: string;
+  hideToolbar?: boolean;
 }) {
   const { can } = usePermissions();
   const canCreate = can("clients.create");
   const canEdit = can("clients.edit");
-  const [search, setSearch] = useState("");
+  const [localSearch, setSearch] = useState("");
+  const search = externalSearch ?? localSearch;
   const debounced = useDebouncedValue(search);
   const {
     companies,
@@ -115,7 +120,7 @@ export function AgencyCompaniesPanel({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
+      {!hideToolbar && <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-0 flex-1 sm:max-w-xs">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -132,7 +137,7 @@ export function AgencyCompaniesPanel({
             Nova empresa
           </Button>
         )}
-      </div>
+      </div>}
 
       {isLoading ? (
         <Card className="rounded-2xl border-border/60 p-10">
