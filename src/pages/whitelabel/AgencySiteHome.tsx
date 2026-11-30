@@ -1039,7 +1039,7 @@ export default function AgencySiteHome({
             </div>
             )}
             {authority.companies?.items.length ? (
-              <div data-testid={seasonEnabled ? "cruise-season-companies" : undefined} className={`${container} ${seasonEnabled ? ((profile.key === "pristurBriefing22" || profile.key === "pristurOfficial") ? "pt-6 pb-14 md:pt-10 md:pb-20" : karibu ? "pt-6 pb-5 md:pt-10 md:pb-[1.875rem]" : "pt-6 pb-8 md:pt-10 md:pb-12") : "pb-16 md:pb-24"}`}>
+              <div data-testid={seasonEnabled ? "cruise-season-companies" : undefined} className={`${container} ${seasonEnabled ? ((profile.key === "pristurBriefing22" || profile.key === "pristurOfficial") ? "pt-6 pb-14 md:pt-10 md:pb-20" : karibu ? "pt-6 pb-5 md:pt-10 md:pb-[1.875rem]" : profile.key === "innovatiOfficial" ? "pt-6 pb-7 md:pt-10" : "pt-6 pb-8 md:pt-10 md:pb-12") : "pb-16 md:pb-24"}`}>
                 {seasonEnabled ? (
                   <p className="text-center text-lg font-semibold text-background/90 md:text-xl">Na {name}, você encontra as principais companhias marítimas. Planeje seu próximo cruzeiro.</p>
                 ) : (
