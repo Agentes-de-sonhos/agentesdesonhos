@@ -784,7 +784,7 @@ export default function AgencySiteHome({
 
   const current = slides[slide];
   const innovatiCruiseHeadline = innovatiOfficial && current?.title === "Seu próximo destino pode começar no mar";
-  const heroImagePositionClass = {
+  const heroImagePositionClass = innovatiCruiseHeadline ? "object-[78%_center] md:object-center" : {
     varenna: "object-[66%_center] md:object-[center_52%]",
     santoriniShip: "object-[64%_center] md:object-[center_58%]",
     airportTraveler: "object-[68%_center] md:object-[64%_28%]",
