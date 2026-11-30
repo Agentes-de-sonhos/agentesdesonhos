@@ -133,17 +133,18 @@ export function CommunitySocialFeed({ defaultExpanded = false }: CommunitySocial
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   return (
-    <Card className="mx-0 w-full overflow-visible border-0 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover md:rounded-none md:border-x-0 lg:rounded-lg">
+    <Card className="mx-0 w-full overflow-visible border border-border/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover md:rounded-none lg:rounded-lg">
       <CardContent className="min-w-0 space-y-3 px-0 pb-5 pt-3 lg:px-6 lg:pt-5">
         <div
-          className="flex min-w-0 items-start gap-3 px-3 sm:px-4 lg:items-center lg:px-0"
+          className={`flex min-w-0 items-start gap-3 px-3 sm:px-4 lg:items-center lg:px-0 ${open ? "" : "cursor-pointer"}`}
+          onClick={() => { if (!open) setOpen(true); }}
           data-dashboard-community-header-row
         >
           <div className="min-w-0 flex-1 lg:flex-none">
             <MobileTopBar embedded />
           </div>
           {can("online_users.view") && (
-            <div className="relative z-20 shrink-0" data-dashboard-online-users>
+            <div className="relative z-20 shrink-0" data-dashboard-online-users onClick={(e) => e.stopPropagation()}>
               <OnlineAgentsStrip compact />
             </div>
           )}
@@ -153,7 +154,7 @@ export function CommunitySocialFeed({ defaultExpanded = false }: CommunitySocial
             size="icon"
             aria-expanded={open}
             aria-label={open ? "Recolher Comunidade" : "Expandir Comunidade"}
-            onClick={() => setOpen((v) => !v)}
+            onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
             className="ml-auto h-9 w-9 shrink-0 text-muted-foreground"
             data-dashboard-community-toggle
           >

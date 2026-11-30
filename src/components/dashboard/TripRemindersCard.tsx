@@ -110,7 +110,7 @@ export function TripRemindersCard() {
 
   if (isLoading) {
     return (
-      <Card className="border-0 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover h-full">
+      <Card className="border border-border/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover h-full">
         <CardContent className="flex items-center justify-center py-8">
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
         </CardContent>
@@ -120,7 +120,7 @@ export function TripRemindersCard() {
 
   if (reminders.length === 0) {
     return (
-      <Card className="border-0 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover h-full">
+      <Card className="border border-border/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover h-full">
         <CardContent className="pt-6 h-full">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div className="w-fit">
@@ -152,7 +152,7 @@ export function TripRemindersCard() {
 
   return (
     <>
-      <Card className="border-0 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover h-full flex flex-col min-h-0 overflow-hidden">
+      <Card className="border border-border/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover h-full flex flex-col min-h-0 overflow-hidden">
         <CardContent className="pt-4 pb-3 flex-1 min-h-0 flex flex-col @container overflow-hidden">
           <div className="flex items-start justify-between gap-3 mb-3 flex-shrink-0">
             <div className="w-fit">

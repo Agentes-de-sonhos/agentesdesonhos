@@ -77,7 +77,7 @@ export function CuratedNewsFeed() {
   const label = isFallback ? NEWS_FALLBACK_TITLE : highlightLabel(data?.mode ?? "daily");
 
   return (
-    <Card className="border-0 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover overflow-hidden">
+    <Card className="border border-border/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover overflow-hidden">
       <CardContent className="pt-6 @container min-w-0">
         <SectionHeader />
 

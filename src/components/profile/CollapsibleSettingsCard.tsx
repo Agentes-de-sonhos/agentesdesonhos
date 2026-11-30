@@ -19,15 +19,16 @@ export function CollapsibleSettingsCard({
   const [open, setOpen] = useState(defaultOpen);
   return (
     <div
+      onClick={() => { if (!open) setOpen(true); }}
       className={cn(
         "relative [&>div>div:first-child]:pr-14",
-        !open && "[&>div>div:not(:first-child)]:hidden",
+        !open && "cursor-pointer [&>div>div:not(:first-child)]:hidden",
       )}
     >
       {children}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
         aria-expanded={open}
         aria-label={open ? `Recolher ${title}` : `Expandir ${title}`}
         className="absolute right-4 top-5 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"

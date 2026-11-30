@@ -101,7 +101,7 @@ export function AppSidebarAccount({
       >
         {accountItems.map((item) => (
           <DropdownMenuItem key={item.to} asChild>
-            <Link to={item.to} data-workspace-title={item.label} onClick={onNavigate} className="gap-3 rounded-lg py-2.5">
+            <Link to={item.to} data-workspace-title={item.label} onClick={() => { onOpenChange?.(false); onNavigate?.(); }} className="gap-3 rounded-lg py-2.5">
               <item.icon className="h-4 w-4" />
               {item.label}
             </Link>

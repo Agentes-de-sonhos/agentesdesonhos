@@ -1,5 +1,5 @@
 import { useTeamSession } from "@/contexts/TeamSessionContext";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, ChevronRight, Cloud, Lock, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -43,6 +43,8 @@ export function AppSidebar() {
   const [upgradeFeature, setUpgradeFeature] = useState<Feature | null>(null);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const location = useLocation();
+  // Fecha o menu da conta ao trocar de página (evita menu preso no canto da tela).
+  useEffect(() => { setAccountOpen(false); }, [location.pathname]);
   const { signOut, user } = useAuth();
   const { isAdmin } = useUserRole();
   const { hasFeature, plan, isPromotor } = useSubscription();
