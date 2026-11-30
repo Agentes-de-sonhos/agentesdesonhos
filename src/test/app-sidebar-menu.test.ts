@@ -26,7 +26,7 @@ describe("menu lateral Agentes de Sonhos", () => {
   });
 
   it("mantém a hierarquia e a ordem fixa solicitadas", () => {
-    expect(APP_SIDEBAR_SECTION_ORDER).toEqual(["MEU TRABALHO", "GESTÃO", "OUTRAS"]);
+    expect(APP_SIDEBAR_SECTION_ORDER).toEqual(["MEU TRABALHO", "MINHA GESTÃO", "OUTRAS FERRAMENTAS"]);
     expect(APP_CREATE_GROUP.title).toBe("Criar novo");
     expect(APP_PROJECTS_GROUP.items.map((item) => item.title)).toEqual([
       "Orçamentos",
@@ -42,21 +42,20 @@ describe("menu lateral Agentes de Sonhos", () => {
       "Reservas",
       "Financeiro",
     ]);
-    expect(APP_OTHER_ITEMS.map((item) => item.title)).toEqual([
+    expect(APP_OTHER_ITEMS).toEqual([]);
+  });
+
+  it('reúne Notícias, Academy, Mapa e as demais ferramentas dentro de "Mais…"', () => {
+    expect(APP_MORE_GROUP.title).toBe("Mais…");
+    expect(APP_MORE_GROUP.items.map((item) => item.title)).toEqual([
       "Notícias do Trade",
       "EducaTravel Academy",
       "Mapa do Turismo",
-    ]);
-  });
-
-  it('mantém exatamente os nove itens dentro de "Mais…"', () => {
-    expect(APP_MORE_GROUP.title).toBe("Mais…");
-    expect(APP_MORE_GROUP.items.map((item) => item.title)).toEqual([
       "Raio-X do Hotel",
       "Benefícios e Descontos",
       "Páginas de Vendas",
       "Formulário Conversacional",
-      "Cartão de Visitas",
+      "Cartão Virtual & Links (Bio)",
       "Vitrine de Ofertas",
       "Legendas, Stories e WhatsApp",
       "Personalizador de Lâminas",
@@ -125,8 +124,8 @@ describe("menu lateral Agentes de Sonhos", () => {
     expect(expandedOnlyEnd).toBeGreaterThan(-1);
     expect(account).toBeGreaterThan(expandedOnlyEnd);
     expect(mobile).not.toContain("data-sidebar-expanded-navigation");
-    expect(mobile).toContain('management.length > 0 && section("GESTÃO")');
-    expect(mobile).toContain('{section("OUTRAS")}{others.map');
+    expect(mobile).toContain('management.length > 0 && section("MINHA GESTÃO")');
+    expect(mobile).toContain('{section("OUTRAS FERRAMENTAS")}{others.map');
   });
 
   it("remove perfil, suporte e comunidade do corpo sem remover as rotas da conta", () => {

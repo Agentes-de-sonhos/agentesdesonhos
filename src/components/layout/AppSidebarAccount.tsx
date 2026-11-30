@@ -70,7 +70,7 @@ export function AppSidebarAccount({
           aria-haspopup="menu"
           aria-expanded={open}
           className={cn(
-            "h-auto rounded-xl text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring",
+            "h-auto rounded-xl text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-ring",
             collapsed ? "w-full justify-center px-0 py-1.5" : "w-full justify-start gap-2.5 px-2 py-1.5",
           )}
         >

@@ -83,7 +83,7 @@ export function UpcomingAgendaEventsCard() {
   }
 
   return (
-    <Card className="border-0 shadow-card h-full flex flex-col min-h-0 overflow-hidden">
+    <Card className="border-0 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover h-full flex flex-col min-h-0 overflow-hidden">
       <CardHeader className="pb-2 shrink-0">
         <div className="flex items-start justify-between gap-3">
           <div className="w-fit">

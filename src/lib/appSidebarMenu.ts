@@ -9,6 +9,7 @@ import {
   FolderOpen,
   GraduationCap,
   Map,
+  MoreHorizontal,
   Newspaper,
   Paintbrush,
   Plus,
@@ -84,17 +85,17 @@ export const APP_MANAGEMENT_ITEMS: AppSidebarItem[] = [
   { key: "financeiro", title: "Financeiro", url: "/financeiro?tab=dashboard", icon: Wallet, requiredFeature: "financial", requiredPermission: "financial.access", activePrefix: "/financeiro" },
 ];
 
-export const APP_OTHER_ITEMS: AppSidebarItem[] = [
-  { key: "noticias", title: "Notícias do Trade", url: "/noticias", icon: Newspaper, requiredFeature: "news" },
-  { key: "educa_academy", title: "EducaTravel Academy", url: "/educa-academy", icon: GraduationCap },
-  { key: "mapa_turismo", title: "Mapa do Turismo", url: "/mapa-turismo", icon: Map, requiredFeature: "tourism_map" },
-];
+/** Itens agora exibidos no início de "Mais…". */
+export const APP_OTHER_ITEMS: AppSidebarItem[] = [];
 
 export const APP_MORE_GROUP: AppSidebarGroup = {
   key: "more",
   title: "Mais…",
-  icon: FolderOpen,
+  icon: MoreHorizontal,
   items: [
+    { key: "noticias", title: "Notícias do Trade", url: "/noticias", icon: Newspaper, requiredFeature: "news" },
+    { key: "educa_academy", title: "EducaTravel Academy", url: "/educa-academy", icon: GraduationCap },
+    { key: "mapa_turismo", title: "Mapa do Turismo", url: "/mapa-turismo", icon: Map, requiredFeature: "tourism_map" },
     { key: "hotel_raio_x", title: "Raio-X do Hotel", url: "/hotel-raio-x", icon: Building2, requiredFeature: "hotel_raio_x" },
     { key: "beneficios", title: "Benefícios e Descontos", url: "/beneficios", icon: Tag, requiredFeature: "benefits" },
     { key: "paginas_vendas", title: "Páginas de Vendas", url: "/meus-leads/landings", icon: FileText, requiredFeature: "lead_capture" },
@@ -107,7 +108,7 @@ export const APP_MORE_GROUP: AppSidebarGroup = {
   ],
 };
 
-export const APP_SIDEBAR_SECTION_ORDER = ["MEU TRABALHO", "GESTÃO", "OUTRAS"] as const;
+export const APP_SIDEBAR_SECTION_ORDER = ["MEU TRABALHO", "MINHA GESTÃO", "OUTRAS FERRAMENTAS"] as const;
 
 /** Site: grupo expansível (preparado para itens futuros). Só aparece com o recurso ativo na agência. */
 export const APP_SITE_GROUP: AppSidebarGroup = {

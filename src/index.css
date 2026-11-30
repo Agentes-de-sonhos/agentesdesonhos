@@ -83,7 +83,7 @@ img {
     --fin-fornecedores: 189 85% 38%;
     --fin-extra: 215 20% 45%;
     /* Core palette - Light, airy, travel-inspired */
-    --background: 214 20% 94%;
+    --background: 0 0% 100%;
     --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
@@ -127,7 +127,7 @@ img {
     --radius: 0.75rem;
 
     /* Sidebar - Slightly cooler for hierarchy */
-    --sidebar-background: 210 33% 99%;
+    --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 222 47% 11%;
     --sidebar-primary: 201 94% 44%;
     --sidebar-primary-foreground: 0 0% 100%;

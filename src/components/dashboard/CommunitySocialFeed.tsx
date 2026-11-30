@@ -133,7 +133,7 @@ export function CommunitySocialFeed({ defaultExpanded = false }: CommunitySocial
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   return (
-    <Card className="mx-0 w-full overflow-visible border-0 shadow-card md:rounded-none md:border-x-0 md:shadow-none lg:rounded-lg lg:border-x">
+    <Card className="mx-0 w-full overflow-visible border-0 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover md:rounded-none md:border-x-0 lg:rounded-lg">
       <CardContent className="min-w-0 space-y-3 px-0 pb-5 pt-3 lg:px-6 lg:pt-5">
         <div
           className="flex min-w-0 items-start gap-3 px-3 sm:px-4 lg:items-center lg:px-0"

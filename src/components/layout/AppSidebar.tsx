@@ -270,12 +270,12 @@ export function AppSidebar() {
           </nav>
           {!collapsed && (
             <div data-sidebar-expanded-navigation>
-              {managementItems.length > 0 && <div className="px-3">{sectionLabel("GESTÃO")}</div>}
+              {managementItems.length > 0 && <div className="px-3">{sectionLabel("MINHA GESTÃO")}</div>}
               <nav className={cn("flex flex-col px-3", SIDEBAR_ROW_GAP_CLASS)}>{managementItems.map((item) => renderItem(item))}</nav>
               {siteGroup.items.length > 0 && <nav className={cn("flex flex-col px-3", SIDEBAR_ROW_GAP_CLASS)}>{renderGroup(siteGroup)}</nav>}
               {!hideOthersSection && (
                 <>
-                  <div className="px-3">{sectionLabel("OUTRAS")}</div>
+                  <div className="px-3">{sectionLabel("OUTRAS FERRAMENTAS")}</div>
                   <nav className={cn("flex flex-col px-3", SIDEBAR_ROW_GAP_CLASS)}>
                     {otherItems.map((item) => renderItem(item))}
                     {renderGroup(moreGroup)}
