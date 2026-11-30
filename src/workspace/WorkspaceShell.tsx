@@ -119,6 +119,8 @@ export function WorkspaceShell({ children, showTabBar = true, toExternalPath = i
       const insideHome = Boolean(anchor.closest("[data-workspace-home]"));
 
       e.preventDefault();
+      // Close portalled account menus before capture interception hides their tab.
+      document.dispatchEvent(new Event("workspace:navigate"));
       e.stopPropagation();
 
       // If a tab for this path already exists, we'll just activate it and

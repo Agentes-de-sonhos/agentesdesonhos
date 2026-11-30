@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, Headset, LogOut, Settings, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { useWorkspace } from "@/workspace/WorkspaceProvider";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,6 +33,17 @@ export function AppSidebarAccount({
   onNavigate,
   onSignOut,
 }: AppSidebarAccountProps) {
+  const workspace = useWorkspace();
+  useEffect(() => {
+    onOpenChange?.(false);
+  }, [workspace?.activeId]);
+
+  useEffect(() => {
+    const closeMenu = () => { onOpenChange?.(false); onNavigate?.(); };
+    document.addEventListener("workspace:navigate", closeMenu);
+    return () => document.removeEventListener("workspace:navigate", closeMenu);
+  }, [onOpenChange, onNavigate]);
+
   const { user } = useAuth();
   const { member, accessProfile } = useTeamSession();
   const userId = user?.id;

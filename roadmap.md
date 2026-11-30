@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Dashboard: Notícias do Trade recolhida com abertura por todo o bloco e fechamento só pela seta; menu da conta fecha ao abrir/trocar abas.
+- [ ] Suporte: avisos de novos chamados para Fernando com saudação à Nina; confirmar recursos disponíveis de envio e implantação.
 - [x] Gerador de sites — primeira entrega: oito etapas, rascunhos locais por administrador, prévia com engine compartilhada e ações externas bloqueadas; 29 testes aprovados, salvar/recarga e desktop/celular sem overflow, acesso administrativo existente e navegação visto com zero chamadas de dados verificados; sem banco, importação real ou publicação. Limites em docs/validacao-gerador-sites-primeira-entrega.md.
 - [ ] Gerador de sites — persistência privada, importação de agência real e publicação individual: aguardam aprovação após revisão da primeira entrega.
 - [x] Public quote English localization: shared UI, selection/details, dates/BRL, attribution, signature, metadata and accessibility; real Via Lazer / Hitomi link verified on desktop/mobile and new visual (all seven item details, hotel swaps and agreement); 125 focused tests passed, automatic build OK; confirmation/error tested with mocked service only, no live booking submission, records or publishing.

@@ -3,8 +3,7 @@ const FeedbackPopup = lazy(() => import("@/components/feedback/FeedbackPopup").t
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { useGamification } from "@/hooks/useGamification";
-import { Loader2, User, LogOut, Users, Newspaper } from "lucide-react";
-import { MobileCollapsibleSection } from "@/components/dashboard/MobileCollapsibleSection";
+import { Loader2, User, LogOut, Users } from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { DashboardContainer } from "@/components/dashboard/DashboardContainer";
 import { usePermissions } from "@/hooks/usePermissions";
@@ -140,9 +139,7 @@ export default function Dashboard() {
           </section>
           <section className="grid w-full items-start gap-4 px-2 sm:gap-6 sm:px-4 md:px-0" data-dashboard-section="news-community">
             <div className="min-w-0" data-dashboard-section="news">
-              <MobileCollapsibleSection title="Notícias do Trade" icon={Newspaper} iconClassName="text-[hsl(var(--section-news))]">
-                <CuratedNewsFeed />
-              </MobileCollapsibleSection>
+              <CuratedNewsFeed />
             </div>
             {can("community.public.view") && (
               <div className="min-w-0" data-dashboard-section="community">

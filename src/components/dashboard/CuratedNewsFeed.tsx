@@ -1,8 +1,10 @@
-import { useCallback } from "react";
+import { useCallback, useId, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Newspaper, Loader2, ExternalLink, Eye, ThumbsUp, Crown, ShieldCheck, AlertTriangle, Trophy } from "lucide-react";
+import { Newspaper, Loader2, ExternalLink, Eye, ThumbsUp, Crown, ShieldCheck, AlertTriangle, Trophy, ChevronDown } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { SectionCtaLink } from "@/components/dashboard/SectionCtaLink";
 import { DashboardSectionHeader } from "@/components/dashboard/DashboardSectionHeader";
 import { useNewsHighlights, type HighlightNews, type Top5Item } from "@/hooks/useNewsHighlights";
 import { highlightLabel, NEWS_FALLBACK_TITLE, NEWS_FALLBACK_NOTE } from "@/lib/newsRanking";
@@ -35,7 +37,7 @@ function CategoryBadge({ categoria }: { categoria: string }) {
   );
 }
 
-function SectionHeader() {
+function SectionHeader({ open, onToggle, regionId }: { open: boolean; onToggle: () => void; regionId: string }) {
   return (
     <DashboardSectionHeader
       icon={Newspaper}
@@ -43,18 +45,24 @@ function SectionHeader() {
       description="Fique por dentro das principais notícias do turismo em um só lugar."
       iconClassName="text-[hsl(var(--section-news))]"
       accentClassName="bg-[hsl(var(--section-news))]"
-      cta={{
-        to: "/noticias",
-        label: "Ver todas as notícias",
-        shortLabel: "Ver todas",
-        tabTitle: "Notícias",
-        className: "text-[hsl(var(--section-news))]",
-      }}
+      className="mb-0"
+      action={
+        <div className="flex items-center gap-2" onClick={(event) => event.stopPropagation()}>
+          <SectionCtaLink to="/noticias" label="Ver todas as notícias" shortLabel="Ver todas" tabTitle="Notícias" className="text-[hsl(var(--section-news))]" />
+          <Button type="button" variant="ghost" size="icon" aria-expanded={open} aria-controls={regionId}
+            aria-label={open ? "Recolher Notícias do Trade" : "Expandir Notícias do Trade"}
+            onClick={onToggle} className="h-9 w-9 shrink-0 text-muted-foreground">
+            <ChevronDown className={cn("h-5 w-5 transition-transform motion-reduce:transition-none", open && "rotate-180")} />
+          </Button>
+        </div>
+      }
     />
   );
 }
 
 export function CuratedNewsFeed() {
+  const [open, setOpen] = useState(false);
+  const regionId = useId();
   const queryClient = useQueryClient();
   const { data, isLoading, isError } = useNewsHighlights();
 
@@ -77,11 +85,15 @@ export function CuratedNewsFeed() {
   const label = isFallback ? NEWS_FALLBACK_TITLE : highlightLabel(data?.mode ?? "daily");
 
   return (
-    <Card className="border border-border/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover overflow-hidden">
+    <Card className={cn("border border-border/80 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover overflow-hidden", !open && "cursor-pointer")}
+      onClick={(event) => {
+        if (!open && !(event.target instanceof Element && event.target.closest("a, button"))) setOpen(true);
+      }}>
       <CardContent className="pt-6 @container min-w-0">
-        <SectionHeader />
+        <SectionHeader open={open} onToggle={() => setOpen((value) => !value)} regionId={regionId} />
 
-        {isLoading ? (
+        <div id={regionId} hidden={!open} className="pt-3">
+        {open && (isLoading ? (
           <div className="flex justify-center py-8">
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
@@ -181,7 +193,8 @@ export function CuratedNewsFeed() {
               </div>
             </div>
           </div>
-        )}
+        ))}
+        </div>
       </CardContent>
     </Card>
   );
