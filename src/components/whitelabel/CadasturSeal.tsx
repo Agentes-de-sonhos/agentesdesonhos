@@ -22,6 +22,11 @@ export function cadasturCertificateFor(hostname?: string | null): CadasturCertif
   const generator = generatorPreviewContext(hostname);
   if (generator) return generator.draft.navigation.cadastur && (generator.draft.institutional.cadastur || generator.draft.institutional.certificate) ? { url: generator.draft.institutional.certificate || "", agency: generator.profile.about?.title || "Agência" } : null;
   const h = hostname ?? "";
+  if (h === "shoppingviagens.com.br" || h === "www.shoppingviagens.com.br") return {
+    url: "/shopping-viagens/certificado-cadastur.webp",
+    agency: "Shopping Viagens",
+    validityLabel: "07/12/2025 a 07/12/2027",
+  };
   if (h === "innovati.tur.br" || h === "www.innovati.tur.br") return {
     url: "/innovati-travel/certificado-cadastur.webp",
     agency: "Innovati Travel",

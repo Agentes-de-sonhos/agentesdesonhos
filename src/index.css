@@ -2813,3 +2813,12 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-shopping-official #rodape .wl-footer-copyright * {
   color: #000 !important;
 }
+
+@media (max-width: 767.98px) {
+  .wl-shopping-official > header .wl-cadastur-tooltip {
+    left: auto;
+    right: 0;
+    transform: none;
+    width: min(16rem, calc(100vw - 7rem));
+  }
+}

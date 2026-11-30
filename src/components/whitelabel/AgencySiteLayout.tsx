@@ -180,7 +180,7 @@ export function AgencyBrandBar({
   }
 
   const karibuHeader = ["karibuBriefing21", "karibuOfficial"].includes(resolveSiteProfile(info.hostname).key);
-  const showMobileCadastur = karibuHeader || navProfile.key === "innovatiOfficial";
+  const showMobileCadastur = karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial";
 
   if (editorial) {
     const mainLinks = navAll.filter((l) => l.to !== "/area-do-cliente");
