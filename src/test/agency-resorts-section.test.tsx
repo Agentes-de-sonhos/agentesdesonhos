@@ -33,16 +33,18 @@ describe("AgencyResortsSection", () => {
     for (const state of map.querySelectorAll("[aria-pressed=false]")) {
       expect(state.querySelector("path")?.getAttribute("class")).toContain("fill-[#C7DCF1]");
       expect(state.querySelector("path")?.getAttribute("class")).toContain("group-hover:fill-[#8DB5DF]");
-      expect(state.querySelector("circle")?.getAttribute("class")).toBe("fill-[#254F87] stroke-white");
-      expect(state.querySelector("text")?.getAttribute("class")).toBe("fill-white");
+      const marker = map.querySelector(`[data-state-marker="${state.getAttribute("data-state-uf")}"]`);
+      expect(marker?.querySelector("circle")?.getAttribute("class")).toBe("fill-[#254F87] stroke-white");
+      expect(marker?.querySelector("text")?.getAttribute("class")).toContain("fill-white");
     }
     expect(map.querySelector('[aria-label="Roraima"] path')?.getAttribute("class")).toContain("fill-[#F0F2F5]");
     fireEvent.click(ba);
     fireEvent.mouseLeave(ba);
     expect(ba.getAttribute("aria-pressed")).toBe("true");
     expect(ba.querySelector("path")?.getAttribute("class")).toContain("fill-[#FFBE85]");
-    expect(ba.querySelector("circle")?.getAttribute("class")).toBe("fill-[#254F87] stroke-white");
-    expect(ba.querySelector("text")?.textContent).toBe(String(baCount));
+    const baMarker = map.querySelector('[data-state-marker="BA"]')!;
+    expect(baMarker.querySelector("circle")?.getAttribute("class")).toBe("fill-[#254F87] stroke-white");
+    expect(baMarker.querySelector("text")?.textContent).toBe(String(baCount));
     expect(screen.getByText(/mostrando/)).toHaveTextContent("Bahia");
     fireEvent.click(screen.getByRole("button", { name: /^Alagoas \(/ }));
     expect(al.getAttribute("aria-pressed")).toBe("true");
