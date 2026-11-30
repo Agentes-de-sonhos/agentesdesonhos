@@ -15,12 +15,12 @@ const mobile = readFileSync("src/components/layout/MobileDrawerMenu.tsx", "utf8"
 const whiteLabel = readFileSync("src/components/whitelabel/admin/AgencyAdminSidebarView.tsx", "utf8");
 
 describe("menu lateral Agentes de Sonhos", () => {
-  it('exibe "Criar novo" com exatamente Orçamento, Roteiro e Carteira Digital', () => {
+  it('exibe "Criar novo" com exatamente Orçamento, Roteiro e Carteira digital', () => {
     expect(APP_CREATE_GROUP.title).toBe("Criar novo");
     expect(APP_CREATE_GROUP.items.map((item) => item.title)).toEqual([
       "Orçamento",
       "Roteiro",
-      "Carteira Digital",
+      "Carteira digital",
     ]);
     expect(APP_CREATE_GROUP.items.some((item) => item.key === "bloco_notas")).toBe(false);
   });
@@ -32,7 +32,6 @@ describe("menu lateral Agentes de Sonhos", () => {
       "Orçamentos",
       "Roteiros",
       "Carteiras digitais",
-      "Biblioteca de imagens",
     ]);
     expect(APP_AGENDA_ITEM.title).toBe("Agenda");
     expect(APP_MANAGEMENT_ITEMS.map((item) => item.title)).toEqual([
@@ -68,7 +67,6 @@ describe("menu lateral Agentes de Sonhos", () => {
       "/meus-projetos?tab=orcamentos",
       "/meus-projetos?tab=roteiros",
       "/meus-projetos?tab=carteiras",
-      "/biblioteca-imagens",
     ]);
     expect(APP_MANAGEMENT_ITEMS.find((item) => item.title === "Clientes")?.requiredPermission).toBe("clients.view");
     expect(APP_MANAGEMENT_ITEMS.find((item) => item.title === "Financeiro")?.requiredFeature).toBe("financial");
@@ -93,7 +91,7 @@ describe("menu lateral Agentes de Sonhos", () => {
     expect(desktop).toContain("onMouseLeave={handleSidebarMouseLeave}");
     expect(desktop).toContain("onFocusCapture={expandNow}");
     expect(desktop).toContain("onBlurCapture");
-    expect(desktop).toContain("if (!accountOpen)");
+    expect(desktop).toContain("if (!accountOpen && !flyoutOpenRef.current)");
     expect(desktop).toContain("handleAccountOpenChange");
   });
 

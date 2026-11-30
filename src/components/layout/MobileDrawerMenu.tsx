@@ -1,5 +1,5 @@
 import { useTeamSession } from "@/contexts/TeamSessionContext";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ChevronDown, ChevronRight, Cloud, Lock, Shield, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { UpgradeDialog } from "@/components/subscription/UpgradeDialog";
 import { ComingSoonDialog } from "@/components/subscription/ComingSoonDialog";
 import { AppSidebarAccount } from "./AppSidebarAccount";
+import { SidebarFlyout } from "./SidebarFlyout";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { SIDEBAR_ROW_CLASS } from "@/lib/sidebarAnchor";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -34,6 +37,13 @@ const START_LOCKED = new Set(["/beneficios"]);
 export function MobileDrawerMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean | undefined>>({});
   const [accountOpen, setAccountOpen] = useState(false);
+  const [flyoutOpen, setFlyoutOpen] = useState<string | null>(null);
+  useEffect(() => {
+    const closeFlyouts = () => setFlyoutOpen(null);
+    document.addEventListener("workspace:navigate", closeFlyouts);
+    return () => document.removeEventListener("workspace:navigate", closeFlyouts);
+  }, []);
+  useEffect(() => { if (!open) setFlyoutOpen(null); }, [open]);
   const [upgradeFeature, setUpgradeFeature] = useState<Feature | null>(null);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const location = useLocation();
@@ -80,6 +90,7 @@ export function MobileDrawerMenu({ open, onClose }: { open: boolean; onClose: ()
     if (isStartPlan && START_LOCKED.has(item.url)) return setUpgradeFeature(item.requiredFeature ?? "crm_basic");
     if (item.requiredFeature && !hasFeature(item.requiredFeature)) return setUpgradeFeature(item.requiredFeature);
     trackSectionVisit(item.url);
+    setFlyoutOpen(null);
     onClose();
     openInternalWindow(item.url, item.title);
   };
@@ -91,7 +102,7 @@ export function MobileDrawerMenu({ open, onClose }: { open: boolean; onClose: ()
       variant="ghost"
       aria-current={isActive(item) ? "page" : undefined}
       onClick={() => activate(item)}
-      className={cn("h-auto w-full justify-start gap-3 rounded-lg px-3 py-2.5 text-left", isActive(item) && !locked(item) && "bg-sidebar-accent font-semibold", locked(item) && "opacity-60", nested && "text-[13px]")}
+      className={cn("h-auto w-full justify-start rounded-lg px-3 text-left text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground", SIDEBAR_ROW_CLASS, isActive(item) && !locked(item) && "bg-sidebar-accent font-semibold", locked(item) && "opacity-60", nested && "text-[13px]")}
     >
       <span className="relative shrink-0"><item.icon className="h-5 w-5" />{locked(item) && <Lock className="absolute -right-1 -top-1 h-2.5 w-2.5 text-warning" />}</span>
       <span className="min-w-0 flex-1 truncate">{item.title}</span>
@@ -101,11 +112,26 @@ export function MobileDrawerMenu({ open, onClose }: { open: boolean; onClose: ()
   const renderGroup = (group: AppSidebarGroup) => {
     if (!group.items.length) return null;
     const childActive = group.items.some(isActive);
+    if (group.key === "create" || group.key === "projects") {
+      return (
+        <SidebarFlyout key={group.key} group={group} active={childActive} side="bottom"
+          open={flyoutOpen === group.key} onOpenChange={(next) => setFlyoutOpen(next ? group.key : null)}>
+          {group.items.map((item) => (
+            <DropdownMenuItem key={item.key} onSelect={() => activate(item)}
+              className={cn("min-h-9 gap-3 rounded-md px-3 text-sm font-medium text-sidebar-foreground focus:bg-sidebar-accent focus:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", locked(item) && "opacity-60")}>
+              <span className="relative shrink-0"><item.icon className="h-5 w-5 text-primary" />
+                {locked(item) && <Lock className="absolute -right-1 -top-1 h-2.5 w-2.5 text-warning" />}
+              </span><span>{item.title}</span>
+            </DropdownMenuItem>
+          ))}
+        </SidebarFlyout>
+      );
+    }
     const expanded = openGroups[group.key] ?? childActive;
     const id = `mobile-menu-${group.key}`;
     return (
       <div key={group.key}>
-        <Button type="button" variant={group.emphasis ? "default" : "ghost"} aria-expanded={expanded} aria-controls={id} onClick={() => setOpenGroups((prev) => ({ ...prev, [group.key]: !expanded }))} className="h-auto w-full justify-start gap-3 rounded-lg px-3 py-2.5">
+        <Button type="button" variant={group.emphasis ? "default" : "ghost"} aria-expanded={expanded} aria-controls={id} onClick={() => setOpenGroups((prev) => ({ ...prev, [group.key]: !expanded }))} className={cn("h-auto w-full justify-start rounded-lg px-3 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground", SIDEBAR_ROW_CLASS, group.key === "more" && "font-semibold")}>
           <group.icon className="h-5 w-5" /><span className="flex-1 truncate text-left">{group.title}</span>{expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
         </Button>
         {expanded && <nav id={id} aria-label={group.title} className="ml-4 mt-0.5 flex flex-col gap-0.5 border-l border-sidebar-border pl-2">{group.items.map((item) => renderItem(item, true))}</nav>}
@@ -113,7 +139,7 @@ export function MobileDrawerMenu({ open, onClose }: { open: boolean; onClose: ()
     );
   };
 
-  const section = (label: string) => <p className="px-3 pt-3 text-[10px] font-bold uppercase text-muted-foreground">{label}</p>;
+  const section = (label: string) => <p className="px-3 pb-1 pt-3 text-[10px] font-bold uppercase text-muted-foreground">{label}</p>;
   return (
     <>
       {open && <div className="fixed inset-0 z-[60] bg-foreground/40 backdrop-blur-sm lg:hidden" onClick={onClose} />}

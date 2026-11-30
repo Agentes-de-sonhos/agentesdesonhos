@@ -9,6 +9,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { UpgradeDialog } from "@/components/subscription/UpgradeDialog";
 import { ComingSoonDialog } from "@/components/subscription/ComingSoonDialog";
 import { AppSidebarAccount } from "./AppSidebarAccount";
+import { SidebarFlyout } from "./SidebarFlyout";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
 import { useGamificationLite } from "@/hooks/useGamificationLite";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -40,6 +42,8 @@ export function AppSidebar() {
   const [collapsed, setCollapsed] = useState(true);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean | undefined>>({});
   const [accountOpen, setAccountOpen] = useState(false);
+  const [flyoutOpen, setFlyoutOpen] = useState<string | null>(null);
+  const flyoutOpenRef = useRef<string | null>(null);
   const [upgradeFeature, setUpgradeFeature] = useState<Feature | null>(null);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const location = useLocation();
@@ -76,6 +80,26 @@ export function AppSidebar() {
     setCollapsed(false);
   }, [clearTimers]);
 
+  const handleFlyoutChange = (key: string, open: boolean) => {
+    clearTimers();
+    flyoutOpenRef.current = open ? key : null;
+    setFlyoutOpen(open ? key : null);
+    if (open) setCollapsed(false);
+    else if (!pointerInsideRef.current && !accountOpen) {
+      collapseTimerRef.current = setTimeout(() => setCollapsed(true), 300);
+    }
+  };
+
+  useEffect(() => {
+    const closeFlyouts = () => {
+      flyoutOpenRef.current = null;
+      setFlyoutOpen(null);
+    };
+    document.addEventListener("workspace:navigate", closeFlyouts);
+    return () => { document.removeEventListener("workspace:navigate", closeFlyouts); clearTimers(); };
+  }, [clearTimers]);
+  useEffect(() => { flyoutOpenRef.current = null; setFlyoutOpen(null); }, [location.pathname, location.search]);
+
   const handleSidebarMouseEnter = () => {
     pointerInsideRef.current = true;
     clearTimers();
@@ -85,13 +109,13 @@ export function AppSidebar() {
   const handleSidebarMouseLeave = () => {
     pointerInsideRef.current = false;
     clearTimers();
-    if (!accountOpen) collapseTimerRef.current = setTimeout(() => setCollapsed(true), 300);
+    if (!accountOpen && !flyoutOpenRef.current) collapseTimerRef.current = setTimeout(() => setCollapsed(true), 300);
   };
 
   const handleAccountOpenChange = (open: boolean) => {
     setAccountOpen(open);
     clearTimers();
-    if (!open && !pointerInsideRef.current) {
+    if (!open && !pointerInsideRef.current && !flyoutOpenRef.current) {
       collapseTimerRef.current = setTimeout(() => setCollapsed(true), 300);
     }
   };
@@ -200,6 +224,26 @@ export function AppSidebar() {
   const renderGroup = (group: AppSidebarGroup) => {
     if (group.items.length === 0) return null;
     const childActive = group.items.some(isItemActive);
+    if (group.key === "create" || group.key === "projects") {
+      return (
+        <SidebarFlyout key={group.key} group={group} collapsed={collapsed} active={childActive}
+          open={flyoutOpen === group.key} onOpenChange={(open) => handleFlyoutChange(group.key, open)}>
+          {group.items.map((item) => (
+            <DropdownMenuItem key={item.key} asChild
+              className="min-h-9 gap-3 rounded-md px-3 text-sm font-medium text-sidebar-foreground focus:bg-sidebar-accent focus:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+              <Link to={isLocked(item) ? "#" : item.url} data-workspace-title={item.title}
+                aria-current={isItemActive(item) ? "page" : undefined}
+                onClick={(event) => handleItemClick(item, event)}>
+                <span className="relative shrink-0"><item.icon className="h-5 w-5 text-primary" />
+                  {isLocked(item) && <Lock className="absolute -right-1 -top-1 h-2.5 w-2.5 text-warning" />}
+                </span>
+                <span className="min-w-0 flex-1 truncate">{item.title}</span>
+              </Link>
+            </DropdownMenuItem>
+          ))}
+        </SidebarFlyout>
+      );
+    }
     const open = openGroups[group.key] ?? childActive;
     const contentId = `app-sidebar-${group.key}`;
     return (
@@ -213,10 +257,11 @@ export function AppSidebar() {
           data-sidebar-row={group.key}
           onClick={() => collapsed ? expandNow() : setOpenGroups((prev) => ({ ...prev, [group.key]: !open }))}
           className={cn(
-            "h-auto w-full rounded-xl px-3 text-sm",
+            "h-auto w-full rounded-lg px-3 text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground",
             SIDEBAR_ROW_CLASS,
             collapsed ? "justify-center" : "justify-start gap-3",
             !group.emphasis && childActive && "bg-sidebar-accent font-semibold",
+            group.key === "more" && "font-semibold",
           )}
         >
           <group.icon className="h-5 w-5 shrink-0" />
@@ -239,7 +284,7 @@ export function AppSidebar() {
   const sectionLabel = (label: string) => collapsed ? (
     <Separator className="mx-auto my-1 w-7 bg-sidebar-border" />
   ) : (
-    <p className="px-3 pt-2 text-[10px] font-bold uppercase text-muted-foreground">{label}</p>
+    <p className="px-3 pb-1 pt-3 text-[10px] font-bold uppercase text-muted-foreground">{label}</p>
   );
 
   return (
@@ -251,7 +296,7 @@ export function AppSidebar() {
         onMouseLeave={handleSidebarMouseLeave}
         onFocusCapture={expandNow}
         onBlurCapture={(event) => {
-          if (!accountOpen && !event.currentTarget.contains(event.relatedTarget)) handleSidebarMouseLeave();
+          if (!accountOpen && !flyoutOpenRef.current && !event.currentTarget.contains(event.relatedTarget)) handleSidebarMouseLeave();
         }}
       >
         <div className="flex h-16 shrink-0 items-center border-b border-sidebar-border px-4">
