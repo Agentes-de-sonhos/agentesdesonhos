@@ -2938,3 +2938,10 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
     padding-bottom: 16px;
   }
 }
+
+.wl-shopping-official #topo h1[data-shopping-cruise-headline] {
+  max-width: none;
+  white-space: nowrap;
+  -webkit-line-clamp: unset;
+  font-size: clamp(.8rem, 4.2vw, 3rem);
+}

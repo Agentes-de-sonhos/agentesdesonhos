@@ -258,7 +258,7 @@ it("mantém as setas da Shopping à direita e acima do solicitador", () => {
   expect(within(banner).getByRole("heading", { name: "Mais tempo para curtir a Disney" })).toBeInTheDocument();
   expect(banner.querySelector("img")).toHaveAttribute("src", expect.stringContaining("disney-magic-kingdom"));
   fireEvent.click(nav.getByRole("button", { name: "Próximo destaque" }));
-  expect(within(banner).getByRole("heading", { name: "Que tal explorar novos destinos pelo mar?" })).toBeInTheDocument();
+  expect(within(banner).getByRole("heading", { name: "Que tal explorar novos destinos pelo mar?" })).toHaveAttribute("data-shopping-cruise-headline", "true");
   expect(banner.querySelector("img")).toHaveAttribute("src", "/imm/hero-cruzeiros.jpg");
   expect(nav.getByRole("button", { name: "Ir para o destaque 2" })).toHaveAttribute("aria-current", "true");
   fireEvent.click(nav.getByRole("button", { name: "Destaque anterior" }));

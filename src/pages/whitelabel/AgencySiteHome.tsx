@@ -2234,6 +2234,7 @@ export default function AgencySiteHome({
 
   const sharePreview = resolveAgencySharePreview(info.hostname);
   const shoppingHero = profile.key === "shoppingOfficial";
+  const shoppingCruiseHeadline = shoppingHero && current?.title === "Que tal explorar novos destinos pelo mar?";
   const heroControls = slides.length > 1 && (
     <div data-hero-nav-placement={shoppingHero ? "above-quote-right" : profile.key === "innovatiOfficial" ? "inline-left" : undefined}
         className={`flex items-center gap-3 ${shoppingHero ? "mt-5 justify-end" : profile.key === "innovatiOfficial" ? "mt-6 justify-start" : profile.heroPresentation?.actionsPlacement === "right" ? "" : editorial ? "mt-6" : "mt-8"}`}>
@@ -2380,7 +2381,7 @@ export default function AgencySiteHome({
         >
           <div
             className={`relative ${
-              innovatiCruiseHeadline ? "w-full"
+              innovatiCruiseHeadline || shoppingCruiseHeadline ? "w-full"
                 : editorial && profile.heroPresentation?.actionsPlacement !== "right"
                 ? AGENCY_HERO_COPY_CLASS
                 : "w-full"
@@ -2400,6 +2401,7 @@ export default function AgencySiteHome({
            <div className={profile.heroPresentation?.actionsPlacement === "right" ? "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10" : undefined}>
           <h1
             data-innovati-cruise-headline={innovatiCruiseHeadline || undefined}
+            data-shopping-cruise-headline={shoppingCruiseHeadline || undefined}
             className={
                editorial
                  ? `${profile.heroPresentation?.titleWeight === "regular" ? AGENCY_HERO_TITLE_LIGHT_CLASS : AGENCY_HERO_TITLE_CLASS} ${profile.heroPresentation?.preserveTitleLineBreaks ? "md:whitespace-pre-line md:max-w-none md:text-[clamp(2.25rem,3.3vw,3rem)] lg:flex-1" : ""} ${current.textWidth === "narrowLeft" ? "lg:max-w-[38ch] lg:flex-none" : ""} ${!profile.heroPresentation?.preserveTitleLineBreaks && current.title?.includes("\n") ? "whitespace-pre-line" : ""}`
