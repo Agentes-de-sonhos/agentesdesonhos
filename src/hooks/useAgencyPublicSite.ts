@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAgencyOwnerId } from "@/hooks/useAgencyOwnerId";
-import { agencyNameToSlug } from "@/lib/orcamento-domain";
 import { normalizeAgencySiteSlug, normalizePublicHostname } from "@/lib/publicAgencyUrls";
 
 export interface AgencyPublicSite {
@@ -16,11 +15,11 @@ export interface AgencyPublicSite {
  * próprio. Fonte única para montar links públicos (orçamento, roteiro, carteira).
  */
 export function useAgencyPublicSite() {
-  const { agencyOwnerId } = useAgencyOwnerId();
+  const { agencyOwnerId, isLoading: ownerLoading } = useAgencyOwnerId();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["agency-public-site", agencyOwnerId],
-    enabled: !!agencyOwnerId,
+    enabled: !!agencyOwnerId && !ownerLoading,
     staleTime: 30 * 60 * 1000,
     refetchOnWindowFocus: false,
     queryFn: async (): Promise<AgencyPublicSite> => {
@@ -30,20 +29,10 @@ export function useAgencyPublicSite() {
         .eq("user_id", agencyOwnerId as string)
         .eq("is_active", true)
         .order("is_primary", { ascending: false });
-      if (error) return { agencySlug: null, customDomain: null };
+      if (error) throw error;
       const rows = ((data as any[]) ?? []) as { hostname: string; agency_slug: string }[];
-      let agencySlug =
+      const agencySlug =
         rows.map((r) => normalizeAgencySiteSlug(r.agency_slug)).find((s) => !!s) ?? null;
-      if (!agencySlug) {
-        // Sem site cadastrado: usa o nome da agência do perfil (mesma regra do servidor).
-        const { data: prof } = await supabase
-          .from("profiles")
-          .select("agency_name")
-          .eq("user_id", agencyOwnerId as string)
-          .maybeSingle();
-        const name = (prof as any)?.agency_name as string | undefined;
-        agencySlug = name ? agencyNameToSlug(name) || null : null;
-      }
       const customDomain =
         rows.map((r) => normalizePublicHostname(r.hostname)).find((h) => !!h) ?? null;
       return { agencySlug, customDomain };
@@ -53,6 +42,7 @@ export function useAgencyPublicSite() {
   return {
     agencySlug: data?.agencySlug ?? null,
     customDomain: data?.customDomain ?? null,
-    isLoading,
+    isLoading: ownerLoading || isLoading,
+    isError,
   };
 }

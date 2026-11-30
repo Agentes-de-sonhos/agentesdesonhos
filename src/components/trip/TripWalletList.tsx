@@ -231,7 +231,7 @@ function TripRow({
 
 export function TripWalletList({ agencyName }: { agencyName?: string }) {
   const navigate = useNavigate();
-  const { customDomain } = useAgencyCustomDomain();
+  const { customDomain, isLoading: domainLoading, isError: domainError } = useAgencyCustomDomain();
   const { toast } = useToast();
   const { trips, isLoading, deleteTrip } = useTrips();
   const [filter, setFilter] = useState<FilterType>("all");
@@ -247,8 +247,12 @@ export function TripWalletList({ agencyName }: { agencyName?: string }) {
   const activeCount = trips.length - futureCount - pastCount;
 
   const handleCopyLink = (trip: Trip & { public_access_code?: string | null }) => {
-    if (trip.public_access_code && agencyName) {
-      const url = buildCarteiraLink(agencyName, trip.public_access_code, customDomain);
+    if (domainLoading || domainError) {
+      toast({ title: "Ainda não foi possível confirmar o domínio da agência. Tente novamente.", variant: "destructive" });
+      return;
+    }
+    if (trip.public_access_code && (customDomain || agencyName)) {
+      const url = buildCarteiraLink(agencyName || "", trip.public_access_code, customDomain);
       copyTextToClipboard(url).then((ok) => {
         if (ok) toast({ title: "Link copiado!", description: "Link da carteira copiado para a área de transferência." });
         else toast({ title: "Não foi possível copiar automaticamente. Tente novamente.", variant: "destructive" });

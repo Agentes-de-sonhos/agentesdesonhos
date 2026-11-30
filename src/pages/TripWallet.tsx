@@ -552,7 +552,7 @@ function TripWalletContent() {
   const [openSections, setOpenSections] = useState({ add: false, services: false });
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsStep, setSettingsStep] = useState<WalletSettingsStep>("initial");
-  const { agencyName: publicAgencyName, customDomain } = useAgencyPublicLinkContext();
+  const { agencyName: publicAgencyName, customDomain, domainPending } = useAgencyPublicLinkContext();
 
   const openServicesAccordion = () => {
     setOpenSections((current) => ({ ...current, services: true }));
@@ -1049,7 +1049,7 @@ function TripWalletContent() {
   const startDate = parseLocalDate(trip.start_date);
   const endDate = parseLocalDate(trip.end_date);
   const days = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-  const walletPublicUrl = buildProjectPublicUrl({
+  const walletPublicUrl = domainPending ? null : buildProjectPublicUrl({
     kind: "trip",
     status: trip.status,
     publicAccessCode: trip.public_access_code,

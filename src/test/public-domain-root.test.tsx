@@ -17,6 +17,12 @@ vi.mock("@/lib/agencyDomains", async () => {
   };
 });
 
+vi.mock("@/pages/OrcamentoPublicoV2", () => ({
+  default: ({ agencySlugOverride, accessCodeOverride }: { agencySlugOverride: string; accessCodeOverride: string }) => (
+    <div data-testid="legacy-vitrine-quote">{agencySlugOverride}/{accessCodeOverride}</div>
+  ),
+}));
+
 const ROOTS = [
   ["vitrine.tur.br", "VITRINE"],
   ["seuroteiro.tur.br", "SEU ROTEIRO"],
@@ -71,5 +77,24 @@ describe("raízes dos domínios públicos", () => {
   it("mantém o título acessível da página", () => {
     render(<PublicDomainRoot label="VITRINE" />);
     expect(document.title).toBe("VITRINE — Agentes de Sonhos");
+  });
+});
+describe("link de orçamento da Vitrine sem site cadastrado", () => {
+  it("usa o leitor de orçamento público sem sair da Vitrine", async () => {
+    renderGate("vitrine.tur.br", "/agencia-sem-site/orcamento/PUBLIC_CODE123");
+    expect(await screen.findByTestId("legacy-vitrine-quote")).toHaveTextContent("agencia-sem-site/PUBLIC_CODE123");
+    expect(screen.queryByTestId("public-link")).toBeNull();
+  });
+
+  it("não abre o leitor fora do host canônico", async () => {
+    renderGate("sites.agentesdesonhos.com.br", "/agencia-sem-site/orcamento/PUBLIC_CODE123");
+    expect(await screen.findByRole("heading", { name: "Endereço incompleto" })).toBeInTheDocument();
+    expect(screen.queryByTestId("legacy-vitrine-quote")).toBeNull();
+  });
+
+  it("não intercepta outras rotas ou códigos com segmentos extras", async () => {
+    renderGate("vitrine.tur.br", "/agencia-sem-site/orcamento/PUBLIC_CODE123/outro");
+    expect(await screen.findByTestId("public-link")).toBeInTheDocument();
+    expect(screen.queryByTestId("legacy-vitrine-quote")).toBeNull();
   });
 });

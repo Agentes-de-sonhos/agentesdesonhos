@@ -259,7 +259,7 @@ export default function MeusProjetos() {
 
   /** Abre a edição em nova aba interna (gerenciador existente, limite de 10). */
   const openInternalWindow = useOpenInternalWindow();
-  const { agencyName, customDomain } = useAgencyPublicLinkContext();
+  const { agencyName, customDomain, domainPending } = useAgencyPublicLinkContext();
 
   const { quotes, isLoading: quotesLoading, deleteQuote, duplicateQuote } = useQuotes();
   const { trips, isLoading: tripsLoading, deleteTrip, duplicateTrip } = useTrips();
@@ -373,7 +373,7 @@ export default function MeusProjetos() {
 
   /** Link público oficial, ou `null` quando não há versão publicada válida. */
   const publicUrlFor = (item: ProjectItem): string | null =>
-    buildProjectPublicUrl({
+    domainPending ? null : buildProjectPublicUrl({
       kind: item.type,
       status: item.rawStatus,
       publicAccessCode: item.publicAccessCode,

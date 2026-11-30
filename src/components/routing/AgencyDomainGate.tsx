@@ -1,6 +1,7 @@
 import { isInnovatiHost } from "@/lib/innovatiStartup";
 import { lazy, Suspense, useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { BrowserRouter } from "react-router-dom";
 import {
   agencyHostFromLocation,
   fetchAgencyBySlug,
@@ -20,6 +21,7 @@ import { AgencyBrandSpinner, AgencyStartupOverlay, agencyLoaderBackdropClass, is
 import { useNoindex } from "@/hooks/useNoindex";
 import { useAgencyFavicon } from "@/hooks/useAgencyFavicon";
 
+const OrcamentoPublicoV2 = lazy(() => import("@/pages/OrcamentoPublicoV2"));
 const AgencyDomainRoutes = lazy(() => import("@/components/routing/AgencyDomainRoutes"));
 const EssyaTurComingSoon = lazy(() => import("@/pages/whitelabel/EssyaTurComingSoon"));
 const MundoEmCoresComingSoon = lazy(() => import("@/pages/whitelabel/MundoEmCoresComingSoon"));
@@ -159,6 +161,18 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
     const noAgency = canonical ? <>{children}</> : <SharedHostIndex />;
     if (!slug) return noAgency;
     if (slugLoading) return <Spinner />;
+    if (bySlug === null && canonical) {
+      // Old Vitrine quote links also exist for accounts without a registered
+      // agency site. The quote RPC still verifies slug, code and publication.
+      const match = /^\/[a-z0-9-]+\/orcamento\/([A-Za-z0-9_-]+)\/?$/.exec(browserPath);
+      if (match) return (
+        <BrowserRouter>
+          <Suspense fallback={<Spinner />}>
+            <OrcamentoPublicoV2 agencySlugOverride={slug} accessCodeOverride={match[1]} />
+          </Suspense>
+        </BrowserRouter>
+      );
+    }
     if (!bySlug) return noAgency;
     return (
       <Suspense fallback={<Spinner />}>

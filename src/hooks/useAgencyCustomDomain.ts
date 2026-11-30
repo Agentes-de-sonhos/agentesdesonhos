@@ -7,11 +7,11 @@ import { useAgencyOwnerId } from "@/hooks/useAgencyOwnerId";
  * agency still uses the generic platform domains.
  */
 export function useAgencyCustomDomain() {
-  const { agencyOwnerId } = useAgencyOwnerId();
+  const { agencyOwnerId, isLoading: ownerLoading } = useAgencyOwnerId();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["agency-custom-domain", agencyOwnerId],
-    enabled: !!agencyOwnerId,
+    enabled: !!agencyOwnerId && !ownerLoading,
     staleTime: 30 * 60 * 1000,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -21,13 +21,13 @@ export function useAgencyCustomDomain() {
         .eq("is_active", true)
         .order("is_primary", { ascending: false })
         .limit(1);
-      if (error) return null;
+      if (error) throw error;
       const row = (data as any[])?.[0];
       return (row?.hostname as string) || null;
     },
   });
 
-  return { customDomain: (data as string | null | undefined) ?? null, isLoading };
+  return { customDomain: (data as string | null | undefined) ?? null, isLoading: ownerLoading || isLoading, isError };
 }
 
 /**

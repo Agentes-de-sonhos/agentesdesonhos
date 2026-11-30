@@ -113,14 +113,13 @@ export default function CriarRoteiro() {
   const [editIntroText, setEditIntroText] = useState("");
   const [savingIntro, setSavingIntro] = useState(false);
   const [agentProfile, setAgentProfile] = useState<AgentProfile | null>(null);
-  const { agencyName: publicAgencyName, customDomain } = useAgencyPublicLinkContext();
+  const { agencyName: publicAgencyName, customDomain, domainPending } = useAgencyPublicLinkContext();
   const [generationError, setGenerationError] = useState<string | null>(null);
   const [lastFormData, setLastFormData] = useState<ItineraryFormData | null>(null);
   const [approvalPromptOpen, setApprovalPromptOpen] = useState(false);
   const [approveAllConfirmOpen, setApproveAllConfirmOpen] = useState(false);
   const [pendingAction, setPendingAction] = useState<"pdf" | "link" | null>(null);
   const [isProcessingAction, setIsProcessingAction] = useState(false);
-  const [generatedLinkUrl, setGeneratedLinkUrl] = useState<string | null>(null);
   const [templateTargetItinerary, setTemplateTargetItinerary] = useState<Itinerary | null>(null);
   const [importWizardOpen, setImportWizardOpen] = useState(false);
   const [importSourceOpen, setImportSourceOpen] = useState(false);
@@ -197,9 +196,6 @@ export default function CriarRoteiro() {
         if (!isCurrentRequest) return;
         setCurrentItinerary(data);
         setActiveTab("create");
-        if (data.status === "published" && data.shareToken) {
-          setGeneratedLinkUrl(buildItineraryUrl(data));
-        }
       })
       .catch(() => {
         if (!isCurrentRequest) return;
@@ -217,16 +213,6 @@ export default function CriarRoteiro() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, routeLoadAttempt]);
 
-  // Recompute the public link once the agency profile finishes loading, so
-  // we always prefer seuroteiro.tur.br/{agencia}/{code} over the legacy
-  // vitrine.tur.br/roteiro/{token} fallback.
-  useEffect(() => {
-    if (!currentItinerary) return;
-    if (currentItinerary.status !== "published" || !currentItinerary.shareToken) return;
-    setGeneratedLinkUrl(buildItineraryUrl(currentItinerary));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [publicAgencyName, agentProfile?.agency_name, customDomain, currentItinerary?.id, currentItinerary?.publicAccessCode, currentItinerary?.shareToken, currentItinerary?.status]);
-
   const loadItinerary = async (itineraryId: string) => {
     try {
       const data = await getItineraryWithDetails(itineraryId);
@@ -234,9 +220,6 @@ export default function CriarRoteiro() {
         ? { ...data, adultsCount: current.adultsCount, childrenCount: current.childrenCount }
         : data);
       setActiveTab("create");
-      if (data.status === "published" && data.shareToken) {
-        setGeneratedLinkUrl(buildItineraryUrl(data));
-      }
     } catch (error) {
       toast.error("Erro ao carregar roteiro");
     }
@@ -431,8 +414,8 @@ export default function CriarRoteiro() {
   const buildItineraryUrl = (itinerary: Itinerary) => {
     const code = itinerary.publicAccessCode;
     const agencyName = publicAgencyName || agentProfile?.agency_name;
-    if (code && agencyName) {
-      return buildRoteiroLink(agencyName, code, customDomain);
+    if (code && (customDomain || agencyName)) {
+      return buildRoteiroLink(agencyName || "", code, customDomain);
     }
     return `${PUBLIC_DOMAIN}/roteiro/${itinerary.shareToken}`;
   };
@@ -468,8 +451,8 @@ export default function CriarRoteiro() {
 
     const code = (refreshed as any)?.public_access_code;
     const agencyName = publicAgencyName || agentProfile?.agency_name;
-    const url = code && agencyName
-      ? buildRoteiroLink(agencyName, code, customDomain)
+    const url = code && (customDomain || agencyName)
+      ? buildRoteiroLink(agencyName || "", code, customDomain)
       : `${PUBLIC_DOMAIN}/roteiro/${shareToken}`;
 
     try {
@@ -479,7 +462,6 @@ export default function CriarRoteiro() {
       // impedir a interface de refletir o status oficial salvo.
     }
     toast.success("Link copiado! O roteiro foi publicado.");
-    setGeneratedLinkUrl(url);
     return url;
   };
 
@@ -490,6 +472,7 @@ export default function CriarRoteiro() {
     showIntro: boolean;
   }) => {
     if (!pendingPublishId) return;
+    if (domainPending) { toast.error("Ainda não foi possível confirmar o domínio da agência. Tente novamente."); return; }
     await updateItineraryDetails.mutateAsync({
       itineraryId: pendingPublishId,
       updates: {
@@ -507,6 +490,7 @@ export default function CriarRoteiro() {
   };
 
   const handleCopyLink = async (shareToken: string) => {
+    if (domainPending) { toast.error("Ainda não foi possível confirmar o domínio da agência. Tente novamente."); return; }
     // Find itinerary by shareToken to use new URL if available
     const found = itineraries.find(i => i.shareToken === shareToken);
     const url = found ? buildItineraryUrl(found) : `${PUBLIC_DOMAIN}/roteiro/${shareToken}`;
@@ -543,7 +527,6 @@ export default function CriarRoteiro() {
     // link
     if (currentItinerary.status === "published" && currentItinerary.shareToken) {
       const url = buildItineraryUrl(currentItinerary);
-      setGeneratedLinkUrl(url);
       try {
         await navigator.clipboard.writeText(url);
         toast.success("Link copiado!");
@@ -556,6 +539,7 @@ export default function CriarRoteiro() {
 
   const handleActionClick = (action: "pdf" | "link") => {
     if (!currentItinerary) return;
+    if (action === "link" && domainPending) { toast.error("Ainda não foi possível confirmar o domínio da agência. Tente novamente."); return; }
     if (!areAllActivitiesApproved(currentItinerary)) {
       setPendingAction(action);
       setApprovalPromptOpen(true);
@@ -566,6 +550,7 @@ export default function CriarRoteiro() {
 
   const handleConfirmApprovalAndProceed = async () => {
     if (!currentItinerary || !pendingAction) return;
+    if (pendingAction === "link" && domainPending) { toast.error("Ainda não foi possível confirmar o domínio da agência. Tente novamente."); return; }
     setIsProcessingAction(true);
     try {
       await handleApproveAll();
@@ -580,7 +565,6 @@ export default function CriarRoteiro() {
       } else {
         if (fresh.status === "published" && fresh.shareToken) {
           const url = buildItineraryUrl(fresh);
-          setGeneratedLinkUrl(url);
           try { await navigator.clipboard.writeText(url); } catch {}
           toast.success("Link copiado!");
         } else {
@@ -612,7 +596,7 @@ export default function CriarRoteiro() {
     );
   }
 
-  const itineraryPublicUrl = currentItinerary ? buildProjectPublicUrl({
+  const itineraryPublicUrl = currentItinerary && !domainPending ? buildProjectPublicUrl({
     kind: "itinerary",
     status: currentItinerary.status,
     publicAccessCode: currentItinerary.publicAccessCode,

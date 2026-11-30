@@ -11,7 +11,7 @@ import { fetchAgentProfile } from "@/hooks/useAgentProfile";
  */
 export function useAgencyPublicLinkContext() {
   const { agencyOwnerId } = useAgencyOwnerId();
-  const { customDomain } = useAgencyCustomDomain();
+  const { customDomain, isLoading, isError } = useAgencyCustomDomain();
 
   const { data: agencyName } = useQuery({
     queryKey: ["agency-public-link-name", agencyOwnerId],
@@ -27,5 +27,6 @@ export function useAgencyPublicLinkContext() {
   return {
     agencyName: (agencyName as string | null | undefined) ?? null,
     customDomain,
+    domainPending: isLoading || isError,
   };
 }

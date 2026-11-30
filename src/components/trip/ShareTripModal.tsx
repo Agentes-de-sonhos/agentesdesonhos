@@ -21,15 +21,15 @@ interface ShareTripModalProps {
 
 export function ShareTripModal({ trip, agencyName, open, onOpenChange }: ShareTripModalProps) {
   const { toast } = useToast();
-  const { customDomain } = useAgencyCustomDomain();
+  const { customDomain, isLoading: domainLoading, isError: domainError } = useAgencyCustomDomain();
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
   const origin = PUBLIC_DOMAIN;
   
   // New format link (for trips with public_access_code)
-  const newFormatLink = (trip.public_access_code && agencyName)
-    ? buildCarteiraLink(agencyName, trip.public_access_code, customDomain)
+  const newFormatLink = (trip.public_access_code && (customDomain || agencyName))
+    ? buildCarteiraLink(agencyName || "", trip.public_access_code, customDomain)
     : null;
   
   // Legacy links
@@ -82,7 +82,7 @@ export function ShareTripModal({ trip, agencyName, open, onOpenChange }: ShareTr
           </div>
 
           {/* Primary link */}
-          {primaryLink && (
+          {primaryLink && !domainLoading && !domainError && (
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-muted-foreground flex items-center gap-1">
                 <Link className="h-3 w-3" /> Link Principal
@@ -115,7 +115,7 @@ export function ShareTripModal({ trip, agencyName, open, onOpenChange }: ShareTr
             </div>
           )}
 
-          {primaryLink && (
+          {primaryLink && !domainLoading && !domainError && (
             <PublicLinkActions
               type="wallet"
               publicUrl={primaryLink}

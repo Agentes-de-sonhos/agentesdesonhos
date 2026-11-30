@@ -451,7 +451,7 @@ export default function GerarOrcamento() {
     persisted?.editingService || null
   );
   const [agentProfile, setAgentProfile] = useState<AgentProfile | null>(null);
-  const { agencySlug, customDomain } = useAgencyPublicSite();
+  const { agencySlug, customDomain, isLoading: agencySiteLoading, isError: agencySiteError } = useAgencyPublicSite();
   const [showAIImport, setShowAIImport] = useState(false);
   const [showFullPackage, setShowFullPackage] = useState(false);
   const [showAiCompose, setShowAiCompose] = useState(false);
@@ -1436,7 +1436,7 @@ export default function GerarOrcamento() {
             </div>
           </div>
           </div>
-          {quote.share_token && (
+          {quote.share_token && !agencySiteLoading && !agencySiteError && (
             (() => {
               const resolvedShare = resolveQuotePublicUrl({
                 agencySlug,
