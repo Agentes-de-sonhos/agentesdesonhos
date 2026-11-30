@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { FilePlus2, FolderPlus, Luggage, Plus, UserPlus, type LucideIcon } from "lucide-react";
+import { FileText, Folder, Luggage, Plus, UserRound, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -25,15 +25,14 @@ interface DashboardAction {
   shortLabel: string;
   icon: LucideIcon;
   permission: string;
-  badge?: boolean;
   feature?: Feature;
 }
 
 export const AGENTES_DASHBOARD_ACTIONS: DashboardAction[] = [
-  { key: "client", label: "Criar cliente", shortLabel: "Cliente", icon: UserPlus, permission: "clients.create", feature: "crm_basic" },
-  { key: "quote", label: "Criar orçamento", shortLabel: "Orçamento", icon: FilePlus2, permission: "quotes.create", feature: "quote_generator" },
-  { key: "itinerary", label: "Criar roteiro", shortLabel: "Roteiro", icon: Luggage, badge: true, permission: "itineraries.create", feature: "itinerary" },
-  { key: "wallet", label: "Criar carteira digital", shortLabel: "Carteira", icon: FolderPlus, permission: "wallet.create", feature: "trip_wallet" },
+  { key: "client", label: "Criar cliente", shortLabel: "Cliente", icon: UserRound, permission: "clients.create", feature: "crm_basic" },
+  { key: "quote", label: "Criar orçamento", shortLabel: "Orçamento", icon: FileText, permission: "quotes.create", feature: "quote_generator" },
+  { key: "itinerary", label: "Criar roteiro", shortLabel: "Roteiro", icon: Luggage, permission: "itineraries.create", feature: "itinerary" },
+  { key: "wallet", label: "Criar carteira digital", shortLabel: "Carteira", icon: Folder, permission: "wallet.create", feature: "trip_wallet" },
 ];
 
 export function DashboardQuickActions() {
@@ -77,9 +76,7 @@ export function DashboardQuickActions() {
                   className="relative h-10 w-10 shrink-0 rounded-xl bg-primary/10 text-[hsl(215_60%_22%)] hover:bg-primary/20 hover:text-[hsl(215_60%_22%)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <action.icon className="h-5 w-5" strokeWidth={1.75} />
-                  {action.badge && (
-                    <Plus aria-hidden="true" className="absolute right-1 top-1 h-2.5 w-2.5" strokeWidth={2.5} />
-                  )}
+                  <Plus aria-hidden="true" className="absolute right-1 top-1 !h-2.5 !w-2.5" strokeWidth={2.5} />
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom">{action.label}</TooltipContent>
