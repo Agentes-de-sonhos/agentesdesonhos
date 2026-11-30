@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { DollarSign, TrendingUp, TrendingDown, Minus, AlertCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -73,15 +74,17 @@ export function ExchangeRateCard() {
 
   return (
     <TooltipProvider>
-      <div className="flex flex-nowrap items-center gap-3 lg:gap-2 xl:gap-4 bg-foreground/90 rounded-full px-4 lg:px-3 xl:px-4 py-1.5 shrink-0">
-        {rates.map((currency) => (
-          <Tooltip key={currency.code}>
+      <div className="flex h-10 shrink-0 flex-nowrap items-center gap-3 rounded-full bg-muted px-4">
+        {rates.map((currency, index) => (
+          <Fragment key={currency.code}>
+          {index > 0 && <span aria-hidden="true" className="h-4 w-px bg-border" />}
+          <Tooltip>
             <TooltipTrigger asChild>
-              <div className="flex flex-nowrap items-center gap-1.5 text-xs cursor-default whitespace-nowrap">
-                <span className="font-semibold text-white/90 whitespace-nowrap">
+              <div tabIndex={0} className="flex flex-nowrap items-center gap-1.5 rounded text-sm cursor-default whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <span className="font-bold text-foreground whitespace-nowrap">
                   {currency.code}
                 </span>
-                <span className="text-white/70 whitespace-nowrap">
+                <span className="text-muted-foreground whitespace-nowrap">
                   R$ {formatCurrency(currency.rate)}
                 </span>
               </div>
@@ -95,6 +98,7 @@ export function ExchangeRateCard() {
               </p>
             </TooltipContent>
           </Tooltip>
+          </Fragment>
         ))}
       </div>
     </TooltipProvider>

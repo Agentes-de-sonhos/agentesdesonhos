@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { FileText, Map, Plus, Users, Wallet, type LucideIcon } from "lucide-react";
+import { FilePlus2, FolderPlus, Luggage, Plus, UserPlus, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -25,14 +25,15 @@ interface DashboardAction {
   shortLabel: string;
   icon: LucideIcon;
   permission: string;
+  badge?: boolean;
   feature?: Feature;
 }
 
 export const AGENTES_DASHBOARD_ACTIONS: DashboardAction[] = [
-  { key: "client", label: "Criar cliente", shortLabel: "Cliente", icon: Users, permission: "clients.create", feature: "crm_basic" },
-  { key: "quote", label: "Criar orçamento", shortLabel: "Orçamento", icon: FileText, permission: "quotes.create", feature: "quote_generator" },
-  { key: "itinerary", label: "Criar roteiro", shortLabel: "Roteiro", icon: Map, permission: "itineraries.create", feature: "itinerary" },
-  { key: "wallet", label: "Criar carteira digital", shortLabel: "Carteira", icon: Wallet, permission: "wallet.create", feature: "trip_wallet" },
+  { key: "client", label: "Criar cliente", shortLabel: "Cliente", icon: UserPlus, permission: "clients.create", feature: "crm_basic" },
+  { key: "quote", label: "Criar orçamento", shortLabel: "Orçamento", icon: FilePlus2, permission: "quotes.create", feature: "quote_generator" },
+  { key: "itinerary", label: "Criar roteiro", shortLabel: "Roteiro", icon: Luggage, badge: true, permission: "itineraries.create", feature: "itinerary" },
+  { key: "wallet", label: "Criar carteira digital", shortLabel: "Carteira", icon: FolderPlus, permission: "wallet.create", feature: "trip_wallet" },
 ];
 
 export function DashboardQuickActions() {
@@ -59,7 +60,8 @@ export function DashboardQuickActions() {
     <>
       <TooltipProvider delayDuration={200}>
         <div
-          className="grid w-full min-w-0 grid-cols-4 gap-2 sm:gap-3 md:flex md:w-auto md:flex-nowrap md:items-center md:gap-2"
+          className="flex flex-nowrap items-center gap-2"
+          role="group"
           aria-label="Atalhos de criação"
           data-dashboard-quick-actions
         >
@@ -68,16 +70,16 @@ export function DashboardQuickActions() {
               <TooltipTrigger asChild>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="ghost"
+                  size="icon"
                   aria-label={action.label}
                   onClick={() => activate(action)}
-                  className="group relative flex h-[4.5rem] w-full min-w-0 flex-col items-center justify-center gap-1 rounded-lg border-border bg-card px-1 text-primary shadow-sm hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring md:h-11 md:w-11 md:shrink-0 md:p-0"
+                  className="relative h-10 w-10 shrink-0 rounded-xl bg-primary/10 text-[hsl(215_60%_22%)] hover:bg-primary/20 hover:text-[hsl(215_60%_22%)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
-                  <action.icon className="h-5 w-5 md:h-5 md:w-5" />
-                  <span className="max-w-full truncate text-[11px] font-medium leading-tight md:sr-only">{action.shortLabel}</span>
-                  <span aria-hidden="true" className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-muted text-muted-foreground ring-1 ring-border group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground">
-                    <Plus className="h-2.5 w-2.5" strokeWidth={2.25} />
-                  </span>
+                  <action.icon className="h-5 w-5" strokeWidth={1.75} />
+                  {action.badge && (
+                    <Plus aria-hidden="true" className="absolute right-1 top-1 h-2.5 w-2.5" strokeWidth={2.5} />
+                  )}
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom">{action.label}</TooltipContent>

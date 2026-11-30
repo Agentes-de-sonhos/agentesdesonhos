@@ -73,58 +73,57 @@ export default function Dashboard() {
     <DashboardLayout flushHorizontal>
       <DashboardContainer className="space-y-4 sm:space-y-6 animate-fade-in">
         <div
-          className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-2 sm:px-4 md:grid-cols-[minmax(0,1fr)_auto_auto] lg:px-0"
+          className="flex w-full min-w-0 flex-wrap items-center justify-between gap-3 px-2 sm:px-4 lg:px-0"
           data-dashboard-mobile-header
         >
-          <div className="col-start-1 row-start-1 min-w-0">
+          <div className="min-w-0">
             <h1 className="min-w-0 truncate whitespace-nowrap font-display text-base font-bold text-foreground min-[360px]:text-xl lg:text-xl xl:text-3xl">
               {getGreeting()}, {firstName}!
             </h1>
           </div>
 
-          <div className="col-span-2 row-start-2 w-full min-w-0 md:col-span-1 md:col-start-2 md:row-start-1 md:w-auto">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3" data-dashboard-action-bar>
             <DashboardQuickActions />
-          </div>
-
-          <div className="col-start-2 row-start-1 flex shrink-0 flex-nowrap items-center gap-1 md:col-start-3 md:gap-2">
-            <div className="hidden md:flex md:flex-nowrap md:items-center">
-              <ExchangeRateCard />
+            <span aria-hidden="true" className="hidden h-6 w-px bg-border sm:block" />
+            <ExchangeRateCard />
+            <span aria-hidden="true" className="hidden h-6 w-px bg-border sm:block" />
+            <div className="flex flex-nowrap items-center gap-2" role="group" aria-label="Conta">
+              <NotificationsDropdown />
+              <TooltipProvider delayDuration=300>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-10 w-10 rounded-xl bg-muted text-foreground hover:bg-muted/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      aria-label="Minhas Configurações"
+                      onClick={() => openInternalWindow("/perfil", "Minhas Configurações")}
+                    >
+                      <User className="h-5 w-5" strokeWidth={1.75} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Minhas Configurações</p>
+                  </TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-10 w-10 rounded-xl bg-muted text-foreground hover:bg-muted/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      aria-label="Sair"
+                      onClick={handleLogout}
+                    >
+                      <LogOut className="h-5 w-5" strokeWidth={1.75} />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Sair</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             </div>
-            <NotificationsDropdown />
-            <TooltipProvider delayDuration={300}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-11 w-11 rounded-full bg-muted text-foreground hover:bg-accent sm:h-11 sm:w-11 md:h-9 md:w-9"
-                    aria-label="Minhas Configurações"
-                    onClick={() => openInternalWindow("/perfil", "Minhas Configurações")}
-                  >
-                    <User className="h-4 w-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Minhas Configurações</p>
-                </TooltipContent>
-              </Tooltip>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-11 w-11 rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive sm:h-11 sm:w-11 md:h-9 md:w-9"
-                    aria-label="Sair"
-                    onClick={handleLogout}
-                  >
-                    <LogOut className="h-4 w-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Sair</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
           </div>
         </div>
 

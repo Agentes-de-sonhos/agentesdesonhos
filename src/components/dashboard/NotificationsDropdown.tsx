@@ -95,9 +95,9 @@ export function NotificationsDropdown() {
           size="icon"
           aria-label="Notificações"
           aria-expanded={isOpen}
-          className="relative h-11 w-11 overflow-visible rounded-full bg-muted text-foreground hover:bg-accent md:h-9 md:w-9"
+          className="relative h-10 w-10 overflow-visible rounded-xl bg-muted text-foreground hover:bg-muted/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <Bell className="h-4 w-4" />
+          <Bell className="h-5 w-5" strokeWidth={1.75} />
           {unreadCount > 0 && (
             <span
               className={cn(

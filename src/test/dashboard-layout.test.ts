@@ -122,10 +122,10 @@ describe("primeira linha sem scrollbar (paginação adaptativa)", () => {
   it("keeps the greeting compact and currencies visible from tablet widths", () => {
     const pill = read("src/components/layout/GamificationPill.tsx");
     const fx = read("src/components/dashboard/ExchangeRateCard.tsx");
-    expect(dashboard).toContain("grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto]");
+    expect(dashboard).toContain("flex w-full min-w-0 flex-wrap items-center justify-between");
     expect(dashboard).toContain("px-2 sm:px-4");
     expect(dashboard).toContain("min-w-0 truncate whitespace-nowrap");
-    expect(dashboard).toContain("hidden md:flex md:flex-nowrap md:items-center");
+    expect(dashboard).toContain("data-dashboard-action-bar");
     expect(pill).toContain("whitespace-nowrap shrink-0");
     expect(fx).toContain("flex flex-nowrap items-center");
     expect((fx.match(/whitespace-nowrap/g) ?? []).length).toBeGreaterThanOrEqual(3);
