@@ -45,7 +45,7 @@ function SectionHeader({ open, onToggle, regionId }: { open: boolean; onToggle: 
       description="Fique por dentro das principais notícias do turismo em um só lugar."
       iconClassName="text-[hsl(var(--section-news))]"
       accentClassName="bg-[hsl(var(--section-news))]"
-      className="mb-0"
+      className="mb-0 grid-cols-1 @[30rem]:grid-cols-[auto_auto] @[44rem]:grid-cols-[auto_minmax(0,1fr)_auto] [&>p]:col-span-1 @[30rem]:[&>p]:col-span-2 @[44rem]:[&>p]:col-span-1"
       action={
         <div className="flex items-center gap-2" onClick={(event) => event.stopPropagation()}>
           <SectionCtaLink to="/noticias" label="Ver todas as notícias" shortLabel="Ver todas" tabTitle="Notícias" className="text-[hsl(var(--section-news))]" />
