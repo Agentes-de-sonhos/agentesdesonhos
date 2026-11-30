@@ -58,10 +58,10 @@ export function InnovatiPartnersCarousel({ container, partners }: {
           </CarouselContent>
           <div className="mt-3 flex justify-end gap-2">
             <CarouselPrevious className={`${controls} left-auto top-auto`} />
-            {!reduce && <Button type="button" size="icon" variant="outline" className={controls}
+            {!reduce && <Button type="button" size="icon" variant="ghost" className="h-10 w-10 shrink-0 rounded-full text-[#254F87]/75 hover:bg-[#254F87]/5 hover:text-[#254F87]"
               aria-label={paused ? "Retomar rotação automática" : "Pausar rotação automática"}
               onClick={() => setPaused((value) => !value)}>
-              {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+              {paused ? <Play className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden /> : <Pause className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />}
             </Button>}
             <CarouselNext className={`${controls} right-auto top-auto`} />
           </div>

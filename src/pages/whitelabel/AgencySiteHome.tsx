@@ -2591,6 +2591,9 @@ export default function AgencySiteHome({
               data-innovati-section={section.key}
               style={index === 0 && editorial ? { paddingTop: bottomOverlap } : undefined}>
               {node}
+              {section.key === "concierge" && !!profile.partners?.length && (
+                <InnovatiPartnersCarousel container={container} partners={profile.partners} />
+              )}
             </div>
           );
         }
@@ -2669,10 +2672,6 @@ export default function AgencySiteHome({
             </div>
           </div>
         </section>
-      )}
-
-      {profile.key === "innovatiOfficial" && !!profile.partners?.length && (
-        <InnovatiPartnersCarousel container={container} partners={profile.partners} />
       )}
 
       {/* Captação "Receba inspirações": tenant resolvido no servidor pelo hostname. */}

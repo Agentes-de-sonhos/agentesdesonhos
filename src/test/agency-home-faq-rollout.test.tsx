@@ -97,14 +97,20 @@ it("ajusta só a home oficial da Innovati e mantém as rotas de Orlando", () => 
   expect(within(footer as HTMLElement).getByRole("link", { name: "Falar por WhatsApp" })).toHaveAttribute("href", "https://wa.me/5511918578547");
 });
 
-it("mostra os nove parceiros na ordem aprovada, em uma faixa independente antes do rodapé", () => {
+it("mostra os nove parceiros na ordem aprovada, entre Como funciona e Avaliações", () => {
   const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.innovati.tur.br", agency_name: "Innovati Travel", phone: "11918578547" };
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
   const partners = container.querySelector<HTMLElement>("#parceiros")!;
-  const footer = container.querySelector("footer")!;
-  expect(partners.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const process = container.querySelector("#atendimento")!;
+  const reviews = container.querySelector('[data-innovati-section="avaliacoes"]')!;
+  expect(process.compareDocumentPosition(partners) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(partners.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const section = within(partners);
+  const pause = section.getByRole("button", { name: "Pausar rotação automática" });
+  expect(pause).not.toHaveClass("border");
+  fireEvent.click(pause);
+  expect(section.getByRole("button", { name: "Retomar rotação automática" })).toBeInTheDocument();
   expect(section.getByRole("heading", { name: "Parceiros" })).toBeInTheDocument();
   expect(section.getAllByRole("img").map((img) => img.getAttribute("alt"))).toEqual([
     "MSC Cruzeiros", "RCA Turismo", "Cativa Operadora", "Orinter", "Incomum", "Schultz", "Diversa", "Visual", "BestBuy Travel",
