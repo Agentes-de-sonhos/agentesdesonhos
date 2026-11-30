@@ -75,6 +75,13 @@ const PRISTUR: AgencySharePreview = {
   imagePath: "/og/share-pristur.jpg",
 };
 
+const INNOVATI: AgencySharePreview = {
+  siteName: "Innovati Travel",
+  title: "Innovati Travel | Viagens em Família, Orlando, Cruzeiros e Resorts",
+  description: "Consultoria personalizada de viagens em família com a Innovati Travel: Disney, Universal, cruzeiros, resorts no Brasil, Estados Unidos e Canadá.",
+  imagePath: "/og/share-innovati.jpg",
+};
+
 const PREVIEW_BY_HOST: Record<string, AgencySharePreview> = {
   "destinoscomaju.com.br": JU,
   "www.destinoscomaju.com.br": JU,
@@ -94,13 +101,15 @@ const PREVIEW_BY_HOST: Record<string, AgencySharePreview> = {
   "www.arenatravelgroup.com.br": ARENA,
   "pristur.com.br": PRISTUR,
   "www.pristur.com.br": PRISTUR,
+  "innovati.tur.br": INNOVATI,
+  "www.innovati.tur.br": INNOVATI,
 };
 
 /** Host canônico (o mesmo dos sitemaps): apex → www, exceto quando o www não está ativo. */
 const APEX_ONLY = new Set(["paraisoviagens.com"]);
 const CANONICAL_WWW = new Set([
   "curtiviagens.com.br", "dricaviagens.com.br", "essyatur.com.br", "arenatravelgroup.com.br",
-  "pristur.com.br", "destinoscomaju.com.br", "omundoemcores.com.br", "100limites.tur.br",
+  "pristur.com.br", "destinoscomaju.com.br", "omundoemcores.com.br", "100limites.tur.br", "innovati.tur.br",
 ]);
 
 export function canonicalAgencyHost(hostname: string): string {
