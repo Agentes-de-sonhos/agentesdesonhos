@@ -28,7 +28,8 @@ vi.mock("@/lib/agencySitePassword", async (orig) => {
 // A Essyatur (4d5a7157-…) saiu do ar protegido ao publicar o site oficial (02/11/2026);
 // o teste usa um tenant sintético injetado em PASSWORD_PROTECTED_TENANTS.
 const FAE_LIKE = "00000000-0000-0000-0000-000000000001";
-const OWNERS = [FAE_LIKE];
+const OWNERS = [FAE_LIKE, "dd79ad45-c06b-4196-9ef6-53da902f1996", "45af6989-38fd-4446-9a58-f87cc9acea63"];
+const INNOVATI_OWNER = "f6a304ca-5f0f-4d3d-8c1b-0cf7e5f9ab77";
 // 100 Limites, Paraíso Viagens e O Mundo em Cores estão livres de senha.
 const RELEASED = ["9433421c-2252-4030-acab-135c03ab009e", "d14b95d2-7eeb-4717-bfca-b76482ddfb4f", "428500de-552a-411b-9663-71f8bb2e4f37"];
 
@@ -91,6 +92,14 @@ describe("configuração declarativa", () => {
 });
 
 describe("gate", () => {
+  it.each(["/", "/sobre", "/ingressos-orlando"])("abre %s da Innovati sem senha ou token", async (path) => {
+    expect(isTenantPasswordProtected(INNOVATI_OWNER)).toBe(false);
+    await renderGate(INNOVATI_OWNER, path);
+    expect(screen.getByTestId("site")).toBeInTheDocument();
+    expect(unlockMock).not.toHaveBeenCalled();
+    expect(verifyMock).not.toHaveBeenCalled();
+  });
+
   it("O Mundo em Cores abre sem senha nem validação de token", async () => {
     const mundo = "428500de-552a-411b-9663-71f8bb2e4f37";
     expect(isTenantPasswordProtected(mundo)).toBe(false);
