@@ -199,6 +199,7 @@ export function useItineraries() {
           ? { transport: formData.departureInfo.transport, period: formData.departureInfo.period }
           : undefined,
         extraDestinations: formData.extraDestinations,
+        briefing: formData.briefing,
       },
     });
 

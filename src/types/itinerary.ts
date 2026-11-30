@@ -194,6 +194,8 @@ export interface ItineraryFormData {
   departureInfo?: JourneyInfo;
   extraDestinations?: ExtraDestination[];
   passengers?: Passenger[];
+  /** Briefing estruturado do novo assistente (opcional; ausente em roteiros antigos). */
+  briefing?: import("@/lib/itineraryBriefing").ItineraryBriefing;
 }
 
 export interface Activity {

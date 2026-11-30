@@ -21,7 +21,7 @@ const ALLOWED_TRIP_TYPES = ["casal", "familia", "familia_crianca_pequena", "fami
 const ALLOWED_BUDGET_LEVELS = ["economico", "conforto", "luxo"];
 const ALLOWED_INTERESTS = ["gastronomia", "vinhos", "cultura_historia", "religioso", "aventura", "natureza", "praia", "neve_esqui", "luxo", "compras", "vida_noturna", "parques_tematicos", "bem_estar_spa", "instagramaveis", "esportes"];
 const ALLOWED_PACES = ["leve", "moderado", "intenso"];
-const ALLOWED_BODY_KEYS = ["origin", "destination", "startDate", "endDate", "travelersCount", "adultsCount", "childrenCount", "tripType", "budgetLevel", "interests", "travelPace", "additionalPreferences", "outboundFlight", "returnFlight", "arrivalInfo", "departureInfo", "extraDestinations", "passengers"];
+const ALLOWED_BODY_KEYS = ["origin", "destination", "startDate", "endDate", "travelersCount", "adultsCount", "childrenCount", "tripType", "budgetLevel", "interests", "travelPace", "additionalPreferences", "outboundFlight", "returnFlight", "arrivalInfo", "departureInfo", "extraDestinations", "passengers", "briefing"];
 const ALLOWED_PASSENGER_INTERESTS = ["gastronomia","cultura","historia","compras","natureza","praia","esportes","futebol","basquete","parques","vida_noturna","relaxamento","luxo","experiencias_locais","museus","fotografia","aventura","shows","vida_urbana"];
 const ALLOWED_PASSENGER_NEEDS = ["mobilidade_reduzida","restricao_alimentar","intolerancia_alimentar","gestante","crianca_pequena","ritmo_leve","acessibilidade","evitar_caminhadas_longas"];
 const PASSENGER_INTEREST_LABELS_PT: Record<string,string> = {
@@ -98,6 +98,154 @@ const paceLabels: Record<string, string> = {
   moderado: "moderado (equilíbrio entre passeios e descanso)",
   intenso: "intenso (aproveitar ao máximo cada momento do dia)",
 };
+
+// ──────────────── BRIEFING ESTRUTURADO (assistente v1) ────────────────
+type BriefStage = { city: string; nights: number; transport: string; transferTime?: string; lodgingMode: string; hotel?: string };
+type BriefJourney = { mode: string; time?: string; period?: string; place?: string };
+type Brief = {
+  adults: number; childAges: (number | null)[]; stages: BriefStage[];
+  mustInclude?: string; avoid?: string; essentialRequest?: string;
+  commitments: { description: string; date?: string; time?: string }[];
+  pace: string; investment: { level: string; amount?: number; currency?: string; per?: string; covers?: string };
+  interests: string[]; otherInterest?: string;
+  details: { occasion?: string; accessibility?: string; breaks?: string; notes?: string };
+  arrival: BriefJourney; departure: BriefJourney;
+};
+const BRIEF_PACES = ["tranquilo", "equilibrado", "intenso"];
+const BRIEF_INVEST = ["economico", "conforto", "premium", "a_definir"];
+const BRIEF_INTERESTS = ["cultura", "natureza", "parques", "compras", "shows", "esportes", "gastronomia", "outro"];
+const BRIEF_LODGING = ["definido", "sugestoes", "a_definir"];
+const BRIEF_TIME_MODES = ["horario", "periodo", "a_definir"];
+const BRIEF_PERIODS = ["manha", "tarde", "noite"];
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function briefStr(v: unknown, max: number): string | undefined {
+  if (typeof v !== "string") return undefined;
+  const t = sanitizeText(v).trim().slice(0, max);
+  return t || undefined;
+}
+
+function parseBriefing(raw: unknown): { value?: Brief; error?: string } {
+  if (raw === undefined || raw === null) return {};
+  if (typeof raw !== "object" || Array.isArray(raw)) return { error: "Briefing inválido." };
+  const r = raw as Record<string, any>;
+  const texts: string[] = [];
+  const s = (v: unknown, max: number) => { const t = briefStr(v, max); if (t) texts.push(t); return t; };
+  const journey = (j: any): BriefJourney => {
+    const mode = BRIEF_TIME_MODES.includes(j?.mode) ? j.mode : "a_definir";
+    return {
+      mode,
+      time: mode === "horario" && typeof j?.time === "string" && TIME_RE.test(j.time) ? j.time : undefined,
+      period: mode === "periodo" && BRIEF_PERIODS.includes(j?.period) ? j.period : undefined,
+      place: s(j?.place, 120),
+    };
+  };
+  const stages: BriefStage[] = (Array.isArray(r.stages) ? r.stages : []).slice(0, 8).map((st: any) => ({
+    city: s(st?.city, 200) ?? "",
+    nights: typeof st?.nights === "number" && st.nights >= 0 && st.nights <= 60 ? Math.floor(st.nights) : 0,
+    transport: ALLOWED_TRANSPORT.includes(st?.transportFromPrevious) ? st.transportFromPrevious : "a_definir",
+    transferTime: typeof st?.transferTime === "string" && TIME_RE.test(st.transferTime) ? st.transferTime : undefined,
+    lodgingMode: BRIEF_LODGING.includes(st?.lodging?.mode) ? st.lodging.mode : "a_definir",
+    hotel: s(st?.lodging?.hotel, 200),
+  })).filter((st: BriefStage) => st.city);
+  const inv = r.investment ?? {};
+  const brief: Brief = {
+    adults: typeof r.adults === "number" ? Math.min(50, Math.max(1, Math.floor(r.adults))) : 1,
+    childAges: (Array.isArray(r.children) ? r.children : []).slice(0, 20).map((c: any) =>
+      typeof c?.age === "number" && c.age >= 0 && c.age <= 17 ? Math.floor(c.age) : null),
+    stages,
+    mustInclude: s(r.mustInclude, 1500),
+    avoid: s(r.avoid, 1500),
+    essentialRequest: s(r.essentialRequest, 300),
+    commitments: (Array.isArray(r.commitments) ? r.commitments : []).slice(0, 10).map((c: any) => ({
+      description: s(c?.description, 300) ?? "",
+      date: typeof c?.date === "string" && DATE_RE.test(c.date) ? c.date : undefined,
+      time: typeof c?.time === "string" && TIME_RE.test(c.time) ? c.time : undefined,
+    })).filter((c: any) => c.description),
+    pace: BRIEF_PACES.includes(r.pace) ? r.pace : "equilibrado",
+    investment: {
+      level: BRIEF_INVEST.includes(inv.level) ? inv.level : "a_definir",
+      amount: typeof inv.amount === "number" && inv.amount > 0 && inv.amount < 1e8 ? inv.amount : undefined,
+      currency: ["BRL", "USD", "EUR"].includes(inv.currency) ? inv.currency : undefined,
+      per: ["pessoa", "grupo"].includes(inv.per) ? inv.per : undefined,
+      covers: s(inv.covers, 300),
+    },
+    interests: (Array.isArray(r.interests) ? r.interests : []).filter((i: unknown) => typeof i === "string" && BRIEF_INTERESTS.includes(i)).slice(0, 8),
+    otherInterest: s(r.otherInterest, 200),
+    details: {
+      occasion: s(r.details?.occasion, 300),
+      accessibility: s(r.details?.accessibility, 500),
+      breaks: s(r.details?.breaks, 500),
+      notes: s(r.details?.notes, 1000),
+    },
+    arrival: journey(r.arrival),
+    departure: journey(r.departure),
+  };
+  if (texts.some((t) => detectPromptInjection(t))) return { error: "O briefing contém conteúdo não permitido." };
+  return { value: brief };
+}
+
+const BRIEF_PACE_LBL: Record<string, string> = { tranquilo: "tranquilo (poucas atividades, tempo livre)", equilibrado: "equilibrado (passeios com pausas)", intenso: "intenso (aproveitar cada período)" };
+const BRIEF_INVEST_LBL: Record<string, string> = { economico: "econômico", conforto: "conforto", premium: "premium", a_definir: "a definir" };
+const BRIEF_INTEREST_LBL: Record<string, string> = { cultura: "cultura e museus", natureza: "natureza", parques: "parques", compras: "compras", shows: "shows e espetáculos", esportes: "esportes", gastronomia: "gastronomia", outro: "outro" };
+const BRIEF_PERIOD_LBL: Record<string, string> = { manha: "manhã", tarde: "tarde", noite: "noite" };
+const BRIEF_LODGING_LBL: Record<string, string> = { definido: "hotel definido", sugestoes: "quer sugestões de hospedagem", a_definir: "hospedagem a definir" };
+
+function journeyText(j: BriefJourney): string {
+  const place = j.place ? ` (${j.place})` : "";
+  if (j.mode === "horario" && j.time) return `horário local ${j.time}${place}`;
+  if (j.mode === "periodo" && j.period) return `período: ${BRIEF_PERIOD_LBL[j.period]}${place}`;
+  return `A DEFINIR${place}`;
+}
+
+function buildBriefingText(b: Brief): string {
+  const L: string[] = [];
+  const kids = b.childAges.length
+    ? ` e ${b.childAges.length} criança(s) (idades na viagem: ${b.childAges.map((a) => a === null ? "a definir" : `${a} anos`).join(", ")})`
+    : "";
+  L.push(`- Grupo: ${b.adults} adulto(s)${kids}`);
+  if (b.stages.length) {
+    L.push("- Rota (em ordem):");
+    b.stages.forEach((st, i) => {
+      const tr = i === 0 ? "" : ` — chegada por ${TRANSPORT_LABELS[st.transport] ?? "transporte a definir"}${st.transferTime ? ` às ${st.transferTime}` : ""}`;
+      const hotel = st.lodgingMode === "definido" && st.hotel ? `hotel: ${st.hotel}` : BRIEF_LODGING_LBL[st.lodgingMode];
+      L.push(`  ${i + 1}. ${st.city} — ${st.nights} noite(s)${tr} — ${hotel}`);
+    });
+  }
+  L.push(`- Chegada ao destino: ${journeyText(b.arrival)}`);
+  L.push(`- Retorno: ${journeyText(b.departure)}`);
+  L.push(`- Ritmo: ${BRIEF_PACE_LBL[b.pace]}`);
+  let inv = `- Investimento: ${BRIEF_INVEST_LBL[b.investment.level]}`;
+  if (b.investment.amount) inv += ` — ${b.investment.currency ?? "BRL"} ${b.investment.amount} ${b.investment.per === "pessoa" ? "por pessoa" : "pelo grupo"}${b.investment.covers ? ` (cobre: ${b.investment.covers})` : ""}`;
+  L.push(inv);
+  if (b.interests.length) L.push(`- Interesses: ${b.interests.map((i) => BRIEF_INTEREST_LBL[i]).join(", ")}${b.otherInterest ? ` (outro: ${b.otherInterest})` : ""}`);
+  if (b.commitments.length) {
+    L.push("- COMPROMISSOS JÁ CONFIRMADOS (reservados, horário fixo — não mover):");
+    b.commitments.forEach((c) => L.push(`  • ${c.description}${c.date ? ` — ${c.date}` : ""}${c.time ? ` às ${c.time}` : ""}`));
+  }
+  if (b.essentialRequest) L.push(`- PEDIDO INDISPENSÁVEL (desejo prioritário, ainda NÃO reservado): "${b.essentialRequest}"`);
+  if (b.mustInclude) L.push(`- O que precisa entrar (palavras do cliente, desejos): "${b.mustInclude}"`);
+  if (b.avoid) L.push(`- O que devemos evitar (palavras do cliente, restrições): "${b.avoid}"`);
+  const d = b.details;
+  if (d.occasion) L.push(`- Ocasião: ${d.occasion}`);
+  if (d.accessibility) L.push(`- Acessibilidade (contexto interno, não citar no texto): ${d.accessibility}`);
+  if (d.breaks) L.push(`- Pausas desejadas: ${d.breaks}`);
+  if (d.notes) L.push(`- Observações: ${d.notes}`);
+  return `\n\nBRIEFING DO CLIENTE (estruturado pelo agente — é a fonte principal de decisão):\n${L.join("\n")}`;
+}
+
+const BRIEFING_PLANNING_RULES = `
+
+MOTOR DE PLANEJAMENTO (briefing estruturado — estas regras PREVALECEM sobre regras gerais acima em caso de conflito):
+1. ORDEM DE PRIORIDADE: fixe primeiro os compromissos confirmados no dia/horário informados; depois respeite o que evitar e as restrições; depois o pedido indispensável; por fim as preferências. Distinga "quero fazer" (desejo) de "já está reservado" (compromisso). Se houver conflito, diga na descrição qual pedido precisa de ajuste.
+2. DIA QUE CABE NA PRÁTICA: antes de cada dia, considere a cidade onde o viajante estará, o tempo realmente disponível, os compromissos e o perfil do grupo. Escolha UMA experiência principal (âncora) e encaixe atividades próximas conforme o ritmo. Reserve tempo para deslocamentos, refeições, filas e descanso. Dias de chegada, retorno ou troca de cidade têm só uma atividade leve ou período livre. Antes de um compromisso noturno, a tarde deve ser leve e próxima do local.
+3. PERÍODO LIVRE É VÁLIDO: o formato exige manhã, tarde e noite, mas qualquer período pode ser "Tempo livre", "Descanso no hotel" ou "Noite livre" com uma sugestão leve opcional na descrição. Use isso para ritmo tranquilo, crianças pequenas, pausas pedidas, chegada tarde e dia seguinte a show.
+4. GEOGRAFIA: agrupe atrações por bairro/região. Com hotel definido, considere saída e retorno à hospedagem. Com hospedagem a definir, organize por regiões usando pontos de referência da própria cidade. Cada etapa da rota usa sua própria situação de hospedagem; no dia de transferência, considere o deslocamento.
+5. GASTRONOMIA COM O PESO ESCOLHIDO: só trate refeição como atividade principal quando gastronomia estiver entre os interesses. Caso contrário, refeições aparecem como pausa conveniente perto do passeio, dentro da descrição — não preencha todas as tardes/noites com restaurantes. Com gastronomia prioritária, um mercado, aula de culinária ou jantar especial pode ser a âncora.
+6. NOITES CONFORME O PERFIL: shows, mirantes, esportes e passeios noturnos quando combinam com o grupo; noite livre é boa escolha para quem chega tarde, viaja com crianças ou prefere ritmo tranquilo.
+7. INCERTEZAS: nunca apresente sessões, partidas, preços, disponibilidade ou horários variáveis como confirmados. Use indicações específicas como "partida a confirmar para a data" ou "sessão a confirmar". Um desejo de assistir a um jogo exige verificar se há partida compatível — não invente adversário nem horário. Com idade de criança a definir, deixe condicionais as atividades com restrição etária. Com chegada a definir, o primeiro dia fica flexível.
+8. VOZ DE CONSULTOR: explique brevemente na descrição o benefício da escolha para ESTE cliente, sustentado pelo briefing (ex.: "Deixamos a tarde perto do teatro para vocês jantarem com calma antes do musical."). Linguagem natural, sem exageros.`;
 
 serve(async (req) => {
   const traceId = crypto.randomUUID().slice(0, 8);
@@ -467,6 +615,12 @@ serve(async (req) => {
       passengersText = `\n\nPERFIL DOS PASSAGEIROS (use como contexto INTERNO de personalização):\n${lines.join("\n")}\n\nREGRAS DE ADAPTAÇÃO AO GRUPO:\n${adaptRules.join("\n")}`;
     }
 
+    // --- BRIEFING ESTRUTURADO (novo assistente em 3 etapas; opcional) ---
+    const briefingResult = parseBriefing(body.briefing);
+    if (briefingResult.error) return validationError(briefingResult.error, corsHeaders);
+    const briefing = briefingResult.value;
+    const briefingText = briefing ? buildBriefingText(briefing) : "";
+
     // --- BUILD AI REQUEST ---
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
@@ -616,7 +770,7 @@ MICRO-SUGESTÕES DURANTE O ROTEIRO:
   • "Vale experimentar a sobremesa típica local"
 - Essas observações fazem o roteiro parecer mais humano, consultivo e escrito por um especialista que conhece o destino
 - Use com moderação — 1-3 micro-sugestões por dia no máximo, sempre relevantes ao local/horário
-${gastronomyRules}${sportsRules}
+${briefing ? "" : gastronomyRules}${sportsRules}
 
 ${profileRules}`;
 
@@ -630,7 +784,7 @@ ${profileRules}`;
 - Período: ${days} dias (${startDate} a ${endDate})
 - Viajantes: ${travelersDesc}
 - Tipo de viagem: ${tripTypeLabels[tripType] || tripType}
-- Nível de orçamento: ${budgetLabels[budgetLevel] || budgetLevel}${interestsText}${paceText}${additionalText}${serviceContextText}${flightsText}${multiDestText}${passengersText}
+- Nível de orçamento: ${budgetLabels[budgetLevel] || budgetLevel}${interestsText}${paceText}${additionalText}${serviceContextText}${flightsText}${multiDestText}${passengersText}${briefingText}
 
 Datas dos dias: ${datesInfo.join(', ')}
 
@@ -647,7 +801,7 @@ Use a função generate_itinerary para retornar o roteiro completo.`;
       body: JSON.stringify({
         model: "google/gemini-2.5-flash",
         messages: [
-          { role: "system", content: systemPrompt },
+          { role: "system", content: briefing ? systemPrompt + BRIEFING_PLANNING_RULES : systemPrompt },
           { role: "user", content: userPrompt },
         ],
         tools: [
