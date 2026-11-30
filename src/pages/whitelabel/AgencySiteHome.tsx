@@ -1,3 +1,4 @@
+import { InnovatiPartnersCarousel } from "@/components/whitelabel/InnovatiPartnersCarousel";
 import { InnovatiFounderPreview } from "@/components/whitelabel/InnovatiFounder";
 import { ClubMedSnowHomeSection } from "@/components/whitelabel/ClubMedSnowHomeSection";
 import immLesteEuropeu from "@/assets/imm-leste-europeu-budapeste.png.asset.json";
@@ -1998,7 +1999,7 @@ export default function AgencySiteHome({
                 copy={{ kicker: copy.kicker, title: copy.title, subtitle: copy.subtitle }}
                 innovati={profile.key === "innovatiOfficial"}
               />
-              {!!profile.partners?.length && (
+              {profile.key !== "innovatiOfficial" && !!profile.partners?.length && (
                 <section id="parceiros" aria-labelledby="agency-partners-title" className="scroll-mt-28 bg-white">
                   <div className={`${container} py-12 md:py-16`}>
                     <h2 id="agency-partners-title" className="text-3xl font-semibold leading-tight text-foreground md:text-[2.6rem]">Parceiros</h2>
@@ -2625,6 +2626,10 @@ export default function AgencySiteHome({
             </div>
           </div>
         </section>
+      )}
+
+      {profile.key === "innovatiOfficial" && !!profile.partners?.length && (
+        <InnovatiPartnersCarousel container={container} partners={profile.partners} />
       )}
 
       {/* Captação "Receba inspirações": tenant resolvido no servidor pelo hostname. */}
