@@ -239,3 +239,34 @@ it.each(["innovati.tur.br", "www.innovati.tur.br"])("abre o certificado certo no
     fireEvent.click(within(modal).getByRole("button", { name: "Fechar" }));
   }
 });
+
+it("mantém as setas da Shopping à direita e acima do solicitador", () => {
+  const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.shoppingviagens.com.br", agency_name: "Shopping Viagens", phone: "11947148466" };
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
+  const banner = container.querySelector<HTMLElement>("#topo")!;
+  const controls = banner.querySelector<HTMLElement>('[data-hero-nav-placement="above-quote-right"]')!;
+  const requestArea = container.querySelector<HTMLElement>("#cotacao")!;
+  expect(controls).toHaveClass("justify-end");
+  expect(controls.compareDocumentPosition(requestArea) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(controls.parentElement).toBe(banner.lastElementChild);
+  expect(banner.className).not.toContain("lg:h-");
+  expect(within(requestArea).queryByRole("button", { name: "Próximo destaque" })).toBeNull();
+  const nav = within(controls);
+  fireEvent.click(nav.getByRole("button", { name: "Próximo destaque" }));
+  expect(nav.getByRole("button", { name: "Ir para o destaque 2" })).toHaveAttribute("aria-current", "true");
+  fireEvent.click(nav.getByRole("button", { name: "Destaque anterior" }));
+  expect(nav.getByRole("button", { name: "Ir para o destaque 1" })).toHaveAttribute("aria-current", "true");
+  expect(container.querySelector("header [aria-label='Ver certificado Cadastur']")).not.toBeNull();
+  expect(container.querySelector("footer [aria-label='Ver certificado Cadastur']")).not.toBeNull();
+  expect(container.querySelector("#resorts svg")).toHaveAttribute("data-map-palette", "shopping");
+  const highlights = container.querySelector("#destinos")!;
+  expect(highlights.querySelectorAll("[data-destination]")).toHaveLength(6);
+  expect(highlights.querySelector('[data-destination="disney"]')).toHaveAttribute("href", "/disney");
+  expect(highlights.querySelector('[data-destination="iberostar-waves-bahia"]')).toHaveAttribute("href", "/resorts-brasil/iberostar-bahia");
+  expect(highlights.querySelector('[data-destination="resorts-nordeste"]')).toHaveAttribute("href", "/resorts-brasil");
+  expect(highlights.querySelector('[data-destination="estados-unidos"] img')).toHaveAttribute("src", expect.stringContaining("nova-york"));
+  const ids = Array.from(container.querySelectorAll("main section[id]"), el => el.id);
+  expect(ids.indexOf("destinos")).toBeLessThan(ids.indexOf("ingressos-orlando"));
+  expect(ids.indexOf("ingressos-orlando")).toBeLessThan(ids.indexOf("resorts"));
+});

@@ -3,7 +3,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BRAZIL_RESORTS } from "./resortsData";
-import { InnovatiResortsMapSvg } from "./InnovatiResortsMapSvg";
+import { BrandedResortsMapSvg, type BrandedResortsMapPalette } from "./InnovatiResortsMapSvg";
 import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
 import { REGION_OF, STATES, STATE_NAME, logoFor, prettyName } from "./BrazilResortsMap";
 import { EMPTY_CURATION, applyCuration, initialSelection, type ResortCuration } from "@/lib/resortCuration";
@@ -27,9 +27,8 @@ export function AgencyResortsSection({
   title?: string;
   curation?: ResortCuration;
   agencyName?: string;
-  mapPalette?: "innovati";
+  mapPalette?: BrandedResortsMapPalette;
 }) {
-  const innovatiPalette = mapPalette === "innovati";
   const visible = useMemo(() => applyCuration(BRAZIL_RESORTS, curation), [curation]);
   const featured = useMemo(() => new Set(curation.featured), [curation]);
   const counts = useMemo(() => {
@@ -59,7 +58,7 @@ export function AgencyResortsSection({
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
         {/* Mapa + botão único */}
         <div className="flex flex-col items-center gap-6">
-        {innovatiPalette ? <InnovatiResortsMapSvg states={STATES} counts={counts} selected={selected} onToggle={setSelected}
+        {mapPalette ? <BrandedResortsMapSvg palette={mapPalette} states={STATES} counts={counts} selected={selected} onToggle={setSelected}
           className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" /> : (
         <svg viewBox={BRAZIL_VIEWBOX} className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" role="group" aria-label="Mapa do Brasil por estado">
           {STATES.map(([uf, name]) => {

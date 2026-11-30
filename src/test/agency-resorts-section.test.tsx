@@ -100,3 +100,30 @@ it("usa o mesmo SVG e os mesmos estados da paleta Innovati na página de todos o
   rerender(<BrazilResortsMap resortHref={props.resortHref} />);
   expect(screen.getByRole("group", { name: "Mapa do Brasil por estado" })).not.toHaveAttribute("data-map-palette");
 });
+
+it.each(["home", "catálogo"])("aplica a paleta Shopping no mapa de %s", (surface) => {
+  render(surface === "home"
+    ? <AgencyResortsSection {...props} mapPalette="shopping" />
+    : <BrazilResortsMap mapPalette="shopping" resortHref={props.resortHref} />);
+  const map = screen.getByRole("group", { name: "Mapa do Brasil por estado" });
+  expect(map).toHaveAttribute("data-map-palette", "shopping");
+  const ba = screen.getByRole("button", { name: /^Bahia,/ });
+  const al = screen.getByRole("button", { name: /^Alagoas,/ });
+  const path = ba.querySelector("path")!;
+  const marker = map.querySelector('[data-state-marker="BA"]')!;
+  const count = BRAZIL_RESORTS.filter(resort => resort.uf === "BA").length;
+  expect(path.getAttribute("class")).toContain("fill-[#FAD0D1]");
+  expect(path.getAttribute("class")).toContain("group-hover:fill-[#EB131B]");
+  expect(map.querySelector('[aria-label="Roraima"] path')?.getAttribute("class")).toContain("fill-[#F0F2F5]");
+  expect(marker.querySelector("circle")?.getAttribute("class")).toContain("fill-black");
+  expect(marker.querySelector("text")).toHaveTextContent(String(count));
+  fireEvent.click(marker);
+  fireEvent.pointerLeave(marker);
+  expect(ba).toHaveAttribute("aria-pressed", "true");
+  expect(path.getAttribute("class")).toContain("fill-[#EB131B]");
+  expect(marker.querySelector("circle")?.getAttribute("class")).toContain("fill-black");
+  fireEvent.keyDown(al, { key: "Enter" });
+  expect(ba).toHaveAttribute("aria-pressed", "false");
+  expect(al).toHaveAttribute("aria-pressed", "true");
+  expect(path.getAttribute("class")).toContain("fill-[#FAD0D1]");
+});

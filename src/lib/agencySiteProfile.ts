@@ -1636,6 +1636,15 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
       descriptionHidden: true,
       whatsappLabel: "Falar por WhatsApp",
     },
+    destinations: [
+      ...(SHOPPING_PREVIEW_PROFILE.destinations ?? []).map((destination) => {
+        if (destination.key === "resorts-nordeste") return { ...destination, image: "nordesteResort" as const };
+        if (destination.key === "estados-unidos") return { ...destination, image: "curtiNovaYork" as const };
+        return destination;
+      }),
+      { key: "disney", image: "orlandoMagicKingdom", label: "Orlando · Flórida", title: "Disney", text: "Explore os parques do Walt Disney World Resort e descubra o que combina com a sua viagem.", href: "/disney", ctaLabel: "Conhecer a Disney", service: "ingressos", enabled: true, order: 5 },
+      { key: "iberostar-waves-bahia", image: "bagagemIberostarWaves", label: "Praia do Forte · Bahia", title: "Iberostar Waves Bahia", text: "Conheça o resort all-inclusive à beira-mar na Praia do Forte.", href: "/resorts-brasil/iberostar-bahia", ctaLabel: "Conhecer o resort", service: "hospedagem", enabled: true, order: 6 },
+    ],
     copy: {
       ...SHOPPING_PREVIEW_PROFILE.copy,
       destinations: { ...SHOPPING_PREVIEW_PROFILE.copy?.destinations, kicker: "DESTAQUES" },

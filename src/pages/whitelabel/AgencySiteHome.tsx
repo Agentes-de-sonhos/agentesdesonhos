@@ -1,3 +1,4 @@
+import { resortsMapPaletteForProfile } from "@/components/resorts-brasil/InnovatiResortsMapSvg";
 import { InnovatiPartnersCarousel } from "@/components/whitelabel/InnovatiPartnersCarousel";
 import { InnovatiFounderPreview } from "@/components/whitelabel/InnovatiFounder";
 import { ClubMedSnowHomeSection } from "@/components/whitelabel/ClubMedSnowHomeSection";
@@ -1975,7 +1976,7 @@ export default function AgencySiteHome({
                 resortHref={(slug) => agencySiteHref(`/resorts-brasil/${slug}`)}
                 curation={resortCuration}
                 agencyName={name}
-                mapPalette={profile.key === "innovatiOfficial" ? "innovati" : undefined}
+                mapPalette={resortsMapPaletteForProfile(profile.key)}
               />
             </div>
           </section>
@@ -2231,6 +2232,46 @@ export default function AgencySiteHome({
   };
 
   const sharePreview = resolveAgencySharePreview(info.hostname);
+  const shoppingHero = profile.key === "shoppingOfficial";
+  const heroControls = slides.length > 1 && (
+    <div data-hero-nav-placement={shoppingHero ? "above-quote-right" : profile.key === "innovatiOfficial" ? "inline-left" : undefined}
+        className={`flex items-center gap-3 ${shoppingHero ? "mt-5 justify-end" : profile.key === "innovatiOfficial" ? "mt-6 justify-start" : profile.heroPresentation?.actionsPlacement === "right" ? "" : editorial ? "mt-6" : "mt-8"}`}>
+      <button
+        type="button"
+        aria-label="Destaque anterior"
+        onClick={() => setSlide((s) => (s - 1 + slides.length) % slides.length)}
+        className={`grid ${shoppingHero ? "h-11 w-11" : "h-9 w-9"} place-items-center rounded-full bg-white/15 backdrop-blur transition hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+          editorial ? "text-white [&_svg]:text-white" : "text-primary-foreground"
+        }`}
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+      <div className="flex gap-2">
+        {slides.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Ir para o destaque ${i + 1}`}
+            aria-current={i === slide}
+            onClick={() => setSlide(i)}
+            className={`h-1.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+              i === slide ? "w-8 bg-white" : "w-4 bg-white/40"
+            }`}
+          />
+        ))}
+      </div>
+      <button
+        type="button"
+        aria-label="Próximo destaque"
+        onClick={() => setSlide((s) => (s + 1) % slides.length)}
+        className={`grid ${shoppingHero ? "h-11 w-11" : "h-9 w-9"} place-items-center rounded-full bg-white/15 backdrop-blur transition hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+          editorial ? "text-white [&_svg]:text-white" : "text-primary-foreground"
+        }`}
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </div>
+  );
   return (
     <>
       {isMundoSeoHost(info.hostname) ? null : sharePreview && !profile.presentation ? (
@@ -2262,9 +2303,9 @@ export default function AgencySiteHome({
         id="topo"
         className={
           editorial
-            ? profile.key === "innovatiOfficial"
+            ? profile.key === "innovatiOfficial" || shoppingHero
               ? "relative min-h-[330px] overflow-hidden md:min-h-[500px]"
-              : (profile.key === "mundoEmCoresBriefing14" || (profile.key === "karibuBriefing21" || profile.key === "karibuOfficial") || (profile.key === "arenaBriefing23" || profile.key === "arenaOfficial") || (profile.key === "bardelliMundoPreview" || profile.key === "bardelliMundoOfficial") || (profile.key === "bagagemNaMaoBriefing19" || profile.key === "bagagemNaMaoOfficial") || profile.key === "innovatiBriefing24" || (profile.key === "shoppingBriefing25" || profile.key === "shoppingOfficial" || profile.key === "immOfficial") || profile.key === "pristurBriefing22" || profile.key === "pristurOfficial")
+              : (profile.key === "mundoEmCoresBriefing14" || (profile.key === "karibuBriefing21" || profile.key === "karibuOfficial") || (profile.key === "arenaBriefing23" || profile.key === "arenaOfficial") || (profile.key === "bardelliMundoPreview" || profile.key === "bardelliMundoOfficial") || (profile.key === "bagagemNaMaoBriefing19" || profile.key === "bagagemNaMaoOfficial") || profile.key === "innovatiBriefing24" || (profile.key === "shoppingBriefing25" || profile.key === "immOfficial") || profile.key === "pristurBriefing22" || profile.key === "pristurOfficial")
               ? "relative overflow-hidden pb-14 md:min-h-[500px] md:pb-16 lg:h-[500px]"
               : "relative overflow-hidden pb-14 md:min-h-[500px] md:pb-16"
             : "relative overflow-hidden pb-32 md:pb-40"
@@ -2273,7 +2314,7 @@ export default function AgencySiteHome({
           // Reserve space for the rising quote panel and its heading without clipping hero controls.
           paddingBottom: profile.key === "innovatiOfficial"
             ? (showRequests ? Math.round(quoteHalf) : 0) + 56
-            : `calc(${topOverlap} + 1.5rem)`,
+            : `calc(${topOverlap} + ${shoppingHero ? "2rem" : "1.5rem"})`,
         } : undefined}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -2415,47 +2456,10 @@ export default function AgencySiteHome({
               </Button>
             )}
 
-            {slides.length > 1 && (
-              <div data-hero-nav-placement={profile.key === "innovatiOfficial" ? "inline-left" : undefined}
-                className={`flex items-center gap-3 ${profile.key === "innovatiOfficial" ? "mt-6 justify-start" : profile.heroPresentation?.actionsPlacement === "right" ? "" : editorial ? "mt-6" : "mt-8"}`}>
-              <button
-                type="button"
-                aria-label="Destaque anterior"
-                onClick={() => setSlide((s) => (s - 1 + slides.length) % slides.length)}
-                className={`grid h-9 w-9 place-items-center rounded-full bg-white/15 backdrop-blur transition hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                  editorial ? "text-white [&_svg]:text-white" : "text-primary-foreground"
-                }`}
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <div className="flex gap-2">
-                {slides.map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={`Ir para o destaque ${i + 1}`}
-                    aria-current={i === slide}
-                    onClick={() => setSlide(i)}
-                    className={`h-1.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                      i === slide ? "w-8 bg-white" : "w-4 bg-white/40"
-                    }`}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                aria-label="Próximo destaque"
-                onClick={() => setSlide((s) => (s + 1) % slides.length)}
-                className={`grid h-9 w-9 place-items-center rounded-full bg-white/15 backdrop-blur transition hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                  editorial ? "text-white [&_svg]:text-white" : "text-primary-foreground"
-                }`}
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-              </div>
-            )}
+            {!shoppingHero && heroControls}
           </div>
           </div>
+          {shoppingHero && heroControls}
         </div>
       </section>
       )}

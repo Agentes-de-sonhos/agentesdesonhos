@@ -25,6 +25,18 @@ describe("Shopping Viagens official site", () => {
     }
   });
 
+  it("shows six Shopping highlights and preserves the briefing preview", () => {
+    const destinations = resolveSiteProfile("www.shoppingviagens.com.br").destinations ?? [];
+    expect(destinations).toHaveLength(6);
+    expect(destinations).toEqual(expect.arrayContaining([
+      expect.objectContaining({ key: "disney", image: "orlandoMagicKingdom", href: "/disney" }),
+      expect.objectContaining({ key: "iberostar-waves-bahia", image: "bagagemIberostarWaves", href: "/resorts-brasil/iberostar-bahia" }),
+      expect.objectContaining({ key: "resorts-nordeste", image: "nordesteResort", href: "/resorts-brasil" }),
+      expect.objectContaining({ key: "estados-unidos", image: "curtiNovaYork" }),
+    ]));
+    expect(SHOPPING_PREVIEW_PROFILE.destinations).toHaveLength(4);
+  });
+
   it("replaces the removed building block with an Orlando section without modifying the briefing preview", () => {
     const profile = resolveSiteProfile("shoppingviagens.com.br");
     expect(profile.sections).toEqual({ ...SHOPPING_PREVIEW_PROFILE.sections, modules: { enabled: false }, orlando: { enabled: true, order: 2.5 } });

@@ -2,18 +2,41 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
 
-/** One map treatment for Innovati's compact home and its full catalog. */
-export function InnovatiResortsMapSvg({ states, counts, selected, onToggle, className }: {
+export type BrandedResortsMapPalette = "innovati" | "shopping";
+
+const PALETTES = {
+  innovati: {
+    available: "fill-[#C7DCF1] [@media(hover:hover)]:group-hover:fill-[#8DB5DF] group-focus-visible:fill-[#8DB5DF]",
+    hover: "fill-[#8DB5DF]",
+    active: "fill-[#FFBE85]",
+    marker: "fill-[#254F87]",
+  },
+  shopping: {
+    available: "fill-[#FAD0D1] [@media(hover:hover)]:group-hover:fill-[#EB131B] group-focus-visible:fill-[#EB131B]",
+    hover: "fill-[#EB131B]",
+    active: "fill-[#EB131B]",
+    marker: "fill-black",
+  },
+} as const;
+
+export function resortsMapPaletteForProfile(profile: string): BrandedResortsMapPalette | undefined {
+  return profile === "shoppingOfficial" ? "shopping" : profile === "innovatiOfficial" ? "innovati" : undefined;
+}
+
+/** Same state paths and interactions in compact home and full catalog maps. */
+export function BrandedResortsMapSvg({ states, counts, selected, onToggle, className, palette }: {
   states: readonly (readonly [string, string, ...unknown[]])[];
   counts: Record<string, number>;
   selected: string | null;
   onToggle: (uf: string) => void;
   className: string;
+  palette: BrandedResortsMapPalette;
 }) {
+  const colors = PALETTES[palette];
   const [hoveredMarker, setHoveredMarker] = useState<string | null>(null);
   const label = (name: string, n: number) => `${name}, ${n} resort${n > 1 ? "s" : ""}`;
   return (
-    <svg viewBox={BRAZIL_VIEWBOX} data-map-palette="innovati" className={className} role="group" aria-label="Mapa do Brasil por estado">
+    <svg viewBox={BRAZIL_VIEWBOX} data-map-palette={palette} className={className} role="group" aria-label="Mapa do Brasil por estado">
       {states.map(([uf, name]) => {
         const shape = BRAZIL_STATE_PATHS[uf];
         if (!shape) return null;
@@ -28,8 +51,7 @@ export function InnovatiResortsMapSvg({ states, counts, selected, onToggle, clas
             <title>{n ? label(name, n) : name}</title>
             <path d={shape.d} strokeWidth={1.5} strokeLinejoin="round" className={cn(
               "stroke-white transition-colors duration-200",
-              !n ? "fill-[#F0F2F5]" : active ? "fill-[#FFBE85]" : hoveredMarker === uf ? "fill-[#8DB5DF]"
-                : "fill-[#C7DCF1] [@media(hover:hover)]:group-hover:fill-[#8DB5DF] group-focus-visible:fill-[#8DB5DF]",
+              !n ? "fill-[#F0F2F5]" : active ? colors.active : hoveredMarker === uf ? colors.hover : colors.available,
             )} />
           </g>
         );
@@ -45,7 +67,7 @@ export function InnovatiResortsMapSvg({ states, counts, selected, onToggle, clas
               onPointerEnter={(e) => { if (e.pointerType === "mouse") setHoveredMarker(uf); }}
               onPointerLeave={() => setHoveredMarker(null)}>
               <title>{label(name, n)}</title>
-              <circle cx={shape.cx} cy={shape.cy} r={18} strokeWidth={2} className="fill-[#254F87] stroke-white" />
+              <circle cx={shape.cx} cy={shape.cy} r={18} strokeWidth={2} className={cn(colors.marker, "stroke-white")} />
               <text x={shape.cx} y={shape.cy} dy="0.35em" textAnchor="middle" fontSize={23} fontWeight={700}
                 className="pointer-events-none fill-white">{n}</text>
             </g>

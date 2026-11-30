@@ -1,3 +1,4 @@
+import { resortsMapPaletteForProfile } from "@/components/resorts-brasil/InnovatiResortsMapSvg";
 import { AgencyStartupReady, useAgencyStartupFinish } from "@/components/public/PublicAgencyStartup";
 import { INNOVATI_STORY_PATH, InnovatiFounderStory } from "@/components/whitelabel/InnovatiFounder";
 import { MundoSEO } from "@/components/seo/MundoSEO";
@@ -12,7 +13,7 @@ import { useAgencyResortCuration } from "@/lib/resortCuration";
 
 function CuratedResortsMap({ hostname, ...rest }: { hostname: string } & import("react").ComponentProps<typeof BrazilResortsMap>) {
   const { data } = useAgencyResortCuration(hostname);
-  return <BrazilResortsMap {...rest} curation={data} mapPalette={resolveSiteProfile(hostname).key === "innovatiOfficial" ? "innovati" : undefined} />;
+  return <BrazilResortsMap {...rest} curation={data} mapPalette={resortsMapPaletteForProfile(resolveSiteProfile(hostname).key)} />;
 }
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation, useParams } from "react-router-dom";
