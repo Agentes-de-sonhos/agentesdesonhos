@@ -11,7 +11,6 @@ import { useParams, useSearchParams } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ItineraryForm } from "@/components/itinerary/ItineraryForm";
-import { ItineraryBriefingWizard } from "@/components/itinerary/ItineraryBriefingWizard";
 import { ItineraryEditor } from "@/components/itinerary/ItineraryEditor";
 import { PricingSectionCard } from "@/components/itinerary/PricingSectionCard";
 import { DocumentSignatureCard } from "@/components/quote/QuoteSignatureCard";
@@ -224,8 +223,6 @@ export default function CriarRoteiro() {
       toast.error("Erro ao carregar roteiro");
     }
   };
-
-  const [briefingWizardOpen, setBriefingWizardOpen] = useState(false);
 
   const handleCreateItinerary = async (data: ItineraryFormData): Promise<boolean> => {
     if (!canCreateItinerary) {
@@ -717,24 +714,6 @@ export default function CriarRoteiro() {
                         <Download className="h-4 w-4" />
                         Importar
                       </Button>
-                      <Button
-                        type="button"
-                        size="sm"
-                        onClick={() => setBriefingWizardOpen(true)}
-                        className="shrink-0 h-9 rounded-lg"
-                      >
-                        <Sparkles className="h-4 w-4" />
-                        Novo assistente (teste)
-                      </Button>
-                      <ItineraryBriefingWizard
-                        open={briefingWizardOpen}
-                        onOpenChange={setBriefingWizardOpen}
-                        isLoading={isGenerating}
-                        onGenerate={async (data) => {
-                          const ok = await handleCreateItinerary(data);
-                          if (ok) setBriefingWizardOpen(false);
-                        }}
-                      />
                     </div>
                   </div>
                 </CardHeader>
