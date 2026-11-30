@@ -97,6 +97,15 @@ it("ajusta só a home oficial da Innovati e mantém as rotas de Orlando", () => 
   expect(within(footer as HTMLElement).getByRole("link", { name: "Falar por WhatsApp" })).toHaveAttribute("href", "https://wa.me/5511918578547");
 });
 
+it.each(["innovati.tur.br", "www.innovati.tur.br"])("mostra os dados do Cadastur no rodapé de %s", (hostname) => {
+  const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname, agency_name: "Innovati Travel" };
+  const client = new QueryClient();
+  const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><p>Home</p></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
+  const footer = within(container.querySelector<HTMLElement>("footer")!);
+  expect(footer.getByText("50.665.208 Jussara Nepomuceno dos Santos Beraldes")).toBeInTheDocument();
+  expect(footer.getByText("CNPJ 50.665.208/0001-06")).toBeInTheDocument();
+});
+
 it("mostra os nove parceiros na ordem aprovada, entre Como funciona e Avaliações", () => {
   const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.innovati.tur.br", agency_name: "Innovati Travel", phone: "11918578547" };
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

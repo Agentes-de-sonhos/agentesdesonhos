@@ -1540,6 +1540,8 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     },
     footer: {
       ...INNOVATI_PREVIEW_PROFILE.footer,
+      legalName: "50.665.208 Jussara Nepomuceno dos Santos Beraldes",
+      cnpj: "50.665.208/0001-06",
       descriptionHidden: true,
       phoneHidden: true,
       whatsappLabel: "Falar por WhatsApp",
