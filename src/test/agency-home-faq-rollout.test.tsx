@@ -154,10 +154,19 @@ it("mantém os controles da Innovati à esquerda no fluxo do banner, acima da co
   expect(parseInt(banner.style.paddingBottom, 10)).toBeGreaterThanOrEqual(56);
   expect(within(requestArea).queryByRole("button", { name: "Próximo destaque" })).toBeNull();
   const nav = within(controls);
+  expect(within(banner).getByRole("heading", { name: "Disney do jeito da sua família" })).toBeInTheDocument();
+  expect(within(banner).getByRole("img", { name: /Disney do jeito/ })).toHaveAttribute("src", expect.stringContaining("disney-magic-kingdom"));
   fireEvent.click(nav.getByRole("button", { name: "Próximo destaque" }));
   expect(nav.getByRole("button", { name: "Ir para o destaque 2" })).toHaveAttribute("aria-current", "true");
+  expect(within(banner).getByRole("heading", { name: "Seu próximo destino pode começar no mar" })).toHaveAttribute("data-innovati-cruise-headline", "true");
+  expect(within(banner).getByRole("img", { name: /destino pode começar no mar/ })).toHaveAttribute("src", "/imm/hero-cruzeiros.jpg");
   fireEvent.click(nav.getByRole("button", { name: "Destaque anterior" }));
   expect(nav.getByRole("button", { name: "Ir para o destaque 1" })).toHaveAttribute("aria-current", "true");
+  expect(banner.querySelector("h1")).not.toHaveAttribute("data-innovati-cruise-headline");
+  const steps = container.querySelector("#atendimento")!;
+  expect(steps.querySelector(".wl-kicker")).toHaveTextContent(/Como funciona/i);
+  expect(steps.querySelector(".wl-steps-card h3")).not.toHaveClass("wl-kicker");
+  expect(Array.from(steps.querySelectorAll(".wl-step-num"), n => n.textContent)).toEqual(["1", "2", "3", "4"]);
 });
 
 it("exibe resumo e história completa da Innovati com a mesma foto na posição correta", () => {

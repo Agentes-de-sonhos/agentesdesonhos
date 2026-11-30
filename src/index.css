@@ -1842,10 +1842,33 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-innovati-official .wl-innovati-story:has(#innovati-story-title) .wl-kicker {
   color: var(--wl-innovati-logo-orange) !important;
 }
+/* These three kickers sit on dark backgrounds; the remaining home kickers keep the orange. */
+.wl-editorial.wl-mundo.wl-innovati-official main :is(
+  #topo .wl-hero-kicker, #autoridade .wl-kicker, #novidades .wl-newsletter-card .wl-kicker
+),
+.wl-editorial.wl-mundo.wl-innovati-official main :is(
+  #topo .wl-hero-kicker, #autoridade .wl-kicker, #novidades .wl-newsletter-card .wl-kicker
+) svg {
+  color: #fff !important;
+}
+.wl-editorial.wl-mundo.wl-innovati-official #atendimento .wl-steps-card h3 {
+  color: #000 !important;
+}
+.wl-editorial.wl-mundo.wl-innovati-official #topo h1[data-innovati-cruise-headline] {
+  display: block;
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(0.7rem, 4.15vw, 1.625rem);
+}
+@media (min-width: 768px) {
+  .wl-editorial.wl-mundo.wl-innovati-official #topo h1[data-innovati-cruise-headline] {
+    font-size: clamp(1.75rem, 3.85vw, 3.25rem);
+  }
+}
 .wl-editorial.wl-mundo.wl-innovati-official #atendimento div.wl-steps-card .wl-step-num,
 .wl-editorial.wl-mundo.wl-innovati-official #atendimento ol > li > span[aria-hidden="true"] {
   background-color: var(--wl-innovati-logo-orange) !important;
-  color: #1A1A1A !important;
+  color: #fff !important;
 }
 
 /* Innovati official only: near-white, tinted with the logo blue across both footer bands. */

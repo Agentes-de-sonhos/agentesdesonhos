@@ -1,3 +1,4 @@
+import { suppressInnovatiInternalLoader } from "@/lib/innovatiStartup";
 import { useEffect } from "react";
 import { setOgMeta, GENERIC_PUBLIC_META } from "@/lib/ogMeta";
 import { useParams } from "react-router-dom";
@@ -33,6 +34,7 @@ export default function CartaoPublico({
   }, []);
 
   if (isLoading) {
+    if (suppressInnovatiInternalLoader()) return null;
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="animate-spin h-8 w-8 border-4 border-blue-500 border-t-transparent rounded-full" />

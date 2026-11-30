@@ -1486,6 +1486,17 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
   innovatiOfficial: {
     ...INNOVATI_PREVIEW_PROFILE,
     key: "innovatiOfficial",
+    hero: INNOVATI_PREVIEW_PROFILE.hero?.map((slide) => {
+      if (slide.order === 1) return {
+        ...slide,
+        title: "Disney do jeito da sua família",
+        subtitle: "Organize parques, hospedagem e dias de diversão com quem conhece a Disney de perto.",
+        image: "immDisneyCastle" as const,
+      };
+      if (slide.order === 2) return { ...slide, image: "immCruise" as const };
+      if (slide.order === 3) return { ...slide, image: "iberostarPraiaDoForte" as const };
+      return slide;
+    }),
     cruiseSeasonInNav: false,
     demo: false,
     presentation: false,

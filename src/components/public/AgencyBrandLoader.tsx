@@ -1,3 +1,4 @@
+import { suppressInnovatiInternalLoader } from "@/lib/innovatiStartup";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -42,6 +43,7 @@ export function AgencyBrandLoader({ logoUrl, agencyName, brandColor, cacheKey, c
 
   useEffect(() => setFailed(false), [effectiveLogo]);
 
+  if (suppressInnovatiInternalLoader()) return null;
   return (
     <div
       className={cn(
@@ -87,6 +89,7 @@ export function AgencyBrandLoader({ logoUrl, agencyName, brandColor, cacheKey, c
  */
 export function useBrandLoaderHold(isLoading: boolean, logoUrl?: string | null, holdMs = 1100) {
   const [holding, setHolding] = useState(false);
+  const suppressed = suppressInnovatiInternalLoader();
   const wasLoadingRef = useRef(isLoading);
   const logoRef = useRef(logoUrl);
   logoRef.current = logoUrl;
@@ -100,16 +103,16 @@ export function useBrandLoaderHold(isLoading: boolean, logoUrl?: string | null, 
     }
     if (!wasLoadingRef.current) return;
     wasLoadingRef.current = false;
-    if (!logoRef.current) return;
+    if (suppressed || !logoRef.current) return;
     setHolding(true);
     const t = window.setTimeout(() => setHolding(false), holdMs);
     return () => {
       window.clearTimeout(t);
       setHolding(false);
     };
-  }, [isLoading]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isLoading, suppressed]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  return isLoading || holding;
+  return isLoading || (!suppressed && holding);
 }
 
 export default AgencyBrandLoader;

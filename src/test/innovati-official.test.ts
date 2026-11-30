@@ -53,3 +53,14 @@ it("agrupa Orlando no submenu de Especialidades da Innovati", () => {
   expect(specials?.children?.[1].to).toBe("/#resorts");
   expect(specials?.children?.[2].to).toBe("/#autoridade");
 });
+
+
+it("reutiliza as três fotos aprovadas somente na primeira dobra oficial da Innovati", () => {
+  const hero = resolveSiteProfile("www.innovati.tur.br").hero!;
+  expect(hero.map((slide) => slide.image)).toEqual(["immDisneyCastle", "immCruise", "iberostarPraiaDoForte"]);
+  expect(hero[0]).toMatchObject({
+    title: "Disney do jeito da sua família",
+    subtitle: "Organize parques, hospedagem e dias de diversão com quem conhece a Disney de perto.",
+  });
+  expect(resolveSiteProfile("briefing-24-v1.preview.local").hero?.[0].title).toBe("Orlando, do jeito da sua família");
+});

@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AgencyBrandLoader } from "@/components/public/AgencyBrandLoader";
 import { AgencyDomainGate } from "@/components/routing/AgencyDomainGate";
 
 const { lookup } = vi.hoisted(() => ({ lookup: vi.fn() }));
@@ -14,8 +15,8 @@ vi.mock("@/components/routing/AgencyDomainRoutes", () => ({
 const locationDescriptor = Object.getOwnPropertyDescriptor(window, "location")!;
 afterEach(() => { cleanup(); Object.defineProperty(window, "location", locationDescriptor); });
 
-function renderGate(pathname: string, hostname = "bagagemnamao.com.br") {
-  Object.defineProperty(window, "location", { configurable: true, value: { hostname, pathname, search: "", hash: "", protocol: "https:" } });
+function renderGate(pathname: string, hostname = "bagagemnamao.com.br", search = "") {
+  Object.defineProperty(window, "location", { configurable: true, value: { hostname, pathname, search, hash: "", protocol: "https:" } });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(<QueryClientProvider client={client}><AgencyDomainGate><p>Plataforma</p></AgencyDomainGate></QueryClientProvider>);
 }
@@ -61,7 +62,7 @@ it.each(["innovati.tur.br", "www.innovati.tur.br"])("mantém uma abertura branca
   await waitFor(() => expect(container.querySelector("[data-innovati-startup]")).toBeNull());
 });
 
-it.each(["/ingressos-orlando", "/universal", "/resorts-brasil", "/area-do-cliente"])("não mostra animação de abertura da Innovati em %s", async (path) => {
+it.each(["/ingressos-orlando", "/universal", "/resorts-brasil", "/area-do-cliente", "/sobre", "/visto-americano", "/links", "/orcamento/fixture"])("não mostra animação de abertura da Innovati em %s", async (path) => {
   const hostname = "www.innovati.tur.br";
   lookup.mockResolvedValueOnce({ hostname, agency_name: "Innovati Travel", user_id: "fixture", phone: null });
   const { container } = renderGate(path, hostname);
@@ -93,4 +94,26 @@ it.each(["/disney", "/universal", "/resorts-brasil", "/area-do-cliente"])("abre 
   expect(container.querySelector(animation)).toBeNull();
   await screen.findByRole("button", { name: "Página pronta" });
   expect(container.querySelector(animation)).toBeNull();
+});
+
+
+it("usa a mesma abertura única na prévia técnica da home da Innovati", async () => {
+  lookup.mockResolvedValueOnce({ hostname: "www.innovati.tur.br", user_id: "fixture" });
+  const { container } = renderGate("/", "id-preview--fixture.lovable.app", "?__agency_host=www.innovati.tur.br");
+  const ready = await screen.findByRole("button", { name: "Página pronta" });
+  expect(container.querySelectorAll("[data-innovati-startup]")).toHaveLength(1);
+  fireEvent.click(ready);
+  await waitFor(() => expect(container.querySelector("[data-innovati-startup]")).toBeNull());
+});
+
+it.each(["innovati.tur.br", "www.innovati.tur.br"])("não pulsa nem gira o carregador de documentos em %s", (hostname) => {
+  Object.defineProperty(window, "location", { configurable: true, value: { hostname, pathname: "/orcamento/fixture", search: "" } });
+  const { container } = render(<AgencyBrandLoader logoUrl="/innovati-travel/logo.png" />);
+  expect(container).toBeEmptyDOMElement();
+});
+
+it("preserva a animação dos documentos em outros domínios", () => {
+  Object.defineProperty(window, "location", { configurable: true, value: { hostname: "www.curtiviagens.com.br", pathname: "/orcamento/fixture", search: "" } });
+  const { container } = render(<AgencyBrandLoader logoUrl="/curti/logo.png" />);
+  expect(container.querySelector("img")).toHaveClass("animate-brand-breathe");
 });

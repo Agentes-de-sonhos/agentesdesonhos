@@ -1,3 +1,4 @@
+import { suppressInnovatiInternalLoader } from "@/lib/innovatiStartup";
 import type React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -29,6 +30,7 @@ export default function AgencyLinksPage({ info, cardSlug, fallback }: { info: Ag
   });
 
   if (isLoading) {
+    if (suppressInnovatiInternalLoader()) return null;
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full" />

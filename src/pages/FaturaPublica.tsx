@@ -1,3 +1,4 @@
+import { suppressInnovatiInternalLoader } from "@/lib/innovatiStartup";
 import { useNoindex } from "@/hooks/useNoindex";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -77,6 +78,7 @@ export default function FaturaPublica({
     })();
   }, [data?.invoice?.id]);
 
+  if (loading && suppressInnovatiInternalLoader()) return null;
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center">
       <Loader2 className="h-8 w-8 animate-spin" />

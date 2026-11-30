@@ -1,3 +1,4 @@
+import { isInnovatiHost } from "@/lib/innovatiStartup";
 import { lazy, Suspense, useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -59,9 +60,6 @@ function SharedHostIndex() {
 export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
   const browserHost = typeof window === "undefined" ? "" : window.location.hostname;
   const browserPath = typeof window === "undefined" ? "/" : window.location.pathname;
-  const [brandedEntry] = useState(() => isAgencyStartupPath(browserHost, browserPath));
-  const [entryVisible, setEntryVisible] = useState(brandedEntry);
-  const finishEntry = useCallback(() => setEntryVisible(false), []);
   const redirectHost = canonicalRedirectHost(browserHost);
   if (redirectHost && typeof window !== "undefined") {
     const { pathname, search, hash } = window.location;
@@ -77,6 +75,12 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
     typeof window === "undefined" || shared
       ? null
       : agencyHostFromLocation(browserHost, window.location.search);
+
+  // The Innovati editor preview uses the same single opening as the custom domain.
+  const startupHostname = isInnovatiHost(host) ? host! : browserHost;
+  const [brandedEntry] = useState(() => isAgencyStartupPath(startupHostname, browserPath));
+  const [entryVisible, setEntryVisible] = useState(brandedEntry);
+  const finishEntry = useCallback(() => setEntryVisible(false), []);
 
   const { data, isLoading } = useQuery({
     queryKey: ["agency-domain", host],
@@ -169,7 +173,7 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
   if (brandedEntry && host && (isLoading || data)) {
     return (
       <>
-        {entryVisible && <AgencyStartupOverlay hostname={browserHost} />}
+        {entryVisible && <AgencyStartupOverlay hostname={startupHostname} />}
         {data && <Suspense fallback={null}>
           <AgencyDomainRoutes info={withSiteContacts(data)} onStartupReady={finishEntry} />
         </Suspense>}

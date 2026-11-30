@@ -783,6 +783,7 @@ export default function AgencySiteHome({
   }, [paused, slides.length]);
 
   const current = slides[slide];
+  const innovatiCruiseHeadline = innovatiOfficial && current?.title === "Seu próximo destino pode começar no mar";
   const heroImagePositionClass = {
     varenna: "object-[66%_center] md:object-[center_52%]",
     santoriniShip: "object-[64%_center] md:object-[center_58%]",
@@ -1789,7 +1790,7 @@ export default function AgencySiteHome({
 
                 </div>
                 <div className="wl-steps-card rounded-xl bg-[hsl(var(--wl-navy))] p-8 md:p-10">
-                  <h3 className={`text-[11px] font-bold uppercase tracking-[0.18em] text-background/75 ${innovatiOfficial ? "wl-kicker" : ""}`}>
+                  <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-background/75">
                     Como funciona
                   </h3>
                   <ol className="mt-7 space-y-6">
@@ -2339,7 +2340,8 @@ export default function AgencySiteHome({
         >
           <div
             className={`relative ${
-              editorial && profile.heroPresentation?.actionsPlacement !== "right"
+              innovatiCruiseHeadline ? "w-full"
+                : editorial && profile.heroPresentation?.actionsPlacement !== "right"
                 ? AGENCY_HERO_COPY_CLASS
                 : "w-full"
             }`}
@@ -2357,6 +2359,7 @@ export default function AgencySiteHome({
           )}
            <div className={profile.heroPresentation?.actionsPlacement === "right" ? "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10" : undefined}>
           <h1
+            data-innovati-cruise-headline={innovatiCruiseHeadline || undefined}
             className={
                editorial
                  ? `${profile.heroPresentation?.titleWeight === "regular" ? AGENCY_HERO_TITLE_LIGHT_CLASS : AGENCY_HERO_TITLE_CLASS} ${profile.heroPresentation?.preserveTitleLineBreaks ? "md:whitespace-pre-line md:max-w-none md:text-[clamp(2.25rem,3.3vw,3rem)] lg:flex-1" : ""} ${current.textWidth === "narrowLeft" ? "lg:max-w-[38ch] lg:flex-none" : ""} ${!profile.heroPresentation?.preserveTitleLineBreaks && current.title?.includes("\n") ? "whitespace-pre-line" : ""}`
