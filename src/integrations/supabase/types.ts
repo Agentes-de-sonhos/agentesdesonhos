@@ -17737,6 +17737,10 @@ export type Database = {
         Args: { p_request_id: string; p_session_id: string }
         Returns: string
       }
+      confirm_innovati_opportunity_group: {
+        Args: { p_request_id: string; p_session_id: string }
+        Returns: string
+      }
       confirm_travel_file_sale: {
         Args: {
           p_acceptance?: Json

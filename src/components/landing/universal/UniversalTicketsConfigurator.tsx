@@ -25,6 +25,7 @@ import juPortrait from "@/assets/universal/ju-universal-globe.png.asset.json";
 import vanessaPortrait from "@/assets/universal/vanessa-epic.png.asset.json";
 import ricardoPortrait from "@/assets/universal/ricardo-curti-universal.png.asset.json";
 import essyaCristiane from "@/assets/whitelabel/essya/essya-cristiane.png.asset.json";
+import { InnovatiTicketIntroduction } from "@/components/orlando/InnovatiTicketIntroduction";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 
 const LOGOS: Record<UniversalParkId, string> = {
@@ -199,6 +200,7 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
 
   return (
     <div className="mx-auto max-w-4xl space-y-6" data-testid="universal-configurator">
+      {profileKey === "innovatiOfficial" ? <InnovatiTicketIntroduction /> : (
       <div className="flex flex-col items-center gap-6 rounded-xl bg-card p-6 shadow-sm sm:flex-row md:p-8">
         {isJu && (
           <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
@@ -241,6 +243,8 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
               : "Conte quais parques você quer conhecer, quando vai estar em Orlando e quantos dias quer aproveitar. Montamos a cotação com o ingresso certo para o seu plano."}</p>
         </div>
       </div>
+
+      )}
 
       <Step n={1} title="Quais parques você quer conhecer?" innerRef={(el) => (stepRefs.current[1] = el)}>
         <p className="mb-3 text-sm font-semibold text-muted-foreground">Parques temáticos</p>

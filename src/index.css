@@ -1824,22 +1824,35 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   }
 }
 
-/* Innovati live only: subtle header tint based on the logo blue; white home
-   surfaces override the inherited Mundo gradients. Keep the cruise panel blue. */
+/* Innovati live only: flat white header and home surfaces; keep the cruise panel blue. */
 .wl-editorial.wl-mundo.wl-innovati-official > header {
-  background-color: #fff;
-  background-image: linear-gradient(180deg, rgb(37 79 134 / 3%), rgb(37 79 134 / 8%));
+  background: #fff;
 }
 .wl-editorial.wl-mundo.wl-innovati-official .wl-innovati-home-surface,
 .wl-editorial.wl-mundo.wl-innovati-official .wl-innovati-home-surface:not([data-innovati-section="authority"]) > section {
   background: #fff !important;
 }
 
-/* Innovati official only: keep the pale orange from the logo across both footer bands. */
+/* Exact solid orange sampled from the word “Travel” in the official PNG. */
+.wl-editorial.wl-mundo.wl-innovati-official {
+  --wl-innovati-logo-orange: #F88C0D;
+}
+.wl-editorial.wl-mundo.wl-innovati-official main:has(#topo, [data-innovati-section])
+  :is(.wl-kicker, .wl-hero-kicker, .wl-orlando-step-kicker, .wl-kicker svg, .wl-hero-kicker svg),
+.wl-editorial.wl-mundo.wl-innovati-official .wl-innovati-story:has(#innovati-story-title) .wl-kicker {
+  color: var(--wl-innovati-logo-orange) !important;
+}
+.wl-editorial.wl-mundo.wl-innovati-official #atendimento div.wl-steps-card .wl-step-num,
+.wl-editorial.wl-mundo.wl-innovati-official #atendimento ol > li > span[aria-hidden="true"] {
+  background-color: var(--wl-innovati-logo-orange) !important;
+  color: #1A1A1A !important;
+}
+
+/* Innovati official only: near-white, tinted with the logo blue across both footer bands. */
 .wl-editorial.wl-mundo.wl-innovati-official #rodape,
 .wl-editorial.wl-mundo.wl-innovati-official #rodape > div:last-child {
-  background: #FFF7EF !important;
-  border-top-color: #F1DDCB !important;
+  background: #F3F5F8 !important;
+  border-top-color: #E1E8F1 !important;
 }
 
 /* Shopping review: neutral tokens pending confirmed agency palette. */

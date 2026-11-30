@@ -155,3 +155,13 @@ describe("configurador (componente)", () => {
     await waitFor(() => expect(screen.getByText("Recebi sua solicitação!")).toBeTruthy());
   });
 });
+
+it("mostra a Jussara apenas no configurador da Innovati e preserva o da Curti", () => {
+  const { rerender } = render(<UniversalTicketsConfigurator hostname="www.innovati.tur.br" />);
+  expect(screen.getByText("Oi, eu sou a Jussara.")).toBeInTheDocument();
+  expect(screen.getByText("Conte quais parques você quer conhecer.")).toBeInTheDocument();
+  expect(screen.getByRole("img", { name: "Jussara, fundadora da Innovati Travel" })).toHaveAttribute("src", "/innovati-travel/jussara.webp");
+  rerender(<UniversalTicketsConfigurator hostname="www.curtiviagens.com.br" />);
+  expect(screen.queryByText("Oi, eu sou a Jussara.")).toBeNull();
+  expect(screen.getByText("Oi, eu sou o Ricardo!")).toBeInTheDocument();
+});

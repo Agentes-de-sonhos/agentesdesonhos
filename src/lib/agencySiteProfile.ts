@@ -1522,7 +1522,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         kicker: "Novidades da Innovati",
         title: "Receba oportunidades de viagem no WhatsApp",
         subtitle: "Entre no grupo da Innovati Travel para acompanhar novidades e oportunidades selecionadas pela agência.",
-        cta: "Entrar no grupo do WhatsApp",
+        cta: "Entrar no grupo",
       },
       destinations: { ...INNOVATI_PREVIEW_PROFILE.copy?.destinations, title: "Escolha a sua próxima viagem", subtitle: "De parques e cruzeiros a resorts e natureza no Brasil. Escolha um destaque para começar a planejar." },
       avaliacoes: { kicker: "Experiências reais", title: "O que dizem os viajantes da Innovati" },
@@ -1537,18 +1537,16 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     destinations: [
       { key: "iberostar-waves-bahia", image: "bagagemIberostarWaves", label: "Praia do Forte · Bahia", title: "Iberostar Waves Bahia", text: "Um resort all-inclusive à beira-mar para aproveitar a Praia do Forte em família.", href: "/resorts-brasil/iberostar-bahia", ctaLabel: "Conhecer o resort", service: "hospedagem", enabled: true, order: 1 },
       { key: "disney-cruise-line", image: "cruzeiroDisneyWish", label: "Disney Cruise Line", title: "Cruzeiros Disney", text: "Personagens, espetáculos e diversão em família em alto-mar.", service: "cruzeiros", ctaLabel: "Consultar cruzeiros Disney", enabled: true, order: 2 },
-      { key: "serra-gaucha", image: "pristurGramado", label: "Rio Grande do Sul", title: "Serra Gaúcha", text: "Gramado, Canela e passeios no seu ritmo, com tempo para aproveitar a gastronomia da região.", service: "pacotes", ctaLabel: "Consultar roteiro", enabled: true, order: 3 },
+      { key: "serra-gaucha", image: "innovatiGramadoPortico", imagePosition: "50% 48%", label: "Rio Grande do Sul", title: "Serra Gaúcha", text: "Gramado, Canela e passeios no seu ritmo, com tempo para aproveitar a gastronomia da região.", service: "pacotes", ctaLabel: "Consultar roteiro", enabled: true, order: 3 },
       { key: "msc", image: "innovatiMscSeaview", label: "MSC Cruzeiros", title: "Cruzeiros MSC", text: "Conheça o MSC Seaview e descubra o que importa na escolha do navio e da cabine.", href: "/cruzeiros/msc/msc-seaview", ctaLabel: "Conhecer o MSC Seaview", service: "cruzeiros", enabled: true, order: 4 },
       { key: "orlando", image: "orlandoMagicKingdom", label: "Flórida · Estados Unidos", title: "Orlando", text: "Planeje os dias de parque e reserve tempo para descansar em família.", href: "/ingressos-orlando", ctaLabel: "Planejar os parques", service: "ingressos", enabled: true, order: 5 },
-      { key: "jalapao", image: "innovatiJalapao", label: "Natureza · Tocantins", title: "Expedição Jalapão", text: "Dunas, fervedouros e paisagens do Cerrado. Converse com a Innovati sobre as possibilidades de roteiro.", service: "pacotes", ctaLabel: "Consultar roteiro", enabled: true, order: 6 },
+      { key: "jalapao", image: "innovatiJalapaoFervedouro", imagePosition: "50% 67%", label: "Natureza · Tocantins", title: "Expedição Jalapão", text: "Dunas, fervedouros e paisagens do Cerrado. Converse com a Innovati sobre as possibilidades de roteiro.", service: "pacotes", ctaLabel: "Consultar roteiro", enabled: true, order: 6 },
     ],
-    destinationCredits: [
-      { title: "Gramado (centro)", author: "Yeuxpapilon", source: "https://commons.wikimedia.org/wiki/File:Centro_de_Gramado,_RS.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
-      { title: "Dunas do Jalapão", author: "JcPietro", source: "https://commons.wikimedia.org/wiki/File:Dunas_do_Jalap%C3%A3o_-_Brasil_-_Tocantins.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
-    ],
+    // The two previously credited Wikimedia photos are no longer used here.
+    destinationCredits: undefined,
     about: {
       fullStory: {
-        title: "Olá",
+        title: "Minha história com as viagens",
         paragraphs: [
           "Meu nome é Jussara, fundadora da Innovati Travel, mas pode me chamar de Ju.",
           "Apaixonada por viagens desde criança, passava horas estudando os mapas nos livros, decorando capitais e nomes de desertos, e me imaginava conhecendo esses lugares.",
@@ -1573,7 +1571,12 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
       },
     },
     visaHome: true,
-    newsletterDirectGroupUrl: "https://chat.whatsapp.com/KzyQhTCtZGy6iVfgRcOUbI?mode=r_c",
+    inspirationDialog: {
+      title: "Entre no grupo da Innovati",
+      description: "Preencha seus dados para acessar o grupo de oportunidades de viagem da Innovati Travel.",
+      submitLabel: "Cadastrar e entrar no grupo",
+      notice: "Ao confirmar, você autoriza a Innovati Travel a usar seus dados para contato sobre novidades e oportunidades de viagem.",
+    },
     partners: [
       { name: "MSC Cruzeiros", logo: "/innovati-travel/parceiros/msc.webp" },
       { name: "RCA Turismo", logo: "/innovati-travel/parceiros/rca.webp" },

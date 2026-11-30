@@ -36,6 +36,8 @@ describe("Galeria editorial da página de ingressos", () => {
   it.each(["innovati.tur.br", "www.innovati.tur.br"])("exibe as nove imagens na Innovati em %s", (hostname) => {
     render(<OrlandoEditorialGallery hostname={hostname} />);
     expect(screen.getAllByRole("img", { hidden: true })).toHaveLength(9);
+    const gallery = screen.getByRole("region", { name: "Parques e experiências em Orlando" });
+    expect(gallery.querySelector('[data-gallery-scrim="localized-desktop"]')).toBeInTheDocument();
   });
 
   it("aceita www mas não outros tenants", () => {

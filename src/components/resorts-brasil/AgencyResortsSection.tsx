@@ -3,6 +3,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BRAZIL_RESORTS } from "./resortsData";
+import { InnovatiResortsMapSvg } from "./InnovatiResortsMapSvg";
 import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
 import { REGION_OF, STATES, STATE_NAME, logoFor, prettyName } from "./BrazilResortsMap";
 import { EMPTY_CURATION, applyCuration, initialSelection, type ResortCuration } from "@/lib/resortCuration";
@@ -38,7 +39,6 @@ export function AgencyResortsSection({
   }, [visible]);
   const initial = useMemo(() => initialSelection(visible, curation, REGION_OF, MAX_CARDS), [visible, curation]);
   const [selected, setSelectedRaw] = useState<string | null>(null);
-  const [hoveredMarker, setHoveredMarker] = useState<string | null>(null);
   const setSelected = (uf: string) => setSelectedRaw((cur) => (cur === uf ? null : uf));
   const all = selected ? visible.filter((r) => r.uf === selected) : initial.resorts;
   const shown = all.slice(0, MAX_CARDS);
@@ -59,7 +59,9 @@ export function AgencyResortsSection({
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
         {/* Mapa + botão único */}
         <div className="flex flex-col items-center gap-6">
-        <svg viewBox={BRAZIL_VIEWBOX} data-map-palette={mapPalette} className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" role="group" aria-label="Mapa do Brasil por estado">
+        {innovatiPalette ? <InnovatiResortsMapSvg states={STATES} counts={counts} selected={selected} onToggle={setSelected}
+          className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" /> : (
+        <svg viewBox={BRAZIL_VIEWBOX} className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" role="group" aria-label="Mapa do Brasil por estado">
           {STATES.map(([uf, name]) => {
             const shape = BRAZIL_STATE_PATHS[uf];
             if (!shape) return null;
@@ -68,10 +70,9 @@ export function AgencyResortsSection({
             return (
               <g
                 key={uf}
-                data-region={!innovatiPalette && n ? REGION_OF[uf] : undefined}
-                data-map-region={innovatiPalette ? undefined : REGION_OF[uf]}
+                data-region={n ? REGION_OF[uf] : undefined}
+                data-map-region={REGION_OF[uf]}
                 data-active={active || undefined}
-                data-state-uf={innovatiPalette ? uf : undefined}
                 role={n ? "button" : undefined}
                 tabIndex={n ? 0 : -1}
                 aria-label={n ? `${name}, ${n} resort${n > 1 ? "s" : ""}` : name}
@@ -87,16 +88,12 @@ export function AgencyResortsSection({
                   strokeLinejoin="round"
                   className={cn(
                     "transition-colors duration-200",
-                    innovatiPalette
-                      ? cn("stroke-white", !n ? "fill-[#F0F2F5]" : active ? "fill-[#FFBE85]"
-                        : hoveredMarker === uf ? "fill-[#8DB5DF]"
-                        : "fill-[#C7DCF1] [@media(hover:hover)]:group-hover:fill-[#8DB5DF] group-focus-visible:fill-[#8DB5DF]")
-                      : cn("stroke-card", !n && "fill-muted",
-                        n > 0 && !active && "fill-primary/20 group-hover:fill-primary/45 group-focus-visible:fill-primary/45",
-                        active && "fill-primary"),
+                    "stroke-card", !n && "fill-muted",
+                    n > 0 && !active && "fill-primary/20 group-hover:fill-primary/45 group-focus-visible:fill-primary/45",
+                    active && "fill-primary",
                   )}
                 />
-                {!innovatiPalette && n > 0 && (
+                {n > 0 && (
                   <g className="pointer-events-none">
                     <circle cx={shape.cx} cy={shape.cy} r={17} className={active ? "fill-background" : "fill-primary"} />
                     <text x={shape.cx} y={shape.cy} dy="0.35em" textAnchor="middle" fontSize={15} fontWeight={700}
@@ -106,26 +103,7 @@ export function AgencyResortsSection({
               </g>
             );
           })}
-          {/* Draw markers last so neighbouring states cannot cover small counters. The state path remains the accessible control. */}
-          {innovatiPalette && <g aria-hidden="true">
-            {ufs.map(([uf, name]) => {
-              const shape = BRAZIL_STATE_PATHS[uf];
-              if (!shape) return null;
-              const n = counts[uf];
-              return (
-                <g key={uf} data-state-marker={uf} className="cursor-pointer"
-                  onClick={() => setSelected(uf)}
-                  onPointerEnter={(e) => { if (e.pointerType === "mouse") setHoveredMarker(uf); }}
-                  onPointerLeave={() => setHoveredMarker(null)}>
-                  <title>{name} · {n} resort{n > 1 ? "s" : ""}</title>
-                  <circle cx={shape.cx} cy={shape.cy} r={18} strokeWidth={2} className="fill-[#254F87] stroke-white" />
-                  <text x={shape.cx} y={shape.cy} dy="0.35em" textAnchor="middle" fontSize={23} fontWeight={700}
-                    className="pointer-events-none fill-white">{n}</text>
-                </g>
-              );
-            })}
-          </g>}
-        </svg>
+        </svg>)}
           <Button asChild className="wl-resorts-btn rounded-full">
             <a href={allHref}>
               {selected && all.length > MAX_CARDS ? `Ver todos os ${all.length} resorts de ${STATE_NAME[selected!]}` : "Ver todos os resorts"}

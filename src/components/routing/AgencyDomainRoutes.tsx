@@ -4,13 +4,14 @@ import AgencyResortPage from "@/pages/whitelabel/AgencyResortPage";
 import { getUniversalHotelPage } from "@/components/landing/universal/universalHotelsCatalog";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { OrlandoTicketsSection } from "@/components/orlando/OrlandoTicketsSection";
+import { InnovatiTicketIntroduction } from "@/components/orlando/InnovatiTicketIntroduction";
 import { OrlandoEditorialGallery } from "@/components/orlando/OrlandoEditorialGallery";
 import { BrazilResortsMap } from "@/components/resorts-brasil/BrazilResortsMap";
 import { useAgencyResortCuration } from "@/lib/resortCuration";
 
 function CuratedResortsMap({ hostname, ...rest }: { hostname: string } & import("react").ComponentProps<typeof BrazilResortsMap>) {
   const { data } = useAgencyResortCuration(hostname);
-  return <BrazilResortsMap {...rest} curation={data} />;
+  return <BrazilResortsMap {...rest} curation={data} mapPalette={resolveSiteProfile(hostname).key === "innovatiOfficial" ? "innovati" : undefined} />;
 }
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation, useParams } from "react-router-dom";
@@ -311,7 +312,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             <Route path="/area-do-cliente/viagens/:id" element={<AgencyClientArea info={info} />} />
             <Route path="/ofertas" element={<AgencyOffersPage info={info} />} />
             {pinkFriday && <Route path={PINK_FRIDAY_PATH} element={<PinkFridayPage info={info} preview={pinkFriday === "preview"} />} />}
-            <Route path="/ingressos-orlando" element={<div className="wl-orlando-page"><OrlandoEditorialGallery hostname={info.hostname} /><OrlandoTicketsSection hostname={info.hostname} phone={info.phone} mode="page" /></div>} />
+            <Route path="/ingressos-orlando" element={<div className="wl-orlando-page"><OrlandoEditorialGallery hostname={info.hostname} />{resolveSiteProfile(info.hostname).key === "innovatiOfficial" && <div className="mx-auto max-w-6xl px-4 pt-4"><InnovatiTicketIntroduction /></div>}<OrlandoTicketsSection hostname={info.hostname} phone={info.phone} mode="page" /></div>} />
             {resolveSiteProfile(info.hostname).resortsMap?.enabled && (
               <Route path="/resorts-brasil" element={<div className="mx-auto max-w-6xl px-4 py-12 md:py-20"><CuratedResortsMap hostname={info.hostname} {...(resolveSiteProfile(info.hostname).key === "editorialDmc" ? { title: "Explore os resorts do Brasil com a 100 Limites" } : {})} resortHref={(slug) => agencySiteHref(`/resorts-brasil/${slug}`)} /></div>} />
             )}

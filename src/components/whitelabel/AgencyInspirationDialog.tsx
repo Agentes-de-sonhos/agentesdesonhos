@@ -34,6 +34,7 @@ export function AgencyInspirationDialog({
   agencyName,
   groupUrl,
   requireCrmGroupAccess = false,
+  requireInnovatiCrmGroupAccess = false,
   title,
   description,
   submitLabel,
@@ -45,6 +46,7 @@ export function AgencyInspirationDialog({
   agencyName: string;
   groupUrl?: string | null;
   requireCrmGroupAccess?: boolean;
+  requireInnovatiCrmGroupAccess?: boolean;
   title?: string;
   description?: string;
   submitLabel?: string;
@@ -88,14 +90,17 @@ export function AgencyInspirationDialog({
         return;
       }
       const payload = buildInspirationPayload(form);
-      const result = requireCrmGroupAccess
-        ? await submit({ ...payload, service_label: "Grupo de oportunidades no WhatsApp" }, { confirmBagagemGroup: true })
+      const result = requireCrmGroupAccess || requireInnovatiCrmGroupAccess
+        ? await submit(
+            { ...payload, service_label: "Grupo de oportunidades no WhatsApp" },
+            requireInnovatiCrmGroupAccess ? { confirmInnovatiGroup: true } : { confirmBagagemGroup: true },
+          )
         : await submit(payload);
       if (!("success" in result) || !result.success) {
         submittingRef.current = false;
         return; // erro exibido; nunca redireciona
       }
-      if (requireCrmGroupAccess) {
+      if (requireCrmGroupAccess || requireInnovatiCrmGroupAccess) {
         const confirmedUrl = safeWhatsappGroupUrl(result.group_access_url);
         if (!confirmedUrl || new URL(confirmedUrl).origin !== "https://chat.whatsapp.com") {
           setGroupError(true);
@@ -114,7 +119,7 @@ export function AgencyInspirationDialog({
       setDone(true);
       submittingRef.current = false;
     },
-    [form, isDemo, requireCrmGroupAccess, safeUrl, submit],
+    [form, isDemo, requireCrmGroupAccess, requireInnovatiCrmGroupAccess, safeUrl, submit],
   );
 
   const submitting = state === "submitting";
@@ -146,7 +151,7 @@ export function AgencyInspirationDialog({
               {confirmedGroup ? "Dados confirmados. Você já pode abrir o grupo." : "Pronto! Você receberá nossas próximas inspirações."}
             </p>
             {confirmedGroup ? (
-              <Button asChild className="bagagem-group-button mt-5">
+              <Button asChild className={requireCrmGroupAccess ? "bagagem-group-button mt-5" : "mt-5"}>
                 <a href={confirmedGroup} target="_blank" rel="noopener noreferrer">Abrir grupo no WhatsApp</a>
               </Button>
             ) : (
@@ -156,10 +161,10 @@ export function AgencyInspirationDialog({
         ) : (
           <form className="space-y-4" onSubmit={handleSubmit} noValidate>
             <div className="space-y-1.5">
-              <Label htmlFor="inspiration-first-name">Primeiro nome</Label>
+              <Label htmlFor="inspiration-first-name">{requireInnovatiCrmGroupAccess ? "Nome" : "Primeiro nome"}</Label>
               <Input
                 id="inspiration-first-name"
-                autoComplete="given-name"
+                autoComplete={requireInnovatiCrmGroupAccess ? "name" : "given-name"}
                 value={form.first_name}
                 aria-invalid={!!errors.first_name}
                 aria-describedby={errors.first_name ? "inspiration-first-name-error" : undefined}

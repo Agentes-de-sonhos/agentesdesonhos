@@ -192,6 +192,8 @@ import {
 /** Image slots referenced by the editorial config (config stays asset-free). */
 const DESTINATION_IMAGES: Record<string, string> = {
   innovatiMscSeaview: mscSeaviewExterior,
+  innovatiGramadoPortico: "/innovati-travel/gramado-portico.webp",
+  innovatiJalapaoFervedouro: "/innovati-travel/jalapao-fervedouro.webp",
   innovatiJalapao: "/innovati-travel/dunas-jalapao.webp",
   innovatiIguacu: "/innovati-travel/iguacu-ilustracao.svg",
   innovatiNorthAmerica: "/innovati-travel/america-do-norte-ilustracao.svg",
@@ -583,6 +585,7 @@ export default function AgencySiteHome({
   // Perfil editorial (seções, ordem e conteúdo) resolvido centralmente pelo host.
   const profile = useMemo(() => resolveSiteProfile(hostname), [hostname]);
   const generatorPreview = generatorPreviewContext(hostname);
+  const innovatiOfficial = profile.key === "innovatiOfficial";
   const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
   const liveKaribuOffers = profile.key === "karibuOfficial";
@@ -1015,7 +1018,7 @@ export default function AgencySiteHome({
         return (
           <Fragment key={key}>
           <section id="autoridade" className="scroll-mt-32 md:scroll-mt-36 bg-[hsl(var(--wl-navy))] text-background">
-            {seasonEnabled ? <CruiseSeasonAuthorityBlock container={container} brandedKicker={karibu} /> : (
+            {seasonEnabled ? <CruiseSeasonAuthorityBlock container={container} brandedKicker={karibu || innovatiOfficial} /> : (
             <div className={`${container} grid items-center gap-x-10 py-14 md:grid-cols-[0.9fr_1.1fr] md:gap-x-16 md:py-24`}>
               <div className="order-2 mt-8 md:order-none md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
               {authority.videos?.length ? (
@@ -1786,7 +1789,7 @@ export default function AgencySiteHome({
 
                 </div>
                 <div className="wl-steps-card rounded-xl bg-[hsl(var(--wl-navy))] p-8 md:p-10">
-                  <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-background/75">
+                  <h3 className={`text-[11px] font-bold uppercase tracking-[0.18em] text-background/75 ${innovatiOfficial ? "wl-kicker" : ""}`}>
                     Como funciona
                   </h3>
                   <ol className="mt-7 space-y-6">
@@ -2173,7 +2176,7 @@ export default function AgencySiteHome({
                         </Button>
                       ) : <Button
                         size="lg"
-                        className="wl-newsletter-cta h-12 w-full rounded-xl border border-[var(--brand-secondary)] bg-[var(--brand-secondary)] px-7 text-[var(--brand-on-secondary)] hover:bg-[var(--brand-secondary-hover)] [&_svg]:text-[var(--brand-on-secondary)] md:w-auto"
+                        className={innovatiOfficial ? "wl-newsletter-cta h-12 w-full rounded-xl border border-white bg-white px-7 text-primary hover:bg-white/90 md:w-auto" : "wl-newsletter-cta h-12 w-full rounded-xl border border-[var(--brand-secondary)] bg-[var(--brand-secondary)] px-7 text-[var(--brand-on-secondary)] hover:bg-[var(--brand-secondary-hover)] [&_svg]:text-[var(--brand-on-secondary)] md:w-auto"}
                         onClick={() => setInspirationOpen(true)}
                       >
                         {copy.cta ?? "Quero receber inspirações"}{" "}
@@ -2678,7 +2681,8 @@ export default function AgencySiteHome({
         onOpenChange={setInspirationOpen}
         hostname={hostname}
         agencyName={name}
-        groupUrl={bagagemOfficial ? undefined : info.whatsapp_group_url || profile.inspirationDialog?.groupUrl}
+        groupUrl={bagagemOfficial || innovatiOfficial ? undefined : info.whatsapp_group_url || profile.inspirationDialog?.groupUrl}
+        requireInnovatiCrmGroupAccess={innovatiOfficial}
         requireCrmGroupAccess={bagagemOfficial}
         title={profile.inspirationDialog?.title}
         description={profile.inspirationDialog?.description}

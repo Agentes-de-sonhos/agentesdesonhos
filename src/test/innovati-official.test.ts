@@ -21,7 +21,9 @@ describe("Innovati official domains", () => {
     expect(cards[3].href).toBe("/cruzeiros/msc/msc-seaview");
     expect(cards[4].href).toBe("/ingressos-orlando");
     expect(cards[5]).toMatchObject({ service: "pacotes", ctaLabel: "Consultar roteiro" });
-    expect(p.destinationCredits?.some((credit) => credit.author === "JcPietro")).toBe(true);
+    expect(cards[2].image).toBe("innovatiGramadoPortico");
+    expect(cards[5].image).toBe("innovatiJalapaoFervedouro");
+    expect(p.destinationCredits).toBeUndefined();
     expect(resolveSiteProfile("briefing-24-v1.preview.local").destinations).toHaveLength(5);
   });
   it("não habilita a Universal na prévia ou em outro domínio", () => {

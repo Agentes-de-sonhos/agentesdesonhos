@@ -32,7 +32,7 @@ export function OrlandoEditorialGallery({ hostname }: { hostname: string }) {
   const profile = resolveSiteProfile(hostname).key;
   const karibu = profile === "karibuBriefing21" || profile === "karibuOfficial";
   const imm = ["immturismo.com.br", "www.immturismo.com.br"].includes(hostname.toLowerCase().replace(/\.$/, ""));
-  const clearPhotos = karibu || imm || /(^|\.)(destinoscomaju\.com\.br|100limites\.tur\.br|omundoemcores\.com\.br|curtiviagens\.com\.br|essyatur\.com\.br|pristur\.com\.br)$/i.test(hostname.replace(/\.$/, "")) || hostname === "briefing-20-v1.preview.local" || hostname === "essya-curti-v1.preview.local" || ["briefing-22-v1.preview.local", "briefing-23-v1.preview.local", "arenatravelgroup.com.br", "www.arenatravelgroup.com.br"].includes(hostname);
+  const clearPhotos = karibu || imm || profile === "innovatiOfficial" || /(^|\.)(destinoscomaju\.com\.br|100limites\.tur\.br|omundoemcores\.com\.br|curtiviagens\.com\.br|essyatur\.com\.br|pristur\.com\.br)$/i.test(hostname.replace(/\.$/, "")) || hostname === "briefing-20-v1.preview.local" || hostname === "essya-curti-v1.preview.local" || ["briefing-22-v1.preview.local", "briefing-23-v1.preview.local", "arenatravelgroup.com.br", "www.arenatravelgroup.com.br"].includes(hostname);
   const allowed = karibu || profile === "innovatiOfficial" || ["briefing-26-v1.preview.local", "destinoscomaju.com.br", "www.destinoscomaju.com.br", "100limites.tur.br", "www.100limites.tur.br", "briefing-14-v1.preview.local", "omundoemcores.com.br", "www.omundoemcores.com.br", "bardelli-presentation.preview.local", "drica-presentation.preview.local", "curtiviagens.com.br", "www.curtiviagens.com.br", "briefing-20-v1.preview.local", "essyatur.com.br", "www.essyatur.com.br", "essya-curti-v1.preview.local", "briefing-22-v1.preview.local", "pristur.com.br", "www.pristur.com.br", "briefing-23-v1.preview.local", "arenatravelgroup.com.br", "www.arenatravelgroup.com.br"].includes(hostname.toLowerCase().replace(/\.$/, ""));
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export function OrlandoEditorialGallery({ hostname }: { hostname: string }) {
             {/* Mobile: soft bottom-up scrim behind the text block only. */}
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[75%] bg-gradient-to-t from-[hsl(220_12%_5%/0.85)] via-[hsl(220_12%_5%/0.45)] to-transparent md:hidden" />
             {/* Desktop: localized bottom-left scrim (text area), rest of photo untouched. */}
-            <div aria-hidden="true" className="absolute inset-0 hidden md:block" style={{ background: "radial-gradient(ellipse 65% 60% at 0% 100%, hsl(220 12% 5% / 0.82) 0%, hsl(220 12% 5% / 0.5) 45%, transparent 100%)" }} />
+            <div aria-hidden="true" data-gallery-scrim="localized-desktop" className="absolute inset-0 hidden md:block" style={{ background: "radial-gradient(ellipse 65% 60% at 0% 100%, hsl(220 12% 5% / 0.82) 0%, hsl(220 12% 5% / 0.5) 45%, transparent 100%)" }} />
           </>}
         </div>
 

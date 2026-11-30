@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BRAZIL_RESORTS as CATALOG, type BrazilResort } from "./resortsData";
 import { applyCuration, type ResortCuration } from "@/lib/resortCuration";
+import { InnovatiResortsMapSvg } from "./InnovatiResortsMapSvg";
 import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
 
 const LOGOS = import.meta.glob("@/assets/resorts-brasil/*.webp", { eager: true, import: "default" }) as Record<string, string>;
@@ -41,9 +42,11 @@ export function BrazilResortsMap({
   resortHref,
   title = "Explore os resorts do Brasil",
   curation,
+  mapPalette,
 }: {
   /** Ocultos/destaques definidos pela agência. */
   curation?: ResortCuration;
+  mapPalette?: "innovati";
   onQuote?: (resort: BrazilResort, stateName: string) => void;
   /** Quando informado, cada card abre a página do resort. */
   resortHref?: (slug: string) => string;
@@ -141,6 +144,8 @@ export function BrazilResortsMap({
 
       <div className="mt-10">
         <section>
+          {mapPalette === "innovati" ? <InnovatiResortsMapSvg states={STATES} counts={counts} selected={selected}
+            onToggle={(uf) => setSelected((current) => current === uf ? null : uf)} className="mx-auto h-auto w-full max-w-2xl" /> : (
           <svg viewBox={BRAZIL_VIEWBOX} className="mx-auto h-auto w-full max-w-2xl" role="group" aria-label="Mapa do Brasil por estado">
             {STATES.map(([uf, name]) => {
               const shape = BRAZIL_STATE_PATHS[uf];
@@ -183,7 +188,7 @@ export function BrazilResortsMap({
                 </g>
               );
             })}
-          </svg>
+          </svg>)}
 
           <p className="mt-4 text-center text-sm text-muted-foreground">
             {selected ? (

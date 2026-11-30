@@ -14,7 +14,8 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: { rpc: vi.fn(async () => ({ data: [], error: null })), auth: { getSession: vi.fn(async () => ({ data: { session: null } })) } },
 }));
 vi.mock("@/lib/resortCuration", async (original) => ({ ...await original<typeof import("@/lib/resortCuration")>(), useAgencyResortCuration: () => ({ data: undefined }) }));
-vi.mock("@/hooks/useAgencySiteRequest", () => ({ useAgencySiteRequest: () => ({ submit: vi.fn(), reset: vi.fn(), state: "idle" }) }));
+const { submitRequest, resetRequest } = vi.hoisted(() => ({ submitRequest: vi.fn(), resetRequest: vi.fn() }));
+vi.mock("@/hooks/useAgencySiteRequest", () => ({ useAgencySiteRequest: () => ({ submit: submitRequest, reset: resetRequest, state: "idle" }) }));
 vi.mock("@/hooks/usePublicBlog", () => ({ usePublicBlogStatus: () => ({}), usePublicBlogList: () => ({}) }));
 vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
@@ -169,7 +170,7 @@ it("exibe resumo e história completa da Innovati com a mesma foto na posição 
   expect(section.querySelector("[data-agency-full-story]")).toBeNull();
   const { container: dedicated } = render(<HelmetProvider><MemoryRouter initialEntries={["/sobre"]}><InnovatiFounderStory story={story} /></MemoryRouter></HelmetProvider>);
   const full = within(dedicated);
-  expect(full.getByRole("heading", { name: "Olá", level: 1 })).toBeInTheDocument();
+  expect(full.getByRole("heading", { name: "Minha história com as viagens", level: 1 })).toBeInTheDocument();
   expect(story.paragraphs).toHaveLength(9);
   expect(Array.from(dedicated.querySelectorAll("[data-agency-full-story] > p"), (p) => p.textContent)).toEqual(story.paragraphs);
   const portrait = full.getByRole("img", { name: story.portrait.alt });
@@ -183,7 +184,7 @@ it("exibe resumo e história completa da Innovati com a mesma foto na posição 
   expect(resolveSiteProfile("immturismo.com.br").about?.fullStory).toBeUndefined();
 });
 
-it("inclui Novidades da Innovati após o FAQ, com convite direto e o Instagram da agência", () => {
+it("inclui Novidades da Innovati após o FAQ, com modal de cadastro e o Instagram da agência", () => {
   const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.innovati.tur.br", agency_name: "Innovati Travel", phone: "11918578547" };
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
@@ -191,7 +192,11 @@ it("inclui Novidades da Innovati após o FAQ, com convite direto e o Instagram d
   expect(container.querySelector("#faq")!.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const section = within(node);
   expect(section.getByRole("heading", { name: "Receba oportunidades de viagem no WhatsApp" })).toBeInTheDocument();
-  expect(section.getByRole("link", { name: "Entrar no grupo do WhatsApp" })).toHaveAttribute("href", "https://chat.whatsapp.com/KzyQhTCtZGy6iVfgRcOUbI?mode=r_c");
+  expect(section.queryByRole("link", { name: /entrar no grupo/i })).not.toBeInTheDocument();
+  fireEvent.click(section.getByRole("button", { name: "Entrar no grupo" }));
+  const dialog = within(document.body).getByRole("dialog", { name: "Entre no grupo da Innovati" });
+  for (const label of ["Nome", "WhatsApp", "E-mail"]) expect(within(dialog).getByLabelText(label)).toBeInTheDocument();
+  expect(within(dialog).queryByRole("link", { name: "Abrir grupo no WhatsApp" })).not.toBeInTheDocument();
   expect(node.nextElementSibling).toHaveTextContent("Acompanhe a Innovati Travel");
 });
 

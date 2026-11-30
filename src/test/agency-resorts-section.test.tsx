@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { AgencyResortsSection } from "@/components/resorts-brasil/AgencyResortsSection";
 import { BRAZIL_RESORTS } from "@/components/resorts-brasil/resortsData";
-import { REGION_OF } from "@/components/resorts-brasil/BrazilResortsMap";
+import { BrazilResortsMap, REGION_OF } from "@/components/resorts-brasil/BrazilResortsMap";
 import { applyCuration, initialSelection, toCuration } from "@/lib/resortCuration";
 
 const props = { allHref: "/resorts-brasil", resortHref: (s: string) => `/resorts-brasil/${s}` };
@@ -79,4 +79,24 @@ describe("resortCuration", () => {
     expect(c.featured).toEqual([]);
     expect(applyCuration(BRAZIL_RESORTS, c).some((r) => r.slug === "clubmed")).toBe(false);
   });
+});
+
+it("usa o mesmo SVG e os mesmos estados da paleta Innovati na página de todos os resorts", () => {
+  const { container, rerender } = render(<BrazilResortsMap mapPalette="innovati" resortHref={props.resortHref} />);
+  const map = screen.getByRole("group", { name: "Mapa do Brasil por estado" });
+  expect(map).toHaveAttribute("data-map-palette", "innovati");
+  const bahia = screen.getByRole("button", { name: /^Bahia,/ });
+  const alagoas = screen.getByRole("button", { name: /^Alagoas,/ });
+  const marker = map.querySelector('[data-state-marker="BA"]')!;
+  expect(bahia.querySelector("path")?.getAttribute("class")).toContain("group-hover:fill-[#8DB5DF]");
+  fireEvent.click(marker);
+  expect(bahia).toHaveAttribute("aria-pressed", "true");
+  expect(bahia.querySelector("path")?.getAttribute("class")).toContain("fill-[#FFBE85]");
+  expect(marker.querySelector("circle")?.getAttribute("class")).toBe("fill-[#254F87] stroke-white");
+  fireEvent.keyDown(alagoas, { key: "Enter" });
+  expect(bahia).toHaveAttribute("aria-pressed", "false");
+  expect(alagoas).toHaveAttribute("aria-pressed", "true");
+  expect(container.querySelector('input[type=search]')).toBeInTheDocument();
+  rerender(<BrazilResortsMap resortHref={props.resortHref} />);
+  expect(screen.getByRole("group", { name: "Mapa do Brasil por estado" })).not.toHaveAttribute("data-map-palette");
 });

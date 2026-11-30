@@ -42,8 +42,12 @@ export function useAgencySiteRequest(hostname: string) {
   const session = useMemo(() => sessionHash(hostname), [hostname]);
 
   const submit = useCallback(
-    async (payload: Record<string, unknown>, options?: { confirmBagagemGroup?: boolean }) => {
-      if (hostname.endsWith(".preview.local")) {
+    async (payload: Record<string, unknown>, options?: { confirmBagagemGroup?: boolean; confirmInnovatiGroup?: boolean }) => {
+      if (hostname.endsWith(".preview.local") || (
+        options?.confirmInnovatiGroup &&
+        (typeof window === "undefined" || !["innovati.tur.br", "www.innovati.tur.br"].includes(window.location.hostname)
+          || hostname !== window.location.hostname)
+      )) {
         setError("Prévia para revisão: nenhum dado será enviado.");
         setState("error");
         return { error: true as const };
@@ -102,11 +106,11 @@ export function useAgencySiteRequest(hostname: string) {
         }
   
         let groupAccessUrl: string | undefined;
-        if (options?.confirmBagagemGroup) {
+        if (options?.confirmBagagemGroup || options?.confirmInnovatiGroup) {
           if (!result.request_id) throw new Error("Missing request receipt");
           // This RPC returns only the invite after validating receipt, session,
           // tenant, consent and both CRM links. No CRM details reach the browser.
-          const confirm = await supabase.rpc("confirm_bagagem_opportunity_group", {
+          const confirm = await supabase.rpc(options.confirmInnovatiGroup ? "confirm_innovati_opportunity_group" : "confirm_bagagem_opportunity_group", {
             p_request_id: result.request_id,
             p_session_id: session,
           });
