@@ -1,3 +1,5 @@
+import { InnovatiPartnersCarousel } from "@/components/whitelabel/InnovatiPartnersCarousel";
+import { InnovatiFounderPreview } from "@/components/whitelabel/InnovatiFounder";
 import { ClubMedSnowHomeSection } from "@/components/whitelabel/ClubMedSnowHomeSection";
 import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
 import immLesteEuropeu from "@/assets/imm-leste-europeu-budapeste.png.asset.json";
@@ -1383,9 +1385,11 @@ export default function AgencySiteHome({
                 )}
               </div>
             </section>
-            {profile.visaConsult && (
+            {profile.key === "innovatiOfficial" && profile.visaHome ? (
+              <UsVisaHomeTeaser agencyName={name} />
+            ) : profile.visaConsult ? (
               <AgencyVisaConsultSection hostname={hostname ?? ""} content={profile.visaConsult} />
-            )}
+            ) : null}
             </Fragment>
           );
         }
@@ -1431,41 +1435,8 @@ export default function AgencySiteHome({
         }
 
       case "about":
-        if (editorial && profile.about?.fullStory) {
-          const story = profile.about.fullStory;
-          const headings = "text-xl font-semibold text-foreground";
-          const body = "text-[15px] leading-relaxed text-muted-foreground md:text-base";
-          return (
-            <section key={key} id="sobre" aria-labelledby="agency-full-story-title" className="scroll-mt-28 bg-white">
-              <div className={`${container} py-14 md:py-20`}>
-                <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-14">
-                  <div className="min-w-0">
-                    <h2 id="agency-full-story-title" className="text-3xl font-semibold leading-tight text-foreground md:text-[2.6rem]">{story.title}</h2>
-                    <div data-agency-full-story className={`mt-6 space-y-4 ${body}`}>
-                      {story.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                    </div>
-                  </div>
-                  <img src={story.portrait.src} alt={story.portrait.alt} width={760} height={760} loading="lazy" className="aspect-square w-full max-w-md rounded-2xl object-cover" />
-                </div>
-                <div className="mt-10 grid gap-5 md:grid-cols-3">
-                  <article className="rounded-2xl border border-border p-6">
-                    <h3 className={headings}>Valores</h3>
-                    <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
-                      {story.values.map((value) => <li key={value}>{value}</li>)}
-                    </ul>
-                  </article>
-                  <article className="rounded-2xl border border-border p-6">
-                    <h3 className={headings}>Missão</h3>
-                    <p className={`mt-3 ${body}`}>{story.mission}</p>
-                  </article>
-                  <article className="rounded-2xl border border-border p-6">
-                    <h3 className={headings}>Visão</h3>
-                    <p className={`mt-3 ${body}`}>{story.vision}</p>
-                  </article>
-                </div>
-              </div>
-            </section>
-          );
+        if (editorial && profile.key === "innovatiOfficial" && profile.about?.fullStory) {
+          return <InnovatiFounderPreview key={key} container={container} story={profile.about.fullStory} />;
         }
         if (editorial) {
           const aboutCopy = profile.about;
@@ -2001,6 +1972,7 @@ export default function AgencySiteHome({
                 resortHref={(slug) => agencySiteHref(`/resorts-brasil/${slug}`)}
                 curation={resortCuration}
                 agencyName={name}
+                mapPalette={profile.key === "innovatiOfficial" ? "innovati" : undefined}
               />
             </div>
           </section>
@@ -2013,7 +1985,7 @@ export default function AgencySiteHome({
         return (
           <Fragment key={key}>
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
-            {(profile.key === "editorialDmc" || profile.visaHome) && (
+            {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
               // (o invólucro pai traz o degradê da seção Orlando).
               <div className="wl-alt-surface bg-card">
@@ -2036,8 +2008,9 @@ export default function AgencySiteHome({
                 container={container}
                 compactSpacing={compactSpacing}
                 copy={{ kicker: copy.kicker, title: copy.title, subtitle: copy.subtitle }}
+                innovati={profile.key === "innovatiOfficial"}
               />
-              {!!profile.partners?.length && (
+              {profile.key !== "innovatiOfficial" && !!profile.partners?.length && (
                 <section id="parceiros" aria-labelledby="agency-partners-title" className="scroll-mt-28 bg-white">
                   <div className={`${container} py-12 md:py-16`}>
                     <h2 id="agency-partners-title" className="text-3xl font-semibold leading-tight text-foreground md:text-[2.6rem]">Parceiros</h2>
@@ -2693,6 +2666,10 @@ export default function AgencySiteHome({
             </div>
           </div>
         </section>
+      )}
+
+      {profile.key === "innovatiOfficial" && !!profile.partners?.length && (
+        <InnovatiPartnersCarousel container={container} partners={profile.partners} />
       )}
 
       {/* Captação "Receba inspirações": tenant resolvido no servidor pelo hostname. */}

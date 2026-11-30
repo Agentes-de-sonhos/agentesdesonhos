@@ -43,7 +43,11 @@ function Stars({ value, className = "h-4 w-4" }: { value: number; className?: st
   );
 }
 
-function ReviewCard({ review }: { review: GoogleReview }) {
+function ReviewCard({ review, fullComment = false }: { review: GoogleReview; fullComment?: boolean }) {
+  const published = review.publishTime ? new Date(review.publishTime) : null;
+  const dateLabel = fullComment && published && !Number.isNaN(published.valueOf())
+    ? published.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })
+    : review.relativeTime;
   const author = review.authorUrl ? (
     <a href={review.authorUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground hover:underline">
       {review.authorName}
@@ -63,13 +67,13 @@ function ReviewCard({ review }: { review: GoogleReview }) {
         )}
         <div className="min-w-0 flex-1 text-sm">
           {author}
-          {review.relativeTime && <p className="text-xs text-muted-foreground">{review.relativeTime}</p>}
+          {dateLabel && <p className="text-xs text-muted-foreground">{dateLabel}</p>}
         </div>
         {review.rating != null && <GoogleG className="h-5 w-5 shrink-0" />}
       </div>
       {review.rating != null && <div className="mt-4"><Stars value={review.rating} /></div>}
       {review.text && (
-        <p className="mt-3 line-clamp-[8] flex-1 whitespace-pre-line text-[15px] leading-relaxed text-foreground">{review.text}</p>
+        <p className={`mt-3 flex-1 whitespace-pre-line [overflow-wrap:anywhere] text-[15px] leading-relaxed text-foreground ${fullComment ? "" : "line-clamp-[8]"}`}>{review.text}</p>
       )}
       {review.googleMapsUri && (
         <a
@@ -91,6 +95,7 @@ export function AgencyGoogleReviewsSection({
   copy,
   compactSpacing = false,
   illustrative = false,
+  innovati = false,
 }: {
   hostname: string;
   container: string;
@@ -98,6 +103,7 @@ export function AgencyGoogleReviewsSection({
   /** Reduz o vão superior da seção e o afastamento da atribuição do Google. */
   compactSpacing?: boolean;
   illustrative?: boolean;
+  innovati?: boolean;
 }) {
   const ref = useRef<HTMLElement | null>(null);
   const [near, setNear] = useState(false);
@@ -183,7 +189,7 @@ export function AgencyGoogleReviewsSection({
             <CarouselContent className="-ml-5">
               {data.reviews.map((r, i) => (
                 <CarouselItem key={`${r.publishTime ?? i}-${i}`} className="pl-5 basis-full sm:basis-1/2 lg:basis-1/3">
-                  <ReviewCard review={r} />
+                  <ReviewCard review={r} fullComment={innovati} />
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -219,8 +225,8 @@ export function AgencyGoogleReviewsSection({
                 )}
               </div>
               <div className="flex items-center justify-center gap-3 md:justify-end">
-                <CarouselPrevious className="static h-11 w-11 translate-y-0" />
-                <CarouselNext className="static h-11 w-11 translate-y-0" />
+                <CarouselPrevious className={`static h-11 w-11 translate-y-0 ${innovati ? "border-[#254F87]/30 text-[#254F87] hover:text-[#254F87]" : ""}`} />
+                <CarouselNext className={`static h-11 w-11 translate-y-0 ${innovati ? "border-[#254F87]/30 text-[#254F87] hover:text-[#254F87]" : ""}`} />
               </div>
             </div>
           </Carousel>

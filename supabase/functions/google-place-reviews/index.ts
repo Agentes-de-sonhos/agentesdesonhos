@@ -10,7 +10,11 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+// Google Maps profile /g/11y3n13dkp, verified against both Innovati share links.
+const INNOVATI_PLACE_ID = "ChIJmzbYqxXlzpQRmpgyRNSgH-c";
 const PLACE_BY_HOSTNAME: Record<string, string> = {
+  "innovati.tur.br": INNOVATI_PLACE_ID,
+  "www.innovati.tur.br": INNOVATI_PLACE_ID,
   "omundoemcores.com.br": "ChIJTZfsEsVfzpQRxxTEgPrUi30",
   "www.omundoemcores.com.br": "ChIJTZfsEsVfzpQRxxTEgPrUi30",
   "destinoscomaju.com.br": "ChIJhTnCndr3zpQRyRaMIZaR7Kw",
@@ -95,15 +99,16 @@ Deno.serve(async (req) => {
     return json({ error: "Avaliações indisponíveis no momento." }, 503);
   }
 
+  const innovati = placeId === INNOVATI_PLACE_ID;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
     const resp = await fetch(
       `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=pt-BR`,
-      { signal: ctrl.signal, headers: { "X-Goog-Api-Key": KEY, "X-Goog-FieldMask": FIELD_MASK } },
+      { signal: ctrl.signal, headers: { "X-Goog-Api-Key": KEY, "X-Goog-FieldMask": innovati ? `${FIELD_MASK},googleMapsLinks.reviewsUri` : FIELD_MASK } },
     );
     const r = await resp.json().catch(() => null);
-    if (!resp.ok || !r?.id) {
+    if (!resp.ok || !r?.id || (innovati && r.id !== placeId)) {
       console.error("google-place-reviews: falha", resp.status, r?.error?.status ?? "");
       return json({ error: "Avaliações indisponíveis no momento." }, 502);
     }
@@ -126,7 +131,7 @@ Deno.serve(async (req) => {
         photoUri: x?.authorAttribution?.photoUri ?? null,
       },
       rating: x?.rating ?? null,
-      text: x?.text?.text ?? x?.originalText?.text ?? null,
+      text: innovati ? (x?.originalText?.text ?? x?.text?.text ?? null) : (x?.text?.text ?? x?.originalText?.text ?? null),
       relativePublishTimeDescription: x?.relativePublishTimeDescription ?? null,
       publishTime: x?.publishTime ?? null,
       googleMapsUri: x?.googleMapsUri ?? null,
@@ -142,7 +147,7 @@ Deno.serve(async (req) => {
       displayName: r.displayName?.text ?? null,
       rating: r.rating ?? null,
       userRatingCount: r.userRatingCount ?? null,
-      googleMapsUri: r.googleMapsUri ?? null,
+      googleMapsUri: (innovati ? r.googleMapsLinks?.reviewsUri : null) ?? r.googleMapsUri ?? null,
       attributions,
       reviews,
     });

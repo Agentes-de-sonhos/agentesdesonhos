@@ -24,7 +24,7 @@ function formatDate(iso: string | null | undefined) {
 }
 
 /** Vitrine interativa da home: espera por consulado (dados oficiais) + CTA para /visto-americano. */
-export function UsVisaHomeTeaser({ presentation = false }: { presentation?: boolean } = {}) {
+export function UsVisaHomeTeaser({ presentation = false, agencyName = "Curti Viagens" }: { presentation?: boolean; agencyName?: string } = {}) {
   const { data, isLoading } = useUsVisaPublicInfo(!presentation);
   const waits = data?.interview_wait_times ?? null;
   const [selected, setSelected] = useState(CITIES[0].key);
@@ -66,7 +66,7 @@ export function UsVisaHomeTeaser({ presentation = false }: { presentation?: bool
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-foreground/75">
               Escolha a cidade e consulte a espera para a próxima entrevista de visto de turismo e negócios (B1/B2).
-              {presentation ? "Atendimento e condições a confirmar com a agência." : " A Curti Viagens orienta você em cada etapa."}
+              {presentation ? " Atendimento e condições a confirmar com a agência." : ` A ${agencyName} orienta você em cada etapa.`}
             </p>
             <img
               src={visaPassportImg}

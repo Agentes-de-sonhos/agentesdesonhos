@@ -1809,6 +1809,13 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-innovati-mundo { --primary: 214 57% 34%; --primary-foreground: 0 0% 100%; --wl-navy: 214 57% 22%; --foreground: 214 25% 14%; --muted-foreground: 214 10% 38%; --border: 214 20% 88%; --mc: #254F86; --wl-mundo-gradient: linear-gradient(180deg, #FFFFFF 0%, #EEF3F9 100%); }
 .wl-editorial.wl-mundo.wl-innovati-mundo .wl-alt-surface > #autoridade { background-color: #183654 !important; }
 .wl-editorial.wl-mundo.wl-innovati-mundo #autoridade button { color: #254F86; }
+/* Innovati home: a 28 px gutter after the last row of cruise logos. */
+.wl-editorial.wl-mundo.wl-innovati-official .wl-alt-surface > #autoridade > [data-testid="cruise-season-companies"] {
+  padding-bottom: 28px;
+}
+.wl-editorial.wl-mundo.wl-innovati-official .wl-alt-surface > #autoridade > [data-testid="cruise-season-companies"] + [data-testid="cruise-season-help"] {
+  padding-top: 0;
+}
 .wl-editorial.wl-mundo.wl-innovati-mundo .wl-inspiration-cta { background-color: #F98D0D; color: #1A1A1A; }
 
 @media (min-width: 768px) {
@@ -1826,6 +1833,13 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-innovati-official .wl-innovati-home-surface,
 .wl-editorial.wl-mundo.wl-innovati-official .wl-innovati-home-surface:not([data-innovati-section="authority"]) > section {
   background: #fff !important;
+}
+
+/* Innovati official only: keep the pale orange from the logo across both footer bands. */
+.wl-editorial.wl-mundo.wl-innovati-official #rodape,
+.wl-editorial.wl-mundo.wl-innovati-official #rodape > div:last-child {
+  background: #FFF7EF !important;
+  border-top-color: #F1DDCB !important;
 }
 
 /* Shopping review: neutral tokens pending confirmed agency palette. */

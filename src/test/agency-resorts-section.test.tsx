@@ -24,6 +24,34 @@ describe("AgencyResortsSection", () => {
     expect(screen.getByText("Destaques pelo Brasil")).toBeTruthy();
   });
 
+  it("aplica a paleta Innovati a todas as regiões e conserva a cor dos marcadores", () => {
+    render(<AgencyResortsSection {...props} mapPalette="innovati" />);
+    const map = screen.getByRole("group", { name: "Mapa do Brasil por estado" });
+    const baCount = BRAZIL_RESORTS.filter((resort) => resort.uf === "BA").length;
+    const ba = screen.getByRole("button", { name: `Bahia, ${baCount} resorts` });
+    const al = screen.getByRole("button", { name: /^Alagoas, / });
+    for (const state of map.querySelectorAll("[aria-pressed=false]")) {
+      expect(state.querySelector("path")?.getAttribute("class")).toContain("fill-[#C7DCF1]");
+      expect(state.querySelector("path")?.getAttribute("class")).toContain("group-hover:fill-[#8DB5DF]");
+      const marker = map.querySelector(`[data-state-marker="${state.getAttribute("data-state-uf")}"]`);
+      expect(marker?.querySelector("circle")?.getAttribute("class")).toBe("fill-[#254F87] stroke-white");
+      expect(marker?.querySelector("text")?.getAttribute("class")).toContain("fill-white");
+    }
+    expect(map.querySelector('[aria-label="Roraima"] path')?.getAttribute("class")).toContain("fill-[#F0F2F5]");
+    fireEvent.click(ba);
+    fireEvent.mouseLeave(ba);
+    expect(ba.getAttribute("aria-pressed")).toBe("true");
+    expect(ba.querySelector("path")?.getAttribute("class")).toContain("fill-[#FFBE85]");
+    const baMarker = map.querySelector('[data-state-marker="BA"]')!;
+    expect(baMarker.querySelector("circle")?.getAttribute("class")).toBe("fill-[#254F87] stroke-white");
+    expect(baMarker.querySelector("text")?.textContent).toBe(String(baCount));
+    expect(screen.getByText(/mostrando/)).toHaveTextContent("Bahia");
+    fireEvent.click(screen.getByRole("button", { name: /^Alagoas \(/ }));
+    expect(al.getAttribute("aria-pressed")).toBe("true");
+    expect(ba.querySelector("path")?.getAttribute("class")).toContain("fill-[#C7DCF1]");
+    expect(screen.getByRole("link", { name: /^Ver todos os/ })).toHaveAttribute("href", props.allHref);
+  });
+
   it("mostra os destaques da agência e oculta os escondidos nos contadores", () => {
     const al = BRAZIL_RESORTS.filter((r) => r.uf === "AL");
     const curation = toCuration([

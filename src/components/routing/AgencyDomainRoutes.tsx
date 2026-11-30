@@ -1,3 +1,4 @@
+import { INNOVATI_STORY_PATH, InnovatiFounderStory } from "@/components/whitelabel/InnovatiFounder";
 import { MundoSEO } from "@/components/seo/MundoSEO";
 import AgencyResortPage from "@/pages/whitelabel/AgencyResortPage";
 import { getUniversalHotelPage } from "@/components/landing/universal/universalHotelsCatalog";
@@ -323,9 +324,14 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             {isDisneyPreviewRouteEnabled(info.hostname) && (
               <Route path="/disney/hoteis/:slug" element={<DisneyHotelPage info={info} />} />
             )}
-            {["editorialDmc", "curtiViagensOfficial", "curtiViagensBriefing20", "essyaOfficial"].includes(resolveSiteProfile(info.hostname).key) && (
+            {["editorialDmc", "curtiViagensOfficial", "curtiViagensBriefing20", "essyaOfficial", "innovatiOfficial"].includes(resolveSiteProfile(info.hostname).key) && (
               <Route path="/visto-americano" element={<UsVisaLandingPage info={info} />} />
             )}
+            {(() => {
+              const profile = resolveSiteProfile(info.hostname);
+              const story = profile.key === "innovatiOfficial" ? profile.about?.fullStory : undefined;
+              return story ? <Route path={INNOVATI_STORY_PATH} element={<InnovatiFounderStory story={story} />} /> : null;
+            })()}
             {resolveSiteProfile(info.hostname).key === "editorialDmc" && (
               <Route path="/dmc-portugal" element={<DmcPortugalLandingPage info={info} />} />
             )}
