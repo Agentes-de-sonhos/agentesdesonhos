@@ -1,0 +1,1 @@
+- Support-ticket emails use the first-message trigger, service-only queue and existing lead-email worker; retry keys derive from ticket IDs. Why: notify without browser dependency, duplicate sends or access to other agents' tickets.

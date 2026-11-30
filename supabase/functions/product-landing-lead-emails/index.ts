@@ -6,6 +6,7 @@ import { renderLeadEmail } from "./template.ts";
 import { drainConversationalQueue } from "./conversational.ts";
 import { drainAgencyRequestQueue } from "./agencyRequests.ts";
 import { drainAdsBriefingEmails } from "../_shared/adsBriefingSend.ts";
+import { drainSupportTicketEmails } from "../_shared/supportTicketEmail.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -122,7 +123,14 @@ Deno.serve(async (req) => {
     console.error("[lead-emails] ads-briefing-drain-error");
   }
 
-  return new Response(JSON.stringify({ claimed: rows.length, sent, failed, conversational, agencyRequests, adsBriefing }), {
+  let supportTickets: unknown = null;
+  try {
+    supportTickets = await drainSupportTicketEmails(supabase, resendKey);
+  } catch {
+    console.error("[lead-emails] support-ticket-drain-error");
+  }
+
+  return new Response(JSON.stringify({ claimed: rows.length, sent, failed, conversational, agencyRequests, adsBriefing, supportTickets }), {
     status: 200,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });

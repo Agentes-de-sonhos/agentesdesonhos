@@ -1,0 +1,1 @@
+- Capture-intercepted navigation dispatches `workspace:navigate` before switching tabs; portalled account menus also close on active-tab changes. Why: hidden tabs must not leave orphaned menus visible.

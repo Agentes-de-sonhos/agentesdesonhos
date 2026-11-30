@@ -32,9 +32,10 @@ describe("dashboard layout restructure", () => {
     expect(trips).toContain("min-h-0 overflow-hidden");
   });
 
-  it("renders only community as a full-width row after agenda and trips", () => {
+  it("renders news and community as full-width rows after agenda and trips", () => {
     expect(dashboard).toContain("<CommunitySocialFeed />");
-    for (const block of ["<CuratedNewsFeed />", "<AcademyCollapsibleCard />", "<MapaTurismoCard />"]) {
+    expect(dashboard).toContain("<CuratedNewsFeed />");
+    for (const block of ["<AcademyCollapsibleCard />", "<MapaTurismoCard />"]) {
       expect(dashboard).not.toContain(block);
     }
     expect(dashboard).toContain('data-dashboard-section="community"');

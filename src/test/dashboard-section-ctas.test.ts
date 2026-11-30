@@ -19,7 +19,7 @@ describe("dashboard block CTAs", () => {
 
   it("news block links to the news hub and dropped the footer CTA", () => {
     const src = read("src/components/dashboard/CuratedNewsFeed.tsx");
-    expect(src).toContain('to: "/noticias"');
+    expect(src).toContain('to="/noticias"');
     expect(src).toContain("Ver todas as notícias");
     expect(src).not.toContain("Mais notícias");
     // individual news still open externally in a safe tab
