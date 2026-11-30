@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SHOPPING_PREVIEW_INFO, SHOPPING_PREVIEW_PROFILE } from "@/lib/adsBriefingPreview";
-import { resolveAgencyHeaderBrandPreset, resolveAgencyLogoUrl, resolveAgencySiteLogoOverride, resolveAgencySiteLogoUrl } from "@/lib/agencySiteBrand";
+import { resolveAgencyFaviconUrl, resolveAgencyHeaderBrandPreset, resolveAgencyLogoUrl, resolveAgencySiteLogoOverride, resolveAgencySiteLogoUrl } from "@/lib/agencySiteBrand";
 import { siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { isUniversalLandingEnabled } from "@/lib/universalLandingAccess";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
@@ -16,6 +16,7 @@ describe("Shopping Viagens official site", () => {
     expect(resolveAgencyLogoUrl({ ...SHOPPING_PREVIEW_INFO, hostname, logo_url: logo })).toBe(logo);
     expect(resolveAgencySiteLogoUrl({ ...SHOPPING_PREVIEW_INFO, hostname, logo_url: logo })).toBe("/shopping-viagens/logo-transparente.webp");
     expect(resolveAgencySiteLogoOverride(hostname)).toBe("/shopping-viagens/logo-transparente.webp");
+    expect(resolveAgencyFaviconUrl({ ...SHOPPING_PREVIEW_INFO, hostname, logo_url: logo })).toBe("/shopping-viagens/favicon.svg");
     expect(resolveAgencyHeaderBrandPreset(hostname).logoOnly).toBe(true);
   });
 

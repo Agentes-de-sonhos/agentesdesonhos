@@ -78,6 +78,8 @@ const LOGO_BY_HOSTNAME: Record<string, string> = {
 };
 
 const FAVICON_BY_HOSTNAME: Record<string, string> = {
+  "shoppingviagens.com.br": "/shopping-viagens/favicon.svg",
+  "www.shoppingviagens.com.br": "/shopping-viagens/favicon.svg",
   "briefing-29-v1.preview.local": "/rb-tour/favicon.png",
   "briefing-28-v1.preview.local": "/roteiros-da-terra/favicon.png",
   "briefing-26-v1.preview.local": "/requinte-turismo/favicon.png",
