@@ -2814,18 +2814,20 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   color: var(--shopping-brand-red) !important;
 }
 .wl-shopping-official main :is(
-  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a), #ingressos-orlando .wl-orlando-home-cta,
+  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a), #ingressos-orlando .wl-orlando-home-cta:not(article *),
   #atendimento .wl-step-num, #atendimento ol > li > span[aria-hidden="true"]
 ) {
   background-color: var(--shopping-brand-red) !important;
   color: #fff !important;
 }
 .wl-shopping-official main :is(
-  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a), #ingressos-orlando .wl-orlando-home-cta, #cotacao .wl-qq-submit
+  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a), #ingressos-orlando .wl-orlando-home-cta:not(article *), #cotacao .wl-qq-submit
 ):is(:hover, :focus-visible):not(:disabled) {
   background-color: color-mix(in srgb, var(--shopping-brand-red) 88%, black) !important;
 }
-.wl-editorial.wl-mundo.wl-shopping-official > header,
+.wl-editorial.wl-mundo.wl-shopping-official > header {
+  background: #fff !important;
+}
 .wl-editorial.wl-mundo.wl-shopping-official > #rodape,
 .wl-editorial.wl-mundo.wl-shopping-official > #rodape > div:last-child {
   background: var(--shopping-brand-tint) !important;
@@ -2893,4 +2895,15 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 .wl-shopping-official #novidades .wl-shopping-newsletter .wl-newsletter-cta:is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--shopping-brand-red) 90%, black);
+}
+
+/* Cards de Orlando: contorno de marca, com preenchimento só ao interagir. */
+.wl-shopping-official main #ingressos-orlando article .wl-orlando-home-cta {
+  background-color: #fff !important;
+  border-color: var(--shopping-brand-red) !important;
+  color: var(--shopping-brand-red) !important;
+}
+.wl-shopping-official main #ingressos-orlando article .wl-orlando-home-cta:is(:hover, :focus-visible) {
+  background-color: var(--shopping-brand-red) !important;
+  color: #fff !important;
 }
