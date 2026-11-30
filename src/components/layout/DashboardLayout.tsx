@@ -48,7 +48,7 @@ export function DashboardLayout({ children, flushHorizontal = false }: Dashboard
   
   return (
     <DashboardLayoutContext.Provider value={true}>
-    <div className={`min-h-screen bg-background flex flex-col overflow-x-hidden ${impersonating ? "pt-10" : ""}`}>
+    <div className={`min-h-screen ${flushHorizontal ? "bg-[hsl(220_20%_98.5%)]" : "bg-background"} flex flex-col overflow-x-hidden ${impersonating ? "pt-10" : ""}`}>
       {/* Desktop Sidebar - hidden on mobile */}
       <AppSidebar />
       

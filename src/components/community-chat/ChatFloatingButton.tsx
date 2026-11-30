@@ -54,7 +54,14 @@ export function ChatFloatingButton() {
     startConversation,
     totalUnread,
   } = useDirectMessages(activeConversationId);
-  const { onlineUsers, onlineCount } = usePresence();
+  const { onlineUsers, onlineCount, isOnline } = usePresence();
+  // Botão só aparece com mensagem nova (usuário online) ou chat aberto; toca aviso ao chegar mensagem.
+  const prevUnread = useRef(totalUnread);
+  useEffect(() => {
+    if (isOnline && totalUnread > prevUnread.current) playNewMessageChime();
+    prevUnread.current = totalUnread;
+  }, [totalUnread, isOnline]);
+  const showLauncher = isOpen || (isOnline && totalUnread > 0);
   const hasOverlay = useOverlayPresence();
 
   const handleAgentChat = useCallback(
@@ -175,6 +182,7 @@ export function ChatFloatingButton() {
   return (
     <>
       {/* Floating Button */}
+      {showLauncher && (
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`fixed bottom-24 right-3 lg:bottom-6 lg:right-6 z-50 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center justify-center ${
@@ -195,6 +203,7 @@ export function ChatFloatingButton() {
           </div>
         )}
       </button>
+      )}
 
       {/* Overlay — click outside to close (mobile) */}
       {isOpen && (
@@ -479,4 +488,28 @@ export function ChatFloatingButton() {
       )}
     </>
   );
+}
+
+function playNewMessageChime() {
+  try {
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    [880, 1320].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const t = ctx.currentTime + i * 0.14;
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.15, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.32);
+    });
+    setTimeout(() => ctx.close(), 800);
+  } catch {
+    /* som é opcional */
+  }
 }
