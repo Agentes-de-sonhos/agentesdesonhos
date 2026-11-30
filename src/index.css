@@ -2751,3 +2751,65 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-paraiso-newsletter-action { padding: 1.5rem clamp(2rem, 4vw, 3.5rem) 3rem; }
   .wl-paraiso-newsletter-photo { grid-area: 1 / 2 / 3 / 3; min-height: 21rem; }
 }
+
+/* Shopping Viagens: red from the registered agency brand, on the homepage only. */
+.wl-shopping-official {
+  --shopping-brand-red: #EB131B;
+  --shopping-brand-tint: #FEF8F8;
+}
+.wl-shopping-official main:has(> #topo)
+  :is(.wl-kicker, .wl-orlando-step-kicker):not(#topo *, #autoridade *),
+.wl-shopping-official main:has(> #topo)
+  :is(.wl-kicker, .wl-orlando-step-kicker):not(#topo *, #autoridade *) svg {
+  color: var(--shopping-brand-red) !important;
+}
+.wl-shopping-official main #cotacao :is(.wl-qq-heading, .wl-qq-tab-active) {
+  background-color: var(--shopping-brand-red) !important;
+  border-color: var(--shopping-brand-red) !important;
+  color: #fff !important;
+}
+.wl-shopping-official main #cotacao .wl-qq-tab-active svg {
+  color: #fff !important;
+}
+.wl-shopping-official main #cotacao .wl-qq-tab-idle {
+  background-color: #fff !important;
+}
+.wl-shopping-official main #cotacao .wl-qq-tab-idle:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--shopping-brand-red) 2%, white) !important;
+  border-color: color-mix(in srgb, var(--shopping-brand-red) 22%, white) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.wl-shopping-official main #cotacao .wl-qq-tab-idle:is(:hover, :focus-visible) svg {
+  color: currentColor !important;
+}
+
+/* Keep the existing blue cruise band, and keep the hero artwork. */
+.wl-editorial.wl-mundo.wl-shopping-official main:has(> #topo),
+.wl-editorial.wl-mundo.wl-shopping-official main:has(> #topo) > .wl-alt-surface:not(:has(> #autoridade)),
+.wl-editorial.wl-mundo.wl-shopping-official main:has(> #topo) > .wl-alt-gradient:not(:has(#autoridade)),
+.wl-editorial.wl-mundo.wl-shopping-official main:has(> #topo) > :is(section:not(#topo, #autoridade), .wl-soft-gradient),
+.wl-editorial.wl-mundo.wl-shopping-official main:has(> #topo) .wl-alt-surface > section:not(#autoridade) {
+  background: #fff !important;
+}
+.wl-shopping-official main #diferenciais .wl-accent-icon {
+  color: var(--shopping-brand-red) !important;
+}
+.wl-shopping-official main :is(
+  #resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a),
+  #atendimento .wl-step-num, #atendimento ol > li > span[aria-hidden="true"]
+) {
+  background-color: var(--shopping-brand-red) !important;
+  color: #fff !important;
+}
+.wl-shopping-official main :is(#resorts .wl-resorts-btn, #faq .wl-faq-contact-inline :is(button, a)):is(:hover, :focus-visible):not(:disabled) {
+  background-color: color-mix(in srgb, var(--shopping-brand-red) 88%, black) !important;
+}
+.wl-editorial.wl-mundo.wl-shopping-official > header,
+.wl-editorial.wl-mundo.wl-shopping-official > #rodape,
+.wl-editorial.wl-mundo.wl-shopping-official > #rodape > div:last-child {
+  background: var(--shopping-brand-tint) !important;
+}
+.wl-shopping-official #rodape .wl-footer-copyright,
+.wl-shopping-official #rodape .wl-footer-copyright * {
+  color: #000 !important;
+}

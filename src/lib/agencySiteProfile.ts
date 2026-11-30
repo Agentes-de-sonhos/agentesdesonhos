@@ -1624,10 +1624,39 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     demo: false,
     presentation: false,
     textualWordmark: false,
-    sections: { ...SHOPPING_PREVIEW_PROFILE.sections, modules: { enabled: false } },
-    nav: SHOPPING_PREVIEW_PROFILE.nav?.map((item) => item.to === "/#campanhas"
-      ? { ...item, to: "/#resorts", children: item.children?.filter((child) => child.to !== "/#campanhas") }
-      : item),
+    sections: {
+      ...SHOPPING_PREVIEW_PROFILE.sections,
+      modules: { enabled: false },
+      orlando: { enabled: true, order: 2.5 },
+    },
+    footer: {
+      ...SHOPPING_PREVIEW_PROFILE.footer,
+      legalName: "Shopping Viagens Ltda",
+      cnpj: "05.382.374/0001-32",
+      descriptionHidden: true,
+      whatsappLabel: "Falar por WhatsApp",
+    },
+    copy: {
+      ...SHOPPING_PREVIEW_PROFILE.copy,
+      destinations: { ...SHOPPING_PREVIEW_PROFILE.copy?.destinations, kicker: "DESTAQUES" },
+    },
+    nav: [
+      { label: "Início", to: "/" },
+      { label: "Destaques", to: "/#destinos" },
+      { label: "Especialidades", to: "/#ingressos-orlando", children: [
+        { label: "Orlando", to: "/#ingressos-orlando", children: [
+          { label: "Disney", to: "/disney" },
+          { label: "Universal", to: "/universal" },
+          { label: "Parques e Ingressos", to: "/#ingressos-orlando" },
+        ] },
+        { label: "Resorts no Brasil", to: "/#resorts" },
+        { label: "Cruzeiros 26/27", to: "/#autoridade" },
+      ] },
+      { label: "Sobre", to: "/#sobre", children: [
+        { label: "Quem somos", to: "/#sobre" },
+        { label: "Dúvidas frequentes", to: "/#faq" },
+      ] },
+    ],
     seo: { title: "Shopping Viagens", description: "Viagens sob medida desde 2002: cruzeiros, Itália, resorts no Nordeste, Caribe e Estados Unidos com a Shopping Viagens." },
   },
   essyaCurtiPreview: ESSYA_CURTI_PREVIEW_PROFILE,

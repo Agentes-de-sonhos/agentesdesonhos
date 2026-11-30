@@ -40,6 +40,15 @@ describe("Galeria editorial da página de ingressos", () => {
     expect(gallery.querySelector('[data-gallery-scrim="localized-desktop"]')).toBeInTheDocument();
   });
 
+  it("exibe a galeria e os três destinos do fluxo de ingressos da Shopping Viagens", () => {
+    render(<><OrlandoEditorialGallery hostname="www.shoppingviagens.com.br" /><OrlandoTicketsSection hostname="www.shoppingviagens.com.br" /></>);
+    const gallery = screen.getByRole("region", { name: "Parques e experiências em Orlando" });
+    expect(within(gallery).getAllByRole("img", { hidden: true })).toHaveLength(9);
+    for (const path of ["/disney", "/universal", "/ingressos-orlando"]) {
+      expect(document.querySelector(`#ingressos-orlando a[href="${path}"]`)).not.toBeNull();
+    }
+  });
+
   it("aceita www mas não outros tenants", () => {
     const { rerender } = render(<OrlandoEditorialGallery hostname="www.destinoscomaju.com.br" />);
     expect(screen.getAllByRole("img", { hidden: true })).toHaveLength(9);

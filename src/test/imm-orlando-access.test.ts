@@ -6,8 +6,7 @@ describe("IMM Universal opt-in isolation", () => {
     expect(isUniversalLandingEnabled(hostname)).toBe(true);
     expect(isJuUniversalProfile(hostname)).toBe(false);
   });
-  it("does not enable Universal for Shopping or a lookalike IMM host", () => {
-    expect(isUniversalLandingEnabled("shoppingviagens.com.br")).toBe(false);
+  it("does not enable Universal for a lookalike IMM host", () => {
     expect(isUniversalLandingEnabled("immturismo.com.br.example.org")).toBe(false);
   });
 });
