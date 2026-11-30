@@ -1511,7 +1511,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         cta: "Entrar no grupo do WhatsApp",
       },
       destinations: { ...INNOVATI_PREVIEW_PROFILE.copy?.destinations, title: "Escolha a sua próxima viagem", subtitle: "De parques e cruzeiros a resorts e natureza no Brasil. Escolha um destaque para começar a planejar." },
-      avaliacoes: { kicker: "Avaliações no Google", title: "O que dizem os viajantes da Innovati", subtitle: "Confira no Google as experiências de quem já viajou com a Innovati Travel." },
+      avaliacoes: { kicker: "Experiências reais", title: "O que dizem os viajantes da Innovati" },
     },
     footer: {
       ...INNOVATI_PREVIEW_PROFILE.footer,

@@ -162,10 +162,10 @@ it("exibe resumo e história completa da Innovati com a mesma foto na posição 
   expect(about.getByText("2018", { exact: true })).toBeInTheDocument();
   expect(about.getByText(/^Pode me chamar de Ju!/)).toBeInTheDocument();
   const cta = about.getByRole("link", { name: "Conheça minha história" });
-  expect(cta).toHaveAttribute("href", "/quem-somos");
+  expect(cta).toHaveAttribute("href", "/sobre");
   expect(about.getByRole("img", { name: story.portrait.alt })).toHaveClass("rotate-90");
   expect(section.querySelector("[data-agency-full-story]")).toBeNull();
-  const { container: dedicated } = render(<HelmetProvider><InnovatiFounderStory story={story} /></HelmetProvider>);
+  const { container: dedicated } = render(<HelmetProvider><MemoryRouter initialEntries={["/sobre"]}><InnovatiFounderStory story={story} /></MemoryRouter></HelmetProvider>);
   const full = within(dedicated);
   expect(full.getByRole("heading", { name: "Olá", level: 1 })).toBeInTheDocument();
   expect(story.paragraphs).toHaveLength(9);

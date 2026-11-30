@@ -1996,6 +1996,7 @@ export default function AgencySiteHome({
                 container={container}
                 compactSpacing={compactSpacing}
                 copy={{ kicker: copy.kicker, title: copy.title, subtitle: copy.subtitle }}
+                innovati={profile.key === "innovatiOfficial"}
               />
               {!!profile.partners?.length && (
                 <section id="parceiros" aria-labelledby="agency-partners-title" className="scroll-mt-28 bg-white">

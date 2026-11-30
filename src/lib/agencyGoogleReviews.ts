@@ -44,7 +44,8 @@ const CURTI_VIAGENS: GoogleReviewsHostConfig = {
 
 const INNOVATI_TRAVEL: GoogleReviewsHostConfig = {
   label: "Innovati Travel",
-  profileUrl: "https://share.google/eoiBjNF25b4Q8ICGY",
+  placeId: "ChIJmzbYqxXlzpQRmpgyRNSgH-c",
+  profileUrl: "https://share.google/unoZ58waHXTZ9X5rf",
 };
 
 const GOOGLE_REVIEWS_BY_HOSTNAME: Record<string, GoogleReviewsHostConfig> = {

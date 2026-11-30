@@ -7,7 +7,7 @@ import type { AgencySiteProfile } from "@/lib/agencySiteProfile";
 import { siteContainer } from "@/lib/agencySiteTheme";
 
 type Story = NonNullable<NonNullable<AgencySiteProfile["about"]>["fullStory"]>;
-export const INNOVATI_STORY_PATH = "/quem-somos";
+export const INNOVATI_STORY_PATH = "/sobre";
 
 const BODY = "text-[15px] leading-relaxed text-muted-foreground md:text-base";
 
