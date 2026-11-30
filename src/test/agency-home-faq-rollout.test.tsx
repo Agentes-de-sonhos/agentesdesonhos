@@ -7,6 +7,7 @@ import { BAGAGEM_NA_MAO_PREVIEW_INFO } from "@/lib/adsBriefingPreview";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteStatus } from "@/lib/agencySiteStatus";
 import { AgencySiteLayout } from "@/components/whitelabel/AgencySiteLayout";
+import { InnovatiFounderStory } from "@/components/whitelabel/InnovatiFounder";
 import AgencySiteHome from "@/pages/whitelabel/AgencySiteHome";
 
 vi.mock("@/integrations/supabase/client", () => ({
@@ -150,21 +151,32 @@ it("mantém os controles da Innovati à esquerda no fluxo do banner, acima da co
   expect(nav.getByRole("button", { name: "Ir para o destaque 1" })).toHaveAttribute("aria-current", "true");
 });
 
-it("publica o Quem Somos integral da Innovati sem afetar a prévia ou outros sites", () => {
+it("exibe resumo e história completa da Innovati com a mesma foto na posição correta", () => {
   const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.innovati.tur.br", agency_name: "Innovati Travel", phone: "11918578547" };
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
   const story = resolveSiteProfile(info.hostname).about!.fullStory!;
   const section = container.querySelector<HTMLElement>("#sobre")!;
   const about = within(section);
-  expect(about.getByRole("heading", { name: "Olá" })).toBeInTheDocument();
+  expect(about.getByRole("heading", { name: "Jussara, fundadora da Innovati Travel" })).toBeInTheDocument();
+  expect(about.getByText("2018", { exact: true })).toBeInTheDocument();
+  expect(about.getByText(/^Pode me chamar de Ju!/)).toBeInTheDocument();
+  const cta = about.getByRole("link", { name: "Conheça minha história" });
+  expect(cta).toHaveAttribute("href", "/quem-somos");
+  expect(about.getByRole("img", { name: story.portrait.alt })).toHaveClass("rotate-90");
+  expect(section.querySelector("[data-agency-full-story]")).toBeNull();
+  const { container: dedicated } = render(<HelmetProvider><InnovatiFounderStory story={story} /></HelmetProvider>);
+  const full = within(dedicated);
+  expect(full.getByRole("heading", { name: "Olá", level: 1 })).toBeInTheDocument();
   expect(story.paragraphs).toHaveLength(9);
-  expect(Array.from(section.querySelectorAll("[data-agency-full-story] > p"), (p) => p.textContent)).toEqual(story.paragraphs);
-  expect(about.getByRole("img", { name: story.portrait.alt })).toHaveAttribute("src", "/innovati-travel/jussara.webp");
-  for (const title of ["Valores", "Missão", "Visão"]) expect(about.getByRole("heading", { name: title })).toBeInTheDocument();
-  expect(about.getAllByRole("listitem").map((li) => li.textContent)).toEqual(story.values);
-  expect(about.getByText(story.mission, { exact: true })).toBeInTheDocument();
-  expect(about.getByText(story.vision, { exact: true })).toBeInTheDocument();
+  expect(Array.from(dedicated.querySelectorAll("[data-agency-full-story] > p"), (p) => p.textContent)).toEqual(story.paragraphs);
+  const portrait = full.getByRole("img", { name: story.portrait.alt });
+  expect(portrait).toHaveAttribute("src", "/innovati-travel/jussara.webp");
+  expect(portrait).toHaveClass("rotate-90");
+  for (const title of ["Valores", "Missão", "Visão"]) expect(full.getByRole("heading", { name: title })).toBeInTheDocument();
+  expect(full.getAllByRole("listitem").map((li) => li.textContent)).toEqual(story.values);
+  expect(full.getByText(story.mission, { exact: true })).toBeInTheDocument();
+  expect(full.getByText(story.vision, { exact: true })).toBeInTheDocument();
   expect(resolveSiteProfile("briefing-24-v1.preview.local").about?.fullStory).toBeUndefined();
   expect(resolveSiteProfile("immturismo.com.br").about?.fullStory).toBeUndefined();
 });
