@@ -1624,6 +1624,11 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     demo: false,
     presentation: false,
     textualWordmark: false,
+    hero: [
+      { title: "Mais tempo para curtir a Disney", subtitle: "Escolha os parques, os ingressos e a hospedagem que fazem sentido para sua família.", image: "immDisneyCastle", order: 1, enabled: true },
+      { title: "Que tal explorar novos destinos pelo mar?", subtitle: "Compare navios, cabines e roteiros para escolher o cruzeiro que combina com a sua viagem.", image: "immCruise", order: 2, enabled: true },
+      { title: "Dias de descanso à beira-mar", subtitle: "Encontre no Nordeste um resort com a praia, o lazer e a estrutura que você procura.", image: "iberostarPraiaDoForte", order: 3, enabled: true },
+    ],
     sections: {
       ...SHOPPING_PREVIEW_PROFILE.sections,
       modules: { enabled: false },

@@ -184,7 +184,7 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
   useEffect(() => { if (mundoSeo) return; document.title = `Walt Disney World Resort | ${info.agency_name ?? "Ingressos e hotéis"}`; }, [info.agency_name, mundoSeo]);
   return (
     <div className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
-      {!embedded && (resolveSiteProfile(info.hostname).headerNav ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
+      {!embedded && ((resolveSiteProfile(info.hostname).headerNav || resolveSiteProfile(info.hostname).key === "shoppingOfficial") ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
       <main>
         <Hero />
         <section id="ingressos" className="scroll-mt-24 wl-alt-gradient py-16 md:py-20"><div className={W}><DisneyTicketsConfigurator hostname={info.hostname} /></div></section>

@@ -43,7 +43,7 @@ function WaButton({ label, message, href, variant = "default", className = "" }:
 function SectionIntro({ kicker, title, children }: { kicker?: string; title: string; children?: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      {kicker && <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">{kicker}</p>}
+      {kicker && <p data-universal-kicker className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-primary">{kicker}</p>}
       <h2 className={heading}>{title}</h2>
       {children ? <div className={`mt-5 space-y-4 ${body}`}>{children}</div> : null}
     </div>
@@ -144,7 +144,7 @@ function Hero() {
                 <div className={`${contentWidth} relative flex h-full flex-col justify-end pb-16 md:justify-center md:pb-0`}>
                   <div className="max-w-xl text-background">
                     <img src={s.logo} alt="" className="mb-5 h-16 w-auto object-contain md:h-20" />
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-background/80">{s.kicker}</p>
+                    <p data-universal-kicker="hero" className="text-xs font-bold uppercase tracking-[0.2em] text-background/80">{s.kicker}</p>
                     <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight md:text-6xl">{s.title}</h1>
                     <p className="mt-4 text-pretty text-base leading-7 text-background/90 md:text-lg">{s.subtitle}</p>
                   </div>
@@ -168,11 +168,13 @@ function Hero() {
 export default function UniversalLandingPage({ info, noindex = false, embedded = false }: { info: AgencyDomainInfo; noindex?: boolean; embedded?: boolean }) {
   useAgencySiteThemeOnBody(info.hostname);
   const agency = info.agency_name ?? "nossa equipe";
+  const profile = resolveSiteProfile(info.hostname);
+  const shopping = profile.key === "shoppingOfficial";
   return (
     <div className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
       {!noindex && !mundoSeoPage(info.hostname, "/universal") && <SEO exactTitle title={`Universal Orlando Resort | ${info.agency_name ?? "Ingressos e hotéis"}`} description="Ingressos, parques, hotéis, CityWalk e eventos especiais da Universal Orlando Resort com consultoria personalizada." image={UNIVERSAL_HERO[2].image} />}
-      {!embedded && (resolveSiteProfile(info.hostname).headerNav ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
-      <main>
+      {!embedded && (profile.headerNav || shopping ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
+      <main data-shopping-universal={shopping || undefined}>
         <Hero />
 
         <section id="ingressos" className="scroll-mt-24 wl-alt-gradient py-16 md:py-20">
@@ -212,6 +214,7 @@ export default function UniversalLandingPage({ info, noindex = false, embedded =
             <img src={UNIVERSAL_CITYWALK.image} alt={UNIVERSAL_CITYWALK.alt} className="aspect-square w-full rounded-md object-cover" loading="lazy" />
             <div>
               <img src={UNIVERSAL_CITYWALK.logo} alt="Universal CityWalk" className="mb-5 h-16 w-auto object-contain" />
+              {shopping && <p data-universal-kicker className="mb-3 text-xs font-bold uppercase tracking-[0.18em]">Gastronomia e entretenimento</p>}
               <h2 className={heading}>{UNIVERSAL_CITYWALK.title}</h2>
               <div className={`mt-5 space-y-4 ${body}`}>{UNIVERSAL_CITYWALK.paragraphs.map((t) => <p key={t}>{t}</p>)}</div>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">{UNIVERSAL_CITYWALK.items.map(([t, d]) => <li key={t} className="rounded-md bg-card p-4"><p className="font-semibold">{t}</p><p className="mt-1 text-sm leading-6 text-muted-foreground">{d}</p></li>)}</ul>
@@ -252,15 +255,16 @@ export default function UniversalLandingPage({ info, noindex = false, embedded =
 
         <section className="bg-background py-16 md:py-24">
           <div className={`${contentWidth} max-w-3xl text-center`}>
+            {shopping && <p data-universal-kicker className="mb-3 text-xs font-bold uppercase tracking-[0.18em]">Planeje sua visita</p>}
             <h2 className={heading}>Universal com quem conhece cada detalhe</h2>
             <p className={`mt-5 ${body}`}>Quantos dias reservar, quais parques combinar, quando vale o Express Pass e qual hotel faz sentido para o seu grupo: {agency} ajuda você a planejar a Universal no seu ritmo.</p>
             {(() => {
               const msg = "Olá! Quero planejar minha viagem para a Universal Orlando Resort.";
               if (isJuUniversalProfile(info.hostname)) return <div className="mt-8 flex justify-center"><WaButton label="Planejar minha Universal" message={msg} /></div>;
               const d = (info.phone ?? "").replace(/\D/g, "");
-              if (d.length < 10) return <div className="mt-8 flex justify-center"><Button asChild size="lg" className="rounded-md"><a href="#ingressos">Planejar minha Universal</a></Button></div>;
+              if (d.length < 10) return <div className="mt-8 flex justify-center"><Button asChild size="lg" className="wl-universal-plan rounded-md"><a href="#ingressos">Planejar minha Universal</a></Button></div>;
               const href = `https://wa.me/${d.startsWith("55") ? d : `55${d}`}?text=${encodeURIComponent(msg)}`;
-              return <div className="mt-8 flex justify-center"><WaButton label="Planejar minha Universal" message={msg} href={href} /></div>;
+              return <div className="mt-8 flex justify-center"><WaButton label="Planejar minha Universal" message={msg} href={href} className="wl-universal-plan" /></div>;
             })()}
             <p className="mt-10 text-xs text-muted-foreground">{UNIVERSAL_PHOTO_CREDIT}</p>
           </div>

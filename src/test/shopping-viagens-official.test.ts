@@ -28,6 +28,18 @@ describe("Shopping Viagens official site", () => {
     }
   });
 
+  it("reuses the Innovati banner images in order with Shopping-specific copy", () => {
+    const shopping = resolveSiteProfile("www.shoppingviagens.com.br").hero ?? [];
+    const innovati = resolveSiteProfile("www.innovati.tur.br").hero ?? [];
+    expect(shopping.map(slide => slide.image)).toEqual(innovati.map(slide => slide.image));
+    expect(shopping.map(slide => slide.order)).toEqual([1, 2, 3]);
+    expect(shopping.every(slide => slide.enabled)).toBe(true);
+    shopping.forEach((slide, index) => {
+      expect(slide.title).not.toBe(innovati[index].title);
+      expect(slide.subtitle).not.toBe(innovati[index].subtitle);
+    });
+  });
+
   it("shows six Shopping highlights and preserves the briefing preview", () => {
     const destinations = resolveSiteProfile("www.shoppingviagens.com.br").destinations ?? [];
     expect(destinations).toHaveLength(6);

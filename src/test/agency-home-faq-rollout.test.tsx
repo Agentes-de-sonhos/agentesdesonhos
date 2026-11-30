@@ -9,6 +9,7 @@ import { resolveSiteStatus } from "@/lib/agencySiteStatus";
 import { AgencySiteLayout } from "@/components/whitelabel/AgencySiteLayout";
 import { InnovatiFounderStory } from "@/components/whitelabel/InnovatiFounder";
 import AgencySiteHome from "@/pages/whitelabel/AgencySiteHome";
+import UniversalLandingPage from "@/pages/whitelabel/UniversalLandingPage";
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { rpc: vi.fn(async () => ({ data: [], error: null })), auth: { getSession: vi.fn(async () => ({ data: { session: null } })) } },
@@ -253,7 +254,11 @@ it("mantém as setas da Shopping à direita e acima do solicitador", () => {
   expect(banner.className).not.toContain("lg:h-");
   expect(within(requestArea).queryByRole("button", { name: "Próximo destaque" })).toBeNull();
   const nav = within(controls);
+  expect(within(banner).getByRole("heading", { name: "Mais tempo para curtir a Disney" })).toBeInTheDocument();
+  expect(banner.querySelector("img")).toHaveAttribute("src", expect.stringContaining("disney-magic-kingdom"));
   fireEvent.click(nav.getByRole("button", { name: "Próximo destaque" }));
+  expect(within(banner).getByRole("heading", { name: "Que tal explorar novos destinos pelo mar?" })).toBeInTheDocument();
+  expect(banner.querySelector("img")).toHaveAttribute("src", "/imm/hero-cruzeiros.jpg");
   expect(nav.getByRole("button", { name: "Ir para o destaque 2" })).toHaveAttribute("aria-current", "true");
   fireEvent.click(nav.getByRole("button", { name: "Destaque anterior" }));
   expect(nav.getByRole("button", { name: "Ir para o destaque 1" })).toHaveAttribute("aria-current", "true");
@@ -271,4 +276,23 @@ it("mantém as setas da Shopping à direita e acima do solicitador", () => {
   const ids = Array.from(container.querySelectorAll("main section[id]"), el => el.id);
   expect(ids.indexOf("destinos")).toBeLessThan(ids.indexOf("ingressos-orlando"));
   expect(ids.indexOf("ingressos-orlando")).toBeLessThan(ids.indexOf("resorts"));
+});
+
+it("personaliza a Universal só na Shopping e mantém o filtro de hospedagem funcionando", () => {
+  const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.shoppingviagens.com.br", agency_name: "Shopping Viagens", phone: "11947148466" };
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const renderFor = (hostname: string) => <HelmetProvider><QueryClientProvider client={client}><MemoryRouter><UniversalLandingPage info={{ ...info, hostname }} noindex /></MemoryRouter></QueryClientProvider></HelmetProvider>;
+  const { container, rerender } = render(renderFor(info.hostname));
+  const universal = container.querySelector("main[data-shopping-universal]")!;
+  expect(universal.querySelectorAll("[data-universal-kicker]").length).toBeGreaterThanOrEqual(8);
+  expect(container.querySelector("header img[alt='Logo Shopping Viagens']")).toHaveAttribute("src", "/shopping-viagens/logo-transparente.webp");
+  expect(within(universal).getByRole("link", { name: "Planejar minha Universal" })).toHaveClass("wl-universal-plan");
+  const hotels = within(universal.querySelector("#hoteis")!);
+  expect(hotels.getByRole("tab", { name: "Todos" })).toHaveAttribute("aria-selected", "true");
+  fireEvent.click(hotels.getByRole("tab", { name: "Premium" }));
+  expect(hotels.getByRole("tab", { name: "Premium" })).toHaveAttribute("aria-selected", "true");
+  expect(hotels.getAllByRole("article").length).toBeLessThan(6);
+  rerender(renderFor("www.curtiviagens.com.br"));
+  expect(container.querySelector("main[data-shopping-universal]")).toBeNull();
+  expect(within(container.querySelector("main")!).queryByText("Gastronomia e entretenimento")).toBeNull();
 });
