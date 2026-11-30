@@ -1860,6 +1860,10 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   padding-top: max(0px, calc(50svh - 2.5rem));
 }
 @media (max-width: 767.98px) {
+  /* Keep the full title even at 320px, where it can occupy three lines. */
+  .wl-innovati-official #topo h1[data-innovati-cruise-headline] {
+    -webkit-line-clamp: unset;
+  }
   /* The invisible tooltip still contributes to scroll width if centered near the menu. */
   .wl-innovati-official > header .wl-cadastur-tooltip {
     left: auto;
