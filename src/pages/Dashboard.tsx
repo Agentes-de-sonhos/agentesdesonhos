@@ -89,7 +89,7 @@ export default function Dashboard() {
             <span aria-hidden="true" className="hidden h-6 w-px bg-border sm:block" />
             <div className="flex flex-nowrap items-center gap-2" role="group" aria-label="Conta">
               <NotificationsDropdown />
-              <TooltipProvider delayDuration=300>
+              <TooltipProvider delayDuration={300}>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Button
