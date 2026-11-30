@@ -12,32 +12,18 @@ export interface OnlineAgent {
   city: string | null;
 }
 
-// Chat presence starts OFFLINE every session. While offline we never write
-// heartbeats nor poll who is online — the user must opt in ("Ficar online").
-let onlineState = false;
+// Chat presence starts ONLINE every session; the user can switch to invisible.
+let onlineState = true;
 const listeners = new Set<() => void>();
 const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l); };
 const getSnapshot = () => onlineState;
 const setShared = (v: boolean) => { onlineState = v; listeners.forEach((l) => l()); };
-const resetDoneFor = new Set<string>();
 
 export function usePresence() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const isOnline = useSyncExternalStore(subscribe, getSnapshot);
   const blocked = !user || isSupportSessionForUser(user.id);
-
-  // Once per session: if the stored status is still "online" from before, turn it off.
-  useEffect(() => {
-    if (blocked || resetDoneFor.has(user!.id)) return;
-    resetDoneFor.add(user!.id);
-    (supabase as any)
-      .from("user_presence")
-      .update({ is_online: false })
-      .eq("user_id", user!.id)
-      .eq("is_online", true)
-      .then(() => {});
-  }, [blocked, user]);
 
   // Heartbeat only while the user chose to be online.
   useEffect(() => {

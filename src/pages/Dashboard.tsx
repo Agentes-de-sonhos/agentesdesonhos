@@ -138,19 +138,19 @@ export default function Dashboard() {
               <div className="flex h-full min-h-0 min-w-0 flex-col [&>*]:h-full [&>*]:min-h-0"><TripRemindersCard /></div>
             )}
           </section>
-          <section className="grid w-full items-start gap-4 px-2 sm:gap-6 sm:px-4 md:px-0 lg:grid-cols-2" data-dashboard-section="news-community">
-            {can("community.public.view") && (
-              <div className="order-2 min-w-0 lg:order-1" data-dashboard-section="community">
-                <MobileCollapsibleSection title="Comunidade" icon={Users} iconClassName="text-primary">
-                  <CommunitySocialFeed />
-                </MobileCollapsibleSection>
-              </div>
-            )}
-            <div className="order-1 min-w-0 lg:order-2" data-dashboard-section="news">
+          <section className="grid w-full items-start gap-4 px-2 sm:gap-6 sm:px-4 md:px-0" data-dashboard-section="news-community">
+            <div className="min-w-0" data-dashboard-section="news">
               <MobileCollapsibleSection title="Notícias do Trade" icon={Newspaper} iconClassName="text-[hsl(var(--section-news))]">
                 <CuratedNewsFeed />
               </MobileCollapsibleSection>
             </div>
+            {can("community.public.view") && (
+              <div className="min-w-0" data-dashboard-section="community">
+                <MobileCollapsibleSection title="Comunidade" icon={Users} iconClassName="text-primary" collapseOnDesktop>
+                  <CommunitySocialFeed />
+                </MobileCollapsibleSection>
+              </div>
+            )}
           </section>
         </Suspense>
       </DashboardContainer>

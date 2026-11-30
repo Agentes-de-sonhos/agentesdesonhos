@@ -10,13 +10,15 @@ interface Props {
   icon: LucideIcon;
   iconClassName?: string;
   children: ReactNode;
+  /** Também recolhe em telas maiores. */
+  collapseOnDesktop?: boolean;
 }
 
 /** No celular começa recolhido; em telas maiores sempre aberto. */
-export function MobileCollapsibleSection({ title, icon: Icon, iconClassName, children }: Props) {
+export function MobileCollapsibleSection({ title, icon: Icon, iconClassName, children, collapseOnDesktop = false }: Props) {
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(false);
-  if (!isMobile) return <>{children}</>;
+  if (!isMobile && !collapseOnDesktop) return <>{children}</>;
   return (
     <div className="space-y-3">
       <Card className="border-0 shadow-md">
