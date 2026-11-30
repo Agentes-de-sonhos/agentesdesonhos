@@ -1670,7 +1670,11 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         subtitle: "Cadastre-se para receber, de tempos em tempos, novidades e ofertas de viagem pelo canal que você preferir.",
         cta: "Quero receber novidades",
       },
-      destinations: { ...SHOPPING_PREVIEW_PROFILE.copy?.destinations, kicker: "DESTAQUES" },
+      destinations: {
+        ...SHOPPING_PREVIEW_PROFILE.copy?.destinations,
+        kicker: "DESTAQUES",
+        subtitle: "Andar sem pressa pela Itália, passar o dia na Disney ou trocar o relógio pelo ritmo da praia? Escolha a experiência que mais combina com a sua próxima viagem.",
+      },
     },
     nav: [
       { label: "Início", to: "/" },
