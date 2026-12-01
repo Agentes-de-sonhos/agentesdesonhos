@@ -2882,11 +2882,28 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 
 .wl-shopping-official #novidades .wl-shopping-newsletter {
-  background: var(--shopping-brand-tint) !important;
-  border: 1px solid #eadadd;
+  background-color: var(--shopping-brand-red) !important;
+  background-image:
+    linear-gradient(to right, var(--shopping-brand-red) 0 45%, color-mix(in srgb, var(--shopping-brand-red) 82%, transparent) 55%, transparent 76%),
+    url("./assets/100limites-newsletter-wing.jpg") !important;
+  background-size: cover !important;
+  background-position: right center !important;
+  border: 1px solid var(--shopping-brand-red);
 }
-.wl-shopping-official #novidades .wl-shopping-newsletter :is(h2, p:not(.wl-kicker)) {
-  color: hsl(var(--wl-ink));
+.wl-shopping-official main:has(> #topo) #novidades .wl-shopping-newsletter :is(h2, p, .wl-kicker svg) {
+  color: #fff !important;
+}
+@media (max-width: 767px) {
+  .wl-shopping-official #novidades .wl-shopping-newsletter {
+    background-image:
+      linear-gradient(to bottom, var(--shopping-brand-red) 0 34%, color-mix(in srgb, var(--shopping-brand-red) 82%, transparent) 60%, color-mix(in srgb, var(--shopping-brand-red) 32%, transparent) 100%),
+      url("./assets/100limites-newsletter-wing.jpg") !important;
+    background-position: 65% center !important;
+  }
+}
+/* On the colored card the white edge separates the CTA while hovered as well. */
+.wl-shopping-official main #novidades .wl-shopping-newsletter .wl-newsletter-cta:is(:hover, :focus-visible) {
+  border-color: #fff !important;
 }
 /* One outlined action treatment for Orlando, the resorts and the newsletter. */
 .wl-shopping-official main :is(
