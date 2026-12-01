@@ -55,6 +55,48 @@
     <meta name="twitter:description" content="Tudo que você precisa para sua viagem em um só lugar." />
     <meta name="twitter:image" content="https://app.agentesdesonhos.com.br/og-neutral.png" />
 
+    <!-- Innovati homepage only: give the hosting prerender a single branded
+         Open Graph set before React or the agency data request starts. -->
+    <script id="innovati-home-social-preview">
+      (function () {
+        var host = location.hostname.toLowerCase();
+        if ((host !== "www.innovati.tur.br" && host !== "innovati.tur.br") || location.pathname !== "/") return;
+        var title = "Innovati Travel | Viagens em Família, Orlando, Cruzeiros e Resorts";
+        var description = "Consultoria personalizada de viagens em família com a Innovati Travel: Disney, Universal, cruzeiros, resorts no Brasil, Estados Unidos e Canadá.";
+        var canonical = "https://www.innovati.tur.br/";
+        var logo = canonical + "og/share-innovati.jpg";
+        function setMeta(attribute, key, value) {
+          var meta = document.head.querySelector('meta[' + attribute + '="' + key + '"]');
+          if (!meta) {
+            meta = document.createElement("meta");
+            meta.setAttribute(attribute, key);
+            document.head.appendChild(meta);
+          }
+          meta.setAttribute("content", value);
+          // Let Helmet adopt or replace the existing tag, not append another.
+          meta.setAttribute("data-rh", "true");
+        }
+        document.title = title;
+        setMeta("name", "description", description);
+        setMeta("property", "og:title", title);
+        setMeta("property", "og:description", description);
+        setMeta("property", "og:image", logo);
+        setMeta("property", "og:url", canonical);
+        setMeta("property", "og:site_name", "Innovati Travel");
+        setMeta("property", "og:locale", "pt_BR");
+        setMeta("property", "og:type", "website");
+        setMeta("property", "og:image:type", "image/jpeg");
+        setMeta("property", "og:image:width", "1200");
+        setMeta("property", "og:image:height", "630");
+        setMeta("property", "og:image:alt", "Logotipo Innovati Travel");
+        setMeta("name", "twitter:card", "summary_large_image");
+        setMeta("name", "twitter:title", title);
+        setMeta("name", "twitter:description", description);
+        setMeta("name", "twitter:image", logo);
+        setMeta("name", "twitter:image:alt", "Logotipo Innovati Travel");
+      })();
+    </script>
+
     <!-- Agency domains: swap title + favicon before the application loads, so the
          platform brand never flashes on white-label sites. -->
     <script>
