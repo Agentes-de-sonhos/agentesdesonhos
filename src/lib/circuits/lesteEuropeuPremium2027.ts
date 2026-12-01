@@ -23,7 +23,7 @@ export const LESTE_EUROPEU_PREMIUM_2027: CircuitTour = {
   fromPrice: 2590,
   brlInstallments: 10,
   singleSupplement: 1500,
-  priceNote: "Preço por pessoa em apartamento duplo. Disponibilidade e valor final devem ser confirmados na cotação. Conversão em reais é apenas referência.",
+  priceNote: "Valor somente da parte terrestre. Preço por pessoa em apartamento duplo. Disponibilidade e valor final devem ser confirmados na cotação. Conversão em reais é apenas referência.",
   inclusions: [
     { icon: "hotel", title: "10 noites em hotéis centrais", text: "Hospedagem em hotéis 4 estrelas superior, previstos ou similares na categoria indicada para cada cidade." },
     { icon: "tours", title: "5 passeios", text: "Visitas e experiências previstas no itinerário, com guias locais licenciados e guia acompanhante." },

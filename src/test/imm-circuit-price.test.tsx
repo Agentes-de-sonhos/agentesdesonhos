@@ -27,6 +27,7 @@ describe("IMM estimates and Brazilian departure legend", () => {
     expect(panel.textContent).toContain("Cotação de 26/11/2026");
     expect((panel.textContent?.match(/Suplemento individual/g) ?? []).length).toBe(1);
     expect(panel.textContent?.toLowerCase()).not.toContain("quarto triplo");
+    expect(panel.textContent).toContain("Valor somente da parte terrestre.");
     expect(panel.textContent).toContain("Conversão em reais é apenas referência");
   });
   it("does not show fabricated reais or installments if the reference rate is missing", () => {
