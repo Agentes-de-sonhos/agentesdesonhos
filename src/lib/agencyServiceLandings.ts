@@ -2,12 +2,16 @@ export const CAR_RENTAL_PATH = "/locacao-de-carro";
 export const TRAVEL_INSURANCE_PATH = "/seguro-viagem";
 
 // Model ready to reuse, but public activation must be explicit for each agency.
-const enabledServiceLandingHosts = new Set(["shoppingviagens.com.br"]);
+const enabledServiceLandingHosts = new Set(["shoppingviagens.com.br", "immturismo.com.br"]);
 
 const normalizedHost = (value: string) => value.trim().toLowerCase().replace(/\.$/, "").replace(/^www\./, "");
 
 export function isShoppingServiceLanding(host: string) {
   return normalizedHost(host) === "shoppingviagens.com.br";
+}
+
+export function isImmServiceLanding(host: string) {
+  return normalizedHost(host) === "immturismo.com.br";
 }
 
 export function agencyServiceLandingMode(agencyHost: string, browserHost: string) {

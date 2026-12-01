@@ -1,3 +1,4 @@
+import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { BARDELLI_IMM_PREVIEW_HOST, BARDELLI_IMM_PREVIEW_JOB_ID, buildBardelliImmPreview } from "@/lib/bardelliImmPreview";
 /**
  * Prévia técnica da fixture ADS "ads-email-test-v1" (agência FICTÍCIA).
@@ -2721,6 +2722,8 @@ export const IMM_OFFICIAL_PROFILE: AgencySiteProfile = {
       { label: "Cruzeiros 26/27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
       { label: "Leste Europeu", to: "/circuitos/leste-europeu-premium-2027" },
     ] },
+    { label: "Locação de Carro", to: CAR_RENTAL_PATH },
+    { label: "Seguro Viagem", to: TRAVEL_INSURANCE_PATH },
     { label: "Sobre", to: "/#sobre", children: immReviewProfile.nav?.find((item) => item.to === "/#sobre")?.children },
   ],
   footer: {

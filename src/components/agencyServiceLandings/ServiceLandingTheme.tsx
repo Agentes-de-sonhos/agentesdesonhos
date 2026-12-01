@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { agencyBrandInput, type AgencyDomainInfo } from "@/lib/agencyDomains";
 import { brandThemeVars, resolveBrandPalette } from "@/lib/brandTheme";
+import { isImmServiceLanding } from "@/lib/agencyServiceLandings";
 import "./serviceLandingTheme.css";
 
 export function ServiceLandingTheme({ info, children }: { info: AgencyDomainInfo; children: ReactNode }) {
@@ -19,5 +20,5 @@ export function ServiceLandingTheme({ info, children }: { info: AgencyDomainInfo
     "--service-on-accent": "var(--shopping-brand-on-primary, var(--brand-on-primary))",
   } as CSSProperties;
 
-  return <div className="service-landing-theme" style={tokens}>{children}</div>;
+  return <div className={`service-landing-theme${isImmServiceLanding(info.hostname) ? " service-landing-imm" : ""}`} style={tokens}>{children}</div>;
 }

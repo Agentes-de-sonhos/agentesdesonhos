@@ -43,3 +43,19 @@
 .wl-shopping-official .service-landing-theme .cr-hero {
   background: #fff;
 }
+
+.service-landing-imm .cr-hero {
+  background: #fff;
+}
+.service-landing-imm :is(.cr-kicker, .si-kicker) {
+  color: var(--service-accent);
+}
+.service-landing-imm :is(.cr-button, .si-action, .service-faq-send) {
+  background-color: #000;
+  border-color: #000;
+  color: #fff;
+}
+.service-landing-imm :is(.cr-secondary, .si-back) {
+  color: #000;
+  border-color: #000;
+}

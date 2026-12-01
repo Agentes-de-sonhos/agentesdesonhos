@@ -6,12 +6,13 @@ import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteContacts } from "@/lib/agencySiteContacts";
 import { siteContainer } from "@/lib/agencySiteTheme";
 
-export function ShoppingServiceFaq({ hostname, info, questions, topic, preview }: {
+export function ShoppingServiceFaq({ hostname, info, questions, topic, preview, agencyName = "Shopping Viagens" }: {
   hostname: string;
   info?: AgencyDomainInfo;
   questions: ReadonlyArray<readonly [string, string]>;
   topic: "locação de carro" | "seguro viagem";
   preview: boolean;
+  agencyName?: string;
 }) {
   const profile = resolveSiteProfile(hostname);
   const contacts = resolveSiteContacts(hostname);
@@ -27,7 +28,7 @@ export function ShoppingServiceFaq({ hostname, info, questions, topic, preview }
       <div className="md:sticky md:top-28 md:self-start">
         <p className="wl-kicker si-kicker text-[11px] font-bold uppercase tracking-[0.18em]">Antes de solicitar</p>
         <h2 id="service-faq-title" className="mt-4 text-3xl font-semibold leading-tight text-foreground md:text-[2.6rem]">Dúvidas frequentes</h2>
-        <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">Veja as respostas sobre {topic}. Se a sua dúvida não estiver aqui, fale com a equipe da Shopping Viagens.</p>
+        <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">Veja as respostas sobre {topic}. Se a sua dúvida não estiver aqui, fale com a equipe da {agencyName}.</p>
       </div>
       <div>
         <Accordion type="single" collapsible className="w-full border-t border-border/70">
@@ -36,7 +37,7 @@ export function ShoppingServiceFaq({ hostname, info, questions, topic, preview }
             <AccordionContent className="pb-7 pr-6 text-[15px] leading-relaxed text-muted-foreground">{answer}</AccordionContent>
           </AccordionItem>)}
         </Accordion>
-        {(destination || preview) && <AgencyFaqContact destination={destination} agencyName="Shopping Viagens" topic={topic} preview={preview} compact />}
+        {(destination || preview) && <AgencyFaqContact destination={destination} agencyName={agencyName} buttonClassName="service-faq-send" topic={topic} preview={preview} compact />}
       </div>
     </div>
   </section>;

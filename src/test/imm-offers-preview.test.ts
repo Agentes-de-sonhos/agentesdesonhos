@@ -17,3 +17,9 @@ describe("IMM offers replacement and illustrative isolation", () => {
     expect(immSampleOffer("shoppingviagens.com.br", "localhost")).toBeNull();
   });
 });
+it("keeps the IMM service links after Especialidades and before Sobre", () => {
+  expect(IMM_OFFICIAL_PROFILE.nav?.map(({ label, to }) => [label, to])).toEqual([
+    ["Início", "/"], ["Destaques", "/#destinos"], ["Especialidades", "/#ingressos-orlando"],
+    ["Locação de Carro", "/locacao-de-carro"], ["Seguro Viagem", "/seguro-viagem"], ["Sobre", "/#sobre"],
+  ]);
+});

@@ -31,7 +31,9 @@ describe("locação de carro", () => {
   it("allows live forms only on Shopping and disables them in previews", () => {
     expect(agencyServiceLandingMode("www.immturismo.com.br","id-preview--abcdef-123.lovable.app")).toBe("preview");
     expect(agencyServiceLandingMode("www.immturismo.com.br","agentedesonhoproject.lovable.app")).toBeNull();
-    expect(agencyServiceLandingMode("www.immturismo.com.br","www.immturismo.com.br")).toBeNull();
+    expect(agencyServiceLandingMode("www.immturismo.com.br","www.immturismo.com.br")).toBe("live");
+    expect(agencyServiceLandingMode("www.immturismo.com.br","immturismo.com.br")).toBe("live");
+    expect(agencyServiceLandingMode("www.shoppingviagens.com.br","www.immturismo.com.br")).toBeNull();
     expect(agencyServiceLandingMode("www.immturismo.com.br","id-preview--abcdef.lovable.app.invalid")).toBeNull();
     expect(agencyServiceLandingMode("shoppingviagens.com.br","www.shoppingviagens.com.br")).toBe("live");
     expect(agencyServiceLandingMode("www.shoppingviagens.com.br","shoppingviagens.com.br")).toBe("live");
