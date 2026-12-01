@@ -9,12 +9,12 @@ Deno.test("link usa o domínio próprio da agência", () => {
 });
 
 Deno.test("sem domínio validado, usa o app principal", () => {
-  assertEquals(opportunityDeepLink("abc", null), "https://app.agentesdesonhos.com.br/crm?opportunity=abc");
+  assertEquals(opportunityDeepLink("abc", null), "https://app.agentesdesonhos.com.br/gestao-clientes/funil?opportunity=abc");
 });
 
 Deno.test("prévias técnicas nunca viram link de agência", () => {
   assertEquals(
     opportunityDeepLink("abc", "drica-presentation.preview.local"),
-    "https://app.agentesdesonhos.com.br/crm?opportunity=abc",
+    "https://app.agentesdesonhos.com.br/gestao-clientes/funil?opportunity=abc",
   );
 });

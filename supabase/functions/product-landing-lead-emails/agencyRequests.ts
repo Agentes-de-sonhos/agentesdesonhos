@@ -41,9 +41,10 @@ export function opportunityDeepLink(opportunityId: string | null, agencyHost?: s
   const host = normalizeAgencyHost(agencyHost);
   if (host) {
     const base = `https://${host}/gestao/crm/funil`;
-    return opportunityId ? `${base}?opportunity=${opportunityId}` : base;
+    return opportunityId ? `${base}?opportunity=${encodeURIComponent(opportunityId)}` : base;
   }
-  return opportunityId ? `${APP_BASE}/crm?opportunity=${opportunityId}` : `${APP_BASE}/crm`;
+  const base = `${APP_BASE}/gestao-clientes/funil`;
+  return opportunityId ? `${base}?opportunity=${encodeURIComponent(opportunityId)}` : base;
 }
 
 /** Só domínios públicos reais; prévias/testes técnicos caem no app principal. */
@@ -51,44 +52,114 @@ export function normalizeAgencyHost(raw?: string | null): string | null {
   const host = (raw || "").trim().toLowerCase().replace(/:\d+$/, "");
   if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) return null;
   if (/(\.local|\.lovable\.app|\.lovableproject\.com|localhost)$/.test(host)) return null;
-  if (host.endsWith("agentesdesonhos.com.br")) return null;
+  if (/(^|\.)agentesdesonhos\.com\.br$/.test(host)) return null;
+  if (/^(www\.)?(vitrine|seuorcamento|seuroteiro|carteiradigital)\.tur\.br$/.test(host)) return null;
   return host;
 }
 
 /**
  * Resolve, por solicitação, o domínio da agência para o link do CRM. Só vale
- * quando o hostname de origem pertence à MESMA agência dona da solicitação,
- * está ativo e tem o portal de gestão habilitado. Qualquer falha → fallback.
+ * O domínio de origem é preferido quando validado para a mesma agência.
+ * Sem origem válida, usa um domínio próprio inequívoco do mesmo titular.
+ * Somente domínios ativos com portal habilitado; erro ou ambiguidade → fallback.
  */
 // deno-lint-ignore no-explicit-any
-async function resolveAgencyHosts(supabase: any, requestIds: string[]): Promise<Map<string, string>> {
+export async function resolveAgencyHosts(supabase: any, requestIds: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   if (requestIds.length === 0) return out;
   try {
-    const { data: reqs } = await supabase
+    const { data: reqs, error: requestError } = await supabase
       .from("agency_site_requests")
       .select("id, hostname, agency_user_id")
       .in("id", requestIds);
-    const list = ((reqs ?? []) as Array<{ id: string; hostname: string | null; agency_user_id: string | null }>)
-      .map((r) => ({ ...r, host: normalizeAgencyHost(r.hostname) }))
-      .filter((r) => r.host && r.agency_user_id);
-    if (list.length === 0) return out;
-    const { data: domains } = await supabase
+    if (requestError) return out;
+    const requests = ((reqs ?? []) as Array<{ id: string; hostname: string | null; agency_user_id: string | null }>)
+      .filter((r) => r.agency_user_id);
+    const owners = [...new Set(requests.map((r) => r.agency_user_id))];
+    if (!owners.length) return out;
+    const { data: domains, error: domainError } = await supabase
       .from("agency_public_domains")
       .select("hostname, user_id, is_active, admin_portal_enabled")
-      .in("hostname", [...new Set(list.map((r) => r.host as string))]);
-    const ok = new Set(
-      ((domains ?? []) as Array<{ hostname: string; user_id: string; is_active: boolean; admin_portal_enabled: boolean }>)
-        .filter((d) => d.is_active && d.admin_portal_enabled)
-        .map((d) => `${d.hostname.toLowerCase()}|${d.user_id}`),
-    );
-    for (const r of list) {
-      if (ok.has(`${r.host}|${r.agency_user_id}`)) out.set(r.id, r.host as string);
+      .in("user_id", owners)
+      .eq("is_active", true)
+      .eq("admin_portal_enabled", true);
+    if (domainError) return out;
+    const known = new Map<string, Set<string>>();
+    for (const domain of ((domains ?? []) as Array<{ hostname: string; user_id: string; is_active: boolean; admin_portal_enabled: boolean }>)) {
+      const host = normalizeAgencyHost(domain.hostname);
+      if (!host || !domain.is_active || !domain.admin_portal_enabled) continue;
+      if (!known.has(domain.user_id)) known.set(domain.user_id, new Set());
+      known.get(domain.user_id)?.add(host);
     }
-  } catch (e) {
-    console.error(`[agency-request-emails] host-resolve-error err=${(e as Error).message}`);
+    for (const request of requests) {
+      const hosts = known.get(request.agency_user_id!);
+      if (!hosts?.size) continue;
+      const origin = normalizeAgencyHost(request.hostname);
+      const root = (host: string) => host.replace(/^www\./, "");
+      const candidates = origin && [...hosts].some((host) => root(host) === root(origin))
+        ? [...hosts].filter((host) => root(host) === root(origin))
+        : new Set([...hosts].map(root)).size === 1 ? [...hosts] : [];
+      const chosen = (origin && candidates.includes(origin) ? origin : undefined)
+        ?? candidates.find((host) => host.startsWith("www.")) ?? candidates[0];
+      if (chosen) out.set(request.id, chosen);
+    }
+  } catch {
+    console.error("[agency-request-emails] host-resolve-error");
   }
   return out;
+}
+
+// WhatsApp template variables must be single-line. Explicit fields only;
+// never forward arbitrary notes, documents or contact details from the payload.
+function safeWhatsAppValue(raw: string | null | undefined, size: number): string {
+  return (typeof raw === "string" ? raw : "").replace(/[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069]+/g, " ")
+    .replace(/(?:https?:\/\/|www\.)\S+/gi, "")
+    .replace(/\S+@\S+/g, "")
+    .replace(/\b(?:\d{7,}|\d{3}\.\d{3}\.\d{3}-\d{2}|(?:\d{2}\s+)?\d{4,5}-\d{4})\b/g, "")
+    .replace(/[*_~`]/g, "").replace(/ +/g, " ").trim().slice(0, size).trim();
+}
+
+function customerWhatsapp(raw: string | null): string {
+  const digits = (raw || "").replace(/\D/g, "");
+  const normalized = /^\s*\+/.test(raw || "") || digits.length > 11 ? digits : `55${digits}`;
+  return digits && /^[1-9]\d{9,14}$/.test(normalized)
+    ? `+${normalized} (https://wa.me/${normalized})` : "Não informado; consulte o contato no CRM";
+}
+
+export function detailedAgencyWhatsapp(row: AgencyRequestRow, host?: string): Record<string, string> {
+  const details = row.details ?? {};
+  const pick = (...keys: string[]) => keys.map((k) => safeWhatsAppValue(details[k], 75)).find(Boolean);
+  const date = (value?: string) => value?.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3/$2/$1");
+  const ends = [
+    date(pick("check_in", "data_inicio", "data_ida", "ida", "inicio", "retirada_data", "data_retirada", "data_embarque", "data", "data_prevista")),
+    date(pick("check_out", "data_fim", "data_volta", "volta", "fim", "devolucao_data", "data_devolucao", "data_desembarque")),
+  ].filter(Boolean);
+  const adults = pick("adultos");
+  const kids = pick("criancas");
+  const travelers = adults || kids ? [adults && `${adults} adulto(s)`, kids && `${kids} criança(s)`].filter(Boolean).join(", ")
+    : pick("viajantes", "passageiros", "total_viajantes", "quantidade_pessoas", "pessoas");
+  const destination = safeWhatsAppValue(row.destination, 120) || pick("destino", "destinos", "hotel", "atracao", "retirada_local");
+  const subject = pick("hotel", "navio", "roteiro", "atracao", "categoria_veiculo");
+  const delivery = pick("devolucao_cidade", "devolucao_local");
+  const origin = pick("origem");
+  const services = safeWhatsAppValue(row.service_label, 100);
+  const extraServices = pick("servicos_desejados", "servicos", "servico");
+  const summary = [
+    origin && origin !== destination && `Origem: ${origin}`,
+    destination && `Destino: ${destination}`,
+    ends.length && `Datas: ${[...new Set(ends)].join(" a ")}`,
+    travelers && `Viajantes: ${travelers}`,
+    subject && subject !== destination && `Opção: ${subject}`,
+    delivery && `Devolução: ${delivery}`,
+  ].filter(Boolean).join(" · ").slice(0, 300);
+  return {
+    "1": safeWhatsAppValue(row.agency_name, 75) || "Sua agência",
+    "2": safeWhatsAppValue(row.lead_name, 75) || "Cliente do site",
+    "3": customerWhatsapp(row.lead_phone),
+    "4": [...new Set([services, extraServices].filter(Boolean))].join(" · ").slice(0, 140) || "Solicitação do site",
+    "5": summary || "Veja os detalhes no CRM",
+    "6": opportunityDeepLink(row.opportunity_id, host),
+  };
 }
 
 function detailRows(details: Record<string, string> | null): Array<[string, string]> {
@@ -205,6 +276,7 @@ export async function drainAgencyRequestQueue(
   }
 
   const rows = (data ?? []) as AgencyRequestRow[];
+  const agencyHosts = await resolveAgencyHosts(supabase, rows.filter((row) => row.channel === "whatsapp_agency").map((row) => row.request_id));
   let sent = 0;
   let failed = 0;
 
@@ -212,10 +284,14 @@ export async function drainAgencyRequestQueue(
     // WhatsApp: envia o template aprovado (Utility) pela Twilio. Quando a
     // configuração estiver incompleta, a linha volta para pending/skipped.
     if (row.channel === "whatsapp_agency") {
+      const config = whatsappConfigFromEnv((k) => Deno.env.get(k));
+      const detailedSid = (Deno.env.get("WHATSAPP_REQUEST_DETAILS_TEMPLATE_SID") ?? "").trim();
+      const host = agencyHosts.get(row.request_id);
+      const detailed = /^HX[0-9a-f]{32}$/i.test(detailedSid);
       const outcome = await sendWhatsappTemplate(
         row.recipient,
-        templateVariables(row.agency_name, opportunityDeepLink(row.opportunity_id)),
-        whatsappConfigFromEnv((k) => Deno.env.get(k)),
+        detailed ? detailedAgencyWhatsapp(row, host) : templateVariables(row.agency_name, opportunityDeepLink(row.opportunity_id, host)),
+        detailed ? { ...config, contentSid: detailedSid } : config,
         (k) => Deno.env.get(k),
       );
       if (outcome.ok) {
