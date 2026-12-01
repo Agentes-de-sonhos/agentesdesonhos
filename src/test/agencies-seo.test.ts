@@ -15,6 +15,8 @@ const SITES: [string, string][] = [
   ["www.innovati.tur.br", "www.innovati.tur.br"],
   ["shoppingviagens.com.br", "www.shoppingviagens.com.br"],
   ["www.shoppingviagens.com.br", "www.shoppingviagens.com.br"],
+  ["immturismo.com.br", "www.immturismo.com.br"],
+  ["www.immturismo.com.br", "www.immturismo.com.br"],
 ];
 
 describe("SEO das agências no ar", () => {
@@ -35,4 +37,17 @@ describe("SEO das agências no ar", () => {
     expect(robots).not.toMatch(/^Disallow:/im);
     expect(robots.trim().split("\n")).toEqual(["User-agent: *", "Allow: /"]);
   });
+});
+
+it("IMM lista apenas as páginas principais no host canônico e usa seu próprio cartão", () => {
+  const canonical = "https://www.immturismo.com.br/";
+  const xml = readFileSync("public/sitemap-imm.xml", "utf8");
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  expect(urls).toEqual([
+    "", "ingressos-orlando", "disney", "universal", "resorts-brasil",
+    "cruzeiros/temporada-brasileira-2026-2027", "circuitos/leste-europeu-premium-2027",
+    "locacao-de-carro", "seguro-viagem",
+  ].map((path) => canonical + path));
+  expect(resolveAgencySharePreview("immturismo.com.br")?.image).toBe(`${canonical}og/share-imm.jpg`);
+  expect(readFileSync("public/og/share-imm.jpg").subarray(0, 3).toString("hex")).toBe("ffd8ff");
 });

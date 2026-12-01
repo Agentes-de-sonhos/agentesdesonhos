@@ -1,0 +1,10 @@
+# SEO inicial dos sites de agência
+
+Execute para um site oficial, depois de publicado e liberado para visitação, quando o trabalho de SEO for solicitado. O recebimento de um briefing não dispara criação de prévias, Lovable, nem publicação.
+
+1. Confirme a marca pública, o domínio canônico em HTTPS (com ou sem www), as páginas públicas e os links de navegação. Verifique as respostas do domínio alternativo e evite canônicas de outra agência ou da plataforma.
+2. Configure título, descrição, URL canônica, identidade Open Graph/Twitter e imagem oficial leve de 1200 × 630. Use os dados verificáveis da agência nos dados estruturados TravelAgency e WebSite. Verifique o HTML inicial e o HTML renderizado separadamente: o SPA compartilhado entrega metadados neutros no HTML inicial quando não há configuração de borda. Não prometa cartão de WhatsApp ou leitura por robôs sem JavaScript sem testar.
+3. Publique /sitemap-<agencia>.xml com URLs absolutas do mesmo host canônico. Liste apenas páginas públicas, úteis, com conteúdo e sem noindex. Exclua prévias, gestão, orçamentos, roteiros privados, carteiras digitais e páginas duplicadas. Não inclua páginas inventadas ou datas de atualização sem comprovação.
+4. Preserve o robots.txt neutro no projeto compartilhado. Evite declarar nele o sitemap de uma agência para todos os domínios ou substituir o /sitemap.xml da plataforma. Confira em produção o XML, o Content-Type, as canônicas e as exclusões para busca. Robots não substitui controle de acesso.
+5. Na propriedade correta do Google Search Console, envie o sitemap dedicado e use Inspeção de URL na home e nas páginas prioritárias. Se não houver acesso, entregue o endereço exato e informe que falta enviar. Depois confira o processamento e as exclusões. Envio não é confirmação de indexação nem garantia de ranqueamento.
+6. Para descoberta por IA, priorize conteúdo original bem organizado, links navegáveis e rastreamento público. Não trate llms.txt como requisito do Google nem presuma que permitir rastreamento garante menções. Separe a decisão de permitir treinamento da permissão para descoberta em buscadores.

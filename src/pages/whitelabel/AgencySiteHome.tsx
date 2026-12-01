@@ -607,7 +607,9 @@ export default function AgencySiteHome({
     () =>
       buildAgencyJsonLd(profile, {
         name,
-        siteUrl: profile.seo?.canonical ?? `https://${hostname}/`,
+        siteUrl: profile.key === "immOfficial"
+          ? (resolveAgencySharePreview(hostname)?.canonical ?? `https://${hostname}/`)
+          : (profile.seo?.canonical ?? `https://${hostname}/`),
         rating: reviewsForJsonLd.data
           ? { rating: reviewsForJsonLd.data.rating, total: reviewsForJsonLd.data.total }
           : null,

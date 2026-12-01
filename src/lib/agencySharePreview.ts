@@ -89,6 +89,13 @@ const SHOPPING: AgencySharePreview = {
   imagePath: "/og/share-shopping.jpg",
 };
 
+const IMM: AgencySharePreview = {
+  siteName: "IMM Viagens e Turismo",
+  title: "IMM Viagens e Turismo | Roteiros, Cruzeiros e Orlando",
+  description: "Agência de viagens em São Paulo. Planeje roteiros na Europa, cruzeiros, parques de Orlando e resorts no Brasil com a IMM Viagens e Turismo.",
+  imagePath: "/og/share-imm.jpg",
+};
+
 const PREVIEW_BY_HOST: Record<string, AgencySharePreview> = {
   "destinoscomaju.com.br": JU,
   "www.destinoscomaju.com.br": JU,
@@ -112,6 +119,8 @@ const PREVIEW_BY_HOST: Record<string, AgencySharePreview> = {
   "www.innovati.tur.br": INNOVATI,
   "shoppingviagens.com.br": SHOPPING,
   "www.shoppingviagens.com.br": SHOPPING,
+  "immturismo.com.br": IMM,
+  "www.immturismo.com.br": IMM,
 };
 
 /** Host canônico (o mesmo dos sitemaps): apex → www, exceto quando o www não está ativo. */
@@ -119,7 +128,7 @@ const APEX_ONLY = new Set(["paraisoviagens.com"]);
 const CANONICAL_WWW = new Set([
   "curtiviagens.com.br", "dricaviagens.com.br", "essyatur.com.br", "arenatravelgroup.com.br",
   "pristur.com.br", "destinoscomaju.com.br", "omundoemcores.com.br", "100limites.tur.br", "innovati.tur.br",
-  "shoppingviagens.com.br",
+  "shoppingviagens.com.br", "immturismo.com.br",
 ]);
 
 export function canonicalAgencyHost(hostname: string): string {
@@ -132,5 +141,7 @@ export function resolveAgencySharePreview(hostname?: string | null) {
   const host = normalizeBrandHost(hostname);
   const preview = PREVIEW_BY_HOST[host];
   if (!preview) return null;
-  return { ...preview, image: `https://${host === "curtiviagens.com.br" ? canonicalAgencyHost(host) : host}${preview.imagePath}`, canonical: `https://${canonicalAgencyHost(host)}/` };
+  const canonicalHost = canonicalAgencyHost(host);
+  const imageHost = host === "curtiviagens.com.br" || preview === IMM ? canonicalHost : host;
+  return { ...preview, image: `https://${imageHost}${preview.imagePath}`, canonical: `https://${canonicalHost}/` };
 }
