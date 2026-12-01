@@ -2,8 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { useUserRole } from "@/hooks/useUserRole";
-import { useOptionalTeamSession } from "@/contexts/TeamSessionContext";
 
 /** Aviso interno de uma solicitação recebida pelo site da agência. */
 export interface SiteRequestAlert {
@@ -49,42 +47,36 @@ export function opportunityDeepLink(opportunityId: string | null): string {
  * agency_user_id, reforçado pela RLS da tabela) e mantém uma fila de avisos sem
  * repetição: reconexão, refetch ou segunda inscrição não duplicam o pop-up.
  *
- * Administradores da plataforma acompanham as solicitações de todas as agências
- * (sem filtro de tenant) — a própria RLS da tabela já autoriza essa leitura
- * apenas para quem tem o papel admin.
+ * A agência vem do domínio cuja gestão autorizou o acesso, não do perfil
+ * pessoal do usuário. Administradores também usam o filtro da agência.
  */
-export function useAgencySiteRequestAlerts() {
+export function useAgencySiteRequestAlerts(agencyOwnerId: string) {
   const { user } = useAuth();
-  const { isAdmin, loading: roleLoading } = useUserRole();
-  const team = useOptionalTeamSession();
-  const agencyId = team?.agencyId ?? null;
-  const teamLoading = team?.loading ?? false;
   const qc = useQueryClient();
   const [queue, setQueue] = useState<SiteRequestAlert[]>([]);
   const seenRef = useRef<Set<string>>(new Set());
 
   const dismiss = useCallback(() => setQueue((q) => q.slice(1)), []);
 
-  // Titular da agência OU colaborador da equipe: o canal escuta a agência ativa.
-  const tenantId = agencyId ?? user?.id ?? null;
-
   useEffect(() => {
-    if (!user?.id || roleLoading || teamLoading || !tenantId) return;
+    if (!user?.id || !agencyOwnerId) return;
+    let active = true;
     seenRef.current = new Set();
-    const scope = isAdmin ? "all" : tenantId;
+    setQueue([]);
     const channel = supabase
-      .channel(`agency-site-requests:${scope}`)
+      .channel(`agency-site-requests:${agencyOwnerId}`)
       .on(
         "postgres_changes",
         {
           event: "INSERT",
           schema: "public",
           table: "agency_site_requests",
-          // Admin: sem filtro de tenant (RLS libera a leitura global).
-          ...(isAdmin ? {} : { filter: `agency_user_id=eq.${tenantId}` }),
+          filter: `agency_user_id=eq.${agencyOwnerId}`,
         },
         (payload) => {
-          const alert = toSiteRequestAlert(payload.new as Record<string, unknown>);
+          const row = payload.new as Record<string, unknown>;
+          if (!active || row.agency_user_id !== agencyOwnerId) return;
+          const alert = toSiteRequestAlert(row);
           if (!alert) return;
           if (seenRef.current.has(alert.id)) return;
           seenRef.current.add(alert.id);
@@ -97,9 +89,10 @@ export function useAgencySiteRequestAlerts() {
       .subscribe();
 
     return () => {
+      active = false;
       supabase.removeChannel(channel);
     };
-  }, [user?.id, isAdmin, roleLoading, teamLoading, tenantId, qc]);
+  }, [user?.id, agencyOwnerId, qc]);
 
 
   return { current: queue[0] ?? null, pending: Math.max(0, queue.length - 1), dismiss };
