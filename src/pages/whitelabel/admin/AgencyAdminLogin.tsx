@@ -1,13 +1,12 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Loader2, Lock, Mail, Plane } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { agencyDisplayName } from "@/lib/agencyDomains";
 import { resolveAgencyAdminLogin } from "@/lib/agencyAdminLogin";
 import { resolveAgencyLogoUrl, resolveAgencySiteLogoOverride } from "@/lib/agencySiteBrand";
 import {
-  AGENCY_ADMIN_HOME,
   agencyAdminMount,
   PLATFORM_APP_ORIGIN,
   brandAccent,
@@ -17,7 +16,7 @@ import {
   useAgencyAdminHead,
   AGENCY_ADMIN_FROM_KEY,
 } from "@/lib/agencyAdmin";
-import { agencyContextHref } from "@/lib/agencyContextLink";
+import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 import {
   AgencyAdminLoading,
   AgencyAdminUnavailable,
@@ -167,37 +166,53 @@ export default function AgencyAdminLogin({
 
 
   return (
-    <div className="min-h-screen bg-muted/40 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-          {/* Marca da agência */}
-          <div className="flex flex-col items-center text-center gap-3 mb-6">
-            {loginLogoUrl ? (
-              <img
-                src={loginLogoUrl}
-                alt={agencyName}
-                className={
-                  shoppingLoginLogo
-                    ? "h-auto w-[216px] max-w-full object-contain sm:w-[244px]"
-                    : hostname.replace(/^www\./, "").includes("essyatur")
-                      ? "h-28 max-w-[360px] object-contain"
-                      : "h-14 max-w-[180px] object-contain"
-                }
-              />
-            ) : (
-              <div
-                className="h-12 w-12 rounded-xl flex items-center justify-center text-lg font-bold"
-                style={{ backgroundColor: brand.accent, color: brand.onAccent }}
-              >
-                {agencyName.charAt(0).toUpperCase()}
-              </div>
-            )}
-            <div>
-              <h1 className="text-lg font-semibold text-foreground leading-tight">{agencyName}</h1>
-              <p className="text-xs text-muted-foreground mt-0.5">Painel de gestão</p>
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-3 sm:p-6">
+      <div className="grid w-full max-w-[1040px] overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section
+          aria-labelledby="agency-admin-welcome"
+          className="relative isolate flex min-w-0 flex-col items-center gap-4 overflow-hidden px-5 py-6 text-center md:items-start md:justify-center md:gap-6 md:px-9 md:py-16 md:text-left lg:px-14"
+          style={{ backgroundColor: brand.tint }}
+        >
+          {loginLogoUrl ? (
+            <img
+              src={loginLogoUrl}
+              alt={agencyName}
+              className={
+                shoppingLoginLogo
+                  ? "h-auto w-[216px] max-w-full object-contain md:w-[244px]"
+                  : hostname.replace(/^www\./, "").includes("essyatur")
+                    ? "h-16 w-auto max-w-full object-contain md:h-28 md:max-w-[min(100%,360px)]"
+                    : "h-14 w-auto max-w-[min(100%,170px)] object-contain md:h-20 md:max-w-[min(100%,250px)]"
+              }
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="flex h-12 w-12 items-center justify-center rounded-xl text-lg font-bold"
+              style={{ backgroundColor: brand.accent, color: brand.onAccent }}
+            >
+              {agencyName.charAt(0).toUpperCase()}
             </div>
+          )}
+          <h1 id="agency-admin-welcome" className="max-w-xl break-words text-xl font-bold leading-tight tracking-tight text-foreground md:text-3xl lg:text-4xl">
+            Bem-vindo à gestão da {agencyName}
+          </h1>
+          <p className="hidden max-w-sm text-base leading-relaxed text-muted-foreground md:block">
+            Acompanhe as solicitações do site e organize seus atendimentos em um só lugar.
+          </p>
+          <div aria-hidden="true" className="pointer-events-none relative mt-1 hidden h-14 w-64 max-w-full md:block" style={{ color: brand.accent }}>
+            <svg viewBox="0 0 256 56" className="absolute inset-0 h-full w-full" fill="none">
+              <circle cx="5" cy="43" r="4" fill="currentColor" />
+              <path d="M13 42C45 15 77 15 112 32S189 59 235 13" stroke="currentColor" strokeOpacity=".55" strokeWidth="1.6" strokeDasharray="3 5" strokeLinecap="round" />
+            </svg>
+            <Plane className="absolute right-1 top-0 h-5 w-5 opacity-80" strokeWidth={1.5} />
           </div>
+        </section>
 
+        <section aria-labelledby="agency-admin-form-heading" className="flex min-w-0 flex-col justify-center border-t border-border px-6 py-6 sm:px-8 md:border-l md:border-t-0 md:px-8 md:py-12 lg:px-10">
+          <h2 id="agency-admin-form-heading" className="mb-5 text-2xl font-bold tracking-tight text-foreground">
+            Acesse sua conta
+          </h2>
           {mode === "login" ? (
             <form onSubmit={handleSignIn} className="space-y-4">
               <div className="space-y-1.5">
@@ -319,9 +334,16 @@ export default function AgencyAdminLogin({
               </button>
             </form>
           )}
-        </div>
+          <a
+            href={agencySiteHref("/")}
+            className="mx-auto mt-5 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+            Voltar ao site
+          </a>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
 
