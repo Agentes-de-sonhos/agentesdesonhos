@@ -1,3 +1,5 @@
+import { MemoryRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import TravelInsurancePage from "@/pages/whitelabel/TravelInsurancePage";
@@ -10,7 +12,7 @@ vi.mock("@/hooks/useAgencySiteRequest", () => ({ useAgencySiteRequest: useReques
 afterEach(cleanup);
 
 it("mantém os campos ao voltar e não aciona o CRM na prévia", () => {
-  render(<TravelInsurancePage hostname="example.test" preview/>);
+  render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname="example.test" preview/></MemoryRouter></HelmetProvider>);
   const field = (name: RegExp | string, value: string) => fireEvent.change(screen.getByLabelText(name), { target: { value } });
   const button = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
   field("Países do roteiro", "França");
