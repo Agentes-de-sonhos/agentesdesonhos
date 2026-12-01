@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { readLoaderBrand, writeLoaderBrand } from "@/lib/publicLoaderBrandCache";
+import "./publicAgencyStartup.css";
 
 export type PublicDocument = "orcamento" | "roteiro" | "carteira";
 
@@ -77,9 +78,13 @@ export function AgencyStartupBoundary({ children, initialLogo, cacheKey, enabled
     <Context.Provider value={controller}>
       {enabled && (!done || (!!logo && !minPaintElapsed)) && (
         <div data-agency-public-startup role="status" aria-label="Carregando"
-             className="fixed inset-0 z-[110] flex items-center justify-center bg-white">
-          {logo && !imageFailed && <img src={logo} alt="" width={220} height={80} onError={() => setImageFailed(true)}
-            className="h-20 w-auto max-w-[min(220px,80vw)] object-contain animate-brand-breathe motion-reduce:animate-none" />}
+             className="fixed inset-0 z-[110] bg-white">
+          {logo && !imageFailed && (
+            <div className="agency-startup-logo-anchor">
+              <img src={logo} alt="" width={220} height={80} decoding="async" onError={() => setImageFailed(true)}
+                className="block h-full w-full object-contain animate-brand-breathe motion-reduce:animate-none" />
+            </div>
+          )}
         </div>
       )}
       {children}

@@ -2922,15 +2922,8 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
     background-position: 65% center !important;
   }
 }
-/* On the colored card the white edge separates the CTA while hovered as well. */
-.wl-shopping-official main #novidades .wl-shopping-newsletter .wl-newsletter-cta:is(:hover, :focus-visible) {
-  border-color: #fff !important;
-}
-/* One outlined action treatment for Orlando, the resorts and the newsletter. */
-.wl-shopping-official main :is(
-  #ingressos-orlando article .wl-orlando-home-cta,
-  #novidades .wl-newsletter-cta
-) {
+/* The smaller Orlando park-card actions keep the outlined style. */
+.wl-shopping-official main #ingressos-orlando article .wl-orlando-home-cta {
   background-color: #fff !important;
   border: 1px solid var(--shopping-brand-red) !important;
   color: var(--shopping-brand-red) !important;
@@ -2943,14 +2936,11 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   min-height: 3rem;
   border-radius: .75rem;
 }
-.wl-shopping-official main :is(
-  #ingressos-orlando article .wl-orlando-home-cta,
-  #novidades .wl-newsletter-cta
-):is(:hover, :focus-visible) {
+.wl-shopping-official main #ingressos-orlando article .wl-orlando-home-cta:is(:hover, :focus-visible) {
   background-color: var(--shopping-brand-red) !important;
   color: #fff !important;
 }
-/* The main ticket and resort actions are solid; card and newsletter actions are outlined. */
+/* The main ticket and resort actions stay solid. */
 .wl-shopping-official main :is(#ingressos-orlando .wl-orlando-home-cta:not(article *), #resorts .wl-resorts-btn) {
   background-color: var(--shopping-brand-red) !important;
   border: 1px solid var(--shopping-brand-red) !important;
@@ -2964,7 +2954,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 .wl-shopping-official main #novidades .wl-shopping-newsletter .wl-newsletter-cta {
   background-color: var(--shopping-brand-red) !important;
-  border: 1px solid hsl(var(--primary-foreground)) !important;
+  border: 0 !important;
   color: hsl(var(--primary-foreground)) !important;
 }
 .wl-shopping-official main #novidades .wl-shopping-newsletter .wl-newsletter-cta:is(:hover, :focus-visible) {

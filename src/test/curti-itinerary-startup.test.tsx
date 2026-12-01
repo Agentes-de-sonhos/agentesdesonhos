@@ -131,3 +131,30 @@ it("pulses on the home entry but never on an agency's internal URL", () => {
   renderGate("/blog/destinos");
   expect(screen.queryByRole("status")).toBeNull();
 });
+
+it.each(["www.shoppingviagens.com.br", "www.immturismo.com.br"])(
+  "keeps the same centered logo while the homepage loads on %s",
+  async (hostname) => {
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: { hostname, pathname: "/", search: "", hash: "", protocol: "https:" },
+    });
+    const agency = deferred<{ hostname: string; agency_slug: string; user_id: string }>();
+    mocks.domain.mockReturnValueOnce(agency.promise);
+    mocks.state.content = null;
+    mocks.code.mockReturnValueOnce({ data: { error: "Roteiro não encontrado" }, error: null });
+    const client = new QueryClient();
+    const tree = render(<QueryClientProvider client={client}><AgencyDomainGate><p>Sem agência</p></AgencyDomainGate></QueryClientProvider>);
+    const loader = tree.container.querySelector("[data-agency-public-startup]");
+    const mark = loader?.querySelector(".agency-startup-logo-anchor img");
+    expect(mark).toBeInTheDocument();
+    expect(mark).toHaveClass("animate-brand-breathe", "motion-reduce:animate-none");
+    await act(async () => agency.resolve({ hostname, agency_slug: "fixture", user_id: "owner" }));
+    await tree.findByText("Roteiro não encontrado");
+    expect(tree.container.querySelectorAll("[data-agency-public-startup]")).toHaveLength(1);
+    expect(loader?.querySelector(".agency-startup-logo-anchor img")).toBe(mark);
+    await waitFor(() => expect(tree.container.querySelector("[data-agency-public-startup]")).toBeNull());
+    expect(tree.container.querySelector(".animate-brand-breathe, .animate-spin")).toBeNull();
+    tree.unmount();
+  },
+);

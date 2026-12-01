@@ -1,0 +1,14 @@
+/* The page below can grow before the logo disappears. Do not let a new
+   scrollbar recenter the splash mid-pulse. Release naturally on unmount. */
+html:has([data-agency-public-startup]) {
+  overflow: hidden;
+}
+
+.agency-startup-logo-anchor {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  width: min(220px, 80vw);
+  height: 80px;
+  translate: -50% -50%;
+}
