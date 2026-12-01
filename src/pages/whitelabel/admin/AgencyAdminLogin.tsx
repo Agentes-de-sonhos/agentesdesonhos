@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { agencyDisplayName } from "@/lib/agencyDomains";
 import { resolveAgencyAdminLogin } from "@/lib/agencyAdminLogin";
-import { resolveAgencyLogoUrl } from "@/lib/agencySiteBrand";
+import { resolveAgencyLogoUrl, resolveAgencySiteLogoOverride } from "@/lib/agencySiteBrand";
 import {
   AGENCY_ADMIN_HOME,
   agencyAdminMount,
@@ -72,6 +72,8 @@ export default function AgencyAdminLogin({
   const agencyName = agencyDisplayName(info);
   const logoUrl = info ? resolveAgencyLogoUrl(info) : null;
   useAgencyAdminHead(`${agencyName} | Gestão`, logoUrl);
+  const shoppingLoginLogo = resolveAgencySiteLogoOverride(hostname);
+  const loginLogoUrl = shoppingLoginLogo ?? logoUrl;
 
   const [mode, setMode] = useState<"login" | "forgot">("login");
   const [email, setEmail] = useState("");
@@ -170,14 +172,16 @@ export default function AgencyAdminLogin({
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
           {/* Marca da agência */}
           <div className="flex flex-col items-center text-center gap-3 mb-6">
-            {logoUrl ? (
+            {loginLogoUrl ? (
               <img
-                src={logoUrl}
+                src={loginLogoUrl}
                 alt={agencyName}
                 className={
-                  hostname.replace(/^www\./, "").includes("essyatur")
-                    ? "h-28 max-w-[360px] object-contain"
-                    : "h-14 max-w-[180px] object-contain"
+                  shoppingLoginLogo
+                    ? "h-auto w-[216px] max-w-full object-contain sm:w-[244px]"
+                    : hostname.replace(/^www\./, "").includes("essyatur")
+                      ? "h-28 max-w-[360px] object-contain"
+                      : "h-14 max-w-[180px] object-contain"
                 }
               />
             ) : (
