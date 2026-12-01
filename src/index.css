@@ -2194,7 +2194,20 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-imm button[data-region][data-active] { background-color: #E27818 !important; color: #FFFFFF !important; border-color: #E27818 !important; }
 .wl-editorial.wl-mundo.wl-imm svg g[data-map-region] circle { fill: var(--brand-primary) !important; stroke: hsl(var(--primary-foreground)) !important; }
 .wl-editorial.wl-mundo.wl-imm svg g[data-map-region] text { fill: hsl(var(--primary-foreground)) !important; }
-.wl-editorial.wl-mundo.wl-imm #rodape .wl-footer-copyright { --wl-copyright-ink: 0 0% 0%; }
+/* IMM only: compact copyright strip and solid orange social links. */
+.wl-editorial.wl-mundo.wl-imm #rodape .wl-footer-copyright {
+  --wl-copyright-ink: 0 0% 0%;
+  padding-block: .5rem;
+}
+.wl-editorial.wl-mundo.wl-imm section[aria-label="Acompanhe a IMM"] a {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--brand-on-primary);
+}
+.wl-editorial.wl-mundo.wl-imm section[aria-label="Acompanhe a IMM"] a:is(:hover, :focus-visible) {
+  background-color: #C9660F;
+  border-color: #C9660F;
+}
 .wl-editorial.wl-mundo.wl-imm #rodape .wl-footer-copyright,
 .wl-editorial.wl-mundo.wl-imm #rodape .wl-footer-copyright * { color: hsl(var(--wl-copyright-ink)) !important; }
 

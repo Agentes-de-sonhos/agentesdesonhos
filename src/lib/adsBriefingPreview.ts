@@ -2707,6 +2707,29 @@ const immBaseline = buildGoldStandardProfile("immOfficial", {
 const immReviewProfile = buildMundoReviewProfile("immOfficial", immBaseline, "IM&M Viagens e Turismo", "Ivete Meneghello Milazzotto");
 export const IMM_OFFICIAL_PROFILE: AgencySiteProfile = {
   ...immReviewProfile,
+  hideHeaderBlog: true,
+  nav: [
+    { label: "Início", to: "/" },
+    { label: "Destaques", to: "/#destinos" },
+    { label: "Especialidades", to: "/#ingressos-orlando", children: [
+      { label: "Orlando", to: "/#ingressos-orlando", children: [
+        { label: "Disney", to: "/disney" },
+        { label: "Universal", to: "/universal" },
+        { label: "Parques e Ingressos", to: "/#ingressos-orlando" },
+      ] },
+      { label: "Resorts no Brasil", to: "/resorts-brasil" },
+      { label: "Cruzeiros 26/27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
+      { label: "Leste Europeu", to: "/circuitos/leste-europeu-premium-2027" },
+    ] },
+    { label: "Sobre", to: "/#sobre", children: immReviewProfile.nav?.find((item) => item.to === "/#sobre")?.children },
+  ],
+  footer: {
+    ...immReviewProfile.footer,
+    legalName: "I.M.M. Viagens e Turismo Ltda.",
+    cnpj: "01.672.628/0001-04",
+    phoneHidden: true,
+    whatsappLabel: "Falar no WhatsApp",
+  },
   about: {
     ...immReviewProfile.about,
     mural: undefined,
