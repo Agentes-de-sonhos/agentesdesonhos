@@ -1,0 +1,37 @@
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import TravelInsurancePage from "@/pages/whitelabel/TravelInsurancePage";
+
+const { submit, useRequest } = vi.hoisted(() => {
+  const submit = vi.fn();
+  return { submit, useRequest: vi.fn(() => ({ state: "idle", error: null, submit })) };
+});
+vi.mock("@/hooks/useAgencySiteRequest", () => ({ useAgencySiteRequest: useRequest }));
+afterEach(cleanup);
+
+it("mantém os campos ao voltar e não aciona o CRM na prévia", () => {
+  render(<TravelInsurancePage hostname="example.test" preview/>);
+  const field = (name: RegExp | string, value: string) => fireEvent.change(screen.getByLabelText(name), { target: { value } });
+  const button = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+  field("Países do roteiro", "França");
+  field("Data de saída", "2099-03-01");
+  field("Data de retorno", "2099-03-05");
+  button("Continuar");
+  expect(screen.queryByLabelText("Países do roteiro")).not.toBeInTheDocument();
+  field(/idades dos viajantes/i, "34, 10");
+  field("Motivo da viagem", "Esportes");
+  expect(screen.getByLabelText("Atividade ou modalidade")).toBeInTheDocument();
+  field("Atividade ou modalidade", "Esqui");
+  button("Voltar");
+  expect(screen.getByLabelText("Países do roteiro")).toHaveValue("França");
+  button("Continuar");
+  expect(screen.getByLabelText("Atividade ou modalidade")).toHaveValue("Esqui");
+  button("Continuar");
+  field("Nome", "Pessoa Teste");
+  field("WhatsApp com DDD", "(11) 90000-0000");
+  fireEvent.click(screen.getByRole("checkbox"));
+  button("Simular envio");
+  expect(screen.getByRole("heading", { name:"Simulação concluída" })).toBeInTheDocument();
+  expect(useRequest).not.toHaveBeenCalled();
+  expect(submit).not.toHaveBeenCalled();
+});
