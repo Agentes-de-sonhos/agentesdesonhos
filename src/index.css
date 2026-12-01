@@ -2777,12 +2777,20 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --brand-secondary-hsl: 357 58% 88% !important;
   --brand-tertiary: var(--shopping-brand-tint) !important;
   --brand-tertiary-hsl: 0 75% 98% !important;
+  /* Light hover/focus surfaces, including controls rendered in portals. */
+  --accent-foreground: 0 0% 0% !important;
+  --brand-on-tertiary: #000 !important;
+  --brand-on-tertiary-hsl: 0 0% 0% !important;
   --brand-on-primary: #fff !important;
   --primary: var(--shopping-brand-red-hsl) !important;
   --primary-foreground: 0 0% 100%;
   --ring: var(--shopping-brand-red-hsl) !important;
   --wl-accent-red: var(--shopping-brand-red-hsl) !important;
   --wl-red: var(--shopping-brand-red-hsl);
+}
+/* Keep the dark-on-light rule separate from the solid red period endpoints. */
+.wl-shopping-official .rdp button[aria-selected="true"]:not(.day-range-middle, .day-outside):is(:hover, :focus-visible) {
+  color: var(--brand-on-primary);
 }
 /* Preserve the blue cruise band and its established neutral/white accents. */
 .wl-shopping-official #autoridade {
