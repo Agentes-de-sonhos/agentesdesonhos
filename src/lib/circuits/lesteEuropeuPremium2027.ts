@@ -32,6 +32,7 @@ export const LESTE_EUROPEU_PREMIUM_2027: CircuitTour = {
     { icon: "bus", title: "Transporte em ônibus", text: "Ônibus moderno com banheiro, Wi-Fi e espaço entre os assentos, conforme as informações da operadora." },
     { icon: "guide", title: "Guia acompanhante em espanhol", text: "Acompanhamento em espanhol nas saídas regulares. O PDF indica guia brasileiro nas saídas de 20/05, 10/06, 02/09 e 30/09/2027; confirme a disponibilidade." },
   ],
+  inclusionsNote: "Não inclui passagem aérea.",
   highlights: ["Jantar austríaco de boas-vindas no Marchfelderhof", "Interior da Catedral de Santo Estêvão em Viena", "Buda, Igreja de Matias e Bastião dos Pescadores", "Castelo de Praga, Catedral de São Vito e Rua do Ouro", "Paradas em Bratislava e Dresden", "Passeio de barco pelo rio Spree em Berlim"],
   hotels: [
     { city: "Viena", options: ["Austria Trend Hotel Savoyen 4★ superior"] },

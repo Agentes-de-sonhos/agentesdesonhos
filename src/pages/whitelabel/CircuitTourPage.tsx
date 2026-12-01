@@ -144,6 +144,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
               </div>
             ); })}
           </div>
+          {c.inclusionsNote && <p className="mt-4 text-sm font-semibold text-foreground">{c.inclusionsNote}</p>}
         </div>
       </section>
 

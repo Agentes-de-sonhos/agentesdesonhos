@@ -41,6 +41,8 @@ export interface CircuitTour {
   singleSupplement?: number;
   priceNote: string;
   inclusions: { icon: CircuitInclusionIcon; title: string; text: string }[];
+  /** Observação exibida separadamente, abaixo dos serviços incluídos. */
+  inclusionsNote?: string;
   highlights: string[];
   hotels: { city: string; overnightCity?: string; options: string[] }[];
   hotelsNote?: string;

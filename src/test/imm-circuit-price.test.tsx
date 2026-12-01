@@ -36,6 +36,12 @@ describe("IMM estimates and Brazilian departure legend", () => {
     expect(panel.textContent).toMatch(/€\s*2\.590,00/);
     expect(panel.textContent).not.toContain("Total em reais");
   });
+  it("shows the airfare exclusion below the included service cards", () => {
+    renderCircuit();
+    const section = screen.getByRole("heading", { name: "Serviços incluídos" }).closest("section")!;
+    expect(within(section).getAllByRole("heading", { level: 3 })).toHaveLength(6);
+    expect(within(section).getByText("Não inclui passagem aérea.")).toBe(section.firstElementChild?.lastElementChild);
+  });
   it("uses the same top-right flag in the legend and guide departure", () => {
     renderCircuit();
     const legend = screen.getByText("Datas destacadas").closest("p")!;
