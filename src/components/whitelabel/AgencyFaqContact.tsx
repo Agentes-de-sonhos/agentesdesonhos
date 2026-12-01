@@ -5,23 +5,25 @@ import { Textarea } from "@/components/ui/textarea";
 
 import type { FaqDestination } from "@/lib/agencyFaqContact";
 
-export function AgencyFaqContact({ destination, agencyName, buttonClassName = "", preview = false, compact = false }: {
+export function AgencyFaqContact({ destination, agencyName, buttonClassName = "", preview = false, compact = false, topic }: {
   destination?: FaqDestination;
   agencyName: string;
   buttonClassName?: string;
   preview?: boolean;
   compact?: boolean;
+  topic?: string;
 }) {
   const id = useId();
   const [question, setQuestion] = useState("");
   const message = question.trim();
+  const body = topic ? `Olá! Tenho uma dúvida sobre ${topic}:\n\n${message}` : message;
   const whatsapp = destination?.kind !== "email";
   const channel = whatsapp ? "WhatsApp" : "e-mail";
   const Icon = whatsapp ? MessageCircle : Mail;
   const actionClass = `min-h-10 shrink-0 px-2.5 text-xs sm:px-3 sm:text-sm ${buttonClassName}`;
   const href = !destination || preview ? undefined : whatsapp
-    ? `https://wa.me/${destination.address}?text=${encodeURIComponent(message)}`
-    : `mailto:${destination.address}?subject=${encodeURIComponent("Dúvida pelo site")}&body=${encodeURIComponent(message)}`;
+    ? `https://wa.me/${destination.address}?text=${encodeURIComponent(body)}`
+    : `mailto:${destination.address}?subject=${encodeURIComponent(topic ? `Dúvida sobre ${topic}` : "Dúvida pelo site")}&body=${encodeURIComponent(body)}`;
   const buttonLabel = compact ? "Enviar" : `Enviar pelo ${channel}`;
   const icon = <Icon className="h-4 w-4" aria-hidden="true" />;
   const action = message && href

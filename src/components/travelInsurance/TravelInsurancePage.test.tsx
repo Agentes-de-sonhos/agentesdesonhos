@@ -38,3 +38,12 @@ it("mantém os campos ao voltar e não aciona o CRM na prévia", () => {
   expect(useRequest).not.toHaveBeenCalled();
   expect(submit).not.toHaveBeenCalled();
 });
+
+it("exibe apenas a GTA na Shopping, sem o aviso genérico ou degradê azul", () => {
+  const { container } = render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname="www.shoppingviagens.com.br" preview/></MemoryRouter></HelmetProvider>);
+  expect(screen.getByRole("heading", { name: "Seguro Viagem GTA" })).toBeVisible();
+  expect(screen.getByRole("img", { name: /GTA.*Global Travel Assistance/ })).toHaveAttribute("src", expect.stringContaining("curti-gta-logo.png"));
+  expect(screen.queryByRole("img", { name: /Allianz|Affinity/ })).not.toBeInTheDocument();
+  expect(screen.queryByText(/As marcas não indicam parceria/)).not.toBeInTheDocument();
+  expect(container.querySelector(".wl-alt-gradient")).toBeNull();
+});

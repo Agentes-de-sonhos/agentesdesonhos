@@ -29,6 +29,7 @@ vi.mock("@/lib/agencySitePassword", async (orig) => {
 // o teste usa um tenant sintético injetado em PASSWORD_PROTECTED_TENANTS.
 const FAE_LIKE = "00000000-0000-0000-0000-000000000001";
 const OWNERS = [FAE_LIKE, "45af6989-38fd-4446-9a58-f87cc9acea63"];
+const IMM_OWNER = "2119703a-e00e-4b85-a6b0-e912479eb99a";
 const SHOPPING_OWNER = "dd79ad45-c06b-4196-9ef6-53da902f1996";
 const INNOVATI_OWNER = "f6a304ca-5f0f-4d3d-8c1b-0cf7e5f9ab77";
 // 100 Limites, Paraíso Viagens e O Mundo em Cores estão livres de senha.
@@ -93,6 +94,14 @@ describe("configuração declarativa", () => {
 });
 
 describe("gate", () => {
+  it.each(["/", "/ofertas", "/ingressos-orlando"])("abre %s da IMM sem a senha de visitação", async (path) => {
+    expect(isTenantPasswordProtected(IMM_OWNER)).toBe(false);
+    await renderGate(IMM_OWNER, path);
+    expect(screen.getByTestId("site")).toBeInTheDocument();
+    expect(unlockMock).not.toHaveBeenCalled();
+    expect(verifyMock).not.toHaveBeenCalled();
+  });
+
   it.each(["/", "/ofertas", "/ingressos-orlando"])("abre %s da Shopping sem senha ou token", async (path) => {
     expect(isTenantPasswordProtected(SHOPPING_OWNER)).toBe(false);
     await renderGate(SHOPPING_OWNER, path);

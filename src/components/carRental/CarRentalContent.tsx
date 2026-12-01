@@ -18,12 +18,12 @@ const benefits = [
   { Icon: Headphones, title: "Uma pessoa para falar com você", text: "Antes de reservar, você sabe o que esperar. Se surgirem dúvidas ou mudanças no roteiro, fala com quem conhece sua solicitação." },
 ];
 
-const questions = [
+export const carRentalQuestions = [
   ["O que recebo depois de pedir a cotação?", "A agência avalia o seu roteiro e retorna com as opções disponíveis e as condições de cada proposta. O pedido não é uma reserva e não gera cobrança."],
   ["Posso retirar o carro em uma cidade e devolver em outra?", "Pode ser possível, conforme a locadora e o trajeto. A agência verifica a disponibilidade e indica na proposta se há taxa de devolução em outra localidade."],
   ["A proposta pode incluir cadeirinha ou outro condutor?", "Sim. Informe esses itens na solicitação para a agência verificar disponibilidade, condições e valores com a locadora."],
   ["A agência também cota para viagens no exterior?", "Sim, conforme disponibilidade no destino. Se a viagem passar por mais de um país, informe o roteiro para avaliarmos as condições da locação."],
-];
+] as const;
 
 function BrandShelf({ title, brands }: { title: string; brands: string[][] }) {
   return <div className="cr-shelf"><h3>{title}</h3><ul aria-label={title}>{brands.map(([name, file]) =>
@@ -35,7 +35,7 @@ function Field({ label, children, wide = false }: { label: string; children: Rea
   return <label className={wide ? "cr-field cr-wide" : "cr-field"}><span>{label}</span>{children}</label>;
 }
 
-type Props = { preview: boolean; submit?: (payload: ReturnType<typeof rentalRequest>) => Promise<unknown>; error?: string | null; privacyUrl?: string };
+type Props = { preview: boolean; submit?: (payload: ReturnType<typeof rentalRequest>) => Promise<unknown>; error?: string | null; privacyUrl?: string; hideFaq?: boolean };
 const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 
 function RentalForm({ preview, submit, error, privacyUrl = "/politicasdeprivacidade" }: Props) {
@@ -124,6 +124,6 @@ export default function CarRentalContent(props: Props) {
     </section>
     <section className="cr-brands" aria-labelledby="cr-brands"><div className="cr-bound cr-section"><div className="cr-heading"><p className="cr-kicker">Locadoras de referência</p><h2 id="cr-brands">Opções no Brasil e no exterior</h2><p>A agência verifica quais locadoras atendem ao seu roteiro. As marcas abaixo são exemplos; disponibilidade e contratação dependem da cotação.</p></div><BrandShelf title="No Brasil" brands={brandsBrasil}/><BrandShelf title="No exterior" brands={brandsExterior}/></div></section>
     <section className="cr-bound cr-section cr-quote" id="cotar-carro" aria-labelledby="cr-quote"><div className="cr-heading"><p className="cr-kicker">Sua cotação, em três etapas</p><h2 id="cr-quote">Conte como será sua viagem</h2><p>Com o trajeto e o perfil de quem viaja, a agência pode buscar opções que façam sentido para você.</p><p className="cr-note"><CalendarDays aria-hidden="true"/> A solicitação não gera cobrança nem confirma a reserva.</p>{props.preview && <p><strong>Use dados fictícios</strong> para testar o formulário.</p>}</div><RentalForm {...props}/></section>
-    <section className="cr-faq" aria-labelledby="cr-faq"><div className="cr-bound cr-section"><div className="cr-heading"><p className="cr-kicker">Perguntas frequentes</p><h2 id="cr-faq">Antes de pedir a cotação</h2></div>{questions.map(([q,a])=><details key={q}><summary><CircleHelp aria-hidden="true"/>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
+    {!props.hideFaq && <section className="cr-faq" aria-labelledby="cr-faq"><div className="cr-bound cr-section"><div className="cr-heading"><p className="cr-kicker">Perguntas frequentes</p><h2 id="cr-faq">Antes de pedir a cotação</h2></div>{carRentalQuestions.map(([q,a])=><details key={q}><summary><CircleHelp aria-hidden="true"/>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>}
   </div>;
 }

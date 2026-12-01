@@ -317,8 +317,8 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             }
           >
             {!construction && <Route path="/" element={<AgencySiteHome info={info} onStartupReady={onStartupReady} />} />}
-            {serviceMode && <Route path={CAR_RENTAL_PATH} element={<ServiceLandingTheme info={info}><CarRentalPage hostname={info.hostname} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
-            {serviceMode && <Route path={TRAVEL_INSURANCE_PATH} element={<ServiceLandingTheme info={info}><TravelInsurancePage hostname={info.hostname} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
+            {serviceMode && <Route path={CAR_RENTAL_PATH} element={<ServiceLandingTheme info={info}><CarRentalPage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
+            {serviceMode && <Route path={TRAVEL_INSURANCE_PATH} element={<ServiceLandingTheme info={info}><TravelInsurancePage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             <Route path="/area-do-cliente" element={<AgencyClientArea info={info} />} />
             {/* Detalhe da viagem: mesma tela autenticada, resolvida pelo path. */}
             <Route path="/area-do-cliente/viagens/:id" element={<AgencyClientArea info={info} />} />

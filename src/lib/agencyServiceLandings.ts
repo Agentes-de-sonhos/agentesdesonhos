@@ -6,6 +6,10 @@ const enabledServiceLandingHosts = new Set(["shoppingviagens.com.br"]);
 
 const normalizedHost = (value: string) => value.trim().toLowerCase().replace(/\.$/, "").replace(/^www\./, "");
 
+export function isShoppingServiceLanding(host: string) {
+  return normalizedHost(host) === "shoppingviagens.com.br";
+}
+
 export function agencyServiceLandingMode(agencyHost: string, browserHost: string) {
   const host = normalizedHost(browserHost);
   if (/^id-preview--[a-f0-9-]+\.lovable\.app$/.test(host) || host === "localhost" || host === "127.0.0.1") return "preview";
