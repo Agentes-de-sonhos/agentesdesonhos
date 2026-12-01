@@ -20,13 +20,16 @@ describe('Brazilian cruise pages', () => {
   it.each([
     ['immturismo.com.br', true],
     ['www.immturismo.com.br', true],
+    ['shoppingviagens.com.br', true],
+    ['www.shoppingviagens.com.br', true],
+    ['www.innovati.tur.br', false],
     ['www.curtiviagens.com.br', false],
     ['review.preview.local', false],
     ['preview.immturismo.com.br', false],
-  ])('limits the cruise contrast palette to the official IMM hosts (%s)', (hostname, useImmTheme) => {
+  ])('restores the original ship palette only on affected official domains (%s)', (hostname, useOriginalTheme) => {
     const ship = ships.find(s => s.shipSlug === 'msc-musica')!;
     render(<CruiseShipPage ship={ship} hostname={hostname} />);
-    expect(screen.getByTestId('cruise-ship-page').classList.contains('csp-imm')).toBe(useImmTheme);
+    expect(screen.getByTestId('cruise-ship-page').classList.contains('csp-original-palette')).toBe(useOriginalTheme);
     expect(screen.getByRole('link', { name: 'Roteiros' })).toHaveAttribute('href', '#csp-roteiros');
     expect(screen.getByLabelText('Duração')).toBeEnabled();
     expect(screen.getByTestId('route-details')).toBeInTheDocument();

@@ -378,25 +378,15 @@
 @media(min-width:1000px){.csp.csp.csp #csp-sobre .section-head{display:block}.csp.csp.csp #csp-sobre .section-head>p{max-width:none;white-space:nowrap;margin-top:16px}}
 .csp.csp.csp #csp-roteiros{padding-bottom:36px}
 
-
-/* IMM ship details only: orange is an accent, not the surface or body ink. */
-.csp.csp-imm {
-  --navy: #18181b;
-  --teal: #a34708;
-  --cream: #f7f7f8;
+/* Restore the original ship-detail roles for the affected brands. The page
+   shell and other agencies keep their existing themes. */
+.csp.csp-original-palette {
+  --navy: #111827;
+  --teal: #111827;
+  --cream: #f7f5fc;
   --on-primary: #fff;
   --on-secondary: #fff;
-  --muted: #52525b;
-  --line: #dadade;
 }
-.csp.csp.csp.csp-imm .anchors { background: var(--navy); }
-.csp.csp.csp.csp-imm .anchors a.nav-quote { background: var(--teal); color: #fff; }
-.csp.csp.csp.csp-imm .anchors a.nav-quote:hover { background: #873b06; }
-.csp.csp.csp.csp-imm .anchors a:not(.nav-quote):focus-visible { outline-color: #ffd9b7; }
-.csp.csp.csp.csp-imm .route-tabs button.active {
-  background: #fff4e9;
-  color: var(--navy);
-  border-color: var(--teal);
+.csp.csp.csp.csp-original-palette .anchors a:not(.nav-quote):focus-visible {
+  outline-color: #fff;
 }
-.csp.csp.csp.csp-imm .route-tabs button.active small { color: var(--muted); opacity: 1; }
-.csp.csp.csp.csp-imm .route-details { background: var(--cream); color: var(--navy); }
