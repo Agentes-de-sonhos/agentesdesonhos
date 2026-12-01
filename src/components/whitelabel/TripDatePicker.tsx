@@ -149,18 +149,7 @@ export function TripDatePicker({
                 disabled={disabledDates}
                 defaultMonth={startDate ?? defaultMonth}
                 selected={{ from: startDate, to: endDate } as DateRange}
-                onSelect={(range) => {
-                  const next = (range ?? {}) as DateRange;
-                  // Clicar de novo no mesmo dia da ida conclui o período em um
-                  // único dia (react-day-picker devolveria "vazio" nesse caso).
-                  if (!next.from && startDate && !endDate) {
-                    onChange({ start: toYMD(startDate), end: toYMD(startDate) });
-                    setOpen(false);
-                    return;
-                  }
-                  onChange({ start: toYMD(next.from), end: toYMD(next.to) });
-                  if (next.from && next.to) setOpen(false);
-                }}
+                onSelect={(range) => onChange({ start: toYMD(range?.from), end: toYMD(range?.to) })}
                 initialFocus
               />
 

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { addMonths, startOfMonth } from "date-fns";
+import { addMonths, isBefore, startOfDay, startOfMonth } from "date-fns";
 import type { DateRange } from "react-day-picker";
 
 import { Calendar, type CalendarProps } from "@/components/ui/calendar";
@@ -35,6 +35,15 @@ export function useResponsiveCalendarMonths(): 1 | 2 {
 /** Limiar mínimo e predominância horizontal para não brigar com a rolagem. */
 const SWIPE_THRESHOLD_PX = 48;
 const HORIZONTAL_DOMINANCE = 1.4;
+
+/** A complete interval is a new selection on the next day click, not an endpoint edit. */
+export function nextCalendarRange(selected: DateRange | undefined, clicked: Date): DateRange {
+  const day = startOfDay(clicked);
+  if (!selected?.from || selected.to || isBefore(day, startOfDay(selected.from))) {
+    return { from: day, to: undefined };
+  }
+  return { from: startOfDay(selected.from), to: day };
+}
 
 export interface RangeCalendarProps extends Omit<CalendarProps, "mode" | "numberOfMonths" | "selected" | "onSelect"> {
   selected?: DateRange;
@@ -104,9 +113,11 @@ export function RangeCalendar({
   };
 
   const hintText = hint
-    ? selected?.from && !selected?.to
-      ? `Agora selecione a ${hintLabels?.end ?? "data de volta"}`
-      : `Selecione a ${hintLabels?.start ?? "data de ida"}`
+    ? selected?.to
+      ? "Período selecionado. Para alterar, escolha outra data de início."
+      : selected?.from
+        ? `Agora selecione a ${hintLabels?.end ?? "data de volta"}`
+        : `Selecione a ${hintLabels?.start ?? "data de ida"}`
     : null;
 
   return (
@@ -124,7 +135,7 @@ export function RangeCalendar({
         month={month}
         onMonthChange={setMonth}
         selected={selected}
-        onSelect={onSelect}
+        onSelect={(_, clicked) => onSelect?.(nextCalendarRange(selected, clicked))}
         labels={{
           labelPrevious: () => "Mês anterior",
           labelNext: () => "Próximo mês",
@@ -137,7 +148,7 @@ export function RangeCalendar({
         className={cn("p-3 pointer-events-auto", className)}
       />
       {hintText ? (
-        <p className="border-t px-3 py-2 text-xs text-muted-foreground" data-range-calendar-hint>
+        <p className="border-t px-3 py-2 text-xs text-muted-foreground" data-range-calendar-hint aria-live="polite">
           {hintText}
         </p>
       ) : null}

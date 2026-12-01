@@ -396,12 +396,7 @@ export function QuoteClientForm({
                     <RangeCalendar
                     hint
                       selected={field.value?.from ? { from: field.value.from, to: field.value.to ?? undefined } as DateRange : undefined}
-                      onSelect={(range: DateRange | undefined) => {
-                        field.onChange({ from: range?.from, to: range?.to });
-                        if (range?.from && range?.to) {
-                          setCalendarOpen(false);
-                        }
-                      }}
+                      onSelect={(range) => field.onChange({ from: range?.from, to: range?.to })}
                       disabled={(date) => date < new Date()}
                       locale={ptBR}
                       initialFocus

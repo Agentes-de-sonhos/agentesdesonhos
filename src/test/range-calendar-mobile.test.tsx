@@ -98,6 +98,24 @@ describe("RangeCalendar — intervalo responsivo com setas e swipe", () => {
     expect(screen.getByTestId("out").textContent).toBe("2026-09-20|2026-10-05");
   });
 
+  it("reinicia o intervalo completo ao clicar em outro mês, sem reaproveitar a volta", () => {
+    render(<Harness month={new Date(2026, 11, 1)} />);
+    clickDay(7);
+    clickDay(24);
+    expect(screen.getByTestId("out").textContent).toBe("2026-12-07|2026-12-24");
+    expect(screen.getByText(/Período selecionado/)).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Próximo mês"));
+    clickDay(4);
+    expect(screen.getByTestId("out").textContent).toBe("2027-01-04|");
+    fireEvent.click(screen.getByLabelText("Mês anterior"));
+    clickDay(3);
+    expect(screen.getByTestId("out").textContent).toBe("2026-12-03|");
+    clickDay(24);
+    expect(screen.getByTestId("out").textContent).toBe("2026-12-03|2026-12-24");
+    clickDay(2);
+    expect(screen.getByTestId("out").textContent).toBe("2026-12-02|");
+  });
+
   it("exibe orientação contextual de ida e depois de volta", () => {
     render(<Harness />);
     expect(screen.getByText("Selecione a data de ida")).toBeInTheDocument();

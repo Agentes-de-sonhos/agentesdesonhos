@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
+import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { TripPeriodField, parseYMD, toYMD } from "@/components/shared/TripPeriodField";
 
@@ -10,6 +11,7 @@ function Harness({ initial = { start: "", end: "" }, label }: { initial?: { star
     <>
       <TripPeriodField id="p" label={label} start={value.start} end={value.end} onChange={setValue} />
       <output data-testid="out">{`${value.start}|${value.end}`}</output>
+      <button type="button">Fora do calendário</button>
     </>
   );
 }
@@ -54,6 +56,19 @@ describe("TripPeriodField — seletor único compartilhado", () => {
     const [s2, e2] = (out() || "").split("|");
     expect(s2).toMatch(/-05$/);
     expect(e2).toMatch(/-12$/);
+  });
+
+  it("mantém o popover aberto, inicia outro período e fecha com clique fora", async () => {
+    render(<Harness initial={{ start: "2026-12-03", end: "2026-12-24" }} />);
+    open();
+    clickDay(2);
+    expect(out()).toBe("2026-12-02|");
+    clickDay(11);
+    expect(out()).toBe("2026-12-02|2026-12-11");
+    expect(document.querySelector("[data-range-calendar]")).not.toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Fora do calendário" }));
+    expect(document.querySelector("[data-range-calendar]")).toBeNull();
+    expect(out()).toBe("2026-12-02|2026-12-11");
   });
 
   it("permite ida e volta no mesmo dia", () => {

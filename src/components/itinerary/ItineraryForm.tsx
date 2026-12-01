@@ -103,6 +103,14 @@ export function ItineraryForm({ onSubmit, isLoading, initialValues }: ItineraryF
     },
   });
 
+  // The picker owns these virtual fields; registering them lets resetField
+  // clear a previous return date before the next one is chosen.
+  const { register } = form;
+  useEffect(() => {
+    register("startDate");
+    register("endDate");
+  }, [register]);
+
   // Pré-preenche a partir de uma carteira ao clicar em "Criar novo".
   useEffect(() => {
     if (!initialValues) return;
@@ -285,13 +293,10 @@ export function ItineraryForm({ onSubmit, isLoading, initialValues }: ItineraryF
                 selected={dateRange}
                 onSelect={(range) => {
                   setDateRange(range);
-                  if (range?.from) {
-                    form.setValue("startDate", range.from);
-                  }
-                  if (range?.from && range?.to) {
-                    form.setValue("endDate", range.to);
-                    setCalendarOpen(false);
-                  }
+                  if (range?.from) form.setValue("startDate", range.from);
+                  else form.resetField("startDate");
+                  if (range?.to) form.setValue("endDate", range.to);
+                  else form.resetField("endDate");
                 }}
                 disabled={(date) => date < new Date()}
                 locale={ptBR}
