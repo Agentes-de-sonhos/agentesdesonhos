@@ -55,6 +55,13 @@
   border-color: #000;
   color: #fff;
 }
+/* Match the specificity of the IMM layout’s existing button override. */
+.wl-editorial.wl-mundo.wl-imm main .service-landing-theme.service-landing-imm
+  :is(a, button)[class]:is(.cr-button, .si-action, .service-faq-send) {
+  background-color: #000 !important;
+  border-color: #000 !important;
+  color: #fff !important;
+}
 .service-landing-imm :is(.cr-secondary, .si-back) {
   color: #000;
   border-color: #000;
