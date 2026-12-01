@@ -291,8 +291,10 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
   const cur = pic >= 0 ? photos[pic] : null;
   const anchors: [string, string][] = [["csp-sobre", "O navio"], ["csp-experiencia", "Experiências"], ["csp-cabines", "Cabines"], ["csp-roteiros", "Roteiros"]];
 
+  const isImm = /^(?:www\.)?immturismo\.com\.br$/.test(hostname.trim().toLowerCase());
+
   return (
-    <div className="csp" ref={rootRef} style={brandVars} data-testid="cruise-ship-page">
+    <div className={isImm ? "csp csp-imm" : "csp"} ref={rootRef} style={brandVars} data-testid="cruise-ship-page">
       <main>
         <div className="intro">
           <div className="eyebrow">{ship.eyebrow}</div>

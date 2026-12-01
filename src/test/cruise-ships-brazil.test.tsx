@@ -17,6 +17,21 @@ beforeAll(() => {
 });
 afterEach(cleanup);
 describe('Brazilian cruise pages', () => {
+  it.each([
+    ['immturismo.com.br', true],
+    ['www.immturismo.com.br', true],
+    ['www.curtiviagens.com.br', false],
+    ['review.preview.local', false],
+    ['preview.immturismo.com.br', false],
+  ])('limits the cruise contrast palette to the official IMM hosts (%s)', (hostname, useImmTheme) => {
+    const ship = ships.find(s => s.shipSlug === 'msc-musica')!;
+    render(<CruiseShipPage ship={ship} hostname={hostname} />);
+    expect(screen.getByTestId('cruise-ship-page').classList.contains('csp-imm')).toBe(useImmTheme);
+    expect(screen.getByRole('link', { name: 'Roteiros' })).toHaveAttribute('href', '#csp-roteiros');
+    expect(screen.getByLabelText('Duração')).toBeEnabled();
+    expect(screen.getByTestId('route-details')).toBeInTheDocument();
+  });
+
   it('opens a gallery link on its exact itinerary and retains it for the quote', () => {
     const ship = ships.find(s => buildItineraryGroups(s.routes.feed.sailings, s.routes).some(g => g.variants.length > 1))!;
     const group = buildItineraryGroups(ship.routes.feed.sailings, ship.routes).find(g => g.variants.length > 1)!;

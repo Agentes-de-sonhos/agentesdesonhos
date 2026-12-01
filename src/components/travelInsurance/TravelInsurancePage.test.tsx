@@ -47,3 +47,11 @@ it("exibe apenas a GTA na Shopping, sem o aviso genérico ou degradê azul", () 
   expect(screen.queryByText(/As marcas não indicam parceria/)).not.toBeInTheDocument();
   expect(container.querySelector(".wl-alt-gradient")).toBeNull();
 });
+
+it.each(["immturismo.com.br", "www.immturismo.com.br"])("exibe somente a Coris no seguro viagem da IMM (%s)", (hostname) => {
+  render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname={hostname} preview/></MemoryRouter></HelmetProvider>);
+  expect(screen.getByRole("heading", { name: "Coris Seguro Viagem" })).toBeVisible();
+  expect(screen.getByRole("img", { name: "Coris Seguro Viagem" })).toHaveAttribute("src", "/seguro-viagem/coris-imm.png");
+  expect(screen.queryByText(/\bGTA\b/)).not.toBeInTheDocument();
+  expect(screen.getByText(/Com a Coris Seguro Viagem, a IMM ajuda/)).toBeVisible();
+});

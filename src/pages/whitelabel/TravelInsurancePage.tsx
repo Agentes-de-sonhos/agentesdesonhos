@@ -107,15 +107,17 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
     </div></section>
     <section className={softSection}><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Por que cotar com a agência?</p><h2 className="text-3xl font-bold tracking-tight">Compare o que importa, não só o preço</h2><div className="mt-7 grid gap-4 md:grid-cols-3">{benefits.map(({icon: Icon,title,body}) => <article key={title} className="rounded-2xl border bg-card p-5"><span className="si-benefit-icon mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true"/></span><h3 className="text-lg font-bold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{body}</p></article>)}</div></div></section>
     {homeFaq ? (
-      <section className="bg-white" aria-labelledby="shopping-gta-title">
+      <section className="bg-white" aria-labelledby="insurance-partner-title">
         <div className={`${siteContainer(true)} grid items-center gap-6 py-12 md:grid-cols-[1.1fr_0.9fr] md:py-16`}>
           <div>
             <p className={eyebrow}>{imm ? "Seguro e assistência" : "A escolha da Shopping Viagens"}</p>
-            <h2 id="shopping-gta-title" className="text-3xl font-bold tracking-tight">Seguro Viagem GTA</h2>
-            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{imm ? "A GTA (Global Travel Assistance) é uma opção para conhecer. A IMM ajuda você a comparar coberturas e verificar a proteção disponível para o seu roteiro." : "Um imprevisto pode mudar os planos da viagem. Por isso, a Shopping Viagens selecionou a GTA (Global Travel Assistance) para cotar a proteção do seu roteiro. Nossa equipe ajuda você a entender o que o plano cobre e como acionar a assistência se precisar."}</p>
+            <h2 id="insurance-partner-title" className="text-3xl font-bold tracking-tight">{imm ? "Coris Seguro Viagem" : "Seguro Viagem GTA"}</h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{imm ? "Com a Coris Seguro Viagem, a IMM ajuda você a comparar coberturas e escolher um plano de acordo com seu destino e seu roteiro." : "Um imprevisto pode mudar os planos da viagem. Por isso, a Shopping Viagens selecionou a GTA (Global Travel Assistance) para cotar a proteção do seu roteiro. Nossa equipe ajuda você a entender o que o plano cobre e como acionar a assistência se precisar."}</p>
           </div>
           <div className="mx-auto grid min-h-24 w-full max-w-xs place-items-center rounded-xl border bg-white p-5">
-            <img src={gtaLogo.url} alt="GTA — Global Travel Assistance" loading="lazy" className="h-14 w-48 object-contain" />
+            {imm
+              ? <img src="/seguro-viagem/coris-imm.png" alt="Coris Seguro Viagem" width={172} height={35} loading="lazy" className="h-auto max-w-full" />
+              : <img src={gtaLogo.url} alt="GTA — Global Travel Assistance" loading="lazy" className="h-14 w-48 object-contain" />}
           </div>
         </div>
       </section>

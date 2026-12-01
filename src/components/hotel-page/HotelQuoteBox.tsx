@@ -5,13 +5,29 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { formatPhone } from "@/lib/validators";
 import type { HotelQuoteRequest } from "./types";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(100),
-  whatsapp: z.string().trim().regex(/^[\d\s()+-]{10,20}$/, "Informe um WhatsApp válido com DDD."),
-  email: z.string().trim().email("Informe um e-mail válido.").max(255),
+  whatsapp: z.string().trim().refine(
+    (value) => !value || /^[1-9]\d9\d{8}$/.test(value.replace(/\D/g, "")),
+    "Informe um WhatsApp válido com DDD.",
+  ),
+  email: z.string().trim().pipe(z.union([
+    z.literal(""),
+    z.string().email("Informe um e-mail válido.").max(200),
+  ])),
+}).refine(({ whatsapp, email }) => !!(whatsapp || email), {
+  path: ["contact"],
+  message: "Informe seu WhatsApp ou e-mail para contato.",
 });
+
+function formatWhatsapp(value: string) {
+  const digits = value.replace(/\D/g, "");
+  // Accept a Brazilian mobile number pasted with or without the country prefix.
+  return formatPhone(digits.length === 13 && digits.startsWith("55") ? digits.slice(2) : digits);
+}
 
 function todayIso() {
   const d = new Date();
@@ -98,7 +114,7 @@ export function HotelQuoteBox({
         hotelSlug, hotelName, checkIn, checkOut, adults,
         childrenAges: ages as number[],
         ...(extras?.length ? { extras: extraVals } : {}),
-        contact: parsed.data as HotelQuoteRequest["contact"],
+        contact: parsed.data,
       };
       if (onSubmit) await onSubmit(req);
       else await new Promise((r) => setTimeout(r, 600));
@@ -219,6 +235,7 @@ export function HotelQuoteBox({
                 </p>
               </div>
               <div className="space-y-3">
+                <p id="hq-contact-hint" className="text-sm text-muted-foreground">Preencha pelo menos um: WhatsApp ou e-mail.</p>
                 {([
                   ["name", "Nome completo", "text", "name"],
                   ["whatsapp", "WhatsApp", "tel", "tel"],
@@ -228,12 +245,25 @@ export function HotelQuoteBox({
                     <Label htmlFor={`hq-${key}`}>{label}</Label>
                     <Input
                       id={`hq-${key}`} type={type} autoComplete={ac} className="mt-1.5 h-11"
-                      value={contact[key]} maxLength={key === "email" ? 255 : 100}
-                      onChange={(e) => setContact((c) => ({ ...c, [key]: e.target.value }))}
+                      value={contact[key]} maxLength={key === "email" ? 200 : key === "name" ? 100 : undefined}
+                      placeholder={key === "whatsapp" ? "(00) 00000-0000" : undefined}
+                      inputMode={key === "whatsapp" ? "tel" : undefined}
+                      aria-invalid={!!contactErrors[key] || (key !== "name" && !!contactErrors.contact)}
+                      aria-describedby={[
+                        ...(key !== "name" ? ["hq-contact-hint"] : []),
+                        ...(contactErrors[key] ? [`hq-${key}-error`] : []),
+                        ...(key !== "name" && contactErrors.contact ? ["hq-contact-error"] : []),
+                      ].join(" ") || undefined}
+                      onChange={(e) => {
+                        const value = key === "whatsapp" ? formatWhatsapp(e.target.value) : e.target.value;
+                        setContact((c) => ({ ...c, [key]: value }));
+                        setContactErrors((errors) => ({ ...errors, [key]: "", ...(key !== "name" ? { contact: "" } : {}) }));
+                      }}
                     />
-                    {contactErrors[key] && <p className="mt-1 text-xs text-destructive">{contactErrors[key]}</p>}
+                    {contactErrors[key] && <p id={`hq-${key}-error`} role="alert" className="mt-1 text-xs text-destructive">{contactErrors[key]}</p>}
                   </div>
                 ))}
+                {contactErrors.contact && <p id="hq-contact-error" role="alert" className="text-xs text-destructive">{contactErrors.contact}</p>}
               </div>
               {needsConsent && (
                 <div>
