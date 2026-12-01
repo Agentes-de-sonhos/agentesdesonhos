@@ -2941,6 +2941,14 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-shopping-official #novidades .wl-newsletter-cta svg {
   color: currentColor !important;
 }
+.wl-shopping-official main #novidades .wl-shopping-newsletter .wl-newsletter-cta {
+  background-color: var(--shopping-brand-red) !important;
+  border: 1px solid hsl(var(--primary-foreground)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+.wl-shopping-official main #novidades .wl-shopping-newsletter .wl-newsletter-cta:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--shopping-brand-red) 88%, black) !important;
+}
 .wl-shopping-official main a[aria-label="Instagram da agência"] {
   background-color: var(--shopping-brand-red);
   border-color: var(--shopping-brand-red);
