@@ -89,9 +89,9 @@ it("ajusta só a home oficial da Innovati e mantém as rotas de Orlando", () => 
     expect(container.querySelector(`[data-innovati-section] > #${id}`)).not.toBeNull();
   }
   expect(container.querySelector("[data-innovati-section=authority] > #autoridade")).not.toBeNull();
-  const park = within(container.querySelector("#ingressos-orlando")!);
+  const park = within(container.querySelector<HTMLElement>("#ingressos-orlando")!);
   expect(park.getByRole("link", { name: "Saiba mais sobre Universal Orlando Resort" })).toHaveAttribute("href", "/universal");
-  const footer = container.querySelector("#rodape")!;
+  const footer = container.querySelector<HTMLElement>("#rodape")!;
   const logo = within(footer as HTMLElement).getByRole("img", { name: "Logo Innovati Travel" });
   expect(logo.parentElement?.tagName).toBe("DIV");
   expect(footer).not.toHaveTextContent("Consultoria de viagens e roteiros sob medida em Franco da Rocha");
@@ -113,7 +113,7 @@ it("mostra os nove parceiros na ordem aprovada, entre Como funciona e Avaliaçõ
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
   const partners = container.querySelector<HTMLElement>("#parceiros")!;
-  const process = container.querySelector("#atendimento")!;
+  const process = container.querySelector<HTMLElement>("#atendimento")!;
   const reviews = container.querySelector('[data-innovati-section="avaliacoes"]')!;
   expect(process.compareDocumentPosition(partners) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(partners.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -134,13 +134,13 @@ it("coloca Visto Americano depois de Especialidades e ancora a seção da home d
   const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "www.innovati.tur.br", agency_name: "Innovati Travel", phone: "11918578547" };
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
-  const nav = within(container.querySelector("header nav")! as HTMLElement);
+  const nav = within(container.querySelector<HTMLElement>("header nav")! as HTMLElement);
   const visaLink = nav.getByRole("link", { name: "Visto Americano" });
   expect(visaLink).toHaveAttribute("href", "/#visto-americano");
   const specialties = nav.getByText("Especialidades", { exact: true });
   expect(specialties.compareDocumentPosition(visaLink) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(container.querySelectorAll("#visto-americano")).toHaveLength(1);
-  const section = within(container.querySelector("#visto-americano")! as HTMLElement);
+  const section = within(container.querySelector<HTMLElement>("#visto-americano")! as HTMLElement);
   expect(section.getByRole("heading", { name: "Quanto tempo falta para a sua entrevista?" })).toBeInTheDocument();
   expect(section.getByText(/A Innovati Travel orienta/)).toBeInTheDocument();
   expect(section.queryByText(/Curti Viagens/)).toBeNull();
@@ -174,7 +174,7 @@ it("mantém os controles da Innovati à esquerda no fluxo do banner, acima da co
   fireEvent.click(nav.getByRole("button", { name: "Destaque anterior" }));
   expect(nav.getByRole("button", { name: "Ir para o destaque 1" })).toHaveAttribute("aria-current", "true");
   expect(banner.querySelector("h1")).not.toHaveAttribute("data-innovati-cruise-headline");
-  const steps = container.querySelector("#atendimento")!;
+  const steps = container.querySelector<HTMLElement>("#atendimento")!;
   expect(steps.querySelector(".wl-kicker")).toHaveTextContent(/Como funciona/i);
   expect(steps.querySelector(".wl-steps-card h3")).not.toHaveClass("wl-kicker");
   expect(Array.from(steps.querySelectorAll(".wl-step-num"), n => n.textContent)).toEqual(["1", "2", "3", "4"]);
@@ -215,7 +215,7 @@ it("inclui Novidades da Innovati após o FAQ, com modal de cadastro e o Instagra
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
   const node = container.querySelector<HTMLElement>("#novidades")!;
-  expect(container.querySelector("#faq")!.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(container.querySelector<HTMLElement>("#faq")!.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const section = within(node);
   expect(section.getByRole("heading", { name: "Receba oportunidades de viagem no WhatsApp" })).toBeInTheDocument();
   expect(section.queryByRole("link", { name: /entrar no grupo/i })).not.toBeInTheDocument();
@@ -267,13 +267,13 @@ it("mantém as setas da Shopping à direita e acima do solicitador", () => {
   expect(container.querySelector("footer [aria-label='Ver certificado Cadastur']")).not.toBeNull();
   expect(container.querySelector("header img[alt='Logo Shopping Viagens']")).toHaveAttribute("src", "/shopping-viagens/logo-transparente.webp");
   expect(container.querySelector("footer img[alt='Logo Shopping Viagens']")).toHaveAttribute("src", "/shopping-viagens/logo-transparente.webp");
-  const support = container.querySelector("#rodape .wl-footer-contact")!;
+  const support = container.querySelector<HTMLElement>("#rodape .wl-footer-contact")!;
   expect(support.querySelectorAll("svg")).toHaveLength(5);
   expect(container.querySelector("#rodape .lucide-map-pin")?.parentElement).toHaveTextContent("São Paulo/SP");
   expect(within(support).getByRole("link", { name: "Falar por WhatsApp" })).toHaveAttribute("href", expect.stringContaining("wa.me/"));
   expect(container.querySelector("#rodape > div > .wl-footer-copyright")).not.toBeNull();
-  const header = container.querySelector("header")!;
-  const desktop = header.querySelector("nav")!;
+  const header = container.querySelector<HTMLElement>("header")!;
+  const desktop = header.querySelector<HTMLElement>("nav")!;
   expect([...desktop.querySelectorAll(":scope > a, :scope > div > a")].map(link => link.textContent?.trim())).toEqual(["Início", "Destaques", "Especialidades", "Sobre"]);
   expect(desktop.querySelector('a[href="/#autoridade"]')?.closest(".wl-nav-submenu")?.parentElement?.firstElementChild).toHaveTextContent("Especialidades");
   fireEvent.click(within(header).getByRole("button", { name: "Abrir menu" }));
@@ -281,7 +281,7 @@ it("mantém as setas da Shopping à direita e acima do solicitador", () => {
   expect([...mobile.querySelectorAll(":scope > div > a")].map(link => link.textContent?.trim())).toEqual(["Início", "Destaques", "Especialidades", "Sobre"]);
   expect(mobile.querySelector('a[href="/#autoridade"]')?.parentElement?.parentElement?.firstElementChild).toHaveTextContent("Especialidades");
   expect(container.querySelector("#resorts svg")).toHaveAttribute("data-map-palette", "shopping");
-  const highlights = container.querySelector("#destinos")!;
+  const highlights = container.querySelector<HTMLElement>("#destinos")!;
   expect(highlights.querySelectorAll("[data-destination]")).toHaveLength(6);
   expect(highlights.querySelector('[data-destination="disney"]')).toHaveAttribute("href", "/disney");
   expect(highlights.querySelector('[data-destination="iberostar-waves-bahia"]')).toHaveAttribute("href", "/resorts-brasil/iberostar-bahia");
@@ -297,18 +297,18 @@ it("personaliza a Universal só na Shopping e mantém o filtro de hospedagem fun
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const renderFor = (hostname: string) => <HelmetProvider><QueryClientProvider client={client}><MemoryRouter><UniversalLandingPage info={{ ...info, hostname }} noindex /></MemoryRouter></QueryClientProvider></HelmetProvider>;
   const { container, rerender } = render(renderFor(info.hostname));
-  const universal = container.querySelector("main[data-shopping-universal]")!;
+  const universal = container.querySelector<HTMLElement>("main[data-shopping-universal]")!;
   expect(universal.querySelectorAll("[data-universal-kicker]").length).toBeGreaterThanOrEqual(8);
   expect(container.querySelector("header img[alt='Logo Shopping Viagens']")).toHaveAttribute("src", "/shopping-viagens/logo-transparente.webp");
   expect(within(universal).getByRole("link", { name: "Planejar minha Universal" })).toHaveClass("wl-universal-plan");
-  const hotels = within(universal.querySelector("#hoteis")!);
+  const hotels = within(universal.querySelector<HTMLElement>("#hoteis")!);
   expect(hotels.getByRole("tab", { name: "Todos" })).toHaveAttribute("aria-selected", "true");
   fireEvent.click(hotels.getByRole("tab", { name: "Premium" }));
   expect(hotels.getByRole("tab", { name: "Premium" })).toHaveAttribute("aria-selected", "true");
   expect(hotels.getAllByRole("article").length).toBeLessThan(6);
   rerender(renderFor("www.curtiviagens.com.br"));
   expect(container.querySelector("main[data-shopping-universal]")).toBeNull();
-  expect(within(container.querySelector("main")!).queryByText("Gastronomia e entretenimento")).toBeNull();
+  expect(within(container.querySelector<HTMLElement>("main")!).queryByText("Gastronomia e entretenimento")).toBeNull();
 });
 
 it("personaliza a Disney da Shopping e retira o rodapé de revisão do modelo compartilhado", () => {
@@ -316,10 +316,10 @@ it("personaliza a Disney da Shopping e retira o rodapé de revisão do modelo co
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const renderFor = (hostname: string) => <HelmetProvider><QueryClientProvider client={client}><MemoryRouter><DisneyLandingPage info={{ ...info, hostname }} /></MemoryRouter></QueryClientProvider></HelmetProvider>;
   const { container, rerender } = render(renderFor(info.hostname));
-  const disney = container.querySelector("main[data-shopping-disney]")!;
+  const disney = container.querySelector<HTMLElement>("main[data-shopping-disney]")!;
   expect(disney.querySelector("[data-testid='disney-configurator'] [data-disney-kicker]")).toHaveTextContent("Etapa 1 de 4");
-  expect(within(disney).getByRole("link", { name: "Solicitar cotação", exact: true })).toHaveClass("wl-disney-quote");
-  const hotels = within(disney.querySelector("#hoteis")!);
+  expect(within(disney).getByRole("link", { name: /^Solicitar cotação$/ })).toHaveClass("wl-disney-quote");
+  const hotels = within(disney.querySelector<HTMLElement>("#hoteis")!);
   const moderate = hotels.getByRole("tab", { name: /^Moderada/ });
   fireEvent.click(moderate);
   expect(moderate).toHaveAttribute("aria-selected", "true");
@@ -327,7 +327,7 @@ it("personaliza a Disney da Shopping e retira o rodapé de revisão do modelo co
   expect(within(disney).getAllByText(/^Foto:/).length).toBeGreaterThan(0);
   rerender(renderFor("www.curtiviagens.com.br"));
   expect(container.querySelector("main[data-shopping-disney]")).toBeNull();
-  expect(within(container.querySelector("main")!).queryByText(/Conteúdo revisado em fontes oficiais/)).toBeNull();
+  expect(within(container.querySelector<HTMLElement>("main")!).queryByText(/Conteúdo revisado em fontes oficiais/)).toBeNull();
 });
 
 it.each(["E-mail", "WhatsApp"] as const)("cadastra novidades da Shopping por %s, com consentimento e sem grupo", async (channel) => {
@@ -336,8 +336,8 @@ it.each(["E-mail", "WhatsApp"] as const)("cadastra novidades da Shopping por %s,
   submitRequest.mockClear();
   submitRequest.mockResolvedValueOnce({ success: true });
   const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
-  const newsletter = container.querySelector("#novidades")!;
-  const instagram = within(container.querySelector("main")!).getByRole("link", { name: "Instagram da agência" });
+  const newsletter = container.querySelector<HTMLElement>("#novidades")!;
+  const instagram = within(container.querySelector<HTMLElement>("main")!).getByRole("link", { name: "Instagram da agência" });
   expect(instagram).toHaveAttribute("href", "https://www.instagram.com/shoppingviagens/");
   expect(newsletter.compareDocumentPosition(instagram) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   fireEvent.click(within(newsletter).getByRole("button", { name: "Quero receber novidades" }));

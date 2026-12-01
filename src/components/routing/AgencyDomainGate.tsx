@@ -105,7 +105,7 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
   if (host && resolveConstructionVariant(host) === "essyaTur") {
     if (browserPath === "/" || browserPath === "") {
       return (
-        <Suspense fallback={<Spinner />}>
+        <Suspense fallback={null}>
           <EssyaTurComingSoon />
         </Suspense>
       );
@@ -119,7 +119,7 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
   if (host && resolveConstructionVariant(host) === "mundoEmCores") {
     if (browserPath === "/" || browserPath === "") {
       return (
-        <Suspense fallback={<Spinner />}>
+        <Suspense fallback={null}>
           <MundoEmCoresComingSoon />
         </Suspense>
       );
@@ -130,7 +130,7 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
   if (host && resolveConstructionVariant(host) === "bardelliViagens") {
     if (browserPath === "/" || browserPath === "") {
       return (
-        <Suspense fallback={<Spinner />}>
+        <Suspense fallback={null}>
           <BardelliViagensComingSoon />
         </Suspense>
       );

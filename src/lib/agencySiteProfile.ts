@@ -1638,7 +1638,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     },
     inspirationDialog: {
       title: "Receba as novidades",
-      subtitle: "Escolha e-mail ou WhatsApp para receber novidades e ofertas da Shopping Viagens.",
+      description: "Escolha e-mail ou WhatsApp para receber novidades e ofertas da Shopping Viagens.",
       submitLabel: "Cadastrar",
       notice: "Você pode pedir à agência para parar de receber as mensagens a qualquer momento.",
     },

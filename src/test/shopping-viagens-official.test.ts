@@ -74,7 +74,7 @@ describe("Shopping Viagens official site", () => {
     expect(links).toEqual(expect.arrayContaining(["/#resorts", "/#autoridade", "/#faq", "/#ingressos-orlando"]));
     expect(SHOPPING_PREVIEW_PROFILE.sections?.modules).toMatchObject({ enabled: true });
     expect(SHOPPING_PREVIEW_PROFILE.textualWordmark).toBe(true);
-    expect(SHOPPING_PREVIEW_PROFILE.sections?.orlando?.enabled).toBe(false);
+    expect(SHOPPING_PREVIEW_PROFILE.sections?.orlando).toMatchObject({ enabled: false });
     expect(isUniversalLandingEnabled(SHOPPING_PREVIEW_INFO.hostname)).toBe(false);
     expect(profile.footer).toMatchObject({
       legalName: "Shopping Viagens Ltda",
