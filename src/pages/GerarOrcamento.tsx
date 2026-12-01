@@ -1,4 +1,3 @@
-import { getQuoteOptionLabel } from "@/lib/quoteOptionLabel";
 import { RichTextareaWithTemplate } from "@/components/notes/RichTextareaWithTemplate";
 import { DuplicateServiceContext } from "@/components/quote/ServiceCard";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
@@ -1513,7 +1512,7 @@ export default function GerarOrcamento() {
                       let ok = 0;
                       try {
                         for (const svc of list) {
-                          await addService({ service_type: svc.service_type, service_data: svc.service_data as any, amount: Number(svc.amount) || 0, option_label: getQuoteOptionLabel(svc), description: svc.description ?? null } as any);
+                          await addService({ service_type: svc.service_type, service_data: svc.service_data as any, amount: Number(svc.amount) || 0, option_label: svc.option_label ?? null, description: svc.description ?? null } as any);
                           ok++;
                         }
                         toast({ title: `${ok} serviço(s) incluídos.` });
@@ -2092,7 +2091,7 @@ export default function GerarOrcamento() {
               service_type: svc.service_type,
               service_data: svc.service_data as any,
               amount: Number(svc.amount) || 0,
-              option_label: getQuoteOptionLabel(svc),
+              option_label: svc.option_label ?? null,
               description: svc.description ?? null,
             } as any);
           }}
@@ -2110,7 +2109,7 @@ export default function GerarOrcamento() {
             service_type: svc.service_type,
             service_data: svc.service_data as any,
             amount: Number(svc.amount) || 0,
-            option_label: getQuoteOptionLabel(svc),
+            option_label: svc.option_label ?? null,
             description: svc.description ?? null,
           } as any);
         }}

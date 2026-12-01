@@ -3491,6 +3491,7 @@ function HotelEntry(props: Omit<ServiceFormProps, "serviceType"> & { onPlaceIdCh
                           items.map(({ data }) => ({
                             service_data: data as any,
                             amount: data.price || 0,
+                            option_label: data.hotel_name || undefined,
                           })),
                         );
                       },

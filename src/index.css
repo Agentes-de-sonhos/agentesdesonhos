@@ -2890,8 +2890,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 /* One outlined action treatment for Orlando, the resorts and the newsletter. */
 .wl-shopping-official main :is(
-  #ingressos-orlando .wl-orlando-home-cta,
-  #resorts .wl-resorts-btn,
+  #ingressos-orlando article .wl-orlando-home-cta,
   #novidades .wl-newsletter-cta
 ) {
   background-color: #fff !important;
@@ -2907,12 +2906,20 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   border-radius: .75rem;
 }
 .wl-shopping-official main :is(
-  #ingressos-orlando .wl-orlando-home-cta,
-  #resorts .wl-resorts-btn,
+  #ingressos-orlando article .wl-orlando-home-cta,
   #novidades .wl-newsletter-cta
 ):is(:hover, :focus-visible) {
   background-color: var(--shopping-brand-red) !important;
   color: #fff !important;
+}
+/* The main ticket and resort actions are solid; card and newsletter actions are outlined. */
+.wl-shopping-official main :is(#ingressos-orlando .wl-orlando-home-cta:not(article *), #resorts .wl-resorts-btn) {
+  background-color: var(--shopping-brand-red) !important;
+  border: 1px solid var(--shopping-brand-red) !important;
+  color: #fff !important;
+}
+.wl-shopping-official main :is(#ingressos-orlando .wl-orlando-home-cta:not(article *), #resorts .wl-resorts-btn):is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--shopping-brand-red) 88%, black) !important;
 }
 .wl-shopping-official #novidades .wl-newsletter-cta svg {
   color: currentColor !important;
