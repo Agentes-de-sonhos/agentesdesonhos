@@ -6,6 +6,7 @@ import { ReviewsCarousel, Stars } from "@/components/hotel-page/HotelDetailsView
 import googleData from "@/components/landing/disney/disneyHotelsGoogleData.json";
 import { HotelQuoteBox } from "@/components/hotel-page/HotelQuoteBox";
 import type { HotelQuoteRequest } from "@/components/hotel-page/types";
+import { buildHotelQuoteContactPayload } from "@/components/hotel-page/contactPayload";
 import { getDisneyHotel, KIND_LABEL, OFFICIAL_CATEGORY_LABEL } from "@/components/landing/disney/disneyHotelsCatalog";
 import { DISNEY_HOTEL_BENEFITS } from "@/components/landing/disney/content";
 import { useDisneyPreviewRequest } from "@/hooks/useDisneyPreviewRequest";
@@ -43,8 +44,7 @@ export default function DisneyHotelPage({ info }: { info: AgencyDomainInfo }) {
       service_key: "hospedagem", service_label: "Hospedagem", destination: `${hotel.name} · Walt Disney World Resort`,
       summary: `Serviços solicitados: Hospedagem | Disney (${hotel.category}): ${hotel.name} | Período: ${period} | Viajantes: ${pax}`,
       notes: `Solicitação pela página /disney/hoteis/${hotel.slug}.`,
-      lead_name: req.contact.name, lead_phone: req.contact.whatsapp, lead_email: req.contact.email,
-      preferred_channel: "WhatsApp", best_time: "Qualquer horário", consent: true, consent_version: "v1",
+      ...buildHotelQuoteContactPayload(req.contact), best_time: "Qualquer horário", consent: true, consent_version: "v1",
       details: {
         origem: "disney_hotel_page", hotel: hotel.name, hotel_slug: hotel.slug, categoria_disney: hotel.category, tipo: hotel.kind,
         check_in: req.checkIn, check_out: req.checkOut, adultos: String(req.adults), criancas: String(kids), idades_criancas: req.childrenAges.join(", "),

@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { HotelDetailsView } from "@/components/hotel-page/HotelDetailsView";
 import { getResortPage } from "@/components/hotel-page/resortsCatalog";
 import type { HotelPageData, HotelQuoteRequest } from "@/components/hotel-page/types";
+import { buildHotelQuoteContactPayload } from "@/components/hotel-page/contactPayload";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
@@ -45,10 +46,7 @@ export default function AgencyResortPage({ info, slug: slugProp, resolve = getRe
       destination,
       summary: `Serviços solicitados: Hospedagem | ${kind}: ${hotel.name} | Período: ${period} | Viajantes: ${pax}`,
       notes: `Solicitação pela página do ${kind.toLowerCase()} ${hotel.name}.`,
-      lead_name: req.contact.name,
-      lead_phone: req.contact.whatsapp,
-      lead_email: req.contact.email,
-      preferred_channel: "WhatsApp",
+      ...buildHotelQuoteContactPayload(req.contact),
       best_time: "Qualquer horário",
       consent: true,
       consent_version: "v1",

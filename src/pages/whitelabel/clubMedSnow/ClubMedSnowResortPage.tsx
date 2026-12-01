@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { CalendarDays, CableCar, Check, Mountain, Plus, Snowflake, Star } from "lucide-react";
 import { HotelDetailsView } from "@/components/hotel-page/HotelDetailsView";
 import type { HotelPageData, HotelQuoteRequest } from "@/components/hotel-page/types";
+import { buildHotelQuoteContactPayload } from "@/components/hotel-page/contactPayload";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { useClubMedSnowPlaces } from "@/hooks/useClubMedSnowPlaces";
 import { CLUB_MED_SNOW_BASE, getClubMedSnow, type ClubMedSnowResort } from "@/lib/clubMedSnow";
@@ -97,8 +98,7 @@ export default function ClubMedSnowResortPage({ info, slugOverride }: { info: Ag
       service_key: "hospedagem", service_label: "Hospedagem", destination,
       summary: `Serviços solicitados: Hospedagem | Club Med na neve: ${r.name} | Período: ${period} | Viajantes: ${pax} | Nível: ${nivel} | Interesse: ${interesse}`,
       notes: `Solicitação pela página Club Med na neve — ${r.name}.`,
-      lead_name: req.contact.name, lead_phone: req.contact.whatsapp, lead_email: req.contact.email,
-      preferred_channel: "WhatsApp", best_time: "Qualquer horário", consent: true, consent_version: "v1",
+      ...buildHotelQuoteContactPayload(req.contact), best_time: "Qualquer horário", consent: true, consent_version: "v1",
       details: {
         hotel: r.name, hotel_slug: r.slug, destino: destination, check_in: req.checkIn, check_out: req.checkOut,
         adultos: String(req.adults), criancas: String(kids), idades_criancas: req.childrenAges.join(", "),
