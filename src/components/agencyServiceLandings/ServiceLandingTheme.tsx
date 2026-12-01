@@ -1,0 +1,23 @@
+import type { CSSProperties, ReactNode } from "react";
+import { agencyBrandInput, type AgencyDomainInfo } from "@/lib/agencyDomains";
+import { brandThemeVars, resolveBrandPalette } from "@/lib/brandTheme";
+import "./serviceLandingTheme.css";
+
+export function ServiceLandingTheme({ info, children }: { info: AgencyDomainInfo; children: ReactNode }) {
+  const input = agencyBrandInput(info);
+  const colors = resolveBrandPalette(input);
+
+  // Scoped to the content: never mutate the site's header/footer or other pages.
+  // Reuse Shopping's existing public-site override when defined on its layout.
+  const tokens = {
+    ...brandThemeVars(input),
+    "--primary": "var(--shopping-brand-red-hsl, var(--brand-primary-hsl))",
+    "--primary-foreground": "var(--shopping-brand-on-primary-hsl, var(--brand-on-primary-hsl))",
+    "--ring": "var(--shopping-brand-red-hsl, var(--brand-primary-hsl))",
+    "--service-accent": "var(--shopping-brand-red, var(--brand-primary))",
+    "--service-readable": `var(--shopping-brand-red, ${colors.primaryReadable})`,
+    "--service-on-accent": "var(--shopping-brand-on-primary, var(--brand-on-primary))",
+  } as CSSProperties;
+
+  return <div className="service-landing-theme" style={tokens}>{children}</div>;
+}

@@ -1,3 +1,4 @@
+import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import bagagemClubMedVideo from "@/assets/whitelabel/club-med-all-inclusive-ski-vacations.mp4.asset.json";
 import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
 import exploraMonaco from "@/assets/paraiso/explora-monaco.jpg";
@@ -1622,6 +1623,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     ...SHOPPING_PREVIEW_PROFILE,
     key: "shoppingOfficial",
     cruiseSeasonInNav: false,
+    hideHeaderBlog: true,
     demo: false,
     presentation: false,
     textualWordmark: false,
@@ -1688,6 +1690,8 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         { label: "Resorts no Brasil", to: "/#resorts" },
         { label: "Cruzeiros 26/27", to: "/#autoridade" },
       ] },
+      { label: "Locação de Carro", to: CAR_RENTAL_PATH },
+      { label: "Seguro Viagem", to: TRAVEL_INSURANCE_PATH },
       { label: "Sobre", to: "/#sobre", children: [
         { label: "Quem somos", to: "/#sobre" },
         { label: "Dúvidas frequentes", to: "/#faq" },

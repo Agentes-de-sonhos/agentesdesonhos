@@ -63,6 +63,10 @@ const DisneyLandingPage = lazy(() => import("@/pages/whitelabel/DisneyLandingPag
 const DisneyHotelPage = lazy(() => import("@/pages/whitelabel/DisneyHotelPage"));
 import { isDisneyPreviewRouteEnabled } from "@/lib/disneyPreviewGate";
 const AgencyContentPage = lazy(() => import("@/pages/whitelabel/AgencyContentPage"));
+const CarRentalPage = lazy(() => import("@/pages/whitelabel/CarRentalPage"));
+const TravelInsurancePage = lazy(() => import("@/pages/whitelabel/TravelInsurancePage"));
+import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH, agencyServiceLandingMode } from "@/lib/agencyServiceLandings";
+import { ServiceLandingTheme } from "@/components/agencyServiceLandings/ServiceLandingTheme";
 const UsVisaLandingPage = lazy(() => import("@/pages/whitelabel/UsVisaLandingPage"));
 const DmcPortugalLandingPage = lazy(() => import("@/pages/whitelabel/DmcPortugalLandingPage"));
 const AgencyBlogPage = lazy(() => import("@/pages/whitelabel/AgencyBlogPage"));
@@ -206,6 +210,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
    * indexáveis conforme a configuração atual do tenant.
    */
   const { pathname } = useLocation();
+  const serviceMode = typeof window === "undefined" ? null : agencyServiceLandingMode(info.hostname, window.location.hostname);
   const arena = resolveSiteProfile(info.hostname).key === "arenaOfficial";
   const pinkFriday = typeof window === "undefined" ? null : pinkFridayMode(info.hostname, window.location.hostname, window.location.search);
   useNoindex(
@@ -312,6 +317,8 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             }
           >
             {!construction && <Route path="/" element={<AgencySiteHome info={info} onStartupReady={onStartupReady} />} />}
+            {serviceMode && <Route path={CAR_RENTAL_PATH} element={<ServiceLandingTheme info={info}><CarRentalPage hostname={info.hostname} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
+            {serviceMode && <Route path={TRAVEL_INSURANCE_PATH} element={<ServiceLandingTheme info={info}><TravelInsurancePage hostname={info.hostname} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             <Route path="/area-do-cliente" element={<AgencyClientArea info={info} />} />
             {/* Detalhe da viagem: mesma tela autenticada, resolvida pelo path. */}
             <Route path="/area-do-cliente/viagens/:id" element={<AgencyClientArea info={info} />} />
