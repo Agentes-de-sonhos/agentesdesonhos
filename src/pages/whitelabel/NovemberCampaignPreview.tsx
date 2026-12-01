@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { MundoSEO } from "@/components/seo/MundoSEO";
 import { BrowserRouter } from "react-router-dom";
 import { Headphones, Plane, ShieldCheck, Tag } from "lucide-react";
@@ -6,7 +7,7 @@ import { AgencySiteLayout } from "@/components/whitelabel/AgencySiteLayout";
 import { MUNDO_EM_CORES_PREVIEW_INFO } from "@/lib/adsBriefingPreview";
 import { AgencyRequestCenter } from "@/components/whitelabel/AgencyRequestCenter";
 import { agencySiteHref } from "@/lib/agencyContextLink";
-import { isNovemberCampaignAllowed } from "@/lib/novemberCampaignAccess";
+import { isNovemberCampaignAllowed, isNovemberCampaignArchived } from "@/lib/novemberCampaignAccess";
 import { CampaignHero } from "@/components/campaign/CampaignHero";
 import { CategoryRail } from "@/components/campaign/CategoryRail";
 import { FeaturedOffers } from "@/components/campaign/FeaturedOffers";
@@ -30,7 +31,19 @@ const differentials = [
   { icon: Plane, title: "Suporte em toda a viagem", text: "Do planejamento ao retorno, estamos com você." },
 ];
 
+function ArchivedCampaignRedirect() {
+  useEffect(() => { window.location.replace("/"); }, []);
+  return <><Helmet><meta name="robots" content="noindex, follow" /></Helmet><a href="/">Voltar ao início</a></>;
+}
+
 export default function NovemberCampaignPreview() {
+  const { hostname, search } = window.location;
+  if (isNovemberCampaignArchived(hostname)) return <ArchivedCampaignRedirect />;
+  if (!isNovemberCampaignAllowed(hostname, search)) return <BrowserRouter><NotFound /></BrowserRouter>;
+  return <NovemberCampaignContent />;
+}
+
+function NovemberCampaignContent() {
   const [category, setCategory] = useState("todos");
   const [period, setPeriod] = useState("todos");
   const [contact, setContact] = useState(false);
@@ -38,8 +51,6 @@ export default function NovemberCampaignPreview() {
   useAgencyFavicon(mundoFavicon.url);
   const { data: publicOffers = [] } = usePublicOffers("omundoemcores.com.br");
   const realOffers = useMemo(() => publicOffers.filter(o => offerInChannel(o, "novembro")).map(o => campaignOfferFromPublic(o, campaignImages.hero)), [publicOffers]);
-  const allowed = isNovemberCampaignAllowed(window.location.hostname, window.location.search);
-  if (!allowed) return <BrowserRouter><NotFound /></BrowserRouter>;
   const offers = filterCampaignOffers(realOffers, category, period);
   const onSelectOffer = (offer: CampaignOffer) => {
     // Oferta por imagem sem link: WhatsApp direto, já identificando a oferta.

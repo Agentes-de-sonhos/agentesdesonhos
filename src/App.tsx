@@ -212,8 +212,7 @@ const App = () => {
   if (/^\/ads-briefing-preview\/briefing-(?:27|28|29)-v1(?:\/|$)/.test(window.location.pathname) || /^\/ads-briefing-preview\/briefing-3[01]-v1(?:\/|$)/.test(window.location.pathname)) {
     return <QueryClientProvider client={queryClient}><TooltipProvider><Toaster /><Sonner /><ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/ads-briefing-preview/:jobId/*" element={<AdsBriefingPreview />} /></Routes></Suspense></BrowserRouter></ErrorBoundary></TooltipProvider></QueryClientProvider>;
   }
-  // Isolated route before tenant/auth providers: local identity only, no CRM/network.
-  // The page checks the strict preview-host + agency context allowlist; production = 404.
+  // Isolated campaign route: archived on Mundo production hosts; technical preview stays scoped.
   if (window.location.pathname.replace(/\/+$/, "") === NOVEMBER_CAMPAIGN_PATH) {
     return <QueryClientProvider client={queryClient}><TooltipProvider><ErrorBoundary><Suspense fallback={<PageFallback />}><NovemberCampaignPreview /></Suspense></ErrorBoundary></TooltipProvider></QueryClientProvider>;
   }

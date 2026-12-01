@@ -58,6 +58,7 @@ import { AgencyOffersHomeSection } from "@/components/whitelabel/AgencyOffersHom
 import { CruiseSeasonHomeTeaser } from "@/components/cruise-season/CruiseSeasonHomeTeaser";
 import { CruiseSeasonAuthorityBlock, CruiseSeasonHelp } from "@/components/cruise-season/CruiseSeasonAuthorityBlock";
 import { NovemberHomeTeaser } from "@/components/campaign/NovemberHomeTeaser";
+import { MUNDO_NOVEMBER_CAMPAIGN_PUBLIC } from "@/lib/mundoNovemberCampaign";
 import { PinkFridayHome } from "@/components/campaign/PinkFriday";
 import { pinkFridayMode } from "@/lib/pinkFriday";
 
@@ -663,8 +664,8 @@ export default function AgencySiteHome({
       }
       resolved.sort((a, b) => a.order - b.order);
     }
-    // O Mundo em Cores: resumo das Oportunidades de Novembro logo antes do Xcaret.
-    if (profile.key === "mundoEmCoresBriefing14") {
+    // Campanha temporária da O Mundo em Cores, preservada para futura reativação.
+    if (MUNDO_NOVEMBER_CAMPAIGN_PUBLIC && profile.key === "mundoEmCoresBriefing14") {
       const at = resolved.findIndex((s) => s.key === "modules");
       if (at >= 0) resolved.splice(at, 0,
         { ...resolved[at], key: NOVEMBER_TEASER_KEY, label: "Ofertas Novembro" });

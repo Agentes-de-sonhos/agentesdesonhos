@@ -1,3 +1,4 @@
+import { MUNDO_NOVEMBER_CAMPAIGN_PATH, MUNDO_NOVEMBER_CAMPAIGN_PUBLIC } from "@/lib/mundoNovemberCampaign";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { BARDELLI_IMM_PREVIEW_HOST, BARDELLI_IMM_PREVIEW_JOB_ID, buildBardelliImmPreview } from "@/lib/bardelliImmPreview";
 /**
@@ -298,7 +299,7 @@ export const MUNDO_EM_CORES_PREVIEW_PROFILE: AgencySiteProfile = {
   campaignCardPresentation: "photoAbove",
   nav: [
     { label: "Início", to: "/" },
-    { label: "Oportunidades de Novembro", to: "/oportunidades-novembro" },
+    ...(MUNDO_NOVEMBER_CAMPAIGN_PUBLIC ? [{ label: "Oportunidades de Novembro", to: MUNDO_NOVEMBER_CAMPAIGN_PATH }] : []),
     { label: "Especialidades", to: "/#campanhas", children: [
       { label: "Disney", to: "/disney" },
       { label: "Universal Orlando", to: "/universal" },

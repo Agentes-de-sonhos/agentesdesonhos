@@ -80,7 +80,6 @@ describe("O Mundo em Cores approved isolated presentation", () => {
     const links = siteNavLinks("www.omundoemcores.com.br");
     expect(links.map((l) => l.label)).toEqual([
       "Início",
-      "Oportunidades de Novembro",
       "Especialidades",
       "Destinos",
       "Sobre",
