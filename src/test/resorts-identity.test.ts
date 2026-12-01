@@ -28,3 +28,14 @@ describe('shared resort identities', () => {
     expect(getResortPage('costa-do-sauipe-resorts')?.description[0]).toContain('Terra Resort');
   });
 });
+
+describe('Carmel resorts', () => {
+  it.each(['carmel-taiba', 'carmel-cumbuco', 'carmel-charme'])('%s uses only official Carmel photos, 10+ images, in Ceará', (slug) => {
+    const p = getResortPage(slug)!;
+    expect(p.state).toBe('Ceará');
+    expect(p.photos.length).toBeGreaterThanOrEqual(10);
+    expect(p.photos.every(x => x.url.startsWith(`/resorts/${slug}/`))).toBe(true);
+    expect(p.google).toBeUndefined();
+    expect(p.description.length).toBe(3);
+  });
+});

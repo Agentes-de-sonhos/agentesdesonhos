@@ -114,7 +114,7 @@ export function HotelQuoteBox({
         hotelSlug, hotelName, checkIn, checkOut, adults,
         childrenAges: ages as number[],
         ...(extras?.length ? { extras: extraVals } : {}),
-        contact: parsed.data,
+        contact: parsed.data as HotelQuoteRequest["contact"],
       };
       if (onSubmit) await onSubmit(req);
       else await new Promise((r) => setTimeout(r, 600));

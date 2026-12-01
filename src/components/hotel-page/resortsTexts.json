@@ -2684,5 +2684,122 @@
     "description": "A estrutura infantil amplia as possibilidades das viagens em família."
    }
   ]
+ },
+ "carmel-taiba": {
+  "description": [
+   "O Carmel Taíba Exclusive Resort fica na Praia da Taíba, em São Gonçalo do Amarante, a cerca de 75 km de Fortaleza. É o endereço mais exclusivo da rede Carmel: são apenas 36 vilas, distribuídas em 10 categorias, com arquitetura contemporânea que une o luxo ao regionalismo cearense e se integra à paisagem de mar, coqueiros e dunas.",
+   "As vilas são o grande destaque. Há opções com piscina e jardim exclusivos, como a Vila Renda, de 130 m², com saída do banheiro direto para banheira e piscina privativas, e a Vila Nordestina Rendeira, de 170 m², para até quatro hóspedes. Já a Vila Árvore, voltada para o mar, tem banheira balinesa esculpida em pedra e fica perto dos restaurantes e do bar da praia.",
+   "A agenda de experiências é feita para viver o Ceará em outro ritmo: café da manhã servido na barca, jantar romântico, passeio de buggy pelas dunas, bikes adaptadas para a areia, yoga ao ar livre, Oficina Mãos na Argila e o Spa Carmel by Caudalie. A rede integra curadorias como Virtuoso, Kiwi Collection e BLTA, e o Carmel Taíba recebeu Uma Chave no Guia MICHELIN 2026."
+  ],
+  "amenities": [
+   {
+    "icon": "beach",
+    "label": "Apenas 36 vilas",
+    "description": "Exclusividade e privacidade na Praia da Taíba."
+   },
+   {
+    "icon": "pool",
+    "label": "Piscinas privativas",
+    "description": "Vilas com piscina e jardim exclusivos."
+   },
+   {
+    "icon": "spa",
+    "label": "Spa Carmel by Caudalie",
+    "description": "Tratamentos faciais e corporais da marca francesa."
+   },
+   {
+    "icon": "leisure",
+    "label": "Buggy pelas dunas",
+    "description": "Passeio com motorista credenciado, mediante reserva."
+   },
+   {
+    "icon": "food",
+    "label": "Sabores do Ceará",
+    "description": "Gastronomia autoral com ingredientes regionais."
+   },
+   {
+    "icon": "leisure",
+    "label": "Guia MICHELIN 2026",
+    "description": "Reconhecido com Uma Chave MICHELIN."
+   }
+  ]
+ },
+ "carmel-cumbuco": {
+  "description": [
+   "O Carmel Cumbuco Resort fica na Praia do Cumbuco, em Caucaia, a cerca de 30 km de Fortaleza. É o lado mais vibrante da rede Carmel: um resort com 88 suítes em seis categorias, numa praia conhecida pelos ventos constantes, que fazem da região um dos melhores pontos do mundo para os esportes náuticos.",
+   "O kitesurf é o grande diferencial. Na Carmel Kite, escola própria do resort, os hóspedes fazem aulas com instrutores filiados, para todos os níveis, e contam com guarderia completa para os equipamentos. Para quem prefere descansar, há suítes com piscina privativa, suítes com banheira e o Spa Carmel by Caudalie.",
+   "A programação também inclui passeio de jangada guiado por um pescador da comunidade, buggy pelas dunas, beach tennis e vôlei de praia, bikes na areia, Oficina Mãos na Argila, piquenique à beira-mar e o Churrasco do Mar, com frutos do mar, carnes e aves ao som das ondas. Uma boa escolha para casais ativos, grupos de amigos e famílias."
+  ],
+  "amenities": [
+   {
+    "icon": "beach",
+    "label": "Carmel Kite",
+    "description": "Escola própria de kitesurf com guarderia completa."
+   },
+   {
+    "icon": "pool",
+    "label": "Suítes com piscina",
+    "description": "Categorias com piscina privativa ou banheira."
+   },
+   {
+    "icon": "spa",
+    "label": "Spa Carmel by Caudalie",
+    "description": "Massagens e tratamentos com produtos Caudalie."
+   },
+   {
+    "icon": "leisure",
+    "label": "Passeio de jangada",
+    "description": "Guiado por um pescador da comunidade, até 5 pessoas."
+   },
+   {
+    "icon": "food",
+    "label": "Churrasco do Mar",
+    "description": "Noite gastronômica à beira-mar."
+   },
+   {
+    "icon": "kids",
+    "label": "Esportes de praia",
+    "description": "Beach tennis, vôlei e bikes adaptadas para a areia."
+   }
+  ]
+ },
+ "carmel-charme": {
+  "description": [
+   "O Carmel Charme Resort fica na Praia do Barro Preto, uma sossegada vila de pescadores em Aquiraz, a cerca de 40 km de Fortaleza. Inaugurado em 2011 no lugar da antiga casa de veraneio da família Carneiro de Melo, é o resort que deu origem à rede Carmel e mantém uma proposta mais intimista, com os pés na areia.",
+   "A praia é tranquila, de água quente e areia fina, e a estrutura acolhedora convida a desacelerar. São sete categorias de acomodação, entre suítes, lofts e bangalôs, incluindo opções com hidromassagem, todas cercadas por jardins e com o mar como cenário. Para as crianças, há o espaço Carmelzinho.",
+   "Entre as experiências estão o café da manhã no gazebo, o piquenique Carmel ao fim da tarde, passeio de jangada e de buggy pelas dunas e lagoas, quadra de tênis de saibro coberta, beach tennis, Oficina Mãos na Argila e o Spa Carmel by Caudalie. Um refúgio ideal para casais e famílias que buscam sossego com sofisticação."
+  ],
+  "amenities": [
+   {
+    "icon": "beach",
+    "label": "Pé na areia",
+    "description": "Praia tranquila de água quente e areia fina."
+   },
+   {
+    "icon": "spa",
+    "label": "Spa Carmel by Caudalie",
+    "description": "Tratamentos e massagens relaxantes."
+   },
+   {
+    "icon": "leisure",
+    "label": "Tênis de saibro",
+    "description": "Quadra coberta, além de beach tennis."
+   },
+   {
+    "icon": "food",
+    "label": "Café no gazebo",
+    "description": "Café da manhã especial, mediante reserva."
+   },
+   {
+    "icon": "kids",
+    "label": "Carmelzinho",
+    "description": "Espaço dedicado às crianças."
+   },
+   {
+    "icon": "leisure",
+    "label": "Desde 2011",
+    "description": "O resort que deu origem à rede Carmel."
+   }
+  ]
  }
 }
