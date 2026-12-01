@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Briefcase, CalendarDays, CarFront, CircleHelp, ClipboardCheck, Headphones, MapPin, Route, ShieldCheck, WalletCards } from "lucide-react";
+import { CalendarDays, CircleHelp, ClipboardCheck, Headphones, Route, ShieldCheck, WalletCards } from "lucide-react";
 import { rentalDefaults, rentalRequest, validateRentalStep, type RentalInputs } from "./rentalModel";
 import "./carRental.css";
 
@@ -116,7 +116,7 @@ export default function CarRentalContent(props: Props) {
     <section className="cr-hero" aria-labelledby="cr-headline">
       <div className="cr-bound cr-hero-layout">
         <div className="cr-intro"><p className="cr-kicker">Locação de carro · Brasil e exterior</p><h1 id="cr-headline">O carro certo para a sua viagem</h1><p className="cr-lead">A diária é só uma parte da conta. A agência compara as condições da locação e explica o que está incluído antes de você reservar.</p><a className="cr-button" href="#cotar-carro">Pedir cotação</a><p className="cr-small">Sem compromisso de reserva.</p></div>
-        <div className="cr-hero-graphic" aria-hidden="true"><div className="cr-hero-eyebrow">LOCAÇÃO SOB MEDIDA</div><div className="cr-route-art"><div><MapPin/><span>Retirada</span></div><div className="cr-route-line"><CarFront/></div><div><MapPin/><span>Devolução</span></div></div><div className="cr-hero-tags"><span><ShieldCheck/>Proteções</span><span><Briefcase/>Espaço e bagagem</span></div></div>
+        <img className="cr-hero-photo" src="/car-rental-media/capa-locacao.webp" alt="Viajante colocando malas no porta-malas de um carro em uma estrada litorânea" width={960} height={720} fetchPriority="high" />
       </div>
     </section>
     <section className="cr-bound cr-section" aria-labelledby="cr-why"><div className="cr-heading"><p className="cr-kicker">Por que cotar com a agência?</p><h2 id="cr-why">Duas diárias parecidas podem ter condições bem diferentes</h2><p>Reservar on-line ou no balcão é possível. A diferença é ter alguém olhando para o conjunto da viagem, não só para o preço que aparece primeiro.</p></div>

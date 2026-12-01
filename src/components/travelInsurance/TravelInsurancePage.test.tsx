@@ -13,6 +13,7 @@ afterEach(cleanup);
 
 it("mantém os campos ao voltar e não aciona o CRM na prévia", () => {
   render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname="example.test" preview/></MemoryRouter></HelmetProvider>);
+  expect(screen.getByRole("img", { name: /Família observando os aviões/ })).toHaveAttribute("src", "/seguro-viagem/capa-seguro.webp");
   const field = (name: RegExp | string, value: string) => fireEvent.change(screen.getByLabelText(name), { target: { value } });
   const button = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
   field("Países do roteiro", "França");

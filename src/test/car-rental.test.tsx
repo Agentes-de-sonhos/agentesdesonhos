@@ -40,7 +40,8 @@ describe("locação de carro", () => {
   it("preserves values across steps and does not submit from review", () => {
     const transport=vi.fn();
     render(<CarRentalContent preview submit={transport}/>);
-    expect(screen.getAllByRole("img")).toHaveLength(12);
+    expect(screen.getAllByRole("img")).toHaveLength(13);
+    expect(screen.getByRole("img", { name: /Viajante colocando malas/ })).toHaveAttribute("src", "/car-rental-media/capa-locacao.webp");
     fillJourney();
     expect(screen.queryByLabelText("País de retirada")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button",{name:"Voltar"}));
