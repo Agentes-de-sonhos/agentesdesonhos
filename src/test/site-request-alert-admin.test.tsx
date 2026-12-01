@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
@@ -30,14 +30,18 @@ vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ user: { id: "11111111-1111-4111-8111-111111111111" } }),
 }));
 
+import { AgencyAdminNavProvider } from "@/lib/agencyAdminNav";
 import { NewSiteRequestAlert } from "@/components/leads/NewSiteRequestAlert";
 
-function renderAlert() {
+const SITE_OWNER = "77777777-7777-4777-8777-777777777777";
+const OTHER_OWNER = "88888888-8888-4888-8888-888888888888";
+
+function renderAlert(inAgency: boolean) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
       <MemoryRouter>
-        <NewSiteRequestAlert />
+        {inAgency ? <AgencyAdminNavProvider><NewSiteRequestAlert agencyOwnerId={SITE_OWNER} /></AgencyAdminNavProvider> : <NewSiteRequestAlert agencyOwnerId={SITE_OWNER} />}
       </MemoryRouter>
     </QueryClientProvider>,
   );
@@ -49,34 +53,23 @@ beforeEach(() => {
 });
 
 describe("aviso na tela das solicitações do site", () => {
-  it("agente comum só escuta as solicitações do próprio site", async () => {
-    role = "agente";
-    renderAlert();
-    await waitFor(() => expect(subscriptions.length).toBe(1));
-    expect(subscriptions[0].filter).toBe("agency_user_id=eq.11111111-1111-4111-8111-111111111111");
+  it("não assina nem mostra avisos no painel da plataforma", () => {
+    role = "admin";
+    renderAlert(false);
+    expect(subscriptions).toHaveLength(0);
+    expect(screen.queryByText("Nova solicitação recebida pelo site")).not.toBeInTheDocument();
   });
 
-  it("administrador escuta todas as agências e vê o site de origem", async () => {
+  it("administrador na gestão só recebe pedidos da agência aberta", async () => {
     role = "admin";
-    renderAlert();
-    await waitFor(() => expect(subscriptions.length).toBe(1));
-    expect(subscriptions[0].filter).toBeUndefined();
+    renderAlert(true);
+    await waitFor(() => expect(subscriptions).toHaveLength(1));
+    expect(subscriptions[0].filter).toBe(`agency_user_id=eq.${SITE_OWNER}`);
 
-    handler?.({
-      new: {
-        id: "22222222-2222-4222-8222-222222222222",
-        lead_name: "Teste WhatsApp",
-        service_label: "Aéreo",
-        destination: "Orlando (MCO)",
-        hostname: "destinoscomaju.com.br",
-        opportunity_id: "33333333-3333-4333-8333-333333333333",
-        created_at: "2026-09-28T14:27:52Z",
-      },
-    });
-
+    const row = { id: "req-1", lead_name: "Teste", hostname: "www.immturismo.com.br" };
+    act(() => handler?.({ new: { ...row, agency_user_id: OTHER_OWNER } }));
+    expect(screen.queryByText("Nova solicitação recebida pelo site")).not.toBeInTheDocument();
+    act(() => handler?.({ new: { ...row, agency_user_id: SITE_OWNER } }));
     expect(await screen.findByText("Nova solicitação recebida pelo site")).toBeInTheDocument();
-    expect(await screen.findByText("destinoscomaju.com.br")).toBeInTheDocument();
-    expect(screen.getByText("Aéreo")).toBeInTheDocument();
-    expect(screen.getByTestId("site-request-open")).toBeInTheDocument();
   });
 });

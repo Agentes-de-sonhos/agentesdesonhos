@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Globe, ArrowRight, X } from "lucide-react";
-import { opportunityDeepLink, useAgencySiteRequestAlerts } from "@/hooks/useAgencySiteRequestAlerts";
-import { useAdminNav } from "@/lib/agencyAdminNav";
+import { useAgencySiteRequestAlerts } from "@/hooks/useAgencySiteRequestAlerts";
+import { useAdminNav, useIsAgencyAdminContext } from "@/lib/agencyAdminNav";
 
 /**
  * Instância única por página: o painel white label monta este aviso dentro de
@@ -13,7 +13,12 @@ import { useAdminNav } from "@/lib/agencyAdminNav";
  */
 let activeOwner: symbol | null = null;
 
-export function NewSiteRequestAlert() {
+export function NewSiteRequestAlert({ agencyOwnerId }: { agencyOwnerId: string }) {
+  if (!useIsAgencyAdminContext() || !agencyOwnerId) return null;
+  return <AgencyAlertInstance key={agencyOwnerId} agencyOwnerId={agencyOwnerId} />;
+}
+
+function AgencyAlertInstance({ agencyOwnerId }: { agencyOwnerId: string }) {
   const tokenRef = useRef<symbol>(Symbol("site-request-alert"));
   const [owner, setOwner] = useState(false);
 
@@ -31,7 +36,7 @@ export function NewSiteRequestAlert() {
   }, []);
 
   if (!owner) return null;
-  return <SiteRequestAlertDialog />;
+  return <SiteRequestAlertDialog agencyOwnerId={agencyOwnerId} />;
 }
 
 function formatDateTime(iso: string) {
@@ -47,10 +52,10 @@ function formatDateTime(iso: string) {
  * pelo site da agência — inclusive dentro da própria Gestão de Oportunidades.
  * Aparece uma única vez por solicitação.
  */
-function SiteRequestAlertDialog() {
+function SiteRequestAlertDialog({ agencyOwnerId }: { agencyOwnerId: string }) {
   const navigate = useNavigate();
   const nav = useAdminNav();
-  const { current, pending, dismiss } = useAgencySiteRequestAlerts();
+  const { current, pending, dismiss } = useAgencySiteRequestAlerts(agencyOwnerId);
   const chimedRef = useRef<string | null>(null);
 
   // Aviso sonoro discreto, uma única vez por solicitação.
@@ -71,9 +76,7 @@ function SiteRequestAlertDialog() {
   const open = () => {
     if (!current) return;
     // No painel white label o funil vive em /gestao/crm/funil.
-    const href = nav.isAgencyAdmin
-      ? `${nav.crm("funil")}${current.opportunity_id ? `?opportunity=${current.opportunity_id}` : ""}`
-      : opportunityDeepLink(current.opportunity_id);
+    const href = `${nav.crm("funil")}${current.opportunity_id ? `?opportunity=${encodeURIComponent(current.opportunity_id)}` : ""}`;
     dismiss();
     navigate(href);
   };

@@ -167,7 +167,7 @@ function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalIn
     <AgencyAdminLayout info={info}>
       {routes}
       {/* Aviso em tempo real das solicitações recebidas pelo site da agência. */}
-      <NewSiteRequestAlert />
+      {!siteLab && <NewSiteRequestAlert key={info.user_id} agencyOwnerId={info.user_id} />}
     </AgencyAdminLayout>
   );
 }

@@ -6,7 +6,9 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AgencyAdminNavProvider } from "@/lib/agencyAdminNav";
 import { NewSiteRequestAlert } from "@/components/leads/NewSiteRequestAlert";
 
+const AGENCY_ID = "44444444-4444-4444-8444-444444444444";
 const ROW = {
+  agency_user_id: AGENCY_ID,
   id: "req-1",
   lead_name: "Cliente Teste",
   service_label: "Aéreo",
@@ -71,7 +73,7 @@ describe("aviso de solicitação dentro do painel white label", () => {
   });
 
   it("mostra o aviso e abre a oportunidade no funil do painel", async () => {
-    setup(<NewSiteRequestAlert />);
+    setup(<NewSiteRequestAlert agencyOwnerId={AGENCY_ID} />);
     await waitFor(() => expect(handler).toBeTruthy());
     handler!({ new: ROW });
 
@@ -89,8 +91,8 @@ describe("aviso de solicitação dentro do painel white label", () => {
   it("não duplica o aviso quando montado em mais de uma aba", async () => {
     setup(
       <>
-        <NewSiteRequestAlert />
-        <NewSiteRequestAlert />
+        <NewSiteRequestAlert agencyOwnerId={AGENCY_ID} />
+        <NewSiteRequestAlert agencyOwnerId={AGENCY_ID} />
       </>,
     );
     await waitFor(() => expect(handler).toBeTruthy());

@@ -34,6 +34,7 @@ vi.mock("@/contexts/TeamSessionContext", () => ({
   useOptionalTeamSession: () => ({ agencyId: AGENCY_ID, loading: false }),
 }));
 
+import { AgencyAdminNavProvider } from "@/lib/agencyAdminNav";
 import { NewSiteRequestAlert } from "@/components/leads/NewSiteRequestAlert";
 
 beforeEach(() => {
@@ -46,7 +47,7 @@ describe("aviso do site para colaborador da equipe", () => {
     render(
       <QueryClientProvider client={qc}>
         <MemoryRouter>
-          <NewSiteRequestAlert />
+          <AgencyAdminNavProvider><NewSiteRequestAlert agencyOwnerId={AGENCY_ID} /></AgencyAdminNavProvider>
         </MemoryRouter>
       </QueryClientProvider>,
     );
