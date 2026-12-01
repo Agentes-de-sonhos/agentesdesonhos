@@ -2833,7 +2833,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   background: var(--shopping-brand-tint) !important;
 }
 .wl-editorial.wl-mundo.wl-shopping-official > #rodape > div:has(> .wl-footer-copyright) {
-  border-top-color: #000;
+  border-top: 1px solid hsl(var(--border));
 }
 .wl-shopping-official #rodape .wl-footer-copyright {
   padding-block: .5rem;
