@@ -18,18 +18,21 @@ beforeAll(() => {
 afterEach(cleanup);
 describe('Brazilian cruise pages', () => {
   it.each([
-    ['immturismo.com.br', true],
-    ['www.immturismo.com.br', true],
-    ['shoppingviagens.com.br', true],
-    ['www.shoppingviagens.com.br', true],
-    ['www.innovati.tur.br', false],
-    ['www.curtiviagens.com.br', false],
-    ['review.preview.local', false],
-    ['preview.immturismo.com.br', false],
-  ])('restores the original ship palette only on affected official domains (%s)', (hostname, useOriginalTheme) => {
+    'immturismo.com.br',
+    'www.immturismo.com.br',
+    'shoppingviagens.com.br',
+    'www.shoppingviagens.com.br',
+    'www.innovati.tur.br',
+    'www.curtiviagens.com.br',
+    'review.preview.local',
+    'preview.immturismo.com.br',
+  ])('uses the neutral ship palette independently of the domain (%s)', (hostname) => {
     const ship = ships.find(s => s.shipSlug === 'msc-musica')!;
     render(<CruiseShipPage ship={ship} hostname={hostname} />);
-    expect(screen.getByTestId('cruise-ship-page').classList.contains('csp-original-palette')).toBe(useOriginalTheme);
+    const page = screen.getByTestId('cruise-ship-page');
+    expect(page).toHaveAttribute('class', 'csp');
+    const style = page.getAttribute('style') ?? '';
+    expect(style).not.toMatch(/--agency-(primary|secondary|surface):/);
     expect(screen.getByRole('link', { name: 'Roteiros' })).toHaveAttribute('href', '#csp-roteiros');
     expect(screen.getByLabelText('Duração')).toBeEnabled();
     expect(screen.getByTestId('route-details')).toBeInTheDocument();

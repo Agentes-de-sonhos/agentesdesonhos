@@ -17,19 +17,6 @@ import { agencySiteHref } from "@/lib/agencyContextLink";
  */
 const PlayIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14l11-7z" /></svg>;
 
-/**
- * Agency palette from the site's own theme tokens (preset themes expose HSL
- * tokens; custom brands also set --brand-*). Nav/titles use the agency ink so
- * contrast stays readable whatever the accent color is.
- */
-const brandVars = {
-  "--agency-primary": "hsl(var(--primary, 183 55% 29%))",
-  "--agency-on-primary": "hsl(var(--primary-foreground, 0 0% 100%))",
-  "--agency-secondary": "hsl(var(--wl-ink, var(--foreground, 200 51% 16%)))",
-  "--agency-on-secondary": "#fff",
-  "--agency-surface": "var(--brand-tertiary, hsl(var(--wl-sand, var(--secondary, 40 23% 95%))))",
-} as CSSProperties;
-
 const maskPhone = (raw: string) => {
   const digits = raw.replace(/\D/g, "").slice(0, 11);
   if (digits.length <= 2) return digits ? `(${digits}` : "";
@@ -165,7 +152,7 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
       setMapReady(true);
       fetch(ship.routes.geography).then((r) => r.json()).then((data) => {
         if (cancelled) return;
-        L.geoJSON(data, { style: { color: "#afc3c0", weight: 1, fillColor: "#f8f7f1", fillOpacity: 1 }, interactive: false }).addTo(map).bringToBack();
+        L.geoJSON(data, { style: { color: "#bdbdbd", weight: 1, fillColor: "#fafafa", fillOpacity: 1 }, interactive: false }).addTo(map).bringToBack();
       }).catch(() => setMapStatus("Não foi possível carregar a base geográfica."));
     }).catch(() => setMapStatus("Não foi possível carregar a base geográfica."));
     return () => { cancelled = true; mapRef.current?.remove(); mapRef.current = null; };
@@ -176,7 +163,7 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
     if (!L || !map) return;
     layerRef.current?.remove();
     if (!variant) return;
-    const color = (rootRef.current && getComputedStyle(rootRef.current).getPropertyValue("--teal").trim()) || "#216d73";
+    const color = (rootRef.current && getComputedStyle(rootRef.current).getPropertyValue("--teal").trim()) || "#111111";
     layerRef.current?.remove();
     const layer = L.layerGroup().addTo(map);
     layerRef.current = layer;
@@ -291,10 +278,8 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
   const cur = pic >= 0 ? photos[pic] : null;
   const anchors: [string, string][] = [["csp-sobre", "O navio"], ["csp-experiencia", "Experiências"], ["csp-cabines", "Cabines"], ["csp-roteiros", "Roteiros"]];
 
-  const useOriginalPalette = /^(?:www\.)?(?:immturismo|shoppingviagens)\.com\.br$/.test(hostname.trim().toLowerCase());
-
   return (
-    <div className={useOriginalPalette ? "csp csp-original-palette" : "csp"} ref={rootRef} style={brandVars} data-testid="cruise-ship-page">
+    <div className="csp" ref={rootRef} data-testid="cruise-ship-page">
       <main>
         <div className="intro">
           <div className="eyebrow">{ship.eyebrow}</div>
