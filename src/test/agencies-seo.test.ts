@@ -13,6 +13,8 @@ const SITES: [string, string][] = [
   ["www.paraisoviagens.com", "paraisoviagens.com"],
   ["innovati.tur.br", "www.innovati.tur.br"],
   ["www.innovati.tur.br", "www.innovati.tur.br"],
+  ["shoppingviagens.com.br", "www.shoppingviagens.com.br"],
+  ["www.shoppingviagens.com.br", "www.shoppingviagens.com.br"],
 ];
 
 describe("SEO das agências no ar", () => {
