@@ -70,6 +70,9 @@ export function useAgenda(year?: number) {
         .eq("user_id", user.id)
         .is("deleted_at", null)
         .neq("event_type", "followup")
+        // Viagens espelhadas (trip_id) existem só para envio ao Google;
+        // a Agenda já mostra a viagem a partir da carteira.
+        .is("trip_id", null)
         // Eventos importados do Google pela versão antiga ficam preservados,
         // mas não aparecem mais na gestão (sincronização agora é só de envio).
         .or("source.is.null,source.neq.google")

@@ -512,6 +512,13 @@
       "when": 1796228839281,
       "tag": "0072_gcal_push_only",
       "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1796237348584,
+      "tag": "0073_calendar_sync_trips_followups",
+      "breakpoints": true
     }
   ]
 }
