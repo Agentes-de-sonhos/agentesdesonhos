@@ -29,3 +29,15 @@ Deno.test("Queda do Unsplash usa Pexels; sem chaves não consulta nada", async (
   assertEquals(none, { photos: [], providers: { unsplash: "missing_key", pexels: "missing_key" } });
   assertEquals(calls, 0);
 });
+
+Deno.test("Busca as duas fontes: até 5 de cada, sem completar com fotos fracas; curtidas só desempatam", async () => {
+  const many = Array.from({ length: 8 }, (_, i) => ({ ...un(`u${i}`, `Sagrada Familia view ${i}`), likes: i }));
+  const f = ((url: string) => url.includes("unsplash")
+    ? res({ results: [...many, un("weak", "blue sky")] })
+    : res({ photos: Array.from({ length: 8 }, (_, i) => px(i + 1, `Barcelona skyline ${i}`)) })) as typeof fetch;
+  const r = await searchStockPhotos("Barcelona", { unsplash: "k", pexels: "k" }, f);
+  assertEquals(r.photos.filter(p => p.source === "unsplash").length, 5);
+  assertEquals(r.photos.filter(p => p.source === "pexels").length, 5);
+  assertEquals(r.photos[0].id, "unsplash:u7");
+  assert(!r.photos.some(p => p.id === "unsplash:weak"));
+});

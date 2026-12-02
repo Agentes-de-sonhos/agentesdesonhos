@@ -1,4 +1,4 @@
-// Busca de fotos de destino para ofertas: Unsplash primeiro, Pexels como complemento.
+// Busca de fotos de destino para ofertas: até 5 do Unsplash e até 5 do Pexels, em grupos.
 // Nunca usa Google Places. O filtro de pessoas é apenas textual (descrição do provedor);
 // a conferência visual continua obrigatória para quem escolhe a foto.
 
@@ -65,14 +65,27 @@ export function mapPexels(p: any): StockPhoto | null {
 }
 
 type Fetch = typeof fetch;
+/** Quantos termos da consulta a descrição confirma (relevância real vem antes de popularidade). */
+export function relevanceScore(alt: string, query: string): number {
+  const a = fold(alt);
+  return (fold(query).match(/[a-z0-9]{3,}/g) ?? []).filter(t => !GENERIC.has(t) && a.includes(t)).length;
+}
+// deno-lint-ignore no-explicit-any
+const rawAlt = (p: any) => String(p?.alt_description || p?.description || p?.alt || "");
 async function provider(
   key: string | undefined, queries: string[], call: (q: string) => Promise<unknown[]>, map: (p: unknown) => StockPhoto | null,
+  tieBreak?: (p: unknown) => number,
 ): Promise<{ status: ProviderStatus; lists: StockPhoto[][] }> {
   if (!key) return { status: "missing_key", lists: [] };
   const settled = await Promise.allSettled(queries.map(call));
   if (settled.every(r => r.status === "rejected")) return { status: "error", lists: [] };
-  const lists = settled.map((r, i) => r.status === "fulfilled"
-    ? r.value.map(map).filter((x): x is StockPhoto => !!x && relevant(x.alt, queries[i])) : []);
+  const lists = settled.map((r, i) => {
+    if (r.status !== "fulfilled") return [];
+    // Ordenação estável: relevância textual; curtidas (só Unsplash, se vierem na busca) apenas como desempate.
+    const ranked = r.value.map((raw, pos) => ({ raw, pos, score: relevanceScore(rawAlt(raw), queries[i]), tie: tieBreak?.(raw) ?? 0 }))
+      .sort((a, b) => b.score - a.score || b.tie - a.tie || a.pos - b.pos).map(x => x.raw);
+    return ranked.map(map).filter((x): x is StockPhoto => !!x && relevant(x.alt, queries[i]));
+  });
   return { status: lists.some(l => l.length) ? "ok" : "empty", lists };
 }
 
@@ -101,17 +114,20 @@ export async function searchStockPhotos(destination: string, keys: { unsplash?: 
     if (!r.ok) throw new Error(`status_${r.status}`);
     return r.json();
   };
-  const unsplash = await provider(keys.unsplash, queries, async q =>
-    (await get(`https://api.unsplash.com/search/photos?per_page=10&orientation=landscape&content_filter=high&query=${encodeURIComponent(q)}`,
-      { Authorization: `Client-ID ${keys.unsplash}`, "Accept-Version": "v1" })).results ?? [], mapUnsplash);
-  let photos = pickVaried(unsplash.lists);
-  let pexels: { status: ProviderStatus; lists: StockPhoto[][] } = { status: "skipped", lists: [] };
-  if (photos.length < MAX) {
-    pexels = await provider(keys.pexels, queries, async q =>
+  // Orçamento: no máximo 4 consultas por fonte (8 no total), sem chamada extra por foto; resultado fica em cache na função.
+  const [unsplash, pexels] = await Promise.all([
+    provider(keys.unsplash, queries, async q =>
+      (await get(`https://api.unsplash.com/search/photos?per_page=10&orientation=landscape&content_filter=high&query=${encodeURIComponent(q)}`,
+        { Authorization: `Client-ID ${keys.unsplash}`, "Accept-Version": "v1" })).results ?? [], mapUnsplash,
+      // deno-lint-ignore no-explicit-any
+      (p: any) => Number.isFinite(Number(p?.likes)) ? Number(p.likes) : 0),
+    provider(keys.pexels, queries, async q =>
       (await get(`https://api.pexels.com/v1/search?per_page=10&orientation=landscape&query=${encodeURIComponent(q)}`,
-        { Authorization: keys.pexels! })).photos ?? [], mapPexels);
-    photos = pickVaried(pexels.lists, photos);
-  }
+        { Authorization: keys.pexels! })).photos ?? [], mapPexels),
+  ]);
+  // Até 5 por fonte, em grupos; nunca completa com fotos fracas.
+  const fromUnsplash = pickVaried(unsplash.lists);
+  const photos = [...fromUnsplash, ...pickVaried(pexels.lists, [], MAX).filter(p => !fromUnsplash.some(u => u.url === p.url))];
   return { photos, providers: { unsplash: unsplash.status, pexels: pexels.status } };
 }
 

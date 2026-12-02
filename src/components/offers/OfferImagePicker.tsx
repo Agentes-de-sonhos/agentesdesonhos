@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ImagePlus, Loader2, Search, Star, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { MAX_OFFER_DESTINATION_PHOTOS as MAX_PHOTOS, offerDestinationPhotos, photoSourceName, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
+import { MAX_OFFER_DESTINATION_PHOTOS as MAX_PHOTOS, MAX_OFFER_PHOTO_CANDIDATES, offerDestinationPhotos, offerPhotoCaption, photoSourceName, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
 
 type Choice = { photos: OfferDestinationPhoto[]; coverUrl: string };
 type Props = Choice & {
@@ -10,13 +10,18 @@ type Props = Choice & {
   onChange: (choice: Choice) => void;
 };
 
+function failedNote(r: { providers?: Record<string, string> }) {
+  const down = (["unsplash", "pexels"] as const).filter((k) => r.providers?.[k] === "error" || r.providers?.[k] === "missing_key");
+  return down.length === 1 ? ` (${down[0] === "unsplash" ? "Unsplash" : "Pexels"} não respondeu; mostrando a outra fonte)` : "";
+}
+
 export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Props) {
   const query = destination.trim();
   const cover = coverUrl.trim();
   const hasManualCover = Boolean(cover && !photos.some((p) => p.url === cover));
   const selectionLimit = MAX_PHOTOS - (hasManualCover ? 1 : 0);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ query: string; photos: OfferDestinationPhoto[]; failed?: boolean }>();
+  const [result, setResult] = useState<{ query: string; photos: OfferDestinationPhoto[]; failed?: boolean; providers?: Record<string, string> }>();
   const current = result?.query === query ? result : undefined;
 
   async function search() {
@@ -26,8 +31,8 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
     try {
       const { data, error } = await supabase.functions.invoke("offer-destination-photos", { body: { destination: query, sources: "stock" } });
       if (error || !Array.isArray(data?.photos)) throw new Error("Invalid photo response");
-      const candidates = offerDestinationPhotos(data.photos).filter((p, index, all) => all.findIndex(({ id }) => id === p.id) === index);
-      setResult({ query, photos: candidates });
+      const candidates = offerDestinationPhotos(data.photos, MAX_OFFER_PHOTO_CANDIDATES).filter((p, index, all) => all.findIndex(({ id }) => id === p.id) === index);
+      setResult({ query, photos: candidates, providers: data.providers && typeof data.providers === "object" ? data.providers : undefined });
     } catch {
       setResult({ query, photos: [], failed: true });
     } finally {
@@ -67,7 +72,7 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
           ? "A busca de fotos não está disponível agora. Use o campo de link próprio da capa ou tente novamente mais tarde."
           : current?.photos.length === 0
             ? "Nenhuma foto adequada foi encontrada no Unsplash nem no Pexels. Use o campo de link próprio da capa ou tente o nome da cidade e do país."
-            : current?.photos.length ? `${current.photos.length} sugestões para ${query}.` : null}
+            : current?.photos.length ? `${current.photos.length} sugestões para ${query}${failedNote(current)}.` : null}
       </div>
 
       {hasManualCover && photos.length >= selectionLimit && (
@@ -103,27 +108,45 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
       )}
 
       {!!current?.photos.length && (
-        <div className="space-y-2">
-          <p className="text-xs font-medium">Sugestões — confira visualmente se não há pessoas reconhecíveis</p>
-          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {current.photos.map((photo, index) => {
-              const selected = photos.some((p) => p.id === photo.id || p.url === photo.url);
-              return (
-                <li key={photo.id} className="min-w-0 overflow-hidden rounded-lg border border-border bg-background">
-                  <img src={photo.url} alt={photo.alt} loading="lazy" className="aspect-video w-full bg-muted object-cover" />
-                  <div className="grid gap-1.5 p-1.5">
-                    <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="block truncate text-xs text-muted-foreground underline-offset-2 hover:underline" title={`${photo.author} · ${photoSourceName(photo)}`}>
-                      {photo.author} · {photoSourceName(photo)}
-                    </a>
-                    <Button type="button" size="sm" variant="outline" className="w-full px-1.5 text-xs" disabled={selected || (photos.length >= selectionLimit && photo.url !== cover)} aria-label={`${selected ? "Selecionada" : "Selecionar foto"} ${index + 1}: ${photo.alt}`} onClick={() => add(photo)}>
-                      <ImagePlus className="size-3.5" aria-hidden="true" />
-                      {selected ? "Selecionada" : "Selecionar"}
-                    </Button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+        <div className="space-y-3">
+          <p className="text-xs font-medium">Sugestões — confira visualmente se não há pessoas reconhecíveis, inclusive ao fundo</p>
+          {(["unsplash", "pexels", "commons"] as const).map((source) => {
+            const group = current.photos.filter((p) => (p.source ?? "commons") === source);
+            if (source === "commons" && group.length === 0) return null;
+            const name = photoSourceName({ source });
+            const status = current.providers?.[source];
+            return (
+              <section key={source} aria-label={`Sugestões do ${name}`} className="space-y-1.5">
+                <h4 className="text-xs font-semibold text-foreground">Do {name} ({group.length})</h4>
+                {group.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">{status === "error" || status === "missing_key" ? `${name} não respondeu agora.` : `Nenhuma foto adequada no ${name}.`}</p>
+                ) : (
+                  <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {group.map((photo) => {
+                      const index = current.photos.indexOf(photo);
+                      const selected = photos.some((p) => p.id === photo.id || p.url === photo.url);
+                      return (
+                        <li key={photo.id} className="min-w-0 overflow-hidden rounded-lg border border-border bg-background">
+                          <img src={photo.url} alt={photo.alt} loading="lazy" className="aspect-video w-full bg-muted object-cover" />
+                          <div className="grid gap-1.5 p-1.5">
+                            <p className="line-clamp-2 text-xs font-medium text-foreground">{offerPhotoCaption(photo)}</p>
+                            <p className="truncate text-[11px] text-muted-foreground">
+                              Foto de {photo.authorUrl ? <a href={photo.authorUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">{photo.author}</a> : photo.author}
+                              {" no "}<a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">{name}</a>
+                            </p>
+                            <Button type="button" size="sm" variant="outline" className="w-full px-1.5 text-xs" disabled={selected || (photos.length >= selectionLimit && photo.url !== cover)} aria-label={`${selected ? "Selecionada" : "Selecionar foto"} ${index + 1}: ${photo.alt}`} onClick={() => add(photo)}>
+                              <ImagePlus className="size-3.5" aria-hidden="true" />
+                              {selected ? "Selecionada" : "Selecionar"}
+                            </Button>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
         </div>
       )}
     </fieldset>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MAX_OFFER_DESTINATION_PHOTOS, offerDestinationPhotos, photoSourceName, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
+import { MAX_OFFER_DESTINATION_PHOTOS, offerDestinationPhotos, offerPhotoCaption, photoSourceName, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
 
 type Props = {
   coverUrl?: string | null;
@@ -87,6 +87,7 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
           </span>
         </>}
       </div>
+      {slide.credit && <p className="px-0.5 text-sm text-muted-foreground">{offerPhotoCaption(slide.credit)}</p>}
       {count > 1 && (
         <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="Escolher uma foto">
           {slides.map((photo, index) => (
