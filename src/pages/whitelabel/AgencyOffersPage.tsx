@@ -7,7 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
-import { OfferPhotoCredit } from "@/components/offers/OfferPhotoGallery";
+import { OfferPhotoCredit, PHOTO_CREDIT_OVERLAY_CLASS } from "@/components/offers/OfferPhotoGallery";
+import { isImmHostname } from "@/lib/agencyDomains";
 import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
 import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
 import { SEO } from "@/components/seo/SEO";
@@ -125,13 +126,13 @@ export function usePublicOffers(hostname: string, enabled = true) {
   });
 }
 
-export function OfferCard({ offer, href }: { offer: PublicOffer; href: string }) {
+export function OfferCard({ offer, href, creditOnPhoto = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean }) {
   const period = formatOfferPeriod(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
   const coverUrl = offer.cover_url || photos[0]?.url;
   const coverPhoto = photos.find(photo => photo.url === coverUrl);
   return (
-    <article className="flex min-w-0 flex-col">
+    <article className="relative flex min-w-0 flex-col">
     <Link
       to={href}
       className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
@@ -176,7 +177,11 @@ export function OfferCard({ offer, href }: { offer: PublicOffer; href: string })
         </div>
       </div>
     </Link>
-    {coverPhoto && <OfferPhotoCredit photo={coverPhoto} className="block px-1 pt-1.5 text-xs text-muted-foreground" />}
+    {coverPhoto && (creditOnPhoto ? (
+      <div className="pointer-events-none absolute inset-x-px top-px flex aspect-[4/3] items-end p-2" data-testid="offer-card-credit-overlay">
+        <OfferPhotoCredit photo={coverPhoto} className={PHOTO_CREDIT_OVERLAY_CLASS} />
+      </div>
+    ) : <OfferPhotoCredit photo={coverPhoto} className="block px-1 pt-1.5 text-xs text-muted-foreground" />)}
     </article>
   );
 }
@@ -246,7 +251,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
           <p className="mt-10 text-center text-sm text-muted-foreground">Nenhuma oferta com esses filtros.</p>
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((o) => <OfferCard key={o.slug} offer={o} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
+            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditOnPhoto={isImmHostname(info.hostname)} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
           </div>
         )}
       </section>

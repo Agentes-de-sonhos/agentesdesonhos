@@ -186,7 +186,7 @@ function parseWrittenAmount(rawCurrency: string, amount: string, currency: strin
 
 /** Accept only an unambiguous written installment plan (legacy imported offers). */
 function documentedInstallments(conditions: string, currency: string) {
-  const matches = [...conditions.matchAll(new RegExp("\\b(\\d{1,2})\\s*(?:[x×]|vezes|parcelas)\\s*(?:de|x)\\s*" + moneyPattern, "gi"))];
+  const matches = [...conditions.matchAll(new RegExp("\\b(\\d{1,2})\\s*(?:[x×]|vezes|parcelas)\\s*(?:(?:de|x)\\s*)?" + moneyPattern, "gi"))];
   if (matches.length !== 1) return null;
   const [, count, rawCurrency, amount] = matches[0];
   return { count: installmentCount(count), amount: parseWrittenAmount(rawCurrency, amount, currency) };

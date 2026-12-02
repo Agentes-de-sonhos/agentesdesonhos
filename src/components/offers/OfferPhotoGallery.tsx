@@ -9,7 +9,12 @@ type Props = {
   destination?: string | null;
   photos?: readonly OfferDestinationPhoto[] | null;
   grayscale?: boolean;
+  /** Opt-in (IMM): credit over the active photo instead of the list below. */
+  creditOnPhoto?: boolean;
 };
+
+export const PHOTO_CREDIT_OVERLAY_CLASS =
+  "pointer-events-auto block max-w-[calc(100%-1rem)] rounded-md bg-slate-950/70 px-2 py-1 text-[11px] leading-snug text-white backdrop-blur-sm [&_a]:inline-block [&_a]:py-0.5 [&_a]:text-white [&_a:focus-visible]:rounded-sm [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-white";
 
 type Slide = { url: string; alt: string; credit?: OfferDestinationPhoto };
 
@@ -46,7 +51,7 @@ export function OfferPhotoCredit({ photo, className }: { photo: OfferDestination
   );
 }
 
-export function OfferPhotoGallery({ coverUrl, title, destination, photos, grayscale }: Props) {
+export function OfferPhotoGallery({ coverUrl, title, destination, photos, grayscale, creditOnPhoto }: Props) {
   const cover = coverUrl?.trim();
   const fallbackAlt = [title, destination].filter(Boolean).join(" — ") || "Foto da oferta";
   const activePhotos = offerDestinationPhotos(photos);
@@ -86,6 +91,11 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
             <span className="sr-only">Foto </span>{active + 1} de {count}
           </span>
         </>}
+        {creditOnPhoto && slide.credit && (
+          <div className="absolute bottom-2.5 left-2.5 max-w-[60%] md:bottom-4 md:left-4" data-testid="offer-photo-credit-overlay">
+            <OfferPhotoCredit photo={slide.credit} className={PHOTO_CREDIT_OVERLAY_CLASS} />
+          </div>
+        )}
       </div>
       {slide.credit && <p className="px-0.5 text-sm text-muted-foreground">{offerPhotoCaption(slide.credit)}</p>}
       {count > 1 && (
@@ -101,7 +111,7 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
           ))}
         </ul>
       )}
-      {credited > 0 && (
+      {credited > 0 && !creditOnPhoto && (
         <details className="px-0.5 text-xs text-muted-foreground">
           <summary className="w-fit cursor-pointer underline-offset-2 hover:underline">{credited === 1 ? "Crédito da imagem" : "Créditos das imagens"}</summary>
           <ul className="mt-1.5 space-y-1.5">

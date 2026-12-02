@@ -12,6 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
+import { isImmHostname } from "@/lib/agencyDomains";
 import { OfferPhotoGallery } from "@/components/offers/OfferPhotoGallery";
 import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
 import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
@@ -101,7 +102,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
           image={offer.cover_url || photos[0]?.url}
         />
       )}
-      <OfferPhotoGallery coverUrl={offer.cover_url} title={offer.title} destination={offer.destination} photos={photos} grayscale={closed} />
+      <OfferPhotoGallery coverUrl={offer.cover_url} title={offer.title} destination={offer.destination} photos={photos} grayscale={closed} creditOnPhoto={isImmHostname(info.hostname)} />
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_320px]">
         <div className="space-y-5">
           <div className="flex flex-wrap gap-2">

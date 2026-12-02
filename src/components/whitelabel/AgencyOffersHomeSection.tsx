@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OfferCard, usePublicOffers } from "@/pages/whitelabel/AgencyOffersPage";
 import { offerInChannel } from "@/lib/offers";
+import { isImmHostname } from "@/lib/agencyDomains";
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 
 export function AgencyOffersHomeSection({ hostname, container }: { hostname: string; container: string }) {
@@ -17,7 +18,7 @@ export function AgencyOffersHomeSection({ hostname, container }: { hostname: str
           <p className="mt-8 text-muted-foreground">Não foi possível carregar as ofertas agora. Tente novamente mais tarde.</p>
         ) : offers.length ? (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {offers.map((offer) => <OfferCard key={offer.slug} offer={offer} href={agencyContextHref(`/ofertas/${offer.slug}`)} />)}
+            {offers.map((offer) => <OfferCard key={offer.slug} offer={offer} creditOnPhoto={isImmHostname(hostname)} href={agencyContextHref(`/ofertas/${offer.slug}`)} />)}
           </div>
         ) : <p className="mt-8 text-muted-foreground">Novas ofertas em breve.</p>}
         {offers.length > 0 && <Button asChild size="lg" className="mt-8"><a href={agencySiteHref("/ofertas")}>Ver todas as ofertas <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></a></Button>}
