@@ -11,6 +11,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { extractPdfText } from "@/lib/pdfText";
 import { useQuoteAiPilot } from "@/lib/quoteAiPilot";
 import { savePending, type PendingService } from "@/lib/quoteAiPending";
+import { persistAiServices } from "@/lib/quoteAiPersist";
+import { useQuotes } from "@/hooks/useQuotes";
+import { useAdminNav } from "@/lib/agencyAdminNav";
+import { ClientSelector } from "@/components/shared/ClientSelector";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { mapBlockToService } from "@/components/quote/full-package-import/FullPackageImportModal";
 import { computeChoiceTotals, fileFingerprint, orderItems, validateDraft, type ProposalDraft, type ProposalItem } from "@/lib/quoteAiProposal";
 
@@ -27,6 +32,10 @@ const money = (v: number | null, cur: string | null) =>
 
 export default function CriarOrcamentoIA() {
   const navigate = useNavigate();
+  const nav = useAdminNav();
+  const { createQuote } = useQuotes();
+  const [clientOpen, setClientOpen] = useState(false);
+  const [client, setClient] = useState<{ id: string; name: string } | null>(null);
   const enabled = useQuoteAiPilot();
   const [messages, setMessages] = useState<Msg[]>([{ role: "assistant", content: OPENING }]);
   const [materials, setMaterials] = useState<Material[]>([]);
@@ -117,6 +126,49 @@ export default function CriarOrcamentoIA() {
   }, [ordered]);
   const unsent = materials.some((m) => m.status === "ok" && !m.sent);
   const canCreate = !!draft && draft.items.length > 0 && draft.questions.length === 0 && !busy && !unsent;
+
+  const buildServices = (): PendingService[] => ordered.map((it) => {
+        const mapped = mapBlockToService({ id: it.id, type: it.type as any, confidence: 0.7, label: it.label, raw_excerpt: "", missing_fields: [], unexpected: false, data: it.data as any });
+        const fixed = it.amount != null && it.price_basis === "total";
+        const note = fixed ? "" : it.amount == null ? "Valor sob consulta." : `Valor informado ${money(it.amount, it.currency)} ${BASIS[it.price_basis]} — confirmar.`;
+        return {
+          service_type: mapped?.service_type || "other",
+          service_data: (mapped?.service_data as Record<string, unknown>) || { title: it.label, description: it.summary },
+          amount: fixed ? it.amount! : 0,
+          option_label: it.label,
+          description: [mapped?.description, it.summary, note].filter(Boolean).join("\n") || null,
+          selection_mode: it.role === "alternative" ? "alternative" : it.role === "optional" ? "optional" : "required",
+          group_key: it.group_key, group_title: it.group_title,
+        };
+      });
+
+  /** Fluxo direto: escolhe cliente no pop-up, cria o orçamento, grava os serviços e abre o editor. */
+  const createDirect = async () => {
+    if (!draft || !client || createdRef.current || !canCreate) return;
+    createdRef.current = true; setCreating(true);
+    let quoteId: string | null = null;
+    const services = buildServices();
+    try {
+      const q = await createQuote({
+        client_id: client.id, client_name: client.name,
+        destination: draft.destination || "", start_date: draft.start_date || "", end_date: draft.end_date || "",
+        adults_count: draft.adults ?? 2, children_count: draft.children ?? 0,
+      } as any);
+      quoteId = q.id;
+      const n = await persistAiServices(q.id, services);
+      toast.success(`Orçamento criado com ${n} serviço(s).`);
+      navigate(nav.quote(q.id));
+    } catch {
+      if (quoteId) {
+        // Orçamento já existe: guarda o restante para incluir pelo editor, sem perder nada.
+        toast.error("O orçamento foi criado, mas alguns serviços não foram gravados. Revise no editor.");
+        navigate(nav.quote(quoteId));
+        return;
+      }
+      createdRef.current = false; setCreating(false);
+      toast.error("Não foi possível criar o orçamento. A prévia foi mantida.");
+    }
+  };
 
   const create = () => {
     if (!draft || createdRef.current || !canCreate) return;
@@ -253,7 +305,7 @@ export default function CriarOrcamentoIA() {
             </section>
           )}
           {!!draft.not_included.length && <p className="text-xs text-muted-foreground">Não incluído: {draft.not_included.join("; ")}</p>}
-          <Button className="w-full" disabled={!canCreate || creating} onClick={create}>
+          <Button className="w-full" disabled={!canCreate || creating} onClick={() => setClientOpen(true)}>
             {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Criar orçamento
           </Button>
           {!canCreate && !busy && <p className="text-xs text-muted-foreground">{unsent ? "Há arquivos novos: aguarde nova análise." : draft.questions.length ? "Responda as perguntas acima para liberar." : ""}</p>}
@@ -267,6 +319,21 @@ export default function CriarOrcamentoIA() {
       <div className="mx-auto max-w-7xl space-y-4 p-4 md:p-6">
         <div className="flex items-center justify-between gap-2">
           <div>
+            <Dialog open={clientOpen} onOpenChange={(o) => { if (!creating) setClientOpen(o); }}>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Para qual cliente é este orçamento?</DialogTitle>
+                  <DialogDescription>Busque um cliente ou cadastre um novo. Em seguida o orçamento abre com todos os serviços da prévia.</DialogDescription>
+                </DialogHeader>
+                <ClientSelector value={client} onChange={setClient} required />
+                <DialogFooter>
+                  <Button variant="outline" disabled={creating} onClick={() => setClientOpen(false)}>Voltar</Button>
+                  <Button disabled={!client || creating} onClick={createDirect}>
+                    {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Criar orçamento
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
             <h1 className="text-2xl font-semibold">Criar orçamento com IA <Badge variant="outline" className="ml-2 align-middle">teste</Badge></h1>
             <p className="text-sm text-muted-foreground">Nada é gravado até você clicar em Criar orçamento.</p>
           </div>
