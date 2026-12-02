@@ -12,10 +12,10 @@ import type { HotelPageData } from "./types";
  */
 interface GoogleSnapshot {
   placeName: string; address: string; city: string;
-  rating: number | null; total: number | null; mapsUrl: string;
+  rating: number | null; total: number | null; mapsUrl: string; verifiedAt?: string;
   lat: number; lng: number;
   photos: { url: string; credit: string }[];
-  reviews: { author: string; rating?: number; text: string; relativeTime?: string }[];
+  reviews: { author: string; authorUrl?: string; rating?: number; text: string; relativeTime?: string }[];
 }
 
 const STATE_NAME: Record<string, string> = {
@@ -49,7 +49,7 @@ export function getResortPage(slug: string): HotelPageData | null {
     checkIn: texts.checkIn,
     checkOut: texts.checkOut,
     google: g.rating
-      ? { rating: g.rating, totalReviews: g.total ?? 0, reviewsUrl: g.mapsUrl, reviews: [...g.reviews].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 5) }
+      ? { rating: g.rating, totalReviews: g.total ?? 0, reviewsUrl: g.mapsUrl, verifiedAt: g.verifiedAt, reviews: [...g.reviews].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 5) }
       : undefined,
     location: { lat: g.lat, lng: g.lng, mapsUrl: g.mapsUrl },
   };

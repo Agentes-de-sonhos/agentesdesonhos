@@ -132,7 +132,9 @@ export function ReviewsCarousel({ reviews }: { reviews: HotelReview[] }) {
         <div className="mt-3 flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-full bg-primary font-semibold text-primary-foreground">{r.author.charAt(0)}</span>
           <div>
-            <p className="text-sm font-semibold">{r.author}</p>
+            {r.authorUrl ? (
+              <a href={r.authorUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold hover:underline">{r.author}</a>
+            ) : <p className="text-sm font-semibold">{r.author}</p>}
             {r.relativeTime && <p className="text-xs text-muted-foreground">{r.relativeTime}</p>}
           </div>
         </div>
@@ -242,6 +244,7 @@ export function HotelDetailsView({
                 Ver avaliações <ChevronRight className="h-4 w-4" />
               </a>
               <ReviewsCarousel reviews={g.reviews?.length ? g.reviews.slice(0, 5) : g.featuredReview ? [g.featuredReview] : []} />
+              {g.verifiedAt && <p className="mt-4 text-xs text-muted-foreground">Fonte: Google Maps · consultado em {g.verifiedAt.split("-").reverse().join("/")}</p>}
             </section>
           )}
 

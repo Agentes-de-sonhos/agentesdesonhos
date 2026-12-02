@@ -20,7 +20,7 @@ export interface HotelAmenity {
   description?: string;
 }
 
-export interface HotelReview { author: string; text: string; rating?: number; relativeTime?: string }
+export interface HotelReview { author: string; authorUrl?: string; text: string; rating?: number; relativeTime?: string }
 
 export interface HotelGoogleData {
   rating: number;
@@ -31,6 +31,8 @@ export interface HotelGoogleData {
   reviews?: HotelReview[];
   /** Indica que os números são ilustrativos (página modelo). */
   illustrative?: boolean;
+  /** Date of the manually verified Google snapshot, never a live-update claim. */
+  verifiedAt?: string;
 }
 
 export interface HotelPageData {

@@ -1,0 +1,1 @@
+- Carmel resorts use the shared static Google snapshot renderer with author links and a visible verification date, independently of their official photo galleries. Why: complete the public catalog without importing guest photos or triggering per-visitor Google requests.

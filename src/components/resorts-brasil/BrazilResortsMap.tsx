@@ -8,7 +8,9 @@ import { BrandedResortsMapSvg, type BrandedResortsMapPalette } from "./InnovatiR
 import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
 
 const LOGOS = import.meta.glob("@/assets/resorts-brasil/*.webp", { eager: true, import: "default" }) as Record<string, string>;
+const CDN_LOGOS = import.meta.glob("@/assets/resorts-brasil/*-logo.webp.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>;
 export const logoFor = (slug: string) =>
+  Object.entries(CDN_LOGOS).find(([p]) => p.endsWith(`/${slug}-logo.webp.asset.json`))?.[1].url ??
   Object.entries(LOGOS).find(([p]) => p.endsWith(`/${slug}.webp`))?.[1];
 
 /** Mapa-grade (cartograma) do Brasil: [UF, nome, coluna, linha]. */
