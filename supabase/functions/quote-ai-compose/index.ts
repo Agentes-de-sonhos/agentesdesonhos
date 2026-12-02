@@ -270,10 +270,11 @@ Também cruise e chip/eSIM podem usar type "other" com titulo/descricao.
 Mantenha os ids dos itens do rascunho anterior quando o serviço for o mesmo; não duplique um serviço repetido em outro material. Preserve decisões já tomadas na conversa. Se dois materiais divergirem (data, valor), mantenha o existente e pergunte.
 questions: no máximo 3 perguntas curtas, SÓ o que muda valor, inclusão ou escolha do cliente. Não pergunte o que já está claro nem nome do cliente.
 summary: 1 linha com datas/regime/acomodação. source: nome do material e página/trecho, se houver.
+payment: condições de pagamento ESCRITAS no material, sem calcular nada: { installments_count (número de parcelas escrito, sem contar a entrada: "10x" = 10, "entrada + 9x" = 9; ou null), has_entry (true se exige entrada), entry_percent (percentual da entrada se escrito, senão null), interest_free (true só se disser "sem juros"), full_payment_discount_percent (desconto à vista se escrito, senão null), method_label (ex. "cartão de crédito", "PIX"), terms_text (frase original curta) }. Sem informação: payment = null.
 reply: mensagem curta ao agente em português dizendo o que entendeu ou mudou.
 ${RULES}
 ${todayInfo}
-Formato: { reply, title, client_name, destination, start_date, end_date, adults, children, items:[{id,type,role,group_key,group_title,label,summary,amount,currency,price_basis,sort_date,source,data}], questions:[], not_included:[], notes:[] }`;
+Formato: { reply, title, client_name, destination, start_date, end_date, adults, children, items:[{id,type,role,group_key,group_title,label,summary,amount,currency,price_basis,sort_date,source,data}], payment, questions:[], not_included:[], notes:[] }`;
       const user = `RASCUNHO ANTERIOR (JSON):\n${prev || "(nenhum)"}\n\nMATERIAIS:\n${matText || "(nenhum novo)"}\n\nCONVERSA:\n${chat || "(sem mensagens)"}`;
       const r = await reserve(admin, userId, today);
       if (!r.ok) return json({ error: r.error }, 429);

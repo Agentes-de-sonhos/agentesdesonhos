@@ -29,7 +29,7 @@ export async function persistAiServices(quoteId: string, list: PendingService[])
       quote_id: quoteId, service_type: svc.service_type, service_data: svc.service_data as any,
       amount: Number(svc.amount) || 0, order_index: i,
       option_label: getQuoteOptionLabel(svc as any) || null, description: svc.description ?? null,
-      image_urls: [],
+      image_urls: Array.isArray(svc.image_urls) ? svc.image_urls.slice(0, 10) : [],
       ...(svc.selection_mode ? { selection_mode: svc.selection_mode, choice_group_id: gid } : {}),
     } as any);
     if (error) throw error;

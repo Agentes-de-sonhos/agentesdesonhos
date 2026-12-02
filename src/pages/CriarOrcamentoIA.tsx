@@ -12,12 +12,13 @@ import { extractPdfText } from "@/lib/pdfText";
 import { useQuoteAiPilot } from "@/lib/quoteAiPilot";
 import { savePending, type PendingService } from "@/lib/quoteAiPending";
 import { persistAiServices } from "@/lib/quoteAiPersist";
+import { attachHotelPhotos, destinationCover } from "@/lib/quoteAiMedia";
 import { useQuotes } from "@/hooks/useQuotes";
 import { useAdminNav } from "@/lib/agencyAdminNav";
 import { ClientSelector } from "@/components/shared/ClientSelector";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { mapBlockToService } from "@/components/quote/full-package-import/FullPackageImportModal";
-import { computeChoiceTotals, fileFingerprint, orderItems, validateDraft, type ProposalDraft, type ProposalItem } from "@/lib/quoteAiProposal";
+import { computeChoiceTotals, describePayment, fileFingerprint, paymentToQuoteFields, orderItems, validateDraft, type ProposalDraft, type ProposalItem } from "@/lib/quoteAiProposal";
 
 type Msg = { role: "user" | "assistant"; content: string; files?: string[] };
 type Material = { id: string; name: string; text: string; status: "lendo" | "ok" | "falhou" | "nao_suportado"; sent: boolean };
@@ -147,7 +148,11 @@ export default function CriarOrcamentoIA() {
     if (!draft || !client || createdRef.current || !canCreate) return;
     createdRef.current = true; setCreating(true);
     let quoteId: string | null = null;
-    const services = buildServices();
+    const [media, cover] = await Promise.all([
+      attachHotelPhotos(buildServices(), draft.destination || ""),
+      destinationCover(draft.destination),
+    ]);
+    const services = media.services;
     try {
       const q = await createQuote({
         client_id: client.id, client_name: client.name,
@@ -156,7 +161,15 @@ export default function CriarOrcamentoIA() {
       } as any);
       quoteId = q.id;
       const n = await persistAiServices(q.id, services);
-      toast.success(`Orçamento criado com ${n} serviço(s).`);
+      const extra: Record<string, unknown> = { ...(paymentToQuoteFields(draft.payment) || {}) };
+      if (draft.title) extra.trip_title = draft.title;
+      if (cover.length) extra.destination_intro_images = cover;
+      if (Object.keys(extra).length) {
+        const { error: upErr } = await supabase.from("quotes").update(extra as any).eq("id", q.id);
+        if (upErr) toast.error("Serviços gravados, mas capa ou pagamento não foram aplicados. Ajuste no editor.");
+      }
+      const missing = media.hotels - media.matched;
+      toast.success(`Orçamento criado com ${n} serviço(s).${missing > 0 ? ` ${missing} hotel(is) sem foto automática: escolha no editor.` : ""}`);
       navigate(nav.quote(q.id));
     } catch {
       if (quoteId) {
@@ -304,6 +317,9 @@ export default function CriarOrcamentoIA() {
               ))}
             </section>
           )}
+          {describePayment(draft.payment) && (
+            <section className="rounded-lg border p-3 text-sm"><span className="font-semibold">Pagamento: </span>{describePayment(draft.payment)}</section>
+          )}
           {!!draft.not_included.length && <p className="text-xs text-muted-foreground">Não incluído: {draft.not_included.join("; ")}</p>}
           <Button className="w-full" disabled={!canCreate || creating} onClick={() => setClientOpen(true)}>
             {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Criar orçamento
@@ -323,7 +339,7 @@ export default function CriarOrcamentoIA() {
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Para qual cliente é este orçamento?</DialogTitle>
-                  <DialogDescription>Busque um cliente ou cadastre um novo. Em seguida o orçamento abre com todos os serviços da prévia.</DialogDescription>
+                  <DialogDescription>Busque um cliente ou cadastre um novo. Em seguida o orçamento abre com todos os serviços da prévia, as condições de pagamento, a foto de capa e as fotos dos hotéis.</DialogDescription>
                 </DialogHeader>
                 <ClientSelector value={client} onChange={setClient} required />
                 <DialogFooter>

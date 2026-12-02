@@ -33,9 +33,72 @@ export interface ProposalDraft {
   adults: number | null;
   children: number | null;
   items: ProposalItem[];
+  /** Condições de pagamento lidas do material (nunca calculadas pela IA). */
+  payment: ProposalPayment | null;
   questions: string[];
   not_included: string[];
   notes: string[];
+}
+
+export interface ProposalPayment {
+  installments_count: number | null;
+  has_entry: boolean;
+  entry_percent: number | null;
+  interest_free: boolean;
+  full_payment_discount_percent: number | null;
+  method_label: string | null;
+  terms_text: string | null;
+}
+
+const pct = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v < 100 ? Math.round(v * 100) / 100 : null);
+
+export function validatePayment(raw: unknown): ProposalPayment | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const p = raw as Record<string, unknown>;
+  const n = Number.isInteger(p.installments_count) && (p.installments_count as number) >= 1 && (p.installments_count as number) <= 48 ? (p.installments_count as number) : null;
+  const txt = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+  const out: ProposalPayment = {
+    installments_count: n,
+    has_entry: p.has_entry === true,
+    entry_percent: pct(p.entry_percent),
+    interest_free: p.interest_free === true,
+    full_payment_discount_percent: pct(p.full_payment_discount_percent),
+    method_label: txt(p.method_label, 60),
+    terms_text: txt(p.terms_text, 300),
+  };
+  const empty = !out.installments_count && !out.full_payment_discount_percent && !out.method_label && !out.terms_text;
+  return empty ? null : out;
+}
+
+/** Campos de pagamento do orçamento a partir das condições lidas. null = manter o padrão do orçamento. */
+export function paymentToQuoteFields(p: ProposalPayment | null): Record<string, unknown> | null {
+  if (!p) return null;
+  const fields: Record<string, unknown> = {};
+  if (p.installments_count && (p.installments_count > 1 || p.has_entry)) {
+    fields.payment_display_mode = p.has_entry ? "installments_with_entry" : "installments";
+    fields.installments_count = p.installments_count;
+    if (p.has_entry && p.entry_percent) fields.entry_percentage = p.entry_percent;
+  } else if (p.full_payment_discount_percent) {
+    fields.payment_display_mode = "full_payment";
+  }
+  if (p.full_payment_discount_percent) fields.full_payment_discount_percent = p.full_payment_discount_percent;
+  if (p.method_label) fields.payment_method_label = p.method_label;
+  const terms = [p.terms_text, p.interest_free && !/sem juros/i.test(p.terms_text || "") ? "Sem juros." : null].filter(Boolean).join(" ");
+  if (terms) fields.payment_terms = terms;
+  return Object.keys(fields).length ? fields : null;
+}
+
+/** Frase curta para a prévia. */
+export function describePayment(p: ProposalPayment | null): string | null {
+  if (!p) return null;
+  const parts: string[] = [];
+  if (p.installments_count && (p.installments_count > 1 || p.has_entry)) {
+    parts.push(p.has_entry ? `Entrada${p.entry_percent ? ` de ${p.entry_percent}%` : ""} + ${p.installments_count}x` : `${p.installments_count}x`);
+    if (p.interest_free) parts.push("sem juros");
+  }
+  if (p.full_payment_discount_percent) parts.push(`${p.full_payment_discount_percent}% de desconto à vista`);
+  if (p.method_label) parts.push(p.method_label);
+  return parts.length ? parts.join(" · ") : p.terms_text;
 }
 
 export interface ChoiceTotal {
@@ -157,6 +220,6 @@ export function validateDraft(raw: unknown, prevVersion = 0): ProposalDraft {
     version: prevVersion + 1,
     title: str(d.title), client_name: str(d.client_name), destination: str(d.destination),
     start_date: iso(d.start_date), end_date: iso(d.end_date), adults: int(d.adults), children: int(d.children),
-    items, questions: arr(d.questions, 5), not_included: arr(d.not_included, 20), notes: arr(d.notes, 20),
+    items, payment: validatePayment(d.payment), questions: arr(d.questions, 5), not_included: arr(d.not_included, 20), notes: arr(d.notes, 20),
   };
 }

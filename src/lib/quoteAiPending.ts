@@ -16,6 +16,8 @@ export interface PendingService {
   selection_mode?: "required" | "optional" | "alternative";
   group_key?: string | null;
   group_title?: string | null;
+  /** Fotos já vinculadas (ex.: referências gplace:// do hotel). */
+  image_urls?: string[];
 }
 export interface PendingPlan { quoteId: string | null; services: PendingService[]; createdAt: number }
 
