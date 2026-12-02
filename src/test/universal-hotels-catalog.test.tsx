@@ -23,8 +23,10 @@ describe("páginas dos hotéis da Universal", () => {
   });
   it("Sapphire Falls usa só fotos oficiais autorizadas e nenhum dado copiado do Google", () => {
     const page = getUniversalHotelPage("loews-sapphire-falls")!;
-    expect(page.google).toBeUndefined();
-    expect(page.photos.every((p) => !!p.credit)).toBe(true);
+    expect(page.google?.rating).toBe(4.5);
+    expect(page.google?.totalReviews).toBe(14157);
+    expect(page.photos.every((p) => !p.credit)).toBe(true);
+    expect(page.galleryCredit).toBe("Loews Hotels & Co");
     for (const p of UNIVERSAL_OFFICIAL_PHOTOS["loews-sapphire-falls"].photos) {
       expect(p.authorization && p.sourceUrl && p.credit).toBeTruthy();
     }

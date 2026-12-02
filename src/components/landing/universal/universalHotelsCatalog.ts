@@ -101,7 +101,7 @@ export interface UniversalOfficialPhoto { url: string; alt: string; credit: stri
 interface OfficialManifest { reviewedAt: string; target: { min: number; max: number }; photos: UniversalOfficialPhoto[]; pending?: string; candidates?: unknown[]; candidatesVerifiedAt?: string; missingCategories?: string[] }
 export const UNIVERSAL_OFFICIAL_PHOTOS = officialPhotos as unknown as Record<string, OfficialManifest>;
 
-/** Hotéis já migrados para o padrão oficial: sem fotos nem avaliações do Google, só o link do perfil no Maps. */
+/** Hotéis já migrados para o padrão oficial: galeria só com fotos oficiais autorizadas (crédito único abaixo da galeria). */
 export const isOfficialOnlyHotel = (slug: string) => slug in UNIVERSAL_OFFICIAL_PHOTOS;
 
 export const universalHotelSlugByName = (name: string) =>
@@ -119,12 +119,13 @@ export function getUniversalHotelPage(slug: string): HotelPageData | null {
     city: "Orlando",
     state: "Flórida",
     photos: official
-      ? official.photos.filter((p) => p.authorization && p.sourceUrl && p.credit).map((p) => ({ url: p.url, alt: p.alt, credit: p.credit }))
+      ? official.photos.filter((p) => p.authorization && p.sourceUrl && p.credit).map((p) => ({ url: p.url, alt: p.alt }))
       : g.photos.map((p) => ({ url: p.url, alt: t.name })),
+    galleryCredit: official ? Array.from(new Set(official.photos.filter((p) => p.authorization && p.sourceUrl && p.credit).map((p) => p.credit))).join(" · ") || undefined : undefined,
     descriptionTitle: `Por que ficar no ${t.name}?`,
     description: t.description,
     amenities: t.amenities,
-    google: !official && g.rating
+    google: g.rating
       ? { rating: g.rating, totalReviews: g.total ?? 0, reviewsUrl: g.mapsUrl, reviews: [...g.reviews].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 5) }
       : undefined,
     location: { lat: g.lat, lng: g.lng, mapsUrl: g.mapsUrl },

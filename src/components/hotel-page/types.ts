@@ -43,6 +43,8 @@ export interface HotelPageData {
   city: string;
   state: string;
   photos: HotelPhoto[];
+  /** Crédito único exibido abaixo da galeria quando todas as fotos têm a mesma fonte. */
+  galleryCredit?: string;
   descriptionTitle?: string;
   description: string[];
   amenities: HotelAmenity[];

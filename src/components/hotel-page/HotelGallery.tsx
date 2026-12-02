@@ -8,7 +8,7 @@ function Credit({ text }: { text: string }) {
   return <span className="absolute bottom-2 left-2 max-w-[70%] truncate rounded bg-foreground/60 px-1.5 py-0.5 text-[10px] text-background" data-testid="photo-credit">Foto: {text}</span>;
 }
 
-export function HotelGallery({ photos, hotelName }: { photos: HotelPhoto[]; hotelName: string }) {
+export function HotelGallery({ photos, hotelName, credit }: { photos: HotelPhoto[]; hotelName: string; credit?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const total = photos.length;
 
@@ -99,6 +99,7 @@ export function HotelGallery({ photos, hotelName }: { photos: HotelPhoto[]; hote
           <Images className="h-4 w-4" /> Ver todas as {total} fotos
         </button>
       )}
+      {credit && total > 0 && <p className="mt-3 text-xs text-muted-foreground" data-testid="gallery-credit">Fotos: {credit}</p>}
       {photos.some((p) => p.creditUrl) && (
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           {photos.some((p) => p.credit?.endsWith(" · Google Maps")) ? "Fotos via Google Maps · " : "Fotos: "}{Array.from(new Map(photos.filter((p) => p.creditUrl).map((p) => [p.creditUrl, p])).values()).map((p, i) => (
