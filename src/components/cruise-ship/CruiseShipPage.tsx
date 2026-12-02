@@ -34,7 +34,7 @@ function MediaCredit({ ship }: { ship: CruiseShipContent }) {
   return <div className="media-line media-credit"><span>{ship.credit} Fonte: site oficial da companhia.</span></div>;
 }
 
-export function CruiseShipPage({ ship, hostname, previewHero }: { ship: CruiseShipContent; hostname: string; previewHero?: { src: string; alt: string; credit: ReactNode } }) {
+export function CruiseShipPage({ ship, hostname, previewHero, previewAfterHero }: { ship: CruiseShipContent; hostname: string; previewHero?: { src: string; alt: string; credit: ReactNode }; previewAfterHero?: ReactNode }) {
   const A = ship.assets;
   const img = (k: string) => A[k] ?? "";
   const rootRef = useRef<HTMLDivElement>(null);
@@ -306,6 +306,8 @@ export function CruiseShipPage({ ship, hostname, previewHero }: { ship: CruiseSh
           <img src={previewHero.src} alt={previewHero.alt} />
           <figcaption className="media-credit">{previewHero.credit}</figcaption>
         </figure>}
+
+        {presentation && previewAfterHero}
 
         {photos.length > 0 && <><div className="gallery">
           <button className="main-photo" aria-label={ship.hero.videoAria} onClick={() => hasVideo ? show(-1) : openPhoto(ship.photos.find(p => ship.assets[p.key] === img(ship.hero.image))?.key ?? ship.photos[0].key)}>

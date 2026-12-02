@@ -56,4 +56,23 @@ describe("Norwegian Luna", () => {
     expect(luna.photos).toHaveLength(0);
     expect(Object.values(luna.assets)).not.toContain(image.getAttribute("src"));
   });
+  it("loads the exact official YouTube player only after a click, without autoplay", () => {
+    const { container } = render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);
+    expect(container.querySelector("iframe")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Carregar vídeo oficial" }));
+    const player = container.querySelector("iframe");
+    expect(player).not.toBeNull();
+    const url = new URL(player?.getAttribute("src") ?? "");
+    expect(url.origin).toBe("https://www.youtube-nocookie.com");
+    expect(url.pathname).toBe("/embed/8twugKELuEY");
+    expect(url.searchParams.get("autoplay")).toBe("0");
+    expect(url.searchParams.get("controls")).toBe("1");
+    expect(screen.getByRole("link", { name: "Assistir no YouTube" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=8twugKELuEY");
+    fireEvent.submit(screen.getByRole("form", { name: "Solicitar orçamento" }));
+    expect(submit).not.toHaveBeenCalled();
+  });
+  it("ignores preview video content on a real agency host", () => {
+    render(<CruiseShipPage ship={luna} hostname="agencia.tur.br" previewAfterHero={<span data-testid="preview-only-video" />} />);
+    expect(screen.queryByTestId("preview-only-video")).toBeNull();
+  });
 });
