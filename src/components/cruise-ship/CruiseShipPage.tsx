@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./cruiseShipPage.css";
@@ -34,7 +34,7 @@ function MediaCredit({ ship }: { ship: CruiseShipContent }) {
   return <div className="media-line media-credit"><span>{ship.credit} Fonte: site oficial da companhia.</span></div>;
 }
 
-export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; hostname: string }) {
+export function CruiseShipPage({ ship, hostname, previewHero }: { ship: CruiseShipContent; hostname: string; previewHero?: { src: string; alt: string; credit: ReactNode } }) {
   const A = ship.assets;
   const img = (k: string) => A[k] ?? "";
   const rootRef = useRef<HTMLDivElement>(null);
@@ -301,6 +301,11 @@ export function CruiseShipPage({ ship, hostname }: { ship: CruiseShipContent; ho
             <a className="textlink" href="#csp-roteiros" onClick={scrollTo("csp-roteiros")}>Conhecer os roteiros ↓</a>
           </div>
         </div>
+
+        {previewHero && <figure className="csp-preview-hero" data-testid="preview-hero">
+          <img src={previewHero.src} alt={previewHero.alt} />
+          <figcaption className="media-credit">{previewHero.credit}</figcaption>
+        </figure>}
 
         {photos.length > 0 && <><div className="gallery">
           <button className="main-photo" aria-label={ship.hero.videoAria} onClick={() => hasVideo ? show(-1) : openPhoto(ship.photos.find(p => ship.assets[p.key] === img(ship.hero.image))?.key ?? ship.photos[0].key)}>

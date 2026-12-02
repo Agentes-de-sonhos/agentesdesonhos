@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 
 vi.mock("@/lib/cruiseShips/harmonyAssets", () => ({ HARMONY_ASSETS: { caribbean: "/geo.json" } }));
 vi.mock("leaflet", () => ({ default: null }));
@@ -11,6 +12,7 @@ import { NORWEGIAN_LUNA as luna } from "@/lib/cruiseShips/norwegianLuna";
 import { CRUISE_SHIPS, findCruiseShip } from "@/lib/cruiseShips";
 import { SEASON_SHIPS } from "@/lib/cruiseShips/season";
 import { CruiseShipPage } from "@/components/cruise-ship/CruiseShipPage";
+import CruiseShipLovablePreview from "@/pages/whitelabel/CruiseShipLovablePreview";
 
 describe("Norwegian Luna", () => {
   it("is reachable by direct route but never listed or in the Brazilian season", () => {
@@ -41,5 +43,17 @@ describe("Norwegian Luna", () => {
     expect((form.querySelector("select[name=roteiro]") as HTMLSelectElement).value).toBe("product:LUNA7MIARTBBPICMACZMMIA");
     fireEvent.submit(form);
     expect(submit).not.toHaveBeenCalled();
+  });
+  it("shows the licensed Miami photo only in the technical preview, without enabling gallery or submit", () => {
+    render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);
+    const image = screen.getByRole("img", { name: "Norwegian Luna saindo de Miami, com o navio inteiro visível." });
+    expect(image.getAttribute("src")).toContain("norwegian-luna-miami-preview.jpg");
+    expect(screen.getByRole("link", { name: "Centurion222 / Wikimedia Commons" })).toHaveAttribute("href", "https://commons.wikimedia.org/wiki/File:LunaMiamiApr252006.jpg");
+    expect(screen.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+    expect(screen.getByTestId("preview-hero").textContent).toContain("Não é foto oficial da NCL.");
+    expect(screen.queryByText(/Ver todas as/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Solicite o seu orçamento" })).toBeDisabled();
+    expect(luna.photos).toHaveLength(0);
+    expect(Object.values(luna.assets)).not.toContain(image.getAttribute("src"));
   });
 });
