@@ -25,10 +25,15 @@ const TOOL = {
         travel_start: { type: "string", description: "YYYY-MM-DD ou vazio" },
         travel_end: { type: "string", description: "YYYY-MM-DD ou vazio" },
         nights: { type: "number" },
-        price_from: { type: "number", description: "Menor preço explícito no material; 0 se não houver" },
+        price_from: { type: "number", description: "Preço à vista explícito da oferta. Se não houver à vista, informe apenas preço de referência ou total explícito; nunca use o valor de uma parcela aqui. 0 se não houver." },
+        price_is_cash: { type: "boolean", description: "Verdadeiro apenas quando price_from for expressamente o valor à vista, ou quando esse mesmo preço for a base confirmada do parcelamento sem juros, taxas ou entrada." },
+        max_installments: { type: "integer", description: "Quantidade de parcelas da condição explicitamente divulgada, entre 2 e 48; omita se não informada ou ambígua." },
+        installment_amount: { type: "number", description: "Valor monetário explícito de uma parcela, na mesma unidade do preço público (por pessoa se o preço exibido é por pessoa). Não calcule. Omita quando houver entrada, parcelas desiguais, opções ambíguas ou se não estiver escrito." },
+        installments_use_cash_price: { type: "boolean", description: "Verdadeiro somente se o material disser expressamente que o mesmo preço à vista pode ser dividido em parcelas iguais sem juros, sem sinal, entrada ou taxa. Caso contrário, falso." },
+        base_pax: { type: "integer", description: "Somente quando price_from é preço total explícito de um grupo de tamanho definido: informe o número de passageiros. Omita quando o preço for individual, mesmo em acomodação dupla." },
         currency: { type: "string", enum: ["BRL", "USD", "EUR"] },
         price_note: { type: "string", description: "Ex.: por pessoa em apto duplo" },
-        payment_conditions: { type: "string" },
+        payment_conditions: { type: "string", description: "Condições explícitas de pagamento, incluindo à vista (se indicado), parcelas, juros/taxas, entrada, quando existirem. Não presuma termos." },
         included_services: {
           type: "array",
           items: {
@@ -68,7 +73,8 @@ Deno.serve(async (req) => {
         type: "text",
         text:
           "Extraia os dados públicos desta oferta de viagem. Use somente informações presentes no material. " +
-          "Não inclua dados de clientes, fornecedores internos, comissões ou localizadores. Datas em YYYY-MM-DD.\n\n" +
+          "Não inclua dados de clientes, fornecedores internos, comissões ou localizadores. Datas em YYYY-MM-DD. " +
+          "Não confunda valor por pessoa em acomodação dupla com total para dois passageiros. Não divida valores.\n\n" +
           text,
       },
     ];
@@ -100,6 +106,10 @@ Deno.serve(async (req) => {
     }
     const date = (v: unknown) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
     const price = Number(offer.price_from);
+    const count = Number(offer.max_installments);
+    const installmentAmount = Number(offer.installment_amount);
+    const basePax = Number(offer.base_pax);
+    const validCount = Number.isInteger(count) && count >= 2 && count <= 48 ? count : null;
     return json({
       offer: {
         title: String(offer.title ?? "").slice(0, 160),
@@ -110,6 +120,12 @@ Deno.serve(async (req) => {
         travel_end: date(offer.travel_end),
         nights: Number.isFinite(Number(offer.nights)) && Number(offer.nights) > 0 ? Math.round(Number(offer.nights)) : null,
         price_from: Number.isFinite(price) && price > 0 ? Math.round(price * 100) / 100 : null,
+        price_is_cash: Number.isFinite(price) && price > 0 && (offer.price_is_cash === true || (validCount != null && offer.installments_use_cash_price === true)),
+        max_installments: validCount,
+        installment_amount: validCount && Number.isFinite(installmentAmount) && installmentAmount > 0
+          ? Math.round(installmentAmount * 100) / 100 : null,
+        installments_use_cash_price: validCount != null && offer.installments_use_cash_price === true,
+        base_pax: Number.isInteger(basePax) && basePax >= 1 && basePax <= 99 ? basePax : null,
         currency: ["BRL", "USD", "EUR"].includes(String(offer.currency)) ? offer.currency : "BRL",
         price_note: String(offer.price_note ?? "").slice(0, 200) || null,
         payment_conditions: String(offer.payment_conditions ?? "").slice(0, 500) || null,

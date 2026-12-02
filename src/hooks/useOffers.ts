@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAgencyOwnerId } from "@/hooks/useAgencyOwnerId";
+import type { OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
 import type { OfferStatus, OfferPriceMode, OfferIncludedService } from "@/lib/offers";
 
 export interface OfferRow {
@@ -13,6 +14,7 @@ export interface OfferRow {
   title: string;
   description: string | null;
   cover_url: string | null;
+  destination_photos?: OfferDestinationPhoto[];
   gallery: string[];
   destination: string | null;
   category: string;
@@ -27,6 +29,9 @@ export interface OfferRow {
   price_note: string | null;
   base_pax: number | null;
   max_installments: number | null;
+  installment_amount?: number | null;
+  installments_use_cash_price?: boolean;
+  price_is_cash?: boolean;
   compare_at_price: number | null;
   payment_conditions: string | null;
   customized_fields: string[];
@@ -114,6 +119,8 @@ export function useOffers(enabled = true) {
     qc.invalidateQueries({ queryKey: key });
     qc.invalidateQueries({ queryKey: ["offer-settings"] });
     qc.invalidateQueries({ queryKey: ["offer-requests"] });
+    qc.invalidateQueries({ queryKey: ["public-offers"] });
+    qc.invalidateQueries({ queryKey: ["public-offer"] });
   };
 
   const list = useQuery({

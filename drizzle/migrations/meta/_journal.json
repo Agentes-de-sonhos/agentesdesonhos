@@ -519,6 +519,13 @@
       "when": 1796237348584,
       "tag": "0073_calendar_sync_trips_followups",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1796237349584,
+      "tag": "0074_offer_destination_photos_and_pricing",
+      "breakpoints": true
     }
   ]
 }

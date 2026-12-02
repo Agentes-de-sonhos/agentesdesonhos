@@ -130,3 +130,7 @@ verify_jwt = false
 
 [functions.ads-briefing-email]
 verify_jwt = false
+
+[functions.offer-destination-photos]
+# Session is validated against Supabase Auth in the handler, including modern JWTs.
+verify_jwt = false
