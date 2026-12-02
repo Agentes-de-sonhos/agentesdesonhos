@@ -13,11 +13,11 @@ import { useAgencyResortCuration } from "@/lib/resortCuration";
 
 function CuratedResortsMap({ hostname, ...rest }: { hostname: string } & import("react").ComponentProps<typeof BrazilResortsMap>) {
   const { data } = useAgencyResortCuration(hostname);
-  return <BrazilResortsMap {...rest} curation={data} mapPalette={resortsMapPaletteForProfile(resolveSiteProfile(hostname).key)} />;
+  return <BrazilResortsMap {...rest} curation={data} mapPalette={resortsMapPaletteForProfile(resolveSiteProfile(hostname).key)} enableMapZoom={isImmHostname(hostname)} />;
 }
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation, useParams } from "react-router-dom";
-import type { AgencyDomainInfo } from "@/lib/agencyDomains";
+import { isImmHostname, type AgencyDomainInfo } from "@/lib/agencyDomains";
 import { isAgencyAdminPath } from "@/lib/agencyAdmin";
 import { shouldRenderUnderConstruction, resolveConstructionVariant } from "@/lib/agencySiteStatus";
 import { AgencySiteLayout } from "@/components/whitelabel/AgencySiteLayout";

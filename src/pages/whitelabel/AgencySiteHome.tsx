@@ -1989,6 +1989,7 @@ export default function AgencySiteHome({
                 curation={resortCuration}
                 agencyName={name}
                 mapPalette={resortsMapPaletteForProfile(profile.key)}
+                enableMapZoom={isImmHostname(hostname)}
               />
             </div>
           </section>

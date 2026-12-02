@@ -1709,6 +1709,7 @@ export const CURTI_VIAGENS_OFFICIAL_PROFILE: AgencySiteProfile = {
   ...CURTI_VIAGENS_PREVIEW_PROFILE,
   key: "curtiViagensOfficial",
   presentation: false,
+  sections: { ...CURTI_VIAGENS_PREVIEW_PROFILE.sections, signature: { enabled: false } },
   authority: CURTI_VIAGENS_PREVIEW_PROFILE.authority ? {
     ...CURTI_VIAGENS_PREVIEW_PROFILE.authority,
     companies: CURTI_VIAGENS_PREVIEW_PROFILE.authority.companies ? {

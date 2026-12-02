@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BRAZIL_RESORTS } from "./resortsData";
 import { BrandedResortsMapSvg, type BrandedResortsMapPalette } from "./InnovatiResortsMapSvg";
-import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
+import { BRAZIL_STATE_PATHS } from "./brazilStatePaths";
+import { ResortsMapViewport } from "./ResortsMapViewport";
 import { REGION_OF, STATES, STATE_NAME, logoFor, prettyName } from "./BrazilResortsMap";
 import { EMPTY_CURATION, applyCuration, initialSelection, type ResortCuration } from "@/lib/resortCuration";
 
@@ -21,6 +22,7 @@ export function AgencyResortsSection({
   curation = EMPTY_CURATION,
   agencyName,
   mapPalette,
+  enableMapZoom = false,
 }: {
   allHref: string;
   resortHref: (slug: string) => string;
@@ -28,6 +30,7 @@ export function AgencyResortsSection({
   curation?: ResortCuration;
   agencyName?: string;
   mapPalette?: BrandedResortsMapPalette;
+  enableMapZoom?: boolean;
 }) {
   const visible = useMemo(() => applyCuration(BRAZIL_RESORTS, curation), [curation]);
   const featured = useMemo(() => new Set(curation.featured), [curation]);
@@ -58,9 +61,10 @@ export function AgencyResortsSection({
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
         {/* Mapa + botão único */}
         <div className="flex flex-col items-center gap-6">
-        {mapPalette ? <BrandedResortsMapSvg palette={mapPalette} states={STATES} counts={counts} selected={selected} onToggle={setSelected}
+        <ResortsMapViewport enabled={enableMapZoom} className="max-w-sm lg:max-w-md" selected={selected} states={ufs} onSelect={setSelectedRaw}>
+          {(viewBox) => mapPalette ? <BrandedResortsMapSvg viewBox={viewBox} palette={mapPalette} states={STATES} counts={counts} selected={selected} onToggle={setSelected}
           className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" /> : (
-        <svg viewBox={BRAZIL_VIEWBOX} className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" role="group" aria-label="Mapa do Brasil por estado">
+        <svg viewBox={viewBox} className="mx-auto block h-auto w-full max-w-sm lg:max-w-md" role="group" aria-label="Mapa do Brasil por estado">
           {STATES.map(([uf, name]) => {
             const shape = BRAZIL_STATE_PATHS[uf];
             if (!shape) return null;
@@ -71,6 +75,7 @@ export function AgencyResortsSection({
                 key={uf}
                 data-region={n ? REGION_OF[uf] : undefined}
                 data-map-region={REGION_OF[uf]}
+                  data-state-uf={enableMapZoom ? uf : undefined}
                 data-active={active || undefined}
                 role={n ? "button" : undefined}
                 tabIndex={n ? 0 : -1}
@@ -103,6 +108,7 @@ export function AgencyResortsSection({
             );
           })}
         </svg>)}
+          </ResortsMapViewport>
           <Button asChild className="wl-resorts-btn rounded-full">
             <a href={allHref}>
               {selected && all.length > MAX_CARDS ? `Ver todos os ${all.length} resorts de ${STATE_NAME[selected!]}` : "Ver todos os resorts"}
@@ -112,7 +118,7 @@ export function AgencyResortsSection({
         </div>
 
         {/* Estados (celular) */}
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="Escolher estado">
+        {!enableMapZoom && <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="Escolher estado">
           {ufs.map(([uf, name]) => (
             <button
               key={uf}
@@ -128,7 +134,7 @@ export function AgencyResortsSection({
               {name} ({counts[uf]})
             </button>
           ))}
-        </div>
+        </div>}
 
         <div className="min-w-0">
           <p className="mb-4 text-sm text-muted-foreground">

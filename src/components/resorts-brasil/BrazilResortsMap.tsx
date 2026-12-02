@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
 import { BRAZIL_RESORTS as CATALOG, type BrazilResort } from "./resortsData";
 import { applyCuration, type ResortCuration } from "@/lib/resortCuration";
 import { BrandedResortsMapSvg, type BrandedResortsMapPalette } from "./InnovatiResortsMapSvg";
-import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
+import { BRAZIL_STATE_PATHS } from "./brazilStatePaths";
+import { ResortsMapViewport } from "./ResortsMapViewport";
 
 const LOGOS = import.meta.glob("@/assets/resorts-brasil/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const CDN_LOGOS = import.meta.glob("@/assets/resorts-brasil/*-logo.webp.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>;
@@ -45,10 +46,12 @@ export function BrazilResortsMap({
   title = "Explore os resorts do Brasil",
   curation,
   mapPalette,
+  enableMapZoom = false,
 }: {
   /** Ocultos/destaques definidos pela agência. */
   curation?: ResortCuration;
   mapPalette?: BrandedResortsMapPalette;
+  enableMapZoom?: boolean;
   onQuote?: (resort: BrazilResort, stateName: string) => void;
   /** Quando informado, cada card abre a página do resort. */
   resortHref?: (slug: string) => string;
@@ -146,9 +149,10 @@ export function BrazilResortsMap({
 
       <div className="mt-10">
         <section>
-          {mapPalette ? <BrandedResortsMapSvg palette={mapPalette} states={STATES} counts={counts} selected={selected}
+          <ResortsMapViewport enabled={enableMapZoom} className="max-w-2xl" selected={selected} states={ufsWithResorts} onSelect={setSelected}>
+          {(viewBox) => mapPalette ? <BrandedResortsMapSvg viewBox={viewBox} palette={mapPalette} states={STATES} counts={counts} selected={selected}
             onToggle={(uf) => setSelected((current) => current === uf ? null : uf)} className="mx-auto h-auto w-full max-w-2xl" /> : (
-          <svg viewBox={BRAZIL_VIEWBOX} className="mx-auto h-auto w-full max-w-2xl" role="group" aria-label="Mapa do Brasil por estado">
+          <svg viewBox={viewBox} className="mx-auto h-auto w-full max-w-2xl" role="group" aria-label="Mapa do Brasil por estado">
             {STATES.map(([uf, name]) => {
               const shape = BRAZIL_STATE_PATHS[uf];
               if (!shape) return null;
@@ -159,6 +163,7 @@ export function BrazilResortsMap({
                   key={uf}
                   data-region={n ? REGION_OF[uf] : undefined}
                   data-map-region={REGION_OF[uf]}
+                  data-state-uf={enableMapZoom ? uf : undefined}
                   data-active={active || undefined}
                   role={n ? "button" : undefined}
                   tabIndex={n ? 0 : -1}
@@ -191,6 +196,7 @@ export function BrazilResortsMap({
               );
             })}
           </svg>)}
+          </ResortsMapViewport>
 
           <p className="mt-4 text-center text-sm text-muted-foreground">
             {selected ? (

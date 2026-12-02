@@ -24,19 +24,20 @@ export function resortsMapPaletteForProfile(profile: string): BrandedResortsMapP
 }
 
 /** Same state paths and interactions in compact home and full catalog maps. */
-export function BrandedResortsMapSvg({ states, counts, selected, onToggle, className, palette }: {
+export function BrandedResortsMapSvg({ states, counts, selected, onToggle, className, palette, viewBox = BRAZIL_VIEWBOX }: {
   states: readonly (readonly [string, string, ...unknown[]])[];
   counts: Record<string, number>;
   selected: string | null;
   onToggle: (uf: string) => void;
   className: string;
   palette: BrandedResortsMapPalette;
+  viewBox?: string;
 }) {
   const colors = PALETTES[palette];
   const [hoveredMarker, setHoveredMarker] = useState<string | null>(null);
   const label = (name: string, n: number) => `${name}, ${n} resort${n > 1 ? "s" : ""}`;
   return (
-    <svg viewBox={BRAZIL_VIEWBOX} data-map-palette={palette} className={className} role="group" aria-label="Mapa do Brasil por estado">
+    <svg viewBox={viewBox} data-map-palette={palette} className={className} role="group" aria-label="Mapa do Brasil por estado">
       {states.map(([uf, name]) => {
         const shape = BRAZIL_STATE_PATHS[uf];
         if (!shape) return null;
