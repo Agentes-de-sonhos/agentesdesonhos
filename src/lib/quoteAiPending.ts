@@ -12,6 +12,10 @@ export interface PendingService {
   amount: number;
   option_label?: string | null;
   description?: string | null;
+  /** "Criar com IA": papel na proposta (ausente = comportamento antigo). */
+  selection_mode?: "required" | "optional" | "alternative";
+  group_key?: string | null;
+  group_title?: string | null;
 }
 export interface PendingPlan { quoteId: string | null; services: PendingService[]; createdAt: number }
 

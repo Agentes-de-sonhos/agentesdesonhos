@@ -461,6 +461,16 @@ export default function GerarOrcamento() {
   const [aiPendingTick, setAiPendingTick] = useState(0);
   const [applyingAiPending, setApplyingAiPending] = useState(false);
   const aiPilotOn = useQuoteAiPilot();
+  // "Criar com IA": prévia aprovada no chat chega por sessionStorage (serviços já em quoteAiPending).
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem("quote_ai_proposal_prefill_v1");
+      if (!raw) return;
+      window.sessionStorage.removeItem("quote_ai_proposal_prefill_v1");
+      const p = JSON.parse(raw);
+      if (p && typeof p === "object") { setAiPrefill({ ...p, n: Number(p.n) || 0 }); setAiPendingTick((t) => t + 1); }
+    } catch { /* ignora */ }
+  }, []);
   const [showExportWallet, setShowExportWallet] = useState(false);
   const [paymentTerms, setPaymentTerms] = useState("");
   const [validUntil, setValidUntil] = useState<Date | undefined>();
@@ -1262,7 +1272,13 @@ export default function GerarOrcamento() {
                     </div>
                     <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
                       {aiPilotOn && (
-                        <Button type="button" size="sm" className="h-9 rounded-lg" onClick={() => setShowAiPre(true)}>
+                        <Button type="button" size="sm" className="h-9 rounded-lg" onClick={() => navigate("/ferramentas-ia/criar-orcamento-ia")}>
+                          <Sparkles className="h-4 w-4" />
+                          Criar com IA
+                        </Button>
+                      )}
+                      {aiPilotOn && (
+                        <Button type="button" size="sm" variant="outline" className="h-9 rounded-lg" onClick={() => setShowAiPre(true)}>
                           <Sparkles className="h-4 w-4" />
                           Montar com IA (teste)
                         </Button>
@@ -1512,8 +1528,23 @@ export default function GerarOrcamento() {
                       setApplyingAiPending(true);
                       let ok = 0;
                       try {
+                        const groupIds = new Map<string, string>();
                         for (const svc of list) {
-                          await addService({ service_type: svc.service_type, service_data: svc.service_data as any, amount: Number(svc.amount) || 0, option_label: getQuoteOptionLabel(svc), description: svc.description ?? null } as any);
+                          const row: any = await addService({ service_type: svc.service_type, service_data: svc.service_data as any, amount: Number(svc.amount) || 0, option_label: getQuoteOptionLabel(svc), description: svc.description ?? null } as any);
+                          if (svc.selection_mode && row?.id) {
+                            let gid: string | null = null;
+                            if (svc.selection_mode === "alternative") {
+                              const k = svc.group_key || "alternativas";
+                              gid = groupIds.get(k) ?? null;
+                              if (!gid) {
+                                const { data: g, error: gErr } = await supabase.from("quote_service_choice_groups").insert({ quote_id: quote.id, user_id: "00000000-0000-0000-0000-000000000000", title: (svc.group_title || "Escolha uma opção").slice(0, 120), group_type: "alternative", min_select: 1, max_select: 1, order_index: groupIds.size } as any).select("id").single();
+                                if (gErr) throw gErr;
+                                gid = (g as any).id; groupIds.set(k, gid!);
+                              }
+                            }
+                            const { error: sErr } = await supabase.from("quote_services").update({ selection_mode: svc.selection_mode, choice_group_id: gid } as any).eq("id", row.id);
+                            if (sErr) throw sErr;
+                          }
                           ok++;
                         }
                         toast({ title: `${ok} serviço(s) incluídos.` });

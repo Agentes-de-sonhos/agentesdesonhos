@@ -49,6 +49,7 @@ const SiteGeneratorPage = lazy(() => import("./pages/admin/SiteGeneratorPage"));
 const SiteGeneratorPreviewPage = lazy(() => import("./pages/admin/SiteGeneratorPreviewPage"));
 const FerramentasIA = lazy(() => import("./pages/FerramentasIA"));
 const GerarOrcamento = lazy(() => import("./pages/GerarOrcamento"));
+const CriarOrcamentoIA = lazy(() => import("./pages/CriarOrcamentoIA"));
 const CriarRoteiro = lazy(() => import("./pages/CriarRoteiro"));
 const ModelosRoteiros = lazy(() => import("./pages/ModelosRoteiros"));
 const CriarConteudo = lazy(() => import("./pages/CriarConteudo"));
@@ -370,6 +371,7 @@ const App = () => {
               <Route path="/ferramentas-ia/criar-roteiro/:id" element={<CriarRoteiro />} />
               <Route path="/ferramentas-ia/modelos-roteiros" element={<ModelosRoteiros />} />
               <Route path="/ferramentas-ia/criar-conteudo" element={<CriarConteudo />} />
+              <Route path="/ferramentas-ia/criar-orcamento-ia" element={<CriarOrcamentoIA />} />
               <Route path="/ferramentas-ia/gerar-orcamento" element={<GerarOrcamento />} />
               <Route path="/ferramentas-ia/gerar-orcamento/:id" element={<GerarOrcamento />} />
               <Route path="/ferramentas-ia/trip-wallet" element={<TripWallet />} />
