@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
 import { isImmHostname } from "@/lib/agencyDomains";
+import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
 import { OfferPhotoGallery } from "@/components/offers/OfferPhotoGallery";
 import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
 import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
@@ -86,8 +87,9 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
     return <Unavailable basePath={basePath} title="Oferta temporariamente indisponível" text="Esta oferta está indisponível no momento. Confira outras oportunidades de viagem." />;
   }
 
+  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname);
   const closed = offer.status === "expired" || offer.status === "ended";
-  const period = (isImmHostname(info.hostname) ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
+  const period = (useImmStyle ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
 
   return (
@@ -103,7 +105,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
           image={offer.cover_url || photos[0]?.url}
         />
       )}
-      <OfferPhotoGallery coverUrl={offer.cover_url} title={offer.title} destination={offer.destination} photos={photos} grayscale={closed} creditOnPhoto={isImmHostname(info.hostname)} />
+      <OfferPhotoGallery coverUrl={offer.cover_url} title={offer.title} destination={offer.destination} photos={photos} grayscale={closed} creditOnPhoto={useImmStyle} />
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_320px]">
         <div className="space-y-5">
           <div className="flex flex-wrap gap-2">
@@ -150,8 +152,8 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
             </>
           ) : (
             <>
-              <OfferPublicPrice offer={offer} size="detail" cashDiscount={isImmHostname(info.hostname)} />
-              {!isImmHostname(info.hostname) && offer.expires_at && (
+              <OfferPublicPrice offer={offer} size="detail" cashDiscount={useImmStyle} />
+              {!useImmStyle && offer.expires_at && (
                 <p className="text-xs text-muted-foreground">Oferta válida até {new Date(offer.expires_at).toLocaleDateString("pt-BR")}</p>
               )}
               <Button className="w-full" size="lg" onClick={() => setFormOpen(true)}>Solicitar esta oferta</Button>

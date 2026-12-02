@@ -120,3 +120,13 @@ describe("hierarquia visual de fotos da IMM", () => {
     expect(screen.getByRole("link", { name: "Autor 1" }).parentElement?.className).toContain("bg-slate-950/70");
   });
 });
+
+it("usa ícones de 21px nos cinco serviços da home sem perder a quebra responsiva", () => {
+  const offer = base({ title: "Santiago", included_services: ["Aéreo", "Hospedagem", "Traslado", "Passeio", "Seguro"].map(type => ({ type })) });
+  const { container } = render(<MemoryRouter><OfferCard offer={offer} href="/ofertas/x" largeServiceIcons /></MemoryRouter>);
+  const row = container.querySelector('[aria-label="Serviços inclusos"]');
+  expect(row?.classList.contains("flex-wrap")).toBe(true);
+  const icons = Array.from(row?.querySelectorAll("svg") ?? []);
+  expect(icons).toHaveLength(5);
+  expect(icons.every(icon => icon.classList.contains("size-[21px]") && icon.parentElement?.classList.contains("size-8"))).toBe(true);
+});

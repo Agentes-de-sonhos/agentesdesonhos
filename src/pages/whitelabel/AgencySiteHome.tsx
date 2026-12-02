@@ -54,6 +54,7 @@ import {
 import { AgencyQuickQuote } from "@/components/whitelabel/AgencyQuickQuote";
 import { AgencyFeaturedExperienceSection } from "@/components/whitelabel/AgencyFeaturedExperienceSection";
 import { AgencyOffersHomeSection } from "@/components/whitelabel/AgencyOffersHomeSection";
+import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
 import { CruiseSeasonHomeTeaser } from "@/components/cruise-season/CruiseSeasonHomeTeaser";
 import { CruiseSeasonAuthorityBlock, CruiseSeasonHelp } from "@/components/cruise-season/CruiseSeasonAuthorityBlock";
 import { NovemberHomeTeaser } from "@/components/campaign/NovemberHomeTeaser";
@@ -588,6 +589,12 @@ export default function AgencySiteHome({
   const innovatiOfficial = profile.key === "innovatiOfficial";
   const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
+  const showReplicaOffers = !profile.demo && !profile.presentation && hasReplicatedOffersHome(hostname);
+  const replicaOffers = usePublicOffers(hostname, showReplicaOffers);
+  const hasReplicaOffers = showReplicaOffers && (replicaOffers.data ?? []).some(
+    (offer) => offer.status === "published" && offerInChannel(offer, "ofertas")
+      && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now()),
+  );
   const liveKaribuOffers = profile.key === "karibuOfficial";
   const karibuOffersQuery = usePublicOffers(hostname, liveKaribuOffers);
   const karibuOffers = (karibuOffersQuery.data ?? [])
@@ -655,6 +662,9 @@ export default function AgencySiteHome({
       const cur = overrides.blog;
       overrides.blog = typeof cur === "object" ? { ...cur, enabled: true } : { enabled: true };
     }
+    if (hasReplicaOffers) {
+      overrides.offers = { enabled: true, order: 0.9 };
+    }
     const resolved = resolveSections(overrides);
     if (generatorPreview) {
       for (const key of ["visa", "social"]) {
@@ -675,7 +685,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -1206,7 +1216,7 @@ export default function AgencySiteHome({
         }
 
       case "offers":
-        if (bagagemOfficial) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
+        if (bagagemOfficial || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (karibu) {
           return (
             <section key={key} id="ofertas" className="scroll-mt-24 py-14 md:py-16">

@@ -9,6 +9,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
 import { OfferPhotoCredit, PHOTO_CREDIT_OVERLAY_CLASS, PHOTO_CREDIT_HOME_CLASS } from "@/components/offers/OfferPhotoGallery";
 import { isImmHostname } from "@/lib/agencyDomains";
+import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
 import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
 import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
 import { SEO } from "@/components/seo/SEO";
@@ -127,7 +128,7 @@ export function usePublicOffers(hostname: string, enabled = true) {
   });
 }
 
-export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean }) {
+export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false, largeServiceIcons = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean }) {
   const period = (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
   const coverUrl = offer.cover_url || photos[0]?.url;
@@ -158,10 +159,10 @@ export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredi
                   <Tooltip key={`${svc.type}-${i}`}>
                     <TooltipTrigger asChild>
                       <span
-                        className="flex h-7 w-7 items-center justify-center rounded-full border border-border/60 bg-muted/60 text-muted-foreground transition-colors group-hover:border-primary/30 group-hover:text-primary"
+                        className={`flex items-center justify-center rounded-full border border-border/60 bg-muted/60 text-muted-foreground transition-colors group-hover:border-primary/30 group-hover:text-primary ${largeServiceIcons ? "size-8 shrink-0" : "size-7"}`}
                         onClick={(e) => e.preventDefault()}
                       >
-                        <Icon className="h-3.5 w-3.5" aria-hidden />
+                        <Icon className={largeServiceIcons ? "size-[21px]" : "size-3.5"} aria-hidden />
                       </span>
                     </TooltipTrigger>
                     <TooltipContent side="top" className="max-w-[220px] text-xs">
@@ -225,6 +226,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
   }
   if (offers.length === 0) return legacy;
 
+  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname);
   const agencyName = info.agency_name || "nossa equipe";
 
   return (
@@ -252,7 +254,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
           <p className="mt-10 text-center text-sm text-muted-foreground">Nenhuma oferta com esses filtros.</p>
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditOnPhoto={isImmHostname(info.hostname)} fixedDeparture={isImmHostname(info.hostname)} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
+            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditOnPhoto={useImmStyle} fixedDeparture={useImmStyle} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
           </div>
         )}
       </section>
