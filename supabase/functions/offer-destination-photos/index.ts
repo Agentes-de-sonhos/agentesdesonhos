@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { commonsImageResults, commonsLocation, normalizeDestination } from "../_shared/offerDestinationCommons.ts";
+import { searchStockPhotos, validUnsplashDownload } from "../_shared/offerStockPhotos.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -8,8 +9,10 @@ const cors = {
 };
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
-const cache = new Map<string, { until: number; photos: ReturnType<typeof commonsImageResults> }>();
-const pending = new Map<string, Promise<ReturnType<typeof commonsImageResults>>>();
+// deno-lint-ignore no-explicit-any
+type Result = { photos: any[]; providers?: Record<string, string> };
+const cache = new Map<string, { until: number; result: Result }>();
+const pending = new Map<string, Promise<Result>>();
 const lastRequest = new Map<string, number>();
 
 async function search(destination: string) {
@@ -56,25 +59,37 @@ Deno.serve(async req => {
     const raw = await req.text();
     if (raw.length > 1024) return json({ error: "Busca muito longa." }, 413);
     let body; try { body = JSON.parse(raw); } catch { return json({ error: "Busca inválida." }, 400); }
+    if (body?.action === "unsplash_download") {
+      // Registro de uso exigido pelo Unsplash: só quando a foto é efetivamente escolhida.
+      const key = Deno.env.get("UNSPLASH_ACCESS_KEY");
+      if (!validUnsplashDownload(body?.downloadLocation)) return json({ error: "Foto inválida." }, 400);
+      if (!key) return json({ tracked: false });
+      const r = await fetch(body.downloadLocation, { headers: { Authorization: `Client-ID ${key}`, "Accept-Version": "v1" },
+        redirect: "error", signal: AbortSignal.timeout(6500) }).catch(() => null);
+      return json({ tracked: !!r?.ok });
+    }
+    const stock = body?.sources === "stock";
     const destination = normalizeDestination(body?.destination);
     if (destination.length < 3) return json({ error: "Informe a cidade e, se possível, o país." }, 400);
-    const key = destination.toLowerCase();
+    const key = `${stock ? "stock" : "commons"}:${destination.toLowerCase()}`;
     const now = Date.now();
     const found = cache.get(key);
-    if (found && found.until > now) return json({ photos: found.photos });
+    if (found && found.until > now) return json(found.result);
     if (now - (lastRequest.get(user.user.id) ?? 0) < 2500) return json({ error: "Aguarde um instante e tente novamente." }, 429);
     if (lastRequest.size >= 512) lastRequest.delete(lastRequest.keys().next().value!);
     lastRequest.set(user.user.id, now);
     let request = pending.get(key);
     if (!request) {
       if (pending.size >= 3) return json({ error: "Busca ocupada. Tente novamente em instantes." }, 429);
-      request = search(destination).finally(() => pending.delete(key));
+      request = (stock
+        ? searchStockPhotos(destination, { unsplash: Deno.env.get("UNSPLASH_ACCESS_KEY") ?? undefined, pexels: Deno.env.get("PEXELS_API_KEY") ?? undefined })
+        : search(destination).then(photos => ({ photos }))).finally(() => pending.delete(key));
       pending.set(key, request);
     }
-    const photos = await request;
+    const result = await request;
     if (cache.size >= 256) cache.delete(cache.keys().next().value!);
-    cache.set(key, { until: now + (photos.length ? 30 * 60_000 : 5 * 60_000), photos });
-    return json({ photos });
+    if (result.photos.length) cache.set(key, { until: now + 30 * 60_000, result });
+    return json(result);
   } catch {
     return json({ error: "Não foi possível buscar fotos agora. Você ainda pode inserir o link de uma imagem." }, 502);
   }

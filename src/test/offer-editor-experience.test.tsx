@@ -28,7 +28,7 @@ describe("salvar oferta com fotos e preço no editor", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: /Calcular parcelas iguais/ }));
     fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
     await waitFor(() => expect(save).toHaveBeenCalledOnce());
-    expect(invoke).toHaveBeenCalledWith("offer-destination-photos", { body: { destination: "Santiago do Chile" } });
+    expect(invoke).toHaveBeenCalledWith("offer-destination-photos", { body: { destination: "Santiago do Chile", sources: "stock" } });
     const saved = save.mock.calls[0][0].values;
     expect(saved).toMatchObject({ destination_photos: [photo], cover_url: photo.url, installments_use_cash_price: true, price_is_cash: true });
     expect(saved.price_from).toBeUndefined();

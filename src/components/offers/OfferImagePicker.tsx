@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ImagePlus, Loader2, Search, Star, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { MAX_OFFER_DESTINATION_PHOTOS as MAX_PHOTOS, offerDestinationPhotos, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
+import { MAX_OFFER_DESTINATION_PHOTOS as MAX_PHOTOS, offerDestinationPhotos, photoSourceName, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
 
 type Choice = { photos: OfferDestinationPhoto[]; coverUrl: string };
 type Props = Choice & {
@@ -24,7 +24,7 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
     setBusy(true);
     setResult(undefined);
     try {
-      const { data, error } = await supabase.functions.invoke("offer-destination-photos", { body: { destination: query } });
+      const { data, error } = await supabase.functions.invoke("offer-destination-photos", { body: { destination: query, sources: "stock" } });
       if (error || !Array.isArray(data?.photos)) throw new Error("Invalid photo response");
       const candidates = offerDestinationPhotos(data.photos).filter((p, index, all) => all.findIndex(({ id }) => id === p.id) === index);
       setResult({ query, photos: candidates });
@@ -38,6 +38,10 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
   function add(photo: OfferDestinationPhoto) {
     if ((photos.length >= selectionLimit && photo.url !== cover) || photos.some((p) => p.id === photo.id || p.url === photo.url)) return;
     onChange({ photos: [...photos, photo], coverUrl: coverUrl.trim() || photo.url });
+    // Registro de uso exigido pelo Unsplash, apenas ao escolher (nunca na pré-visualização).
+    if (photo.source === "unsplash" && photo.downloadLocation) {
+      void supabase.functions.invoke("offer-destination-photos", { body: { action: "unsplash_download", downloadLocation: photo.downloadLocation } }).catch(() => undefined);
+    }
   }
 
   function remove(photo: OfferDestinationPhoto) {
@@ -50,7 +54,7 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
       <legend className="px-1.5 text-sm font-semibold text-foreground">Fotos do destino</legend>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="max-w-md text-xs text-muted-foreground">
-          Escolha até {MAX_PHOTOS} fotos, incluindo a capa da vitrine. Você também pode usar um link próprio. Escolha apenas imagens sem pessoas reconhecíveis, inclusive ao fundo.
+          Escolha até {MAX_PHOTOS} fotos, incluindo a capa da vitrine. Você também pode usar um link próprio. Sugestões do Unsplash e do Pexels. Nenhuma foto é escolhida automaticamente: confira cada imagem antes de selecionar e só use fotos sem pessoas reconhecíveis, inclusive ao fundo.
         </p>
         <Button type="button" size="sm" variant="outline" onClick={search} disabled={!query || busy}>
           {busy ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Search className="size-4" aria-hidden="true" />}
@@ -59,10 +63,10 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
       </div>
       {!query && <p className="text-xs text-muted-foreground">Preencha o campo Destino para buscar.</p>}
       <div role="status" className="text-xs text-muted-foreground">
-        {busy ? "Procurando fotos com licença aberta." : current?.failed
-          ? "Não foi possível buscar fotos agora. Tente novamente ou use um link próprio."
+        {busy ? "Procurando fotos no Unsplash e no Pexels." : current?.failed
+          ? "A busca de fotos não está disponível agora. Use o campo de link próprio da capa ou tente novamente mais tarde."
           : current?.photos.length === 0
-            ? "Nenhuma foto com licença aberta foi encontrada. Tente o nome da cidade e do país."
+            ? "Nenhuma foto adequada foi encontrada no Unsplash nem no Pexels. Use o campo de link próprio da capa ou tente o nome da cidade e do país."
             : current?.photos.length ? `${current.photos.length} sugestões para ${query}.` : null}
       </div>
 
@@ -100,7 +104,7 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
 
       {!!current?.photos.length && (
         <div className="space-y-2">
-          <p className="text-xs font-medium">Sugestões do Wikimedia Commons</p>
+          <p className="text-xs font-medium">Sugestões — confira visualmente se não há pessoas reconhecíveis</p>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {current.photos.map((photo, index) => {
               const selected = photos.some((p) => p.id === photo.id || p.url === photo.url);
@@ -108,8 +112,8 @@ export function OfferImagePicker({ destination, coverUrl, photos, onChange }: Pr
                 <li key={photo.id} className="min-w-0 overflow-hidden rounded-lg border border-border bg-background">
                   <img src={photo.url} alt={photo.alt} loading="lazy" className="aspect-video w-full bg-muted object-cover" />
                   <div className="grid gap-1.5 p-1.5">
-                    <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="block truncate text-xs text-muted-foreground underline-offset-2 hover:underline" title={`${photo.author} · ${photo.license}`}>
-                      {photo.author} · {photo.license}
+                    <a href={photo.sourceUrl} target="_blank" rel="noreferrer" className="block truncate text-xs text-muted-foreground underline-offset-2 hover:underline" title={`${photo.author} · ${photoSourceName(photo)}`}>
+                      {photo.author} · {photoSourceName(photo)}
                     </a>
                     <Button type="button" size="sm" variant="outline" className="w-full px-1.5 text-xs" disabled={selected || (photos.length >= selectionLimit && photo.url !== cover)} aria-label={`${selected ? "Selecionada" : "Selecionar foto"} ${index + 1}: ${photo.alt}`} onClick={() => add(photo)}>
                       <ImagePlus className="size-3.5" aria-hidden="true" />

@@ -58,7 +58,7 @@ describe("editor de fotos de ofertas", () => {
     render(<Fixture />);
     fireEvent.click(screen.getByRole("button", { name: "Buscar fotos do destino" }));
     expect(await screen.findAllByRole("button", { name: /^Selecionar foto/ })).toHaveLength(5);
-    expect(invoke).toHaveBeenCalledWith("offer-destination-photos", { body: { destination: "Santiago do Chile" } });
+    expect(invoke).toHaveBeenCalledWith("offer-destination-photos", { body: { destination: "Santiago do Chile", sources: "stock" } });
     fireEvent.click(screen.getByRole("button", { name: "Selecionar foto 1: Santiago foto 1" }));
     fireEvent.click(screen.getByRole("button", { name: "Selecionar foto 2: Santiago foto 2" }));
     expect(screen.getByTestId("cover").textContent).toBe(cc(1).url);
@@ -90,6 +90,33 @@ describe("editor de fotos de ofertas", () => {
     invoke.mockResolvedValue({ error: new Error("offline") });
     render(<OfferImagePicker destination="Santiago" photos={[]} coverUrl="" onChange={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Buscar fotos do destino" }));
-    expect(await screen.findByText(/Tente novamente ou use um link próprio/)).toBeTruthy();
+    expect(await screen.findByText(/use o campo de link próprio/i)).toBeTruthy();
+  });
+});
+
+describe("fotos Unsplash/Pexels nas ofertas", () => {
+  const un: OfferDestinationPhoto = { id: "unsplash:a", source: "unsplash", url: "https://images.unsplash.com/photo-a?ixid=x&w=1600",
+    sourceUrl: "https://unsplash.com/photos/a?utm_source=agentes_de_sonhos&utm_medium=referral", alt: "Sagrada Família", author: "Ana",
+    authorUrl: "https://unsplash.com/@ana?utm_source=agentes_de_sonhos&utm_medium=referral", license: "Unsplash License",
+    licenseUrl: "https://unsplash.com/license?utm_source=agentes_de_sonhos&utm_medium=referral", downloadLocation: "https://api.unsplash.com/photos/a/download?ixid=x" };
+  beforeEach(() => invoke.mockReset());
+
+  it("registra o uso no Unsplash só ao selecionar, não ao listar", async () => {
+    invoke.mockResolvedValue({ data: { photos: [un] } });
+    const onChange = vi.fn();
+    render(<OfferImagePicker destination="Barcelona" coverUrl="" photos={[]} onChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Buscar fotos do destino" }));
+    const select = await screen.findByRole("button", { name: /Selecionar foto 1/ });
+    expect(invoke).toHaveBeenCalledTimes(1);
+    fireEvent.click(select);
+    expect(invoke).toHaveBeenLastCalledWith("offer-destination-photos", { body: { action: "unsplash_download", downloadLocation: un.downloadLocation } });
+    expect(onChange.mock.calls[0][0].photos[0]).toMatchObject({ source: "unsplash", author: "Ana", authorUrl: un.authorUrl });
+  });
+
+  it("credita autor e Unsplash com links na galeria pública e mantém fotos do Commons", () => {
+    render(<OfferPhotoGallery coverUrl={un.url} photos={[un, cc(1)]} />);
+    expect(screen.getByRole("link", { name: "Ana" }).getAttribute("href")).toContain("utm_medium=referral");
+    expect(screen.getByRole("link", { name: "Unsplash" })).toBeTruthy();
+    expect(screen.getByText(/Autor 1 · Wikimedia Commons/)).toBeTruthy();
   });
 });

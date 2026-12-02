@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MAX_OFFER_DESTINATION_PHOTOS, offerDestinationPhotos, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
+import { MAX_OFFER_DESTINATION_PHOTOS, offerDestinationPhotos, photoSourceName, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
 
 type Props = {
   coverUrl?: string | null;
@@ -25,6 +25,17 @@ export function OfferPhotoCredit({ photo, className }: { photo: OfferDestination
   const { author, license, sourceUrl, licenseUrl } = photo;
   const source = safeLink(sourceUrl);
   const terms = safeLink(licenseUrl);
+  if (photo.source === "unsplash" || photo.source === "pexels") {
+    const name = photoSourceName(photo);
+    const authorLink = safeLink(photo.authorUrl ?? "");
+    const home = photo.source === "unsplash" ? "https://unsplash.com/?utm_source=agentes_de_sonhos&utm_medium=referral" : "https://www.pexels.com";
+    return (
+      <span className={className}>
+        Foto de {authorLink ? <a href={authorLink} target="_blank" rel="noreferrer" className="underline underline-offset-2">{author}</a> : author}
+        {" no "}<a href={source || home} target="_blank" rel="noreferrer" className="underline underline-offset-2">{name}</a>
+      </span>
+    );
+  }
   return (
     <span className={className}>
       {source ? <a href={source} target="_blank" rel="noreferrer" className="underline underline-offset-2">{author} · Wikimedia Commons</a> : <span>{author} · Wikimedia Commons</span>}
