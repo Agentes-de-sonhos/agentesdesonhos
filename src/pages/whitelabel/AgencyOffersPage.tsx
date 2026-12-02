@@ -19,6 +19,7 @@ import {
   filterPublicOffers,
   offerInChannel,
   formatOfferPeriod,
+  formatOfferDeparture,
   isProvenPromotion,
   monthLabel,
   offerFilterOptions,
@@ -126,8 +127,8 @@ export function usePublicOffers(hostname: string, enabled = true) {
   });
 }
 
-export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean }) {
-  const period = formatOfferPeriod(offer.travel_start, offer.travel_end);
+export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean }) {
+  const period = (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
   const coverUrl = offer.cover_url || photos[0]?.url;
   const coverPhoto = photos.find(photo => photo.url === coverUrl);
@@ -251,7 +252,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
           <p className="mt-10 text-center text-sm text-muted-foreground">Nenhuma oferta com esses filtros.</p>
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditOnPhoto={isImmHostname(info.hostname)} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
+            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditOnPhoto={isImmHostname(info.hostname)} fixedDeparture={isImmHostname(info.hostname)} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
           </div>
         )}
       </section>

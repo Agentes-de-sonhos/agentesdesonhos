@@ -26,6 +26,7 @@ import {
   OFFER_CONSENT_VERSION,
   OFFER_PRICE_NOTICE,
   formatOfferPeriod,
+  formatOfferDeparture,
   isProvenPromotion,
   similarQuotePrefill,
   validateOfferRequest,
@@ -86,7 +87,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
   }
 
   const closed = offer.status === "expired" || offer.status === "ended";
-  const period = formatOfferPeriod(offer.travel_start, offer.travel_end);
+  const period = (isImmHostname(info.hostname) ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
 
   return (

@@ -300,6 +300,15 @@ export function formatOfferPeriod(start?: string | null, end?: string | null): s
   return null;
 }
 
+/** Public label for offers with a fixed departure. Keep the return date when it is known. */
+export function formatOfferDeparture(start?: string | null, end?: string | null): string | null {
+  const departure = parseLocalDate(start);
+  if (!departure) return null;
+  const returnDate = parseLocalDate(end);
+  const fmt = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+  return `Saída: ${fmt.format(departure)}${returnDate ? ` · Retorno: ${fmt.format(returnDate)}` : ""}`;
+}
+
 export interface OfferFilters {
   category?: string | null;
   destination?: string | null;

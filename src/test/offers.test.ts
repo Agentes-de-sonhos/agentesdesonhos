@@ -3,6 +3,8 @@ import {
   EMPTY_OFFER_REQUEST,
   filterPublicOffers,
   formatOfferPrice,
+  formatOfferDeparture,
+  formatOfferPeriod,
   isProvenPromotion,
   similarQuotePrefill,
   validateOfferRequest,
@@ -37,5 +39,18 @@ describe("ofertas", () => {
   });
   it("cotação semelhante leva o destino", () => {
     expect(similarQuotePrefill(o({ destination: "Orlando" })).destinos).toBe("Orlando");
+  });
+});
+
+describe("datas de ofertas com saída fixa", () => {
+  it.each([["2026-12-30", "30"], ["2026-12-26", "26"]])("mostra a saída cadastrada em %s", (start, day) => {
+    expect(formatOfferDeparture(start)).toBe(`Saída: ${day} de dezembro de 2026`);
+  });
+  it("mantém o retorno quando cadastrado", () => {
+    expect(formatOfferDeparture("2026-12-30", "2027-01-03")).toBe("Saída: 30 de dezembro de 2026 · Retorno: 3 de janeiro de 2027");
+  });
+  it("não inventa uma saída e mantém o formato anterior para outros sites", () => {
+    expect(formatOfferDeparture(null, "2027-01-03")).toBeNull();
+    expect(formatOfferPeriod("2026-12-30")).toMatch(/^A partir de/);
   });
 });
