@@ -5,94 +5,129 @@
       "min": 10,
       "max": 12
     },
-    "photos": [],
-    "pending": "12 candidatas oficiais do Loews registradas (verificadas em 30/11/2026), mas sem autorização de uso comercial nos domínios das agências (uso_comercial_confirmado=false). Nenhuma é exibida até a autorização ser documentada por imagem. Categorias sem foto: diferencial aquático, lazer.",
-    "candidates": [
+    "photos": [
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a06a69cb.jpg",
+        "url": "/__l5e/assets-v1/87d041b3-6eeb-4a1a-b94a-5bd220161a7c/sapphire_00_fachada.webp",
         "alt": "Fachadas de inspiração caribenha ao entardecer — Loews Sapphire Falls Resort",
         "category": "fachada",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a06a69cb.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b27e2550.jpg",
+        "url": "/__l5e/assets-v1/cb9cbcd8-987c-433b-9c03-a2adaf21b331/sapphire_01_lobby.webp",
         "alt": "Lobby com vigas aparentes e lustres — Loews Sapphire Falls Resort",
         "category": "lobby",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b27e2550.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/58a37221252eb.jpg",
+        "url": "/__l5e/assets-v1/13d64bde-2e5c-41e2-9655-309b21665427/sapphire_02_quarto_principal.webp",
         "alt": "Quarto King com decoração em tons de azul — Loews Sapphire Falls Resort",
         "category": "quarto_principal",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/58a37221252eb.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b26bee72.jpg",
+        "url": "/__l5e/assets-v1/0bb824b5-d449-4af9-b364-79c7470d5a04/sapphire_03_quarto_duplo_ou_suite.webp",
         "alt": "Quarto com duas camas e decoração em tons de azul — Loews Sapphire Falls Resort",
         "category": "quarto_duplo_ou_suite",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b26bee72.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6a73795f4c1ff.jpg",
+        "url": "/__l5e/assets-v1/4656be67-365f-45ff-abd3-3a1bfff67e51/sapphire_04_banheiro.webp",
         "alt": "Banheiro da Sapphire Suite — Loews Sapphire Falls Resort",
         "category": "banheiro",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6a73795f4c1ff.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b27bf2be.jpg",
+        "url": "/__l5e/assets-v1/e4c79576-cdbc-4d4b-8cb5-bb7e503b704c/sapphire_05_piscina.webp",
         "alt": "Vista elevada da piscina e das alas do resort — Loews Sapphire Falls Resort",
         "category": "piscina",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b27bf2be.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b2f1f8ef.jpg",
+        "url": "/__l5e/assets-v1/ce6d69eb-b1f3-49d5-93e6-6f273bdd8c3d/sapphire_06_area_externa.webp",
         "alt": "Cascata entre as rochas da lagoa — Loews Sapphire Falls Resort",
         "category": "area_externa",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b2f1f8ef.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b2eec2f3.jpg",
+        "url": "/__l5e/assets-v1/7497b2a6-6943-4ef3-a550-7f99b1eefabf/sapphire_07_gastronomia.webp",
         "alt": "Pratos da gastronomia do resort — Loews Sapphire Falls Resort",
         "category": "gastronomia",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b2eec2f3.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a111f851.jpg",
+        "url": "/__l5e/assets-v1/075275f7-d1b5-42fd-a704-81726941a8ec/sapphire_08_bar_lounge.webp",
         "alt": "Coquetel tropical servido no resort — Loews Sapphire Falls Resort",
         "category": "bar_lounge",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a111f851.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6a720003bd992.jpg",
+        "url": "/__l5e/assets-v1/bd199027-52a6-417c-9707-ba14599aaeef/sapphire_09_acomodacao_complementar.webp",
         "alt": "Equipamento de exercício na suíte presidencial — Loews Sapphire Falls Resort",
         "category": "acomodacao_complementar",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6a720003bd992.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b291f343.jpg",
+        "url": "/__l5e/assets-v1/d603c55a-5c53-4a2a-ba54-f5ea58b5a029/sapphire_10_transporte_ou_diferencial.webp",
         "alt": "Lagoa em frente ao resort com embarcação — Loews Sapphire Falls Resort",
         "category": "transporte_ou_diferencial",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b291f343.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       },
       {
-        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a0743b0e.jpg",
+        "url": "/__l5e/assets-v1/94ef1db0-bf06-4186-bc58-b52597d23b0c/sapphire_11_noturna_ou_aerea.webp",
         "alt": "Arcos da fachada iluminados em frente ao espelho d’água — Loews Sapphire Falls Resort",
         "category": "noturna_ou_aerea",
         "credit": "Loews Hotels & Co",
-        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a0743b0e.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
       }
     ],
+    "pending": "12 de 10–12 fotos autorizadas. Categorias sem foto oficial: diferencial aquático, lazer.",
     "candidatesVerifiedAt": "2026-11-30",
     "missingCategories": [
       "diferencial_aquatico",
