@@ -1,0 +1,110 @@
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { MAX_OFFER_DESTINATION_PHOTOS, offerDestinationPhotos, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
+
+type Props = {
+  coverUrl?: string | null;
+  title?: string | null;
+  destination?: string | null;
+  photos?: readonly OfferDestinationPhoto[] | null;
+  grayscale?: boolean;
+};
+
+type Slide = { url: string; alt: string; credit?: OfferDestinationPhoto };
+
+function safeLink(value: unknown): string | undefined {
+  if (typeof value !== "string") return;
+  try {
+    const link = new URL(value);
+    if (link.protocol === "https:" || link.protocol === "http:") return link.href;
+  } catch { /* Ignore invalid external URLs. */ }
+}
+
+export function OfferPhotoCredit({ photo, className }: { photo: OfferDestinationPhoto; className?: string }) {
+  const { author, license, sourceUrl, licenseUrl } = photo;
+  const source = safeLink(sourceUrl);
+  const terms = safeLink(licenseUrl);
+  return (
+    <span className={className}>
+      {source ? <a href={source} target="_blank" rel="noreferrer" className="underline underline-offset-2">{author} · Wikimedia Commons</a> : <span>{author} · Wikimedia Commons</span>}
+      {" · "}
+      {terms ? <a href={terms} target="_blank" rel="noreferrer" className="underline underline-offset-2">{license}</a> : license}
+      {" · Recorte na exibição"}
+    </span>
+  );
+}
+
+export function OfferPhotoGallery({ coverUrl, title, destination, photos, grayscale }: Props) {
+  const cover = coverUrl?.trim();
+  const fallbackAlt = [title, destination].filter(Boolean).join(" — ") || "Foto da oferta";
+  const activePhotos = offerDestinationPhotos(photos);
+  const ordered = [cover, ...activePhotos.map((p) => p.url)].filter((url): url is string => !!url);
+  const slides: Slide[] = [...new Set(ordered)].slice(0, MAX_OFFER_DESTINATION_PHOTOS).map((url) => {
+    const credit = activePhotos.find((p) => p.url === url);
+    return { url, alt: credit?.alt || fallbackAlt, credit };
+  });
+  const [requestedUrl, setRequestedUrl] = useState<string>();
+  const active = Math.max(0, slides.findIndex((p) => p.url === requestedUrl));
+  if (slides.length === 0) return null;
+  const slide = slides[active];
+  const count = slides.length;
+  const credited = slides.filter((p) => p.credit).length;
+  const clearTheme = "border border-white/60 bg-slate-950/65 text-white hover:bg-slate-950 hover:text-white";
+  function move(delta: number) {
+    setRequestedUrl(slides[(active + delta + count) % count].url);
+  }
+
+  return (
+    <section aria-label="Fotos da oferta" className="space-y-2">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted md:aspect-[16/8] md:rounded-3xl"
+        onKeyDown={count > 1 ? (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          move(event.key === "ArrowLeft" ? -1 : 1);
+        } : undefined}>
+        <img src={slide.url} alt={slide.alt} className={`h-full w-full object-cover ${grayscale ? "grayscale" : ""}`} />
+        {count > 1 && <>
+          <Button type="button" size="icon" variant="secondary" onClick={() => move(-1)} aria-label="Foto anterior" className={`absolute inset-y-0 left-2 my-auto size-10 rounded-full md:left-4 ${clearTheme}`}>
+            <ChevronLeft className="size-5" aria-hidden="true" />
+          </Button>
+          <Button type="button" size="icon" variant="secondary" onClick={() => move(1)} aria-label="Próxima foto" className={`absolute inset-y-0 right-2 my-auto size-10 rounded-full md:right-4 ${clearTheme}`}>
+            <ChevronRight className="size-5" aria-hidden="true" />
+          </Button>
+          <span aria-live="polite" aria-atomic="true" className="absolute bottom-2.5 right-2.5 rounded-full bg-slate-950/75 px-3 py-1 text-xs font-medium text-white md:bottom-4 md:right-4">
+            <span className="sr-only">Foto </span>{active + 1} de {count}
+          </span>
+        </>}
+      </div>
+      {count > 1 && (
+        <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="Escolher uma foto">
+          {slides.map((photo, index) => (
+            <li key={photo.url} className="shrink-0">
+              <button type="button" aria-pressed={index === active} aria-label={`Exibir foto ${index + 1}: ${photo.alt}`}
+                onClick={() => setRequestedUrl(photo.url)}
+                className={`block overflow-hidden rounded-md border-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary ${index === active ? "border-primary" : "border-transparent hover:border-border"}`}>
+                <img src={photo.url} alt="" loading="lazy" className={`aspect-video w-16 bg-muted object-cover sm:w-24 ${grayscale ? "grayscale" : ""}`} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {credited > 0 && (
+        <details className="px-0.5 text-xs text-muted-foreground">
+          <summary className="w-fit cursor-pointer underline-offset-2 hover:underline">{credited === 1 ? "Crédito da imagem" : "Créditos das imagens"}</summary>
+          <ul className="mt-1.5 space-y-1.5">
+            {slides.flatMap((photo, index) => {
+              if (!photo.credit) return [];
+              return [
+                <li key={photo.url}>
+                  {count > 1 && <span>Foto {index + 1}: </span>}
+                  <OfferPhotoCredit photo={photo.credit} />
+                </li>,
+              ];
+            })}
+          </ul>
+        </details>
+      )}
+    </section>
+  );
+}

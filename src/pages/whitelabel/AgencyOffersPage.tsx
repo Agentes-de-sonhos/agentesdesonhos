@@ -7,6 +7,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
+import { OfferPhotoCredit } from "@/components/offers/OfferPhotoGallery";
+import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
+import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
 import { SEO } from "@/components/seo/SEO";
 import { currentImmSample } from "@/lib/immOfferPreview";
 import { agencyContextHref } from "@/lib/agencyContextLink";
@@ -18,7 +21,6 @@ import {
   isProvenPromotion,
   monthLabel,
   offerFilterOptions,
-  offerPricing,
   type OfferIncludedService,
   type PublicOffer,
 } from "@/lib/offers";
@@ -125,15 +127,18 @@ export function usePublicOffers(hostname: string, enabled = true) {
 
 export function OfferCard({ offer, href }: { offer: PublicOffer; href: string }) {
   const period = formatOfferPeriod(offer.travel_start, offer.travel_end);
-  const pricing = offerPricing(offer);
+  const photos = offerDestinationPhotos(offer.destination_photos);
+  const coverUrl = offer.cover_url || photos[0]?.url;
+  const coverPhoto = photos.find(photo => photo.url === coverUrl);
   return (
+    <article className="flex min-w-0 flex-col">
     <Link
       to={href}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-        {offer.cover_url && (
-          <img src={offer.cover_url} alt={offer.title ?? ""} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        {coverUrl && (
+          <img src={coverUrl} alt={coverPhoto?.alt || offer.title || ""} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         )}
         {offer.category && <Badge className="absolute left-3 top-3">{offer.category}</Badge>}
         {isProvenPromotion(offer) && <Badge variant="secondary" className="absolute right-3 top-3">Promoção</Badge>}
@@ -167,24 +172,12 @@ export function OfferCard({ offer, href }: { offer: PublicOffer; href: string })
           </TooltipProvider>
         )}
         <div className="mt-auto pt-3">
-          {pricing.total == null ? (
-            <p className="text-sm font-semibold text-foreground">Solicite uma cotação</p>
-          ) : (
-            <>
-              <p className="text-[11px] text-muted-foreground">A partir de</p>
-              <p className="flex flex-wrap items-baseline gap-1.5">
-                <span className="text-xl font-bold leading-tight text-foreground">{pricing.perPersonLabel ?? pricing.totalLabel}</span>
-                {pricing.perPersonLabel && <span className="text-xs text-muted-foreground">/ pessoa</span>}
-              </p>
-              {pricing.installmentsLabel && (
-                <p className="mt-0.5 text-xs font-medium text-primary">{pricing.installmentsLabel}</p>
-              )}
-              {pricing.totalNote && <p className="mt-0.5 text-[11px] text-muted-foreground">{pricing.totalNote}</p>}
-            </>
-          )}
+          <OfferPublicPrice offer={offer} />
         </div>
       </div>
     </Link>
+    {coverPhoto && <OfferPhotoCredit photo={coverPhoto} className="block px-1 pt-1.5 text-xs text-muted-foreground" />}
+    </article>
   );
 }
 

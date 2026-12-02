@@ -1,3 +1,5 @@
+import type { OfferDestinationPhoto } from "./offerDestinationPhotos";
+
 /**
  * Regras puras do módulo Ofertas (sem rede) — usadas pelo painel e pelo site.
  * O banco continua sendo a fonte de verdade de estados, preço e isolamento.
@@ -20,6 +22,7 @@ export interface PublicOffer {
   description?: string | null;
   cover_url?: string | null;
   gallery?: string[];
+  destination_photos?: OfferDestinationPhoto[];
   destination?: string | null;
   category?: string;
   service_types?: string[];
@@ -33,6 +36,9 @@ export interface PublicOffer {
   price_note?: string | null;
   base_pax?: number | null;
   max_installments?: number | null;
+  installment_amount?: number | null;
+  price_is_cash?: boolean | null;
+  installments_use_cash_price?: boolean | null;
   compare_at_price?: number | null;
   payment_conditions?: string | null;
   publish_at?: string | null;
@@ -138,13 +144,10 @@ export function isProvenPromotion(o: Pick<PublicOffer, "price_mode" | "price_fro
   );
 }
 
-type PricingSource = Pick<PublicOffer, "price_mode" | "price_from" | "currency" | "base_pax" | "max_installments">;
+type PricingSource = Pick<PublicOffer,
+  "price_mode" | "price_from" | "currency" | "base_pax" | "price_note" | "max_installments" |
+  "installment_amount" | "installments_use_cash_price" | "price_is_cash" | "payment_conditions">;
 
-/**
- * Apresentação do valor: destaque por pessoa quando há base de passageiros
- * confiável; o total continua visível como informação de transparência.
- * Nunca usar "sem juros" — o texto fala apenas em parcelas iguais.
- */
 export interface OfferPricing {
   mode: OfferPriceMode;
   total: number | null;
@@ -154,40 +157,104 @@ export interface OfferPricing {
   perPersonLabel: string | null;
   totalNote: string | null;
   installmentsLabel: string | null;
+  headline: string | null;
+  cashLine: string | null;
+  basis: string | null;
+  priceNote: string | null;
 }
 
+const positive = (value: unknown) => {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
+const installmentCount = (value: unknown) => {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 2 && n <= 48 ? n : null;
+};
+const normalizePricingNote = (value: string) =>
+  value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+const cashAmountPattern = "(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?|\\d+(?:[,.]\\d{2})?)(?![\\d,.]\\d)";
+const moneyPattern = "(R\\$|US\\$|USD|BRL|EUR|€)\\s*" + cashAmountPattern;
+function parseWrittenAmount(rawCurrency: string, amount: string, currency: string) {
+  const codes: Record<string, string> = { "R$": "BRL", "US$": "USD", "€": "EUR" };
+  if ((codes[rawCurrency.toUpperCase()] ?? rawCurrency.toUpperCase()) !== currency) return null;
+  const parsed = amount.includes(",") ? amount.replace(/\./g, "").replace(",", ".")
+    : /^\d{1,3}(\.\d{3})+$/.test(amount) ? amount.replace(/\./g, "") : amount;
+  return positive(parsed);
+}
+
+/** Accept only an unambiguous written installment plan (legacy imported offers). */
+function documentedInstallments(conditions: string, currency: string) {
+  const matches = [...conditions.matchAll(new RegExp("\\b(\\d{1,2})\\s*(?:[x×]|vezes|parcelas)\\s*(?:de|x)\\s*" + moneyPattern, "gi"))];
+  if (matches.length !== 1) return null;
+  const [, count, rawCurrency, amount] = matches[0];
+  return { count: installmentCount(count), amount: parseWrittenAmount(rawCurrency, amount, currency) };
+}
+
+function confirmsLegacyCash(conditions: string, currency: string, base: number | null) {
+  if (base == null) return false;
+  const patterns = [
+    new RegExp("\\ba vista\\s*(?:[:–-]\\s*)?" + moneyPattern, "gi"),
+    new RegExp(moneyPattern + "\\s+a vista\\b", "gi"),
+  ];
+  return patterns.some(pattern => [...conditions.matchAll(pattern)].some(([, rawCurrency, amount]) =>
+    parseWrittenAmount(rawCurrency, amount, currency) === base,
+  ));
+}
+
+/** Price terms are never assumed from a maximum count alone. */
 export function offerPricing(o: PricingSource): OfferPricing {
   const mode = o.price_mode ?? "fixed";
   const currency = o.currency || "BRL";
-  const rawTotal = Number(o.price_from);
-  const total = mode === "on_request" || !Number.isFinite(rawTotal) || rawTotal <= 0 ? null : rawTotal;
+  const total = mode === "on_request" ? null : positive(o.price_from);
   const rawPax = Number(o.base_pax);
-  const pax = Number.isFinite(rawPax) && rawPax > 0 ? Math.floor(rawPax) : null;
-  const perPerson = total != null && pax != null && pax > 1 ? total / pax : null;
-  const installments = Number(o.max_installments);
-  const maxInstallments = Number.isFinite(installments) && installments > 1 ? Math.floor(installments) : null;
-  const base = perPerson ?? total;
-
+  const pax = Number.isInteger(rawPax) && rawPax > 0 ? rawPax : null;
+  const note = o.price_note?.trim() || "";
+  const normalizedNote = normalizePricingNote(note);
+  const explicitPerPerson = /\b(?:por pessoa|por passageiro|por viajante|por pax|p\/\s*pessoa)\b/.test(normalizedNote);
+  const perPerson = total != null && pax != null && pax > 1 && !explicitPerPerson ? total / pax : null;
+  const double = /\b(?:acomodacao|apartamento|apto\.?|quarto|cabine|ocupacao|base)\s+dupl[oa]\b/.test(normalizedNote);
+  const isPerPerson = perPerson != null || explicitPerPerson;
+  const basis = isPerPerson
+    ? (double ? "por pessoa em acomodação dupla" : "por pessoa")
+    : null;
+  // Keep notes with extra material restrictions instead of merely repeating a standard basis.
+  const noteOnlyBasis = /^(?:valor\s+)?(?:por pessoa|por passageiro|por viajante|por pax|p\/\s*pessoa)(?:\s+(?:em|no|na)\s+(?:acomodacao|apartamento|apto\.?|quarto|cabine|ocupacao|base)\s+dupl[oa])?[.]?$/.test(normalizedNote);
+  const conditions = o.payment_conditions ?? "";
+  const normalizedConditions = normalizePricingNote(conditions);
+  const legacy = documentedInstallments(conditions, currency);
+  const configuredCount = installmentCount(o.max_installments);
+  const count = configuredCount ?? legacy?.count ?? null;
+  const explicitAmount = positive(o.installment_amount);
+  const legacyAmount = legacy?.count === count ? legacy?.amount ?? null : null;
+  const hasEntry = /\b(?:entrada|sinal|saldo restante)\b/.test(normalizedConditions.replace(/\bsem (?:entrada|sinal)\b/g, ""));
+  const hasDifferentRate = /\b(?:com juros|acrescimo|taxa de parcelamento)\b/.test(normalizedConditions);
+  const canDivide = !hasEntry && !hasDifferentRate && o.installments_use_cash_price === true;
+  const priceBase = perPerson ?? total;
+  const cashConfirmed = o.price_is_cash === true || o.installments_use_cash_price === true ||
+    confirmsLegacyCash(normalizedConditions, currency, priceBase);
+  const cents = priceBase != null ? Math.round(priceBase * 100) : null;
+  const computed = canDivide && count && cents && cents % count === 0 ? cents / count / 100 : null;
+  const amount = explicitAmount ?? legacyAmount ?? computed;
+  const installmentLabel = total != null && count && amount != null && !hasEntry
+    ? `${/\bate\s+\d{1,2}\s*(?:[x×]|parcelas|vezes)/.test(normalizedConditions) ? "até " : ""}${count}× de ${formatOfferPrice(amount, currency)}`
+    : null;
+  const displayedPrice = formatOfferPrice(priceBase, currency, mode);
   return {
-    mode,
-    total,
-    pax,
-    perPerson,
+    mode, total, pax, perPerson,
     totalLabel: formatOfferPrice(total, currency, mode),
-    perPersonLabel: perPerson != null ? formatOfferPrice(perPerson, currency) : null,
-    totalNote:
-      perPerson != null && total != null
-        ? `Total de ${formatOfferPrice(total, currency)} para ${pax} passageiros`
-        : null,
-    installmentsLabel:
-      total != null && maxInstallments
-        ? base != null
-          ? `Em até ${maxInstallments}x iguais de ${formatOfferPrice(base / maxInstallments, currency)}`
-          : `Em até ${maxInstallments}x iguais`
-        : null,
+    perPersonLabel: perPerson != null ? displayedPrice : null,
+    totalNote: perPerson != null && total != null
+      ? `Total de ${formatOfferPrice(total, currency)} para ${pax} passageiros`
+      : null,
+    installmentsLabel: total != null && count && !installmentLabel && !hasEntry ? `Parcelamento em até ${count}×` : null,
+    headline: total != null ? installmentLabel ?? displayedPrice : null,
+    cashLine: installmentLabel ? `${cashConfirmed ? "À vista" : "Valor informado"}: ${displayedPrice}` : null,
+    basis,
+    priceNote: noteOnlyBasis ? null : note || null,
   };
 }
-
 
 /** "YYYY-MM-DD" → Date local (sem deslocamento de fuso). */
 export function parseLocalDate(value?: string | null): Date | null {

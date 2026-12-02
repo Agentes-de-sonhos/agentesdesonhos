@@ -12,6 +12,8 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useOffers, type OfferRow } from "@/hooks/useOffers";
 import { OFFER_CATEGORIES, STRUCTURAL_FIELD_LABELS, type OfferIncludedService } from "@/lib/offers";
+import { OfferImagePicker } from "@/components/offers/OfferImagePicker";
+import { offerDestinationPhotos, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
 import { OfferChannelPicker } from "@/components/offers/OfferChannelPicker";
 
 type Mode = "edit" | "manual" | "import";
@@ -20,6 +22,7 @@ interface FormState {
   title: string;
   description: string;
   cover_url: string;
+  destination_photos: OfferDestinationPhoto[];
   destination: string;
   category: string;
   travel_start: string;
@@ -31,6 +34,9 @@ interface FormState {
   price_note: string;
   base_pax: string;
   max_installments: string;
+  installment_amount: string;
+  installments_use_cash_price: boolean;
+  price_is_cash: boolean;
   compare_at_price: string;
   payment_conditions: string;
   included_services: OfferIncludedService[];
@@ -40,6 +46,7 @@ const EMPTY: FormState = {
   title: "",
   description: "",
   cover_url: "",
+  destination_photos: [],
   destination: "",
   category: "Pacotes",
   travel_start: "",
@@ -51,6 +58,9 @@ const EMPTY: FormState = {
   price_note: "",
   base_pax: "",
   max_installments: "",
+  installment_amount: "",
+  installments_use_cash_price: false,
+  price_is_cash: false,
   compare_at_price: "",
   payment_conditions: "",
   included_services: [],
@@ -61,6 +71,7 @@ function fromOffer(o: OfferRow): FormState {
     title: o.title ?? "",
     description: o.description ?? "",
     cover_url: o.cover_url ?? "",
+    destination_photos: offerDestinationPhotos(o.destination_photos),
     destination: o.destination ?? "",
     category: o.category ?? "Pacotes",
     travel_start: o.travel_start ?? "",
@@ -72,6 +83,9 @@ function fromOffer(o: OfferRow): FormState {
     price_note: o.price_note ?? "",
     base_pax: o.base_pax != null ? String(o.base_pax) : "",
     max_installments: o.max_installments != null ? String(o.max_installments) : "",
+    installment_amount: o.installment_amount != null ? String(o.installment_amount) : "",
+    installments_use_cash_price: o.installments_use_cash_price === true,
+    price_is_cash: o.price_is_cash === true || o.installments_use_cash_price === true,
     compare_at_price: o.compare_at_price != null ? String(o.compare_at_price) : "",
     payment_conditions: o.payment_conditions ?? "",
     included_services: o.included_services ?? [],
@@ -79,13 +93,18 @@ function fromOffer(o: OfferRow): FormState {
 }
 
 const num = (v: string) => {
-  const n = Number(String(v).replace(",", "."));
-  return Number.isFinite(n) && n > 0 ? n : null;
+  const text = v.trim().replace(/^R\$\s*/, "").replace(/\s/g, "");
+  const normalized = /^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(text)
+    ? text.replace(/\./g, "").replace(",", ".")
+    : text.replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return null;
+  const n = Number(normalized);
+  return Number.isFinite(n) && n > 0 && n < 10_000_000_000 ? n : null;
 };
 
 const intOrNull = (v: string, min: number, max: number) => {
-  const n = Math.round(Number(String(v).replace(",", ".")));
-  return Number.isFinite(n) && n >= min && n <= max ? n : null;
+  const n = Number(v.trim());
+  return Number.isInteger(n) && n >= min && n <= max ? n : null;
 };
 
 export function OfferEditorDialog({
@@ -157,6 +176,11 @@ export function OfferEditorDialog({
         price_from: o.price_from ? String(o.price_from) : "",
         currency: o.currency ?? "BRL",
         price_note: o.price_note ?? "",
+        base_pax: o.base_pax ? String(o.base_pax) : "",
+        max_installments: o.max_installments ? String(o.max_installments) : "",
+        installment_amount: o.installment_amount ? String(o.installment_amount) : "",
+        installments_use_cash_price: o.installments_use_cash_price === true,
+        price_is_cash: o.price_is_cash === true || o.installments_use_cash_price === true,
         payment_conditions: o.payment_conditions ?? "",
         included_services: o.included_services ?? [],
       });
@@ -173,15 +197,42 @@ export function OfferEditorDialog({
   const onSave = async () => {
     if (!form.title.trim()) return toast.error("Informe o título da oferta.");
     if (isImport && !reviewed) return toast.error("Confirme que revisou os dados importados.");
+    const fixed = form.price_mode === "fixed";
+    const count = fixed ? intOrNull(form.max_installments, 2, 48) : null;
+    const amount = fixed ? num(form.installment_amount) : null;
+    if (fixed && form.installment_amount.trim() && (!amount || !count)) {
+      return toast.error("Para divulgar o valor da parcela, informe também um número válido de parcelas (2 a 48).");
+    }
+    if (fixed && form.price_from.trim() && !num(form.price_from)) return toast.error("Confira o valor informado para a oferta.");
+    const photos = offerDestinationPhotos(form.destination_photos);
+    const coverUrl = form.cover_url.trim() || photos[0]?.url || null;
+    if (coverUrl && coverUrl !== offer?.cover_url && !photos.some(photo => photo.url === coverUrl)) {
+      try {
+        const url = new URL(coverUrl);
+        if (url.protocol !== "https:" || url.username || url.password) throw new Error();
+      } catch { return toast.error("Use um link HTTPS válido para a imagem de capa."); }
+    }
+    if (coverUrl && !photos.some(photo => photo.url === coverUrl) && photos.length >= 5) {
+      return toast.error("A oferta comporta até 5 fotos no total. Escolha uma das fotos como capa ou retire uma para usar seu link.");
+    }
     const values: Partial<OfferRow> = {
       title: form.title.trim(),
       description: form.description.trim() || null,
-      cover_url: form.cover_url.trim() || null,
+      cover_url: coverUrl,
       category: form.category,
       price_note: form.price_note.trim() || null,
       compare_at_price: num(form.compare_at_price),
       display_channels: channels,
     };
+    if (JSON.stringify(photos) !== JSON.stringify(offerDestinationPhotos(offer?.destination_photos))) {
+      values.destination_photos = photos;
+    }
+    // Campos novos ficam opcionais para ofertas existentes, sem preenchimento automático.
+    const cash = fixed && form.price_is_cash;
+    const sameTotal = fixed && !!count && cash && !amount && form.installments_use_cash_price;
+    if (amount !== (offer?.installment_amount ?? null)) values.installment_amount = amount;
+    if (cash !== (offer?.price_is_cash ?? false)) values.price_is_cash = cash;
+    if (sameTotal !== (offer?.installments_use_cash_price ?? false)) values.installments_use_cash_price = sameTotal;
     // Campos estruturais só são enviados quando mudam: o banco marca apenas esses como personalizados.
     const structural: Partial<OfferRow> = {
       destination: form.destination.trim() || null,
@@ -281,13 +332,19 @@ export function OfferEditorDialog({
               <Label>Onde exibir no site</Label>
               <OfferChannelPicker value={channels} onChange={setChannels} allowPinkFriday={allowPinkFriday} />
             </div>
-            <div className="sm:col-span-2 space-y-1.5">
-              <Label>Imagem de capa (link)</Label>
-              <Input value={form.cover_url} placeholder="https://…" onChange={(e) => set("cover_url", e.target.value)} />
-            </div>
             <div className="space-y-1.5">
               <Label>Destino<CustomTag field="destination" /></Label>
               <Input value={form.destination} onChange={(e) => set("destination", e.target.value)} />
+            </div>
+            <div className="sm:col-span-2 space-y-2">
+              <OfferImagePicker
+                destination={form.destination}
+                coverUrl={form.cover_url}
+                photos={form.destination_photos}
+                onChange={({ photos, coverUrl }) => setForm(f => ({ ...f, destination_photos: photos, cover_url: coverUrl }))}
+              />
+              <Label htmlFor="offer-cover-url">Imagem de capa (link próprio, opcional)</Label>
+              <Input id="offer-cover-url" value={form.cover_url} placeholder="https://…" onChange={(e) => set("cover_url", e.target.value)} />
             </div>
             <div className="space-y-1.5">
               <Label>Categoria</Label>
@@ -325,8 +382,8 @@ export function OfferEditorDialog({
             {form.price_mode === "fixed" && (
               <>
                 <div className="space-y-1.5">
-                  <Label>Preço<CustomTag field="price_from" /></Label>
-                  <Input inputMode="decimal" value={form.price_from} onChange={(e) => set("price_from", e.target.value)} />
+                  <Label htmlFor="offer-base-price">Preço<CustomTag field="price_from" /></Label>
+                  <Input id="offer-base-price" inputMode="decimal" value={form.price_from} onChange={(e) => set("price_from", e.target.value)} />
                 </div>
                 <div className="space-y-1.5">
                   <Label>Moeda<CustomTag field="currency" /></Label>
@@ -351,8 +408,9 @@ export function OfferEditorDialog({
                   <p className="text-[11px] text-muted-foreground">O site divide o total por essa quantidade e destaca o valor por pessoa.</p>
                 </div>
                 <div className="space-y-1.5">
-                  <Label>Máximo de parcelas<CustomTag field="max_installments" /></Label>
+                  <Label htmlFor="offer-max-installments">Máximo de parcelas<CustomTag field="max_installments" /></Label>
                   <Input
+                    id="offer-max-installments"
                     type="number"
                     min={1}
                     max={48}
@@ -360,7 +418,26 @@ export function OfferEditorDialog({
                     placeholder="Ex.: 10"
                     onChange={(e) => set("max_installments", e.target.value)}
                   />
-                  <p className="text-[11px] text-muted-foreground">Exibido como “Em até 10x iguais”. Deixe vazio para não divulgar parcelamento.</p>
+                  <p className="text-xs text-muted-foreground">Deixe vazio se não houver parcelamento confirmado.</p>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="offer-installment-amount">Valor de cada parcela (opcional)</Label>
+                  <Input id="offer-installment-amount" inputMode="decimal" value={form.installment_amount}
+                    placeholder="Ex.: 496,00" onChange={(e) => set("installment_amount", e.target.value)} />
+                  <p className="text-xs text-muted-foreground">Informe o valor que você quer mostrar. Se o site mostra o preço por pessoa, informe a parcela por pessoa.</p>
+                </div>
+                <div className="sm:col-span-2 space-y-2">
+                  <label className="flex items-start gap-2 text-sm">
+                    <Checkbox checked={form.price_is_cash} onCheckedChange={(v) =>
+                      setForm(f => ({ ...f, price_is_cash: v === true, installments_use_cash_price: v === true && f.installments_use_cash_price }))} />
+                    O preço informado também é o valor à vista
+                  </label>
+                  <label className="flex items-start gap-2 text-sm">
+                    <Checkbox checked={!form.installment_amount.trim() && form.installments_use_cash_price}
+                      disabled={!form.price_is_cash || !intOrNull(form.max_installments, 2, 48) || !!form.installment_amount.trim()}
+                      onCheckedChange={(v) => set("installments_use_cash_price", v === true)} />
+                    Calcular parcelas iguais sobre o valor à vista (sem entrada e sem acréscimos)
+                  </label>
                 </div>
                 <div className="space-y-1.5">
                   <Label>Observação do preço</Label>
