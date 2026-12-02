@@ -149,7 +149,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
             </>
           ) : (
             <>
-              <OfferPublicPrice offer={offer} size="detail" />
+              <OfferPublicPrice offer={offer} size="detail" cashDiscount={isImmHostname(info.hostname)} />
               {offer.expires_at && (
                 <p className="text-xs text-muted-foreground">Oferta válida até {new Date(offer.expires_at).toLocaleDateString("pt-BR")}</p>
               )}

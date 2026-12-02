@@ -204,7 +204,17 @@ function confirmsLegacyCash(conditions: string, currency: string, base: number |
 }
 
 /** Price terms are never assumed from a maximum count alone. */
-export function offerPricing(o: PricingSource): OfferPricing {
+/** Opt-in (IMM): one unambiguous "N% de desconto ... à vista" over a plan that adds up to the price. */
+function documentedCashDiscount(normalized: string): number | null {
+  if (/\b(?:juros|entrada|sinal|acrescimo|taxa de parcelamento)\b/.test(normalized)) return null;
+  const all = [...normalized.matchAll(/(\d{1,2}(?:[,.]\d{1,2})?)\s*%/g)];
+  const hits = [...normalized.matchAll(/(\d{1,2}(?:[,.]\d{1,2})?)\s*%\s*de desconto (?:para|no|em) pagamento a vista\b/g)];
+  if (all.length !== 1 || hits.length !== 1) return null;
+  const pct = Number(hits[0][1].replace(",", "."));
+  return pct > 0 && pct < 50 ? pct : null;
+}
+
+export function offerPricing(o: PricingSource, opts: { cashDiscount?: boolean } = {}): OfferPricing {
   const mode = o.price_mode ?? "fixed";
   const currency = o.currency || "BRL";
   const total = mode === "on_request" ? null : positive(o.price_from);
@@ -241,6 +251,10 @@ export function offerPricing(o: PricingSource): OfferPricing {
     ? `${/\bate\s+\d{1,2}\s*(?:[x×]|parcelas|vezes)/.test(normalizedConditions) ? "até " : ""}${count}× de ${formatOfferPrice(amount, currency)}`
     : null;
   const displayedPrice = formatOfferPrice(priceBase, currency, mode);
+  const pct = opts.cashDiscount && !cashConfirmed && installmentLabel && count && amount != null && cents != null &&
+    Math.round(amount * 100) * count === cents ? documentedCashDiscount(normalizedConditions) : null;
+  const discountedCash = pct != null && cents != null
+    ? `Valor à vista: ${formatOfferPrice(Math.round(cents * (100 - pct) / 100) / 100, currency)}` : null;
   return {
     mode, total, pax, perPerson,
     totalLabel: formatOfferPrice(total, currency, mode),
@@ -250,7 +264,7 @@ export function offerPricing(o: PricingSource): OfferPricing {
       : null,
     installmentsLabel: total != null && count && !installmentLabel && !hasEntry ? `Parcelamento em até ${count}×` : null,
     headline: total != null ? installmentLabel ?? displayedPrice : null,
-    cashLine: installmentLabel ? `${cashConfirmed ? "À vista" : "Valor informado"}: ${displayedPrice}` : null,
+    cashLine: installmentLabel ? discountedCash ?? `${cashConfirmed ? "À vista" : "Valor informado"}: ${displayedPrice}` : null,
     basis,
     priceNote: noteOnlyBasis ? null : note || null,
   };

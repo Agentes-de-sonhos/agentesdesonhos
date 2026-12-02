@@ -1,8 +1,8 @@
 import { formatOfferPrice, isProvenPromotion, offerPricing, type PublicOffer } from "@/lib/offers";
 
 /** Shared by both offer cards and the detail view. */
-export function OfferPublicPrice({ offer, size = "card" }: { offer: PublicOffer; size?: "card" | "detail" }) {
-  const pricing = offerPricing(offer);
+export function OfferPublicPrice({ offer, size = "card", cashDiscount = false }: { offer: PublicOffer; size?: "card" | "detail"; cashDiscount?: boolean }) {
+  const pricing = offerPricing(offer, { cashDiscount });
   const detail = size === "detail";
   if (!pricing.headline) {
     return <p className={detail ? "text-xl font-semibold text-foreground" : "text-sm font-semibold text-foreground"}>Solicite uma cotação</p>;

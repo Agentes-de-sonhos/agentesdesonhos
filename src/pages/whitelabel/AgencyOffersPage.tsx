@@ -173,7 +173,7 @@ export function OfferCard({ offer, href, creditOnPhoto = false }: { offer: Publi
           </TooltipProvider>
         )}
         <div className="mt-auto pt-3">
-          <OfferPublicPrice offer={offer} />
+          <OfferPublicPrice offer={offer} cashDiscount={creditOnPhoto} />
         </div>
       </div>
     </Link>

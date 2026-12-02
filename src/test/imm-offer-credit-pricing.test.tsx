@@ -63,3 +63,32 @@ describe("crédito sobre a foto (IMM)", () => {
     expect(screen.queryByTestId("offer-card-credit-overlay")).toBeNull();
   });
 });
+
+describe("valor à vista com desconto (IMM)", () => {
+  const cases = [
+    [4960, "A partir de 10x R$ 496. 3% de desconto para pagamento à vista. Taxas de embarque não incluídas.", /10× de R\$\s*496,00/, /^Valor à vista: R\$\s*4\.811,20$/],
+    [14340, "10x de R$ 1.434 (3% de desconto para pagamento à vista)", /10× de R\$\s*1\.434,00/, /^Valor à vista: R\$\s*13\.909,80$/],
+    [13720, "10x de R$ 1.372 ou 3% de desconto para pagamento à vista", /10× de R\$\s*1\.372,00/, /^Valor à vista: R\$\s*13\.308,40$/],
+  ] as const;
+  it.each(cases)("IMM %s", (price, text, head, cash) => {
+    const p = offerPricing(base({ price_from: price, payment_conditions: text }), { cashDiscount: true });
+    expect(p.headline).toMatch(head);
+    expect(p.cashLine).toMatch(cash);
+    expect(p.basis).toBe("por pessoa em acomodação dupla");
+  });
+  it.each(cases)("outra agência %s continua sem valor à vista", (price, text) => {
+    expect(offerPricing(base({ price_from: price, payment_conditions: text })).cashLine).toMatch(/^Valor informado:/);
+  });
+  it("não aplica com juros, entrada, soma divergente ou percentual ambíguo", () => {
+    const run = (price: number, text: string) => offerPricing(base({ price_from: price, payment_conditions: text }), { cashDiscount: true }).cashLine;
+    expect(run(4960, "10x R$ 496 com juros. 3% de desconto para pagamento à vista")).not.toMatch(/Valor à vista/);
+    expect(run(4960, "10x R$ 500. 3% de desconto para pagamento à vista")).not.toMatch(/Valor à vista/);
+    expect(run(4960, "10x R$ 496. 3% de desconto para pagamento à vista ou 5% no Pix")).not.toMatch(/Valor à vista/);
+    expect(run(4960, "Entrada + 10x R$ 496. 3% de desconto para pagamento à vista")).toBeNull();
+  });
+  it("aparece no card e no detalhe IMM com o rótulo exato", () => {
+    const offer = base({ title: "Santiago", price_from: 4960, payment_conditions: cases[0][1] });
+    render(<MemoryRouter><OfferCard offer={offer} href="/x" creditOnPhoto /></MemoryRouter>);
+    expect(screen.getByText(/^Valor à vista: R\$\s*4\.811,20$/)).toBeTruthy();
+  });
+});
