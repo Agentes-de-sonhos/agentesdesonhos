@@ -133,5 +133,1236 @@
       "diferencial_aquatico",
       "lazer"
     ]
+  },
+  "loews-portofino-bay": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/96c4e169-a4d2-4afb-9cf7-8a67b590519b/loews-portofino-bay_00_fachada.webp",
+        "alt": "Fachadas de inspiração italiana à beira da marina — Loews Portofino Bay Hotel",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e0b1e35a3.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/ad365060-4b1b-4031-8bca-0e2bf4e0b048/loews-portofino-bay_01_lobby.webp",
+        "alt": "Lobby com piso de mármore e arcos — Loews Portofino Bay Hotel",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/58ab0c610d9c6.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/00784a76-bb77-417f-ac5b-d43d89c15e5d/loews-portofino-bay_02_quarto_principal.webp",
+        "alt": "Quarto Garden King com área de estar — Loews Portofino Bay Hotel",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5e382c545a306.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/4b13e0ac-8df7-4f48-a7bd-7fc087e741d1/loews-portofino-bay_03_quarto_duplo_ou_suite.webp",
+        "alt": "Quarto Deluxe com duas camas queen — Loews Portofino Bay Hotel",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5e382c56dec20.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/368504ff-a5cc-479a-8a21-5d9f2af536db/loews-portofino-bay_04_banheiro.webp",
+        "alt": "Banheiro com banheira e bancada dupla — Loews Portofino Bay Hotel",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5fa317a8c6e0e.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/fa3025b2-1de8-4e42-9d92-f019302fb175/loews-portofino-bay_05_piscina.webp",
+        "alt": "Área da Villa Pool com cabanas e espreguiçadeiras — Loews Portofino Bay Hotel",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e0b10d121.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/496c95db-7e30-4dc6-ac92-97adcf27c8f6/loews-portofino-bay_06_gastronomia.webp",
+        "alt": "Salão do restaurante Trattoria del Porto — Loews Portofino Bay Hotel",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/667af73f54f8d.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/1e1a66af-24e4-4219-8cb9-0273979cbcac/loews-portofino-bay_07_bar_lounge.webp",
+        "alt": "Vinho e aperitivos servidos ao ar livre junto à marina — Loews Portofino Bay Hotel",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e07d71c2b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/61e7ab11-4a36-42e1-8c30-60bfa615fe73/loews-portofino-bay_08_acomodacao_complementar.webp",
+        "alt": "Suíte infantil temática de Meu Malvado Favorito — Loews Portofino Bay Hotel",
+        "category": "acomodacao_complementar",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e1336e88e.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/146d3228-b354-43e6-aa87-39f276034e87/loews-portofino-bay_09_transporte_ou_diferencial.webp",
+        "alt": "Marina e embarcações diante das fachadas do hotel — Loews Portofino Bay Hotel",
+        "category": "transporte_ou_diferencial",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e0d789039.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/1a085041-229b-4c3c-91e5-64a7611e7192/loews-portofino-bay_10_noturna_ou_aerea.webp",
+        "alt": "Vista da marina ao entardecer a partir de uma varanda — Loews Portofino Bay Hotel",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/portofino-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/606c5e18ee621.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ],
+    "missingCategories": [
+      "diferencial_aquatico",
+      "lazer"
+    ]
+  },
+  "hard-rock-hotel": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/b840df96-a2a1-4dfe-8781-5fba01813d01/hard-rock-hotel_00_fachada.webp",
+        "alt": "Fachada branca com letreiro Hard Rock entre palmeiras — Hard Rock Hotel at Universal Orlando",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4dee48f4b7.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/17972e9d-1912-46d6-ad2d-2b3ef8348de7/hard-rock-hotel_01_lobby.webp",
+        "alt": "Lobby com lustres circulares e áreas de estar — Hard Rock Hotel at Universal Orlando",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/58ab0a2fef09f.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/5fd9d3a1-1c6d-46ed-953c-94c207af2d5b/hard-rock-hotel_02_quarto_principal.webp",
+        "alt": "Quarto Deluxe King com cabeceira vermelha — Hard Rock Hotel at Universal Orlando",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/691c849e56708.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/bbd86fce-2b96-4e6b-aaaa-bfcf6415ba45/hard-rock-hotel_03_quarto_duplo_ou_suite.webp",
+        "alt": "Quarto Standard com duas camas queen — Hard Rock Hotel at Universal Orlando",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6930582a1c6c4.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/7aa736e0-1be5-49fb-be3b-57993e9e55b1/hard-rock-hotel_04_banheiro.webp",
+        "alt": "Banheiro Standard com box de vidro — Hard Rock Hotel at Universal Orlando",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/691b8cd3aa3b5.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/e1749708-fd2d-4c8b-a2f1-2a1d0354facc/hard-rock-hotel_05_piscina.webp",
+        "alt": "Piscina principal com palmeiras ao fundo — Hard Rock Hotel at Universal Orlando",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4dec92b2b0.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/84dc442f-f940-4a6e-a437-19b8d1ae6643/hard-rock-hotel_06_diferencial_aquatico.webp",
+        "alt": "Vista elevada da área da piscina e do toboágua — Hard Rock Hotel at Universal Orlando",
+        "category": "diferencial_aquatico",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4ded7e16f6.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/d88f163e-2234-4aa3-847c-1e5fd16791e1/hard-rock-hotel_07_gastronomia.webp",
+        "alt": "Área de mesas do beachclub — Hard Rock Hotel at Universal Orlando",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4de9d1853f.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/a3f2ae8e-b2a2-43d9-a1cb-14e57339f810/hard-rock-hotel_08_bar_lounge.webp",
+        "alt": "Velvet Bar iluminado em tons de roxo — Hard Rock Hotel at Universal Orlando",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6655f85833df2.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/af6b4755-ede5-478d-ac88-f4a03acd75e8/hard-rock-hotel_09_lazer.webp",
+        "alt": "Academia bodyrock com esteiras e equipamentos — Hard Rock Hotel at Universal Orlando",
+        "category": "lazer",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5696636fac3f4.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/ff5b1b4c-8362-40da-9319-0f1d433db0e6/hard-rock-hotel_10_transporte_ou_diferencial.webp",
+        "alt": "Caminho ajardinado junto ao hotel — Hard Rock Hotel at Universal Orlando",
+        "category": "transporte_ou_diferencial",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4dec73cc8b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/f66f65ca-2633-42b8-b151-db2e0f82bdb7/hard-rock-hotel_11_noturna_ou_aerea.webp",
+        "alt": "Piscina iluminada ao anoitecer — Hard Rock Hotel at Universal Orlando",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/hard-rock-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4decd050f5.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ]
+  },
+  "loews-royal-pacific": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/68394923-58e5-44fa-bb59-24dd3d2fd733/loews-royal-pacific_00_fachada.webp",
+        "alt": "Pátio de entrada com espelho d’água e arquitetura inspirada no Pacífico — Loews Royal Pacific Resort",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5f80754133177.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/66abadd4-4bf7-4a55-ab24-4d824bd196e6/loews-royal-pacific_01_lobby.webp",
+        "alt": "Área de estar do átrio junto ao Orchid Court Lounge — Loews Royal Pacific Resort",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5f80753e80da0.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/a6fa2800-2d77-4097-b4cb-f9296bfcc9d9/loews-royal-pacific_02_quarto_principal.webp",
+        "alt": "Quarto com cama king e painel floral — Loews Royal Pacific Resort",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/570bf92a609d3.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/1eeed38a-fe7c-4166-b179-5091fd8e44f2/loews-royal-pacific_03_quarto_duplo_ou_suite.webp",
+        "alt": "Quarto com duas camas e decoração inspirada no Pacífico — Loews Royal Pacific Resort",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/570bf9360466b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/a82bdcdc-b6a5-49ed-a84a-3dcd184f9dda/loews-royal-pacific_04_banheiro.webp",
+        "alt": "Banheiro do quarto com bancada e espelho — Loews Royal Pacific Resort",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/691769e1cca6b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/884d669b-eef1-4cac-b1f6-fdf4c41cfafe/loews-royal-pacific_05_piscina.webp",
+        "alt": "Piscina em formato de lagoa, vista de cima — Loews Royal Pacific Resort",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e1c942513.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/21523a74-78dc-485c-a2b7-5af2a58c0814/loews-royal-pacific_06_gastronomia.webp",
+        "alt": "Salão do restaurante Islands Dining Room — Loews Royal Pacific Resort",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/697a7a3d0bb07.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/aeec6ffd-ef3b-4eba-80f2-b53beea4b7e3/loews-royal-pacific_07_bar_lounge.webp",
+        "alt": "Balcão do Orchid Court Lounge & Sushi Bar — Loews Royal Pacific Resort",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5f80753e794e1.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/fcc7f1cc-2d03-4977-b782-08aff2d066ec/loews-royal-pacific_08_acomodacao_complementar.webp",
+        "alt": "Quarto infantil da suíte Jurassic World, com camas temáticas — Loews Royal Pacific Resort",
+        "category": "acomodacao_complementar",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5b1e81897ba3b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/79d94f80-7cbc-45b0-8604-3777285136d5/loews-royal-pacific_09_transporte_ou_diferencial.webp",
+        "alt": "Passarela coberta de acesso ao resort — Loews Royal Pacific Resort",
+        "category": "transporte_ou_diferencial",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5f80754198a3b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/cadba323-d2ee-4e76-87b0-3441d17e3b9f/loews-royal-pacific_10_noturna_ou_aerea.webp",
+        "alt": "Vista panorâmica das alas do resort e da piscina — Loews Royal Pacific Resort",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/royal-pacific-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5f8075422f575.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ],
+    "missingCategories": [
+      "diferencial_aquatico",
+      "lazer"
+    ]
+  },
+  "helios-grand": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/b499efaa-c216-477b-a59c-5f3411c046e5/helios-grand_00_fachada.webp",
+        "alt": "Fachada do hotel com torres e palmeiras — Universal Helios Grand Hotel",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa8887207c.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/e1d9b334-4371-4440-9702-c7a5671fe1dd/helios-grand_01_lobby.webp",
+        "alt": "Lobby com janelas altas voltadas para o parque — Universal Helios Grand Hotel",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa8850b7d2.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/6aad4f49-71a5-4a43-9edd-dd4cfce048d0/helios-grand_02_quarto_principal.webp",
+        "alt": "Quarto Standard King com janela panorâmica — Universal Helios Grand Hotel",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa8679c37d.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/c19e8e32-3f76-4285-b433-d8f79371d4b1/helios-grand_03_quarto_duplo_ou_suite.webp",
+        "alt": "Quarto Deluxe com duas camas queen — Universal Helios Grand Hotel",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa87bab724.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/1af3651e-28c3-4de6-8a66-eb24472b90df/helios-grand_04_banheiro.webp",
+        "alt": "Banheiro Standard com chuveiro — Universal Helios Grand Hotel",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa8661f33e.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/616f4a1b-20f3-4ddb-aed6-458cf08a18fc/helios-grand_05_piscina.webp",
+        "alt": "Piscina Lotus Lagoon ao pé da fachada do hotel — Universal Helios Grand Hotel",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/697a7730285e0.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/d8ca6684-a9c9-4add-9cf1-486b752afc8a/helios-grand_06_diferencial_aquatico.webp",
+        "alt": "Pavilhão e palmeiras junto à Lotus Lagoon — Universal Helios Grand Hotel",
+        "category": "diferencial_aquatico",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa86fd0e54.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/aebbf04a-dc56-45da-a516-277795ae0336/helios-grand_07_gastronomia.webp",
+        "alt": "Salão do restaurante Flora Taverna — Universal Helios Grand Hotel",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffd51dd3c3f.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/0a7045fb-d645-4149-9d39-7e86ff88407f/helios-grand_08_bar_lounge.webp",
+        "alt": "Club Lounge com sofás e mesas — Universal Helios Grand Hotel",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa87d44ecb.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/c3b92e34-30bb-4a06-88d6-5dc5318fe4eb/helios-grand_09_lazer.webp",
+        "alt": "Academia com equipamentos de cardio e musculação — Universal Helios Grand Hotel",
+        "category": "lazer",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa894e2451.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/6b19d46f-9c3a-463d-b2f0-e5f81479fbe9/helios-grand_10_transporte_ou_diferencial.webp",
+        "alt": "Vista do Epic Universe pela área de estar da suíte — Universal Helios Grand Hotel",
+        "category": "transporte_ou_diferencial",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa86c13177.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/7234c5a8-3deb-4ac1-b919-621b35570d3f/helios-grand_11_noturna_ou_aerea.webp",
+        "alt": "Vista elevada do hotel e de Celestial Park — Universal Helios Grand Hotel",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/helios-grand-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ffa86527bc4.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ]
+  },
+  "aventura": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/82175f00-e84a-487c-a0bc-43a945b31c1c/aventura_00_fachada.webp",
+        "alt": "Fachada curva de vidro do hotel — Universal Aventura Hotel",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37ef3dce4f.png",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/3f0abe1d-1c79-4f70-9291-d27ce5e5a508/aventura_01_lobby.webp",
+        "alt": "Lobby com pé-direito alto e fachada envidraçada — Universal Aventura Hotel",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37f49c0013.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/46957f57-4e5a-43d4-a615-38ebb3a47aa7/aventura_02_quarto_principal.webp",
+        "alt": "Quarto Standard King com sofá junto à janela — Universal Aventura Hotel",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37eb1ca7e5.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/d9a26def-a48d-41dc-85f6-12cbd686a69d/aventura_03_quarto_duplo_ou_suite.webp",
+        "alt": "Quarto Deluxe com duas camas queen — Universal Aventura Hotel",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37eb32e2cf.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/6e75a855-ed95-49ad-83ba-1990265ef45b/aventura_04_banheiro.webp",
+        "alt": "Banheiro Deluxe com banheira e box de vidro — Universal Aventura Hotel",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37eb3d05c6.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/850639d7-ed8e-435b-8c3e-f8cd6b5ffe43/aventura_05_piscina.webp",
+        "alt": "Piscina ao pé da torre de vidro — Universal Aventura Hotel",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37f583c9fe.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/7b41fc3e-8c27-46f1-a981-31dcffcc1910/aventura_06_gastronomia.webp",
+        "alt": "Salão e estações do Urban Pantry — Universal Aventura Hotel",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37ed7ed27d.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/59fe8051-109f-481c-9f93-b0aa58accebb/aventura_07_bar_lounge.webp",
+        "alt": "Área de estar panorâmica do Bar 17 Bistro — Universal Aventura Hotel",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37ed624939.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/f60329ff-7402-45ca-804a-56a05dbc9c04/aventura_08_acomodacao_complementar.webp",
+        "alt": "Área de estar da suíte familiar com janela ampla — Universal Aventura Hotel",
+        "category": "acomodacao_complementar",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37eb1d5de9.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/89633932-03dc-4183-bf19-ce71a481ade1/aventura_09_transporte_ou_diferencial.webp",
+        "alt": "Tablet de controle no quarto, ao lado da cama — Universal Aventura Hotel",
+        "category": "transporte_ou_diferencial",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37eb052419.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/f6d62a97-8986-440f-8e4a-a7a07cdf0c0c/aventura_10_noturna_ou_aerea.webp",
+        "alt": "Fachada do hotel iluminada à noite — Universal Aventura Hotel",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/universals-aventura-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5bb37ef3686f5.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ],
+    "missingCategories": [
+      "diferencial_aquatico",
+      "lazer"
+    ]
+  },
+  "cabana-bay": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/83b8fd92-4f22-4801-8701-9861b2c0e21b/cabana-bay_00_fachada.webp",
+        "alt": "Entrada com marquise retrô no Beach Pavilion — Universal’s Cabana Bay Beach Resort",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e275c84ef.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/cf1d2e72-fcdb-4fb7-a379-d2283af24f66/cabana-bay_01_lobby.webp",
+        "alt": "Vista ampla do lobby retrô com palmeiras e áreas de estar — Universal’s Cabana Bay Beach Resort",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e322aa693.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/2e250195-377d-4eeb-81fc-41acbbc1c6b0/cabana-bay_02_quarto_principal.webp",
+        "alt": "Quarto Standard com duas camas queen e vista para Volcano Bay — Universal’s Cabana Bay Beach Resort",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5a858e5472c8b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/4d7a7f72-be1c-43b7-a07f-b2fcc056c4a4/cabana-bay_03_quarto_duplo_ou_suite.webp",
+        "alt": "Quarto da suíte de dois dormitórios — Universal’s Cabana Bay Beach Resort",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5a858e5581206.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/080bdce5-ffc7-45d7-aa95-f0efa5903034/cabana-bay_04_banheiro.webp",
+        "alt": "Banheiro dos quartos Standard — Universal’s Cabana Bay Beach Resort",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6a9876a254d2b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/f0d104c6-8c37-4222-b82f-6f458c4ef9e5/cabana-bay_05_piscina.webp",
+        "alt": "Vista elevada da área de piscinas — Universal’s Cabana Bay Beach Resort",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e27725ccb.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/eb246917-053e-48f0-aee6-8244d4f0db43/cabana-bay_06_diferencial_aquatico.webp",
+        "alt": "Rio lento junto à cascata artificial — Universal’s Cabana Bay Beach Resort",
+        "category": "diferencial_aquatico",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e29badf91.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/c4765e62-ecc2-44dc-901a-7a4459ad7b95/cabana-bay_07_gastronomia.webp",
+        "alt": "Área de refeições do Galaxy Bowl — Universal’s Cabana Bay Beach Resort",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e2a179db0.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/e3ee0cd5-afb8-46bb-829b-b83e24839355/cabana-bay_08_bar_lounge.webp",
+        "alt": "Salão colorido do Swizzle Lounge — Universal’s Cabana Bay Beach Resort",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e25a30e38.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/1662a219-d712-4325-b932-14104964ab6e/cabana-bay_09_lazer.webp",
+        "alt": "Academia Jack LaLanne com aparelhos de exercício — Universal’s Cabana Bay Beach Resort",
+        "category": "lazer",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/55d4e299a3df4.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/2254dd1b-8c67-4e14-89be-07176edea90d/cabana-bay_10_transporte_ou_diferencial.webp",
+        "alt": "Ônibus do resort junto à entrada — Universal’s Cabana Bay Beach Resort",
+        "category": "transporte_ou_diferencial",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5b23ba8b5144c.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/97c2fb71-40cb-44e9-ad79-7929471f7e38/cabana-bay_11_noturna_ou_aerea.webp",
+        "alt": "Entrada principal e letreiro retrô iluminados ao anoitecer — Universal’s Cabana Bay Beach Resort",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/cabana-bay-hotel/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5b23ba8c399a7.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ]
+  },
+  "stella-nova": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/44b0b921-f17b-408c-96da-503579b00dbd/stella-nova_00_fachada.webp",
+        "alt": "Entrada com marquise curva e mosaico colorido — Universal Stella Nova Resort",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/678fa5a45362e.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/4f7b6f70-64c7-49ed-af2b-70aadcda9224/stella-nova_01_lobby.webp",
+        "alt": "Lobby com teto curvo e piso refletivo — Universal Stella Nova Resort",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/678fa5f277a80.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/a102990d-5689-4142-85b8-5b1e91dca49f/stella-nova_02_quarto_principal.webp",
+        "alt": "Quarto Standard com decoração inspirada no espaço — Universal Stella Nova Resort",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/696a4b1f4b6c6.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/135d276f-2d6c-4b50-8e51-62b33bd8d753/stella-nova_03_quarto_duplo_ou_suite.webp",
+        "alt": "Quarto com duas camas e vista para a piscina — Universal Stella Nova Resort",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/696a4b1f4ac63.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/f4f55bbc-dbb6-4d18-8559-fd13b9142644/stella-nova_04_banheiro.webp",
+        "alt": "Banheiro do quarto com bancada e espelho iluminado — Universal Stella Nova Resort",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/696a4b1ee639d.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/647b824a-dca7-4263-862f-fe984c15d801/stella-nova_05_piscina.webp",
+        "alt": "Piscina com vista para a fachada revestida em mosaico — Universal Stella Nova Resort",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/678fa5dcbaf31.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/15d814c9-6743-48fe-8dc0-a00740080064/stella-nova_06_gastronomia.webp",
+        "alt": "Balcões do Cosmos Cafe & Market — Universal Stella Nova Resort",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/678fa5aa63bee.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/262ec648-c22a-41dc-a501-0ec8cf1129a0/stella-nova_07_bar_lounge.webp",
+        "alt": "Varanda do Galaxy Bar & Grill junto à piscina — Universal Stella Nova Resort",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/678fa59b1b98f.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/e7da1fa5-b764-40e8-a0b3-79569cdc63d9/stella-nova_08_area_comum.webp",
+        "alt": "Área de estar com mural de galáxia — Universal Stella Nova Resort",
+        "category": "area_comum",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/678fa5dcdca7f.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/0cd21415-d41e-4392-ba27-907f86b5fbcc/stella-nova_09_noturna_ou_aerea.webp",
+        "alt": "Fachada e piscina iluminadas à noite — Universal Stella Nova Resort",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/stella-nova-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/678fa5a146359.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ],
+    "missingCategories": [
+      "diferencial_aquatico",
+      "lazer",
+      "transporte_ou_diferencial"
+    ]
+  },
+  "terra-luna": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/1a43cfbc-af52-4258-8e34-f68016f94f08/terra-luna_00_fachada.webp",
+        "alt": "Entrada com marquise larga e fachada de motivos circulares — Universal Terra Luna Resort",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e1c4a5be241.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/2f69b25e-8628-4aa3-9670-5527d6474a51/terra-luna_01_lobby.webp",
+        "alt": "Lobby com balcão de recepção e decoração espacial — Universal Terra Luna Resort",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e1c66d0e159.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/6aa9c8c8-ed48-4fa1-b320-42ece85390f5/terra-luna_02_quarto_principal.webp",
+        "alt": "Quarto Standard com janela arredondada — Universal Terra Luna Resort",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/rooms-showcase",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67ec5607328d4.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/8d41b96a-a51a-43db-9451-ef7ab2a1499d/terra-luna_03_quarto_duplo_ou_suite.webp",
+        "alt": "Quarto com duas camas queen e vista pela janela arredondada — Universal Terra Luna Resort",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e1c49e68b64.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/2a25ed27-7c64-4a7c-9d6d-841340410ea8/terra-luna_04_banheiro.webp",
+        "alt": "Banheiro com box de vidro e bancada clara — Universal Terra Luna Resort",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e1c49b496b2.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/d636a8be-9e57-400d-9828-90f08bbc0d4c/terra-luna_05_piscina.webp",
+        "alt": "Piscina principal com vista para a fachada — Universal Terra Luna Resort",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e1c66d5c740.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/303b16b3-4fd7-4933-bf06-c083b77a2fe1/terra-luna_06_gastronomia.webp",
+        "alt": "Salão do Omega Cafe & Market — Universal Terra Luna Resort",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e2a605c70cb.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/6bd299a1-c376-496a-a44f-1897922425f3/terra-luna_07_bar_lounge.webp",
+        "alt": "Área de mesas do Moonrise Bar & Grill — Universal Terra Luna Resort",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e1c496969c1.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/028bc169-15d9-4224-bc2b-d48730a69ac8/terra-luna_08_area_comum.webp",
+        "alt": "Área interna de estar com balcão e luminárias pendentes — Universal Terra Luna Resort",
+        "category": "area_comum",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e1c496ac01a.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/e20a9a23-7581-4805-988f-a331c7b6dc4e/terra-luna_09_noturna_ou_aerea.webp",
+        "alt": "Entrada e fachada iluminadas ao anoitecer — Universal Terra Luna Resort",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/terra-luna-resort/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/67e1c49fcdc3e.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ],
+    "missingCategories": [
+      "diferencial_aquatico",
+      "lazer",
+      "transporte_ou_diferencial"
+    ]
+  },
+  "endless-summer-surfside": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/6b43f395-d8ff-4d1a-b448-e9cc0409b27b/endless-summer-surfside_00_fachada.webp",
+        "alt": "Entrada com marquise branca e fachada em tons de azul — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d2624265bc0f.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/0a007d0a-fe62-4224-b70c-b391c775ed6f/endless-summer-surfside_01_lobby.webp",
+        "alt": "Lobby com pé-direito duplo e vigas azuis — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d2624368c8ec.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/7332a0f8-3d36-4622-9b79-ce79af91afb9/endless-summer-surfside_02_quarto_principal.webp",
+        "alt": "Quarto Standard com decoração inspirada no surfe — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d2624330b8fb.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/72b495bd-597d-4c0c-88fb-72a57438232c/endless-summer-surfside_03_quarto_duplo_ou_suite.webp",
+        "alt": "Suíte de dois dormitórios com camas queen — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d262432a9c6f.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/e454139e-a721-4227-86e7-bac78b607535/endless-summer-surfside_04_banheiro.webp",
+        "alt": "Banheiro do quarto com box e bancada aberta — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d2624229bc3c.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/728e4fad-a761-44e3-808f-25f0f2ca3585/endless-summer-surfside_05_piscina.webp",
+        "alt": "Piscina principal entre as alas do hotel — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5deac054d7f6d.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/f940ff63-c75f-4f22-bb0f-e8f8ce93e668/endless-summer-surfside_06_gastronomia.webp",
+        "alt": "Área de mesas do Beach Break Café — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d262428092ac.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/b8419dd8-6777-49cb-b96d-247809158a12/endless-summer-surfside_07_bar_lounge.webp",
+        "alt": "Seleção de coquetéis do resort — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d262436daf24.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/cc9db9f8-8529-40ad-8745-a7dbfe620ae4/endless-summer-surfside_08_acomodacao_complementar.webp",
+        "alt": "Copa e mesa de piquenique da suíte de dois dormitórios — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "acomodacao_complementar",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d26242360cd6.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/5a7a0acc-422b-40f6-947a-60c978b423cb/endless-summer-surfside_09_noturna_ou_aerea.webp",
+        "alt": "Vista aérea do resort às margens do lago — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d2621a94bd71.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/edeeaf2c-7e4b-4964-b09b-cb2634b4d5d8/endless-summer-surfside_10_vista_panoramica.webp",
+        "alt": "Piscina iluminada ao anoitecer — Universal Endless Summer Resort – Surfside Inn and Suites",
+        "category": "vista_panoramica",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/surfside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5d26242dcd2e6.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ],
+    "missingCategories": [
+      "diferencial_aquatico",
+      "lazer",
+      "transporte_ou_diferencial"
+    ]
+  },
+  "endless-summer-dockside": {
+    "reviewedAt": "2026-12-02",
+    "target": {
+      "min": 10,
+      "max": 12
+    },
+    "photos": [
+      {
+        "url": "/__l5e/assets-v1/45d8194b-cc1f-44c2-bddf-38b5c425375a/endless-summer-dockside_00_fachada.webp",
+        "alt": "Entrada com marquise e fachada ao entardecer — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6309304196729.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/396614dc-20ad-4a3a-bd79-b298a7213d43/endless-summer-dockside_01_lobby.webp",
+        "alt": "Lobby amplo com assentos em tons de verde e madeira — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6309303b8c660.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/9c5bd2fe-19f4-4690-bd85-41dd4c4f0b61/endless-summer-dockside_02_quarto_principal.webp",
+        "alt": "Quarto com duas camas e decoração em tons praianos — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5e6f834c106ed.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/1d88a7fb-76f3-4393-88fe-19d2e6be3345/endless-summer-dockside_03_quarto_duplo_ou_suite.webp",
+        "alt": "Acomodação com camas queen e espaço junto à janela — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5e6f8349d6996.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/ab63879c-6440-4b23-9ca9-46114db41253/endless-summer-dockside_04_banheiro.webp",
+        "alt": "Banheiro com box de vidro e bancada aberta — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5e6f83496f8f2.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/93de713b-6a75-4836-a3d2-d21f09c7fcf6/endless-summer-dockside_05_piscina.webp",
+        "alt": "Piscina principal com espreguiçadeiras ao redor — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6309303ba5b0b.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/15203d4c-6d9e-4976-b24a-b18c6f7e4912/endless-summer-dockside_06_gastronomia.webp",
+        "alt": "Salão da praça de alimentação Pier 8 Market — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5e6f834e0a4b2.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/f1596524-7c9c-472a-86d1-a1655edc2def/endless-summer-dockside_07_bar_lounge.webp",
+        "alt": "Coquetéis servidos no resort — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5e6f835204bb3.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/f4b10973-3cdd-4c7f-85e3-0c2802981bcf/endless-summer-dockside_08_acomodacao_complementar.webp",
+        "alt": "Copa com mesa de piquenique na suíte — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "acomodacao_complementar",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/5e6f83546e4d4.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/1dd7f26d-f788-44a4-af33-821f343ef12a/endless-summer-dockside_09_transporte_ou_diferencial.webp",
+        "alt": "Ônibus do resort na área coberta de embarque — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "transporte_ou_diferencial",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/630930455f886.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      },
+      {
+        "url": "/__l5e/assets-v1/90bfd1c1-ab75-4f05-b2b6-38cf08f47663/endless-summer-dockside_10_noturna_ou_aerea.webp",
+        "alt": "Piscina e torres iluminadas à noite — Universal Endless Summer Resort – Dockside Inn and Suites",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/dockside-inn-and-suites/photos-videos",
+        "originalUrl": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6309303b38a73.jpg",
+        "authorization": "Uso comercial nos sites das agências autorizado por Fernando Nobre (Agentes de Sonhos) em 02/12/2026",
+        "approvedAt": "2026-12-02"
+      }
+    ],
+    "missingCategories": [
+      "diferencial_aquatico",
+      "lazer"
+    ]
   }
 }

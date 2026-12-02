@@ -1,14 +1,29 @@
-# Universal — fotos oficiais (piloto Loews Sapphire Falls, 02/12/2026)
+# Universal — fotos oficiais (02/12/2026)
 
 Registro por imagem em `src/components/landing/universal/universalHotelsOfficialPhotos.json`:
-`url`, `alt`, `credit`, `sourceUrl`, `authorization` (documento/termo que libera uso comercial nos sites das agências), `approvedAt`.
-Fotos sem `authorization`, `sourceUrl` ou `credit` não aparecem.
+`url` (CDN), `alt`, `category`, `credit`, `sourceUrl`, `originalUrl`, `authorization`, `approvedAt`.
+Fotos sem `authorization`, `sourceUrl` ou `credit` não aparecem. Crédito único abaixo da galeria.
 
-## Loews Sapphire Falls Resort
-- Fotos do Google Places: removidas da galeria e do projeto (8 arquivos), junto com nota e avaliações copiadas.
-- Avaliações: somente o link do perfil no Google Maps (botão "Abrir no Google Maps").
-- Fotos oficiais autorizadas: **0 de 10–12**. Falta receber a curadoria de candidatas e a autorização comercial de cada imagem (Loews Hotels / Universal).
-- Texto: 4 parágrafos e 8 destaques; entrada antecipada de até 1 h com ingresso válido; Express Unlimited não incluído.
+Origem: curadoria `universal-orlando-11-hoteis-fotos-oficiais.json` (galerias oficiais Loews, verificada em 30/11/2026).
+Autorização de uso comercial nos sites das agências: Fernando Nobre (Agentes de Sonhos), 02/12/2026.
 
-## Próximos
-Demais 10 hotéis da Universal e depois os da Disney, após validação do piloto.
+Fotos do Google Places: removidas de todos os 11 hotéis (galeria e arquivos). Nota, total, depoimentos e link do Google Maps permanecem.
+
+| Hotel | Fotos | Categorias sem foto oficial |
+|---|---|---|
+| Loews Sapphire Falls | 12 | diferencial aquático, lazer |
+| Loews Portofino Bay | 11 | diferencial aquático, lazer |
+| Hard Rock Hotel | 12 | — |
+| Loews Royal Pacific | 11 | diferencial aquático, lazer |
+| Helios Grand | 12 | — |
+| Aventura | 11 | diferencial aquático, lazer |
+| Cabana Bay | 12 | — |
+| Stella Nova | 10 | diferencial aquático, lazer, transporte |
+| Terra Luna | 10 | diferencial aquático, lazer, transporte |
+| Endless Summer Surfside | 11 | diferencial aquático, lazer, transporte |
+| Endless Summer Dockside | 11 | diferencial aquático, lazer |
+
+Textos: 4 parágrafos e 6–8 destaques por hotel; Express Unlimited incluído só na Signature Collection; entrada antecipada de até 1 h com ingresso válido, sem promessa de filas curtas.
+
+## Próximo
+Hotéis da Disney, no mesmo padrão.

@@ -4,9 +4,8 @@ import type { HotelAmenity, HotelPageData } from "@/components/hotel-page/types"
 
 /**
  * Páginas dos 11 hotéis do Universal Orlando Resort no mesmo template dos
- * resorts nacionais. Fotos, nota, avaliações e localização foram importadas
- * UMA vez do Google (20/10/2026) e ficam no projeto — abrir a página não
- * consulta o Google. Textos curados com benefícios oficiais por categoria.
+ * resorts nacionais. Nota, avaliações e localização foram importadas UMA vez do Google
+ * (20/10/2026); galerias usam só fotos oficiais autorizadas (manifest). Textos curados com benefícios oficiais por categoria.
  */
 interface GoogleSnapshot {
   placeName: string; address: string; city: string;
@@ -19,34 +18,41 @@ interface GoogleSnapshot {
 type Category = "Signature Collection" | "Premium" | "Prime Value" | "Econômica";
 interface HotelText { name: string; category: Category; description: string[]; amenities: HotelAmenity[] }
 
-const EARLY: HotelAmenity = { icon: "leisure", label: "Entrada antecipada nos parques", description: "Hóspedes entram antes do público em parques selecionados, conforme calendário oficial." };
 const EXPRESS: HotelAmenity = { icon: "all-inclusive", label: "Universal Express Unlimited incluído", description: "Fila expressa ilimitada nas atrações participantes de Universal Studios Florida e Islands of Adventure." };
 const BOAT: HotelAmenity = { icon: "beach", label: "Táxi aquático e caminhada", description: "Barco até o CityWalk e acesso a pé aos parques." };
 const SHUTTLE: HotelAmenity = { icon: "parking", label: "Transporte gratuito", description: "Ônibus do hotel para os parques e o CityWalk." };
 const POOL = (d: string): HotelAmenity => ({ icon: "pool", label: "Piscinas temáticas", description: d });
 const FOOD = (d: string): HotelAmenity => ({ icon: "restaurant", label: "Restaurantes e bares", description: d });
 
+const NO_EXPRESS: HotelAmenity = { icon: "all-inclusive", label: "Express não incluído", description: "O Universal Express Unlimited pode ser comprado à parte." };
+const EARLY_HOUR: HotelAmenity = { icon: "leisure", label: "Entrada antecipada", description: "Até uma hora antes da abertura, com ingresso válido, em parques e atrações definidos pelo calendário oficial." };
+const EARLY_LINE = "Com ingresso válido, os hóspedes podem usar a entrada antecipada, de até uma hora antes da abertura, em parques e atrações definidos pelo calendário oficial.";
+
 export const UNIVERSAL_HOTEL_TEXTS: Record<string, HotelText> = {
   "loews-portofino-bay": { name: "Loews Portofino Bay Hotel", category: "Signature Collection", description: [
-    "Inspirado na vila costeira de Portofino, na Itália, o hotel recria uma baía colorida com cafés, piazza e restaurantes à beira d'água. É a escolha de quem quer viver a Universal com mais calma e sofisticação, sem abrir mão da proximidade com os parques.",
-    "Como hotel da Signature Collection, inclui o Universal Express Unlimited para cada hóspede registrado, o que reduz bastante o tempo em filas nos dois parques clássicos. O táxi aquático leva até o CityWalk e, de lá, os parques ficam a uma curta caminhada.",
-    "Com piscinas temáticas, spa e gastronomia italiana, o Portofino Bay funciona bem para casais, famílias com crianças maiores e viajantes que querem equilibrar dias intensos de parque com um retorno tranquilo ao hotel.",
-  ], amenities: [EXPRESS, EARLY, BOAT, POOL("Piscinas com ambientação italiana, incluindo área com toboágua."), { icon: "spa", label: "Spa", description: "Tratamentos para descansar entre os dias de parque." }, FOOD("Gastronomia italiana em restaurantes à beira da baía.")] },
+    "Inspirado na vila costeira de Portofino, na Itália, o hotel recria uma baía com fachadas coloridas, piazza, barcos e cafés à beira d'água. É a hospedagem mais elegante e tranquila do complexo Universal Orlando, indicada para quem quer viver os parques e voltar a um ambiente calmo e sofisticado.",
+    "Por ser da Signature Collection, cada hóspede registrado recebe o Universal Express Unlimited, válido nas atrações participantes do Universal Studios Florida e do Islands of Adventure, conforme as regras oficiais. " + EARLY_LINE,
+    "O deslocamento é simples: o táxi aquático gratuito leva até o Universal CityWalk e também há um caminho a pé pelo complexo. Os quartos têm decoração clássica, e há opções com vista para a baía e suítes para famílias e grupos.",
+    "Para os dias de descanso, o hotel tem piscinas com ambientações diferentes, uma delas com toboágua, além de spa e academia. A gastronomia segue o tema italiano, com restaurantes, cafés e opções rápidas à beira da baía. Combina com casais, famílias com crianças maiores e viajantes que valorizam conforto.",
+  ], amenities: [EXPRESS, EARLY_HOUR, BOAT, POOL("Piscinas com ambientação italiana, uma delas com toboágua."), { icon: "spa", label: "Spa", description: "Tratamentos para descansar entre os dias de parque." }, FOOD("Gastronomia italiana em restaurantes e cafés à beira da baía."), { icon: "gym", label: "Academia", description: "Espaço fitness para hóspedes." }] },
   "hard-rock-hotel": { name: "Hard Rock Hotel", category: "Signature Collection", description: [
-    "O Hard Rock Hotel combina a energia do rock'n'roll com a localização mais próxima dos parques clássicos: dá para chegar a pé ao Universal Studios Florida e ao CityWalk. Memorabilia musical, trilha sonora ambiente e decoração marcante fazem parte da experiência.",
-    "Por ser Signature Collection, inclui o Universal Express Unlimited para cada hóspede registrado e entrada antecipada nos parques. É uma combinação muito procurada por quem quer aproveitar o máximo de atrações em poucos dias.",
-    "A piscina com areia e som subaquático é um dos destaques do hotel. Funciona para famílias, grupos de amigos e casais que valorizam praticidade, estilo e deslocamentos curtos.",
-  ], amenities: [EXPRESS, EARLY, { icon: "leisure", label: "Parques a pé", description: "Caminhada curta até o Universal Studios Florida e o CityWalk." }, POOL("Piscina com praia de areia e som subaquático."), FOOD("Restaurantes e bares com temática musical."), { icon: "gym", label: "Academia", description: "Espaço fitness para manter a rotina." }] },
+    "O Hard Rock Hotel combina a energia do rock com a localização mais próxima dos parques clássicos: o Universal Studios Florida e o Universal CityWalk ficam a uma curta caminhada. Memorabilia musical, trilha sonora ambiente e decoração marcante fazem parte da estadia.",
+    "Como hotel da Signature Collection, inclui o Universal Express Unlimited para cada hóspede registrado, nas atrações participantes do Universal Studios Florida e do Islands of Adventure, conforme as regras oficiais. " + EARLY_LINE,
+    "Além da caminhada, os hóspedes podem usar o táxi aquático gratuito até o CityWalk. Os quartos têm design moderno com referências musicais, e há suítes para famílias e grupos que precisam de mais espaço.",
+    "A piscina com área de areia, toboágua e som subaquático é um dos destaques do hotel. Restaurantes e bares temáticos e academia completam a estrutura. Funciona bem para famílias, grupos de amigos e casais que valorizam praticidade, estilo e deslocamentos curtos.",
+  ], amenities: [EXPRESS, EARLY_HOUR, { icon: "leisure", label: "Parques a pé", description: "Caminhada curta até o Universal Studios Florida e o CityWalk." }, BOAT, POOL("Piscina com área de areia, toboágua e som subaquático."), FOOD("Restaurantes e bares com temática musical."), { icon: "gym", label: "Academia", description: "Espaço fitness para manter a rotina." }] },
   "loews-royal-pacific": { name: "Loews Royal Pacific Resort", category: "Signature Collection", description: [
-    "Com atmosfera tropical inspirada no Pacífico Sul, o Royal Pacific recebe os hóspedes com jardins exuberantes, lagoa e arquitetura de ilha. A sensação é de resort de praia, a poucos minutos dos parques.",
-    "Também é Signature Collection: cada hóspede registrado recebe o Universal Express Unlimited, além da entrada antecipada. O táxi aquático e a caminhada até o CityWalk tornam o vaivém simples ao longo do dia.",
-    "A piscina em formato de lagoa com areia, área infantil e opções de gastronomia variadas fazem do Royal Pacific um dos favoritos de famílias que querem conforto e acesso rápido às atrações.",
-  ], amenities: [EXPRESS, EARLY, BOAT, POOL("Piscina estilo lagoa com área de areia e espaço infantil."), FOOD("Restaurantes e bares com clima polinésio."), { icon: "kids", label: "Ideal para famílias", description: "Estrutura de lazer para todas as idades." }] },
+    "Com atmosfera tropical inspirada nas ilhas do Pacífico Sul, o Royal Pacific recebe os hóspedes com jardins, bambus, lagoa e arquitetura de ilha. A sensação é de resort de praia, a poucos minutos dos parques.",
+    "Também faz parte da Signature Collection: cada hóspede registrado recebe o Universal Express Unlimited, nas atrações participantes do Universal Studios Florida e do Islands of Adventure, conforme as regras oficiais. " + EARLY_LINE,
+    "O táxi aquático gratuito leva até o Universal CityWalk e há um caminho a pé pelo complexo, o que deixa simples voltar ao hotel no meio do dia. Os quartos têm decoração tropical, e há suítes para famílias e grupos.",
+    "A piscina em formato de lagoa tem área de areia e espaço aquático infantil. O resort reúne restaurantes e bares com clima polinésio e academia. É um dos favoritos de famílias que querem conforto, ambiente descontraído e acesso rápido às atrações.",
+  ], amenities: [EXPRESS, EARLY_HOUR, BOAT, POOL("Piscina estilo lagoa com área de areia e espaço aquático infantil."), FOOD("Restaurantes e bares com clima polinésio."), { icon: "kids", label: "Ideal para famílias", description: "Suítes e estrutura de lazer para todas as idades." }, { icon: "gym", label: "Academia", description: "Espaço fitness para hóspedes." }] },
   "helios-grand": { name: "Universal Helios Grand Hotel", category: "Premium", description: [
-    "O Helios Grand é o único hotel com acesso exclusivo e direto ao Universal Epic Universe: os hóspedes entram no parque por uma passagem própria, sem depender de transporte. É a hospedagem ideal para quem quer viver o parque mais novo da Universal com intensidade.",
-    "Inspirado no Celestial Park, o hotel tem arquitetura elegante e vistas privilegiadas do Epic Universe. Voltar ao quarto para descansar no meio do dia e retornar ao parque fica muito mais fácil.",
-    "Inclui entrada antecipada nos parques e transporte para os demais parques e o CityWalk. Uma escolha para famílias e casais que priorizam o Epic Universe no roteiro.",
-  ], amenities: [{ icon: "leisure", label: "Entrada exclusiva no Epic Universe", description: "Acesso direto do hotel ao parque." }, EARLY, SHUTTLE, POOL("Piscina com vista para o Epic Universe."), FOOD("Restaurante e bar no rooftop com vista do parque.")] },
+    "O Helios Grand é o único hotel com acesso direto ao Universal Epic Universe: os hóspedes chegam ao parque por uma entrada própria, sem depender de transporte. É a hospedagem ideal para quem quer viver o parque mais novo da Universal com intensidade.",
+    "Inspirado no Celestial Park, o hotel tem arquitetura elegante e quartos com vista para o Epic Universe. Voltar ao quarto para descansar no meio do dia e retornar ao parque fica muito mais fácil.",
+    EARLY_LINE + " Para os demais parques e o Universal CityWalk, há transporte gratuito do hotel. O Universal Express Unlimited não está incluído na hospedagem e pode ser comprado à parte.",
+    "A piscina tem vista para o parque, e o hotel conta com restaurante e bar com vista privilegiada do Epic Universe, além de academia. É uma escolha para famílias e casais que priorizam o Epic Universe no roteiro.",
+  ], amenities: [{ icon: "leisure", label: "Entrada exclusiva no Epic Universe", description: "Acesso direto do hotel ao parque." }, EARLY_HOUR, SHUTTLE, POOL("Piscina com vista para o Epic Universe."), FOOD("Restaurante e bar com vista do parque."), { icon: "gym", label: "Academia", description: "Espaço fitness para hóspedes." }, NO_EXPRESS] },
   "loews-sapphire-falls": { name: "Loews Sapphire Falls Resort", category: "Premium", description: [
     "Com ambientação inspirada no Caribe, o Loews Sapphire Falls Resort fica dentro do complexo Universal Orlando, cercado por jardins tropicais, cascatas e uma lagoa. É um hotel Premium: oferece estrutura de resort e localização prática, com investimento geralmente menor que o da Signature Collection.",
     "Os quartos padrão acomodam até quatro pessoas, e há suítes Kids com quarto separado para as crianças, além de suítes maiores para famílias e grupos. É uma boa escolha para famílias com crianças, casais e grupos de amigos que querem passar o dia nos parques e voltar a um ambiente tranquilo.",
@@ -63,35 +69,41 @@ export const UNIVERSAL_HOTEL_TEXTS: Record<string, HotelText> = {
     { icon: "all-inclusive", label: "Express não incluído", description: "O Universal Express Unlimited pode ser comprado à parte." },
   ] },
   "aventura": { name: "Universal Aventura Hotel", category: "Prime Value", description: [
-    "Moderno e com design contemporâneo, o Aventura tem quartos com tecnologia e um rooftop com vista para os parques. É uma opção prática e estilosa para quem passa o dia inteiro nas atrações.",
-    "Os hóspedes contam com entrada antecipada e transporte gratuito para os parques e o CityWalk, além de acesso a pé a partir de áreas próximas.",
-    "A praça de alimentação variada e o bar no rooftop completam a experiência. Funciona bem para casais, amigos e famílias que buscam bom custo-benefício.",
-  ], amenities: [EARLY, SHUTTLE, { icon: "bar", label: "Rooftop com vista", description: "Bar e restaurante no alto do hotel com vista dos parques." }, POOL("Piscina com área de lazer."), FOOD("Praça de alimentação com opções variadas.")] },
+    "O Aventura Hotel tem visual contemporâneo e é uma das hospedagens mais modernas do complexo Universal Orlando. Fica a poucos minutos dos parques e oferece bom equilíbrio entre conforto e investimento, na categoria Prime Value.",
+    "Os quartos são práticos, com tecnologia e decoração clean, e há suítes Kids com quarto separado para as crianças. É uma boa opção para casais, famílias e grupos que querem uma base confortável sem pagar preço de resort Signature.",
+    "Os hóspedes contam com transporte gratuito para os parques e o Universal CityWalk. " + EARLY_LINE + " O Universal Express Unlimited não está incluído e pode ser comprado à parte.",
+    "O hotel tem piscina com área de lazer, praça de alimentação e um bar no rooftop com vista para os parques e a região de Orlando. Academia e espaço de jogos completam a estrutura.",
+  ], amenities: [EARLY_HOUR, SHUTTLE, POOL("Piscina com área de lazer."), { icon: "kids", label: "Suítes Kids", description: "Quarto separado para as crianças." }, FOOD("Praça de alimentação e bar no rooftop com vista."), { icon: "gym", label: "Academia", description: "Espaço fitness para hóspedes." }, NO_EXPRESS] },
   "cabana-bay": { name: "Universal Cabana Bay Beach Resort", category: "Prime Value", description: [
-    "O Cabana Bay leva os hóspedes aos anos 50 e 60, com visual retrô, cores vibrantes e clima de férias de verão americanas. É um dos hotéis mais queridos pelas famílias.",
-    "Há suítes familiares com espaço extra, boliche, rio lento e piscinas com areia. Os hóspedes têm entrada antecipada e transporte gratuito, além de acesso a pé ao Volcano Bay e aos parques por caminho próprio.",
-    "Com muitas opções de lazer sem sair do hotel, é ideal para grupos e famílias com crianças que querem diversão também fora dos parques.",
-  ], amenities: [EARLY, SHUTTLE, { icon: "kids", label: "Boliche e suítes familiares", description: "Lazer para todas as idades e espaço extra para famílias." }, POOL("Piscinas com areia, toboágua e rio lento."), FOOD("Praça de alimentação e bares retrô.")] },
+    "O Cabana Bay Beach Resort é inspirado nos hotéis de praia dos anos 1950 e 1960, com cores vivas, carros clássicos e clima nostálgico. É um dos hotéis mais procurados por famílias na Universal, pela estrutura de lazer e pelo bom custo-benefício.",
+    "Além dos quartos padrão, há suítes familiares com espaço extra e copa, ideais para grupos maiores. O ambiente é descontraído e pensado para que as crianças também aproveitem os dias de hotel.",
+    "O hotel fica a uma caminhada do Volcano Bay, o parque aquático da Universal, e oferece transporte gratuito e caminho a pé até o Universal CityWalk e os parques. " + EARLY_LINE + " O Universal Express Unlimited não está incluído e pode ser comprado à parte.",
+    "São duas áreas de piscina, uma delas com rio lento, além de boliche, praça de alimentação, bar e academia. Uma escolha prática para famílias que querem diversão também fora dos parques.",
+  ], amenities: [EARLY_HOUR, { icon: "beach", label: "Volcano Bay a pé", description: "Caminhada até o parque aquático da Universal." }, SHUTTLE, POOL("Duas áreas de piscina, uma delas com rio lento."), { icon: "kids", label: "Suítes familiares", description: "Espaço extra e copa para grupos maiores." }, { icon: "leisure", label: "Boliche", description: "Pistas de boliche no próprio hotel." }, FOOD("Praça de alimentação e bar com clima retrô."), NO_EXPRESS] },
   "stella-nova": { name: "Universal Stella Nova Resort", category: "Econômica", description: [
-    "O Stella Nova tem visual moderno inspirado no universo e fica próximo ao Universal Epic Universe. É uma hospedagem econômica, pensada para quem quer conforto com bom investimento.",
-    "Os hóspedes têm entrada antecipada e transporte gratuito para os parques e o CityWalk, o que facilita a logística em roteiros com vários dias de parque.",
-    "Com piscina, praça de alimentação e quartos práticos, é uma escolha eficiente para famílias e grupos.",
-  ], amenities: [EARLY, SHUTTLE, { icon: "leisure", label: "Próximo ao Epic Universe", description: "Localização conveniente para o parque mais novo." }, POOL("Piscina com área de lazer."), FOOD("Praça de alimentação no hotel.")] },
+    "O Stella Nova tem visual moderno inspirado no universo e fica próximo ao Universal Epic Universe. É uma hospedagem econômica, pensada para quem quer conforto e localização conveniente com um investimento menor.",
+    "Os quartos são práticos e funcionais, com design contemporâneo, e atendem bem famílias e grupos que passam a maior parte do dia nos parques e querem investir mais nos ingressos e nas experiências.",
+    "Os hóspedes contam com transporte gratuito para os parques e o Universal CityWalk. " + EARLY_LINE + " O Universal Express Unlimited não está incluído e pode ser comprado à parte.",
+    "Piscina, praça de alimentação e áreas de convivência completam a estrutura. É uma escolha eficiente para roteiros com vários dias de parque, especialmente com foco no Epic Universe.",
+  ], amenities: [EARLY_HOUR, SHUTTLE, { icon: "leisure", label: "Próximo ao Epic Universe", description: "Localização conveniente para o parque mais novo." }, POOL("Piscina com área de lazer."), FOOD("Praça de alimentação no hotel."), NO_EXPRESS] },
   "terra-luna": { name: "Universal Terra Luna Resort", category: "Econômica", description: [
-    "Vizinho do Stella Nova, o Terra Luna tem design contemporâneo inspirado na Terra e na Lua e fica próximo ao Universal Epic Universe. É uma opção econômica e moderna.",
-    "Os hóspedes contam com entrada antecipada e transporte gratuito para os parques e o CityWalk.",
-    "Com piscina, alimentação prática e quartos funcionais, atende bem famílias que querem investir mais nos ingressos e experiências.",
-  ], amenities: [EARLY, SHUTTLE, { icon: "leisure", label: "Próximo ao Epic Universe", description: "Localização conveniente para o parque mais novo." }, POOL("Piscina com área de lazer."), FOOD("Praça de alimentação no hotel.")] },
+    "Vizinho do Stella Nova, o Terra Luna tem design contemporâneo inspirado na Terra e na Lua e fica próximo ao Universal Epic Universe. É uma opção econômica e moderna dentro da família de hotéis da Universal.",
+    "Os quartos são funcionais e confortáveis, adequados para famílias e grupos que preferem destinar a maior parte do orçamento aos ingressos, refeições e experiências nos parques.",
+    "Os hóspedes contam com transporte gratuito para os parques e o Universal CityWalk. " + EARLY_LINE + " O Universal Express Unlimited não está incluído e pode ser comprado à parte.",
+    "Com piscina, alimentação prática e áreas de convivência, o Terra Luna atende bem quem quer uma base simples e bem localizada, especialmente em roteiros com foco no Epic Universe.",
+  ], amenities: [EARLY_HOUR, SHUTTLE, { icon: "leisure", label: "Próximo ao Epic Universe", description: "Localização conveniente para o parque mais novo." }, POOL("Piscina com área de lazer."), FOOD("Praça de alimentação no hotel."), NO_EXPRESS] },
   "endless-summer-surfside": { name: "Universal Endless Summer Resort – Surfside Inn and Suites", category: "Econômica", description: [
-    "Com tema de praia e clima de verão, o Surfside Inn and Suites é uma das hospedagens mais acessíveis da Universal. Oferece quartos e suítes familiares para grupos maiores.",
-    "Os hóspedes têm entrada antecipada e transporte gratuito para os parques e o CityWalk.",
-    "Piscina, praça de alimentação e ambiente descontraído completam a estadia, com ótimo custo-benefício para famílias.",
-  ], amenities: [EARLY, SHUTTLE, { icon: "kids", label: "Suítes familiares", description: "Espaço para famílias e grupos maiores." }, POOL("Piscina com clima de praia."), FOOD("Praça de alimentação no hotel.")] },
+    "Com tema de praia e clima de verão, o Surfside Inn and Suites é uma das hospedagens mais acessíveis da Universal. O ambiente é leve e descontraído, com cores claras e referências ao surfe.",
+    "Além dos quartos padrão, há suítes familiares com espaço extra e copa, uma boa opção para famílias e grupos maiores que querem ficar juntos sem reservar dois quartos.",
+    "Os hóspedes contam com transporte gratuito para os parques e o Universal CityWalk. " + EARLY_LINE + " O Universal Express Unlimited não está incluído e pode ser comprado à parte.",
+    "Piscina, praça de alimentação, academia e área de jogos completam a estadia. É uma escolha de ótimo custo-benefício para quem quer economizar na hospedagem e aproveitar ao máximo os parques.",
+  ], amenities: [EARLY_HOUR, SHUTTLE, { icon: "kids", label: "Suítes familiares", description: "Espaço extra e copa para famílias e grupos maiores." }, POOL("Piscina com clima de praia."), FOOD("Praça de alimentação no hotel."), { icon: "gym", label: "Academia", description: "Espaço fitness para hóspedes." }, NO_EXPRESS] },
   "endless-summer-dockside": { name: "Universal Endless Summer Resort – Dockside Inn and Suites", category: "Econômica", description: [
-    "O Dockside Inn and Suites traz o clima de verão à beira-mar, com duas piscinas e opções de quartos e suítes familiares. É uma hospedagem econômica dentro do complexo Universal.",
-    "Os hóspedes contam com entrada antecipada e transporte gratuito para os parques e o CityWalk.",
-    "Com estrutura prática e preço acessível, é ideal para famílias que querem economizar na hospedagem e aproveitar ao máximo os parques.",
-  ], amenities: [EARLY, SHUTTLE, { icon: "kids", label: "Suítes familiares", description: "Espaço para famílias e grupos maiores." }, POOL("Duas piscinas com clima de verão."), FOOD("Praça de alimentação no hotel.")] },
+    "O Dockside Inn and Suites traz o clima de verão à beira-mar para dentro do complexo Universal Orlando. É uma das hospedagens econômicas da Universal, com ambiente descontraído e estrutura pensada para famílias.",
+    "Há quartos padrão e suítes familiares com espaço extra e copa, adequadas para grupos maiores que preferem ficar juntos.",
+    "Os hóspedes contam com transporte gratuito para os parques e o Universal CityWalk. " + EARLY_LINE + " O Universal Express Unlimited não está incluído e pode ser comprado à parte.",
+    "O hotel tem duas piscinas, praça de alimentação, bar e academia. É ideal para famílias que querem economizar na hospedagem e investir mais nos parques e nas experiências.",
+  ], amenities: [EARLY_HOUR, SHUTTLE, { icon: "kids", label: "Suítes familiares", description: "Espaço extra e copa para famílias e grupos maiores." }, POOL("Duas piscinas com clima de verão."), FOOD("Praça de alimentação e bar no hotel."), { icon: "gym", label: "Academia", description: "Espaço fitness para hóspedes." }, NO_EXPRESS] },
 };
 
 const DATA = googleData as Record<string, GoogleSnapshot>;
@@ -120,7 +132,7 @@ export function getUniversalHotelPage(slug: string): HotelPageData | null {
     state: "Flórida",
     photos: official
       ? official.photos.filter((p) => p.authorization && p.sourceUrl && p.credit).map((p) => ({ url: p.url, alt: p.alt }))
-      : g.photos.map((p) => ({ url: p.url, alt: t.name })),
+      : [],
     galleryCredit: official ? Array.from(new Set(official.photos.filter((p) => p.authorization && p.sourceUrl && p.credit).map((p) => p.credit))).join(" · ") || undefined : undefined,
     descriptionTitle: `Por que ficar no ${t.name}?`,
     description: t.description,
