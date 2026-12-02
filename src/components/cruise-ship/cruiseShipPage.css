@@ -379,3 +379,4 @@
 @media(min-width:1000px){.csp.csp.csp #csp-sobre .section-head{display:block}.csp.csp.csp #csp-sobre .section-head>p{max-width:none;white-space:nowrap;margin-top:16px}}
 .csp.csp.csp #csp-roteiros{padding-bottom:36px}
 .csp.csp.csp .anchors a:not(.nav-quote):focus-visible{outline-color:#fff}
+.csp [data-testid="product-routes"] .route-selectors select{min-width:min(100%,440px)}

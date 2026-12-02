@@ -1,0 +1,1 @@
+- International cruise ships (e.g. Norwegian Luna) live in `INTERNATIONAL_CRUISE_SHIPS`: direct `/cruzeiros/:line/:ship` and `/preview/navios/:line/:ship` (technical hosts, no submit) only, never in `CRUISE_SHIPS`/season/lists/sitemaps; photos only with proven authorization (`docs/norwegian-luna-media-candidates.json`). Why: opt-in reuse without touching the Brazilian season.

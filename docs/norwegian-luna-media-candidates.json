@@ -1,0 +1,187 @@
+{
+  "checkedAt": "2026-12-02",
+  "ship": "ncl/norwegian-luna",
+  "policy": "Nenhuma foto aplicada: estar no site ou no media kit não autoriza uso comercial. Usar somente com autorização expressa (Norwegian Central Marketing Headquarters / Image Library ou autorização escrita para este catálogo). Sem cópia nem hotlink enquanto pendente.",
+  "video": {
+    "candidate": "src/assets/whitelabel/destinos-com-a-ju/norwegian-luna.mp4.asset.json",
+    "status": "pendente — material específico da Ju; direito não comprovado para o catálogo reutilizável"
+  },
+  "candidates": [
+    {
+      "id": "luna-01",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/2f8f6519-f781-4198-93ec-d513ba1e244b/800_ncl_luna_aerial_miami_0557.jpg",
+      "scene": "Vista aérea do Norwegian Luna atracado em Miami",
+      "category": "Navio",
+      "altPtBr": "Vista aérea do Norwegian Luna atracado em Miami",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-02",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/707ee5b7-6515-4c31-b1a3-f09a51b7c02e/800_ncl_luna_aerial_miami_0728.jpg",
+      "scene": "Norwegian Luna visto do alto no porto de Miami",
+      "category": "Navio",
+      "altPtBr": "Norwegian Luna visto do alto no porto de Miami",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-03",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/0d9bddb6-629e-4c1f-968e-0dd1296bbdd7/800_ncl_luna_seatrial_56.jpeg",
+      "scene": "Norwegian Luna navegando em mar aberto durante testes",
+      "category": "Navio",
+      "altPtBr": "Norwegian Luna navegando em mar aberto durante testes",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-04",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/6f01f719-98f7-429b-a379-a043e490c0a1/800_ncl_luna_seatrial_33.jpeg",
+      "scene": "Casco do Norwegian Luna em navegação",
+      "category": "Navio",
+      "altPtBr": "Casco do Norwegian Luna em navegação",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-05",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/63c4900d-b0eb-4106-a164-5fb680065223/800_aquaslidecoaster-norwegianluna-2.jpg",
+      "scene": "Aqua Slidecoaster no deck superior",
+      "category": "Lazer",
+      "altPtBr": "Aqua Slidecoaster no deck superior",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-06",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/5e14c7fc-b13e-4de1-957a-6a80585c11e4/800_moonclimber_norwegianluna.jpg",
+      "scene": "Circuito de obstáculos Moon Climber",
+      "category": "Lazer",
+      "altPtBr": "Circuito de obstáculos Moon Climber",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-07",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/3182dd38-3916-4fe6-a0a4-54c2f7e383b4/800_norwegianluna-lunamidway.jpg",
+      "scene": "Área de jogos Luna Midway ao ar livre",
+      "category": "Lazer",
+      "altPtBr": "Área de jogos Luna Midway ao ar livre",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-08",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/33d2826e-b1bc-47a2-a9a1-c099fac42723/800_horizonpark_norwegianluna.jpg",
+      "scene": "Horizon Park com vista para o mar",
+      "category": "Ar livre",
+      "altPtBr": "Horizon Park com vista para o mar",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-09",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/2d45d1c0-aae1-46ca-ba6f-d67bd3ee531d/800_mandaraspa_norwegianluna.jpg",
+      "scene": "Ambiente do Mandara Spa",
+      "category": "Bem-estar",
+      "altPtBr": "Ambiente do Mandara Spa",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-10",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/21034901-359a-4258-8a3d-ba04a30251cb/800_norwegianlunathermalsuite.jpg",
+      "scene": "Área termal do spa",
+      "category": "Bem-estar",
+      "altPtBr": "Área termal do spa",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-11",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/70172f8d-0797-405d-8dd9-2a2bfaa1eae0/800_norwegianlunaobservationlounge.jpg",
+      "scene": "Observation Lounge com janelas panorâmicas",
+      "category": "Ar livre",
+      "altPtBr": "Observation Lounge com janelas panorâmicas",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-12",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/45c50727-bcaa-4f01-82f5-701d4c09a292/800_norwegianlunaindulgelunabar.jpg",
+      "scene": "Bar do Indulge Food Hall",
+      "category": "Gastronomia",
+      "altPtBr": "Bar do Indulge Food Hall",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-13",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/40e22075-a1e0-4d57-9718-5eebed6a11ca/800_norwegianlunabalconystateroombathroom.jpg",
+      "scene": "Banheiro da cabine com varanda",
+      "category": "Cabines",
+      "altPtBr": "Banheiro da cabine com varanda",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-14",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/175f771e-9386-4552-8619-475f5b418bf4/800_norwegianlunahavenduplexstairs.jpg",
+      "scene": "Escada da suíte duplex no The Haven",
+      "category": "Cabines",
+      "altPtBr": "Escada da suíte duplex no The Haven",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-15",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/461292aa-d5cd-4a8e-b424-b992bbb86ba2/800_gamezone_norwegianluna.jpg",
+      "scene": "Luna Game Zone",
+      "category": "Lazer",
+      "altPtBr": "Luna Game Zone",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    },
+    {
+      "id": "luna-16",
+      "sourcePage": "https://www.ncl.com/newsroom/norwegian-luna",
+      "file": "https://content.presspage.com/uploads/2627/6f295e4d-cc8f-48b9-b576-d948fc399cf3/800_kidsaquapark_norwegianluna.jpg",
+      "scene": "Parque aquático infantil",
+      "category": "Família",
+      "altPtBr": "Parque aquático infantil",
+      "credit": "Norwegian Cruise Line",
+      "authorization": "pendente",
+      "note": "Conferir pessoas reconhecíveis e se é foto real ou renderização antes do uso."
+    }
+  ]
+}

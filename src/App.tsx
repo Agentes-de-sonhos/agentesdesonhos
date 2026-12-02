@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { isSiteLabAdminPath } from "@/lib/sitelabModels";
 import { NOVEMBER_CAMPAIGN_PATH } from "@/lib/novemberCampaignAccess";
 const CruiseShipsPreview = lazy(() => import("@/pages/whitelabel/CruiseShipsPreview"));
+const CruiseShipLovablePreview = lazy(() => import("@/pages/whitelabel/CruiseShipLovablePreview"));
 const NovemberCampaignPreview = lazy(() => import("@/pages/whitelabel/NovemberCampaignPreview"));
 
 import { AuthProvider } from "@/hooks/useAuth";
@@ -333,6 +334,7 @@ const App = () => {
             <Route path="/ads-briefing-preview/ads-email-test-v1/*" element={<Navigate to="/" replace />} />
             <Route path="/ads-briefing-preview/:jobId/*" element={<AdsBriefingPreview />} />
             <Route path="/preview/navios" element={<CruiseShipsPreview />} />
+            <Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} />
             <Route path="/preview/enquete" element={<SurveyPreview />} />
             <Route path="/sitelab-base/*" element={<Navigate to="/" replace />} />
 
