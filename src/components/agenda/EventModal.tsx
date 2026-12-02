@@ -29,6 +29,7 @@ import { format, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Trash2, EyeOff, Loader2, Plus, Star, CalendarPlus, CheckCircle2, ExternalLink } from "lucide-react";
 import { CreateCustomTypeDialog } from "./CreateCustomTypeDialog";
+import { Switch } from "@/components/ui/switch";
 import { useNavigate } from "react-router-dom";
 
 interface EventModalProps {
@@ -47,6 +48,7 @@ interface EventModalProps {
     location_city?: string | null;
     location_address?: string | null;
     event_url?: string | null;
+    sync_to_google?: boolean;
   }) => void;
   onUpdate?: (id: string, event: Partial<CalendarEvent>) => void;
   onDelete?: (id: string) => void;
@@ -105,6 +107,7 @@ export function EventModal({
   const [locationCity, setLocationCity] = useState("");
   const [locationAddress, setLocationAddress] = useState("");
   const [eventUrl, setEventUrl] = useState("");
+  const [syncToGoogle, setSyncToGoogle] = useState(false);
   const [showCreateTypeDialog, setShowCreateTypeDialog] = useState(false);
 
   const isEditing = !!event;
@@ -122,6 +125,7 @@ export function EventModal({
       setLocationCity(event.location_city || "");
       setLocationAddress(event.location_address || "");
       setEventUrl(event.event_url || "");
+      setSyncToGoogle(!!(event as any).sync_to_google);
     } else {
       setTitle("");
       setDescription("");
@@ -131,6 +135,7 @@ export function EventModal({
       setLocationCity("");
       setLocationAddress("");
       setEventUrl("");
+      setSyncToGoogle(false);
     }
   }, [event, open]);
 
@@ -157,6 +162,7 @@ export function EventModal({
       location_city: locationCity.trim() || null,
       location_address: locationAddress.trim() || null,
       event_url: eventUrl.trim() || null,
+      sync_to_google: syncToGoogle,
     };
 
     if (isEditing && event && onUpdate) {
@@ -415,6 +421,20 @@ export function EventModal({
                     />
                   </div>
                 </>
+              )}
+
+              {!isPresetEvent && !isFollowupEvent && (
+                <div className="flex items-start justify-between gap-3 rounded-lg border border-border/60 p-3">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="syncToGoogle" className="text-sm font-medium">
+                      Sincronizar com o Google Calendário
+                    </Label>
+                    <p className="text-xs text-muted-foreground">
+                      Envia este compromisso para a agenda "Agentes de Sonhos" no seu Google.
+                    </p>
+                  </div>
+                  <Switch id="syncToGoogle" checked={syncToGoogle} onCheckedChange={setSyncToGoogle} />
+                </div>
               )}
 
               <div className="space-y-2">

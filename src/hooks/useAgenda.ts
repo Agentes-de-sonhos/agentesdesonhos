@@ -70,6 +70,9 @@ export function useAgenda(year?: number) {
         .eq("user_id", user.id)
         .is("deleted_at", null)
         .neq("event_type", "followup")
+        // Eventos importados do Google pela versão antiga ficam preservados,
+        // mas não aparecem mais na gestão (sincronização agora é só de envio).
+        .or("source.is.null,source.neq.google")
         .gte("event_date", startDate)
         .lte("event_date", endDate)
         .order("event_date", { ascending: true });
@@ -298,6 +301,7 @@ export function useAgenda(year?: number) {
       location_city?: string | null;
       location_address?: string | null;
       event_url?: string | null;
+      sync_to_google?: boolean;
     }) => {
       if (!user?.id) throw new Error("Usuário não autenticado");
       
@@ -317,6 +321,7 @@ export function useAgenda(year?: number) {
           location_city: event.location_city || null,
           location_address: event.location_address || null,
           event_url: event.event_url || null,
+          sync_to_google: event.sync_to_google === true,
         } as any)
         .select()
         .single();
@@ -352,10 +357,11 @@ export function useAgenda(year?: number) {
       event_date: string;
       event_time: string | null;
       color: string | null;
+      sync_to_google: boolean;
     }>) => {
       const { data, error } = await supabase
         .from("agency_events")
-        .update(updates)
+        .update(updates as any)
         .eq("id", id)
         .select()
         .single();

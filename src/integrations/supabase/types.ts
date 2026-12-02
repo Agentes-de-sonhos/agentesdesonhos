@@ -683,6 +683,7 @@ export type Database = {
           reminders: Json | null
           source: string | null
           start_at: string | null
+          sync_to_google: boolean
           time_zone: string | null
           title: string
           updated_at: string
@@ -718,6 +719,7 @@ export type Database = {
           reminders?: Json | null
           source?: string | null
           start_at?: string | null
+          sync_to_google?: boolean
           time_zone?: string | null
           title: string
           updated_at?: string
@@ -752,6 +754,7 @@ export type Database = {
           reminders?: Json | null
           source?: string | null
           start_at?: string | null
+          sync_to_google?: boolean
           time_zone?: string | null
           title?: string
           updated_at?: string
@@ -6192,6 +6195,28 @@ export type Database = {
           title?: string
           updated_at?: string
           video_url?: string | null
+        }
+        Relationships: []
+      }
+      google_calendar_app_calendars: {
+        Row: {
+          calendar_id: string
+          created_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          calendar_id: string
+          created_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          calendar_id?: string
+          created_at?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }

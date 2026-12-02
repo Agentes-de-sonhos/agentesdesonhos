@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { encodeState, generateNonce, hashNonce, stateExpiryIso } from "../_shared/googleOAuthState.ts";
 import { REQUIRED_SCOPES } from "../_shared/googleCalendarScopes.ts";
+import { isAllowedReturnOrigin, normalizeOrigin } from "../_shared/googleOAuthReturn.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -45,6 +46,9 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+    const reqBody = await req.json().catch(() => ({}));
+    const candidate = normalizeOrigin(reqBody?.return_origin);
+    const redirectOrigin = candidate && (await isAllowedReturnOrigin(admin, candidate)) ? candidate : null;
     const nonce = generateNonce();
     const { data: stateRow, error: stateError } = await admin
       .from("google_oauth_states")
@@ -52,6 +56,7 @@ Deno.serve(async (req) => {
         user_id: claimsData.claims.sub,
         nonce_hash: await hashNonce(nonce),
         expires_at: stateExpiryIso(),
+        redirect_origin: redirectOrigin,
       })
       .select("id")
       .single();

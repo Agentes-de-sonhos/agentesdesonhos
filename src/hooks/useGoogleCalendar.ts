@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { GCAL_RESULT_MESSAGE, GCAL_RETURN_PATH_KEY } from "@/lib/googleCalendarReturn";
 import { isReconnectResponse, type ConnectionState } from "@/lib/googleCalendarConnection";
 
 interface GoogleCalendarStatus {
@@ -115,19 +116,45 @@ export function useGoogleCalendar() {
     if (!user?.id) return;
     setIsLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke("google-calendar-auth");
+      const { data, error } = await supabase.functions.invoke("google-calendar-auth", {
+        body: { return_origin: window.location.origin },
+      });
       if (error) throw error;
       if (data?.url) {
-        // Open Google OAuth in a popup
-        const popup = window.open(data.url, "google-calendar-auth", "width=500,height=600,scrollbars=yes");
-        
-        // Poll for popup close
-        const interval = setInterval(async () => {
-          if (popup?.closed) {
-            clearInterval(interval);
-            await checkStatus();
-            setIsLoading(false);
+        try {
+          sessionStorage.setItem(GCAL_RETURN_PATH_KEY, window.location.pathname + window.location.search);
+        } catch { /* ignore */ }
+        const popup = window.open(data.url, "google-calendar-auth", "width=500,height=650,scrollbars=yes");
+        if (!popup) {
+          // Popup blocked (common on phones): same-tab flow, the return page brings the user back.
+          window.location.assign(data.url);
+          return;
+        }
+        let done = false;
+        const finish = async (result?: string) => {
+          if (done) return;
+          done = true;
+          window.removeEventListener("message", onMessage);
+          clearInterval(interval);
+          await checkStatus();
+          setIsLoading(false);
+          if (result === "success") {
+            toast.success("Google Calendário conectado com sucesso");
+            supabase.functions.invoke("google-calendar-sync", { body: { action: "sync", force: true } }).catch(() => {});
+          } else if (result === "denied") {
+            toast.info("Conexão cancelada. Você pode tentar novamente quando quiser.");
+          } else if (result) {
+            toast.error("Não foi possível conectar o Google Calendário. Tente novamente.");
           }
+        };
+        const onMessage = (ev: MessageEvent) => {
+          if (ev.origin !== window.location.origin) return;
+          if (ev.data?.type !== GCAL_RESULT_MESSAGE) return;
+          void finish(String(ev.data.status || "error"));
+        };
+        window.addEventListener("message", onMessage);
+        const interval = setInterval(() => {
+          if (popup.closed) void finish();
         }, 1000);
       }
     } catch (err: any) {

@@ -65,24 +65,25 @@ export function GoogleCalendarSyncButton({ onSyncComplete }: GoogleCalendarSyncB
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 text-sm text-muted-foreground">
+          <p className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-foreground">
+            Os eventos que você escolher sincronizar serão enviados para uma agenda separada no Google.
+            Seus compromissos existentes no Google não serão importados.
+          </p>
           <ul className="space-y-2">
             <li>
-              <strong className="text-foreground">Permissões solicitadas:</strong> eventos da sua agenda
-              (ler, criar, editar e excluir) e leitura da configuração do calendário, apenas para
-              identificar o fuso horário correto.
+              <strong className="text-foreground">Permissão solicitada:</strong> apenas criar e
+              gerenciar a agenda "Agentes de Sonhos" e os eventos dela. Não temos acesso às suas
+              outras agendas.
             </li>
             <li>
-              <strong className="text-foreground">Uso dos dados:</strong> os eventos são usados
-              exclusivamente para manter sua Agenda da plataforma e o Google Calendar sincronizados.
+              <strong className="text-foreground">Você escolhe:</strong> só os compromissos marcados com
+              "Sincronizar com o Google Calendário" são enviados. Reagendar ou cancelar atualiza apenas
+              a cópia vinculada.
             </li>
             <li>
               <strong className="text-foreground">Nunca fazemos:</strong> venda, publicidade,
               compartilhamento com terceiros ou treinamento de modelos de IA com o conteúdo da sua
               agenda.
-            </li>
-            <li>
-              <strong className="text-foreground">Você no controle:</strong> pode desconectar quando
-              quiser e escolher apagar as cópias locais dos eventos importados.
             </li>
           </ul>
           <p>

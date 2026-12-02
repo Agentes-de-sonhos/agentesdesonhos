@@ -121,31 +121,28 @@ export default function PoliticasPrivacidade() {
               <h2 className="text-xl font-semibold">7. Integração com o Google Calendar</h2>
               <p>
                 A conexão com o Google Calendar é opcional, iniciada por você e pode ser desfeita a
-                qualquer momento. Ela existe com uma única finalidade: manter a sua Agenda dentro da
-                plataforma e o seu Google Calendar sincronizados.
+                qualquer momento. Ela existe com uma única finalidade: enviar os compromissos que
+                você escolher na Agenda da plataforma para uma agenda separada chamada "Agentes de
+                Sonhos" no seu Google Calendar. Seus compromissos existentes no Google não são lidos
+                nem importados.
               </p>
 
-              <h3 className="text-base font-semibold">7.1 Permissões solicitadas e por quê</h3>
+              <h3 className="text-base font-semibold">7.1 Permissão solicitada e por quê</h3>
               <ul className="list-disc pl-6 space-y-1 text-muted-foreground">
                 <li>
-                  <strong className="text-foreground">.../auth/calendar.events</strong> — ler, criar,
-                  atualizar e excluir eventos do seu calendário principal. É a permissão mínima que
-                  torna a sincronização bidirecional possível.
-                </li>
-                <li>
-                  <strong className="text-foreground">.../auth/calendar.calendars.readonly</strong> —
-                  ler apenas a configuração do calendário principal (fuso horário), para que horários
-                  e eventos de dia inteiro apareçam corretamente.
+                  <strong className="text-foreground">.../auth/calendar.app.created</strong> — criar a
+                  agenda secundária "Agentes de Sonhos" e criar, atualizar e excluir somente os eventos
+                  dessa agenda. Não dá acesso às suas outras agendas.
                 </li>
               </ul>
               <p className="text-muted-foreground">
-                Não solicitamos acesso a Gmail, Drive, Contatos, nem a qualquer outro escopo além dos
-                dois acima.
+                Não solicitamos acesso a Gmail, Drive, Contatos, nem a qualquer outro escopo além do
+                indicado acima.
               </p>
 
               <h3 className="text-base font-semibold">7.2 Dados acessados e armazenados</h3>
               <ul className="list-disc pl-6 space-y-1 text-muted-foreground">
-                <li>Título, descrição, data, hora, fuso horário, local, recorrência e status do evento</li>
+                <li>Título, descrição, data, hora, fuso horário e local dos compromissos que você marcar para sincronizar (enviados pela plataforma ao Google)</li>
                 <li>Identificadores técnicos do evento e do calendário, usados para evitar duplicidades</li>
                 <li>Credenciais de acesso do Google, guardadas criptografadas (AES-256-GCM) e acessíveis somente pelos serviços internos de sincronização</li>
               </ul>

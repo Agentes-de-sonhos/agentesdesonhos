@@ -66,10 +66,9 @@ describe("encryption at rest", () => {
 });
 
 describe("minimal OAuth scopes", () => {
-  it("requests only events + calendars.readonly", () => {
+  it("requests only calendars created by the app", () => {
     expect([...REQUIRED_SCOPES]).toEqual([
-      "https://www.googleapis.com/auth/calendar.events",
-      "https://www.googleapis.com/auth/calendar.calendars.readonly",
+      "https://www.googleapis.com/auth/calendar.app.created",
     ]);
     expect(REQUIRED_SCOPES).not.toContain(LEGACY_FULL_SCOPE);
   });
@@ -77,9 +76,10 @@ describe("minimal OAuth scopes", () => {
   it("accepts the minimal grant and the legacy broad grant", () => {
     const minimal = parseScopeString(REQUIRED_SCOPES.join(" "));
     expect(hasRequiredScopes(minimal)).toBe(true);
-    expect(hasCalendarsReadonly(minimal)).toBe(true);
     expect(isOverbroadScope(minimal)).toBe(false);
-    expect(resolveScopeVersion(minimal)).toBe(2);
+    expect(resolveScopeVersion(minimal)).toBe(3);
+    // Earlier events-scope grants keep working (existing connections preserved).
+    expect(resolveScopeVersion(parseScopeString("https://www.googleapis.com/auth/calendar.events"))).toBe(2);
 
     const legacy = parseScopeString(LEGACY_FULL_SCOPE);
     expect(hasRequiredScopes(legacy)).toBe(true);

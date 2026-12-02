@@ -1,3 +1,4 @@
+import { runPushOnly } from "./pushOnly.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
   CRON_SECRET_HEADER,
@@ -686,6 +687,27 @@ Deno.serve(async (req) => {
       }
       return res;
     };
+
+    // One-way mode (default): Agentes de Sonhos -> dedicated Google calendar.
+    // The legacy two-way engine below stays only behind an explicit opt-in.
+    if (Deno.env.get("GOOGLE_CALENDAR_LEGACY_TWO_WAY") !== "true") {
+      const result = await runPushOnly(supabase, userId, fetchGoogle);
+      const hasErrors = result.push_errors.length > 0 || result.delete_errors > 0;
+      await releaseLock(hasErrors ? "error" : "synced", hasErrors ? "Alguns compromissos não puderam ser enviados." : null);
+      return new Response(
+        JSON.stringify({
+          success: true,
+          mode: "push_only",
+          ...result,
+          pulled_created: 0, pulled_updated: 0, pulled_skipped: 0, deleted_local: 0,
+          total_google: 0, pull_errors: [],
+          skip_summary: { push: result.skip_summary, pull: {} },
+          skip_samples: { push: [], pull: [] },
+          duration_ms: Date.now() - syncStartedAt,
+        }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
 
     // Safe baseline read used when Google answers 412: we want the CURRENT
     // remote etag/snapshot recorded in the conflict. A failure here never

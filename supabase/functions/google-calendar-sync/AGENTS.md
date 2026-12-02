@@ -1,0 +1,2 @@
+- Sync is one-way (platform → "Agentes de Sonhos" secondary calendar), opt-in per event via `agency_events.sync_to_google`, deterministic Google ids (`ads`+uuid); the legacy two-way engine runs only with secret `GOOGLE_CALENDAR_LEGACY_TWO_WAY=true`. Why: never import personal events, never duplicate.
+- The OAuth callback 302-redirects to an allowlisted origin's `/google-calendar/retorno`; it never renders HTML. Why: the functions host serves HTML as plain text.

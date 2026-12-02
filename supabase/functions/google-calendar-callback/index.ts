@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { buildReturnUrl, isAllowedReturnOrigin, normalizeOrigin } from "../_shared/googleOAuthReturn.ts";
 import { hashNonce, parseState } from "../_shared/googleOAuthState.ts";
 import {
   buildVerifiedEncryptedColumns,
@@ -8,6 +9,18 @@ import {
 import { hasRequiredScopes, parseScopeString, resolveScopeVersion } from "../_shared/googleCalendarScopes.ts";
 
 Deno.serve(async (req) => {
+  // Return origin is only known after the state row is read; failures before
+  // that land on the default platform host.
+  let returnOrigin: string | null = null;
+  let denied = false;
+  const finish = (success: boolean, message: string) => {
+    if (!success) console.warn(`callback finished: ${message}`);
+    const status = success ? "success" : denied ? "denied" : "error";
+    return new Response(null, {
+      status: 302,
+      headers: { Location: buildReturnUrl(returnOrigin, status), "Cache-Control": "no-store" },
+    });
+  };
   try {
     const url = new URL(req.url);
     const code = url.searchParams.get("code");
@@ -15,15 +28,12 @@ Deno.serve(async (req) => {
     const error = url.searchParams.get("error");
 
     if (error) {
-      return new Response(redirectHtml("Erro ao conectar com o Google Calendar.", false), {
-        headers: { "Content-Type": "text/html" },
-      });
+      denied = error === "access_denied";
+      return finish(false, "Erro ao conectar com o Google Calendar.");
     }
 
     if (!code || !stateParam) {
-      return new Response(redirectHtml("Parâmetros inválidos.", false), {
-        headers: { "Content-Type": "text/html" },
-      });
+      return finish(false, "Parâmetros inválidos.");
     }
 
     const clientId = Deno.env.get("GOOGLE_CLIENT_ID")!;
@@ -39,9 +49,7 @@ Deno.serve(async (req) => {
     const parsed = parseState(stateParam);
     if (!parsed) {
       console.error("callback rejected: malformed state");
-      return new Response(redirectHtml("Requisição de conexão inválida ou expirada.", false), {
-        headers: { "Content-Type": "text/html" },
-      });
+      return finish(false, "Requisição de conexão inválida ou expirada.");
     }
 
     const { data: consumedUserId, error: consumeError } = await supabase.rpc("consume_google_oauth_state", {
@@ -51,11 +59,15 @@ Deno.serve(async (req) => {
 
     if (consumeError || !consumedUserId) {
       console.error("callback rejected: state not consumable", consumeError?.message);
-      return new Response(redirectHtml("Requisição de conexão inválida ou expirada.", false), {
-        headers: { "Content-Type": "text/html" },
-      });
+      return finish(false, "Requisição de conexão inválida ou expirada.");
     }
     const userId = consumedUserId as string;
+    {
+      const { data: st } = await supabase
+        .from("google_oauth_states").select("redirect_origin").eq("id", parsed.stateId).maybeSingle();
+      const o = normalizeOrigin(st?.redirect_origin);
+      if (o && (await isAllowedReturnOrigin(supabase, o))) returnOrigin = o;
+    }
 
     // Exchange code for tokens
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
@@ -74,9 +86,7 @@ Deno.serve(async (req) => {
 
     if (!tokenRes.ok || !tokenData.access_token) {
       console.error("Token exchange failed:", tokenData);
-      return new Response(redirectHtml("Falha ao obter token do Google.", false), {
-        headers: { "Content-Type": "text/html" },
-      });
+      return finish(false, "Falha ao obter token do Google.");
     }
 
     const expiresAt = new Date(Date.now() + tokenData.expires_in * 1000).toISOString();
@@ -86,13 +96,7 @@ Deno.serve(async (req) => {
     const grantedScopes = parseScopeString(tokenData.scope);
     if (!hasRequiredScopes(grantedScopes)) {
       console.error(`callback rejected: insufficient scope count=${grantedScopes.length}`);
-      return new Response(
-        redirectHtml(
-          "Precisamos da permissão de eventos da agenda para sincronizar. Tente conectar novamente e mantenha a permissão marcada.",
-          false,
-        ),
-        { headers: { "Content-Type": "text/html" } },
-      );
+      return finish(false, "Precisamos da permissão de eventos da agenda para sincronizar. Tente conectar novamente e mantenha a permissão marcada.");
     }
 
     // Reuse the stored refresh token when Google omits it on re-consent, so a
@@ -105,10 +109,7 @@ Deno.serve(async (req) => {
     // writing a readable credential.
     if (!encKey) {
       console.error("callback rejected: encryption key unavailable");
-      return new Response(
-        redirectHtml("Serviço temporariamente indisponível. Tente conectar novamente em alguns minutos.", false),
-        { headers: { "Content-Type": "text/html" } },
-      );
+      return finish(false, "Serviço temporariamente indisponível. Tente conectar novamente em alguns minutos.");
     }
 
     const { data: existing } = await supabase
@@ -121,9 +122,7 @@ Deno.serve(async (req) => {
     const refreshToken: string | undefined = tokenData.refresh_token || storedRefreshToken || undefined;
     if (!refreshToken) {
       console.error("callback rejected: no refresh token available");
-      return new Response(redirectHtml("O Google não retornou permissão de acesso contínuo. Tente novamente.", false), {
-        headers: { "Content-Type": "text/html" },
-      });
+      return finish(false, "O Google não retornou permissão de acesso contínuo. Tente novamente.");
     }
 
     // Verified round-trip (encrypt -> decrypt -> exact compare) before any write.
@@ -133,10 +132,7 @@ Deno.serve(async (req) => {
     );
     if (!tokenColumns) {
       console.error("callback rejected: token encryption verification failed");
-      return new Response(
-        redirectHtml("Serviço temporariamente indisponível. Tente conectar novamente em alguns minutos.", false),
-        { headers: { "Content-Type": "text/html" } },
-      );
+      return finish(false, "Serviço temporariamente indisponível. Tente conectar novamente em alguns minutos.");
     }
 
     const { error: upsertError } = await supabase
@@ -159,32 +155,13 @@ Deno.serve(async (req) => {
 
     if (upsertError) {
       console.error("Upsert error:", upsertError);
-      return new Response(redirectHtml("Erro ao salvar credenciais.", false), {
-        headers: { "Content-Type": "text/html" },
-      });
+      return finish(false, "Erro ao salvar credenciais.");
     }
 
-    return new Response(redirectHtml("Google Calendar conectado com sucesso!", true), {
-      headers: { "Content-Type": "text/html" },
-    });
+    return finish(true, "Google Calendar conectado com sucesso!");
   } catch (err) {
     console.error("Callback error:", err);
-    return new Response(redirectHtml("Erro inesperado.", false), {
-      headers: { "Content-Type": "text/html" },
-    });
+    return finish(false, "Erro inesperado.");
   }
 });
 
-function redirectHtml(message: string, success: boolean): string {
-  const color = success ? "#22c55e" : "#ef4444";
-  return `<!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Google Calendar</title></head>
-<body style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f9fafb">
-  <div style="text-align:center;max-width:400px">
-    <div style="font-size:48px;margin-bottom:16px">${success ? "✅" : "❌"}</div>
-    <h2 style="color:${color}">${message}</h2>
-    <p style="color:#6b7280">Você pode fechar esta janela.</p>
-    <script>setTimeout(()=>{window.close()},3000)</script>
-  </div>
-</body></html>`;
-}
