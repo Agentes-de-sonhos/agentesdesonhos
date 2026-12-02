@@ -44,22 +44,22 @@ describe("Norwegian Luna", () => {
     fireEvent.submit(form);
     expect(submit).not.toHaveBeenCalled();
   });
-  it("shows the licensed Miami photo only in the technical preview, without enabling gallery or submit", () => {
+  it("uses the shared media gallery with 16 official photos and cabin images only in preview", () => {
     render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);
-    const image = screen.getByRole("img", { name: "Norwegian Luna saindo de Miami, com o navio inteiro visível." });
-    expect(image.getAttribute("src")).toContain("norwegian-luna-miami-preview.jpg");
-    expect(screen.getByRole("link", { name: "Centurion222 / Wikimedia Commons" })).toHaveAttribute("href", "https://commons.wikimedia.org/wiki/File:LunaMiamiApr252006.jpg");
-    expect(screen.getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
-    expect(screen.getByTestId("preview-hero").textContent).toContain("Não é foto oficial da NCL.");
-    expect(screen.queryByText(/Ver todas as/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Ver todas as 16 fotos/ }));
+    const album = screen.getByRole("dialog", { name: "Conheça cada ambiente." });
+    expect(album.querySelectorAll(".album-grid img")).toHaveLength(16);
+    fireEvent.click(within(album).getByRole("button", { name: "Cabines" }));
+    expect(album.querySelectorAll(".album-grid img")).toHaveLength(5);
+    expect(within(album).getByText("Quarto da suíte duplex The Haven")).toBeInTheDocument();
+    expect(screen.queryByText(/Wikimedia/)).toBeNull();
     expect(screen.getByRole("button", { name: "Solicite o seu orçamento" })).toBeDisabled();
     expect(luna.photos).toHaveLength(0);
-    expect(Object.values(luna.assets)).not.toContain(image.getAttribute("src"));
   });
   it("loads the exact official YouTube player only after a click, without autoplay", () => {
     const { container } = render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);
     expect(container.querySelector("iframe")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Carregar vídeo oficial" }));
+    fireEvent.click(screen.getByRole("button", { name: "Abrir vídeo oficial do Norwegian Luna" }));
     const player = container.querySelector("iframe");
     expect(player).not.toBeNull();
     const url = new URL(player?.getAttribute("src") ?? "");
@@ -67,12 +67,15 @@ describe("Norwegian Luna", () => {
     expect(url.pathname).toBe("/embed/8twugKELuEY");
     expect(url.searchParams.get("autoplay")).toBe("0");
     expect(url.searchParams.get("controls")).toBe("1");
-    expect(screen.getByRole("link", { name: "Assistir no YouTube" })).toHaveAttribute("href", "https://www.youtube.com/watch?v=8twugKELuEY");
+    expect(screen.getByRole("link", { name: /Assistir no YouTube/ })).toHaveAttribute("href", "https://www.youtube.com/watch?v=8twugKELuEY");
+    fireEvent.click(screen.getByRole("button", { name: "Próxima foto" }));
+    expect(container.querySelector("iframe")).toBeNull();
+    expect(screen.getByText(/Foto 1 \/ 16/)).toBeInTheDocument();
     fireEvent.submit(screen.getByRole("form", { name: "Solicitar orçamento" }));
     expect(submit).not.toHaveBeenCalled();
   });
   it("ignores preview video content on a real agency host", () => {
-    render(<CruiseShipPage ship={luna} hostname="agencia.tur.br" previewAfterHero={<span data-testid="preview-only-video" />} />);
-    expect(screen.queryByTestId("preview-only-video")).toBeNull();
+    render(<CruiseShipPage ship={luna} hostname="agencia.tur.br" previewVideo={{id:"8twugKELuEY",title:"Vídeo da prévia"}} />);
+    expect(screen.queryByTitle("Vídeo da prévia")).toBeNull();
   });
 });

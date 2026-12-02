@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./cruiseShipPage.css";
@@ -31,10 +31,14 @@ function openDialog(d: HTMLDialogElement | null) { if (d && !d.open) { if (typeo
 function closeDialog(d: HTMLDialogElement | null) { if (d) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); } }
 
 function MediaCredit({ ship }: { ship: CruiseShipContent }) {
-  return <div className="media-line media-credit"><span>{ship.credit} Fonte: site oficial da companhia.</span></div>;
+  return <div className="media-line media-credit"><span>{ship.credit} {ship.shipSlug === "norwegian-luna" && ship.creditUrl ? <a href={ship.creditUrl} target="_blank" rel="noopener noreferrer">Acervo oficial da NCL ↗</a> : "Fonte: site oficial da companhia."}</span></div>;
 }
 
-export function CruiseShipPage({ ship, hostname, previewHero, previewAfterHero }: { ship: CruiseShipContent; hostname: string; previewHero?: { src: string; alt: string; credit: ReactNode }; previewAfterHero?: ReactNode }) {
+export function CruiseShipPage({ ship, hostname, previewVideo }: {
+  ship: CruiseShipContent;
+  hostname: string;
+  previewVideo?: { id: string; title: string };
+}) {
   const A = ship.assets;
   const img = (k: string) => A[k] ?? "";
   const rootRef = useRef<HTMLDivElement>(null);
@@ -68,10 +72,13 @@ export function CruiseShipPage({ ship, hostname, previewHero, previewAfterHero }
   const techRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [pic, setPic] = useState(0); // -1 = video
+  const [galleryOpen, setGalleryOpen] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [category, setCategory] = useState("Todas");
   const photos = ship.photos;
-  const hasVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
+  const embed = hostname.endsWith(".preview.local") ? previewVideo : undefined;
+  const hasNativeVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
+  const hasVideo = Boolean(embed || hasNativeVideo);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -80,7 +87,7 @@ export function CruiseShipPage({ ship, hostname, previewHero, previewAfterHero }
     if (pic === -1 && galleryRef.current?.open) v.play?.()?.catch?.(() => {});
   }, [pic]);
 
-  const show = useCallback((index: number) => { setVideoError(false); setPic(index); openDialog(galleryRef.current); if (index === -1) videoRef.current?.play?.()?.catch?.(() => {}); }, []);
+  const show = useCallback((index: number) => { setVideoError(false); setPic(index); setGalleryOpen(true); openDialog(galleryRef.current); if (index === -1) videoRef.current?.play?.()?.catch?.(() => {}); }, []);
   const openPhoto = useCallback((key: string) => { const i = photos.findIndex((p) => p.key === key); if (i >= 0) show(i); }, [photos, show]);
   const prev = () => setPic((p) => (p <= (hasVideo ? -1 : 0) ? photos.length - 1 : p - 1));
   const next = () => setPic((p) => (p === photos.length - 1 ? (hasVideo ? -1 : 0) : p + 1));
@@ -301,13 +308,6 @@ export function CruiseShipPage({ ship, hostname, previewHero, previewAfterHero }
             <a className="textlink" href="#csp-roteiros" onClick={scrollTo("csp-roteiros")}>Conhecer os roteiros ↓</a>
           </div>
         </div>
-
-        {previewHero && <figure className="csp-preview-hero" data-testid="preview-hero">
-          <img src={previewHero.src} alt={previewHero.alt} />
-          <figcaption className="media-credit">{previewHero.credit}</figcaption>
-        </figure>}
-
-        {presentation && previewAfterHero}
 
         {photos.length > 0 && <><div className="gallery">
           <button className="main-photo" aria-label={ship.hero.videoAria} onClick={() => hasVideo ? show(-1) : openPhoto(ship.photos.find(p => ship.assets[p.key] === img(ship.hero.image))?.key ?? ship.photos[0].key)}>
@@ -574,12 +574,18 @@ export function CruiseShipPage({ ship, hostname, previewHero, previewAfterHero }
       </dialog>
 
       <dialog ref={galleryRef} id="galleryDialog" aria-label={`Vídeo e fotos do ${ship.shipName}`} onClick={backdropClose}
-        onClose={() => videoRef.current?.pause?.()}
+        onClose={() => { setGalleryOpen(false); videoRef.current?.pause?.(); }}
         onKeyDown={(e) => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); }}>
         <button className="close" aria-label="Fechar galeria" onClick={() => closeDialog(galleryRef.current)}>×</button>
-        {hasVideo && <video id="shipVideo" ref={videoRef} hidden={pic !== -1} preload="none" controls playsInline poster={img(ship.hero.image)} onError={() => setVideoError(true)}>
+        {hasNativeVideo && <video id="shipVideo" ref={videoRef} hidden={pic !== -1} preload="none" controls playsInline poster={img(ship.hero.image)} onError={() => setVideoError(true)}>
           <source src={img(ship.hero.video!)} type="video/mp4" />
         </video>}
+        {embed && pic === -1 && galleryOpen && <div className="luna-gallery-video">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${embed.id}?autoplay=0&controls=1&playsinline=1`}
+            title={embed.title} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin" />
+          <a href={`https://www.youtube.com/watch?v=${embed.id}`} target="_blank" rel="noopener noreferrer">Assistir no YouTube ↗</a>
+        </div>}
         <img id="largePhoto" hidden={pic === -1} src={cur ? img(cur.key) : undefined} alt={cur?.label ?? ""} />
         <p id="videoError" hidden={!videoError}>Não foi possível reproduzir o vídeo. Tente novamente em instantes.</p>
         <div className="dialog-bottom">

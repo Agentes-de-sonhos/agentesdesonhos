@@ -371,15 +371,6 @@
 .csp.csp.csp .experience-media>img{width:100%;object-fit:cover;flex:1;min-height:0}
 .csp.csp.csp .experience-media .media-credit{padding:10px 16px}
 .csp.csp.csp .media-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.csp.csp.csp .csp-preview-hero{margin:0}
-.csp.csp.csp .csp-preview-hero img{display:block;width:100%;height:auto;object-fit:contain;border-radius:10px}
-.csp.csp.csp .csp-preview-hero figcaption{padding:10px 0 0}
-.csp.csp.csp .csp-preview-video{padding:32px 0 12px}
-.csp.csp.csp .csp-preview-video h2{letter-spacing:0}
-.csp.csp.csp .csp-preview-video-frame{width:100%;aspect-ratio:16/9;display:grid;place-items:center;background:var(--cream);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.csp.csp.csp .csp-preview-video-frame iframe{display:block;width:100%;height:100%;border:0}
-.csp.csp.csp .csp-preview-video-frame>p{padding:20px;text-align:center}
-.csp.csp.csp .csp-preview-video-frame button{max-width:calc(100% - 24px);white-space:normal;background:var(--on-primary);color:var(--navy);border-color:var(--line)}
 
 .csp.csp.csp .route-explorer[hidden], .csp.csp.csp .map-explanation[hidden] { display: none; }
 .csp .csp-announced-route { margin: 1rem 0; padding: 2rem; border: 1px solid var(--line); border-radius: 12px; }
@@ -389,3 +380,7 @@
 .csp.csp.csp #csp-roteiros{padding-bottom:36px}
 .csp.csp.csp .anchors a:not(.nav-quote):focus-visible{outline-color:#fff}
 .csp [data-testid="product-routes"] .route-selectors select{min-width:min(100%,440px)}
+/* Official embedded video uses the same lightbox as native ship videos. */
+.csp.csp.csp #galleryDialog .luna-gallery-video{width:min(100%, 110vh);margin-inline:auto;background:#111;color:white;text-align:center}
+.csp.csp.csp #galleryDialog .luna-gallery-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.csp.csp.csp #galleryDialog .luna-gallery-video a{display:inline-block;padding:8px;color:white;text-decoration:underline}
