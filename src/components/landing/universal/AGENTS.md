@@ -1,0 +1,1 @@
+- Universal (then Disney) hotel galleries migrate per slug to `universalHotelsOfficialPhotos.json`: only images with recorded source, credit and commercial authorization render; migrated hotels show no Google photos/ratings/reviews, only the Maps profile link. Why: no guest photos and no copied reviews on agency sites.
