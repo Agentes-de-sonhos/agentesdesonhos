@@ -1,4 +1,5 @@
 import googleData from "./universalHotelsGoogleData.json";
+import officialPhotos from "./universalHotelsOfficialPhotos.json";
 import type { HotelAmenity, HotelPageData } from "@/components/hotel-page/types";
 
 /**
@@ -47,10 +48,20 @@ export const UNIVERSAL_HOTEL_TEXTS: Record<string, HotelText> = {
     "Inclui entrada antecipada nos parques e transporte para os demais parques e o CityWalk. Uma escolha para famílias e casais que priorizam o Epic Universe no roteiro.",
   ], amenities: [{ icon: "leisure", label: "Entrada exclusiva no Epic Universe", description: "Acesso direto do hotel ao parque." }, EARLY, SHUTTLE, POOL("Piscina com vista para o Epic Universe."), FOOD("Restaurante e bar no rooftop com vista do parque.")] },
   "loews-sapphire-falls": { name: "Loews Sapphire Falls Resort", category: "Premium", description: [
-    "Inspirado no Caribe, o Sapphire Falls cerca os hóspedes de cascatas, jardins tropicais e uma grande piscina com areia. Tem clima de férias de praia e fácil acesso aos parques.",
-    "O táxi aquático e a caminhada levam até o CityWalk e aos parques clássicos, e a entrada antecipada ajuda a aproveitar as primeiras horas do dia. O Universal Express pode ser adquirido à parte.",
-    "Com ótimo equilíbrio entre conforto e investimento, é uma escolha frequente para famílias que querem estrutura de resort sem os valores da Signature Collection.",
-  ], amenities: [EARLY, BOAT, POOL("Grande piscina com areia, cascatas e toboágua."), FOOD("Gastronomia caribenha e bares à beira da piscina."), { icon: "gym", label: "Academia", description: "Espaço fitness completo." }] },
+    "Com ambientação inspirada no Caribe, o Loews Sapphire Falls Resort fica dentro do complexo Universal Orlando, cercado por jardins tropicais, cascatas e uma lagoa. É um hotel Premium: oferece estrutura de resort e localização prática, com investimento geralmente menor que o da Signature Collection.",
+    "Os quartos padrão acomodam até quatro pessoas, e há suítes Kids com quarto separado para as crianças, além de suítes maiores para famílias e grupos. É uma boa escolha para famílias com crianças, casais e grupos de amigos que querem passar o dia nos parques e voltar a um ambiente tranquilo.",
+    "Para chegar aos parques, os hóspedes usam o táxi aquático gratuito até o CityWalk, o caminho a pé pelo complexo ou o ônibus do hotel. Com ingresso válido, também podem usar a entrada antecipada, de até uma hora antes da abertura, em parques e atrações definidos pelo calendário oficial. O Universal Express Unlimited não está incluído na hospedagem e pode ser comprado à parte.",
+    "Fora dos parques, a grande piscina tem áreas de areia ao redor, toboágua, espaço aquático infantil e cabanas para locação. Na gastronomia, o hotel conta com o Amatista Cookhouse, de cozinha caribenha, o Strong Water Tavern, bar com rum e petiscos, o Kalua Lounge, junto à piscina, e o New Dutch Trading Co., com opções rápidas para levar.",
+  ], amenities: [
+    { icon: "leisure", label: "Entrada antecipada", description: "Até uma hora antes da abertura, com ingresso válido, em parques e atrações definidos pelo calendário oficial." },
+    { icon: "beach", label: "Táxi aquático gratuito", description: "Barco do hotel até o Universal CityWalk." },
+    { icon: "parking", label: "Caminho a pé e ônibus", description: "Acesso a pé pelo complexo e ônibus do hotel para os parques." },
+    POOL("Piscina com áreas de areia ao redor, toboágua e espaço aquático infantil."),
+    { icon: "kids", label: "Suítes Kids", description: "Quarto separado para as crianças, além de suítes para famílias." },
+    FOOD("Amatista Cookhouse, Strong Water Tavern, Kalua Lounge e New Dutch Trading Co."),
+    { icon: "gym", label: "Academia", description: "Espaço fitness para hóspedes." },
+    { icon: "all-inclusive", label: "Express não incluído", description: "O Universal Express Unlimited pode ser comprado à parte." },
+  ] },
   "aventura": { name: "Universal Aventura Hotel", category: "Prime Value", description: [
     "Moderno e com design contemporâneo, o Aventura tem quartos com tecnologia e um rooftop com vista para os parques. É uma opção prática e estilosa para quem passa o dia inteiro nas atrações.",
     "Os hóspedes contam com entrada antecipada e transporte gratuito para os parques e o CityWalk, além de acesso a pé a partir de áreas próximas.",
@@ -85,6 +96,14 @@ export const UNIVERSAL_HOTEL_TEXTS: Record<string, HotelText> = {
 
 const DATA = googleData as Record<string, GoogleSnapshot>;
 
+/** Foto oficial do próprio hotel, com origem, crédito e autorização comercial registrados. */
+export interface UniversalOfficialPhoto { url: string; alt: string; credit: string; sourceUrl: string; authorization: string; approvedAt: string }
+interface OfficialManifest { reviewedAt: string; target: { min: number; max: number }; photos: UniversalOfficialPhoto[]; pending?: string }
+export const UNIVERSAL_OFFICIAL_PHOTOS = officialPhotos as unknown as Record<string, OfficialManifest>;
+
+/** Hotéis já migrados para o padrão oficial: sem fotos nem avaliações do Google, só o link do perfil no Maps. */
+export const isOfficialOnlyHotel = (slug: string) => slug in UNIVERSAL_OFFICIAL_PHOTOS;
+
 export const universalHotelSlugByName = (name: string) =>
   Object.entries(UNIVERSAL_HOTEL_TEXTS).find(([, t]) => t.name === name)?.[0];
 
@@ -92,17 +111,20 @@ export function getUniversalHotelPage(slug: string): HotelPageData | null {
   const t = UNIVERSAL_HOTEL_TEXTS[slug];
   const g = DATA[slug];
   if (!t || !g) return null;
+  const official = UNIVERSAL_OFFICIAL_PHOTOS[slug];
   return {
     slug,
     name: t.name,
     address: g.address,
     city: "Orlando",
     state: "Flórida",
-    photos: g.photos.map((p) => ({ url: p.url, alt: t.name })),
+    photos: official
+      ? official.photos.filter((p) => p.authorization && p.sourceUrl && p.credit).map((p) => ({ url: p.url, alt: p.alt, credit: p.credit }))
+      : g.photos.map((p) => ({ url: p.url, alt: t.name })),
     descriptionTitle: `Por que ficar no ${t.name}?`,
     description: t.description,
     amenities: t.amenities,
-    google: g.rating
+    google: !official && g.rating
       ? { rating: g.rating, totalReviews: g.total ?? 0, reviewsUrl: g.mapsUrl, reviews: [...g.reviews].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0)).slice(0, 5) }
       : undefined,
     location: { lat: g.lat, lng: g.lng, mapsUrl: g.mapsUrl },
