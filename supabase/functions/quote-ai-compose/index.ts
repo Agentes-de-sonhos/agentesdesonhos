@@ -8,7 +8,7 @@
  *
  * mode "status":   somente leitura, sem IA e sem contador → { eligible, enabled }.
  * Segurança/custo: kill switch QUOTE_AI_PILOT_ENABLED + allowlist QUOTE_AI_PILOT_ALLOWED_USER_IDS (sem papel admin), check_ai_usage, limite diário
- * reservado antes da IA (5/usuário, teto global), fail closed.
+ * sem limite diário durante o teste (uso apenas registrado).
  * Não grava orçamento, não envia mensagens.
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -315,9 +315,6 @@ function failFromModel(r: { status: number; detail: string }) {
   return json({ error: "A IA não conseguiu estruturar o pedido. Tente novamente." }, 502);
 }
 
-const USER_DAILY_LIMIT = 30;
-const GLOBAL_DAILY_LIMIT = Math.max(1, Math.min(50, Number(Deno.env.get("QUOTE_AI_PILOT_GLOBAL_DAILY_LIMIT")) || 10));
-const GLOBAL_ROW_USER = "00000000-0000-0000-0000-000000000000";
 const FEATURE = "quote_ai_pilot";
 
 /** Data de hoje em São Paulo (YYYY-MM-DD). */
@@ -352,9 +349,9 @@ async function bumpRow(admin: any, uid: string, today: string, limit: number): P
 }
 
 async function reserve(admin: any, uid: string, today: string): Promise<{ ok: boolean; error?: string }> {
+  // Piloto em teste: sem limite diário (pedido do Fernando). Só registra o uso; allowlist continua obrigatória.
   try {
-    if (!(await bumpRow(admin, GLOBAL_ROW_USER, today, GLOBAL_DAILY_LIMIT))) return { ok: false, error: "Limite diário geral do piloto atingido." };
-    if (!(await bumpRow(admin, uid, today, USER_DAILY_LIMIT))) return { ok: false, error: `Limite diário do piloto atingido (${USER_DAILY_LIMIT}).` };
+    await bumpRow(admin, uid, today, Number.MAX_SAFE_INTEGER);
     return { ok: true };
   } catch {
     return { ok: false, error: "Controle de uso indisponível." };
