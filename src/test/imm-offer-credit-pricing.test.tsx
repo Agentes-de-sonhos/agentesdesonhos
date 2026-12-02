@@ -92,3 +92,31 @@ describe("valor à vista com desconto (IMM)", () => {
     expect(screen.getByText(/^Valor à vista: R\$\s*4\.811,20$/)).toBeTruthy();
   });
 });
+
+describe("hierarquia visual de fotos da IMM", () => {
+  it("mantém crédito em uma linha junto ao contador e a legenda dentro da imagem", () => {
+    const name = "Nome longo do fotógrafo para testar a linha única";
+    const featured = { ...photo(1), author: name, alt: "City skyline in Santiago" };
+    render(<OfferPhotoGallery destination="Santiago" photos={[featured, photo(2)]} creditOnPhoto />);
+    const overlay = screen.getByTestId("offer-photo-credit-overlay");
+    const counter = screen.getByText(/1 de 2/);
+    expect(overlay.nextElementSibling).toBe(counter);
+    expect(overlay.className).toContain("overflow-x-auto");
+    const link = within(overlay).getByRole("link", { name });
+    expect(link.parentElement?.className).toContain("whitespace-nowrap");
+    expect(screen.getByText(/Santiago/, { selector: "p" }).className).toContain("bg-primary");
+    fireEvent.keyDown(link, { key: "ArrowRight" });
+    expect(screen.getByText(/1 de 2/)).toBe(counter);
+  });
+  it("mostra o crédito da foto única sem contador", () => {
+    render(<OfferPhotoGallery photos={[photo(1)]} creditOnPhoto />);
+    expect(screen.getByTestId("offer-photo-credit-overlay").nextElementSibling).toBeNull();
+  });
+  it("suaviza só a variante de capa da home", () => {
+    const offer = base({ title: "Santiago", destination_photos: [photo(1)] });
+    const view = render(<MemoryRouter><OfferCard offer={offer} href="/x" creditOnPhoto subtleCoverCredit /></MemoryRouter>);
+    expect(screen.getByRole("link", { name: "Autor 1" }).parentElement?.className).toContain("bg-black/[0.55]");
+    view.rerender(<MemoryRouter><OfferCard offer={offer} href="/x" creditOnPhoto /></MemoryRouter>);
+    expect(screen.getByRole("link", { name: "Autor 1" }).parentElement?.className).toContain("bg-slate-950/70");
+  });
+});

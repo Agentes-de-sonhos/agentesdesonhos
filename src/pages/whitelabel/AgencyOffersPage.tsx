@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
-import { OfferPhotoCredit, PHOTO_CREDIT_OVERLAY_CLASS } from "@/components/offers/OfferPhotoGallery";
+import { OfferPhotoCredit, PHOTO_CREDIT_OVERLAY_CLASS, PHOTO_CREDIT_HOME_CLASS } from "@/components/offers/OfferPhotoGallery";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
 import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
@@ -126,7 +126,7 @@ export function usePublicOffers(hostname: string, enabled = true) {
   });
 }
 
-export function OfferCard({ offer, href, creditOnPhoto = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean }) {
+export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean }) {
   const period = formatOfferPeriod(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
   const coverUrl = offer.cover_url || photos[0]?.url;
@@ -179,7 +179,7 @@ export function OfferCard({ offer, href, creditOnPhoto = false }: { offer: Publi
     </Link>
     {coverPhoto && (creditOnPhoto ? (
       <div className="pointer-events-none absolute inset-x-px top-px flex aspect-[4/3] items-end p-2" data-testid="offer-card-credit-overlay">
-        <OfferPhotoCredit photo={coverPhoto} className={PHOTO_CREDIT_OVERLAY_CLASS} />
+        <OfferPhotoCredit photo={coverPhoto} className={subtleCoverCredit ? PHOTO_CREDIT_HOME_CLASS : PHOTO_CREDIT_OVERLAY_CLASS} />
       </div>
     ) : <OfferPhotoCredit photo={coverPhoto} className="block px-1 pt-1.5 text-xs text-muted-foreground" />)}
     </article>
