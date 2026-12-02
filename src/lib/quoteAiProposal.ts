@@ -223,3 +223,23 @@ export function validateDraft(raw: unknown, prevVersion = 0): ProposalDraft {
     items, payment: validatePayment(d.payment), questions: arr(d.questions, 5), not_included: arr(d.not_included, 20), notes: arr(d.notes, 20),
   };
 }
+
+/** Edição rápida na prévia: altera nome/valor/papel de um item, sem tocar nos demais. */
+export function editDraftItem(draft: ProposalDraft, id: string, patch: Partial<Pick<ProposalItem, "label" | "amount" | "role">>): ProposalDraft {
+  return {
+    ...draft,
+    items: draft.items.map((it) => {
+      if (it.id !== id) return it;
+      const next = { ...it, ...patch };
+      if (patch.label !== undefined) next.label = patch.label.trim() || it.label;
+      if (patch.amount !== undefined) next.amount = patch.amount != null && Number.isFinite(patch.amount) && patch.amount >= 0 ? Math.round(patch.amount * 100) / 100 : null;
+      if (patch.role && patch.role !== "alternative") { next.group_key = null; next.group_title = null; }
+      if (patch.role === "alternative" && !next.group_key) { next.group_key = "alternativas"; next.group_title = it.group_title || "Escolha uma opção"; }
+      return next;
+    }),
+  };
+}
+
+export function removeDraftItem(draft: ProposalDraft, id: string): ProposalDraft {
+  return { ...draft, items: draft.items.filter((it) => it.id !== id) };
+}

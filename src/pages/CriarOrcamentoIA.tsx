@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AlertTriangle, FileText, Loader2, Paperclip, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { AlertTriangle, Check, FileText, Pencil, Trash2, Loader2, Paperclip, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { extractPdfText } from "@/lib/pdfText";
@@ -18,7 +18,7 @@ import { useAdminNav } from "@/lib/agencyAdminNav";
 import { ClientSelector } from "@/components/shared/ClientSelector";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { mapBlockToService } from "@/components/quote/full-package-import/FullPackageImportModal";
-import { computeChoiceTotals, describePayment, fileFingerprint, paymentToQuoteFields, orderItems, validateDraft, type ProposalDraft, type ProposalItem } from "@/lib/quoteAiProposal";
+import { computeChoiceTotals, describePayment, fileFingerprint, paymentToQuoteFields, orderItems, validateDraft, editDraftItem, removeDraftItem, type ProposalDraft, type ProposalItem } from "@/lib/quoteAiProposal";
 
 type Msg = { role: "user" | "assistant"; content: string; files?: string[] };
 type Material = { id: string; name: string; text: string; status: "lendo" | "ok" | "falhou" | "nao_suportado"; sent: boolean };
@@ -42,6 +42,15 @@ export default function CriarOrcamentoIA() {
   const [materials, setMaterials] = useState<Material[]>([]);
   const [input, setInput] = useState("");
   const [draft, setDraft] = useState<ProposalDraft | null>(null);
+  const [editing, setEditing] = useState<{ id: string; label: string; amount: string; role: ProposalItem["role"] } | null>(null);
+  const saveEdit = () => {
+    if (!draft || !editing) return;
+    const t = editing.amount.trim(); const raw = t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t;
+    const amount = raw === "" ? null : Number(raw);
+    if (amount != null && (!Number.isFinite(amount) || amount < 0)) { toast.error("Valor inválido."); return; }
+    setDraft(editDraftItem(draft, editing.id, { label: editing.label, amount, role: editing.role }));
+    setEditing(null);
+  };
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -259,8 +268,21 @@ export default function CriarOrcamentoIA() {
     </div>
   );
 
-  const card = (it: ProposalItem) => (
-    <div key={it.id} className="rounded-lg border p-3">
+  const card = (it: ProposalItem) => editing?.id === it.id ? (
+    <div key={it.id} className="space-y-2 rounded-lg border border-primary p-3">
+      <input aria-label="Nome do serviço" className="w-full rounded-md border px-2 py-1 text-sm" value={editing.label} onChange={(e) => setEditing({ ...editing, label: e.target.value })} />
+      <div className="flex flex-wrap gap-2">
+        <input aria-label="Valor" inputMode="decimal" placeholder="Sob consulta" className="w-32 rounded-md border px-2 py-1 text-sm" value={editing.amount} onChange={(e) => setEditing({ ...editing, amount: e.target.value })} />
+        <select aria-label="Tipo na proposta" className="rounded-md border px-2 py-1 text-sm" value={editing.role} onChange={(e) => setEditing({ ...editing, role: e.target.value as ProposalItem["role"] })}>
+          <option value="common">Incluído</option><option value="alternative">Alternativa</option><option value="optional">Opcional</option>
+          {it.role === "sequential" && <option value="sequential">Trecho</option>}
+        </select>
+        <Button size="sm" onClick={saveEdit}><Check className="mr-1 h-4 w-4" />Salvar</Button>
+        <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>Cancelar</Button>
+      </div>
+    </div>
+  ) : (
+    <div key={it.id} className="group rounded-lg border p-3">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="font-medium">{it.label}</p>
@@ -270,6 +292,12 @@ export default function CriarOrcamentoIA() {
         <div className="text-right text-sm">
           <p className="font-semibold">{money(it.amount, it.currency)}</p>
           {BASIS[it.price_basis] && <p className="text-xs text-amber-600">{BASIS[it.price_basis]}</p>}
+          <div className="mt-1 flex justify-end gap-1">
+            <Button size="icon" variant="ghost" className="h-7 w-7" aria-label={`Editar ${it.label}`} disabled={busy}
+              onClick={() => setEditing({ id: it.id, label: it.label, amount: it.amount == null ? "" : String(it.amount).replace(".", ","), role: it.role })}><Pencil className="h-3.5 w-3.5" /></Button>
+            <Button size="icon" variant="ghost" className="h-7 w-7" aria-label={`Remover ${it.label}`} disabled={busy}
+              onClick={() => draft && setDraft(removeDraftItem(draft, it.id))}><Trash2 className="h-3.5 w-3.5" /></Button>
+          </div>
         </div>
       </div>
     </div>
