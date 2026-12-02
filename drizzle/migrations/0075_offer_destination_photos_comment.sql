@@ -1,0 +1,1 @@
+COMMENT ON COLUMN public.offers.destination_photos IS 'Até 5 fotos de destino com licença e crédito registrados.';

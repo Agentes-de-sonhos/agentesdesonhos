@@ -9957,6 +9957,7 @@ export type Database = {
           customized_fields: string[]
           description: string | null
           destination: string | null
+          destination_photos: NonNullable<Json>
           display_channels: string[]
           ended_at: string | null
           expires_at: string | null
@@ -9964,12 +9965,15 @@ export type Database = {
           id: string
           image_only: boolean
           included_services: NonNullable<Json>
+          installment_amount: number | null
+          installments_use_cash_price: boolean
           last_synced_at: string | null
           max_installments: number | null
           nights: number | null
           origin: string
           payment_conditions: string | null
           price_from: number | null
+          price_is_cash: boolean
           price_mode: string
           price_note: string | null
           public_snapshot: NonNullable<Json>
@@ -10005,6 +10009,7 @@ export type Database = {
           customized_fields?: string[]
           description?: string | null
           destination?: string | null
+          destination_photos?: NonNullable<Json>
           display_channels?: string[]
           ended_at?: string | null
           expires_at?: string | null
@@ -10012,12 +10017,15 @@ export type Database = {
           id?: string
           image_only?: boolean
           included_services?: NonNullable<Json>
+          installment_amount?: number | null
+          installments_use_cash_price?: boolean
           last_synced_at?: string | null
           max_installments?: number | null
           nights?: number | null
           origin?: string
           payment_conditions?: string | null
           price_from?: number | null
+          price_is_cash?: boolean
           price_mode?: string
           price_note?: string | null
           public_snapshot?: NonNullable<Json>
@@ -10050,6 +10058,7 @@ export type Database = {
           customized_fields?: string[]
           description?: string | null
           destination?: string | null
+          destination_photos?: NonNullable<Json>
           display_channels?: string[]
           ended_at?: string | null
           expires_at?: string | null
@@ -10057,12 +10066,15 @@ export type Database = {
           id?: string
           image_only?: boolean
           included_services?: NonNullable<Json>
+          installment_amount?: number | null
+          installments_use_cash_price?: boolean
           last_synced_at?: string | null
           max_installments?: number | null
           nights?: number | null
           origin?: string
           payment_conditions?: string | null
           price_from?: number | null
+          price_is_cash?: boolean
           price_mode?: string
           price_note?: string | null
           public_snapshot?: NonNullable<Json>

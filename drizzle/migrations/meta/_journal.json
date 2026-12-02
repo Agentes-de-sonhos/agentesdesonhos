@@ -526,6 +526,13 @@
       "when": 1796237349584,
       "tag": "0074_offer_destination_photos_and_pricing",
       "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1796240221763,
+      "tag": "0075_offer_destination_photos_comment",
+      "breakpoints": true
     }
   ]
 }
