@@ -8,7 +8,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertTriangle, Check, FileText, Pencil, Trash2, Loader2, Paperclip, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { extractPdfText } from "@/lib/pdfText";
+import { prepareQuoteFile, type QuoteAiMaterial } from "@/lib/quoteAiFiles";
+import { validateQuoteMaterials } from "../../supabase/functions/_shared/quoteAiAttachments";
 import { useQuoteAiPilot } from "@/lib/quoteAiPilot";
 import { savePending, type PendingService } from "@/lib/quoteAiPending";
 import { persistAiServices } from "@/lib/quoteAiPersist";
@@ -21,7 +22,7 @@ import { mapBlockToService } from "@/components/quote/full-package-import/FullPa
 import { computeChoiceTotals, describePayment, fileFingerprint, paymentToQuoteFields, orderItems, validateDraft, editDraftItem, removeDraftItem, type ProposalDraft, type ProposalItem } from "@/lib/quoteAiProposal";
 
 type Msg = { role: "user" | "assistant"; content: string; files?: string[] };
-type Material = { id: string; name: string; text: string; status: "lendo" | "ok" | "falhou" | "nao_suportado"; sent: boolean };
+type Material = QuoteAiMaterial;
 
 const OPENING = "Envie as cotações desta viagem. Eu organizo os serviços e monto uma prévia para você conferir.";
 const READY = "Confira a prévia. Se estiver tudo certo, clique em Criar orçamento.";
@@ -60,16 +61,12 @@ export default function CriarOrcamentoIA() {
 
   const readFile = async (f: File): Promise<Material> => {
     const id = fileFingerprint(f);
-    const lower = f.name.toLowerCase();
     try {
-      if (lower.endsWith(".pdf")) {
-        const text = await extractPdfText(f);
-        return { id, name: f.name, text, status: text.trim().length > 40 ? "ok" : "falhou", sent: false };
-      }
-      if (f.type.startsWith("text/") || lower.endsWith(".txt")) return { id, name: f.name, text: await f.text(), status: "ok", sent: false };
-      return { id, name: f.name, text: "", status: "nao_suportado", sent: false };
-    } catch {
-      return { id, name: f.name, text: "", status: "falhou", sent: false };
+      return { id, ...await prepareQuoteFile(f), status: "ok", sent: false };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Não foi possível ler este arquivo.";
+      toast.error(`${f.name}: ${message}`);
+      return { id, name: f.name, text: "", status: "falhou", sent: false, error: message };
     }
   };
 
@@ -78,11 +75,12 @@ export default function CriarOrcamentoIA() {
     const toSend = mats.filter((m) => m.status === "ok" && !m.sent);
     setBusy(true); setFailed(false);
     try {
+      const payload = validateQuoteMaterials(toSend.map((m) => ({ name: m.name, text: m.text, images: m.images })));
       const { data, error } = await supabase.functions.invoke("quote-ai-compose", {
         body: {
           mode: "proposal",
           draft,
-          materials: toSend.map((m) => ({ name: m.name, text: m.text })),
+          materials: payload,
           messages: history.filter((m) => m.content !== OPENING).map((m) => ({ role: m.role, content: m.content })),
         },
       });
@@ -93,7 +91,7 @@ export default function CriarOrcamentoIA() {
       }
       const next = validateDraft((data as any).draft, draft?.version ?? 0);
       setDraft(next);
-      setMaterials((all) => all.map((m) => (toSend.some((s) => s.id === m.id) ? { ...m, sent: true } : m)));
+      setMaterials((all) => all.map((m) => (toSend.some((s) => s.id === m.id) ? { ...m, sent: true, images: undefined } : m)));
       const reply = String((data as any).reply || "Prévia atualizada.");
       const tail = next.questions.length ? "" : `\n\n${READY}`;
       setMessages((h) => [...h, { role: "assistant", content: reply + tail }]);
@@ -108,6 +106,7 @@ export default function CriarOrcamentoIA() {
     const known = new Set(materials.map((m) => m.id));
     const fresh = files.filter((f) => !known.has(fileFingerprint(f)));
     if (files.length && !fresh.length && !text.trim()) { toast.info("Esses arquivos já foram enviados."); return; }
+    setBusy(true);
     const placeholders = fresh.map((f) => ({ id: fileFingerprint(f), name: f.name, text: "", status: "lendo" as const, sent: false }));
     setMaterials((m) => [...m, ...placeholders]);
     const read = await Promise.all(fresh.map(readFile));
@@ -119,7 +118,7 @@ export default function CriarOrcamentoIA() {
     const userMsg: Msg = { role: "user", content: pasted.length ? "(texto colado)" : text.trim() || "Faça o orçamento", files: fresh.map((f) => f.name) };
     setMessages((h) => [...h, userMsg]);
     setInput("");
-    if (!mats.some((m) => m.status === "ok") && !text.trim()) return;
+    if (!mats.some((m) => m.status === "ok" && !m.sent) && !text.trim()) { setBusy(false); return; }
     await run(userMsg, mats);
   };
 
@@ -135,7 +134,8 @@ export default function CriarOrcamentoIA() {
     return [...m.values()];
   }, [ordered]);
   const unsent = materials.some((m) => m.status === "ok" && !m.sent);
-  const canCreate = !!draft && draft.items.length > 0 && draft.questions.length === 0 && !busy && !unsent;
+  const unread = materials.some((m) => m.status === "falhou" || m.status === "lendo");
+  const canCreate = !!draft && draft.items.length > 0 && draft.questions.length === 0 && !busy && !unsent && !unread;
 
   const buildServices = (): PendingService[] => ordered.map((it) => {
         const mapped = mapBlockToService({ id: it.id, type: it.type as any, confidence: 0.7, label: it.label, raw_excerpt: "", missing_fields: [], unexpected: false, data: it.data as any });
@@ -247,18 +247,17 @@ export default function CriarOrcamentoIA() {
       {materials.length > 0 && (
         <div className="flex flex-wrap gap-2 border-t px-4 py-2">
           {materials.map((m) => (
-            <Badge key={m.id} variant={m.status === "ok" ? "secondary" : "outline"} className="gap-1">
+            <Badge key={m.id} variant={m.status === "ok" ? "secondary" : "outline"} className="max-w-full gap-1 whitespace-normal break-all" title={m.error}>
               <FileText className="h-3 w-3" /> {m.name}
               {m.status === "lendo" && " · lendo"}
               {m.status === "falhou" && " · não lido"}
-              {m.status === "nao_suportado" && " · imagem ainda não lida"}
-              <button aria-label={`Remover ${m.name}`} onClick={() => setMaterials((a) => a.filter((x) => x.id !== m.id))}><X className="h-3 w-3" /></button>
+              <Button type="button" variant="ghost" size="icon" className="h-6 w-6 shrink-0" disabled={busy} aria-label={`Remover ${m.name}`} onClick={() => setMaterials((a) => a.filter((x) => x.id !== m.id))}><X className="h-3 w-3" /></Button>
             </Badge>
           ))}
         </div>
       )}
       <form className="flex items-end gap-2 border-t p-3" onSubmit={(e) => { e.preventDefault(); void send(input); }}>
-        <input ref={fileRef} type="file" multiple accept=".pdf,.txt,image/*" className="hidden" aria-label="Anexar cotações"
+        <input ref={fileRef} type="file" multiple accept=".pdf,.txt,.jpg,.jpeg,.png,.webp" className="hidden" aria-label="Anexar cotações"
           onChange={(e) => { const fs = Array.from(e.target.files || []); e.target.value = ""; if (fs.length) void send(input, fs); }} />
         <Button type="button" variant="outline" size="icon" onClick={() => fileRef.current?.click()} aria-label="Anexar arquivos" disabled={busy}><Paperclip className="h-4 w-4" /></Button>
         <Textarea value={input} onChange={(e) => setInput(e.target.value)} rows={2} placeholder="Cole uma cotação ou escreva uma correção…" className="min-h-[44px] flex-1 resize-none"
@@ -352,7 +351,7 @@ export default function CriarOrcamentoIA() {
           <Button className="w-full" disabled={!canCreate || creating} onClick={() => setClientOpen(true)}>
             {creating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Criar orçamento
           </Button>
-          {!canCreate && !busy && <p className="text-xs text-muted-foreground">{unsent ? "Há arquivos novos: aguarde nova análise." : draft.questions.length ? "Responda as perguntas acima para liberar." : ""}</p>}
+          {!canCreate && !busy && <p className="text-xs text-muted-foreground">{unread ? "Há arquivos não lidos. Remova-os ou envie uma versão legível antes de criar." : unsent ? "Há arquivos novos: aguarde nova análise." : draft.questions.length ? "Responda as perguntas acima para liberar." : ""}</p>}
         </>
       )}
     </div>
