@@ -98,7 +98,7 @@ const DATA = googleData as Record<string, GoogleSnapshot>;
 
 /** Foto oficial do próprio hotel, com origem, crédito e autorização comercial registrados. */
 export interface UniversalOfficialPhoto { url: string; alt: string; credit: string; sourceUrl: string; authorization: string; approvedAt: string }
-interface OfficialManifest { reviewedAt: string; target: { min: number; max: number }; photos: UniversalOfficialPhoto[]; pending?: string }
+interface OfficialManifest { reviewedAt: string; target: { min: number; max: number }; photos: UniversalOfficialPhoto[]; pending?: string; candidates?: unknown[]; candidatesVerifiedAt?: string; missingCategories?: string[] }
 export const UNIVERSAL_OFFICIAL_PHOTOS = officialPhotos as unknown as Record<string, OfficialManifest>;
 
 /** Hotéis já migrados para o padrão oficial: sem fotos nem avaliações do Google, só o link do perfil no Maps. */

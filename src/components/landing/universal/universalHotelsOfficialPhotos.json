@@ -6,6 +6,97 @@
       "max": 12
     },
     "photos": [],
-    "pending": "Nenhuma foto com autorização comercial documentada para os sites das agências. Aguardando a curadoria de candidatas e a autorização do Loews Hotels / Universal para cada imagem."
+    "pending": "12 candidatas oficiais do Loews registradas (verificadas em 30/11/2026), mas sem autorização de uso comercial nos domínios das agências (uso_comercial_confirmado=false). Nenhuma é exibida até a autorização ser documentada por imagem. Categorias sem foto: diferencial aquático, lazer.",
+    "candidates": [
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a06a69cb.jpg",
+        "alt": "Fachadas de inspiração caribenha ao entardecer — Loews Sapphire Falls Resort",
+        "category": "fachada",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b27e2550.jpg",
+        "alt": "Lobby com vigas aparentes e lustres — Loews Sapphire Falls Resort",
+        "category": "lobby",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/58a37221252eb.jpg",
+        "alt": "Quarto King com decoração em tons de azul — Loews Sapphire Falls Resort",
+        "category": "quarto_principal",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b26bee72.jpg",
+        "alt": "Quarto com duas camas e decoração em tons de azul — Loews Sapphire Falls Resort",
+        "category": "quarto_duplo_ou_suite",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6a73795f4c1ff.jpg",
+        "alt": "Banheiro da Sapphire Suite — Loews Sapphire Falls Resort",
+        "category": "banheiro",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b27bf2be.jpg",
+        "alt": "Vista elevada da piscina e das alas do resort — Loews Sapphire Falls Resort",
+        "category": "piscina",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b2f1f8ef.jpg",
+        "alt": "Cascata entre as rochas da lagoa — Loews Sapphire Falls Resort",
+        "category": "area_externa",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b2eec2f3.jpg",
+        "alt": "Pratos da gastronomia do resort — Loews Sapphire Falls Resort",
+        "category": "gastronomia",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a111f851.jpg",
+        "alt": "Coquetel tropical servido no resort — Loews Sapphire Falls Resort",
+        "category": "bar_lounge",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/6a720003bd992.jpg",
+        "alt": "Equipamento de exercício na suíte presidencial — Loews Sapphire Falls Resort",
+        "category": "acomodacao_complementar",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/rooms-showcase"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/57b21b291f343.jpg",
+        "alt": "Lagoa em frente ao resort com embarcação — Loews Sapphire Falls Resort",
+        "category": "transporte_ou_diferencial",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      },
+      {
+        "url": "https://cdn.loewshotels.com/loewshotels.com-2466770763/cms/imagepool/578f6a0743b0e.jpg",
+        "alt": "Arcos da fachada iluminados em frente ao espelho d’água — Loews Sapphire Falls Resort",
+        "category": "noturna_ou_aerea",
+        "credit": "Loews Hotels & Co",
+        "sourceUrl": "https://www.loewshotels.com/sapphire-falls-resort/photos-videos"
+      }
+    ],
+    "candidatesVerifiedAt": "2026-11-30",
+    "missingCategories": [
+      "diferencial_aquatico",
+      "lazer"
+    ]
   }
 }
