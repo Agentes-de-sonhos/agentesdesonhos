@@ -18,3 +18,5 @@ A pedido de Fernando, a prévia do Luna usa a galeria compartilhada dos navios d
 ## Publicação para O Mundo em Cores
 
 Fernando confirmou em 03/12/2026 autorização para publicar a galeria oficial e a arte de ELTON nesta agência. O mesmo vídeo oficial usa o player incorporado sob clique. A rota reutiliza as solicitações existentes de cruzeiros com o CRM e as notificações da agência resolvidos no servidor. A autorização não foi estendida a outras agências.
+
+- Prévia de link (WhatsApp/redes) em omundoemcores.com.br/cruzeiros/ncl/norwegian-luna: usa a mesma foto Commons (Centurion222, CC BY-SA 4.0), sem edição, por escolha de Fernando em 03/12/2026; o crédito aparece no texto alternativo, não na imagem.
