@@ -410,3 +410,17 @@
 .csp.csp.csp.csp-luna-editorial [data-testid="product-routes"] .route-selectors select { width: min(100%, 36rem); }
 .csp.csp.csp.csp-luna-editorial .luna-route-guide { margin: 24px 0 10px; }
 .csp.csp.csp.csp-luna-editorial .luna-route-guide + .route-tabs { margin-top: 0; }
+
+/* Branded illustration belongs only to the O Mundo em Cores Luna quote. */
+.csp.csp.csp .quote .luna-quote-mascot {
+  display: block;
+  width: min(100%, 252px);
+  height: auto;
+  margin-top: 18px;
+}
+@media (max-width: 800px) {
+  .csp.csp.csp .quote .luna-quote-mascot {
+    width: min(100%, 154px);
+    margin: 12px auto 0;
+  }
+}

@@ -457,6 +457,17 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             <h2>{ship.quote.titleA}<br /><em>{ship.quote.titleB}</em></h2>
             <p>{ship.quote.textA}{lunaEditorial ? " " : <br />}{ship.quote.textB}</p>
             <div className="quote-ship">{ship.shipName}<br /><small>{ship.lineName}</small></div>
+            {agencyLuna && (
+              <img
+                className="luna-quote-mascot"
+                src="/images/norwegian-luna/mascote-o-mundo-em-cores.webp"
+                alt="Mascote de O Mundo em Cores com um folheto de cruzeiro"
+                width={640}
+                height={585}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
           </div>
           {state === "success" ? (
             <div role="status" className="csp-success">
