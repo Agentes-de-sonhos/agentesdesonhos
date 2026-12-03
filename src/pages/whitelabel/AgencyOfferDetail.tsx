@@ -1,6 +1,7 @@
+import "./agencyOfferRequestDialog.css";
 import { useOfferDetailScroll } from "@/components/offers/useOfferScroll";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
@@ -22,7 +23,7 @@ import { SEO } from "@/components/seo/SEO";
 import { AgencyRequestCenter } from "@/components/whitelabel/AgencyRequestCenter";
 import { serviceIcon, serviceLabel } from "@/pages/whitelabel/AgencyOffersPage";
 import { currentImmSample, IMM_SAMPLE_SLUG } from "@/lib/immOfferPreview";
-import { CheckCircle2, Info, Loader2 } from "lucide-react";
+import { CheckCircle2, Info, Loader2, X } from "lucide-react";
 import {
   EMPTY_OFFER_REQUEST,
   OFFER_CONSENT_VERSION,
@@ -193,7 +194,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
   );
 }
 
-function OfferRequestDialog({
+export function OfferRequestDialog({
   open,
   onOpenChange,
   info,
@@ -211,6 +212,50 @@ function OfferRequestDialog({
   const [honeypot, setHoneypot] = useState("");
   const openedAt = useRef(Date.now());
   const sending = useRef(false);
+  const [dialogNode, setDialogNode] = useState<HTMLDivElement | null>(null);
+  const scrollBody = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!open || !dialogNode) return;
+    const vv = window.visualViewport;
+    const mobile = window.matchMedia("(max-width: 639px), (pointer: coarse)");
+    let frame = 0;
+
+    const fitVisibleViewport = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        if (!mobile.matches || (vv && Math.abs(vv.scale - 1) > 0.02)) return;
+        dialogNode.style.setProperty("--offer-viewport-top", `${Math.max(0, vv?.offsetTop ?? 0)}px`);
+        dialogNode.style.setProperty("--offer-viewport-height", `${vv?.height ?? window.innerHeight}px`);
+        const body = scrollBody.current;
+        const active = document.activeElement;
+        if (!body || !(active instanceof HTMLElement) || !body.contains(active) ||
+            !active.matches("input, textarea, select, [role='combobox']")) return;
+        const field = (active.closest("[data-offer-field]") || active).getBoundingClientRect();
+        const bounds = body.getBoundingClientRect();
+        const top = bounds.top + 8;
+        const bottom = bounds.bottom - 12;
+        if (field.top < top || field.height > bottom - top) body.scrollTop += field.top - top;
+        else if (field.bottom > bottom) body.scrollTop += field.bottom - bottom;
+      });
+    };
+
+    fitVisibleViewport();
+    dialogNode.addEventListener("focusin", fitVisibleViewport);
+    vv?.addEventListener("resize", fitVisibleViewport);
+    vv?.addEventListener("scroll", fitVisibleViewport);
+    window.addEventListener("resize", fitVisibleViewport);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      dialogNode.removeEventListener("focusin", fitVisibleViewport);
+      vv?.removeEventListener("resize", fitVisibleViewport);
+      vv?.removeEventListener("scroll", fitVisibleViewport);
+      window.removeEventListener("resize", fitVisibleViewport);
+    };
+  }, [open, dialogNode]);
+
   const illustrative = offer.slug === IMM_SAMPLE_SLUG && currentImmSample(info.hostname) !== null;
   const idem = useMemo(() => crypto.randomUUID(), [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -277,74 +322,106 @@ function OfferRequestDialog({
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent
+        ref={setDialogNode}
+        hideClose
+        className="offer-request-dialog max-h-[92vh] overflow-hidden sm:max-w-lg"
+        onOpenAutoFocus={(event) => {
+          opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          const mobile = window.matchMedia("(max-width: 639px), (pointer: coarse)").matches;
+          const target = (event.target as HTMLElement | null)?.querySelector<HTMLElement>(
+            mobile ? "[data-offer-dialog-heading]" : "#of-name",
+          );
+          if (!target) return;
+          event.preventDefault();
+          target.focus({ preventScroll: true });
+        }}
+        onCloseAutoFocus={(event) => {
+          if (!opener.current?.isConnected) return;
+          event.preventDefault();
+          opener.current.focus({ preventScroll: true });
+        }}
+      >
+        <DialogClose aria-label="Fechar solicitação" className="offer-request-close absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-md text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <X className="h-5 w-5" />
+        </DialogClose>
         {state === "done" ? (
-          <div className="space-y-4 py-6 text-center">
+          <div className="offer-request-body space-y-4 py-6 text-center">
             <CheckCircle2 className="mx-auto h-10 w-10 text-primary" />
-            <h2 className="text-lg font-semibold">Solicitação enviada!</h2>
-            <p className="text-sm text-muted-foreground">
+            <DialogTitle>Solicitação enviada!</DialogTitle>
+            <DialogDescription>
               Recebemos seu interesse em “{offer.title}”. Nossa equipe vai conferir disponibilidade e valores e retornará pelo WhatsApp informado.
-            </p>
+            </DialogDescription>
             <WhatsappGroupInvite hostname={info.hostname} />
             <Button onClick={() => close(false)}>Fechar</Button>
           </div>
         ) : (
           <>
-            <DialogHeader>
-              <DialogTitle>Solicitar esta oferta</DialogTitle>
+            <DialogHeader className="offer-request-header">
+              <DialogTitle tabIndex={-1} data-offer-dialog-heading className="outline-none">Solicitar esta oferta</DialogTitle>
               <DialogDescription>{offer.title}{illustrative ? " · Demonstração: nenhum pedido será enviado." : ""}</DialogDescription>
             </DialogHeader>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="sm:col-span-2 space-y-1">
-                <Label htmlFor="of-name">Nome completo</Label>
-                <Input id="of-name" autoComplete="name" value={form.lead_name} onChange={(e) => set("lead_name", e.target.value)} />
-                {err("lead_name")}
+            <div className="offer-request-body" ref={scrollBody} onKeyDown={(event) => {
+              if (event.key !== "Enter" || event.nativeEvent.isComposing || !(event.target instanceof HTMLInputElement) ||
+                  event.target.getAttribute("enterkeyhint") !== "next") return;
+              const inputs = [...event.currentTarget.querySelectorAll<HTMLElement>("[data-offer-field] input, [data-offer-field] textarea")];
+              const next = inputs[inputs.indexOf(event.target) + 1];
+              if (!next) return;
+              event.preventDefault();
+              next.focus({ preventScroll: true });
+            }}>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div data-offer-field className="sm:col-span-2 space-y-1">
+                  <Label htmlFor="of-name">Nome completo</Label>
+                  <Input id="of-name" autoComplete="name" enterKeyHint="next" value={form.lead_name} onChange={(e) => set("lead_name", e.target.value)} />
+                  {err("lead_name")}
+                </div>
+                <div data-offer-field className="space-y-1">
+                  <Label htmlFor="of-phone">WhatsApp com DDD</Label>
+                  <Input id="of-phone" type="tel" inputMode="tel" autoComplete="tel" enterKeyHint="next" value={form.lead_phone} onChange={(e) => set("lead_phone", e.target.value)} />
+                  {err("lead_phone")}
+                </div>
+                <div data-offer-field className="space-y-1">
+                  <Label htmlFor="of-email">E-mail (opcional)</Label>
+                  <Input id="of-email" type="email" autoComplete="email" enterKeyHint="next" value={form.lead_email} onChange={(e) => set("lead_email", e.target.value)} />
+                  {err("lead_email")}
+                </div>
+                <div data-offer-field className="space-y-1">
+                  <Label htmlFor="of-adults">Adultos</Label>
+                  <Input id="of-adults" type="number" inputMode="numeric" min={1} max={30} value={form.adults} onChange={(e) => set("adults", e.target.value)} />
+                  {err("adults")}
+                </div>
+                <div data-offer-field className="space-y-1">
+                  <Label htmlFor="of-kids">Crianças</Label>
+                  <Input id="of-kids" type="number" inputMode="numeric" min={0} max={20} value={form.children} onChange={(e) => set("children", e.target.value)} />
+                  {err("children")}
+                </div>
+                <div data-offer-field className="sm:col-span-2 space-y-1">
+                  <Label htmlFor="of-city">Cidade de saída</Label>
+                  <Input id="of-city" value={form.departure_city} onChange={(e) => set("departure_city", e.target.value)} />
+                  {err("departure_city")}
+                </div>
+                <div data-offer-field className="sm:col-span-2 space-y-1">
+                  <Label htmlFor="of-notes">Observações ou preferências (opcional)</Label>
+                  <Textarea id="of-notes" rows={3} maxLength={2000} value={form.notes} onChange={(e) => set("notes", e.target.value)} />
+                </div>
+                <input tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+                <label className="sm:col-span-2 flex items-start gap-2 text-sm">
+                  <Checkbox checked={form.consent} onCheckedChange={(v) => set("consent", v === true)} className="mt-0.5" />
+                  <span>
+                    Autorizo o uso dos meus dados para contato sobre esta solicitação e li a{" "}
+                    <a href="/politicasdeprivacidade" target="_blank" rel="noopener noreferrer" className="underline">Política de Privacidade</a>.
+                  </span>
+                </label>
+                <div className="sm:col-span-2">{err("consent")}</div>
+                <div className="sm:col-span-2 flex gap-2 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
+                  <Info className="h-4 w-4 shrink-0" /> {OFFER_PRICE_NOTICE}
+                </div>
+                {serverError && <p className="sm:col-span-2 text-sm text-destructive">{serverError}</p>}
+                <Button className="sm:col-span-2" size="lg" onClick={submit} disabled={illustrative || state === "sending"}>
+                  {state === "sending" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Enviar solicitação
+                </Button>
               </div>
-              <div className="space-y-1">
-                <Label htmlFor="of-phone">WhatsApp com DDD</Label>
-                <Input id="of-phone" type="tel" inputMode="tel" autoComplete="tel" value={form.lead_phone} onChange={(e) => set("lead_phone", e.target.value)} />
-                {err("lead_phone")}
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="of-email">E-mail (opcional)</Label>
-                <Input id="of-email" type="email" autoComplete="email" value={form.lead_email} onChange={(e) => set("lead_email", e.target.value)} />
-                {err("lead_email")}
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="of-adults">Adultos</Label>
-                <Input id="of-adults" type="number" min={1} max={30} value={form.adults} onChange={(e) => set("adults", e.target.value)} />
-                {err("adults")}
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="of-kids">Crianças</Label>
-                <Input id="of-kids" type="number" min={0} max={20} value={form.children} onChange={(e) => set("children", e.target.value)} />
-                {err("children")}
-              </div>
-              <div className="sm:col-span-2 space-y-1">
-                <Label htmlFor="of-city">Cidade de saída</Label>
-                <Input id="of-city" value={form.departure_city} onChange={(e) => set("departure_city", e.target.value)} />
-                {err("departure_city")}
-              </div>
-              <div className="sm:col-span-2 space-y-1">
-                <Label htmlFor="of-notes">Observações ou preferências (opcional)</Label>
-                <Textarea id="of-notes" rows={3} maxLength={2000} value={form.notes} onChange={(e) => set("notes", e.target.value)} />
-              </div>
-              <input tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
-              <label className="sm:col-span-2 flex items-start gap-2 text-sm">
-                <Checkbox checked={form.consent} onCheckedChange={(v) => set("consent", v === true)} className="mt-0.5" />
-                <span>
-                  Autorizo o uso dos meus dados para contato sobre esta solicitação e li a{" "}
-                  <a href="/politicasdeprivacidade" target="_blank" rel="noopener noreferrer" className="underline">Política de Privacidade</a>.
-                </span>
-              </label>
-              <div className="sm:col-span-2">{err("consent")}</div>
-              <div className="sm:col-span-2 flex gap-2 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
-                <Info className="h-4 w-4 shrink-0" /> {OFFER_PRICE_NOTICE}
-              </div>
-              {serverError && <p className="sm:col-span-2 text-sm text-destructive">{serverError}</p>}
-              <Button className="sm:col-span-2" size="lg" onClick={submit} disabled={illustrative || state === "sending"}>
-                {state === "sending" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Enviar solicitação
-              </Button>
             </div>
           </>
         )}
