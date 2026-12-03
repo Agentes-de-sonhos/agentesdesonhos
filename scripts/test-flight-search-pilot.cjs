@@ -35,13 +35,17 @@ test("convert fare including fees to cents and reject stale or future FX", () =>
   assert.equal(value("fxFresh({date:'2027-01-08',rate:5.6065},"+now+")"), true);
 });
 
-test("every destination photo has a local WebP and linked Creative Commons attribution", () => {
+test("every destination photo has a local WebP and linked attribution", () => {
   const photos = value("PHOTOS");
-  assert.equal(Object.keys(photos).length, 37);
+  assert.equal(Object.keys(photos).length, 35);
+  assert.equal(photos.REC.licenseUrl, "https://creativecommons.org/licenses/by-sa/3.0/de/deed.de");
+  assert.match(load("index.html"), /Foto de Recife: Arne Müseler/);
+  assert.equal(photos.SCL.author, "José Porras");
   for (const [code, photo] of Object.entries(photos)) {
     assert.ok(fs.existsSync(path.join(assets, "photos", code.toLowerCase()+".webp")));
     assert.ok(photo.author && photo.title && photo.alt);
     assert.match(photo.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File[:%]/);
-    assert.match(photo.licenseUrl, /^https:\/\/creativecommons\.org\//);
+    if (code === "POA") assert.match(photo.licenseUrl, /#Licensing$/);
+    else assert.match(photo.licenseUrl, /^https:\/\/creativecommons\.org\//);
   }
 });

@@ -2,10 +2,10 @@
 const credits = {
   "poa": {
     "title": "Imagens de drone da Câmara Municipal de Porto Alegre, Orla do Guaíba, Usina do Gasômetro 09.jpg",
-    "author": "Fernando Antunes/CMPA",
+    "author": "Fernando Antunes / CMPA",
     "source": "https://commons.wikimedia.org/wiki/File:Imagens_de_drone_da_C%C3%A2mara_Municipal_de_Porto_Alegre%2C_Orla_do_Gua%C3%ADba%2C_Usina_do_Gas%C3%B4metro_09.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license": "Uso livre com atribuição à CMPA",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Imagens_de_drone_da_C%C3%A2mara_Municipal_de_Porto_Alegre%2C_Orla_do_Gua%C3%ADba%2C_Usina_do_Gas%C3%B4metro_09.jpg#Licensing"
   },
   "mcz": {
     "title": "Foto de Maceió.jpg",
@@ -25,8 +25,8 @@ const credits = {
     "title": "Orla de Atalaia - Aracaju.jpg",
     "author": "Codevasf",
     "source": "https://commons.wikimedia.org/wiki/File:Orla_de_Atalaia_-_Aracaju.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   },
   "igu": {
     "title": "Cataratas do Iguaçu - Foz do Iguaçu, BR.jpg",
@@ -39,8 +39,8 @@ const credits = {
     "title": "Rochas - Praia do espelho, Porto Seguro, Bahia, Brasil.jpg",
     "author": "Renan Barbosa da Rocha",
     "source": "https://commons.wikimedia.org/wiki/File:Rochas_-_Praia_do_espelho%2C_Porto_Seguro%2C_Bahia%2C_Brasil.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "nat": {
     "title": "Panorama Praia de Ponta Negra e Morro do Careca.jpg",
@@ -51,10 +51,10 @@ const credits = {
   },
   "rec": {
     "title": "Recife - Boa Viagem.jpg",
-    "author": "© Arne Müseler / www.arne-mueseler.com",
+    "author": "Arne Müseler / arne-mueseler.com",
     "source": "https://commons.wikimedia.org/wiki/File:Recife_-_Boa_Viagem.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license": "CC BY-SA 3.0 DE",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.de"
   },
   "for": {
     "title": "Orla de Fortaleza.jpg",
@@ -65,17 +65,17 @@ const credits = {
   },
   "scl": {
     "title": "AndesSantiago.jpg",
-    "author": "Elemaki",
+    "author": "José Porras",
     "source": "https://commons.wikimedia.org/wiki/File:AndesSantiago.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   },
   "bcn": {
     "title": "Aerial view of La Sagrada Familia, Barcelona, Spain (51227006134).jpg",
     "author": "dronepicr",
     "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_La_Sagrada_Familia%2C_Barcelona%2C_Spain_%2851227006134%29.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   },
   "cun": {
     "title": "Cancún aerial 2024.jpg",
@@ -95,8 +95,8 @@ const credits = {
     "title": "Obelisco desde ariba.jpg",
     "author": "Deensel",
     "source": "https://commons.wikimedia.org/wiki/File:Obelisco_desde_ariba.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   },
   "nvt": {
     "title": "Balneário Navegantes - panoramio (1).jpg",
@@ -111,20 +111,6 @@ const credits = {
     "source": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o-Pessoa-Tamba%C3%BA-Bessa.jpg",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  "jjd": {
-    "title": "Parque National de Jericoacoara Carla Fusco 02.jpg",
-    "author": "Carla Fusco",
-    "source": "https://commons.wikimedia.org/wiki/File:Parque_National_de_Jericoacoara_Carla_Fusco_02.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "clv": {
-    "title": "Vista Panorâmica Calda Novas.jpg",
-    "author": "Monalisa Duarte dos Reis",
-    "source": "https://commons.wikimedia.org/wiki/File:Vista_Panor%C3%A2mica_Calda_Novas.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "ush": {
     "title": "Ushuaia aerial panorama.jpg",
@@ -253,11 +239,19 @@ const credits = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 } as Record<string, { title: string; author: string; source: string; license: string; licenseUrl: string }>;
-
 export function ImmFlightPhotoCredits({ images }: { images: string[] }) {
   const keys = [...new Set(images.map(image => image.split("/").at(-1)?.replace(/\.webp$/, "") ?? ""))].filter(key => credits[key]);
   if (!keys.length) return null;
-  return <details className="mt-4 text-xs text-slate-600">
+  return <div className="mt-4 text-xs text-slate-600">
+    {keys.includes("rec") && <p className="leading-relaxed">
+      Foto de Recife: Arne Müseler / arne-mueseler.com / <a data-imm-photo-credit href={credits.rec.licenseUrl} target="_blank" rel="noreferrer" className="underline">{credits.rec.license}</a>
+      {" · imagem redimensionada e enquadrada"}
+    </p>}
+    {keys.includes("poa") && <p className="leading-relaxed">
+      Foto de Porto Alegre: <a data-imm-photo-credit href={credits.poa.source} target="_blank" rel="noreferrer" className="underline">{credits.poa.author}</a>
+      {" · imagem redimensionada e enquadrada"}
+    </p>}
+    <details className="mt-2">
     <summary className="w-fit cursor-pointer underline">Créditos das fotos</summary>
     <ul className="mt-2 space-y-2">{keys.map(key => {
       const p = credits[key];
@@ -267,5 +261,6 @@ export function ImmFlightPhotoCredits({ images }: { images: string[] }) {
         {" · enquadramento e tamanho adaptados"}
       </li>;
     })}</ul>
-  </details>;
+    </details>
+  </div>;
 }

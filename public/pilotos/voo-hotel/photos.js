@@ -1,9 +1,10 @@
+"use strict";
 const PHOTOS = {
   "POA": {
-    "author": "Fernando Antunes/CMPA",
-    "license": "CC BY-SA 4.0",
+    "author": "Fernando Antunes / CMPA",
+    "license": "Uso livre com atribuição à CMPA",
     "source": "https://commons.wikimedia.org/wiki/File:Imagens_de_drone_da_C%C3%A2mara_Municipal_de_Porto_Alegre%2C_Orla_do_Gua%C3%ADba%2C_Usina_do_Gas%C3%B4metro_09.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Imagens_de_drone_da_C%C3%A2mara_Municipal_de_Porto_Alegre%2C_Orla_do_Gua%C3%ADba%2C_Usina_do_Gas%C3%B4metro_09.jpg#Licensing",
     "title": "Imagens de drone da Câmara Municipal de Porto Alegre, Orla do Guaíba, Usina do Gasômetro 09.jpg",
     "alt": "Vista aérea de Porto Alegre junto ao Guaíba"
   },
@@ -25,9 +26,9 @@ const PHOTOS = {
   },
   "AJU": {
     "author": "Codevasf",
-    "license": "CC BY-SA 4.0",
+    "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Orla_de_Atalaia_-_Aracaju.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "title": "Orla de Atalaia - Aracaju.jpg",
     "alt": "Orla de Atalaia, em Aracaju"
   },
@@ -41,9 +42,9 @@ const PHOTOS = {
   },
   "BPS": {
     "author": "Renan Barbosa da Rocha",
-    "license": "CC BY-SA 4.0",
+    "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Rochas_-_Praia_do_espelho%2C_Porto_Seguro%2C_Bahia%2C_Brasil.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "title": "Rochas - Praia do espelho, Porto Seguro, Bahia, Brasil.jpg",
     "alt": "Rochas e mar da Praia do Espelho, em Porto Seguro"
   },
@@ -56,12 +57,13 @@ const PHOTOS = {
     "alt": "Praia de Ponta Negra e Morro do Careca, em Natal"
   },
   "REC": {
-    "author": "© Arne Müseler / www.arne-mueseler.com",
-    "license": "CC BY-SA 4.0",
+    "author": "Arne Müseler / arne-mueseler.com",
+    "license": "CC BY-SA 3.0 DE",
     "source": "https://commons.wikimedia.org/wiki/File:Recife_-_Boa_Viagem.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.de",
     "title": "Recife - Boa Viagem.jpg",
-    "alt": "Orla de Boa Viagem, no Recife"
+    "alt": "Orla de Boa Viagem, no Recife",
+    "authorUrl": "https://www.arne-mueseler.com/"
   },
   "FOR": {
     "author": "Saulorno1 (Saulo Roberto)",
@@ -72,18 +74,18 @@ const PHOTOS = {
     "alt": "Vista da orla de Fortaleza"
   },
   "SCL": {
-    "author": "Elemaki",
-    "license": "CC BY-SA 4.0",
+    "author": "José Porras",
+    "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:AndesSantiago.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "title": "AndesSantiago.jpg",
     "alt": "Vale de Santiago e montanhas dos Andes"
   },
   "BCN": {
     "author": "dronepicr",
-    "license": "CC BY-SA 4.0",
+    "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_La_Sagrada_Familia%2C_Barcelona%2C_Spain_%2851227006134%29.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "title": "Aerial view of La Sagrada Familia, Barcelona, Spain (51227006134).jpg",
     "alt": "Vista aérea de Barcelona"
   },
@@ -105,19 +107,20 @@ const PHOTOS = {
   },
   "AEP": {
     "author": "Deensel",
-    "license": "CC BY-SA 4.0",
+    "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Obelisco_desde_ariba.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
     "title": "Obelisco desde ariba.jpg",
     "alt": "Vista aérea do Obelisco de Buenos Aires"
   },
   "HERO": {
-    "author": "© Arne Müseler / www.arne-mueseler.com",
-    "license": "CC BY-SA 4.0",
+    "author": "Arne Müseler / arne-mueseler.com",
+    "license": "CC BY-SA 3.0 DE",
     "source": "https://commons.wikimedia.org/wiki/File:Recife_-_Boa_Viagem.jpg",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.de",
     "title": "Recife - Boa Viagem.jpg",
-    "alt": "Orla de Boa Viagem, no Recife"
+    "alt": "Orla de Boa Viagem, no Recife",
+    "authorUrl": "https://www.arne-mueseler.com/"
   },
   "NVT": {
     "title": "Balneário Navegantes - panoramio (1).jpg",
@@ -134,22 +137,6 @@ const PHOTOS = {
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "alt": "Vista de Tambaú e da orla de João Pessoa"
-  },
-  "JJD": {
-    "title": "Parque National de Jericoacoara Carla Fusco 02.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Parque_National_de_Jericoacoara_Carla_Fusco_02.jpg",
-    "author": "Carla Fusco",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "alt": "Praia e dunas de Jericoacoara"
-  },
-  "CLV": {
-    "title": "Vista Panorâmica Calda Novas.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Vista_Panor%C3%A2mica_Calda_Novas.jpg",
-    "author": "Monalisa Duarte dos Reis",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "alt": "Paisagem de Caldas Novas"
   },
   "USH": {
     "title": "Ushuaia aerial panorama.jpg",

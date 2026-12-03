@@ -102,7 +102,7 @@ export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpo
       : undefined;
     rows.push({id:String(id),market:market === "BRL" ? "nacional" : "internacional",
       airport:o, origin:airports[o], destination:cities[d], out, back,
-      image:"/pilotos/voo-hotel/photos/" + key.toLowerCase() + ".webp",
+      image: key === "JJD" || key === "CLV" ? "" : "/pilotos/voo-hotel/photos/" + key.toLowerCase() + ".webp",
       priceBrl: currency === "BRL" ? total : converted, estimated: converted != null});
   }
   return rows;

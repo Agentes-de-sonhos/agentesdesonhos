@@ -19,7 +19,7 @@ let localCatalog: FlightSpotlightRow[] | null = null;
 function FlightCard({ row, href }: { row: FlightSpotlightRow; href?: string }) {
   const content = <>
     <div className="relative aspect-[16/9] overflow-hidden bg-slate-50">
-      <img src={row.image} alt="" width={400} height={220} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" />
+      {row.image ? <img src={row.image} alt="" width={400} height={220} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" /> : <div aria-hidden className="grid h-full place-items-center bg-primary/10 text-primary"><Plane size={32} /></div>}
     </div>
     <div className="p-4">
       <h3 className="text-lg font-semibold leading-snug text-slate-950">{row.destination}</h3>
