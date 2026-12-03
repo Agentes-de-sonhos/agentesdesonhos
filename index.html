@@ -97,6 +97,50 @@
       })();
     </script>
 
+    <!-- O Mundo em Cores, Norwegian Luna page only: per-page share preview
+         (title, description, image) for WhatsApp and social prerender. -->
+    <script id="mundo-luna-social-preview">
+      (function () {
+        var host = location.hostname.toLowerCase();
+        var q = new URLSearchParams(location.search).get("__agency_host");
+        if (q) host = q.toLowerCase();
+        if (host !== "www.omundoemcores.com.br" && host !== "omundoemcores.com.br") return;
+        var path = location.pathname.replace(/\/+$/, "");
+        if (path !== "/cruzeiros/ncl/norwegian-luna") return;
+        var title = "Norwegian Luna | O Mundo em Cores";
+        var description = "Conheça o Norwegian Luna, o novo navio da NCL, com roteiros pelo Caribe e Bermudas. Peça sua cotação com a O Mundo em Cores.";
+        var url = "https://www.omundoemcores.com.br/cruzeiros/ncl/norwegian-luna";
+        var image = "https://www.omundoemcores.com.br/og/share-mundo.jpg";
+        function setMeta(attribute, key, value) {
+          var meta = document.head.querySelector('meta[' + attribute + '="' + key + '"]');
+          if (!meta) {
+            meta = document.createElement("meta");
+            meta.setAttribute(attribute, key);
+            document.head.appendChild(meta);
+          }
+          meta.setAttribute("content", value);
+          meta.setAttribute("data-rh", "true");
+        }
+        document.title = title;
+        window.__pageShareTitle = title;
+        setMeta("name", "description", description);
+        setMeta("property", "og:title", title);
+        setMeta("property", "og:description", description);
+        setMeta("property", "og:image", image);
+        setMeta("property", "og:image:type", "image/jpeg");
+        setMeta("property", "og:image:width", "1200");
+        setMeta("property", "og:image:height", "630");
+        setMeta("property", "og:image:alt", "O Mundo em Cores");
+        setMeta("property", "og:url", url);
+        setMeta("property", "og:site_name", "O Mundo em Cores");
+        setMeta("property", "og:locale", "pt_BR");
+        setMeta("name", "twitter:card", "summary_large_image");
+        setMeta("name", "twitter:title", title);
+        setMeta("name", "twitter:description", description);
+        setMeta("name", "twitter:image", image);
+      })();
+    </script>
+
     <!-- Agency domains: swap title + favicon before the application loads, so the
          platform brand never flashes on white-label sites. -->
     <script>
@@ -125,7 +169,7 @@
           if (!b) return;
           // The fallback title must already exist: assigning document.title
           // before its markup was parsed created a second <title> element.
-          document.title = b.t;
+          if (!window.__pageShareTitle) document.title = b.t;
           var links = document.querySelectorAll(b.i === '/arena-travel-group/favicon.png' ? 'link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"]' : 'link[rel~="icon"]');
           for (var k = 0; k < links.length; k++) links[k].parentNode.removeChild(links[k]);
           var l = document.createElement("link");
