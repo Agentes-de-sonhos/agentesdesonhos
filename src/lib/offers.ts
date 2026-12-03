@@ -301,6 +301,32 @@ export function formatOfferPeriod(start?: string | null, end?: string | null): s
 }
 
 /** Public label for offers with a fixed departure. Keep the return date when it is known. */
+/**
+ * An editor can publish multiple departures as a standalone schedule line.
+ * Keep the real first departure in travel_start for filters and use this line
+ * for presentation only, without treating a gap between dates as a range.
+ */
+export function publicOfferSchedule(description?: string | null): { label: string | null; body: string | null } {
+  if (!description) return { label: null, body: description ?? null };
+  const lines = description.split(/\r?\n/);
+  const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  for (const [index, line] of lines.entries()) {
+    const match = line.trim().match(/^Saídas disponíveis:\s*((?:\d{1,2},\s*)*\d{1,2} e \d{1,2}) de ([a-zç]+) de (20\d{2})\.$/i);
+    if (!match) continue;
+    const month = months.indexOf(match[2].toLowerCase());
+    if (month < 0) continue;
+    const days = (match[1].match(/\d+/g) ?? []).map(Number);
+    const max = new Date(Number(match[3]), month + 1, 0).getDate();
+    if (days.some((day, i) => day < 1 || day > max || (i > 0 && day <= days[i - 1]))) continue;
+    const prefix = days.slice(0, -1).join(", ");
+    return {
+      label: `Saídas: ${prefix} e ${days[days.length - 1]} de ${months[month]} de ${match[3]}`,
+      body: lines.filter((_, i) => i !== index).join("\n").trim() || null,
+    };
+  }
+  return { label: null, body: description };
+}
+
 export function formatOfferDeparture(start?: string | null, end?: string | null): string | null {
   const departure = parseLocalDate(start);
   if (!departure) return null;

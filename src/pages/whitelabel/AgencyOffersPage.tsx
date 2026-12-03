@@ -22,6 +22,7 @@ import {
   offerInChannel,
   formatOfferPeriod,
   formatOfferDeparture,
+  publicOfferSchedule,
   isProvenPromotion,
   monthLabel,
   offerFilterOptions,
@@ -131,7 +132,8 @@ export function usePublicOffers(hostname: string, enabled = true) {
 
 export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false, largeServiceIcons = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean }) {
   const cardScroll = useOfferCardScroll(href);
-  const period = (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
+  const period = publicOfferSchedule(offer.description).label ??
+    (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
   const coverUrl = offer.cover_url || photos[0]?.url;
   const coverPhoto = photos.find(photo => photo.url === coverUrl);

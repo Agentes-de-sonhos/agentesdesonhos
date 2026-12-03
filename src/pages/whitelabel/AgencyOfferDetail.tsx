@@ -30,6 +30,7 @@ import {
   OFFER_PRICE_NOTICE,
   formatOfferPeriod,
   formatOfferDeparture,
+  publicOfferSchedule,
   isProvenPromotion,
   similarQuotePrefill,
   validateOfferRequest,
@@ -92,7 +93,8 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
 
   const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname);
   const closed = offer.status === "expired" || offer.status === "ended";
-  const period = (useImmStyle ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
+  const schedule = publicOfferSchedule(offer.description);
+  const period = schedule.label ?? (useImmStyle ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
   const hidePackageBadge = useImmStyle && /^pacotes?$/i.test(offer.category?.trim() ?? "");
   const categoryBadge = hidePackageBadge ? null : offer.category;
@@ -124,7 +126,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
           <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{offer.destination}</p>
           <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-4xl">{offer.title}</h1>
           {period && <p className="text-muted-foreground">{period}{offer.nights ? ` · ${offer.nights} noites` : ""}</p>}
-          {offer.description && <p className="whitespace-pre-line leading-relaxed text-foreground/90">{offer.description}</p>}
+          {schedule.body && <p className="whitespace-pre-line leading-relaxed text-foreground/90">{schedule.body}</p>}
           {!!offer.included_services?.length && (
             <div>
               <h2 className="mb-3 text-lg font-semibold text-foreground">O que está incluído</h2>
