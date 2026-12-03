@@ -130,7 +130,7 @@ export function usePublicOffers(hostname: string, enabled = true) {
   });
 }
 
-export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false, largeServiceIcons = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean }) {
+export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false, largeServiceIcons = false, hidePackageBadge = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean; hidePackageBadge?: boolean }) {
   const cardScroll = useOfferCardScroll(href);
   const period = publicOfferSchedule(offer.description).label ??
     (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
@@ -148,7 +148,7 @@ export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredi
         {coverUrl && (
           <img src={coverUrl} alt={coverPhoto?.alt || offer.title || ""} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         )}
-        {offer.category && <Badge className="absolute left-3 top-3">{offer.category}</Badge>}
+        {offer.category && !(hidePackageBadge && /^pacotes?$/i.test(offer.category.trim())) && <Badge className="absolute left-3 top-3">{offer.category}</Badge>}
         {isProvenPromotion(offer) && <Badge variant="secondary" className="absolute right-3 top-3">Promoção</Badge>}
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-4">
