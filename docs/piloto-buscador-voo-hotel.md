@@ -12,3 +12,9 @@
 - Primeira fase interna: `/gestao/site/piloto-voo-hotel` somente em `immturismo.com.br` e `www.immturismo.com.br`, depois da verificação do usuário pelo painel e para a conta titular da agência. Sem menu público; nenhuma rota oficial de visitantes é ativada.
 - Identidade da IMM e São Paulo como origem inicial quando disponível; a configuração de origem só afeta a aba de teste. O iframe é apenas uma simulação e não recebe do painel dados da conta, sessão ou catálogo. O seletor local é para JSON de teste, em memória.
 - Liberação comercial, em uma etapa separada: validar disponibilidade, preço e regras atuais com a RCA; criar catálogo privado e saída pública minimizada, com acesso e escopo explícito da IMM; vincular ao fluxo de solicitações da agência e testar sem notificações reais antes de ativar o menu. Não alterar o coletor de cotações da home.
+
+### Vitrine na home (prévia IMM)
+- Rota técnica do Lovable: `/ads-briefing-preview/imm-passagens-v1#passagens-aereas`. A vitrine aparece imediatamente antes de Parques e Ingressos. Nenhum host oficial usa os dados demonstrativos.
+- Janela móvel no fuso de São Paulo: a partir de hoje, até o fim do segundo mês seguinte. Até seis saídas por categoria, duas por mês quando possível e repescagem dos demais dias se faltar.
+- Seletor de categoria e carrossel de toque/setas, com busca por destino e mês que abre a lista já filtrada nesta prévia. Datas e preços de exemplo; nenhuma chamada à RCA ou ao CRM.
+- Antes da ativação real, substituir os exemplos por projeção comercial autorizada, filtrada por agência/origens, recalcular valores internacionais com o câmbio escolhido e apontar para o buscador oficial em vez da página de simulação.

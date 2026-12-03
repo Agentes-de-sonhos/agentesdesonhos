@@ -9,6 +9,8 @@ import { BARDELLI_IMM_PREVIEW_HOST, BARDELLI_IMM_PREVIEW_JOB_ID, buildBardelliIm
 import { REQUINTE_PREVIEW_JOB_ID, REQUINTE_PREVIEW_INFO, REQUINTE_PREVIEW_PROFILE } from "@/lib/requinteBriefingPreview";
 import { buildGoldStandardProfile } from "@/lib/goldStandardSiteTemplate";
 import { EDITORIAL_ROSE } from "@/lib/agencyReferenceProfiles";
+import { IMM_FLIGHT_HOME_PREVIEW_HOST, IMM_FLIGHT_HOME_PREVIEW_ID } from "@/lib/immFlightSpotlight";
+import immFlightPreviewLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
 import bardelliLogo from "@/assets/whitelabel/logo-bardelli-viagens.png.asset.json";
 import bardelliNewsletterPhoto from "@/assets/whitelabel/hero-praia.jpg";
 import dricaNewsletterLondon from "@/assets/presentation/drica/london-newsletter.jpg";
@@ -2760,6 +2762,21 @@ export const IMM_OFFICIAL_PROFILE: AgencySiteProfile = {
   // Retain IMM's own slide copy and media; the shared Mundo review profile is only the visual baseline.
   hero: immBaseline.hero,
   demo: false, presentation: false, seo: immBaseline.seo,
+};
+
+ADS_PREVIEW_FIXTURES[IMM_FLIGHT_HOME_PREVIEW_ID] = {
+  jobId: IMM_FLIGHT_HOME_PREVIEW_ID,
+  info: {
+    ...ADS_PREVIEW_INFO, user_id: "00000000-0000-0000-0000-00000000ad60",
+    hostname: IMM_FLIGHT_HOME_PREVIEW_HOST, agency_slug: "", public_slug: null, is_primary: false,
+    agency_name: "IM&M Viagens e Turismo", owner_name: "", logo_url: immFlightPreviewLogo.url,
+    primary_color: "#e27818", secondary_color: "#e27818", secondary_auto: false,
+    city: "São Paulo", state: "SP", phone: null, cover_image_url: null, whatsapp_group_url: null,
+  },
+  profile: IMM_OFFICIAL_PROFILE,
+  documentTitle: "IMM Turismo · Prévia de passagens aéreas",
+  notice: "IMM Turismo · revisão de layout com dados ilustrativos · nenhum pedido é enviado",
+  realAgency: true, strictBackendBlock: true,
 };
 
 ADS_PREVIEW_FIXTURES[REQUINTE_PREVIEW_JOB_ID] = {

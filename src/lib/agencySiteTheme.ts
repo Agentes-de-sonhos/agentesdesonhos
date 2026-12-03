@@ -56,6 +56,7 @@ const THEME_BY_HOSTNAME: Record<string, AgencySiteThemeKey> = {
   "briefing-21-v1.preview.local": "siteBaseEditorial",
   "immturismo.com.br": "siteBaseEditorial",
   "www.immturismo.com.br": "siteBaseEditorial",
+  "imm-passagens-v1.preview.local": "siteBaseEditorial",
   "bagagemnamao.com.br": "siteBaseEditorial",
   "www.bagagemnamao.com.br": "siteBaseEditorial",
   "kaributurismo.com.br": "siteBaseEditorial",

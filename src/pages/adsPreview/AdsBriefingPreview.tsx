@@ -1,3 +1,5 @@
+import { IMM_FLIGHT_HOME_PREVIEW_ID, isImmFlightHomePreview } from "@/lib/immFlightSpotlight";
+import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
 import { Suspense, lazy, useEffect, useState } from "react";
 import { Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { agencySiteHref } from "@/lib/agencyContextLink";
@@ -39,7 +41,9 @@ export default function AdsBriefingPreview() {
   const navigate = useNavigate();
   const base = `/ads-briefing-preview/${jobId}`;
   const fixture = resolveAdsPreviewFixture(jobId);
-  const allowed = fixture?.profile.presentation
+  const immFlight = jobId === IMM_FLIGHT_HOME_PREVIEW_ID &&
+    isImmFlightHomePreview(window.location.hostname, fixture?.info.hostname || "", true);
+  const allowed = jobId === IMM_FLIGHT_HOME_PREVIEW_ID ? immFlight : fixture?.profile.presentation
     ? isCompletePresentationHost(window.location.hostname)
     : isTechnicalPreviewHost(window.location.hostname);
   const [notice, setNotice] = useState(false);
@@ -90,6 +94,8 @@ export default function AdsBriefingPreview() {
         && (whatsappChannel === "group" || whatsappChannel === "contact")
         && href === whatsappChannels?.[whatsappChannel]) return;
       if (link && href.startsWith("#")) return;
+      if (immFlight && link?.hasAttribute("data-imm-photo-credit") &&
+        /^https:\/\/(commons\.wikimedia\.org\/wiki\/File[:%]|creativecommons\.org\/)/.test(href)) return;
       // Local controls (filters, calculators, dialogs and carousels) are reviewable.
       // Submit events, external navigation and backend calls stay blocked below.
       const safe = btn && btn.getAttribute("type") !== "submit";
@@ -132,7 +138,7 @@ export default function AdsBriefingPreview() {
       window.fetch = origFetch;
       window.open = origOpen;
     };
-  }, [allowed, fixture, base, navigate]);
+  }, [allowed, fixture, base, immFlight, navigate]);
 
   const pages = fixture?.pages ?? {};
   const resortSlug = /^resorts-brasil\/([a-z0-9-]+)$/.exec(subPath)?.[1];
@@ -140,6 +146,7 @@ export default function AdsBriefingPreview() {
   const known =
     subPath === "" ||
     /^(circuitos\/[a-z0-9-]+|cruzeiros\/temporada-brasileira-2026-2027|cruzeiros\/[a-z0-9-]+\/[a-z0-9-]+|disney|universal|(?:disney|universal)\/hoteis\/[a-z0-9-]+)$/.test(subPath) ||
+    (immFlight && subPath === "passagens-aereas") ||
     subPath === "cruzeiros/encontre-seu-cruzeiro" ||
     subPath === "club-med-neve" || !!snowSlug ||
     (subPath === "xcaret" && pages.xcaret) ||
@@ -156,6 +163,7 @@ export default function AdsBriefingPreview() {
       return <XcaretLandingPage info={info} slots={pages.xcaret.slots} textRewrites={pages.xcaret.textRewrites} noindex />;
     }
     let body: JSX.Element = <AgencySiteHome info={info} noindex />;
+    if (immFlight && subPath === "passagens-aereas") body = <ImmFlightSpotlight full key={window.location.search} />;
     if (/^(circuitos|cruzeiros|disney|universal)(\/|$)/.test(subPath)) {
       body = <Routes>
         <Route path="circuitos/:slug" element={<CircuitTourPage info={info} />} />

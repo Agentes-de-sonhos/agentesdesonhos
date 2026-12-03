@@ -1310,6 +1310,7 @@ const PROFILE_BY_HOSTNAME: Record<string, AgencySiteProfileKey> = {
   "www.bagagemnamao.com.br": "bagagemNaMaoOfficial",
   "immturismo.com.br": "immOfficial",
   "www.immturismo.com.br": "immOfficial",
+  "imm-passagens-v1.preview.local": "immOfficial",
   /** Host sintético do rascunho briefing-20 — nada é vinculado ao cadastro real. */
   "briefing-20-v1.preview.local": "curtiViagensBriefing20",
   "curtiviagens.com.br": "curtiViagensOfficial",

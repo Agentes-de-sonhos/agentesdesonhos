@@ -1,3 +1,5 @@
+import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
+import { isImmFlightHomePreview } from "@/lib/immFlightSpotlight";
 import { resortsMapPaletteForProfile } from "@/components/resorts-brasil/InnovatiResortsMapSvg";
 import { InnovatiPartnersCarousel } from "@/components/whitelabel/InnovatiPartnersCarousel";
 import { InnovatiFounderPreview } from "@/components/whitelabel/InnovatiFounder";
@@ -2017,6 +2019,8 @@ export default function AgencySiteHome({
       case "orlando":
         return (
           <Fragment key={key}>
+            {profile.key === "immOfficial" && typeof window !== "undefined" &&
+              isImmFlightHomePreview(window.location.hostname, hostname, noindex) && <ImmFlightSpotlight container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
             {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
