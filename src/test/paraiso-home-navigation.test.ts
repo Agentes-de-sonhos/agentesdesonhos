@@ -5,9 +5,13 @@ import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 describe("Paraíso homepage and main menu", () => {
   it.each(["paraisoviagens.com", "www.paraisoviagens.com"])("keeps the requested menu on %s", (host) => {
     const profile = resolveSiteProfile(host);
-    expect(profile.headerNav?.map(x => x.label)).toEqual(["Início", "Destaques", "Experiências", "Sobre", "Grupo WhatsApp", "Área do Cliente"]);
+    expect(profile.headerNav?.map(x => x.label)).toEqual(["Início", "Destaques", "Especialidades", "Sobre", "Grupo WhatsApp", "Área do Cliente"]);
     expect(profile.headerNav?.[1]?.to).toBe("/#destinos");
-    expect(profile.headerNav?.[2]?.children?.map(x => x.to)).toEqual(["/#novidades", "/#explora-monaco"]);
+    expect(profile.headerNav?.[2]?.children?.map(({ label, to }) => [label, to])).toEqual([
+      ["Destaques", "/#destinos"],
+      ["EXPLORA I · Grande Prêmio de Mônaco 2027", "/#explora-monaco"],
+      ["Brasil Sofisticado", "https://brasil.paraisoviagens.com/"],
+    ]);
     expect(profile.headerNav?.[3]?.children?.map(x => x.label)).toEqual(["Nossa trajetória", "Credenciais", "Perguntas frequentes"]);
     expect(profile.hideHeaderBlog).toBe(true);
   });

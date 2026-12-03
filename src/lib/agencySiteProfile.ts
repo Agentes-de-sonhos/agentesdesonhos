@@ -436,6 +436,15 @@ const LUXURY_CURATED: AgencySiteProfile = {
   hideHeaderBlog: true,
   headerNav: PARAISO_NAV.flatMap((item) => {
     if (item.to === "/") return [item, { label: "Destaques", to: "/#destinos" }];
+    if (item.label === "Experiências") return [{
+      ...item,
+      label: "Especialidades",
+      children: [
+        { label: "Destaques", to: "/#destinos" },
+        ...(item.children ?? []).filter((child) => child.to === "/#explora-monaco"),
+        { label: "Brasil Sofisticado", to: "https://brasil.paraisoviagens.com/" },
+      ],
+    }];
     if (item.to !== "/#sobre") return [item];
     return [{ ...item, children: item.children?.map((child) =>
       child.to === "/#faq" ? { ...child, label: "Perguntas frequentes" } : child,
