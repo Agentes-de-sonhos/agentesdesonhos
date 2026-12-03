@@ -204,7 +204,8 @@ const DESTINATION_IMAGES: Record<string, string> = {
   pristurPuntaCana: "/pristur/destino-punta-cana.jpg",
   pristurGramado: "/pristur/destino-gramado.jpg",
   pristurDisneyPartners: disneyMagicKingdomOfficial.url,
-  immViennaNight: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Vienna%2C_Austria_-_Stephansdom_at_night.png/1920px-Vienna%2C_Austria_-_Stephansdom_at_night.png",
+  // Palácio Belvedere, Viena — Alessio Medini / Pexels (https://www.pexels.com/photo/belvedere-palace-5997778/; https://www.pexels.com/license/).
+  immViennaNight: "/imm/viena-belvedere-banner.webp",
   immCruise: "/imm/hero-cruzeiros.jpg",
   immLesteEuropeu: "/imm/viena-foto-original.webp",
   immDisneyCastle: disneyMagicKingdomOfficial.url,
