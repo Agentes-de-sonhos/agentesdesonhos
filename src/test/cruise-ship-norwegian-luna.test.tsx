@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
@@ -12,13 +12,54 @@ import { NORWEGIAN_LUNA as luna } from "@/lib/cruiseShips/norwegianLuna";
 import { CRUISE_SHIPS, findCruiseShip } from "@/lib/cruiseShips";
 import { SEASON_SHIPS } from "@/lib/cruiseShips/season";
 import { CruiseShipPage } from "@/components/cruise-ship/CruiseShipPage";
+import CruiseShipRoutePage from "@/pages/whitelabel/CruiseShipRoutePage";
+import { withLunaSpecialty, LUNA_AGENCY_PATH } from "@/lib/cruiseShips/lunaAgencyRelease";
+import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import CruiseShipLovablePreview from "@/pages/whitelabel/CruiseShipLovablePreview";
 
 describe("Norwegian Luna", () => {
+  beforeEach(() => submit.mockClear());
   it("is reachable by direct route but never listed or in the Brazilian season", () => {
     expect(findCruiseShip("ncl", "norwegian-luna")).toBe(luna);
     expect(CRUISE_SHIPS).not.toContain(luna);
     expect(SEASON_SHIPS).not.toContain(luna);
+  });
+  it("adds a nested Navio Luna item only on O Mundo em Cores", () => {
+    const nav = [{ label: "Especialidades", to: "/#campanhas", children: [{ label: "Disney", to: "/disney" }] }];
+    for (const host of ["www.omundoemcores.com.br", "omundoemcores.com.br"]) {
+      const links = withLunaSpecialty(nav, host);
+      expect(links[0].children[1]).toMatchObject({ label: "Norwegian Cruise Line", children: [{ label: "Navio Luna", to: LUNA_AGENCY_PATH }] });
+      expect(withLunaSpecialty(links, host)).toEqual(links);
+    }
+    expect(withLunaSpecialty(nav, "www.curtiviagens.com.br")).toBe(nav);
+    expect(withLunaSpecialty(nav, "briefing-14-v1.preview.local")).toBe(nav);
+  });
+  const publicRoute = (hostname: string) => render(
+    <MemoryRouter initialEntries={[LUNA_AGENCY_PATH]}><Routes><Route path="/cruzeiros/:line/:ship"
+      element={<CruiseShipRoutePage info={{ hostname, agency_name: "O Mundo em Cores" } as AgencyDomainInfo} />} /></Routes></MemoryRouter>
+  );
+  it("blocks direct Luna access on other agencies", () => {
+    publicRoute("www.curtiviagens.com.br");
+    expect(screen.getByRole("heading", { name: "Página indisponível" })).toBeInTheDocument();
+    expect(screen.queryByRole("form", { name: "Solicitar orçamento" })).toBeNull();
+  });
+  it("sends a structured quote using only the authorized agency hostname", () => {
+    submit.mockClear();
+    publicRoute("www.omundoemcores.com.br");
+    const form = screen.getByRole("form", { name: "Solicitar orçamento" });
+    fireEvent.change(within(form).getByLabelText("Nome completo"), { target: { value: "Pessoa Teste" } });
+    fireEvent.change(within(form).getByLabelText("WhatsApp com DDD"), { target: { value: "11999999999" } });
+    fireEvent.change(within(form).getByLabelText("Roteiro de interesse"), { target: { value: "product:LUNA7MIARTBBPICMACZMMIA" } });
+    fireEvent.click(within(form).getByRole("checkbox", { name: /Concordo/ }));
+    expect(within(form).getByRole("button", { name: "Solicite o seu orçamento" })).toBeEnabled();
+    fireEvent.submit(form);
+    expect(submit).toHaveBeenCalledWith(expect.objectContaining({ service_key: "cruzeiros", service_label: "Cruzeiro — Norwegian Luna",
+      details: expect.objectContaining({ navio: "Norwegian Luna", roteiro: expect.stringContaining("LUNA7MIARTBBPICMACZMMIA") }) }));
+    expect(screen.getByRole("button", { name: /Ver todas as 16 fotos/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Entretenimento" }));
+    expect(screen.getByRole("img", { name: "ELTON: A Celebration of Elton John" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Abrir vídeo oficial do Norwegian Luna" }));
+    expect(screen.getByTitle("Vídeo oficial NCL: First Look at Norwegian Luna")).toHaveAttribute("src", expect.stringContaining("youtube-nocookie.com/embed/8twugKELuEY"));
   });
   it("has no photos, video, dated sailings or prices", () => {
     expect(luna.photos).toHaveLength(0);

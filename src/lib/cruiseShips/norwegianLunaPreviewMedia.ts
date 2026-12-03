@@ -1,8 +1,8 @@
 import type { CruiseShipContent } from "./types";
 
-// These images are used only by the technical review route, per Fernando's approval.
+// Technical review and O Mundo em Cores only. Fernando confirmed publication authorization on 2026-12-03.
 // Source: NCL newsroom (luna-*), official NCL Luna ship and staterooms pages (cabine-*).
-// A review asset does not imply a commercial license for the agency catalog.
+// This confirmation is scoped to this release, not other sites.
 const MEDIA = [
   ["luna-03", "Vista lateral do Norwegian Luna em mar aberto", "Navio", "https://content.presspage.com/uploads/2627/0d9bddb6-629e-4c1f-968e-0dd1296bbdd7/800_ncl_luna_seatrial_56.jpeg"],
   ["luna-02", "Norwegian Luna no porto de Miami", "Navio", "https://content.presspage.com/uploads/2627/707ee5b7-6515-4c31-b1a3-f09a51b7c02e/800_ncl_luna_aerial_miami_0728.jpg"],

@@ -1,3 +1,4 @@
+import { canShowAgencyLuna, isLunaShip } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -78,8 +79,9 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const [category, setCategory] = useState("Todas");
   const photos = ship.photos;
   const previewHost = hostname.endsWith(".preview.local");
-  const embed = previewHost ? previewVideo : undefined;
-  const routeStyle = previewHost ? previewRouteStyle : undefined;
+  const agencyLuna = canShowAgencyLuna(hostname) && isLunaShip(ship.lineSlug, ship.shipSlug);
+  const embed = previewHost || agencyLuna ? previewVideo : undefined;
+  const routeStyle = previewHost || agencyLuna ? previewRouteStyle : undefined;
   const hasNativeVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
   const hasVideo = Boolean(embed || hasNativeVideo);
 
@@ -336,6 +338,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           <div className="section-head"><div><div className="eyebrow">{ship.about.eyebrow}</div><h2>{ship.about.titleA}<br /><em>{ship.about.titleB}</em></h2></div><p>{ship.about.text}</p></div>
           <div className="stats" style={{ "--stats-count": Math.min(ship.about.stats.length, 6) } as CSSProperties}>{ship.about.stats.map((s) => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}</div>
           <div className="tech-entry"><div><strong>{ship.about.techTitle}</strong><p>{ship.about.techText}</p></div><button className="button" aria-haspopup="dialog" onClick={() => openDialog(techRef.current)}>{ship.about.techButton}</button></div>
+          {agencyLuna && !photos.length && <p className="note"><a href="https://www.ncl.com/cruise-ships/norwegian-luna" target="_blank" rel="noopener noreferrer">Veja as fotos e o vídeo oficiais no site da Norwegian Cruise Line ↗</a></p>}
           <div className="why">{ship.about.why.map((w, i) => <div key={w.title}><span className="number">{String(i + 1).padStart(2, "0")}</span><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>
         </section>
 

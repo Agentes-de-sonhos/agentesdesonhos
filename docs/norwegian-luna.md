@@ -1,6 +1,6 @@
 # Norwegian Luna (NCL) — conteúdo internacional opt-in
 
-- Rota nas agências: `/cruzeiros/ncl/norwegian-luna` (acesso direto; fora de `CRUISE_SHIPS`, da temporada brasileira, menus, sitemaps e homepages).
+- Rota pública `/cruzeiros/ncl/norwegian-luna` exclusiva de O Mundo em Cores, no menu Especialidades → Norwegian Cruise Line → Navio Luna. Fora de `CRUISE_SHIPS`, da temporada brasileira e dos outros sites.
 - Prévia Lovable: `/preview/navios/ncl/norwegian-luna` (somente hosts técnicos; tenant sintético `.preview.local`, sem envio).
 - Dados: `src/lib/cruiseShips/norwegianLuna.ts`. Fontes oficiais consultadas em 02/12/2026.
 - Roteiros: 9 itinerários com ordem de dias conferida na ficha oficial (vacation-builder). 0 saídas datadas: o catálogo não expõe datas sem interação. Sem preços/disponibilidade.
@@ -14,3 +14,7 @@
 ## Galeria para revisão
 
 A pedido de Fernando, a prévia do Luna usa a galeria compartilhada dos navios da temporada brasileira: 16 imagens oficiais, incluindo quatro vistas internas de cabines/suítes e um banheiro, e o vídeo oficial NCL no mesmo visualizador. O álbum filtra por ambiente. Sem a foto provisória do Wikimedia. Os arquivos foram conferidos visualmente; a seleção original foi ajustada para priorizar as cabines e evitar pessoas visíveis no Moon Climber. A seleção e as URLs estão no módulo exclusivo da prévia. Os dados dos sites das agências permanecem intactos, e essa revisão não atesta autorização para futura distribuição comercial.
+
+## Publicação para O Mundo em Cores
+
+Fernando confirmou em 03/12/2026 autorização para publicar a galeria oficial e a arte de ELTON nesta agência. O mesmo vídeo oficial usa o player incorporado sob clique. A rota reutiliza as solicitações existentes de cruzeiros com o CRM e as notificações da agência resolvidos no servidor. A autorização não foi estendida a outras agências.

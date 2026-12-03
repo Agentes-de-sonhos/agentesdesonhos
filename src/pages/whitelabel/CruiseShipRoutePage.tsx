@@ -1,3 +1,5 @@
+import { withLunaPreviewMedia } from "@/lib/cruiseShips/norwegianLunaPreviewMedia";
+import { canShowAgencyLuna, isLunaShip } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { CruiseShipPage } from "@/components/cruise-ship/CruiseShipPage";
@@ -7,7 +9,8 @@ import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 /** /cruzeiros/:line/:ship inside the agency's own site chrome; the tenant comes from the domain. */
 export default function CruiseShipRoutePage({ info }: { info: AgencyDomainInfo }) {
   const { line, ship: shipSlug } = useParams();
-  const ship = findCruiseShip(line, shipSlug);
+  const isLuna = isLunaShip(line, shipSlug);
+  const ship = isLuna && !canShowAgencyLuna(info.hostname) ? null : findCruiseShip(line, shipSlug);
   useEffect(() => {
     if (ship) document.title = `${ship.shipName} · ${info.agency_name ?? "Cruzeiros"}`;
     window.scrollTo(0, 0);
@@ -22,5 +25,5 @@ export default function CruiseShipRoutePage({ info }: { info: AgencyDomainInfo }
       </div>
     );
   }
-  return <CruiseShipPage key={`${ship.lineSlug}/${ship.shipSlug}`} ship={ship} hostname={info.hostname} />;
+  return <CruiseShipPage key={`${ship.lineSlug}/${ship.shipSlug}`} ship={isLuna ? withLunaPreviewMedia(ship) : ship} hostname={info.hostname} previewVideo={isLuna ? { id: "8twugKELuEY", title: "Vídeo oficial NCL: First Look at Norwegian Luna" } : undefined} previewRouteStyle={isLuna ? { waterColor: "#DDEFF9", compactSummaries: true } : undefined} />;
 }
