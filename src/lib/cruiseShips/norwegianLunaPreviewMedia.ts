@@ -26,13 +26,23 @@ const captions = Object.fromEntries(MEDIA.map(([id, label]) => [id, label]));
 const tiles = (["luna-05", "luna-12", "cabine-varanda"] as const).map((photo) => ({
   photo, alt: captions[photo], label: { "luna-05": "Lazer a bordo", "luna-12": "Gastronomia", "cabine-varanda": "Cabines" }[photo],
 }));
-const cabins: Record<string, string> = { Interna: "cabine-interna", Varanda: "cabine-varanda", Suítes: "cabine-suite", "The Haven": "cabine-haven" };
+// Representative cabin images from NCL's Norwegian Luna category detail page.
+const extraCabinAssets = {
+  "cabine-studio": "https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--399b1a10-83fa-4968-907d-8e4200ff836a/NCL-LUNA-Cruise-Stateroom-T1-jpeg.webp?preferwebp=true&quality=100&width=915",
+  "cabine-vista-mar": "https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--15df9cb5-eea1-4906-9c11-d61a285d4a94/NCL-LUNA-Cruise-Stateroom-OB-OX-Camera-1-jpeg.webp?preferwebp=true&quality=100&width=915",
+  "cabine-club-varanda": "https://www.ncl.com/adobe/dynamicmedia/deliver/dm-aid--f14f28e7-7403-490e-ad68-48957a455ea6/NCL-LUNA-Cruise-Stateroom-M4-MA-Camera-1-jpeg.webp?preferwebp=true&quality=100&width=915",
+};
+const cabins: Record<string, string> = {
+  Studio: "cabine-studio", Interna: "cabine-interna", "Vista para o mar": "cabine-vista-mar",
+  Varanda: "cabine-varanda", "Club Balcony Suite": "cabine-club-varanda",
+  Suítes: "cabine-suite", "The Haven": "cabine-haven",
+};
 const experiences: Record<string, string> = { "ar-livre": "luna-08", aventura: "luna-05", gastronomia: "luna-12", "bem-estar": "luna-10" };
 
 export function withLunaPreviewMedia(ship: CruiseShipContent): CruiseShipContent {
   return {
     ...ship,
-    assets: { ...ship.assets, ...Object.fromEntries(MEDIA.map(([id, , , url]) => [id, url])) },
+    assets: { ...ship.assets, ...extraCabinAssets, ...Object.fromEntries(MEDIA.map(([id, , , url]) => [id, url])) },
     hero: {
       ...ship.hero,
       image: "luna-03", alt: captions["luna-03"],

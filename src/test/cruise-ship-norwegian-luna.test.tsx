@@ -56,6 +56,19 @@ describe("Norwegian Luna", () => {
     expect(screen.getByRole("button", { name: "Solicite o seu orçamento" })).toBeDisabled();
     expect(luna.photos).toHaveLength(0);
   });
+  it("fills every cabin card and keeps the requested map and summary changes in the technical preview", () => {
+    const { container } = render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);
+    const cards = container.querySelectorAll(".cabin-visual img");
+    expect(cards).toHaveLength(7);
+    for (const [label, code] of [["Studio", "Stateroom-T1"], ["Vista para o mar", "Stateroom-OB-OX"], ["Club Balcony Suite", "Stateroom-M4-MA"]]) {
+      expect(screen.getByRole("img", { name: `Imagem ilustrativa da categoria ${label}` }).getAttribute("src")).toContain(code);
+    }
+    expect(container.querySelector("#itineraryMap")).toHaveStyle({ backgroundColor: "#DDEFF9" });
+    expect(container.querySelectorAll(".csp-route-summaries article")).toHaveLength(3);
+    expect(container.querySelectorAll(".csp-route-summaries a")).toHaveLength(0);
+    expect(screen.queryByText(/^Resumos de temporada vêm/)).toBeNull();
+    expect(screen.getByRole("link", { name: /Ficha oficial do itinerário/ })).toBeInTheDocument();
+  });
   it("loads the exact official YouTube player only after a click, without autoplay", () => {
     const { container } = render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);
     expect(container.querySelector("iframe")).toBeNull();

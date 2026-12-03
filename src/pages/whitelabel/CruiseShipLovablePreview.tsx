@@ -32,6 +32,7 @@ export default function CruiseShipLovablePreview() {
         key={`${ship.lineSlug}/${ship.shipSlug}`}
         ship={isLuna ? withLunaPreviewMedia(ship) : ship}
         hostname="ncl-luna.preview.local"
+        previewRouteStyle={isLuna ? { waterColor: "#DDEFF9", compactSummaries: true } : undefined}
         previewVideo={isLuna ? { id: "8twugKELuEY", title: "Vídeo oficial NCL: First Look at Norwegian Luna" } : undefined}
       />
     </div>

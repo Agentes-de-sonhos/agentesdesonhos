@@ -34,10 +34,11 @@ function MediaCredit({ ship }: { ship: CruiseShipContent }) {
   return <div className="media-line media-credit"><span>{ship.credit} {ship.shipSlug === "norwegian-luna" && ship.creditUrl ? <a href={ship.creditUrl} target="_blank" rel="noopener noreferrer">Acervo oficial da NCL ↗</a> : "Fonte: site oficial da companhia."}</span></div>;
 }
 
-export function CruiseShipPage({ ship, hostname, previewVideo }: {
+export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle }: {
   ship: CruiseShipContent;
   hostname: string;
   previewVideo?: { id: string; title: string };
+  previewRouteStyle?: { waterColor: string; compactSummaries: boolean };
 }) {
   const A = ship.assets;
   const img = (k: string) => A[k] ?? "";
@@ -76,7 +77,9 @@ export function CruiseShipPage({ ship, hostname, previewVideo }: {
   const [videoError, setVideoError] = useState(false);
   const [category, setCategory] = useState("Todas");
   const photos = ship.photos;
-  const embed = hostname.endsWith(".preview.local") ? previewVideo : undefined;
+  const previewHost = hostname.endsWith(".preview.local");
+  const embed = previewHost ? previewVideo : undefined;
+  const routeStyle = previewHost ? previewRouteStyle : undefined;
   const hasNativeVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
   const hasVideo = Boolean(embed || hasNativeVideo);
 
@@ -368,17 +371,17 @@ export function CruiseShipPage({ ship, hostname, previewVideo }: {
         <section id="csp-roteiros">
           <div className="section-head route-section-head"><div><div className="eyebrow">{ship.routes.eyebrow}</div><h2>{ship.routes.titleA}<em>{ship.routes.titleB}</em></h2></div><p>{ship.routes.text}</p></div>
           {products.length > 0 ? <div data-testid="product-routes">
-            <div className="csp-route-summaries">
-              {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p><a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a></article>)}
+            <div className={routeStyle?.compactSummaries ? "csp-route-summaries csp-route-summaries-compact" : "csp-route-summaries"}>
+              {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p>{!routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
             </div>
-            <p className="note">Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência.</p>
+            {!routeStyle?.compactSummaries && <p className="note">Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência.</p>}
             <div className="route-tabs" role="tablist" aria-label="Regiões dos roteiros">
               {productRegions.map((r) => <button key={r} role="tab" aria-selected={productRegion === r} className={productRegion === r ? "active" : undefined} onClick={() => setProductRegion(r)}><span>{r}</span><small>{products.filter(p => p.region === r).length} itinerários oficiais</small></button>)}
             </div>
             <div className="route-selectors"><label>Itinerário<select aria-label="Itinerário" value={productCode} onChange={(e) => setProductCode(e.target.value)}>{regionProducts.map(p => <option key={p.code} value={p.code}>{p.nights} noites · {p.title}</option>)}</select></label></div>
             <div className="route-explorer">
               <div className="map-wrapper">
-                <div id="itineraryMap" ref={mapEl} role="region" aria-label={product ? `Mapa conceitual: ${product.title}` : "Mapa conceitual das escalas"} />
+                <div id="itineraryMap" ref={mapEl} role="region" style={routeStyle ? { backgroundColor: routeStyle.waterColor } : undefined} aria-label={product ? `Mapa conceitual: ${product.title}` : "Mapa conceitual das escalas"} />
                 <p className="note" aria-live="polite">{mapStatus}</p>
                 <div className="map-legend"><span>● Portos</span><span>┄ Ligação esquemática, não é a rota de navegação</span></div>
               </div>
