@@ -93,7 +93,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
   const closed = offer.status === "expired" || offer.status === "ended";
   const period = (useImmStyle ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
-  const hidePackageBadge = useImmStyle && offer.category?.trim().toLowerCase() === "pacote";
+  const hidePackageBadge = useImmStyle && /^pacotes?$/i.test(offer.category?.trim() ?? "");
   const categoryBadge = hidePackageBadge ? null : offer.category;
   const showPromotionBadge = !closed && isProvenPromotion(offer);
 
