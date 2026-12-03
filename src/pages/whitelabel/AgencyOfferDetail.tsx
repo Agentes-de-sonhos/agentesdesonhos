@@ -93,6 +93,9 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
   const closed = offer.status === "expired" || offer.status === "ended";
   const period = (useImmStyle ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
+  const hidePackageBadge = useImmStyle && offer.category?.trim().toLowerCase() === "pacote";
+  const categoryBadge = hidePackageBadge ? null : offer.category;
+  const showPromotionBadge = !closed && isProvenPromotion(offer);
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 md:py-14">
@@ -108,13 +111,15 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
         />
       )}
       <OfferPhotoGallery coverUrl={offer.cover_url} title={offer.title} destination={offer.destination} photos={photos} grayscale={closed} creditOnPhoto={useImmStyle} />
-      <div className="mt-8 grid gap-10 md:grid-cols-[1fr_320px]">
+      <div className={`${hidePackageBadge ? "mt-5 md:mt-8" : "mt-8"} grid gap-10 md:grid-cols-[1fr_320px]`}>
         <div className="space-y-5">
-          <div className="flex flex-wrap gap-2">
-            {offer.category && <Badge variant="secondary">{offer.category}</Badge>}
-            {!closed && isProvenPromotion(offer) && <Badge>Promoção</Badge>}
-            {closed && <Badge variant="outline">{offer.status === "ended" ? "Oferta encerrada" : "Oferta expirada"}</Badge>}
-          </div>
+          {(!hidePackageBadge || showPromotionBadge || closed) && (
+            <div className="flex flex-wrap gap-2">
+              {categoryBadge && <Badge variant="secondary">{categoryBadge}</Badge>}
+              {showPromotionBadge && <Badge>Promoção</Badge>}
+              {closed && <Badge variant="outline">{offer.status === "ended" ? "Oferta encerrada" : "Oferta expirada"}</Badge>}
+            </div>
+          )}
           <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{offer.destination}</p>
           <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-4xl">{offer.title}</h1>
           {period && <p className="text-muted-foreground">{period}{offer.nights ? ` · ${offer.nights} noites` : ""}</p>}
