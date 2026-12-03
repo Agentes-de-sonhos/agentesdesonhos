@@ -30,6 +30,12 @@ describe("IMM home flight preview", () => {
     expect(isImmFlightHomePreview(lovable, "www.immturismo.com.br", false)).toBe(true);
     expect(isImmFlightHomePreview(lovable, "immturismo.com.br", false)).toBe(true);
     expect(isImmFlightHomePreview(lovable, "shoppingviagens.com.br", false)).toBe(false);
+    const query = "?__agency_host=www.immturismo.com.br";
+    expect(isImmFlightHomePreview("runner.lovableproject.com", "www.immturismo.com.br", false, query)).toBe(true);
+    expect(isImmFlightHomePreview("runner.lovableproject-dev.com", "www.immturismo.com.br", false, query)).toBe(true);
+    expect(isImmFlightHomePreview("runner.lovableproject.com", "www.immturismo.com.br", false)).toBe(false);
+    expect(isImmFlightHomePreview("agentedesonhoproject.lovable.app", "www.immturismo.com.br", false, query)).toBe(false);
+    expect(isImmFlightHomePreview("www.immturismo.com.br", "www.immturismo.com.br", false, query, true)).toBe(false);
     expect(isImmFlightHomePreview("immturismo.com.br", "immturismo.com.br", false)).toBe(false);
     expect(isImmFlightHomePreview("agentedesonhoproject.lovable.app", "immturismo.com.br", false)).toBe(false);
     expect(isImmFlightHomePreview(lovable, IMM_FLIGHT_HOME_PREVIEW_HOST, false)).toBe(false);

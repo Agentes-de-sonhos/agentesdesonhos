@@ -209,7 +209,7 @@ const DESTINATION_IMAGES: Record<string, string> = {
   pristurGramado: "/pristur/destino-gramado.jpg",
   pristurDisneyPartners: disneyMagicKingdomOfficial.url,
   // Palácio Belvedere, Viena — Alessio Medini / Pexels (https://www.pexels.com/photo/belvedere-palace-5997778/; https://www.pexels.com/license/).
-  immViennaNight: "/imm/viena-belvedere-banner.webp",
+  immViennaNight: "/imm/viena-belvedere-medini-5997778.webp",
   immCruise: "/imm/hero-cruzeiros.jpg",
   immLesteEuropeu: "/imm/viena-foto-original.webp",
   immDisneyCastle: disneyMagicKingdomOfficial.url,
@@ -804,7 +804,7 @@ export default function AgencySiteHome({
   // Keep the Belvedere roof in frame on wide screens while revealing the gardens below.
   const immViennaHero = profile.key === "immOfficial" && current?.image === DESTINATION_IMAGES.immViennaNight;
   const heroImagePositionClass = immViennaHero
-    ? "object-[50%_58%] md:object-[50%_68%] xl:object-[50%_65%] 2xl:object-[50%_62%] min-[2000px]:object-[50%_57%]"
+    ? "object-[50%_58%] md:object-[50%_62%] xl:object-[50%_59%] 2xl:object-[50%_55%] min-[2000px]:object-[50%_50%]"
     : innovatiCruiseHeadline ? "object-[78%_center] md:object-center" : {
     varenna: "object-[66%_center] md:object-[center_52%]",
     santoriniShip: "object-[64%_center] md:object-[center_58%]",
@@ -2020,7 +2020,9 @@ export default function AgencySiteHome({
         return (
           <Fragment key={key}>
             {profile.key === "immOfficial" && typeof window !== "undefined" &&
-              isImmFlightHomePreview(window.location.hostname, hostname, noindex) && <ImmFlightSpotlight container={container} />}
+              isImmFlightHomePreview(window.location.hostname, hostname, noindex, window.location.search,
+                window.parent !== window && /^https:\/\/lovable\.dev(?:\/|$)/.test(document.referrer)) &&
+              <ImmFlightSpotlight container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
             {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria

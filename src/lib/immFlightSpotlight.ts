@@ -3,14 +3,22 @@ export const IMM_FLIGHT_HOME_PREVIEW_HOST = "imm-passagens-v1.preview.local";
 export const IMM_FLIGHT_HOME_PREVIEW_PATH = "/ads-briefing-preview/" + IMM_FLIGHT_HOME_PREVIEW_ID;
 export const IMM_FLIGHT_RESULTS_PREVIEW_PATH = IMM_FLIGHT_HOME_PREVIEW_PATH + "/passagens-aereas";
 
-export function isImmFlightHomePreview(host: string, agencyHost: string, noindex: boolean) {
-  const editorHosts = new Set([
-    "id-preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app",
-    "preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app",
-  ]);
-  const realImm = ["immturismo.com.br", "www.immturismo.com.br"].includes(agencyHost);
-  if (editorHosts.has(host)) return realImm || (noindex && agencyHost === IMM_FLIGHT_HOME_PREVIEW_HOST);
-  return noindex && agencyHost === IMM_FLIGHT_HOME_PREVIEW_HOST && ["localhost", "127.0.0.1"].includes(host);
+// The editor can use a project preview URL or its embedded development runner.
+const LOVABLE_IMM_PREVIEW_HOST = /^(?:id-)?preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9(?:\.lovable\.app|\.lovableproject(?:-dev)?\.com)$/;
+const LOVABLE_EDITOR_RUNNER = /^(?:[a-z0-9-]+\.)+lovableproject(?:-dev)?\.com$/;
+const IMM_OFFICIAL_HOSTS = ["immturismo.com.br", "www.immturismo.com.br"];
+
+export function isImmFlightHomePreview(
+  host: string, agencyHost: string, noindex: boolean, search = "", editorEmbed = false,
+) {
+  const projectPreview = LOVABLE_IMM_PREVIEW_HOST.test(host);
+  const devRunner = LOVABLE_EDITOR_RUNNER.test(host);
+  const local = ["localhost", "127.0.0.1"].includes(host);
+  if (noindex && agencyHost === IMM_FLIGHT_HOME_PREVIEW_HOST) return projectPreview || devRunner || local;
+  if (!IMM_OFFICIAL_HOSTS.includes(agencyHost)) return false;
+  const target = new URLSearchParams(search).get("__agency_host");
+  const inLovableFrame = editorEmbed && host.endsWith(".lovable.app");
+  return projectPreview || ((devRunner || inLovableFrame || local) && IMM_OFFICIAL_HOSTS.includes(target || ""));
 }
 
 export type FlightMarket = "nacional" | "internacional";
