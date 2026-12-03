@@ -360,7 +360,13 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
 
         <section id="csp-cabines">
           <div className="section-head"><div><div className="eyebrow">{ship.cabins.eyebrow}</div><h2>{ship.cabins.titleA}<em>{ship.cabins.titleB}</em></h2></div><p>{ship.cabins.text}</p></div>
-          <div className="cabin-grid">
+          {lunaEditorial && ship.cabins.items.length > 2 && <p className="csp-luna-swipe-hint">Deslize para ver as outras cabines <span aria-hidden="true">→</span></p>}
+          <div
+            className={`cabin-grid${lunaEditorial ? " csp-luna-cabin-rail" : ""}`}
+            role={lunaEditorial ? "region" : undefined}
+            aria-label={lunaEditorial ? "Cabines do Norwegian Luna" : undefined}
+            tabIndex={lunaEditorial ? 0 : undefined}
+          >
             {ship.cabins.items.map((c) => (
               <article className="cabin" key={c.name}>
                 <div className="cabin-visual">{c.image ? <img loading="lazy" src={img(c.image)} alt={`Imagem ilustrativa da categoria ${c.name}`} /> : <div className="csp-cabin-no-photo"><span>{c.name}</span><small>Consulte a configuração da categoria</small></div>}</div>
@@ -611,18 +617,22 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         <MediaCredit ship={ship} />
       </dialog>
 
-      <dialog ref={galleryRef} id="galleryDialog" aria-label={`Vídeo e fotos do ${ship.shipName}`} onClick={backdropClose}
+      <dialog ref={galleryRef} id="galleryDialog" className={pic === -1 && hasVideo ? "csp-gallery-showing-video" : undefined} aria-label={`Vídeo e fotos do ${ship.shipName}`} onClick={backdropClose}
         onClose={() => { setGalleryOpen(false); videoRef.current?.pause?.(); }}
         onKeyDown={(e) => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); }}>
-        <button className="close" aria-label="Fechar galeria" onClick={() => closeDialog(galleryRef.current)}>×</button>
+        <div className="csp-gallery-toolbar">
+          {embed && pic === -1 && galleryOpen
+            ? <a href={`https://www.youtube.com/watch?v=${embed.id}`} target="_blank" rel="noopener noreferrer">{embed.title}</a>
+            : <span>{pic === -1 && hasVideo ? "Vídeo do navio" : "Galeria de fotos"}</span>}
+          <button className="close" aria-label="Fechar galeria" onClick={() => closeDialog(galleryRef.current)}>×</button>
+        </div>
         {hasNativeVideo && <video id="shipVideo" ref={videoRef} hidden={pic !== -1} preload="none" controls playsInline poster={img(ship.hero.image)} onError={() => setVideoError(true)}>
           <source src={img(ship.hero.video!)} type="video/mp4" />
         </video>}
-        {embed && pic === -1 && galleryOpen && <div className="luna-gallery-video">
+        {embed && pic === -1 && galleryOpen && <div className="csp-gallery-video">
           <iframe src={`https://www.youtube-nocookie.com/embed/${embed.id}?autoplay=0&controls=1&playsinline=1`}
             title={embed.title} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin" />
-          <a href={`https://www.youtube.com/watch?v=${embed.id}`} target="_blank" rel="noopener noreferrer">Assistir no YouTube ↗</a>
         </div>}
         <img id="largePhoto" hidden={pic === -1} src={cur ? img(cur.key) : undefined} alt={cur?.label ?? ""} />
         <p id="videoError" hidden={!videoError}>Não foi possível reproduzir o vídeo. Tente novamente em instantes.</p>

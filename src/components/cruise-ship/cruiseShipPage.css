@@ -250,11 +250,9 @@
 .csp.csp.csp .photo-caption small{display:block;font-size:12px;letter-spacing:.3px;margin-top:10px}
 .csp.csp.csp .lightbox-thumbs .video-thumb{display:grid;place-items:center;background:var(--teal);color:var(--on-primary)}
 .csp.csp.csp .video-thumb svg{width:25px;height:25px;fill:currentColor}
-.csp.csp.csp #galleryDialog #shipVideo{height:65vh;background:#111111;object-fit:contain}
 .csp.csp.csp #videoError{font-size:12px}
 .csp.csp.csp #videoError a{text-decoration:underline}
 @media(max-width:800px){.csp.csp.csp .gallery .play-badge{width:58px;height:58px;top:40%}
-.csp.csp.csp #galleryDialog #shipVideo{height:50vh}
 .csp.csp.csp .gallery .photo-caption{font-size:20px}
 }
 .csp.csp.csp .route-tabs{grid-template-columns:repeat(3,1fr)}
@@ -365,10 +363,46 @@
 @media(min-width:1000px){.csp.csp.csp #csp-sobre .section-head{display:block}.csp.csp.csp #csp-sobre .section-head>p{max-width:none;white-space:nowrap;margin-top:16px}}
 .csp.csp.csp #csp-roteiros{padding-bottom:36px}
 .csp [data-testid="product-routes"] .route-selectors select{min-width:min(100%,440px)}
-/* Official embedded video uses the same lightbox as native ship videos. */
-.csp.csp.csp #galleryDialog .luna-gallery-video{width:min(100%, 110vh);margin-inline:auto;background:#111;color:white;text-align:center}
-.csp.csp.csp #galleryDialog .luna-gallery-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.csp.csp.csp #galleryDialog .luna-gallery-video a{display:inline-block;padding:8px;color:white;text-decoration:underline}
+/* Shared ship gallery: use the viewport for media, with controls outside the frame. */
+.csp.csp.csp #galleryDialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 16px), 900px);
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  padding: clamp(6px, 1.2vw, 14px);
+  overflow-y: auto;
+}
+.csp.csp.csp #galleryDialog.csp-gallery-showing-video {
+  width: min(calc(100% - 16px), clamp(280px, calc((100dvh - 194px) * 16 / 9 + 28px), 1440px));
+}
+.csp.csp.csp #galleryDialog .csp-gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 2px 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.csp.csp.csp #galleryDialog .csp-gallery-toolbar a { min-width: 0; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.csp.csp.csp #galleryDialog .csp-gallery-toolbar .close {
+  position: static;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  line-height: 1;
+}
+.csp.csp.csp #galleryDialog .csp-gallery-video,
+.csp.csp.csp #galleryDialog #shipVideo { width: 100%; aspect-ratio: 16 / 9; background: #111; }
+.csp.csp.csp #galleryDialog #shipVideo { max-height: none; object-fit: contain; }
+.csp.csp.csp #galleryDialog .csp-gallery-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.csp.csp.csp #galleryDialog .dialog-bottom { gap: 8px; padding: 4px 8px; }
+.csp.csp.csp #galleryDialog .dialog-bottom > span { min-width: 0; font-size: 12px; text-align: center; overflow-wrap: anywhere; }
+.csp.csp.csp #galleryDialog .dialog-bottom button { flex: 0 0 42px; min-height: 40px; }
+@media (max-width: 767px) and (orientation: portrait) {
+  .csp.csp.csp #galleryDialog.csp-gallery-showing-video { width: calc(100% - 12px); }
+}
 
 /* Editorial layout for Norwegian Luna on O Mundo em Cores and its preview only. */
 .csp.csp.csp.csp-luna-editorial .section-head > p,
@@ -512,6 +546,43 @@
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 20px;
     scrollbar-width: thin;
+  }
+  .csp.csp.csp .csp-luna-cabin-rail {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .csp.csp.csp .csp-luna-cabin-rail > .cabin {
+    flex: 0 0 calc((100% - 12px) / 2);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .csp.csp.csp .csp-luna-cabin-rail .cabin-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(10px, 3vw, 15px);
+  }
+  .csp.csp.csp .csp-luna-cabin-rail .cabin-copy h3 {
+    font-size: clamp(17px, 4.6vw, 21px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .csp.csp.csp .csp-luna-cabin-rail .cabin-copy p { min-height: 0; }
+  .csp.csp.csp .csp-luna-cabin-rail .cabin-copy button { margin-top: auto; }
+  .csp.csp.csp .csp-luna-cabin-rail .cabin-visual > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .csp.csp.csp .csp-luna-season-rail > article {
     flex: 0 0 80vw;

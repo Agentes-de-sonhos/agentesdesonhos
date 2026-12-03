@@ -44,6 +44,12 @@ describe("Norwegian Luna", () => {
     expect(page).toHaveClass("csp-luna-editorial");
     expect(within(page).queryByRole("navigation", { name: "Seções" })).not.toBeInTheDocument();
     expect(within(page).getByRole("link", { name: /Conhecer os roteiros/ })).toHaveAttribute("href", "#csp-roteiros");
+    const cabins = within(page).getByRole("region", { name: "Cabines do Norwegian Luna" });
+    expect(cabins).toHaveClass("csp-luna-cabin-rail");
+    expect(cabins).toHaveAttribute("tabindex", "0");
+    expect(within(page).getByText(/Deslize para ver as outras cabines/)).toBeInTheDocument();
+    expect(within(cabins).getAllByRole("article")).toHaveLength(luna.cabins.items.length);
+    expect(within(cabins).getAllByRole("button", { name: /Tenho interesse/ })).toHaveLength(luna.cabins.items.length);
     const seasons = within(page).getByRole("region", { name: "Temporadas do Norwegian Luna" });
     expect(seasons).toHaveClass("csp-luna-season-rail");
     expect(seasons).toHaveAttribute("tabindex", "0");
@@ -77,6 +83,8 @@ describe("Norwegian Luna", () => {
     render(<CruiseShipPage ship={luna} hostname="www.curtiviagens.com.br" />);
     expect(screen.queryByRole("img", { name: /Mascote de O Mundo em Cores/ })).not.toBeInTheDocument();
     expect(document.querySelector(".luna-mobile-mascot")).not.toBeInTheDocument();
+    expect(document.querySelector(".csp-luna-cabin-rail")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Deslize para ver as outras cabines/)).not.toBeInTheDocument();
   });
   it("blocks direct Luna access on other agencies", () => {
     publicRoute("www.curtiviagens.com.br");
@@ -172,7 +180,12 @@ describe("Norwegian Luna", () => {
     expect(url.pathname).toBe("/embed/8twugKELuEY");
     expect(url.searchParams.get("autoplay")).toBe("0");
     expect(url.searchParams.get("controls")).toBe("1");
-    expect(screen.getByRole("link", { name: /Assistir no YouTube/ })).toHaveAttribute("href", "https://www.youtube.com/watch?v=8twugKELuEY");
+    const gallery = screen.getByRole("dialog", { name: "Vídeo e fotos do Norwegian Luna" });
+    expect(gallery).toHaveClass("csp-gallery-showing-video");
+    expect(within(gallery).queryByRole("link", { name: /Assistir no YouTube/ })).not.toBeInTheDocument();
+    expect(within(gallery).getByRole("link", { name: player!.title })).toHaveAttribute("href", "https://www.youtube.com/watch?v=8twugKELuEY");
+    expect(within(gallery).getByRole("button", { name: "Fechar galeria" }).closest(".csp-gallery-toolbar")).not.toContainElement(player);
+    expect(within(gallery).getByRole("button", { name: "Assistir ao vídeo" })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "Próxima foto" }));
     expect(container.querySelector("iframe")).toBeNull();
     expect(screen.getByText(/Foto 1 \/ 16/)).toBeInTheDocument();
