@@ -11,9 +11,9 @@ describe("Brasil Sofisticado na home da Paraíso", () => {
     const profile = resolveSiteProfile("www.paraisoviagens.com");
     expect(hotels).toHaveLength(152);
     expect(new Set(hotels.map((hotel) => hotel.slug)).size).toBe(152);
-    expect(profile.sections?.destinations?.order).toBe(2);
+    expect(profile.sections?.destinations).toMatchObject({ order: 2 });
     expect(profile.sections?.resorts).toEqual({ enabled: true, order: 2.5 });
-    expect(profile.sections?.differentials?.order).toBe(5);
+    expect(profile.sections?.differentials).toMatchObject({ order: 5 });
     expect(profile.resortsMap).toBeUndefined();
     expect(resolveSiteProfile("www.immturismo.com.br").sections?.resorts).not.toEqual(profile.sections?.resorts);
   });
