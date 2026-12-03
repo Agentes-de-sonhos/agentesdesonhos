@@ -1,3 +1,4 @@
+import { withLunaSpecialty } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { isMundoSeoHost } from "@/lib/mundoSeo";
 import { Link } from "react-router-dom";
 import iataTidsSeal from "@/assets/paraiso/iata-tids.jpg.asset.json";
@@ -101,7 +102,7 @@ export function withCruiseSeasonLink(nav: AgencySiteNavItem[], show = true): Age
 export function siteNavLinks(hostname?: string | null): AgencySiteNavItem[] {
   const profile = resolveSiteProfile(hostname);
   const showSeason = profile.cruiseSeasonInNav !== false;
-  if (profile.nav?.length) return withCruiseSeasonLink(profile.nav, showSeason);
+  if (profile.nav?.length) return withLunaSpecialty(withCruiseSeasonLink(profile.nav, showSeason), hostname);
   const offersEnabled = sectionOverrideEnabled(profile.sections?.offers);
   return withCruiseSeasonLink(NAV_LINKS.filter((l) => offersEnabled || l.to !== "/ofertas"), showSeason);
 }
@@ -171,7 +172,7 @@ export function AgencyBrandBar({
   const headerLogoUrl = headerBrand.logoUrl ?? logoUrl;
   const blogStatus = usePublicBlogStatus(navOverride || resolveSiteProfile(info.hostname).presentation ? null : info.hostname).data;
   const navProfile = resolveSiteProfile(info.hostname);
-  const headerLinks = navOverride ?? withBlogLink(navProfile.headerNav ?? siteNavLinks(info.hostname), !navProfile.hideHeaderBlog && !!(blogStatus?.enabled && blogStatus?.has_posts));
+  const headerLinks = navOverride ?? withBlogLink((navProfile.headerNav ? withLunaSpecialty(navProfile.headerNav, info.hostname) : siteNavLinks(info.hostname)), !navProfile.hideHeaderBlog && !!(blogStatus?.enabled && blogStatus?.has_posts));
   const isHighlightsLink = (item: AgencySiteNavItem) => /^\/?#destinos$/.test(item.to) && !item.children?.length;
   const navAll = headerLinks.map((item) => isHighlightsLink(item) ? { ...item, label: AGENCY_HIGHLIGHTS_LABEL } : item);
   if (!navOverride && sectionOverrideEnabled(navProfile.sections?.destinations) && !navAll.some(isHighlightsLink)) {
