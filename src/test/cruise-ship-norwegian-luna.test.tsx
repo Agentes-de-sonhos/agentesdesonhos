@@ -69,6 +69,16 @@ describe("Norwegian Luna", () => {
     expect(screen.queryByText(/^Resumos de temporada vêm/)).toBeNull();
     expect(screen.getByRole("link", { name: /Ficha oficial do itinerário/ })).toBeInTheDocument();
   });
+  it("shows the supplied Elton poster only in the Luna preview Entertainment tab", () => {
+    render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);
+    const tab = screen.getByRole("tab", { name: "Entretenimento" });
+    const panel = within(tab.closest("section")!).getByRole("tabpanel");
+    expect(within(panel).queryByRole("img", { name: /Elton/ })).toBeNull();
+    fireEvent.click(tab);
+    expect(tab).toHaveAttribute("aria-selected", "true");
+    expect(within(panel).getByRole("img", { name: "ELTON: A Celebration of Elton John" })).toHaveAttribute("src", "/images/norwegian-luna/elton-show.webp");
+    expect(luna.experiences.tabs.find((item) => item.key === "shows")?.image).toBe("");
+  });
   it("loads the exact official YouTube player only after a click, without autoplay", () => {
     const { container } = render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);
     expect(container.querySelector("iframe")).toBeNull();

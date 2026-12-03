@@ -370,6 +370,7 @@
 
 .csp.csp.csp .experience-media{min-width:0;display:flex;flex-direction:column}
 .csp.csp.csp .experience-media>img{width:100%;object-fit:cover;flex:1;min-height:0}
+.csp.csp.csp .experience-media>img[src="/images/norwegian-luna/elton-show.webp"]{object-fit:contain;background:#08050a}
 .csp.csp.csp .experience-media .media-credit{padding:10px 16px}
 .csp.csp.csp .media-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 

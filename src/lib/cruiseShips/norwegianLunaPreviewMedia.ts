@@ -37,12 +37,12 @@ const cabins: Record<string, string> = {
   Varanda: "cabine-varanda", "Club Balcony Suite": "cabine-club-varanda",
   Suítes: "cabine-suite", "The Haven": "cabine-haven",
 };
-const experiences: Record<string, string> = { "ar-livre": "luna-08", aventura: "luna-05", gastronomia: "luna-12", "bem-estar": "luna-10" };
+const experiences: Record<string, string> = { "ar-livre": "luna-08", aventura: "luna-05", gastronomia: "luna-12", shows: "elton-show", "bem-estar": "luna-10" };
 
 export function withLunaPreviewMedia(ship: CruiseShipContent): CruiseShipContent {
   return {
     ...ship,
-    assets: { ...ship.assets, ...extraCabinAssets, ...Object.fromEntries(MEDIA.map(([id, , , url]) => [id, url])) },
+    assets: { ...ship.assets, "elton-show": "/images/norwegian-luna/elton-show.webp", ...extraCabinAssets, ...Object.fromEntries(MEDIA.map(([id, , , url]) => [id, url])) },
     hero: {
       ...ship.hero,
       image: "luna-03", alt: captions["luna-03"],
