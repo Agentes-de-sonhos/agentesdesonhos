@@ -4,8 +4,13 @@ export const IMM_FLIGHT_HOME_PREVIEW_PATH = "/ads-briefing-preview/" + IMM_FLIGH
 export const IMM_FLIGHT_RESULTS_PREVIEW_PATH = IMM_FLIGHT_HOME_PREVIEW_PATH + "/passagens-aereas";
 
 export function isImmFlightHomePreview(host: string, agencyHost: string, noindex: boolean) {
-  return noindex && agencyHost === IMM_FLIGHT_HOME_PREVIEW_HOST &&
-    ["id-preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app", "localhost", "127.0.0.1"].includes(host);
+  const editorHosts = new Set([
+    "id-preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app",
+    "preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app",
+  ]);
+  const realImm = ["immturismo.com.br", "www.immturismo.com.br"].includes(agencyHost);
+  if (editorHosts.has(host)) return realImm || (noindex && agencyHost === IMM_FLIGHT_HOME_PREVIEW_HOST);
+  return noindex && agencyHost === IMM_FLIGHT_HOME_PREVIEW_HOST && ["localhost", "127.0.0.1"].includes(host);
 }
 
 export type FlightMarket = "nacional" | "internacional";
