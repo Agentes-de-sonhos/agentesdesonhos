@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 
 vi.mock("@/lib/cruiseShips/harmonyAssets", () => ({ HARMONY_ASSETS: { caribbean: "/geo.json" } }));
@@ -73,8 +73,8 @@ describe("Harmony route page", () => {
   it("resolves the registry and renders the approved structure", () => {
     expect(findCruiseShip("royal-caribbean", "harmony-of-the-seas")).toBe(ship);
     renderAt("/cruzeiros/royal-caribbean/harmony-of-the-seas");
-    const nav = screen.getByRole("navigation", { name: "Seções" });
-    ["O navio", "Experiências", "Cabines", "Roteiros", "Solicitar orçamento ↗"].forEach((t) => expect(within(nav).getByText(t)).toBeInTheDocument());
+    expect(screen.queryByRole("navigation", { name: "Seções" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Conhecer os roteiros/ })).toHaveAttribute("href", "#csp-roteiros");
     expect(document.querySelector(".gallery + .media-credit")).toHaveTextContent(ship.credit);
     expect(screen.queryByText("Não é inventário completo nem consulta de disponibilidade em tempo real.")).toBeNull();
     expect(screen.getByText(/Ver todas as 18 fotos/)).toBeInTheDocument();

@@ -57,7 +57,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
     document.head.appendChild(link);
   }, []);
 
-  // Sticky section nav sits right below the agency's own sticky/fixed header.
+  // Leave room for the agency header when opening a section directly.
   useEffect(() => {
     const root = rootRef.current;
     if (!root || typeof window === "undefined") return;
@@ -213,14 +213,6 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
     if (points.length) map.fitBounds(points, { paddingTopLeft: [65, 55], paddingBottomRight: [100, 40], maxZoom: 7 });
   }, [mapPorts, mapReady, ship]);
 
-  /* ---------------- Sticky nav ---------------- */
-  const [active, setActive] = useState("csp-sobre");
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined" || !rootRef.current) return;
-    const obs = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: "-15% 0px -65% 0px" });
-    rootRef.current.querySelectorAll("section[id]").forEach((s) => obs.observe(s));
-    return () => obs.disconnect();
-  }, []);
   const scrollTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     rootRef.current?.querySelector(`#${id}`)?.scrollIntoView?.({ behavior: "smooth", block: "start" });
@@ -315,7 +307,6 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const newRequest = () => { setForm(emptyForm()); setTravelMonth(""); setTravelYear(""); setUndecided(false); setRouteChoice(""); setRouteVariant(null); setRouteDate(""); reset(); };
 
   const cur = pic >= 0 ? photos[pic] : null;
-  const anchors: [string, string][] = [["csp-sobre", "O navio"], ["csp-experiencia", "Experiências"], ["csp-cabines", "Cabines"], ["csp-roteiros", "Roteiros"]];
 
   return (
     <div className={lunaEditorial ? "csp csp-luna-editorial" : "csp"} ref={rootRef} data-testid="cruise-ship-page">
@@ -342,11 +333,6 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           </button>
         </div>
         <MediaCredit ship={ship} /></>}
-
-        <nav className="anchors" aria-label="Seções">
-          {anchors.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? "active" : undefined} onClick={scrollTo(id)}>{label}</a>)}
-          <a href="#csp-orcamento" className="nav-quote" onClick={scrollTo("csp-orcamento")}>Solicitar orçamento ↗</a>
-        </nav>
 
         <section id="csp-sobre">
           <div className="section-head"><div><div className="eyebrow">{ship.about.eyebrow}</div><h2>{ship.about.titleA}<br /><em>{ship.about.titleB}</em></h2></div><p>{ship.about.text}</p></div>
@@ -464,23 +450,25 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           </div>}
         </section>
 
-        <section id="csp-orcamento" className="quote" ref={quoteRef}>
-          <div>
+        <section id="csp-orcamento" className={agencyLuna ? "quote quote-luna-with-mascot" : "quote"} ref={quoteRef}>
+          <div className="quote-copy">
             <div className="eyebrow">{ship.quote.eyebrow}</div>
             <h2>{ship.quote.titleA}<br /><em>{ship.quote.titleB}</em></h2>
             <p>{ship.quote.textA}{lunaEditorial ? " " : <br />}{ship.quote.textB}</p>
-            <div className="quote-ship">{ship.shipName}<br /><small>{ship.lineName}</small></div>
-            {agencyLuna && (
-              <img
-                className="luna-quote-mascot"
-                src="/images/norwegian-luna/mascote-o-mundo-em-cores.webp"
-                alt="Mascote de O Mundo em Cores com um folheto de cruzeiro"
-                width={640}
-                height={585}
-                loading="lazy"
-                decoding="async"
-              />
-            )}
+            <div className={agencyLuna ? "luna-quote-brand" : undefined}>
+              <div className="quote-ship">{ship.shipName}<br /><small>{ship.lineName}</small></div>
+              {agencyLuna && (
+                <img
+                  className="luna-quote-mascot"
+                  src="/images/norwegian-luna/mascote-o-mundo-em-cores.webp"
+                  alt="Mascote de O Mundo em Cores com um folheto de cruzeiro"
+                  width={640}
+                  height={585}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+            </div>
           </div>
           {state === "success" ? (
             <div role="status" className="csp-success">

@@ -33,7 +33,7 @@ describe('Brazilian cruise pages', () => {
     expect(page).toHaveAttribute('class', 'csp');
     const style = page.getAttribute('style') ?? '';
     expect(style).not.toMatch(/--agency-(primary|secondary|surface):/);
-    expect(screen.getByRole('link', { name: 'Roteiros' })).toHaveAttribute('href', '#csp-roteiros');
+    expect(screen.getByRole('link', { name: /Conhecer os roteiros/ })).toHaveAttribute('href', '#csp-roteiros');
     expect(screen.getByLabelText('Duração')).toBeEnabled();
     expect(screen.getByTestId('route-details')).toBeInTheDocument();
   });
@@ -107,6 +107,7 @@ describe('Brazilian cruise pages', () => {
   });
   it.each(ships.map(s => [s.shipName, s] as const))('%s has six numerical highlights and a complete specification dialog', (_name, ship) => {
     render(<CruiseShipPage ship={ship} hostname="review.preview.local" />);
+    expect(screen.queryByRole('navigation', { name: 'Seções' })).not.toBeInTheDocument();
     const values = [...document.querySelectorAll('.stats b')].map(e => e.textContent);
     expect(values).toHaveLength(6);
     expect(values.every(value => /\d/.test(value ?? ''))).toBe(true);

@@ -42,6 +42,8 @@ describe("Norwegian Luna", () => {
     publicRoute("www.omundoemcores.com.br");
     const page = screen.getByTestId("cruise-ship-page");
     expect(page).toHaveClass("csp-luna-editorial");
+    expect(within(page).queryByRole("navigation", { name: "Seções" })).not.toBeInTheDocument();
+    expect(within(page).getByRole("link", { name: /Conhecer os roteiros/ })).toHaveAttribute("href", "#csp-roteiros");
     expect(within(page).getByText("3.565")).toBeInTheDocument();
     expect(within(page).queryByRole("button", { name: "Ver ficha técnica" })).not.toBeInTheDocument();
     expect(within(page).queryByText("Mais tempo ao ar livre", { exact: true })).not.toBeInTheDocument();
@@ -56,7 +58,8 @@ describe("Norwegian Luna", () => {
     const image = screen.getByRole("img", { name: /Mascote de O Mundo em Cores/ });
     expect(image).toHaveAttribute("src", "/images/norwegian-luna/mascote-o-mundo-em-cores.webp");
     expect(image).toHaveAttribute("loading", "lazy");
-    expect(image.closest("section")).toHaveAttribute("id", "csp-orcamento");
+    expect(image.closest("section")).toHaveClass("quote-luna-with-mascot");
+    expect(image.closest(".luna-quote-brand")).toContainElement(image);
     const dock = document.querySelector(".mobile-quote-dock")!;
     expect(dock.querySelector(".luna-mobile-mascot")).toHaveAttribute("src", image.getAttribute("src"));
     expect(dock.querySelector(".luna-mobile-mascot")).toHaveAttribute("alt", "");
