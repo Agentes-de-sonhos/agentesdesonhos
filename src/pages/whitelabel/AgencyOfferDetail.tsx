@@ -1,3 +1,4 @@
+import { useOfferDetailScroll } from "@/components/offers/useOfferScroll";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
 import { useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -76,6 +77,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
       return data as PublicOffer;
     },
   });
+  useOfferDetailScroll(isLoading);
   const [formOpen, setFormOpen] = useState(false);
   const [similarOpen, setSimilarOpen] = useState(false);
 

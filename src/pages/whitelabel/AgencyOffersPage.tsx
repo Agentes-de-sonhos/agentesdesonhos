@@ -1,3 +1,4 @@
+import { useOfferCardScroll } from "@/components/offers/useOfferScroll";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -129,6 +130,7 @@ export function usePublicOffers(hostname: string, enabled = true) {
 }
 
 export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false, largeServiceIcons = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean }) {
+  const cardScroll = useOfferCardScroll(href);
   const period = (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
   const coverUrl = offer.cover_url || photos[0]?.url;
@@ -137,6 +139,7 @@ export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredi
     <article className="relative flex min-w-0 flex-col">
     <Link
       to={href}
+      {...cardScroll}
       className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-border/60 bg-card transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
