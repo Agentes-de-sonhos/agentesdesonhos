@@ -432,7 +432,6 @@ const LUXURY_CURATED: AgencySiteProfile = {
   // A Paraíso não trabalha a temporada nacional de cruzeiros: sem o item
   // automático "Cruzeiros 26/27" no menu (pedido de Fernando, 18/11/2026).
   cruiseSeasonInNav: false,
-  resortsMap: { enabled: true },
   nav: PARAISO_NAV,
   hideHeaderBlog: true,
   headerNav: PARAISO_NAV.flatMap((item) => {
@@ -493,7 +492,7 @@ const LUXURY_CURATED: AgencySiteProfile = {
     // "Coleções de experiências" retirada a pedido da agência.
     modules: { enabled: false, order: 3 },
     highlights: { order: 4 },
-    // Mapa de resorts do Brasil logo após "Destaques" (pedido de Fernando, 03/12/2026).
+    // Vitrine própria "Brasil Sofisticado" logo após "Destaques".
     resorts: { enabled: true, order: 2.5 },
     differentials: { order: 5 },
     about: { order: 6 },

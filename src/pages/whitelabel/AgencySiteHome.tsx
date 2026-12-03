@@ -18,6 +18,8 @@ import { AgencyFaqContact } from "@/components/whitelabel/AgencyFaqContact";
 import { resolveFaqDestination } from "@/lib/agencyFaqContact";
 import { resolveSiteContacts } from "@/lib/agencySiteContacts";
 import { AgencyResortsSection } from "@/components/resorts-brasil/AgencyResortsSection";
+import { ParaisoBrasilMapSection } from "@/components/whitelabel/ParaisoBrasilMapSection";
+import paraisoBrasilHotels from "@/data/paraiso/brasil-sofisticado-vitrine.json";
 import { useAgencyResortCuration } from "@/lib/resortCuration";
 import { AgencySportsEventsSection } from "@/components/whitelabel/AgencySportsEventsSection";
 import { AgencySportsRequestDialog, type SportsEventChoice } from "@/components/whitelabel/AgencySportsRequestDialog";
@@ -1984,6 +1986,15 @@ export default function AgencySiteHome({
       }
 
       case "resorts":
+        if (profile.key === "luxuryCurated") {
+          return (
+            <section key={key} id="brasil-sofisticado" aria-labelledby="brasil-sofisticado-titulo" className="scroll-mt-24 bg-background py-14 md:py-20">
+              <div className={container}>
+                <ParaisoBrasilMapSection hotels={paraisoBrasilHotels} baseUrl="https://brasil.paraisoviagens.com" />
+              </div>
+            </section>
+          );
+        }
         return (
           <section key={key} id="resorts" className="scroll-mt-24 bg-background py-14 md:py-20">
             <div className={container}>
