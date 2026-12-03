@@ -114,17 +114,13 @@
 .csp.csp.csp .dialog-bottom{display:flex;justify-content:space-between;align-items:center;padding:12px}
 .csp.csp.csp .dialog-bottom button{background:none;border:0;font-size:25px}
 .csp.csp.csp video{width:100%;max-height:65vh}
-.csp.csp.csp .mobile-cta{display:none}
+.csp.csp.csp .mobile-quote-dock{display:none}
 @media(max-width:800px){.csp.csp.csp main{padding:0 20px}
 .csp.csp.csp .small{padding:10px;font-size:10px}
 .csp.csp.csp .intro{padding-top:20px}
 .csp.csp.csp h1{font-size:39px}
 .csp.csp.csp .title-row{display:block}
 .csp.csp.csp .title-row .textlink{display:inline-block;margin-top:18px}
-.csp.csp.csp .gallery{height:350px;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}
-.csp.csp.csp .main-photo{grid-row:span 2}
-.csp.csp.csp .gallery>button:nth-child(3),.csp.csp.csp .gallery>button:nth-child(4){display:none}
-.csp.csp.csp .gallery .photo-caption{font-size:23px;left:20px}
 .csp.csp.csp .anchors{gap:23px;overflow:auto;white-space:nowrap;font-size:12px}
 .csp.csp.csp .anchors a:last-child{display:none}
 .csp.csp.csp section{padding:40px 0}
@@ -152,7 +148,8 @@
 .csp.csp.csp .quote-ship{margin-top:20px}
 .csp.csp.csp .form-grid{gap:12px}
 .csp.csp.csp .quote .button{width:100%;font-size:12px}
-.csp.csp.csp .mobile-cta{display:block;position:fixed;bottom:12px;left:20px;right:20px;z-index:6;text-align:center;box-shadow:0 5px 25px #1234}
+.csp.csp.csp .mobile-quote-dock:not([hidden]){display:grid;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:20px;right:20px;z-index:6;pointer-events:none}
+.csp.csp.csp .mobile-cta{text-align:center;box-shadow:0 5px 25px #1234;pointer-events:auto}
 .csp.csp.csp dialog>img{height:50vh}
 }
 .csp.csp.csp .route-map{height:250px;grid-row:span 1;z-index:0}
@@ -418,9 +415,101 @@
   height: auto;
   margin-top: 18px;
 }
+/* Shared ship gallery on phones: wide cover, equal photo previews, clear album action. */
 @media (max-width: 800px) {
-  .csp.csp.csp .quote .luna-quote-mascot {
-    width: min(100%, 154px);
-    margin: 12px auto 0;
+  .csp.csp.csp .gallery {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    border-radius: 0;
+    overflow: visible;
   }
+  .csp.csp.csp .gallery button { min-width: 0; border-radius: 8px; }
+  .csp.csp.csp .gallery img { display: block; }
+  .csp.csp.csp .gallery .main-photo { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
+  .csp.csp.csp .gallery .photo-caption { font-size: clamp(17px, 5vw, 23px); left: 14px; bottom: 14px; }
+  .csp.csp.csp .gallery .play-badge { top: 46%; }
+  .csp.csp.csp .gallery .gallery-tile { aspect-ratio: 4 / 3; }
+  .csp.csp.csp .gallery .gallery-tile:nth-child(n+4) { display: none; }
+  .csp.csp.csp .gallery .gallery-tile > span {
+    inset: auto 0 0;
+    padding: 16px 8px 8px;
+    background: linear-gradient(transparent, #000b);
+    font-size: 11px;
+    text-align: left;
+  }
+  .csp.csp.csp .gallery .last-photo {
+    grid-column: 1 / -1;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    min-height: 44px;
+    padding: 9px 12px;
+  }
+  .csp.csp.csp .gallery .last-photo img { display: none; }
+  .csp.csp.csp .gallery .last-photo span {
+    position: static;
+    background: none;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Mobile Luna navigation is in-flow; the fixed quote shortcut is separate. */
+  .csp.csp.csp.csp-luna-editorial .anchors {
+    position: relative;
+    top: auto;
+    z-index: 7; /* In flow; keep the section links clickable as they pass the floating CTA. */
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-inline: 0;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 8px;
+    overflow: visible;
+    white-space: nowrap;
+  }
+  .csp.csp.csp.csp-luna-editorial .anchors a {
+    padding: 7px 1px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: clamp(10px, 3vw, 13px);
+  }
+  .csp.csp.csp.csp-luna-editorial .anchors .nav-quote { display: none; }
+  .csp.csp.csp.csp-luna-editorial section[id] { scroll-margin-top: calc(var(--csp-sticky-top, 0px) + 16px); }
+  .csp.csp.csp .quote .luna-quote-mascot { display: none; }
+  .csp.csp.csp .mobile-quote-dock .luna-mobile-mascot {
+    width: clamp(65px, 22vw, 94px);
+    height: auto;
+    margin-left: 2px;
+    margin-bottom: -1px;
+    justify-self: start;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  /* More room per data point, without breaking values or labels in two. */
+  .csp.csp.csp.csp-luna-editorial .stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 27px;
+    padding: 2px 14px;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .csp.csp.csp.csp-luna-editorial .stats > div {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 0;
+    border: 0;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .csp.csp.csp.csp-luna-editorial .stats > div + div { border-top: 1px solid var(--line); }
+  .csp.csp.csp.csp-luna-editorial .stats b { margin: 0; font-size: clamp(16px, 5vw, 21px); }
+  .csp.csp.csp.csp-luna-editorial .stats span { font-size: clamp(12px, 3.5vw, 14px); }
 }

@@ -51,17 +51,22 @@ describe("Norwegian Luna", () => {
     expect(within(page).getByText(/Os grandes sucessos de Elton John ganham o palco/)).toBeInTheDocument();
     expect(screen.getByRole("form", { name: "Solicitar orçamento" })).toBeInTheDocument();
   });
-  it.each(["www.omundoemcores.com.br", "omundoemcores.com.br"])("shows the agency mascot only in the Luna quote on %s", (hostname) => {
+  it.each(["www.omundoemcores.com.br", "omundoemcores.com.br"])("limits both responsive mascot placements to the agency on %s", (hostname) => {
     publicRoute(hostname);
     const image = screen.getByRole("img", { name: /Mascote de O Mundo em Cores/ });
     expect(image).toHaveAttribute("src", "/images/norwegian-luna/mascote-o-mundo-em-cores.webp");
     expect(image).toHaveAttribute("loading", "lazy");
     expect(image.closest("section")).toHaveAttribute("id", "csp-orcamento");
+    const dock = document.querySelector(".mobile-quote-dock")!;
+    expect(dock.querySelector(".luna-mobile-mascot")).toHaveAttribute("src", image.getAttribute("src"));
+    expect(dock.querySelector(".luna-mobile-mascot")).toHaveAttribute("alt", "");
+    expect(within(dock as HTMLElement).getByRole("link", { name: /Solicitar orçamento/, hidden: true })).toHaveAttribute("href", "#csp-orcamento");
     expect(screen.getByRole("form", { name: "Solicitar orçamento" })).toBeInTheDocument();
   });
   it("does not include the agency mascot when the shared Luna content is reused on another host", () => {
     render(<CruiseShipPage ship={luna} hostname="www.curtiviagens.com.br" />);
     expect(screen.queryByRole("img", { name: /Mascote de O Mundo em Cores/ })).not.toBeInTheDocument();
+    expect(document.querySelector(".luna-mobile-mascot")).not.toBeInTheDocument();
   });
   it("blocks direct Luna access on other agencies", () => {
     publicRoute("www.curtiviagens.com.br");

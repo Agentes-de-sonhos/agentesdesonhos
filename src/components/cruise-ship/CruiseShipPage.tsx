@@ -44,6 +44,8 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const A = ship.assets;
   const img = (k: string) => A[k] ?? "";
   const rootRef = useRef<HTMLDivElement>(null);
+  const quoteRef = useRef<HTMLElement>(null);
+  const [quoteInView, setQuoteInView] = useState(false);
 
   // DM Sans (approved sans-serif), loaded once without a global @import.
   useEffect(() => {
@@ -85,6 +87,17 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const routeStyle = previewHost || agencyLuna ? previewRouteStyle : undefined;
   const hasNativeVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
   const hasVideo = Boolean(embed || hasNativeVideo);
+
+  // Hide the Luna dock near the form so the fixed illustration cannot cover its fields.
+  useEffect(() => {
+    const quote = quoteRef.current;
+    if (!lunaEditorial || !quote || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setQuoteInView(entry.isIntersecting), {
+      rootMargin: "0px 0px -100px 0px",
+    });
+    observer.observe(quote);
+    return () => observer.disconnect();
+  }, [lunaEditorial]);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -322,10 +335,10 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             <span className="photo-caption">{ship.hero.caption}<small>{ship.hero.captionSmall}</small></span>
           </button>
           {ship.tiles.map((t) => (
-            <button key={t.photo} onClick={() => openPhoto(t.photo)}><img src={img(t.photo)} alt={t.alt} /><span>{t.label}</span></button>
+            <button key={t.photo} className="gallery-tile" onClick={() => openPhoto(t.photo)}><img src={img(t.photo)} alt={t.alt} /><span>{t.label}</span></button>
           ))}
           <button className="last-photo" onClick={() => { setCategory("Todas"); openDialog(albumRef.current); }}>
-            <img src={img(ship.albumTile.image)} alt={ship.albumTile.alt} /><span>⊞ Ver todas as {photos.length} fotos</span>
+            <img src={img(ship.albumTile.image)} alt="" /><span>⊞ Ver todas as {photos.length} fotos</span>
           </button>
         </div>
         <MediaCredit ship={ship} /></>}
@@ -451,7 +464,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           </div>}
         </section>
 
-        <section id="csp-orcamento" className="quote">
+        <section id="csp-orcamento" className="quote" ref={quoteRef}>
           <div>
             <div className="eyebrow">{ship.quote.eyebrow}</div>
             <h2>{ship.quote.titleA}<br /><em>{ship.quote.titleB}</em></h2>
@@ -576,7 +589,17 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         {ship.lineSlug === "ncl" && ship.sources?.length ? <aside className="tech-notes" aria-label="Fontes oficiais"><strong>Fontes oficiais consultadas</strong><ul>{ship.sources.map(src => <li key={src.url}><a href={src.url} target="_blank" rel="noopener noreferrer">{src.label} ↗</a></li>)}</ul></aside> : null}
       </dialog>}
 
-      <a className="mobile-cta button" href="#csp-orcamento" onClick={scrollTo("csp-orcamento")}>Solicitar orçamento ↗</a>
+      <div className="mobile-quote-dock" hidden={lunaEditorial && quoteInView}>
+        {agencyLuna && <img
+          className="luna-mobile-mascot"
+          src="/images/norwegian-luna/mascote-o-mundo-em-cores.webp"
+          alt=""
+          width={640}
+          height={585}
+          decoding="async"
+        />}
+        <a className="mobile-cta button" href="#csp-orcamento" onClick={scrollTo("csp-orcamento")}>Solicitar orçamento ↗</a>
+      </div>
 
       <dialog ref={albumRef} id="albumDialog" aria-labelledby="albumTitle" onClick={backdropClose}>
         <button className="close" aria-label="Fechar álbum" onClick={() => closeDialog(albumRef.current)}>×</button>
