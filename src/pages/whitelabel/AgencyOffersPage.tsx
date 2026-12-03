@@ -215,11 +215,12 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
     [offers, category, destination, month],
   );
 
-  const legacy = (
+  const legacy = (secondary = false) => (
     <Suspense fallback={null}>
       <VitrinePublica
         slugOverride={info.public_slug || info.agency_slug}
         tenantFallback={{ agencyName: info.agency_name, logoUrl: info.logo_url, phone: info.phone }}
+        secondary={secondary}
       />
     </Suspense>
   );
@@ -229,7 +230,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
       <div className="flex min-h-[60vh] items-center justify-center"><AgencyBrandSpinner size="lg" /></div>
     );
   }
-  if (offers.length === 0) return legacy;
+  if (offers.length === 0) return legacy();
 
   const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname);
   const agencyName = info.agency_name || "nossa equipe";
@@ -263,7 +264,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
           </div>
         )}
       </section>
-      <div className="border-t border-border/60">{legacy}</div>
+      {legacy(true)}
     </>
   );
 }

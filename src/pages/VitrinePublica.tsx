@@ -24,7 +24,8 @@ export interface VitrineTenantFallback {
 export default function VitrinePublica({
   slugOverride,
   tenantFallback,
-}: { slugOverride?: string; tenantFallback?: VitrineTenantFallback } = {}) {
+  secondary = false,
+}: { slugOverride?: string; tenantFallback?: VitrineTenantFallback; secondary?: boolean } = {}) {
   const params = useParams<{ slug: string }>();
   const slug = slugOverride ?? params.slug;
   const { showcase, profile, items, loadingShowcase, trackEvent } = usePublicShowcase(slug);
@@ -34,12 +35,12 @@ export default function VitrinePublica({
   const [tracked, setTracked] = useState(false);
 
   useEffect(() => {
-    setOgMeta(GENERIC_PUBLIC_META.showcase);
-    if (showcase && !tracked) {
+    if (!secondary) setOgMeta(GENERIC_PUBLIC_META.showcase);
+    if (showcase && !tracked && (!secondary || items.length > 0)) {
       trackEvent(showcase.id, "page_view");
       setTracked(true);
     }
-  }, [showcase, tracked]);
+  }, [showcase, tracked, secondary, items.length]);
 
   const categories = [...new Set(items.map(i => i.category))];
 
@@ -74,6 +75,9 @@ export default function VitrinePublica({
 
   const whatsappUrl = profile?.phone ? `https://wa.me/55${profile.phone.replace(/\D/g, "")}` : "#";
   const phoneUrl = profile?.phone ? `tel:+55${profile.phone.replace(/\D/g, "")}` : "#";
+
+  // A secondary showcase is optional; its empty state must never describe the primary offers.
+  if (secondary && (loadingShowcase || !showcase || items.length === 0)) return null;
 
   if (loadingShowcase) {
     return <div className="min-h-screen flex items-center justify-center bg-background"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>;
@@ -129,7 +133,7 @@ export default function VitrinePublica({
   const hasResults = featuredItems.length > 0 || regularItems.length > 0;
 
   return (
-    <div className="min-h-screen bg-muted/30 flex flex-col">
+    <div className={`bg-muted/30 flex flex-col ${secondary ? "border-t border-border/60" : "min-h-screen"}`}>
       {/* ─── Header ─── */}
       <ShowcaseHeader
         profile={profile}

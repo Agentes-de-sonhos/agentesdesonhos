@@ -107,7 +107,8 @@ describe("URLs amigáveis com slug no host compartilhado", () => {
 describe("/ofertas de tenant válido sem vitrine publicada", () => {
   it("mostra estado vazio amigável, sem 'Vitrine não encontrada'", async () => {
     const { default: VitrinePublica } = await import("@/pages/VitrinePublica");
-    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+    client.setQueryData(["public-showcase", "casa-nova-tur"], null);
     render(
       <QueryClientProvider client={client}>
         <MemoryRouter>
@@ -125,8 +126,10 @@ describe("/ofertas de tenant válido sem vitrine publicada", () => {
   });
 
   it("a rota /ofertas passa a identidade do tenant para a vitrine", () => {
-    const src = read("src/components/routing/AgencyDomainRoutes.tsx");
-    expect(src).toMatch(/tenantFallback=\{\{/);
-    expect(src).toMatch(/agencyName: info\.agency_name/);
+    const routes = read("src/components/routing/AgencyDomainRoutes.tsx");
+    const page = read("src/pages/whitelabel/AgencyOffersPage.tsx");
+    expect(routes).toMatch(/path="\/ofertas" element=\{<AgencyOffersPage info=\{info\}/);
+    expect(page).toMatch(/tenantFallback=\{\{/);
+    expect(page).toMatch(/agencyName: info\.agency_name/);
   });
 });
