@@ -2008,6 +2008,7 @@ export default function AgencySiteHome({
                 agencyName={name}
                 mapPalette={resortsMapPaletteForProfile(profile.key)}
                 enableMapZoom={isImmHostname(hostname)}
+                compactZoomControls={isImmHostname(hostname)}
               />
             </div>
           </section>

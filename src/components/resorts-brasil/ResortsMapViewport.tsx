@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { Minus, Plus, RotateCcw } from "lucide-react";
+import { Minus, Plus, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
@@ -16,8 +16,9 @@ function fit(level: number, x: number, y: number): View {
   return { level, x: Math.max(0, Math.min(x, width - width / scale)), y: Math.max(0, Math.min(y, height - height / scale)) };
 }
 
-export function ResortsMapViewport({ enabled = false, className, selected, states, onSelect, children }: {
+export function ResortsMapViewport({ enabled = false, compactControls = false, className, selected, states, onSelect, children }: {
   enabled?: boolean;
+  compactControls?: boolean;
   className?: string;
   selected: string | null;
   states: readonly (readonly [string, string, ...unknown[]])[];
@@ -26,6 +27,7 @@ export function ResortsMapViewport({ enabled = false, className, selected, state
 }) {
   const [view, setView] = useState(initial);
   const drag = useRef<Drag | null>(null);
+  const zoomInButton = useRef<HTMLButtonElement>(null);
   const suppressClick = useRef(false);
   const selectId = useId();
   if (!enabled) return <>{children(BRAZIL_VIEWBOX)}</>;
@@ -72,6 +74,23 @@ export function ResortsMapViewport({ enabled = false, className, selected, state
   return (
     <div className={cn("mx-auto w-full min-w-0", className)}>
       <div className="mb-2 flex flex-wrap items-center justify-end gap-2" role="group" aria-label="Controles do mapa">
+        {compactControls ? (
+          <>
+            {zoomed && (
+              <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label="Diminuir zoom" onClick={() => {
+                if (view.level === 1) zoomInButton.current?.focus();
+                changeZoom(-1);
+              }}>
+                <ZoomOut className="h-5 w-5" aria-hidden />
+              </Button>
+            )}
+            <Button ref={zoomInButton} type="button" variant="outline" size="icon" className="h-11 w-11 aria-disabled:opacity-50" aria-label="Aumentar zoom"
+              aria-disabled={view.level === maxLevel} onClick={() => { if (view.level < maxLevel) changeZoom(1); }}>
+              <ZoomIn className="h-5 w-5" aria-hidden />
+            </Button>
+          </>
+        ) : (
+          <>
         <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label="Diminuir zoom" disabled={!zoomed} onClick={() => changeZoom(-1)}>
           <Minus className="h-4 w-4" aria-hidden />
         </Button>
@@ -82,6 +101,8 @@ export function ResortsMapViewport({ enabled = false, className, selected, state
           <RotateCcw className="mr-2 h-4 w-4" aria-hidden />
           Ver Brasil inteiro
         </Button>
+          </>
+        )}
       </div>
       <div className={cn("relative overflow-hidden [&_svg]:w-full [&_svg]:max-w-none", zoomed && "touch-pinch-zoom select-none cursor-grab active:cursor-grabbing")}
         style={{ aspectRatio: `${width} / ${height}` }}
