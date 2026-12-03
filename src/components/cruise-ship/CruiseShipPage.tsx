@@ -80,6 +80,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const photos = ship.photos;
   const previewHost = hostname.endsWith(".preview.local");
   const agencyLuna = canShowAgencyLuna(hostname) && isLunaShip(ship.lineSlug, ship.shipSlug);
+  const lunaEditorial = agencyLuna || (previewHost && isLunaShip(ship.lineSlug, ship.shipSlug));
   const embed = previewHost || agencyLuna ? previewVideo : undefined;
   const routeStyle = previewHost || agencyLuna ? previewRouteStyle : undefined;
   const hasNativeVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
@@ -304,7 +305,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const anchors: [string, string][] = [["csp-sobre", "O navio"], ["csp-experiencia", "Experiências"], ["csp-cabines", "Cabines"], ["csp-roteiros", "Roteiros"]];
 
   return (
-    <div className="csp" ref={rootRef} data-testid="cruise-ship-page">
+    <div className={lunaEditorial ? "csp csp-luna-editorial" : "csp"} ref={rootRef} data-testid="cruise-ship-page">
       <main>
         <div className="intro">
           <div className="eyebrow">{ship.eyebrow}</div>
@@ -337,9 +338,9 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         <section id="csp-sobre">
           <div className="section-head"><div><div className="eyebrow">{ship.about.eyebrow}</div><h2>{ship.about.titleA}<br /><em>{ship.about.titleB}</em></h2></div><p>{ship.about.text}</p></div>
           <div className="stats" style={{ "--stats-count": Math.min(ship.about.stats.length, 6) } as CSSProperties}>{ship.about.stats.map((s) => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}</div>
-          <div className="tech-entry"><div><strong>{ship.about.techTitle}</strong><p>{ship.about.techText}</p></div><button className="button" aria-haspopup="dialog" onClick={() => openDialog(techRef.current)}>{ship.about.techButton}</button></div>
+          {!lunaEditorial && <div className="tech-entry"><div><strong>{ship.about.techTitle}</strong><p>{ship.about.techText}</p></div><button className="button" aria-haspopup="dialog" onClick={() => openDialog(techRef.current)}>{ship.about.techButton}</button></div>}
           {agencyLuna && !photos.length && <p className="note"><a href="https://www.ncl.com/cruise-ships/norwegian-luna" target="_blank" rel="noopener noreferrer">Veja as fotos e o vídeo oficiais no site da Norwegian Cruise Line ↗</a></p>}
-          <div className="why">{ship.about.why.map((w, i) => <div key={w.title}><span className="number">{String(i + 1).padStart(2, "0")}</span><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>
+          {!lunaEditorial && <div className="why">{ship.about.why.map((w, i) => <div key={w.title}><span className="number">{String(i + 1).padStart(2, "0")}</span><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>}
         </section>
 
         <section id="csp-experiencia">
@@ -364,7 +365,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             {ship.cabins.items.map((c) => (
               <article className="cabin" key={c.name}>
                 <div className="cabin-visual">{c.image ? <img loading="lazy" src={img(c.image)} alt={`Imagem ilustrativa da categoria ${c.name}`} /> : <div className="csp-cabin-no-photo"><span>{c.name}</span><small>Consulte a configuração da categoria</small></div>}</div>
-                <div className="cabin-copy"><h3>{c.name}</h3><p>{c.lead}</p><details><summary>Conhecer a categoria +</summary><p>{c.detail}</p></details><button onClick={() => chooseCabin(c.name)}>Tenho interesse ↗</button></div>
+                <div className="cabin-copy"><h3>{c.name}</h3><p>{c.lead}{lunaEditorial && c.detail ? ` ${c.detail}` : ""}</p>{!lunaEditorial && <details><summary>Conhecer a categoria +</summary><p>{c.detail}</p></details>}<button onClick={() => chooseCabin(c.name)}>Tenho interesse ↗</button></div>
               </article>
             ))}
           </div>
@@ -378,6 +379,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
               {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p>{!routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
             </div>
             {!routeStyle?.compactSummaries && <p className="note">Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência.</p>}
+            {lunaEditorial && <p className="luna-route-guide">Escolha uma região: Caribe e Bahamas, com saída de Miami, ou Bermudas, com saída de Nova York. Depois, selecione um itinerário para ver as escalas no mapa.</p>}
             <div className="route-tabs" role="tablist" aria-label="Regiões dos roteiros">
               {productRegions.map((r) => <button key={r} role="tab" aria-selected={productRegion === r} className={productRegion === r ? "active" : undefined} onClick={() => setProductRegion(r)}><span>{r}</span><small>{products.filter(p => p.region === r).length} itinerários oficiais</small></button>)}
             </div>
@@ -393,8 +395,10 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
                   <div className="eyebrow">{product.nights} NOITES · ITINERÁRIO OFICIAL · DATAS A CONSULTAR</div>
                   <h3>{product.title}</h3>
                   <ol className="day-list">{product.days.map(d => <li key={d.day} className={d.port === "Navegação" ? "sea-day" : undefined}><span>Dia {d.day}</span><b>{d.port}</b></li>)}</ol>
-                  <p className="note">Ordem dos dias conforme a ficha oficial ({product.code}). Escalas podem mudar por decisão da companhia.</p>
-                  <a className="textlink" href={product.source} target="_blank" rel="noopener noreferrer">Ficha oficial do itinerário ↗</a>
+                  {!lunaEditorial && <>
+                    <p className="note">Ordem dos dias conforme a ficha oficial ({product.code}). Escalas podem mudar por decisão da companhia.</p>
+                    <a className="textlink" href={product.source} target="_blank" rel="noopener noreferrer">Ficha oficial do itinerário ↗</a>
+                  </>}
                   <p><button className="button" onClick={() => { setRouteChoice(`product:${product.code}`); setRouteVariant(null); setRouteDate(""); if (state === "success" || state === "error") reset(); rootRef.current?.querySelector("#csp-orcamento")?.scrollIntoView?.({ behavior: "smooth" }); }}>Quero orçamento deste roteiro</button></p>
                 </>}
               </div>
@@ -451,7 +455,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           <div>
             <div className="eyebrow">{ship.quote.eyebrow}</div>
             <h2>{ship.quote.titleA}<br /><em>{ship.quote.titleB}</em></h2>
-            <p>{ship.quote.textA}<br />{ship.quote.textB}</p>
+            <p>{ship.quote.textA}{lunaEditorial ? " " : <br />}{ship.quote.textB}</p>
             <div className="quote-ship">{ship.shipName}<br /><small>{ship.lineName}</small></div>
           </div>
           {state === "success" ? (
@@ -530,7 +534,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         </section>
       </main>
 
-      <dialog ref={techRef} id="techDialog" aria-labelledby="techTitle" onClick={backdropClose}>
+      {!lunaEditorial && <dialog ref={techRef} id="techDialog" aria-labelledby="techTitle" onClick={backdropClose}>
         <button className="close" aria-label="Fechar ficha técnica" onClick={() => closeDialog(techRef.current)}>×</button>
         <header className="tech-header">
           <div className="eyebrow">{ship.shipName.toUpperCase()}</div>
@@ -559,7 +563,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           </aside>
         ) : null}
         {ship.lineSlug === "ncl" && ship.sources?.length ? <aside className="tech-notes" aria-label="Fontes oficiais"><strong>Fontes oficiais consultadas</strong><ul>{ship.sources.map(src => <li key={src.url}><a href={src.url} target="_blank" rel="noopener noreferrer">{src.label} ↗</a></li>)}</ul></aside> : null}
-      </dialog>
+      </dialog>}
 
       <a className="mobile-cta button" href="#csp-orcamento" onClick={scrollTo("csp-orcamento")}>Solicitar orçamento ↗</a>
 

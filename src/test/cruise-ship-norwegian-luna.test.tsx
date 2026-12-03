@@ -38,6 +38,19 @@ describe("Norwegian Luna", () => {
     <MemoryRouter initialEntries={[LUNA_AGENCY_PATH]}><Routes><Route path="/cruzeiros/:line/:ship"
       element={<CruiseShipRoutePage info={{ hostname, agency_name: "O Mundo em Cores" } as AgencyDomainInfo} />} /></Routes></MemoryRouter>
   );
+  it("keeps stats, shows cabin descriptions directly, and removes duplicate sections on the agency page", () => {
+    publicRoute("www.omundoemcores.com.br");
+    const page = screen.getByTestId("cruise-ship-page");
+    expect(page).toHaveClass("csp-luna-editorial");
+    expect(within(page).getByText("3.565")).toBeInTheDocument();
+    expect(within(page).queryByRole("button", { name: "Ver ficha técnica" })).not.toBeInTheDocument();
+    expect(within(page).queryByText("Mais tempo ao ar livre", { exact: true })).not.toBeInTheDocument();
+    expect(within(page).queryByText("Conhecer a categoria +")).not.toBeInTheDocument();
+    expect(within(page).getByText(/A cabine não tem janela/)).toBeInTheDocument();
+    fireEvent.click(within(page).getByRole("tab", { name: "Entretenimento" }));
+    expect(within(page).getByText(/Os grandes sucessos de Elton John ganham o palco/)).toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Solicitar orçamento" })).toBeInTheDocument();
+  });
   it("blocks direct Luna access on other agencies", () => {
     publicRoute("www.curtiviagens.com.br");
     expect(screen.getByRole("heading", { name: "Página indisponível" })).toBeInTheDocument();
@@ -108,7 +121,8 @@ describe("Norwegian Luna", () => {
     expect(container.querySelectorAll(".csp-route-summaries article")).toHaveLength(3);
     expect(container.querySelectorAll(".csp-route-summaries a")).toHaveLength(0);
     expect(screen.queryByText(/^Resumos de temporada vêm/)).toBeNull();
-    expect(screen.getByRole("link", { name: /Ficha oficial do itinerário/ })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Ficha oficial do itinerário/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/Escolha uma região: Caribe e Bahamas/)).toBeInTheDocument();
   });
   it("shows the supplied Elton poster only in the Luna preview Entertainment tab", () => {
     render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);

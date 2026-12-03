@@ -386,3 +386,27 @@
 .csp.csp.csp #galleryDialog .luna-gallery-video{width:min(100%, 110vh);margin-inline:auto;background:#111;color:white;text-align:center}
 .csp.csp.csp #galleryDialog .luna-gallery-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .csp.csp.csp #galleryDialog .luna-gallery-video a{display:inline-block;padding:8px;color:white;text-decoration:underline}
+
+/* Editorial layout for Norwegian Luna on O Mundo em Cores and its preview only. */
+.csp.csp.csp.csp-luna-editorial .section-head > p,
+.csp.csp.csp.csp-luna-editorial #csp-sobre .section-head > p,
+.csp.csp.csp.csp-luna-editorial #csp-roteiros .route-section-head > p {
+  width: 100%;
+  max-width: none;
+  white-space: normal;
+}
+.csp.csp.csp.csp-luna-editorial section :is(p,h2,h3,li),
+.csp.csp.csp.csp-luna-editorial .title-row > div {
+  overflow-wrap: anywhere;
+}
+.csp.csp.csp.csp-luna-editorial .title-row,
+.csp.csp.csp.csp-luna-editorial :is(.title-row,.experience-panel,.route-explorer,.quote) > *,
+.csp.csp.csp.csp-luna-editorial :is(.route-selectors label,.route-selectors select,.route-tabs button) {
+  min-width: 0;
+}
+.csp.csp.csp.csp-luna-editorial .title-row { gap: 20px; }
+.csp.csp.csp.csp-luna-editorial .title-row > a { flex-shrink: 0; }
+.csp.csp.csp.csp-luna-editorial [data-testid="product-routes"] .route-selectors { grid-template-columns: minmax(0,1fr); }
+.csp.csp.csp.csp-luna-editorial [data-testid="product-routes"] .route-selectors select { width: min(100%, 36rem); }
+.csp.csp.csp.csp-luna-editorial .luna-route-guide { margin: 24px 0 10px; }
+.csp.csp.csp.csp-luna-editorial .luna-route-guide + .route-tabs { margin-top: 0; }
