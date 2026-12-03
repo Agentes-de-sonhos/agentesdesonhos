@@ -23,8 +23,8 @@ export function isImmFlightHomePreview(
 
 export type FlightMarket = "nacional" | "internacional";
 export type FlightSpotlightRow = {
-  id: string; market: FlightMarket; destination: string; airport: string; out: string;
-  back: string; image: string; priceBrl?: number;
+  id: string; market: FlightMarket; destination: string; airport: string; origin?: string; out: string;
+  back: string; image: string; priceBrl?: number; estimated?: boolean; sample?: boolean;
 };
 
 const br = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" });
@@ -63,6 +63,65 @@ export function pickFlightSpotlight(rows: readonly FlightSpotlightRow[], market:
   return upcoming.filter(row => picked.has(row.id)).slice(0, 6);
 }
 
+const airports: Record<string, string> = {"GRU":"Guarulhos","CGH":"Congonhas","VCP":"Campinas","SJP":"São José do Rio Preto","RAO":"Ribeirão Preto","GIG":"Galeão","SDU":"Santos Dumont","SSA":"Salvador","FOR":"Fortaleza","BSB":"Brasília","VIX":"Vitória","GYN":"Goiânia","CNF":"Belo Horizonte","REC":"Recife","CWB":"Curitiba","POA":"Porto Alegre"};
+const cities: Record<string, string> = {"REC":"Recife","FOR":"Fortaleza","BPS":"Porto Seguro","SSA":"Salvador","NAT":"Natal","MCZ":"Maceió","SCL":"Santiago","BCN":"Barcelona","MAD":"Madri","CUN":"Cancún","PUJ":"Punta Cana","IGU":"Foz do Iguaçu","POA":"Porto Alegre","AJU":"Aracaju","AEP":"Buenos Aires","EZE":"Buenos Aires","NVT":"Navegantes","JPA":"João Pessoa","JJD":"Jericoacoara","CLV":"Caldas Novas","USH":"Ushuaia","PMW":"Palmas","BRC":"Bariloche","SDU":"Rio de Janeiro","GIG":"Rio de Janeiro","IOS":"Ilhéus","MDZ":"Mendoza","FLN":"Florianópolis","BYO":"Bonito","MCO":"Orlando","MAO":"Manaus","AUA":"Aruba","LAX":"Los Angeles","LIS":"Lisboa","CFB":"Cabo Frio","CMN":"Casablanca","FCO":"Roma","LIM":"Lima"};
+
+export function futureFlightRows(rows: readonly FlightSpotlightRow[], market: FlightMarket, now = new Date()) {
+  const { today } = flightSpotlightWindow(now);
+  return rows.filter(r => r.market === market && r.out >= today)
+    .sort((a,b) => a.out.localeCompare(b.out) || a.id.localeCompare(b.id));
+}
+export function flightSearchMonths(rows: readonly FlightSpotlightRow[]) {
+  return [...new Set(rows.map(row => row.out.slice(0,7)))].sort().map(key => ({
+    key, label: monthLabel.format(new Date(key + "-01T12:00:00Z")),
+  }));
+}
+function realDate(s: unknown): s is string {
+  if(typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const t = new Date(s+"T12:00:00Z");
+  return Number.isFinite(t.valueOf()) && iso(t) === s;
+}
+export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpotlightRow[] {
+  if (!Array.isArray(input) || !input.length || input.length > 10000) throw new Error("Catálogo inválido.");
+  const ratesOk = typeof fxRate === "number" && fxRate > 0 && fxRate < 100;
+  const ids = new Set<string>();
+  const rows: FlightSpotlightRow[] = [];
+  for (const item of input) {
+    if (!item || typeof item !== "object") throw new Error("Saída inválida.");
+    const {id, o, d, out, back, market, total, currency} = item;
+    if (!Number.isSafeInteger(id) || id < 0 || ids.has(String(id)) || typeof o !== "string" || typeof d !== "string" || !Object.prototype.hasOwnProperty.call(airports,o) || !Object.prototype.hasOwnProperty.call(cities,d)
+     || !realDate(out) || !realDate(back) || out > back || !["BRL","USD"].includes(market)
+     || (currency === null ? total !== null : currency !== market || !Number.isFinite(total) || total <= 0 || total > 1000000)) {
+      throw new Error("Saída inválida.");
+    }
+    ids.add(String(id));
+    if (item.seats === 0 || item.available === false) continue;
+    const key = ({ EZE:"AEP", GIG:"SDU" } as Record<string,string>)[d] ?? d;
+    const converted = currency === "USD" && ratesOk && typeof total === "number"
+      ? Number((BigInt(Math.round(total * 100)) * BigInt(Math.round(fxRate * 1e6)) * 10350n + 5_000_000_000n) / 10_000_000_000n) / 100
+      : undefined;
+    rows.push({id:String(id),market:market === "BRL" ? "nacional" : "internacional",
+      airport:o, origin:airports[o], destination:cities[d], out, back,
+      image:"/pilotos/voo-hotel/photos/" + key.toLowerCase() + ".webp",
+      priceBrl: currency === "BRL" ? total : converted, estimated: converted != null});
+  }
+  return rows;
+}
+export async function lookupImmPtAX(now = new Date()): Promise<number | undefined> {
+  try {
+    const resp = await fetch("https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/10?formato=json", {signal:AbortSignal.timeout(3500)});
+    if (!resp.ok) return;
+    const raw: unknown = await resp.json();
+    if (!Array.isArray(raw)) return;
+    const {today}=flightSpotlightWindow(now);
+    const oldest = iso(new Date(Date.parse(today+"T12:00:00Z") - 7*864e5));
+    const rows=raw.map(x=>({ date: String(x?.data).split("/").reverse().join("-"), rate:Number(x?.valor) }))
+      .filter(x=>realDate(x.date) && x.date >= oldest && x.date <= today && x.rate > 0 && x.rate < 100)
+      .sort((a,b)=>b.date.localeCompare(a.date));
+    return rows[0]?.rate;
+  } catch { return undefined; }
+}
+
 // Layout fixtures only; no RCA departures, stock, values or operational fields.
 export function immSpotlightExamples(now = new Date()): FlightSpotlightRow[] {
   const local = [["Recife","rec"], ["Fortaleza","for"], ["Maceió","mcz"], ["Salvador","ssa"], ["Natal","nat"], ["Porto Seguro","bps"]];
@@ -74,6 +133,6 @@ export function immSpotlightExamples(now = new Date()): FlightSpotlightRow[] {
     const out = month + "-" + String(day).padStart(2, "0");
     const backDate = new Date(out + "T12:00:00Z");
     backDate.setUTCDate(backDate.getUTCDate() + 7);
-    return { id: "exemplo-" + mi + "-" + i, market, destination, airport: "GRU", out, back: iso(backDate), image: "/pilotos/voo-hotel/photos/" + photo + ".webp", priceBrl: mi ? 2350 + i * 160 : 890 + i * 75 };
+    return { id: "exemplo-" + mi + "-" + i, market, destination, airport: "GRU", out, back: iso(backDate), image: "/pilotos/voo-hotel/photos/" + photo + ".webp", sample: true };
   }));
 }

@@ -1,35 +1,42 @@
-import { useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Plane, Search } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Plane, Search } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
-  flightSpotlightRows, flightSpotlightWindow, immSpotlightExamples, pickFlightSpotlight,
-  IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH,
+  flightSearchMonths, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
+  lookupImmPtAX, parseImmLocalCatalog, IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH,
   type FlightMarket, type FlightSpotlightRow,
 } from "@/lib/immFlightSpotlight";
 import { ImmFlightPhotoCredits } from "./ImmFlightPhotoCredits";
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-const day = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", timeZone: "UTC" });
+const day = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", timeZone: "UTC" });
 const fmt = (s: string) => day.format(new Date(s + "T12:00:00Z"));
-const action = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#a94b00] px-5 py-2 text-sm font-semibold text-white hover:bg-[#813a00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a94b00]";
-const arrow = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white text-slate-800 hover:border-[#a94b00] hover:text-[#a94b00] disabled:opacity-30";
-const select = "min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900";
+const action = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+const arrow = "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-md hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+const select = "min-h-11 w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+let localCatalog: FlightSpotlightRow[] | null = null;
 
 function FlightCard({ row, href }: { row: FlightSpotlightRow; href?: string }) {
   const content = <>
-    <img src={row.image} alt="" width={400} height={220} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
+    <div className="relative aspect-[16/9] overflow-hidden bg-slate-50">
+      <img src={row.image} alt="" width={400} height={220} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" />
+    </div>
     <div className="p-4">
-      <p className="flex items-center gap-1.5 text-xs font-medium text-slate-600"><Plane size={14} aria-hidden /> Saída de São Paulo ({row.airport})</p>
-      <h3 className="mt-1 text-lg font-semibold leading-snug text-slate-950">{row.destination}</h3>
-      <p className="mt-1 text-sm text-slate-600">{fmt(row.out)} a {fmt(row.back)}</p>
-      <p className="mt-2 text-base font-semibold text-slate-950">{row.priceBrl == null ? "Preço sob consulta" : money.format(row.priceBrl)}
-        {row.priceBrl != null && <span className="ml-1 text-xs font-normal text-slate-600">por pessoa</span>}
-      </p>
+      <h3 className="text-lg font-semibold leading-snug text-slate-950">{row.destination}</h3>
+      <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-600"><Plane size={14} aria-hidden /> Saída de {row.origin || "Guarulhos"} ({row.airport})</p>
+      {row.sample ? <p className="mt-4 border-t border-slate-100 pt-3 text-sm font-semibold text-slate-950">Consultar saídas</p> : <>
+        <div className="my-3 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">
+          <div><span className="block">Ida</span><time dateTime={row.out} className="font-semibold">{fmt(row.out)}</time></div>
+          <div><span className="block">Volta</span><time dateTime={row.back} className="font-semibold">{fmt(row.back)}</time></div>
+        </div>
+        <p className="text-base font-semibold text-slate-950">{row.priceBrl == null ? "Preço sob consulta" : money.format(row.priceBrl)}</p>
+        {row.priceBrl != null && <p className="text-xs text-slate-600">{row.estimated ? "Estimativa do aéreo" : "Aéreo"} por pessoa, com taxas</p>}
+      </>}
     </div>
   </>;
   return (
     <article className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      {href ? <Link className="block h-full hover:bg-orange-50/40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#a94b00]" to={href}>{content}</Link> : content}
+      {href ? <Link draggable={false} className="block h-full hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" to={href}>{content}</Link> : content}
     </article>
   );
 }
@@ -37,19 +44,30 @@ function FlightCard({ row, href }: { row: FlightSpotlightRow; href?: string }) {
 export default function ImmFlightSpotlight({ full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { full?: boolean; container?: string }) {
   const [query] = useSearchParams();
   const [market, setMarket] = useState<FlightMarket>(full && query.get("tipo") === "internacional" ? "internacional" : "nacional");
+  const [origin, setOrigin] = useState(full ? query.get("origem") || "" : "");
   const [dest, setDest] = useState(full ? query.get("destino") || "" : "");
   const [month, setMonth] = useState(full ? query.get("mes") || "" : "");
-  const [edges, setEdges] = useState({ start: true, end: false });
+  const [catalog, setCatalog] = useState(localCatalog);
+  const [importStatus, setImportStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [edges, setEdges] = useState({ start: true, end: true });
   const rail = useRef<HTMLUListElement>(null);
+  const drag = useRef<{id:number; x:number; scroll:number; moved:boolean} | null>(null);
+  const swallowClick = useRef(false);
   const now = useMemo(() => new Date(), []);
   const examples = useMemo(() => immSpotlightExamples(now), [now]);
-  const months = flightSpotlightWindow(now).months;
-  const marketRows = flightSpotlightRows(examples, market, now);
-  const destinations = [...new Set(marketRows.map(row => row.destination))].sort((a, b) => a.localeCompare(b,"pt-BR"));
-  const rows = full ? marketRows.filter(r => (!dest || r.destination === dest) && (!month || r.out.startsWith(month)))
-    : pickFlightSpotlight(examples, market, now);
-  const resultsHref = (d = dest, m = month) => {
+  const source = catalog ?? examples;
+  const marketRows = futureFlightRows(source, market, now);
+  const origins = [...new Map(marketRows.map(row => [row.airport, row.origin || "Guarulhos"]))]
+    .sort((a,b) => a[1].localeCompare(b[1],"pt-BR"));
+  const fromOrigin = marketRows.filter(row => !origin || row.airport === origin);
+  const destinations = [...new Set(fromOrigin.map(row => row.destination))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  const months = catalog ? flightSearchMonths(fromOrigin.filter(row => !dest || row.destination === dest)) : [];
+  const filtered = fromOrigin.filter(r => (!dest || r.destination === dest) && (!month || r.out.startsWith(month)));
+  const rows = full ? filtered : pickFlightSpotlight(source, market, now);
+  const resultsHref = (d = dest, m = month, from = origin) => {
     const params = new URLSearchParams({ tipo: market });
+    if (from) params.set("origem", from);
     if (d) params.set("destino", d);
     if (m) params.set("mes", m);
     return IMM_FLIGHT_RESULTS_PREVIEW_PATH + "?" + params;
@@ -58,6 +76,14 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
     const el = rail.current;
     if (el) setEdges({ start: el.scrollLeft < 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 });
   }
+  useEffect(() => {
+    const el=rail.current;
+    if (!el || full) return;
+    updateEdges();
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [full, market, rows.length]);
   function shift(direction: number) {
     const el = rail.current;
     const first = el?.firstElementChild;
@@ -66,49 +92,115 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   }
+  function startDrag(e: PointerEvent<HTMLUListElement>) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    swallowClick.current=false;
+    drag.current={id:e.pointerId,x:e.clientX,scroll:e.currentTarget.scrollLeft,moved:false};
+  }
+  function moveDrag(e: PointerEvent<HTMLUListElement>) {
+    const d=drag.current;
+    if (!d || e.pointerId!==d.id || e.buttons!==1) return;
+    const delta=e.clientX-d.x;
+    if (!d.moved && Math.abs(delta)<7) return;
+    if (!d.moved) {
+      d.moved=true;
+      swallowClick.current=true;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      e.currentTarget.style.scrollSnapType="none";
+    }
+    e.currentTarget.scrollLeft=d.scroll-delta;
+  }
+  function endDrag(e: PointerEvent<HTMLUListElement>) {
+    if (drag.current?.id!==e.pointerId) return;
+    drag.current=null;
+    e.currentTarget.style.scrollSnapType="";
+    window.setTimeout(()=>{swallowClick.current=false;},0);
+  }
+  async function importFile(file?: File) {
+    if (!file) return;
+    setBusy(true);
+    try {
+      if (file.size > 1_500_000) throw new Error("Arquivo muito grande.");
+      const raw: unknown = JSON.parse(await file.text());
+      const next = parseImmLocalCatalog(raw);
+      const rate = next.some(r => r.market === "internacional") ? await lookupImmPtAX() : undefined;
+      localCatalog = rate ? parseImmLocalCatalog(raw, rate) : next;
+      setCatalog(localCatalog);
+      setOrigin(""); setDest(""); setMonth("");
+      setImportStatus(localCatalog.length+" saídas da planilha carregadas nesta sessão. Disponibilidade sob consulta.");
+    } catch {
+      setImportStatus("Não consegui ler esse arquivo. Use o catálogo de referência em JSON.");
+    } finally { setBusy(false); }
+  }
+  function selectMarket(type: FlightMarket) {
+    if (type === market) return;
+    setMarket(type); setOrigin(""); setDest(""); setMonth("");
+    rail.current?.scrollTo({ left: 0, behavior: "instant" });
+    setEdges({start:true,end:rows.length<2});
+  }
+
+  const searchBox = (
+    <div aria-label="Busca de passagens" className="mt-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <div className="mb-4 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
+        <div><h3 className="text-base font-semibold">Encontre sua próxima saída</h3><p className="text-sm text-slate-600">Escolha de onde sair, para onde ir e quando viajar.</p></div>
+      </div>
+      <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-[1fr_1fr_1fr_auto]")}>
+        <label className="grid gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><Plane size={15} className="text-primary" aria-hidden /> Origem</span>
+          <select className={select} value={origin} onChange={e=>{setOrigin(e.target.value);setDest("");setMonth("");}}><option value="">Qualquer origem</option>{origins.map(([code,name])=><option key={code} value={code}>{name} ({code})</option>)}</select>
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><MapPin size={15} className="text-primary" aria-hidden /> Destino</span>
+          <select className={select} value={dest} onChange={e=>{setDest(e.target.value);setMonth("");}}><option value="">Qualquer destino</option>{destinations.map(d=><option key={d}>{d}</option>)}</select>
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><CalendarDays size={15} className="text-primary" aria-hidden /> Mês da saída</span>
+          <select className={select} value={month} onChange={e=>setMonth(e.target.value)}><option value="">Todos os meses</option>{months.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}</select>
+        </label>
+        {!full && <Link className={action} to={resultsHref()}><Search size={16} aria-hidden /> Buscar passagens</Link>}
+      </div>
+    </div>
+  );
+
   return (
     <section id="passagens-aereas" aria-labelledby="imm-flights-title" className="scroll-mt-28 bg-white text-slate-950">
       <div className={container + " py-12 md:py-16"}>
-        {full && <Link to={IMM_FLIGHT_HOME_PREVIEW_PATH + "#passagens-aereas"} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#864000]"><ArrowLeft size={16} aria-hidden /> Voltar para a página inicial</Link>}
+        {full && <Link to={IMM_FLIGHT_HOME_PREVIEW_PATH + "#passagens-aereas"} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft size={16} aria-hidden /> Voltar para a página inicial</Link>}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#864000]">Voo + hospedagem</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Saídas aéreas</p>
             <h2 id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</h2>
-            <p className="mt-2 text-sm text-slate-600 md:text-base">Escolha o destino. A IMM cota o pacote com hospedagem e traslados.</p>
+            <p className="mt-2 max-w-xl text-sm text-slate-600 md:text-base">Os valores são do aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela agência.</p>
           </div>
-          <div role="group" aria-label="Tipo de voo" className="inline-flex gap-1 rounded-full bg-orange-50 p-1 text-sm">
+          <div role="group" aria-label="Tipo de voo" className="inline-flex gap-1 rounded-full bg-primary/10 p-1 text-sm">
             {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
-              onClick={() => { if (type !== market) { setMarket(type); setDest(""); setMonth(""); rail.current?.scrollTo({ left: 0, behavior: "instant" }); setEdges({start:true,end:false}); } }}
-              className={"rounded-full px-4 py-2.5 font-semibold " + (type === market ? "bg-[#a94b00] text-white" : "text-slate-800 hover:bg-orange-100")}>
+              onClick={()=>selectMarket(type)}
+              className={"rounded-full px-4 py-2.5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary " + (type === market ? "bg-primary text-primary-foreground" : "text-slate-800 hover:bg-primary/15")}>
               {type === "nacional" ? "Nacionais" : "Internacionais"}
             </button>)}
           </div>
         </div>
-        <p className="mt-3 text-xs font-medium text-slate-600">Prévia com datas e preços ilustrativos. Não são ofertas disponíveis.</p>
-        {full && <div aria-label="Filtrar saídas" className="mt-6 grid gap-3 sm:grid-cols-2">
-          <label className="text-sm font-medium">Destino<select className={select + " mt-1"} value={dest} onChange={e => setDest(e.target.value)}><option value="">Todos os destinos</option>{destinations.map(d => <option key={d}>{d}</option>)}</select></label>
-          <label className="text-sm font-medium">Mês da saída<select className={select + " mt-1"} value={month} onChange={e => setMonth(e.target.value)}><option value="">Próximos 3 meses</option>{months.map(m => <option key={m.key} value={m.key}>{m.label}</option>)}</select></label>
-        </div>}
-        {!full && <div className="mt-4 flex items-center justify-between gap-3">
-          <p className="text-xs text-slate-600 sm:hidden">Deslize para ver mais saídas</p>
-          <div className="ml-auto hidden gap-2 sm:flex">
-            <button className={arrow} type="button" aria-label="Saídas anteriores" aria-controls="imm-flight-rail" disabled={edges.start} onClick={() => shift(-1)}><ArrowLeft size={18} aria-hidden /></button>
-            <button className={arrow} type="button" aria-label="Próximas saídas" aria-controls="imm-flight-rail" disabled={edges.end} onClick={() => shift(1)}><ArrowRight size={18} aria-hidden /></button>
-          </div>
-        </div>}
-        <ul key={market} ref={rail} id="imm-flight-rail" onScroll={updateEdges}
-          className={full ? "mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" : "mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3"}>
-          {rows.map(row => <li className={full ? "min-w-0" : "w-[76%] shrink-0 snap-start sm:w-[calc((100%_-_2rem)/3)] lg:w-[calc((100%_-_3rem)/4)]"} key={row.id}>
-            <FlightCard row={row} href={full ? undefined : resultsHref(row.destination, row.out.slice(0,7))} />
-          </li>)}
-        </ul>
-        {!rows.length && <p className="rounded-xl bg-slate-50 p-4 text-sm" role="status">Nenhuma saída para esses filtros.</p>}
-        {!full && <div aria-label="Busca rápida de passagens" className="mt-4 grid items-end gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 md:grid-cols-[1fr_1fr_auto]">
-          <label className="text-sm font-medium">Destino<select className={select + " mt-1"} value={dest} onChange={e => setDest(e.target.value)}><option value="">Qualquer destino</option>{destinations.map(d => <option key={d}>{d}</option>)}</select></label>
-          <label className="text-sm font-medium">Mês da saída<select className={select + " mt-1"} value={month} onChange={e => setMonth(e.target.value)}><option value="">Próximos 3 meses</option>{months.map(m => <option key={m.key} value={m.key}>{m.label}</option>)}</select></label>
-          <Link className={action} to={resultsHref()}><Search size={16} aria-hidden /> Buscar passagens</Link>
-        </div>}
-        <ImmFlightPhotoCredits images={rows.map(row => row.image)} />
+        {full && searchBox}
+        <div className="relative mt-5">
+          <ul key={market} ref={rail} id="imm-flight-rail" onScroll={updateEdges}
+            onPointerDown={full ? undefined : startDrag} onPointerMove={full ? undefined : moveDrag}
+            onPointerUp={full ? undefined : endDrag} onPointerCancel={full ? undefined : endDrag} onLostPointerCapture={full ? undefined : endDrag}
+            onPointerLeave={e=>{if(!drag.current?.moved)endDrag(e);}}
+            onClickCapture={e=>{if(swallowClick.current){e.preventDefault();e.stopPropagation();}}}
+            className={full ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" : "flex cursor-grab select-none snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"}>
+            {rows.map(row => <li className={full ? "min-w-0" : "w-[80%] shrink-0 snap-start sm:w-[calc((100%_-_2rem)/3)] lg:w-[calc((100%_-_3rem)/4)]"} key={row.id}>
+              <FlightCard row={row} href={full ? undefined : resultsHref(row.destination, row.sample ? "" : row.out.slice(0,7),row.airport)} />
+            </li>)}
+          </ul>
+          {!full && !edges.start && <button className={arrow+" left-1"} type="button" aria-label="Saídas anteriores" aria-controls="imm-flight-rail" onClick={()=>shift(-1)}><ArrowLeft size={18} aria-hidden /></button>}
+          {!full && !edges.end && <button className={arrow+" right-1"} type="button" aria-label="Próximas saídas" aria-controls="imm-flight-rail" onClick={()=>shift(1)}><ArrowRight size={18} aria-hidden /></button>}
+        </div>
+        {!rows.length && <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm" role="status">Nenhuma saída para esses filtros.</p>}
+        {!full && searchBox}
+        <ImmFlightPhotoCredits images={rows.map(row=>row.image)} />
+        <details className="mt-4 text-xs text-slate-600">
+          <summary className="w-fit cursor-pointer underline">Carregar catálogo nesta prévia</summary>
+          <label className="mt-2 block">Arquivo JSON de referência <input className="mt-1 block max-w-full" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{void importFile(e.target.files?.[0]);e.target.value="";}} /></label>
+          <p className="mt-1">O arquivo fica só nesta sessão do navegador. Não é enviado nem publicado.</p>
+          {(importStatus || busy || catalog) && <p role="status" className="mt-1 font-medium">{busy ? "Carregando saídas…" : importStatus || "Catálogo local carregado. Disponibilidade sob consulta."}</p>}
+        </details>
       </div>
     </section>
   );

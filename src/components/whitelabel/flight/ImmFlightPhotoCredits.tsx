@@ -1,16 +1,9 @@
 // Credits for the selected sample images, from the flight pilot's media manifest.
 const credits = {
-  "rec": {
-    "title": "Recife - Boa Viagem.jpg",
-    "author": "© Arne Müseler / www.arne-mueseler.com",
-    "source": "https://commons.wikimedia.org/wiki/File:Recife_-_Boa_Viagem.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  "for": {
-    "title": "Orla de Fortaleza.jpg",
-    "author": "Saulorno1 (Saulo Roberto)",
-    "source": "https://commons.wikimedia.org/wiki/File:Orla_de_Fortaleza.jpg",
+  "poa": {
+    "title": "Imagens de drone da Câmara Municipal de Porto Alegre, Orla do Guaíba, Usina do Gasômetro 09.jpg",
+    "author": "Fernando Antunes/CMPA",
+    "source": "https://commons.wikimedia.org/wiki/File:Imagens_de_drone_da_C%C3%A2mara_Municipal_de_Porto_Alegre%2C_Orla_do_Gua%C3%ADba%2C_Usina_do_Gas%C3%B4metro_09.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
@@ -28,10 +21,17 @@ const credits = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  "nat": {
-    "title": "Panorama Praia de Ponta Negra e Morro do Careca.jpg",
-    "author": "Gresasc",
-    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Praia_de_Ponta_Negra_e_Morro_do_Careca.jpg",
+  "aju": {
+    "title": "Orla de Atalaia - Aracaju.jpg",
+    "author": "Codevasf",
+    "source": "https://commons.wikimedia.org/wiki/File:Orla_de_Atalaia_-_Aracaju.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "igu": {
+    "title": "Cataratas do Iguaçu - Foz do Iguaçu, BR.jpg",
+    "author": "Amanda Salviano",
+    "source": "https://commons.wikimedia.org/wiki/File:Cataratas_do_Igua%C3%A7u_-_Foz_do_Igua%C3%A7u%2C_BR.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
@@ -42,10 +42,24 @@ const credits = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  "aep": {
-    "title": "Obelisco desde ariba.jpg",
-    "author": "Deensel",
-    "source": "https://commons.wikimedia.org/wiki/File:Obelisco_desde_ariba.jpg",
+  "nat": {
+    "title": "Panorama Praia de Ponta Negra e Morro do Careca.jpg",
+    "author": "Gresasc",
+    "source": "https://commons.wikimedia.org/wiki/File:Panorama_Praia_de_Ponta_Negra_e_Morro_do_Careca.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "rec": {
+    "title": "Recife - Boa Viagem.jpg",
+    "author": "© Arne Müseler / www.arne-mueseler.com",
+    "source": "https://commons.wikimedia.org/wiki/File:Recife_-_Boa_Viagem.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "for": {
+    "title": "Orla de Fortaleza.jpg",
+    "author": "Saulorno1 (Saulo Roberto)",
+    "source": "https://commons.wikimedia.org/wiki/File:Orla_de_Fortaleza.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
@@ -56,12 +70,145 @@ const credits = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
+  "bcn": {
+    "title": "Aerial view of La Sagrada Familia, Barcelona, Spain (51227006134).jpg",
+    "author": "dronepicr",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_La_Sagrada_Familia%2C_Barcelona%2C_Spain_%2851227006134%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
   "cun": {
     "title": "Cancún aerial 2024.jpg",
     "author": "Antony-22",
     "source": "https://commons.wikimedia.org/wiki/File:Canc%C3%BAn_aerial_2024.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "puj": {
+    "title": "Punta Cana beach.jpg",
+    "author": "Fábio Alecrim",
+    "source": "https://commons.wikimedia.org/wiki/File:Punta_Cana_beach.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "aep": {
+    "title": "Obelisco desde ariba.jpg",
+    "author": "Deensel",
+    "source": "https://commons.wikimedia.org/wiki/File:Obelisco_desde_ariba.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nvt": {
+    "title": "Balneário Navegantes - panoramio (1).jpg",
+    "author": "caetano051068",
+    "source": "https://commons.wikimedia.org/wiki/File:Balne%C3%A1rio_Navegantes_-_panoramio_(1).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "jpa": {
+    "title": "João-Pessoa-Tambaú-Bessa.jpg",
+    "author": "Patrick",
+    "source": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o-Pessoa-Tamba%C3%BA-Bessa.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "jjd": {
+    "title": "Parque National de Jericoacoara Carla Fusco 02.jpg",
+    "author": "Carla Fusco",
+    "source": "https://commons.wikimedia.org/wiki/File:Parque_National_de_Jericoacoara_Carla_Fusco_02.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "clv": {
+    "title": "Vista Panorâmica Calda Novas.jpg",
+    "author": "Monalisa Duarte dos Reis",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_Panor%C3%A2mica_Calda_Novas.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "ush": {
+    "title": "Ushuaia aerial panorama.jpg",
+    "author": "Deensel",
+    "source": "https://commons.wikimedia.org/wiki/File:Ushuaia_aerial_panorama.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "pmw": {
+    "title": "Palmas, Tocantins.jpg",
+    "author": "Marcelo Jorge Vieira from Belo Horizonte/MG, Brasil",
+    "source": "https://commons.wikimedia.org/wiki/File:Palmas,_Tocantins.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "brc": {
+    "title": "Vista aérea de Bariloche y la Catedral.jpg",
+    "author": "Gajes del Youtuber",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_Bariloche_y_la_Catedral.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "sdu": {
+    "title": "Rio-panorama-Botafogo-Sugarloaf.jpg",
+    "author": "Acediscovery",
+    "source": "https://commons.wikimedia.org/wiki/File:Rio-panorama-Botafogo-Sugarloaf.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "ios": {
+    "title": "Ilhéus lato est - panoramio.jpg",
+    "author": "patano",
+    "source": "https://commons.wikimedia.org/wiki/File:Ilh%C3%A9us_lato_est_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "mdz": {
+    "title": "Vineyard in Mendoza, Argentina.jpg",
+    "author": "David",
+    "source": "https://commons.wikimedia.org/wiki/File:Vineyard_in_Mendoza,_Argentina.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "fln": {
+    "title": "Ponte Hercílio Luz - panoramio (1).jpg",
+    "author": "Ricardo Gomes Faraco",
+    "source": "https://commons.wikimedia.org/wiki/File:Ponte_Herc%C3%ADlio_Luz_-_panoramio_%281%29.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "byo": {
+    "title": "Bonito - Gruta Azul - Mato Grosso do Sul - Bruno Leandro Wagner - W14A3403.jpg",
+    "author": "Bruno L Wagner",
+    "source": "https://commons.wikimedia.org/wiki/File:Bonito_-_Gruta_Azul_-_Mato_Grosso_do_Sul_-_Bruno_Leandro_Wagner_-_W14A3403.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mco": {
+    "title": "Lake Eola and Orlando skyline.jpg",
+    "author": "Michael Rivera",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Eola_and_Orlando_skyline.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "mao": {
+    "title": "Meeting of waters from the air manaus brazil.JPG",
+    "author": "Immelman284",
+    "source": "https://commons.wikimedia.org/wiki/File:Meeting_of_waters_from_the_air_manaus_brazil.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "aua": {
+    "title": "Eagle Beach, Aruba 1.jpg",
+    "author": "DDJJ",
+    "source": "https://commons.wikimedia.org/wiki/File:Eagle_Beach%2C_Aruba_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "lax": {
+    "title": "LA Skyline Mountains2.jpg",
+    "author": "Nserrano",
+    "source": "https://commons.wikimedia.org/wiki/File:LA_Skyline_Mountains2.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   "lis": {
     "title": "Miradouro das Portas do Sol Lisbon Alfama overview pano.jpg",
@@ -77,12 +224,33 @@ const credits = {
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
-  "bcn": {
-    "title": "Aerial view of La Sagrada Familia, Barcelona, Spain (51227006134).jpg",
-    "author": "dronepicr",
-    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_La_Sagrada_Familia%2C_Barcelona%2C_Spain_%2851227006134%29.jpg",
+  "cfb": {
+    "title": "Vista do Mar e da Praia do Forte - Cabo Frio.jpg",
+    "author": "Afonso Ambrosio",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_do_Mar_e_da_Praia_do_Forte_-_Cabo_Frio.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fco": {
+    "title": "Panoramic view of Rome from Gianicolo Hill 01.jpg",
+    "author": "Krzysztof Golik",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Rome_from_Gianicolo_Hill_01.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "lim": {
+    "title": "Miraflores Costa Verde Skyline (Lima, Peru).jpg",
+    "author": "Avodrocc",
+    "source": "https://commons.wikimedia.org/wiki/File:Miraflores_Costa_Verde_Skyline_(Lima,_Peru).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "cmn": {
+    "title": "Sunset, Atlantic Ocean, Casablanca, Morocco.jpg",
+    "author": "Mostapha ZERROUKI",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset,_Atlantic_Ocean,_Casablanca,_Morocco.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 } as Record<string, { title: string; author: string; source: string; license: string; licenseUrl: string }>;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { flightSpotlightWindow, immSpotlightExamples, pickFlightSpotlight, isImmFlightHomePreview, IMM_FLIGHT_HOME_PREVIEW_HOST } from "./immFlightSpotlight";
+import { futureFlightRows, flightSearchMonths, parseImmLocalCatalog, flightSpotlightWindow, immSpotlightExamples, pickFlightSpotlight, isImmFlightHomePreview, IMM_FLIGHT_HOME_PREVIEW_HOST } from "./immFlightSpotlight";
 const dates = new Date("2026-12-04T02:00:00Z");
 describe("IMM home flight preview", () => {
   it("includes December, January and February in São Paulo and respects year rollover", () => {
@@ -43,4 +43,24 @@ describe("IMM home flight preview", () => {
       expect(isImmFlightHomePreview(host, IMM_FLIGHT_HOME_PREVIEW_HOST, true)).toBe(false);
     }
   });
+});
+
+it("allows full search beyond the three-month home gallery", () => {
+  const examples = immSpotlightExamples(dates);
+  const future = {...examples[0],sample:undefined,id:"later",out:"2027-04-03",back:"2027-04-09"};
+  const past = {...future,id:"past",out:"2026-11-02"};
+  const rows = [...examples,past,future];
+  expect(pickFlightSpotlight(rows,"nacional",dates).some(r=>r.id==="later")).toBe(false);
+  expect(flightSearchMonths(futureFlightRows(rows,"nacional",dates)).map(r=>r.key)).toContain("2027-04");
+  expect(futureFlightRows(rows,"nacional",dates).some(r=>r.id==="past")).toBe(false);
+});
+it("projects verified local fields without exposing extra supplier columns or sold-out rows", () => {
+  const br={id:1,o:"GRU",d:"FOR",market:"BRL",currency:"BRL",out:"2027-01-17",back:"2027-01-24",total:950};
+  const us={...br,id:2,d:"BCN",market:"USD",currency:"USD",total:1190,booking:"not exposed"};
+  const [real, converted] = parseImmLocalCatalog([br,us,{...br,id:3,seats:0}],5.6065);
+  expect(real).toMatchObject({origin:"Guarulhos",destination:"Fortaleza",priceBrl:950});
+  expect(converted.priceBrl).toBe(6905.25);
+  expect(converted).not.toHaveProperty("booking");
+  expect(parseImmLocalCatalog([us])[0].priceBrl).toBeUndefined();
+  expect(()=>parseImmLocalCatalog([{...br,o:"__proto__"}])).toThrow();
 });
