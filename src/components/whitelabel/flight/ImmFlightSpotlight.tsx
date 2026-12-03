@@ -51,6 +51,8 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
   const [catalog, setCatalog] = useState(localCatalog);
   const [importStatus, setImportStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const [shown, setShown] = useState(24);
+  useEffect(() => { setShown(24); }, [full, market, origin, dest, month]);
   const [edges, setEdges] = useState({ start: true, end: true });
   const rail = useRef<HTMLUListElement>(null);
   const drag = useRef<{id:number; x:number; scroll:number; moved:boolean} | null>(null);
@@ -65,7 +67,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
   const destinations = [...new Set(fromOrigin.map(row => row.destination))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
   const months = catalog ? flightSearchMonths(fromOrigin.filter(row => !dest || row.destination === dest)) : [];
   const filtered = fromOrigin.filter(r => (!dest || r.destination === dest) && (!month || r.out.startsWith(month)));
-  const rows = full ? filtered : pickFlightSpotlight(source, market, now);
+  const rows = full ? filtered.slice(0,shown) : pickFlightSpotlight(source, market, now);
   const resultsHref = (d = dest, m = month, from = origin) => {
     const params = new URLSearchParams({ tipo: market });
     if (from) params.set("origem", from);
@@ -142,8 +144,14 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
 
   const searchBox = (
     <div aria-label="Busca de passagens" className="mt-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-      <div className="mb-4 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
-        <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Encontre sua próxima viagem</h3>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
+          <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Encontre sua próxima viagem</h3>
+        </div>
+        {!full && <Link to={resultsHref("", "", "")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          Ver todos os bloqueios <ArrowRight size={16} aria-hidden />
+        </Link>}
       </div>
       <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-[1fr_1fr_1fr_auto]")}>
         <label className="grid gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><Plane size={15} className="text-primary" aria-hidden /> Origem</span>
@@ -164,12 +172,11 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
     <section id="passagens-aereas" aria-labelledby="imm-flights-title" className="scroll-mt-28 bg-white text-slate-950">
       <div className={container + " py-12 md:py-16"}>
         {full && <Link to={IMM_FLIGHT_HOME_PREVIEW_PATH + "#passagens-aereas"} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft size={16} aria-hidden /> Voltar para a página inicial</Link>}
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>
-            <h2 id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</h2>
-          </div>
-          <div role="group" aria-label="Tipo de voo" className="inline-flex gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm">
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>
+        <h2 id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</h2>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:flex-nowrap">
+          <p className="min-w-0 text-sm text-slate-600 md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela agência.</p>
+          <div role="group" aria-label="Tipo de voo" className="ml-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm">
             {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
               onClick={()=>selectMarket(type)}
               className={"rounded-full px-4 py-2.5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary " + (type === market ? "!bg-primary !text-primary-foreground" : "!bg-white !text-slate-800 hover:!bg-slate-100")}>
@@ -177,7 +184,6 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
             </button>)}
           </div>
         </div>
-        <p className="mt-3 text-sm text-slate-600 md:text-base lg:whitespace-nowrap">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela agência.</p>
         {full && searchBox}
         <div className="relative mt-5">
           <ul key={market} ref={rail} id="imm-flight-rail" onScroll={updateEdges}
@@ -194,8 +200,11 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
           {!full && !edges.end && <button className={arrow+" right-1"} type="button" aria-label="Próximas saídas" aria-controls="imm-flight-rail" onClick={()=>shift(1)}><ArrowRight size={18} aria-hidden /></button>}
         </div>
         {!rows.length && <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm" role="status">Nenhuma saída para esses filtros.</p>}
-        {!full && searchBox}
         <ImmFlightPhotoCredits images={rows.map(row=>row.image)} />
+        {full && filtered.length > rows.length && <div className="mt-6 flex justify-center">
+          <button type="button" className={action} onClick={()=>setShown(n=>n+24)}>Mostrar mais bloqueios</button>
+        </div>}
+        {!full && searchBox}
         {full && query.get("catalogo") === "local" && <details className="mt-4 text-xs text-slate-600">
           <summary className="w-fit cursor-pointer underline">Carregar catálogo nesta prévia</summary>
           <label className="mt-2 block">Arquivo JSON de referência <input className="mt-1 block max-w-full" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{void importFile(e.target.files?.[0]);e.target.value="";}} /></label>

@@ -256,8 +256,8 @@ export function InlineFlightPhotoCredit({ image }: { image: string }) {
 export function ImmFlightPhotoCredits({ images }: { images: string[] }) {
   const keys = [...new Set(images.map(photoKey))].filter(key => credits[key]);
   if (!keys.length) return null;
-  return <details className="mt-4 text-xs text-slate-600">
-    <summary className="w-fit cursor-pointer underline">Créditos das fotos</summary>
+  return <details className="ml-auto mt-2 w-fit max-w-full text-xs text-slate-600">
+    <summary className="ml-auto w-fit cursor-pointer underline">Créditos das fotos</summary>
     <ul className="mt-2 space-y-2">{keys.map(key => {
       const p = credits[key];
       return <li key={key}>
