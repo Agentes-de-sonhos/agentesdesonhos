@@ -24,11 +24,15 @@ import { titleForPath } from "@/workspace/routeTitle";
 import { AgencyCommunityGate } from "./AgencyCommunityGate";
 import { isSiteLabDemoHost } from "@/lib/sitelabModels";
 import { NewSiteRequestAlert } from "@/components/leads/NewSiteRequestAlert";
+import { canPreviewImmFlightSearch, IMM_FLIGHT_SEARCH_PILOT_PATH } from "@/lib/flightSearchPilot";
 
 /**
  * Páginas administrativas reutilizadas da plataforma. Comunidade, Academy,
  * Notícias e Gamificação ficam de fora por definição do escopo (Etapa 1).
  */
+const ImmFlightSearchPilot = lazy(() => import("@/pages/whitelabel/FlightSearchPilotPage").then(
+  ({ ImmFlightSearchPilotPage }) => ({ default: ImmFlightSearchPilotPage }),
+));
 const AgencyAdminHome = lazy(() => import("@/pages/whitelabel/admin/AgencyAdminHome"));
 const MeusProjetos = lazy(() => import("@/pages/MeusProjetos"));
 const Agenda = lazy(() => import("@/pages/Agenda"));
@@ -85,6 +89,14 @@ function e(Page: ComponentType) {
  * exatamente como a plataforma principal faz com o DashboardLayout.
  */
 function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalInfo; siteLab?: boolean }) {
+  const { user } = useAuth();
+  const immPilot = canPreviewImmFlightSearch({
+    requestHost: typeof window === "undefined" ? "" : window.location.hostname,
+    portalHost: info.hostname,
+    ownerId: info.user_id,
+    userId: user?.id,
+    siteLab,
+  });
   const community = (
     <AgencyCommunityGate siteLab={siteLab || isSiteLabDemoHost(info.hostname)}>
       {e(Community)}
@@ -152,6 +164,7 @@ function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalIn
   const routes = useRoutes([
     { path: AGENCY_ADMIN_HOME, element: home },
     { path: "/dashboard", element: home },
+    ...(immPilot ? [{ path: IMM_FLIGHT_SEARCH_PILOT_PATH, element: e(ImmFlightSearchPilot) }] : []),
     { path: "/gestao/comunidade", element: community },
     { path: "/comunidade/*", element: community },
     ...pagePairs.map(([sub, Page]) => ({ path: `/gestao/${sub}`, element: e(Page) })),

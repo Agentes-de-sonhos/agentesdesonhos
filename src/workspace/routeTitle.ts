@@ -64,6 +64,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/gestao/crm/clientes": "Clientes",
   "/gestao/reservas": "Central de Solicitações",
   "/gestao/site/resorts": "Resorts no Brasil",
+  "/gestao/site/piloto-voo-hotel": "Piloto de voo + hotel",
   "/gestao/financeiro": "Gestão Financeira",
   "/gestao/criar/orcamento": "Novo Orçamento",
   "/gestao/criar/carteira": "Carteira Digital",

@@ -6,3 +6,9 @@
 - Entrada do catálogo local: array de `{id, o, d, out, back, air, currency, market, total}`; aeroportos em IATA; datas ISO; BRL e USD; valor final do aéreo com taxas na moeda original. Use `currency: null, total: null` para itens internacionais sem valor. Não use zeros nem preços inventados.
 - A conversão demonstrativa usa PTAX venda + 3,5%, com data exibida e proteção contra câmbio antigo. Não representa o câmbio da RCA. O preço do aéreo não inclui hotel e traslados; ambos são obrigatórios nesse pacote.
 - Antes de ativar publicamente: confirmar tarifas, estoque, câmbio, bagagem, parcelamento e regras com a RCA; servir só projeção aprovada e atual por agência via backend; respeitar estado inicial e escopo autorizado; conectar o formulário ao fluxo existente de CRM por hostname e testar com dados fictícios sem notificações reais. Não expor a planilha em migrations ou em assets estáticos. Confirmar o uso de cada fotografia no contexto final e preservar a atribuição por foto.
+
+## Primeira agência: IMM Turismo
+
+- Primeira fase interna: `/gestao/site/piloto-voo-hotel` somente em `immturismo.com.br` e `www.immturismo.com.br`, depois da verificação do usuário pelo painel e para a conta titular da agência. Sem menu público; nenhuma rota oficial de visitantes é ativada.
+- Identidade da IMM e São Paulo como origem inicial quando disponível; a configuração de origem só afeta a aba de teste. O iframe é apenas uma simulação e não recebe do painel dados da conta, sessão ou catálogo. O seletor local é para JSON de teste, em memória.
+- Liberação comercial, em uma etapa separada: validar disponibilidade, preço e regras atuais com a RCA; criar catálogo privado e saída pública minimizada, com acesso e escopo explícito da IMM; vincular ao fluxo de solicitações da agência e testar sem notificações reais antes de ativar o menu. Não alterar o coletor de cotações da home.

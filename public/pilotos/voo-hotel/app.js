@@ -5,6 +5,13 @@ const cities={"REC": "Recife", "FOR": "Fortaleza", "BPS": "Porto Seguro", "SSA":
 const photoKey = d => ({ EZE: "AEP", GIG: "SDU" }[d] || d);
 const $=id=>document.getElementById(id), fmtDate=d=>d.split("-").reverse().join("/"), fmtMoney=x=>"R$ "+x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 let type="BRL", limit=6, current=null, trigger=null;
+// Presentation only. The fragment grants no access and carries no agency data.
+if (location.hash === "#imm") {
+  document.documentElement.classList.add("theme-imm");
+  document.title = "Voo + hotel | IMM Turismo — piloto";
+  $("agency-name").textContent = "IMM Viagens e Turismo";
+  $("agency-footer").textContent = "IMM Viagens e Turismo";
+}
 let lastFx=fxLatest([fxReadCache(),FX_VERIFIED_SEED]), fxBusy=false, fxAttempt=0;
 const currentFx=()=>fxFresh(lastFx)?lastFx:null;
 function totalBRL(a){return a.currency==="USD"?fxBrl(a.total,currentFx()):a.total;}
