@@ -71,6 +71,8 @@ const UsVisaLandingPage = lazy(() => import("@/pages/whitelabel/UsVisaLandingPag
 const DmcPortugalLandingPage = lazy(() => import("@/pages/whitelabel/DmcPortugalLandingPage"));
 const AgencyBlogPage = lazy(() => import("@/pages/whitelabel/AgencyBlogPage"));
 const AgencyBlogPostPage = lazy(() => import("@/pages/whitelabel/AgencyBlogPostPage"));
+import { FLIGHT_SEARCH_PILOT_PATH, flightSearchPilotEnabled } from "@/lib/flightSearchPilot";
+const FlightSearchPilotPage = lazy(() => import("@/pages/whitelabel/FlightSearchPilotPage"));
 const AgencyLinksPage = lazy(() => import("@/pages/whitelabel/AgencyLinksPage"));
 
 /** 100 Limites: URLs antigas do portfólio DMC apontam para âncoras da landing única. */
@@ -297,6 +299,9 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
               </AgencySiteLayout>
             }
           >
+            {typeof window !== "undefined" && flightSearchPilotEnabled(import.meta.env.DEV, window.location.hostname) && (
+              <Route path={FLIGHT_SEARCH_PILOT_PATH} element={<FlightSearchPilotPage />} />
+            )}
             <Route path="/ofertas/:slug" element={<AgencyOfferDetail info={info} />} />
             <Route path="/circuitos/:slug" element={<CircuitTourPage info={info} />} />
             {/* Página de navio (compartilhada por todas as agências; pedido entra no CRM do domínio). */}

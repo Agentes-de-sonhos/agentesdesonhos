@@ -177,6 +177,8 @@ const DashboardFornecedor = lazy(() => import("./pages/DashboardFornecedor"));
 const AgendaTrade = lazy(() => import("./pages/AgendaTrade"));
 const FaturaPublica = lazy(() => import("./pages/FaturaPublica"));
 const AdsBriefingPreview = lazy(() => import("./pages/adsPreview/AdsBriefingPreview"));
+import { FLIGHT_SEARCH_PILOT_PATH, flightSearchPilotEnabled } from "@/lib/flightSearchPilot";
+const FlightSearchPilotPage = lazy(() => import("@/pages/whitelabel/FlightSearchPilotPage"));
 const SiteLabRoot = lazy(() => import("./pages/sitelab/SiteLabRoot"));
 const SiteLabAdminEntry = lazy(() => import("./pages/sitelab/SiteLabAdminEntry"));
 /** Converte navegação SPA para /sitelab-base/gestao* em carregamento real. */
@@ -265,6 +267,9 @@ const App = () => {
           <RoutePermissionGuard>
           <Routes>
 
+            {flightSearchPilotEnabled(import.meta.env.DEV, window.location.hostname) && (
+              <Route path={FLIGHT_SEARCH_PILOT_PATH} element={<FlightSearchPilotPage />} />
+            )}
             <Route path="/auth" element={
               window.location.hostname.startsWith("ativar-cartao") ? (
                 <AtivarCartao />
