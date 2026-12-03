@@ -797,7 +797,11 @@ export default function AgencySiteHome({
 
   const current = slides[slide];
   const innovatiCruiseHeadline = innovatiOfficial && current?.title === "Seu próximo destino pode começar no mar";
-  const heroImagePositionClass = innovatiCruiseHeadline ? "object-[78%_center] md:object-center" : {
+  // Keep the Belvedere roof in frame on wide screens while revealing the gardens below.
+  const immViennaHero = profile.key === "immOfficial" && current?.image === DESTINATION_IMAGES.immViennaNight;
+  const heroImagePositionClass = immViennaHero
+    ? "object-[50%_58%] md:object-[50%_68%] xl:object-[50%_65%] 2xl:object-[50%_62%] min-[2000px]:object-[50%_57%]"
+    : innovatiCruiseHeadline ? "object-[78%_center] md:object-center" : {
     varenna: "object-[66%_center] md:object-[center_52%]",
     santoriniShip: "object-[64%_center] md:object-[center_58%]",
     airportTraveler: "object-[68%_center] md:object-[64%_28%]",
