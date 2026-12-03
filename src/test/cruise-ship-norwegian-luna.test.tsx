@@ -157,7 +157,21 @@ describe("Norwegian Luna", () => {
     expect(container.querySelectorAll(".csp-route-summaries a")).toHaveLength(0);
     expect(screen.queryByText(/^Resumos de temporada vêm/)).toBeNull();
     expect(screen.queryByRole("link", { name: /Ficha oficial do itinerário/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/Escolha uma região: Caribe e Bahamas/)).toBeInTheDocument();
+    const ports = screen.getByRole("group", { name: "Escolha de onde quer embarcar para ver os roteiros." });
+    const miami = within(ports).getByRole("button", { name: /^Miami Caribe e Bahamas/ });
+    const novaYork = within(ports).getByRole("button", { name: /^Nova York Bermudas/ });
+    expect(within(ports).getByText("ou")).toBeInTheDocument();
+    expect(miami).toHaveAttribute("aria-pressed", "true");
+    const itinerary = screen.getByRole("combobox", { name: "Itinerário" });
+    const florida = within(itinerary).getAllByRole("option").map(o => o.textContent);
+    fireEvent.click(novaYork);
+    expect(novaYork).toHaveAttribute("aria-pressed", "true");
+    expect(miami).toHaveAttribute("aria-pressed", "false");
+    const bermuda = within(itinerary).getAllByRole("option").map(o => o.textContent);
+    expect(bermuda).not.toEqual(florida);
+    expect(bermuda.every(text => /Bermudas/i.test(text ?? ""))).toBe(true);
+    fireEvent.click(miami);
+    expect(within(itinerary).getAllByRole("option").map(o => o.textContent)).toEqual(florida);
   });
   it("shows the supplied Elton poster only in the Luna preview Entertainment tab", () => {
     render(<MemoryRouter initialEntries={["/preview/navios/ncl/norwegian-luna"]}><Routes><Route path="/preview/navios/:line/:ship" element={<CruiseShipLovablePreview />} /></Routes></MemoryRouter>);

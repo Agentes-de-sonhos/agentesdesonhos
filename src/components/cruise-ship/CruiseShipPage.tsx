@@ -1,5 +1,5 @@
 import { canShowAgencyLuna, isLunaShip } from "@/lib/cruiseShips/lunaAgencyRelease";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./cruiseShipPage.css";
@@ -390,10 +390,25 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
               {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p>{!routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
             </div>
             {!routeStyle?.compactSummaries && <p className="note">Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência.</p>}
-            {lunaEditorial && <p className="luna-route-guide">Escolha uma região: Caribe e Bahamas, com saída de Miami, ou Bermudas, com saída de Nova York. Depois, selecione um itinerário para ver as escalas no mapa.</p>}
-            <div className="route-tabs" role="tablist" aria-label="Regiões dos roteiros">
+            {lunaEditorial ? <>
+              <p className="luna-route-guide" id="csp-luna-embarkation">Escolha de onde quer embarcar para ver os roteiros.</p>
+              <div className="route-tabs luna-port-options" role="group" aria-labelledby="csp-luna-embarkation">
+                {productRegions.map((r, i) => {
+                  const [destination, city] = r.split(" · ");
+                  const selected = productRegion === r;
+                  return <Fragment key={r}>
+                    {i > 0 && <span className="luna-port-or" aria-hidden="true">ou</span>}
+                    <button type="button" aria-pressed={selected} className={selected ? "active" : undefined} onClick={() => setProductRegion(r)}>
+                      <span className="luna-port-city">{city || destination}</span>
+                      {city && <span className="luna-port-destination">{destination}</span>}
+                      <small>{products.filter(p => p.region === r).length} itinerários oficiais</small>
+                    </button>
+                  </Fragment>;
+                })}
+              </div>
+            </> : <div className="route-tabs" role="tablist" aria-label="Regiões dos roteiros">
               {productRegions.map((r) => <button key={r} role="tab" aria-selected={productRegion === r} className={productRegion === r ? "active" : undefined} onClick={() => setProductRegion(r)}><span>{r}</span><small>{products.filter(p => p.region === r).length} itinerários oficiais</small></button>)}
-            </div>
+            </div>}
             <div className="route-selectors"><label>Itinerário<select aria-label="Itinerário" value={productCode} onChange={(e) => setProductCode(e.target.value)}>{regionProducts.map(p => <option key={p.code} value={p.code}>{p.nights} noites · {p.title}</option>)}</select></label></div>
             <div className="route-explorer">
               <div className="map-wrapper">

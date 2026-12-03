@@ -427,6 +427,25 @@
 .csp.csp.csp.csp-luna-editorial [data-testid="product-routes"] .route-selectors select { width: min(100%, 36rem); }
 .csp.csp.csp.csp-luna-editorial .luna-route-guide { margin: 24px 0 10px; }
 .csp.csp.csp.csp-luna-editorial .luna-route-guide + .route-tabs { margin-top: 0; }
+.csp.csp.csp.csp-luna-editorial .luna-port-options {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.csp.csp.csp.csp-luna-editorial .luna-port-options button { display: block; cursor: pointer; }
+.csp.csp.csp.csp-luna-editorial .luna-port-city { font-size: clamp(18px, 3vw, 25px); line-height: 1.25; }
+.csp.csp.csp.csp-luna-editorial .luna-port-destination { margin-top: 3px; font-size: 14px; }
+.csp.csp.csp.csp-luna-editorial .luna-port-options small { margin-top: 7px; }
+.csp.csp.csp.csp-luna-editorial .luna-port-or {
+  align-self: center;
+  justify-self: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 479px) {
+  .csp.csp.csp.csp-luna-editorial .luna-port-options { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+
 
 /* Desktop mascot sits in the right-hand space of the intro, flush with the card base. */
 @media (min-width: 801px) {
