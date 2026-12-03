@@ -491,3 +491,36 @@
   .csp.csp.csp.csp-luna-editorial .stats b { margin: 0; font-size: clamp(16px, 5vw, 21px); }
   .csp.csp.csp.csp-luna-editorial .stats span { font-size: clamp(12px, 3.5vw, 14px); }
 }
+
+
+/* Same swipe-and-snap behavior as the agency homepage highlights, on the Luna only. */
+.csp.csp.csp .csp-luna-swipe-hint { display: none; }
+@media (max-width: 767px) {
+  .csp.csp.csp .csp-luna-swipe-hint {
+    display: block;
+    margin: 22px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .csp.csp.csp .csp-luna-season-rail {
+    display: flex;
+    gap: 16px;
+    margin: 10px -20px 0;
+    padding: 0 20px 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: thin;
+  }
+  .csp.csp.csp .csp-luna-season-rail > article {
+    flex: 0 0 80vw;
+    min-width: 0;
+    padding: 22px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .csp.csp.csp .csp-luna-season-rail > article { flex-basis: 58vw; }
+}

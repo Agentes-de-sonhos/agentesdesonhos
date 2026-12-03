@@ -374,7 +374,13 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         <section id="csp-roteiros">
           <div className="section-head route-section-head"><div><div className="eyebrow">{ship.routes.eyebrow}</div><h2>{ship.routes.titleA}<em>{ship.routes.titleB}</em></h2></div><p>{ship.routes.text}</p></div>
           {products.length > 0 ? <div data-testid="product-routes">
-            <div className={routeStyle?.compactSummaries ? "csp-route-summaries csp-route-summaries-compact" : "csp-route-summaries"}>
+            {lunaEditorial && <p className="csp-luna-swipe-hint">Deslize para ver as outras temporadas <span aria-hidden="true">→</span></p>}
+            <div
+              className={`csp-route-summaries${routeStyle?.compactSummaries ? " csp-route-summaries-compact" : ""}${lunaEditorial ? " csp-luna-season-rail" : ""}`}
+              role={lunaEditorial ? "region" : undefined}
+              aria-label={lunaEditorial ? "Temporadas do Norwegian Luna" : undefined}
+              tabIndex={lunaEditorial ? 0 : undefined}
+            >
               {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p>{!routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
             </div>
             {!routeStyle?.compactSummaries && <p className="note">Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência.</p>}

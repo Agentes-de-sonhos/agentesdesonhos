@@ -44,6 +44,13 @@ describe("Norwegian Luna", () => {
     expect(page).toHaveClass("csp-luna-editorial");
     expect(within(page).queryByRole("navigation", { name: "Seções" })).not.toBeInTheDocument();
     expect(within(page).getByRole("link", { name: /Conhecer os roteiros/ })).toHaveAttribute("href", "#csp-roteiros");
+    const seasons = within(page).getByRole("region", { name: "Temporadas do Norwegian Luna" });
+    expect(seasons).toHaveClass("csp-luna-season-rail");
+    expect(seasons).toHaveAttribute("tabindex", "0");
+    expect(within(seasons).getAllByRole("article")).toHaveLength(3);
+    expect(within(seasons).getByText(/até abril de 2027/i)).toBeInTheDocument();
+    expect(within(seasons).getByText(/abril a outubro de 2027/i)).toBeInTheDocument();
+    expect(within(seasons).getByText(/outubro de 2027 a abril de 2028/i)).toBeInTheDocument();
     expect(within(page).getByText("3.565")).toBeInTheDocument();
     expect(within(page).queryByRole("button", { name: "Ver ficha técnica" })).not.toBeInTheDocument();
     expect(within(page).queryByText("Mais tempo ao ar livre", { exact: true })).not.toBeInTheDocument();
