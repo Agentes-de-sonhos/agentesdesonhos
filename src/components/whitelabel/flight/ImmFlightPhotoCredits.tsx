@@ -239,19 +239,24 @@ const credits = {
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 } as Record<string, { title: string; author: string; source: string; license: string; licenseUrl: string }>;
+function photoKey(image: string) {
+  return image.split("/").at(-1)?.replace(/\.webp$/, "") ?? "";
+}
+
+// Recife's author requires a credit that is visible even with the disclosure closed.
+export function InlineFlightPhotoCredit({ image }: { image: string }) {
+  const key = photoKey(image);
+  if (key !== "rec" && key !== "poa") return null;
+  const p=credits[key];
+  return <p className="border-t border-slate-100 px-4 py-2 text-[11px] leading-snug text-slate-600">
+    Foto: {p.author} / <a data-imm-photo-credit href={p.licenseUrl} target="_blank" rel="noreferrer" className="underline">{p.license}</a>
+  </p>;
+}
+
 export function ImmFlightPhotoCredits({ images }: { images: string[] }) {
-  const keys = [...new Set(images.map(image => image.split("/").at(-1)?.replace(/\.webp$/, "") ?? ""))].filter(key => credits[key]);
+  const keys = [...new Set(images.map(photoKey))].filter(key => credits[key]);
   if (!keys.length) return null;
-  return <div className="mt-4 text-xs text-slate-600">
-    {keys.includes("rec") && <p className="leading-relaxed">
-      Foto de Recife: Arne Müseler / arne-mueseler.com / <a data-imm-photo-credit href={credits.rec.licenseUrl} target="_blank" rel="noreferrer" className="underline">{credits.rec.license}</a>
-      {" · imagem redimensionada e enquadrada"}
-    </p>}
-    {keys.includes("poa") && <p className="leading-relaxed">
-      Foto de Porto Alegre: <a data-imm-photo-credit href={credits.poa.source} target="_blank" rel="noreferrer" className="underline">{credits.poa.author}</a>
-      {" · imagem redimensionada e enquadrada"}
-    </p>}
-    <details className="mt-2">
+  return <details className="mt-4 text-xs text-slate-600">
     <summary className="w-fit cursor-pointer underline">Créditos das fotos</summary>
     <ul className="mt-2 space-y-2">{keys.map(key => {
       const p = credits[key];
@@ -261,6 +266,5 @@ export function ImmFlightPhotoCredits({ images }: { images: string[] }) {
         {" · enquadramento e tamanho adaptados"}
       </li>;
     })}</ul>
-    </details>
-  </div>;
+  </details>;
 }

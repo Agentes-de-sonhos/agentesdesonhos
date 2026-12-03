@@ -23,7 +23,7 @@ export function isImmFlightHomePreview(
 
 export type FlightMarket = "nacional" | "internacional";
 export type FlightSpotlightRow = {
-  id: string; market: FlightMarket; destination: string; airport: string; origin?: string; out: string;
+  id: string; market: FlightMarket; destination: string; airport: string; origin?: string; airline?: string; out: string;
   back: string; image: string; priceBrl?: number; estimated?: boolean; sample?: boolean;
 };
 
@@ -88,7 +88,7 @@ export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpo
   const rows: FlightSpotlightRow[] = [];
   for (const item of input) {
     if (!item || typeof item !== "object") throw new Error("Saída inválida.");
-    const {id, o, d, out, back, market, total, currency} = item;
+    const {id, o, d, out, back, market, total, currency, air} = item;
     if (!Number.isSafeInteger(id) || id < 0 || ids.has(String(id)) || typeof o !== "string" || typeof d !== "string" || !Object.prototype.hasOwnProperty.call(airports,o) || !Object.prototype.hasOwnProperty.call(cities,d)
      || !realDate(out) || !realDate(back) || out > back || !["BRL","USD"].includes(market)
      || (currency === null ? total !== null : currency !== market || !Number.isFinite(total) || total <= 0 || total > 1000000)) {
@@ -102,6 +102,7 @@ export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpo
       : undefined;
     rows.push({id:String(id),market:market === "BRL" ? "nacional" : "internacional",
       airport:o, origin:airports[o], destination:cities[d], out, back,
+      airline: typeof air === "string" && /^[\p{L}\p{N} .+&'()-]{1,40}$/u.test(air) ? air : undefined,
       image: key === "JJD" || key === "CLV" ? "" : "/pilotos/voo-hotel/photos/" + key.toLowerCase() + ".webp",
       priceBrl: currency === "BRL" ? total : converted, estimated: converted != null});
   }

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { ArrowLeft, ArrowRight, CalendarDays, MapPin, Plane, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, CreditCard, MapPin, Plane, Search } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   flightSearchMonths, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
   lookupImmPtAX, parseImmLocalCatalog, IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH,
   type FlightMarket, type FlightSpotlightRow,
 } from "@/lib/immFlightSpotlight";
-import { ImmFlightPhotoCredits } from "./ImmFlightPhotoCredits";
+import { ImmFlightPhotoCredits, InlineFlightPhotoCredit } from "./ImmFlightPhotoCredits";
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const day = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", timeZone: "UTC" });
@@ -24,19 +24,20 @@ function FlightCard({ row, href }: { row: FlightSpotlightRow; href?: string }) {
     <div className="p-4">
       <h3 className="text-lg font-semibold leading-snug text-slate-950">{row.destination}</h3>
       <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-600"><Plane size={14} aria-hidden /> Saída de {row.origin || "Guarulhos"} ({row.airport})</p>
-      {row.sample ? <p className="mt-4 border-t border-slate-100 pt-3 text-sm font-semibold text-slate-950">Consultar saídas</p> : <>
-        <div className="my-3 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">
-          <div><span className="block">Ida</span><time dateTime={row.out} className="font-semibold">{fmt(row.out)}</time></div>
-          <div><span className="block">Volta</span><time dateTime={row.back} className="font-semibold">{fmt(row.back)}</time></div>
-        </div>
-        <p className="text-base font-semibold text-slate-950">{row.priceBrl == null ? "Preço sob consulta" : money.format(row.priceBrl)}</p>
-        {row.priceBrl != null && <p className="text-xs text-slate-600">{row.estimated ? "Estimativa do aéreo" : "Aéreo"} por pessoa, com taxas</p>}
-      </>}
+      {row.airline && <p className="mt-1 text-xs text-slate-600">Companhia: {row.airline}</p>}
+      <div className="my-3 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">
+        <div><span className="block">Ida</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.out} className="font-semibold">{fmt(row.out)}</time>}</div>
+        <div><span className="block">Volta</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.back} className="font-semibold">{fmt(row.back)}</time>}</div>
+      </div>
+      <p className="text-base font-semibold text-slate-950">{row.priceBrl == null ? "Aéreo sob consulta" : money.format(row.priceBrl)}</p>
+      {row.priceBrl != null && <p className="text-xs text-slate-600">{row.estimated ? "Estimativa do aéreo" : "Aéreo"} por pessoa, com taxas</p>}
+      <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><CreditCard size={14} aria-hidden /> Consulte em até 10×</p>
     </div>
   </>;
   return (
     <article className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      {href ? <Link draggable={false} className="block h-full hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" to={href}>{content}</Link> : content}
+      {href ? <Link draggable={false} className="block hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" to={href}>{content}</Link> : content}
+      <InlineFlightPhotoCredit image={row.image} />
     </article>
   );
 }
@@ -142,7 +143,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
   const searchBox = (
     <div aria-label="Busca de passagens" className="mt-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="mb-4 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
-        <div><h3 className="text-base font-semibold">Encontre sua próxima saída</h3><p className="text-sm text-slate-600">Escolha de onde sair, para onde ir e quando viajar.</p></div>
+        <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Encontre sua próxima viagem</h3>
       </div>
       <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-[1fr_1fr_1fr_auto]")}>
         <label className="grid gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><Plane size={15} className="text-primary" aria-hidden /> Origem</span>
@@ -165,18 +166,18 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
         {full && <Link to={IMM_FLIGHT_HOME_PREVIEW_PATH + "#passagens-aereas"} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft size={16} aria-hidden /> Voltar para a página inicial</Link>}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Saídas aéreas</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>
             <h2 id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</h2>
-            <p className="mt-2 max-w-xl text-sm text-slate-600 md:text-base">Os valores são do aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela agência.</p>
           </div>
-          <div role="group" aria-label="Tipo de voo" className="inline-flex gap-1 rounded-full bg-primary/10 p-1 text-sm">
+          <div role="group" aria-label="Tipo de voo" className="inline-flex gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm">
             {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
               onClick={()=>selectMarket(type)}
-              className={"rounded-full px-4 py-2.5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary " + (type === market ? "bg-primary text-primary-foreground" : "text-slate-800 hover:bg-primary/15")}>
+              className={"rounded-full px-4 py-2.5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary " + (type === market ? "!bg-primary !text-primary-foreground" : "!bg-white !text-slate-800 hover:!bg-slate-100")}>
               {type === "nacional" ? "Nacionais" : "Internacionais"}
             </button>)}
           </div>
         </div>
+        <p className="mt-3 text-sm text-slate-600 md:text-base lg:whitespace-nowrap">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela agência.</p>
         {full && searchBox}
         <div className="relative mt-5">
           <ul key={market} ref={rail} id="imm-flight-rail" onScroll={updateEdges}
@@ -195,12 +196,12 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
         {!rows.length && <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm" role="status">Nenhuma saída para esses filtros.</p>}
         {!full && searchBox}
         <ImmFlightPhotoCredits images={rows.map(row=>row.image)} />
-        <details className="mt-4 text-xs text-slate-600">
+        {full && query.get("catalogo") === "local" && <details className="mt-4 text-xs text-slate-600">
           <summary className="w-fit cursor-pointer underline">Carregar catálogo nesta prévia</summary>
           <label className="mt-2 block">Arquivo JSON de referência <input className="mt-1 block max-w-full" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{void importFile(e.target.files?.[0]);e.target.value="";}} /></label>
           <p className="mt-1">O arquivo fica só nesta sessão do navegador. Não é enviado nem publicado.</p>
           {(importStatus || busy || catalog) && <p role="status" className="mt-1 font-medium">{busy ? "Carregando saídas…" : importStatus || "Catálogo local carregado. Disponibilidade sob consulta."}</p>}
-        </details>
+        </details>}
       </div>
     </section>
   );
