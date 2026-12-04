@@ -44,6 +44,10 @@ function FlightCard({ row, href }: { row: FlightSpotlightRow; href?: string }) {
 
 export default function ImmFlightSpotlight({ full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { full?: boolean; container?: string }) {
   const [query] = useSearchParams();
+  const canLoadReferenceCatalog = query.get("catalogo") === "local"
+    && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
+      window.location.pathname.replace(/\/$/, ""),
+    );
   const [market, setMarket] = useState<FlightMarket>(full && query.get("tipo") === "internacional" ? "internacional" : "nacional");
   const [origin, setOrigin] = useState(full ? query.get("origem") || "" : "");
   const [dest, setDest] = useState(full ? query.get("destino") || "" : "");
@@ -149,21 +153,25 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
           <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Encontre sua próxima viagem</h3>
         </div>
-        {!full && <Link to={resultsHref("", "", "")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          Ver todos os bloqueios <ArrowRight size={16} aria-hidden />
-        </Link>}
       </div>
-      <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-[1fr_1fr_1fr_auto]")}>
-        <label className="grid gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><Plane size={15} className="text-primary" aria-hidden /> Origem</span>
+      <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]")}>
+        <label className="grid min-w-0 gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><Plane size={15} className="text-primary" aria-hidden /> Origem</span>
           <select className={select} value={origin} onChange={e=>{setOrigin(e.target.value);setDest("");setMonth("");}}><option value="">Qualquer origem</option>{origins.map(([code,name])=><option key={code} value={code}>{name} ({code})</option>)}</select>
         </label>
-        <label className="grid gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><MapPin size={15} className="text-primary" aria-hidden /> Destino</span>
+        <label className="grid min-w-0 gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><MapPin size={15} className="text-primary" aria-hidden /> Destino</span>
           <select className={select} value={dest} onChange={e=>{setDest(e.target.value);setMonth("");}}><option value="">Qualquer destino</option>{destinations.map(d=><option key={d}>{d}</option>)}</select>
         </label>
-        <label className="grid gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><CalendarDays size={15} className="text-primary" aria-hidden /> Mês da saída</span>
+        <label className="grid min-w-0 gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><CalendarDays size={15} className="text-primary" aria-hidden /> Mês da saída</span>
           <select className={select} value={month} onChange={e=>setMonth(e.target.value)}><option value="">Todos os meses</option>{months.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}</select>
         </label>
-        {!full && <Link className={action} to={resultsHref()}><Search size={16} aria-hidden /> Buscar passagens</Link>}
+        {!full && (
+          <div className="grid gap-2 sm:grid-cols-2 md:col-span-3 lg:col-span-1 lg:flex">
+            <Link className={action + " whitespace-nowrap"} to={resultsHref()}><Search size={16} aria-hidden /> Buscar passagens</Link>
+            <Link to={resultsHref("", "", "")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Ver todos os bloqueios <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -185,6 +193,12 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
           </div>
         </div>
         {full && searchBox}
+        {canLoadReferenceCatalog && <details open className="mt-4 text-xs text-slate-600">
+          <summary className="w-fit cursor-pointer underline">Carregar catálogo nesta prévia</summary>
+          <label className="mt-2 block">Arquivo JSON de referência <input className="mt-1 block max-w-full" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{void importFile(e.target.files?.[0]);e.target.value="";}} /></label>
+          <p className="mt-1">O arquivo fica só nesta sessão do navegador. Não é enviado nem publicado.</p>
+          {(importStatus || busy || catalog) && <p role="status" className="mt-1 font-medium">{busy ? "Carregando saídas…" : importStatus || "Catálogo local carregado. Disponibilidade sob consulta."}</p>}
+        </details>}
         <div className="relative mt-5">
           <ul key={market} ref={rail} id="imm-flight-rail" onScroll={updateEdges}
             onPointerDown={full ? undefined : startDrag} onPointerMove={full ? undefined : moveDrag}
@@ -205,12 +219,6 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
           <button type="button" className={action} onClick={()=>setShown(n=>n+24)}>Mostrar mais bloqueios</button>
         </div>}
         {!full && searchBox}
-        {full && query.get("catalogo") === "local" && <details className="mt-4 text-xs text-slate-600">
-          <summary className="w-fit cursor-pointer underline">Carregar catálogo nesta prévia</summary>
-          <label className="mt-2 block">Arquivo JSON de referência <input className="mt-1 block max-w-full" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{void importFile(e.target.files?.[0]);e.target.value="";}} /></label>
-          <p className="mt-1">O arquivo fica só nesta sessão do navegador. Não é enviado nem publicado.</p>
-          {(importStatus || busy || catalog) && <p role="status" className="mt-1 font-medium">{busy ? "Carregando saídas…" : importStatus || "Catálogo local carregado. Disponibilidade sob consulta."}</p>}
-        </details>}
       </div>
     </section>
   );

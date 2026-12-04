@@ -2204,12 +2204,47 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --wl-copyright-ink: 0 0% 0%;
   padding-block: .5rem;
 }
-.wl-editorial.wl-mundo.wl-imm section[aria-label="Acompanhe a IMM"] a {
+/* Pull the parks section closer only when it follows the flights showcase. */
+#passagens-aereas:has(+ #ingressos-orlando) > div {
+  padding-bottom: 1.5rem;
+}
+#passagens-aereas + #ingressos-orlando {
+  padding-top: 1.25rem;
+}
+#passagens-aereas + #ingressos-orlando > div {
+  padding-top: 0;
+}
+@media (min-width: 768px) {
+  #passagens-aereas:has(+ #ingressos-orlando) > div {
+    padding-bottom: 2rem;
+  }
+  #passagens-aereas + #ingressos-orlando {
+    padding-top: 1.5rem;
+  }
+}
+
+/* IMM only: bring the social strip closer to the newsletter banner. */
+.wl-editorial.wl-mundo.wl-imm .wl-alt-surface:has(> #novidades + .wl-social-strip) > #novidades > div {
+  padding-bottom: 1.5rem;
+}
+.wl-editorial.wl-mundo.wl-imm #novidades + .wl-social-strip > div {
+  padding-top: 1rem;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .wl-editorial.wl-mundo.wl-imm .wl-alt-surface:has(> #novidades + .wl-social-strip) > #novidades > div {
+    padding-bottom: 2rem;
+  }
+  .wl-editorial.wl-mundo.wl-imm #novidades + .wl-social-strip > div {
+    padding-top: 1.25rem;
+  }
+}
+.wl-editorial.wl-mundo.wl-imm .wl-social-strip a {
   background-color: var(--brand-primary);
   border-color: var(--brand-primary);
   color: var(--brand-on-primary);
 }
-.wl-editorial.wl-mundo.wl-imm section[aria-label="Acompanhe a IMM"] a:is(:hover, :focus-visible) {
+.wl-editorial.wl-mundo.wl-imm .wl-social-strip a:is(:hover, :focus-visible) {
   background-color: #C9660F;
   border-color: #C9660F;
 }

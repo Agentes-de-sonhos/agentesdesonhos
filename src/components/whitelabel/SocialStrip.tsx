@@ -15,7 +15,7 @@ const PATHS: Record<Network, string> = {
 
 export function SocialStrip({ strip }: { strip: { title: string; links: { network: Network; url: string }[] } }) {
   return (
-    <section aria-label={strip.title} className="bg-background">
+    <section aria-label={strip.title} className="wl-social-strip bg-background">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 pb-14 md:pb-20">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">{strip.title}</p>
         <ul className="flex items-center gap-4">

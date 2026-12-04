@@ -36,7 +36,7 @@ function home(hostname: string, phone: string | null = null) {
 describe("IMM social links", () => {
   it.each(["immturismo.com.br", "www.immturismo.com.br"])("shows matching social links immediately below Novidades on %s", (hostname) => {
     const root = home(hostname);
-    const strip = root.querySelector('#novidades + section[aria-label="Acompanhe a IMM"]');
+    const strip = root.querySelector('#novidades + section.wl-social-strip[aria-label="Acompanhe a IMM Turismo nas redes sociais"]');
     expect(strip).not.toBeNull();
     const instagram = strip?.querySelector('a[aria-label="Instagram da agência"]');
     const facebook = strip?.querySelector('a[aria-label="Facebook da agência"]');
@@ -68,10 +68,18 @@ describe("IMM social links", () => {
     const button = within(contact).getByRole("link", { name: "Enviar" });
     expect(button.getAttribute("href")).toBe("https://wa.me/5511998765432?text=Gostaria%20de%20saber%20mais.");
   });
+  it("uses a Machu Picchu photograph in the IMM South America highlight", () => {
+    const root = home("www.immturismo.com.br");
+    const card = root.querySelector('[data-destination="america-sul"]');
+    expect(card?.querySelector("h3")).toHaveTextContent("América do Sul");
+    expect(card?.querySelector("img")).toHaveAttribute("src", "/imm/machu-picchu-brian-yang.webp");
+    expect(card?.querySelector("img")).toHaveAttribute("alt", "Ruínas de Machu Picchu e montanhas dos Andes, no Peru");
+  });
   it.each(["omundoemcores.com.br", "paraisoviagens.com", "kaributurismo.com.br"])("does not add IMM accounts to %s", (hostname) => {
     const root = home(hostname);
-    expect(root.querySelector('[aria-label="Acompanhe a IMM"]')).toBeNull();
+    expect(root.querySelector('[aria-label="Acompanhe a IMM Turismo nas redes sociais"]')).toBeNull();
     expect(root.querySelector('a[href*="instagram.com/imm_turismo"]')).toBeNull();
     expect(root.querySelector('a[href*="facebook.com/immturismo"]')).toBeNull();
+    expect(root.querySelector('img[src="/imm/machu-picchu-brian-yang.webp"]')).toBeNull();
   });
 });

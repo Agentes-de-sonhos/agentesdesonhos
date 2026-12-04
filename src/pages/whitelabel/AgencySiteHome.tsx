@@ -211,6 +211,8 @@ const DESTINATION_IMAGES: Record<string, string> = {
   // Palácio Belvedere, Viena — Alessio Medini / Pexels (https://www.pexels.com/photo/belvedere-palace-5997778/; https://www.pexels.com/license/).
   immViennaNight: "/imm/viena-belvedere-medini-5997778.webp",
   immCruise: "/imm/hero-cruzeiros.jpg",
+  // Machu Picchu: Brian Yang / Unsplash (DjfB4iRdF9g), landscape crop.
+  immMachuPicchu: "/imm/machu-picchu-brian-yang.webp",
   immLesteEuropeu: "/imm/viena-foto-original.webp",
   immDisneyCastle: disneyMagicKingdomOfficial.url,
   bagagemOrlandoMarcia: "/bagagem-na-mao/marcia-castelo-orlando.webp",
@@ -1359,7 +1361,7 @@ export default function AgencySiteHome({
                       <img
                         src={DESTINATION_IMAGES[d.image]}
                         style={d.imagePosition ? { objectPosition: d.imagePosition } : undefined}
-                        alt={d.label ? `${d.title} — ${d.label}` : d.title}
+                        alt={d.image === "immMachuPicchu" ? "Ruínas de Machu Picchu e montanhas dos Andes, no Peru" : d.label ? `${d.title} — ${d.label}` : d.title}
                         loading="lazy"
                         className="h-[360px] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03] md:h-full"
                       />

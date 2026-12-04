@@ -141,7 +141,7 @@ export function siteThemeRootClass(hostname?: string | null): string {
         ? " wl-drica"
         : h === "briefing-22-v1.preview.local" || h === "pristur.com.br" || h === "www.pristur.com.br"
         ? " wl-mundo wl-pristur-mundo"
-        : h === "immturismo.com.br" || h === "www.immturismo.com.br"
+        : h === "immturismo.com.br" || h === "www.immturismo.com.br" || h === "imm-passagens-v1.preview.local"
         ? " wl-mundo wl-shopping-mundo wl-imm"
         : h === "briefing-26-v1.preview.local"
         ? " wl-requinte"

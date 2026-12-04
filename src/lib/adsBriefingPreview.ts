@@ -2743,7 +2743,7 @@ export const IMM_OFFICIAL_PROFILE: AgencySiteProfile = {
     images: [{ src: "/imm/viena-foto-original.webp", alt: "Duas pessoas junto a uma bicicleta em um jardim em Viena", aspect: "landscape" }],
   },
   socialStrip: {
-    title: "Acompanhe a IMM",
+    title: "Acompanhe a IMM Turismo nas redes sociais",
     links: [
       { network: "instagram", url: "https://www.instagram.com/imm_turismo/" },
       { network: "facebook", url: "https://www.facebook.com/immturismo/" },
@@ -2755,7 +2755,9 @@ export const IMM_OFFICIAL_PROFILE: AgencySiteProfile = {
       // O card "Resorts no Brasil" abre a página dedicada de resorts (Immerso, 27/11/2026).
       .map(d => d.key === "resorts-brasil-review"
         ? { ...d, href: "/resorts-brasil", ctaLabel: "Ver resorts" }
-        : d),
+        : d.key === "america-sul"
+          ? { ...d, image: "immMachuPicchu", imagePosition: "50% 42%" }
+          : d),
     { key: "leste-europeu-premium-2027", image: "immLesteEuropeu", imagePosition: "65% 27%", label: "Circuito pela Europa · 2027", title: "Leste Europeu Premium", text: "Viena, Budapeste, Bratislava, Praga, Dresden e Berlim em 11 dias e 10 noites. Saídas de abril a outubro de 2027.", service: "pacotes", href: "/circuitos/leste-europeu-premium-2027", enabled: true, order: (immReviewProfile.destinations?.length ?? 0) + 1 },
   ],
   featuredExperience: undefined,

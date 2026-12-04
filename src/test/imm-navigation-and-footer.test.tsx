@@ -54,7 +54,7 @@ describe("navegação e rodapé da IMM Turismo", () => {
     expect(within(footer).getByRole("link", { name: "Falar no WhatsApp" })).toHaveAttribute("href", "https://wa.me/5511996942844");
     expect(footer.querySelector('a[href^="tel:"]')).toBeNull();
     expect(footer).not.toHaveTextContent("99694-2844");
-    const social = screen.getByRole("region", { name: "Acompanhe a IMM" });
+    const social = screen.getByRole("region", { name: "Acompanhe a IMM Turismo nas redes sociais" });
     expect(within(social).getByRole("link", { name: "Instagram da agência" })).toHaveAttribute("href", "https://www.instagram.com/imm_turismo/");
     expect(within(social).getByRole("link", { name: "Facebook da agência" })).toHaveAttribute("href", "https://www.facebook.com/immturismo/");
   });
