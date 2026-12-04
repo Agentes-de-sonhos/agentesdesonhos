@@ -1,5 +1,5 @@
 import { useOfferCardScroll } from "@/components/offers/useOfferScroll";
-import { lazy, Suspense, useMemo, useState } from "react";
+import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -130,6 +130,62 @@ export function usePublicOffers(hostname: string, enabled = true) {
   });
 }
 
+// The duration belongs to the headline block, never to the departure dates.
+export function offerCardHeadline(rawTitle: string | null, nights: number | null) {
+  const fullTitle = rawTitle?.trim() ?? "";
+  const suffix = fullTitle.match(/(?:\s*[·•|–—-]\s*|\s+)\(?(\d+)\s+noites?\)?$/i);
+  const count = nights && nights > 0 ? nights : Number(suffix?.[1] ?? 0);
+  return {
+    title: (suffix && fullTitle.slice(0, suffix.index).trim()) || fullTitle,
+    duration: count > 0 ? `${count} ${count === 1 ? "noite" : "noites"}` : "",
+  };
+}
+
+export function splitOfferCardHeadline(title: string, width: number, measure: (text: string) => number): [string, string] {
+  if (width <= 0 || measure(title) <= width) return [title, ""];
+  const words = title.split(/\s+/);
+  let split = 1;
+  while (split < words.length && measure(words.slice(0, split + 1).join(" ")) <= width) split++;
+  return [words.slice(0, split).join(" "), words.slice(split).join(" ")];
+}
+
+function OfferCardHeadline({ title, nights }: { title: string | null; nights: number | null }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const measuring = useRef<HTMLSpanElement>(null);
+  const headline = offerCardHeadline(title, nights);
+  const [first, setFirst] = useState(headline.title);
+  const [second, setSecond] = useState("");
+  useLayoutEffect(() => {
+    const box = heading.current;
+    const probe = measuring.current;
+    if (!box || !probe) return;
+    const measure = () => {
+      const [lineOne, lineTwo] = splitOfferCardHeadline(headline.title, box.clientWidth, (value) => {
+        probe.textContent = value;
+        return probe.getBoundingClientRect().width;
+      });
+      setFirst(lineOne);
+      setSecond(lineTwo);
+    };
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
+    observer?.observe(box);
+    let active = true;
+    document.fonts?.ready.then(() => { if (active) measure(); });
+    return () => { active = false; observer?.disconnect(); };
+  }, [headline.title, headline.duration]);
+  return (
+    <h3 ref={heading} aria-label={[headline.title, headline.duration].filter(Boolean).join(", ")} title={headline.title} className="relative min-w-0 text-[1.0625rem] font-bold leading-tight text-foreground sm:text-lg">
+      <span aria-hidden className="block truncate">{first}</span>
+      {(second || headline.duration) && <span aria-hidden className="flex min-w-0 items-baseline gap-1.5">
+        {second && <span className="min-w-0 truncate">{second}</span>}
+        {headline.duration && <span className="shrink-0 whitespace-nowrap text-sm font-medium text-muted-foreground">{second ? "· " : ""}{headline.duration}</span>}
+      </span>}
+      <span ref={measuring} aria-hidden className="invisible pointer-events-none absolute left-0 top-0 w-max whitespace-nowrap" />
+    </h3>
+  );
+}
+
 export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false, largeServiceIcons = false, hidePackageBadge = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean; hidePackageBadge?: boolean }) {
   const cardScroll = useOfferCardScroll(href);
   const period = publicOfferSchedule(offer.description).label ??
@@ -153,8 +209,8 @@ export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredi
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{offer.destination}</p>
-        <h3 className="text-base font-semibold leading-snug text-foreground">{offer.title}</h3>
-        {period && <p className="text-sm text-muted-foreground">{period}{offer.nights ? ` · ${offer.nights} noites` : ""}</p>}
+        <OfferCardHeadline title={offer.title} nights={offer.nights ?? null} />
+        {period && <p className="text-sm text-muted-foreground">{period}</p>}
         {(offer.included_services?.length ?? 0) > 0 && (
           <TooltipProvider delayDuration={150}>
             <div className="flex flex-wrap items-center gap-1.5 pt-1" aria-label="Serviços inclusos">
