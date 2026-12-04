@@ -533,6 +533,13 @@
       "when": 1796240221763,
       "tag": "0075_offer_destination_photos_comment",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1796412379351,
+      "tag": "0076_destinos_ju_agenda_trips",
+      "breakpoints": true
     }
   ]
 }

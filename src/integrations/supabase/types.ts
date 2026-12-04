@@ -18289,6 +18289,16 @@ export type Database = {
         Returns: boolean
       }
       delete_quote_safely: { Args: { p_quote_id: string }; Returns: undefined }
+      destinos_ju_agenda_trips: {
+        Args: { p_hostname: string; p_year: number }
+        Returns: {
+          client_name: string
+          destination: string
+          end_date: string
+          id: string
+          start_date: string
+        }[]
+      }
       effective_subscription: {
         Args: Record<PropertyKey, never>
         Returns: {
