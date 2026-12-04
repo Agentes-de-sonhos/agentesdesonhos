@@ -1,3 +1,6 @@
+import { Camera, ExternalLink, X } from "lucide-react";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
 // Credits for the selected sample images, from the flight pilot's media manifest.
 const credits = {
   "clv": {
@@ -7,12 +10,12 @@ const credits = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  "poa": {
-    "title": "Imagens de drone da Câmara Municipal de Porto Alegre, Orla do Guaíba, Usina do Gasômetro 09.jpg",
-    "author": "Fernando Antunes / CMPA",
-    "source": "https://commons.wikimedia.org/wiki/File:Imagens_de_drone_da_C%C3%A2mara_Municipal_de_Porto_Alegre%2C_Orla_do_Gua%C3%ADba%2C_Usina_do_Gas%C3%B4metro_09.jpg",
-    "license": "Uso livre com atribuição à CMPA",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Imagens_de_drone_da_C%C3%A2mara_Municipal_de_Porto_Alegre%2C_Orla_do_Gua%C3%ADba%2C_Usina_do_Gas%C3%B4metro_09.jpg#Licensing"
+  "poa-orla-32635584": {
+    "title": "Vista panorâmica da orla de Porto Alegre",
+    "author": "Paulo Nunes / Pexels",
+    "source": "https://www.pexels.com/pt-br/foto/vista-panoramica-da-orla-de-porto-alegre-32635584/",
+    "license": "Licença Pexels",
+    "licenseUrl": "https://www.pexels.com/license/"
   },
   "mcz": {
     "title": "Foto de Maceió.jpg",
@@ -250,10 +253,10 @@ function photoKey(image: string) {
   return image.split("/").at(-1)?.replace(/\.webp$/, "") ?? "";
 }
 
-// Recife's author requires a credit that is visible even with the disclosure closed.
+// Recife's author requires a credit that is visible even with the dialog closed.
 export function InlineFlightPhotoCredit({ image }: { image: string }) {
   const key = photoKey(image);
-  if (key !== "rec" && key !== "poa") return null;
+  if (key !== "rec") return null;
   const p=credits[key];
   return <p className="border-t border-slate-100 px-4 py-2 text-[11px] leading-snug text-slate-600">
     Foto: {p.author} / <a data-imm-photo-credit href={p.licenseUrl} target="_blank" rel="noreferrer" className="underline">{p.license}</a>
@@ -261,17 +264,59 @@ export function InlineFlightPhotoCredit({ image }: { image: string }) {
 }
 
 export function ImmFlightPhotoCredits({ images }: { images: string[] }) {
-  const keys = [...new Set(images.map(photoKey))].filter(key => credits[key]);
-  if (!keys.length) return null;
-  return <details className="ml-auto mt-2 w-fit max-w-full text-xs text-slate-600">
-    <summary className="ml-auto w-fit cursor-pointer underline">Créditos das fotos</summary>
-    <ul className="mt-2 space-y-2">{keys.map(key => {
-      const p = credits[key];
-      return <li key={key}>
-        <a data-imm-photo-credit href={p.source} target="_blank" rel="noreferrer" className="underline">{p.title}</a>
-        {" · "}{p.author}{" · "}<a data-imm-photo-credit href={p.licenseUrl} target="_blank" rel="noreferrer" className="underline">{p.license}</a>
-        {" · enquadramento e tamanho adaptados"}
-      </li>;
-    })}</ul>
-  </details>;
+  const photos = [...new Map(images.map(image => [photoKey(image), image])).entries()]
+    .filter(([key]) => Object.prototype.hasOwnProperty.call(credits, key));
+  if (!photos.length) return null;
+
+  const creditLink = "inline-flex items-center gap-1 rounded-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+  return (
+    <div className="mt-1 flex justify-end">
+      <Dialog>
+        <DialogTrigger asChild>
+          <button type="button" className="inline-flex min-h-8 items-center gap-1.5 rounded-sm px-0.5 text-xs text-slate-600 underline underline-offset-2 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <Camera size={14} aria-hidden /> Créditos das fotos
+          </button>
+        </DialogTrigger>
+        <DialogContent
+          hideClose
+          overlayClassName="bg-black/55"
+          className="grid max-h-[min(85dvh,42rem)] w-[calc(100%_-_2rem)] max-w-xl grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden rounded-2xl bg-white p-0 text-slate-950"
+        >
+          <DialogClose asChild>
+            <button type="button" aria-label="Fechar créditos das fotos" className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <X size={20} aria-hidden />
+            </button>
+          </DialogClose>
+          <DialogHeader className="flex-row items-center gap-3 space-y-0 border-b border-slate-200 px-5 py-5 pr-16 text-left sm:px-6 sm:pr-16">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Camera size={20} aria-hidden /></span>
+            <div className="min-w-0 space-y-1">
+              <DialogTitle className="text-xl leading-tight">Créditos das fotos</DialogTitle>
+              <DialogDescription className="text-xs text-slate-600 sm:text-sm">Autoria, fonte e licença das imagens desta galeria.</DialogDescription>
+            </div>
+          </DialogHeader>
+          <div className="overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">
+            <ul className="divide-y divide-slate-100">
+              {photos.map(([key, image]) => {
+                const photo = credits[key];
+                return (
+                  <li key={key} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0 sm:gap-4">
+                    <img src={image} alt="" loading="lazy" decoding="async" className="aspect-[4/3] w-16 shrink-0 rounded-lg bg-slate-100 object-cover sm:w-24" />
+                    <div className="min-w-0">
+                      <p className="break-words text-sm font-semibold leading-snug">{photo.title}</p>
+                      <p className="mt-1 text-xs text-slate-600">Foto: {photo.author}</p>
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                        <a data-imm-photo-credit href={photo.source} target="_blank" rel="noopener noreferrer" className={creditLink}>Ver original <ExternalLink size={12} aria-hidden /></a>
+                        <a data-imm-photo-credit href={photo.licenseUrl} target="_blank" rel="noopener noreferrer" className={creditLink}>{photo.license}</a>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-4 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-600">Enquadramento e tamanho adaptados para a galeria.</p>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
 }

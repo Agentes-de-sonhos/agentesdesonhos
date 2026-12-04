@@ -43,10 +43,23 @@ export function AgencyResortsSection({
   }, [visible]);
   const initial = useMemo(() => initialSelection(visible, curation, REGION_OF, MAX_CARDS), [visible, curation]);
   const [selected, setSelectedRaw] = useState<string | null>(null);
+  const [hoveredMarker, setHoveredMarker] = useState<string | null>(null);
   const setSelected = (uf: string) => setSelectedRaw((cur) => (cur === uf ? null : uf));
   const all = selected ? visible.filter((r) => r.uf === selected) : initial.resorts;
   const shown = all.slice(0, MAX_CARDS);
   const ufs = STATES.filter(([uf]) => counts[uf]).sort((a, b) => counts[b[0]] - counts[a[0]]);
+  const renderMarker = (uf: string) => {
+    const { cx, cy } = BRAZIL_STATE_PATHS[uf];
+    const active = selected === uf;
+    return (
+      <g className={compactZoomControls ? undefined : "pointer-events-none"}>
+        <circle cx={cx} cy={cy} r={17} className={active ? "fill-background" : "fill-primary"} />
+        <text x={cx} y={cy} dy="0.35em" textAnchor="middle" fontSize={15} fontWeight={700}
+          className={cn("pointer-events-none", active ? "fill-primary" : "fill-primary-foreground")}>{counts[uf]}</text>
+      </g>
+    );
+  };
+
 
   return (
     <div className="w-full">
@@ -77,7 +90,8 @@ export function AgencyResortsSection({
                 key={uf}
                 data-region={n ? REGION_OF[uf] : undefined}
                 data-map-region={REGION_OF[uf]}
-                  data-state-uf={enableMapZoom ? uf : undefined}
+                data-marker-hover={hoveredMarker === uf || undefined}
+                data-state-uf={enableMapZoom ? uf : undefined}
                 data-active={active || undefined}
                 role={n ? "button" : undefined}
                 tabIndex={n ? 0 : -1}
@@ -99,16 +113,23 @@ export function AgencyResortsSection({
                     active && "fill-primary",
                   )}
                 />
-                {n > 0 && (
-                  <g className="pointer-events-none">
-                    <circle cx={shape.cx} cy={shape.cy} r={17} className={active ? "fill-background" : "fill-primary"} />
-                    <text x={shape.cx} y={shape.cy} dy="0.35em" textAnchor="middle" fontSize={15} fontWeight={700}
-                      className={active ? "fill-primary" : "fill-primary-foreground"}>{n}</text>
-                  </g>
-                )}
+                {n > 0 && !compactZoomControls && renderMarker(uf)}
               </g>
             );
           })}
+          {compactZoomControls && (
+            <g aria-hidden="true" data-resort-marker-layer>
+              {ufs.filter(([uf]) => BRAZIL_STATE_PATHS[uf]).map(([uf, name]) => (
+                <g key={uf} data-resort-marker={uf} data-map-region={REGION_OF[uf]} className="cursor-pointer"
+                  onClick={() => setSelected(uf)}
+                  onPointerEnter={(e) => { if (e.pointerType === "mouse") setHoveredMarker(uf); }}
+                  onPointerLeave={() => setHoveredMarker(null)}>
+                  <title>{name} · {counts[uf]} {counts[uf] === 1 ? "resort" : "resorts"}</title>
+                  {renderMarker(uf)}
+                </g>
+              ))}
+            </g>
+          )}
         </svg>)}
           </ResortsMapViewport>
           <Button asChild className="wl-resorts-btn rounded-full">

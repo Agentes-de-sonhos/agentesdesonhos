@@ -95,7 +95,9 @@ export default function AdsBriefingPreview() {
         && href === whatsappChannels?.[whatsappChannel]) return;
       if (link && href.startsWith("#")) return;
       if (immFlight && link?.hasAttribute("data-imm-photo-credit") &&
-        /^https:\/\/(commons\.wikimedia\.org\/wiki\/File[:%]|creativecommons\.org\/)/.test(href)) return;
+        (/^https:\/\/(commons\.wikimedia\.org\/wiki\/File[:%]|creativecommons\.org\/)/.test(href) ||
+          href === "https://www.pexels.com/pt-br/foto/vista-panoramica-da-orla-de-porto-alegre-32635584/" ||
+          href === "https://www.pexels.com/license/")) return;
       // Local controls (filters, calculators, dialogs and carousels) are reviewable.
       // Submit events, external navigation and backend calls stay blocked below.
       const safe = btn && btn.getAttribute("type") !== "submit";
