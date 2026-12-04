@@ -2511,7 +2511,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   color: var(--bagagem-turquoise) !important;
 }
 .wl-editorial.wl-mundo.wl-bagagem-official :is(
-  .wl-qq-heading, .wl-qq-tab-active, .wl-qq-tab-idle, .wl-qq-submit, .wl-cta-primary, .wl-resorts-btn,
+  .wl-qq-heading, .wl-qq-submit, .wl-cta-primary, .wl-resorts-btn,
   .wl-inspiration-cta, .wl-orlando-home-cta, .wl-steps-card .wl-step-num,
   #atendimento ol > li > span[aria-hidden="true"], .csi-all,
   [data-testid="cruise-season-help"] a, .wl-faq-contact-inline :is(button, a),
@@ -2525,7 +2525,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   -webkit-text-stroke: 0 !important;
 }
 .wl-editorial.wl-mundo.wl-bagagem-official :is(
-  .wl-qq-tab-active, .wl-qq-submit, .wl-cta-primary, .wl-resorts-btn, .wl-inspiration-cta,
+  .wl-qq-submit, .wl-cta-primary, .wl-resorts-btn, .wl-inspiration-cta,
   .wl-orlando-home-cta, .csi-all, [data-testid="cruise-season-help"] a,
   .wl-faq-contact-inline :is(button, a), #novidades + section a, button.bg-primary, a.bg-primary
 ):is(:hover, :focus-visible),
@@ -2533,7 +2533,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   box-shadow: inset 0 0 0 1px #19615f;
 }
 .wl-editorial.wl-mundo.wl-bagagem-official :is(
-  .wl-qq-heading, .wl-qq-tab-active, .wl-qq-tab-idle, .wl-qq-submit, .wl-cta-primary, .wl-resorts-btn,
+  .wl-qq-heading, .wl-qq-submit, .wl-cta-primary, .wl-resorts-btn,
   .wl-inspiration-cta, .wl-orlando-home-cta, .csi-all, [data-testid="cruise-season-help"] a,
   .wl-faq-contact-inline :is(button, a), #novidades + section a,
   button.bg-primary, a.bg-primary, button.bg-\[var\(--brand-primary\)\], button[data-region][data-active]
@@ -2546,11 +2546,29 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-bagagem-official #novidades + section a svg {
   fill: currentColor;
 }
-.wl-editorial.wl-mundo.wl-bagagem-official .wl-qq-tab-active {
-  box-shadow: inset 0 0 0 2px var(--bagagem-orange) !important;
+/* Os demais serviços ficam brancos e só recebem realce ao interagir. */
+.wl-editorial.wl-mundo.wl-bagagem-official #cotacao .wl-qq-tab-active {
+  background-color: var(--bagagem-turquoise) !important;
+  border-color: transparent !important;
+  box-shadow: none;
+  color: #fff !important;
 }
-.wl-editorial.wl-mundo.wl-bagagem-official .wl-qq-tab-idle:is(:hover, :focus-visible) {
-  box-shadow: inset 0 0 0 1px #19615f;
+.wl-editorial.wl-mundo.wl-bagagem-official #cotacao .wl-qq-tab-idle {
+  background-color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: none;
+  color: #475569 !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official #cotacao .wl-qq-tab-idle:is(:hover, :focus-visible) {
+  background-color: #effbfa !important;
+  border-color: #bae9e7 !important;
+  color: #19615f !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official #cotacao :is(.wl-qq-tab-active, .wl-qq-tab-idle) svg {
+  color: currentColor !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official #cotacao :is(.wl-qq-tab-active, .wl-qq-tab-idle):focus-visible {
+  outline-color: #19615f;
 }
 .wl-editorial.wl-mundo.wl-bagagem-official button[data-region][data-active] {
   background-color: var(--bagagem-turquoise) !important;
@@ -2567,16 +2585,6 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
     padding-top: 2.7rem;
   }
 }
-.wl-bagagem-official svg [data-map-region="n"] { --bagagem-map-fill: #a8e1de; }
-.wl-bagagem-official svg [data-map-region="ne"] { --bagagem-map-fill: #ffce91; }
-.wl-bagagem-official svg [data-map-region="co"] { --bagagem-map-fill: #ffe9c9; }
-.wl-bagagem-official svg [data-map-region="se"] { --bagagem-map-fill: #70cec8; }
-.wl-bagagem-official svg [data-map-region="s"] { --bagagem-map-fill: #d4f1ee; }
-.wl-bagagem-official svg [data-map-region] > path { fill: var(--bagagem-map-fill) !important; stroke: white; }
-.wl-bagagem-official svg [data-map-region]:is(:hover, :focus-visible, [aria-pressed="true"]) > path { filter: brightness(.92); }
-.wl-editorial.wl-mundo.wl-bagagem-official svg [data-map-region] > circle { fill: var(--bagagem-turquoise) !important; stroke: white !important; }
-.wl-editorial.wl-mundo.wl-bagagem-official svg [data-map-region] > text { fill: #fff !important; }
-
 /* Bagagem oficial: o turquesa #27C7C3 é o preenchimento da palavra
    "Bagagem" no logotipo oficial; a base do rodapé fica entre 4% e 10%. */
 .wl-editorial.wl-mundo.wl-bagagem-official #rodape {
