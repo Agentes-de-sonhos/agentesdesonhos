@@ -114,6 +114,7 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
   const sectionRef = useRef<HTMLElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const curtiHomeAnchors = mode_ === "home" && resolveSiteProfile(hostname).key === "curtiViagensOfficial";
   const showUniversalPage = isUniversalLandingEnabled(hostname);
   const showDisneyPage = isDisneyPreviewRouteEnabled(hostname ?? "");
   const landingHref = (id: string): string | null =>
@@ -375,6 +376,7 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
             <div className="relative mt-10">
               <div
                 ref={stripRef}
+                data-home-anchor-rail={curtiHomeAnchors ? "" : undefined}
                 onPointerDown={onDragStart}
                 onPointerMove={onDragMove}
                 onPointerUp={onDragEnd}
@@ -383,7 +385,7 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
                 className="flex cursor-grab select-none gap-4 overflow-x-auto pb-2 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {ORLANDO_CARDS.map((c) => (
-                  <article key={c.id} className="relative flex w-64 shrink-0 flex-col rounded-2xl border border-border bg-card p-5">
+                  <article key={c.id} id={curtiHomeAnchors && (c.id === "disney" || c.id === "universal") ? `orlando-${c.id}` : undefined} className={cn("relative flex w-64 shrink-0 flex-col rounded-2xl border border-border bg-card p-5", curtiHomeAnchors && "scroll-mt-24")}>
                     <div className="flex h-20 items-center justify-center rounded-xl bg-background px-4">
                       {isParkMapId(c.id === "legoland" ? "legoland-florida" : c.id === "ksc" ? "kennedy-space-center" : c.id === "icon" ? "icon-park" : c.id) ? (
                         <DisneyParkMapTrigger park={c.id === "legoland" ? "legoland-florida" : c.id === "ksc" ? "kennedy-space-center" : "icon-park"} className="h-full w-full">

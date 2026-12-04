@@ -23,6 +23,12 @@ function useHashScroll() {
     const tick = () => {
       const el = document.getElementById(id);
       if (el) {
+        const rail = el.closest<HTMLElement>("[data-home-anchor-rail]");
+        if (rail) {
+          const left = rail.scrollLeft + el.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+          const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+          rail.scrollTo({ left, behavior });
+        }
         const header = document.querySelector("header");
         const offset = (header?.getBoundingClientRect().height ?? 0) + 8;
         window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
