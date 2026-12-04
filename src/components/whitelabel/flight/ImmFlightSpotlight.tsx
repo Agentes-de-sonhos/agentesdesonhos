@@ -3,9 +3,10 @@ import { ArrowLeft, ArrowRight, CalendarDays, CreditCard, MapPin, Plane, Search 
 import { Link, useSearchParams } from "react-router-dom";
 import {
   flightSearchMonths, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
-  lookupImmPtAX, parseImmLocalCatalog, IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH,
+  lookupImmPtAX, parseImmLocalCatalog, immFlightPaths, IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH,
   type FlightMarket, type FlightSpotlightRow,
 } from "@/lib/immFlightSpotlight";
+import { agencySiteHref } from "@/lib/agencyContextLink";
 import { ImmFlightPhotoCredits, InlineFlightPhotoCredit } from "./ImmFlightPhotoCredits";
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -48,6 +49,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
     && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
       window.location.pathname.replace(/\/$/, ""),
     );
+  const paths = immFlightPaths(window.location.pathname);
   const [market, setMarket] = useState<FlightMarket>(full && query.get("tipo") === "internacional" ? "internacional" : "nacional");
   const [origin, setOrigin] = useState(full ? query.get("origem") || "" : "");
   const [dest, setDest] = useState(full ? query.get("destino") || "" : "");
@@ -77,7 +79,8 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
     if (from) params.set("origem", from);
     if (d) params.set("destino", d);
     if (m) params.set("mes", m);
-    return IMM_FLIGHT_RESULTS_PREVIEW_PATH + "?" + params;
+    const href = paths.results + "?" + params;
+    return paths.results === IMM_FLIGHT_RESULTS_PREVIEW_PATH ? href : agencySiteHref(href);
   };
   function updateEdges() {
     const el = rail.current;
@@ -123,10 +126,9 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
     e.currentTarget.style.scrollSnapType="";
     window.setTimeout(()=>{swallowClick.current=false;},0);
   }
-  // Preview-only: the RCA 23/11 reference catalog loads automatically on the IMM preview paths.
-  const onPreviewPath = [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(window.location.pathname.replace(/\/$/, ""));
+  // The RCA 23/11 catalog loads automatically wherever the IMM showcase is mounted.
   useEffect(() => {
-    if (!onPreviewPath || localCatalog) return;
+    if (localCatalog) return;
     let alive = true;
     void (async () => {
       try {
@@ -139,7 +141,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
       } catch { /* keep examples */ }
     })();
     return () => { alive = false; };
-  }, [onPreviewPath]);
+  }, []);
   async function importFile(file?: File) {
     if (!file) return;
     setBusy(true);
@@ -196,7 +198,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
   return (
     <section id="passagens-aereas" aria-labelledby="imm-flights-title" className="scroll-mt-28 bg-white text-slate-950">
       <div className={container + " py-12 md:py-16"}>
-        {full && <Link to={IMM_FLIGHT_HOME_PREVIEW_PATH + "#passagens-aereas"} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft size={16} aria-hidden /> Voltar para a página inicial</Link>}
+        {full && <Link to={paths.home === IMM_FLIGHT_HOME_PREVIEW_PATH ? paths.home + "#passagens-aereas" : agencySiteHref("/#passagens-aereas")} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft size={16} aria-hidden /> Voltar para a página inicial</Link>}
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>
         <h2 id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</h2>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:flex-nowrap">

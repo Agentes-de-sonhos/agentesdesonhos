@@ -24,7 +24,7 @@ describe("IMM home flight preview", () => {
     const last = new Date("2027-02-28T20:00:00Z");
     expect(pickFlightSpotlight(immSpotlightExamples(last), "nacional", last)).toHaveLength(6);
   });
-  it("only turns on the sample section for the intended IMM technical fixture", () => {
+  it("turns on the showcase for the IMM fixture and the official IMM site only", () => {
     const lovable = "id-preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app";
     expect(isImmFlightHomePreview(lovable, IMM_FLIGHT_HOME_PREVIEW_HOST, true)).toBe(true);
     expect(isImmFlightHomePreview(lovable, "www.immturismo.com.br", false)).toBe(true);
@@ -33,11 +33,11 @@ describe("IMM home flight preview", () => {
     const query = "?__agency_host=www.immturismo.com.br";
     expect(isImmFlightHomePreview("runner.lovableproject.com", "www.immturismo.com.br", false, query)).toBe(true);
     expect(isImmFlightHomePreview("runner.lovableproject-dev.com", "www.immturismo.com.br", false, query)).toBe(true);
-    expect(isImmFlightHomePreview("runner.lovableproject.com", "www.immturismo.com.br", false)).toBe(false);
-    expect(isImmFlightHomePreview("agentedesonhoproject.lovable.app", "www.immturismo.com.br", false, query)).toBe(false);
-    expect(isImmFlightHomePreview("www.immturismo.com.br", "www.immturismo.com.br", false, query, true)).toBe(false);
-    expect(isImmFlightHomePreview("immturismo.com.br", "immturismo.com.br", false)).toBe(false);
-    expect(isImmFlightHomePreview("agentedesonhoproject.lovable.app", "immturismo.com.br", false)).toBe(false);
+    expect(isImmFlightHomePreview("runner.lovableproject.com", "www.immturismo.com.br", false)).toBe(true);
+    expect(isImmFlightHomePreview("agentedesonhoproject.lovable.app", "www.immturismo.com.br", false, query)).toBe(true);
+    expect(isImmFlightHomePreview("www.immturismo.com.br", "www.immturismo.com.br", false, query, true)).toBe(true);
+    expect(isImmFlightHomePreview("immturismo.com.br", "immturismo.com.br", false)).toBe(true);
+    expect(isImmFlightHomePreview("agentedesonhoproject.lovable.app", "immturismo.com.br", false)).toBe(true);
     expect(isImmFlightHomePreview(lovable, IMM_FLIGHT_HOME_PREVIEW_HOST, false)).toBe(false);
     for (const host of ["immturismo.com.br","shoppingviagens.com.br","agentedesonhoproject.lovable.app"]) {
       expect(isImmFlightHomePreview(host, IMM_FLIGHT_HOME_PREVIEW_HOST, true)).toBe(false);

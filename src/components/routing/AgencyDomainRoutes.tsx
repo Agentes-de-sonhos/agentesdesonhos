@@ -3,6 +3,7 @@ import { AgencyStartupReady, useAgencyStartupFinish } from "@/components/public/
 import { INNOVATI_STORY_PATH, InnovatiFounderStory } from "@/components/whitelabel/InnovatiFounder";
 import { MundoSEO } from "@/components/seo/MundoSEO";
 import AgencyResortPage from "@/pages/whitelabel/AgencyResortPage";
+const ImmFlightSpotlight = lazy(() => import("@/components/whitelabel/flight/ImmFlightSpotlight"));
 import { getUniversalHotelPage } from "@/components/landing/universal/universalHotelsCatalog";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { OrlandoTicketsSection } from "@/components/orlando/OrlandoTicketsSection";
@@ -322,6 +323,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             }
           >
             {!construction && <Route path="/" element={<AgencySiteHome info={info} onStartupReady={onStartupReady} />} />}
+            {isImmHostname(info.hostname) && <Route path="/passagens-aereas" element={<ImmFlightSpotlight full />} />}
             {serviceMode && <Route path={CAR_RENTAL_PATH} element={<ServiceLandingTheme info={info}><CarRentalPage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             {serviceMode && <Route path={TRAVEL_INSURANCE_PATH} element={<ServiceLandingTheme info={info}><TravelInsurancePage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             <Route path="/area-do-cliente" element={<AgencyClientArea info={info} />} />

@@ -15,10 +15,16 @@ export function isImmFlightHomePreview(
   const devRunner = LOVABLE_EDITOR_RUNNER.test(host);
   const local = ["localhost", "127.0.0.1"].includes(host);
   if (noindex && agencyHost === IMM_FLIGHT_HOME_PREVIEW_HOST) return projectPreview || devRunner || local;
-  if (!IMM_OFFICIAL_HOSTS.includes(agencyHost)) return false;
-  const target = new URLSearchParams(search).get("__agency_host");
-  const inLovableFrame = editorEmbed && host.endsWith(".lovable.app");
-  return projectPreview || ((devRunner || inLovableFrame || local) && IMM_OFFICIAL_HOSTS.includes(target || ""));
+  // Official IMM site: the flight showcase is live for every visitor.
+  return IMM_OFFICIAL_HOSTS.includes(agencyHost);
+}
+
+/** Home and results paths: preview fixture paths inside the technical preview, root paths on the official site. */
+export function immFlightPaths(pathname: string) {
+  const preview = pathname.startsWith(IMM_FLIGHT_HOME_PREVIEW_PATH);
+  return preview
+    ? { home: IMM_FLIGHT_HOME_PREVIEW_PATH, results: IMM_FLIGHT_RESULTS_PREVIEW_PATH }
+    : { home: "/", results: "/passagens-aereas" };
 }
 
 export type FlightMarket = "nacional" | "internacional";
