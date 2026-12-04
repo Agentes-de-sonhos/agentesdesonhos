@@ -52,6 +52,7 @@ interface EventModalProps {
   }) => void;
   onUpdate?: (id: string, event: Partial<CalendarEvent>) => void;
   onDelete?: (id: string) => void;
+  readOnlyTripEvents?: boolean;
   onHide?: (id: string) => void;
   onHighlight?: (eventId: string, source: string) => void;
   onUnhighlight?: (eventId: string) => void;
@@ -89,6 +90,7 @@ export function EventModal({
   onSave,
   onUpdate,
   onDelete,
+  readOnlyTripEvents = false,
   onHide,
   onHighlight,
   onUnhighlight,
@@ -227,13 +229,15 @@ export function EventModal({
     })),
   ];
 
+  const isTeamTrip = readOnlyTripEvents && event?.id.startsWith("trip_");
+
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle>
-              {isPresetEvent
+              {isPresetEvent || isTeamTrip
                 ? event?.title
                 : isEditing
                 ? "Editar Evento"
@@ -242,7 +246,12 @@ export function EventModal({
             <DialogDescription className="capitalize">{formattedDate}</DialogDescription>
           </DialogHeader>
 
-          {isPresetEvent ? (
+          {isTeamTrip ? (
+            <div className="space-y-2 text-sm">
+              <p>{event?.description}</p>
+              <p className="text-muted-foreground">Viagem da equipe, exibida a partir da Carteira Digital.</p>
+            </div>
+          ) : isPresetEvent ? (
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <div

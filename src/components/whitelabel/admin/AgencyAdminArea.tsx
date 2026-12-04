@@ -62,7 +62,7 @@ function LegacyReservaRedirect() {
   return <Navigate to={id ? `/gestao/reservas/${id}` : "/gestao/reservas"} replace />;
 }
 
-function e(Page: ComponentType) {
+function e(Page: ComponentType, element = <Page />) {
   return (
     <ErrorBoundary
       fallback={
@@ -73,7 +73,7 @@ function e(Page: ComponentType) {
         />
       }
     >
-      <Page />
+      {element}
     </ErrorBoundary>
   );
 }
@@ -159,6 +159,11 @@ function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalIn
     ["/site/blog/:id/previa", BlogPreviewPage],
   ];
 
+  const pageElement = (Page: ComponentType) =>
+    Page === Agenda && !siteLab
+      ? e(Agenda, <Agenda portalHostname={info.hostname} />)
+      : e(Page);
+
   const home = <AgencyAdminHome info={info} />;
 
   const routes = useRoutes([
@@ -167,8 +172,8 @@ function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalIn
     ...(immPilot ? [{ path: IMM_FLIGHT_SEARCH_PILOT_PATH, element: e(ImmFlightSearchPilot) }] : []),
     { path: "/gestao/comunidade", element: community },
     { path: "/comunidade/*", element: community },
-    ...pagePairs.map(([sub, Page]) => ({ path: `/gestao/${sub}`, element: e(Page) })),
-    ...aliasPairs.map(([path, Page]) => ({ path, element: e(Page) })),
+    ...pagePairs.map(([sub, Page]) => ({ path: `/gestao/${sub}`, element: pageElement(Page) })),
+    ...aliasPairs.map(([path, Page]) => ({ path, element: pageElement(Page) })),
     // Alias legado com id: direciona para a rota administrativa segura.
     { path: "/reservas/:id", element: <LegacyReservaRedirect /> },
     // Rotas administrativas desconhecidas: 404 white label (sem redirect

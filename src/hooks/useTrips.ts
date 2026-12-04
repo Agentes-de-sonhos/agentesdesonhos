@@ -69,6 +69,7 @@ export function useTrips() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ["agenda-trips"] });
       toast({ title: "Carteira criada", description: "A carteira digital foi criada com sucesso." });
     },
     onError: (error) => {
@@ -143,6 +144,7 @@ export function useTrips() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ["agenda-trips"] });
       queryClient.invalidateQueries({ queryKey: ["trip"] });
       toast({ title: "Carteira atualizada", description: "Os dados da carteira foram atualizados." });
     },
@@ -158,6 +160,7 @@ export function useTrips() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ["agenda-trips"] });
       toast({ title: "Carteira excluída", description: "A carteira foi excluída com sucesso." });
     },
     onError: (error) => {
@@ -316,6 +319,7 @@ export function useTrips() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ["agenda-trips"] });
       toast({
         title: "Carteira duplicada",
         description: "Cópia completa criada com nova senha de acesso, incluindo serviços e anexos.",
@@ -334,6 +338,7 @@ export function useTrips() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ["agenda-trips"] });
       queryClient.invalidateQueries({ queryKey: ["trip"] });
       toast({ title: "Senha atualizada", description: "A senha da carteira foi alterada." });
     },
@@ -351,6 +356,7 @@ export function useTrips() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ["agenda-trips"] });
       queryClient.invalidateQueries({ queryKey: ["trip"] });
       toast({ title: "Nova senha gerada", description: "Uma nova senha foi gerada para a carteira." });
     },
@@ -369,6 +375,7 @@ export function useTrips() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trips"] });
+      queryClient.invalidateQueries({ queryKey: ["agenda-trips"] });
       queryClient.invalidateQueries({ queryKey: ["trip"] });
       toast({
         title: "Acesso desbloqueado",

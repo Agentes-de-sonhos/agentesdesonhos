@@ -18,7 +18,7 @@ import { EventTypeFilter } from "@/components/agenda/EventTypeFilter";
 import { CalendarEvent, ViewMode, AgencyEventType } from "@/types/agenda";
 import { addMonths, subMonths, addWeeks, subWeeks, addDays, subDays, format } from "date-fns";
 
-export default function Agenda() {
+export default function Agenda({ portalHostname }: { portalHostname?: string } = {}) {
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
     const saved = localStorage.getItem("agenda-view-mode");
     return (saved as ViewMode) || "month";
@@ -34,7 +34,7 @@ export default function Agenda() {
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const agenda = useAgenda(currentYear);
+  const agenda = useAgenda(currentYear, portalHostname);
   const {
     allEvents,
     customEventTypes,
@@ -154,10 +154,16 @@ export default function Agenda() {
         <PageHeader
           pageKey="agenda"
           title="Minha Agenda"
-          subtitle="Planeje e gerencie todos os seus eventos do ano"
+          subtitle={agenda.teamTripsEnabled ? "Viagens das carteiras digitais da equipe e seus compromissos pessoais." : "Planeje e gerencie todos os seus eventos do ano"}
           icon={Calendar}
           adminTab="agenda-events"
         />
+
+        {agenda.teamTripsError && (
+          <p role="status" className="text-sm text-muted-foreground">
+            Não foi possível carregar as viagens da equipe. Seus compromissos pessoais continuam disponíveis.
+          </p>
+        )}
 
         {/* Unified toolbar: view selector | Google Calendar | Filtrar */}
         <EventTypeFilter
@@ -291,6 +297,7 @@ export default function Agenda() {
         onOpenChange={setIsModalOpen}
         selectedDate={selectedDate}
         event={selectedEvent}
+        readOnlyTripEvents={agenda.teamTripsEnabled}
         customEventTypes={customEventTypes}
         onSave={handleSaveEvent}
         onUpdate={handleUpdateEvent}
