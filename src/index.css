@@ -2204,6 +2204,11 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --wl-copyright-ink: 0 0% 0%;
   padding-block: .5rem;
 }
+/* The IMM flight preview must not inherit the Orlando wrapper gradient. */
+.wl-imm .wl-alt-surface > #passagens-aereas {
+  background: #fff !important;
+}
+
 /* Pull the parks section closer only when it follows the flights showcase. */
 #passagens-aereas:has(+ #ingressos-orlando) > div {
   padding-bottom: 1.5rem;
