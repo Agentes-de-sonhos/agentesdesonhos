@@ -108,19 +108,30 @@ export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpo
   }
   return rows;
 }
+// Latest verified official closing rate available for the preview; never use it after seven days.
+const IMM_VERIFIED_PTAX = { date: "2026-12-03", rate: 5.6065 };
 export async function lookupImmPtAX(now = new Date()): Promise<number | undefined> {
+  const { today } = flightSpotlightWindow(now);
+  const oldest = iso(new Date(Date.parse(today + "T12:00:00Z") - 7 * 864e5));
+  const isFresh = (row: { date: string; rate: number }) =>
+    realDate(row.date) && row.date >= oldest && row.date <= today && row.rate > 0 && row.rate < 100;
+  const candidates = [IMM_VERIFIED_PTAX];
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3500);
   try {
-    const resp = await fetch("https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/10?formato=json", {signal:AbortSignal.timeout(3500)});
-    if (!resp.ok) return;
-    const raw: unknown = await resp.json();
-    if (!Array.isArray(raw)) return;
-    const {today}=flightSpotlightWindow(now);
-    const oldest = iso(new Date(Date.parse(today+"T12:00:00Z") - 7*864e5));
-    const rows=raw.map(x=>({ date: String(x?.data).split("/").reverse().join("-"), rate:Number(x?.valor) }))
-      .filter(x=>realDate(x.date) && x.date >= oldest && x.date <= today && x.rate > 0 && x.rate < 100)
-      .sort((a,b)=>b.date.localeCompare(a.date));
-    return rows[0]?.rate;
-  } catch { return undefined; }
+    const resp = await fetch("https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados/ultimos/10?formato=json", { signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+    if (resp.ok) {
+      const raw: unknown = await resp.json();
+      if (Array.isArray(raw)) {
+        candidates.unshift(...raw.map(x => ({ date: String(x?.data).split("/").reverse().join("-"), rate: Number(x?.valor) })));
+      }
+    }
+  } catch {
+    // The reference snapshot covers brief outages, but is never a live quote.
+  } finally {
+    clearTimeout(timeout);
+  }
+  return candidates.filter(isFresh).sort((a,b) => b.date.localeCompare(a.date))[0]?.rate;
 }
 
 // Layout fixtures only; no RCA departures, stock, values or operational fields.
