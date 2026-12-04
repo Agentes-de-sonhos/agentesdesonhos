@@ -1,4 +1,4 @@
-import { isDestinosJuFlightHost } from "@/lib/immFlightSpotlight";
+import { additionalFlightAgencyForHost, isDestinosJuFlightHost } from "@/lib/immFlightSpotlight";
 import { resortsMapPaletteForProfile } from "@/components/resorts-brasil/InnovatiResortsMapSvg";
 import { AgencyStartupReady, useAgencyStartupFinish } from "@/components/public/PublicAgencyStartup";
 import { INNOVATI_STORY_PATH, InnovatiFounderStory } from "@/components/whitelabel/InnovatiFounder";
@@ -326,6 +326,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             {!construction && <Route path="/" element={<AgencySiteHome info={info} onStartupReady={onStartupReady} />} />}
             {isImmHostname(info.hostname) && <Route path="/passagens-aereas" element={<ImmFlightSpotlight full />} />}
             {!construction && isDestinosJuFlightHost(info.hostname) && <Route path="/passagens-aereas" element={<ImmFlightSpotlight agency="ju" full />} />}
+            {!construction && additionalFlightAgencyForHost(info.hostname) && <Route path="/passagens-aereas" element={<ImmFlightSpotlight agency={additionalFlightAgencyForHost(info.hostname)} full />} />}
             {serviceMode && <Route path={CAR_RENTAL_PATH} element={<ServiceLandingTheme info={info}><CarRentalPage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             {serviceMode && <Route path={TRAVEL_INSURANCE_PATH} element={<ServiceLandingTheme info={info}><TravelInsurancePage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             <Route path="/area-do-cliente" element={<AgencyClientArea info={info} />} />

@@ -8,7 +8,26 @@ const LOVABLE_IMM_PREVIEW_HOST = /^(?:id-)?preview--dd6dbb29-4840-49e0-a65f-51c1
 const LOVABLE_EDITOR_RUNNER = /^(?:[a-z0-9-]+\.)+lovableproject(?:-dev)?\.com$/;
 const IMM_OFFICIAL_HOSTS = ["immturismo.com.br", "www.immturismo.com.br"];
 const JU_OFFICIAL_HOSTS = ["destinoscomaju.com.br", "www.destinoscomaju.com.br"];
-export type FlightAgency = "imm" | "ju";
+const NEW_FLIGHT_AGENCIES = {
+  curti: { name: "Curti Viagens", hosts: ["curtiviagens.com.br", "www.curtiviagens.com.br"] },
+  innovati: { name: "Innovati Travel", hosts: ["innovati.tur.br", "www.innovati.tur.br"] },
+  pristur: { name: "Pristur", hosts: ["pristur.com.br", "www.pristur.com.br"] },
+} as const;
+
+export type AdditionalFlightAgency = keyof typeof NEW_FLIGHT_AGENCIES;
+export type FlightAgency = "imm" | "ju" | AdditionalFlightAgency;
+
+export function additionalFlightAgencyForHost(host?: string | null): AdditionalFlightAgency | undefined {
+  const hostname = host?.toLowerCase() ?? "";
+  return (Object.keys(NEW_FLIGHT_AGENCIES) as AdditionalFlightAgency[]).find(key =>
+    (NEW_FLIGHT_AGENCIES[key].hosts as readonly string[]).includes(hostname));
+}
+
+export function flightAgencyName(agency: FlightAgency) {
+  if (agency === "imm") return "IMM Turismo";
+  if (agency === "ju") return "Destinos com a Ju";
+  return NEW_FLIGHT_AGENCIES[agency].name;
+}
 
 export function isDestinosJuFlightHost(host?: string | null) {
   return JU_OFFICIAL_HOSTS.includes(host?.toLowerCase() ?? "");
@@ -16,7 +35,9 @@ export function isDestinosJuFlightHost(host?: string | null) {
 
 export function canSubmitFlightForAgency(agency: FlightAgency, host: string, sample?: boolean) {
   if (sample) return false;
-  return (agency === "ju" ? JU_OFFICIAL_HOSTS : IMM_OFFICIAL_HOSTS).includes(host.toLowerCase());
+  if (agency === "imm") return IMM_OFFICIAL_HOSTS.includes(host.toLowerCase());
+  if (agency === "ju") return JU_OFFICIAL_HOSTS.includes(host.toLowerCase());
+  return additionalFlightAgencyForHost(host) === agency;
 }
 
 

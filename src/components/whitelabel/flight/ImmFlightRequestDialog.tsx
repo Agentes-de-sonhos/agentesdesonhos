@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isValidEmail, maskBrazilianPhone, normalizeBrazilianPhone } from "@/lib/agencyInspirationLead";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { canSubmitFlightForAgency, type FlightAgency, type FlightSpotlightRow } from "@/lib/immFlightSpotlight";
+import { canSubmitFlightForAgency, flightAgencyName, type FlightAgency, type FlightSpotlightRow } from "@/lib/immFlightSpotlight";
 
 const hotels = ["Bom custo-benefício", "Conforto", "Luxo", "Quero sugestões da agência"];
 const payments = ["A combinar", "À vista", ...Array.from({ length: 9 }, (_, i) => "Em " + (i + 2) + "×")];
@@ -23,7 +23,7 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
   const id = useId();
   const host = window.location.hostname.toLowerCase();
   const preview = !canSubmitFlightForAgency(agency, host, row.sample);
-  const agencyName = agency === "ju" ? "Destinos com a Ju" : "IMM Turismo";
+  const agencyName = flightAgencyName(agency);
   const { state, error, submit } = useAgencySiteRequest(host);
   const [validation, setValidation] = useState("");
   const [simulation, setSimulation] = useState(false);

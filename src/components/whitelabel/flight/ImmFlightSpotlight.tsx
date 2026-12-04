@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEven
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronDown, CreditCard, MapPin, Plane, Search } from "lucide-react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
-  flightSearchMonths, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
+  flightAgencyName, flightSearchMonths, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
   lookupImmPtAX, parseImmLocalCatalog, immFlightPaths, IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH,
   type FlightMarket, type FlightSpotlightRow,
 } from "@/lib/immFlightSpotlight";
@@ -38,6 +38,7 @@ function FlightSearchSelect({ label, icon, value, onChange, allLabel, children }
 }
 let localCatalog: FlightSpotlightRow[] | null = null;
 let juOfficialCatalog: FlightSpotlightRow[] | null = null;
+let confirmedRcaCatalog: FlightSpotlightRow[] | null = null;
 
 function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: boolean; onRequest: (row: FlightSpotlightRow, trigger: HTMLButtonElement) => void }) {
   const content = <>
@@ -78,6 +79,10 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
 
 export default function ImmFlightSpotlight({ agency = "imm", full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { agency?: FlightAgency; full?: boolean; container?: string }) {
   const ju = agency === "ju";
+  const imm = agency === "imm";
+  const confirmedRcaRollout = !imm && !ju;
+  const agencyName = flightAgencyName(agency);
+  const cachedCatalog = () => confirmedRcaRollout ? confirmedRcaCatalog : ju ? juOfficialCatalog : localCatalog;
   const [query] = useSearchParams();
   const { key: navigationKey } = useLocation();
   // Reset the full route after it mounts, not just when its link is clicked:
@@ -93,7 +98,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
     setRequest(row);
   }
   const FlightTitle = full ? "h1" : "h2";
-  const canLoadReferenceCatalog = !ju && query.get("catalogo") === "local"
+  const canLoadReferenceCatalog = imm && query.get("catalogo") === "local"
     && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
       window.location.pathname.replace(/\/$/, ""),
     );
@@ -102,7 +107,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   const [origin, setOrigin] = useState(full ? query.get("origem") || "" : "");
   const [dest, setDest] = useState(full ? query.get("destino") || "" : "");
   const [month, setMonth] = useState(full ? query.get("mes") || "" : "");
-  const [catalog, setCatalog] = useState(ju ? juOfficialCatalog : localCatalog);
+  const [catalog, setCatalog] = useState(cachedCatalog);
   const [importStatus, setImportStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [shown, setShown] = useState(24);
@@ -113,7 +118,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   const swallowClick = useRef(false);
   const now = useMemo(() => new Date(), []);
   const examples = useMemo(() => immSpotlightExamples(now), [now]);
-  const source = catalog ?? (ju ? [] : examples);
+  const source = catalog ?? (imm ? examples : []);
   const marketRows = futureFlightRows(source, market, now);
   const origins = [...new Map(marketRows.map(row => [row.airport, row.origin || "Guarulhos"]))]
     .sort((a,b) => a[1].localeCompare(b[1],"pt-BR"));
@@ -174,24 +179,29 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
     e.currentTarget.style.scrollSnapType="";
     window.setTimeout(()=>{swallowClick.current=false;},0);
   }
-  // The RCA 23/11 catalog loads automatically wherever the IMM showcase is mounted.
+  // New agencies get only the confirmed public subset, never the older allocation snapshot.
   useEffect(() => {
-    if (ju ? juOfficialCatalog : localCatalog) return;
+    const cached = cachedCatalog();
+    setCatalog(cached);
+    if (cached) return;
     let alive = true;
     void (async () => {
       try {
-        const raw: unknown = (await import("@/data/imm/rca-23-11-preview.json")).default;
+        const raw: unknown = confirmedRcaRollout
+          ? (await import("@/data/imm/rca-04-12-confirmed-public.json")).default
+          : (await import("@/data/imm/rca-23-11-preview.json")).default;
         const next = parseImmLocalCatalog(raw);
         const rate = next.some(r => r.market === "internacional") ? await lookupImmPtAX().catch(() => undefined) : undefined;
-        if (!alive || (!ju && localCatalog)) return;
+        if (!alive || (imm && localCatalog)) return;
         const loaded = rate ? parseImmLocalCatalog(raw, rate) : next;
-        if (ju) juOfficialCatalog = loaded;
+        if (confirmedRcaRollout) confirmedRcaCatalog = loaded;
+        else if (ju) juOfficialCatalog = loaded;
         else localCatalog = loaded;
         setCatalog(loaded);
       } catch { /* keep examples */ }
     })();
     return () => { alive = false; };
-  }, [ju]);
+  }, [agency]);
   async function importFile(file?: File) {
     if (!file) return;
     setBusy(true);
@@ -251,7 +261,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
         {!full && <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>}
         <FlightTitle id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</FlightTitle>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:flex-nowrap">
-          <p className="min-w-0 basis-full text-sm text-slate-600 md:basis-auto md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte {ju ? "pela Destinos com a Ju" : "pela IMM Turismo"}.</p>
+          <p className="min-w-0 basis-full text-sm text-slate-600 md:basis-auto md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela {agencyName}.</p>
           <div role="group" aria-label="Tipo de voo" className="mx-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm md:ml-auto md:mr-0">
             {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
               onClick={()=>selectMarket(type)}

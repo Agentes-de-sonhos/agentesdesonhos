@@ -1,5 +1,5 @@
 import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
-import { isDestinosJuFlightHost, isImmFlightHomePreview } from "@/lib/immFlightSpotlight";
+import { additionalFlightAgencyForHost, isDestinosJuFlightHost, isImmFlightHomePreview } from "@/lib/immFlightSpotlight";
 import { resortsMapPaletteForProfile } from "@/components/resorts-brasil/InnovatiResortsMapSvg";
 import { InnovatiPartnersCarousel } from "@/components/whitelabel/InnovatiPartnersCarousel";
 import { InnovatiFounderPreview } from "@/components/whitelabel/InnovatiFounder";
@@ -597,6 +597,7 @@ export default function AgencySiteHome({
   const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
   const destinosJuFlightHome = isDestinosJuFlightHost(hostname);
+  const additionalFlightAgency = !noindex ? additionalFlightAgencyForHost(hostname) : undefined;
   const showReplicaOffers = !profile.demo && !profile.presentation && hasReplicatedOffersHome(hostname);
   const replicaOffers = usePublicOffers(hostname, showReplicaOffers);
   const hasReplicaOffers = showReplicaOffers && (replicaOffers.data ?? []).some(
@@ -2041,6 +2042,7 @@ export default function AgencySiteHome({
                 window.parent !== window && /^https:\/\/lovable\.dev(?:\/|$)/.test(document.referrer)) &&
               <ImmFlightSpotlight container={container} />}
             {destinosJuFlightHome && <ImmFlightSpotlight agency="ju" container={container} />}
+            {additionalFlightAgency && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
             {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
