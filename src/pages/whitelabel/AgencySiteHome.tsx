@@ -672,7 +672,7 @@ export default function AgencySiteHome({
       const cur = overrides.blog;
       overrides.blog = typeof cur === "object" ? { ...cur, enabled: true } : { enabled: true };
     }
-    if (hasReplicaOffers) {
+    if (hasReplicaOffers && !bagagemOfficial) {
       overrides.offers = { enabled: true, order: 0.9 };
     }
     if (destinosJuFlightHome) {
@@ -705,7 +705,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, bagagemOfficial]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -988,7 +988,18 @@ export default function AgencySiteHome({
       case "blog": {
         const real = realBlogList ? [realBlogList.featured, ...realBlogList.items].filter(Boolean).slice(0, 3) : [];
         const posts = presentationBlogPosts(hostname) ?? real.map((r) => ({ slug: r!.slug, title: r!.title, text: r!.excerpt, image: r!.cover_url ?? "" }));
-        if (!posts?.length && generatorPreview) return <section key={key} id="blog" className="bg-background"><div className={`${container} py-14 md:py-20`}><SectionHeading eyebrow={copyFor("blog").kicker || "BLOG"} title={copyFor("blog").title || "Ideias e dicas para a sua próxima viagem"} subtitle={copyFor("blog").subtitle} editorial={editorial} /><p className="mt-5 text-muted-foreground">Novos conteúdos serão publicados em breve.</p></div></section>;
+        if (!posts.length && bagagemOfficial) {
+          return (
+            <section key={key} id="blog" className="wl-soft-gradient scroll-mt-24">
+              <div className={`${container} py-14 md:py-24`}>
+                <p className="wl-kicker text-xs font-semibold uppercase text-primary">Blog</p>
+                <h2 className="mt-3 font-display text-3xl font-semibold text-foreground md:text-4xl">Ideias e dicas para a sua próxima viagem</h2>
+                <p className="mt-8 text-muted-foreground">Novos artigos em breve.</p>
+              </div>
+            </section>
+          );
+        }
+        if (!posts.length && generatorPreview) return <section key={key} id="blog" className="bg-background"><div className={`${container} py-14 md:py-20`}><SectionHeading eyebrow={copyFor("blog").kicker || "BLOG"} title={copyFor("blog").title || "Ideias e dicas para a sua próxima viagem"} subtitle={copyFor("blog").subtitle} editorial={editorial} /><p className="mt-5 text-muted-foreground">Novos conteúdos serão publicados em breve.</p></div></section>;
         if (!posts?.length) return null;
         return (
           <section key={key} id="blog" className="bg-background">
@@ -1109,7 +1120,7 @@ export default function AgencySiteHome({
                 </ul>
               </div>
             ) : null}
-            {seasonEnabled && <CruiseSeasonHelp container={container} concise={bagagemOfficial} plainButtonLabel={isMundoSeoHost(hostname)} />}
+            {seasonEnabled && <CruiseSeasonHelp container={container} plainButtonLabel={isMundoSeoHost(hostname)} />}
           </section>
           {(profile.key === "curtiViagensOfficial" || profile.key === "curtiViagensBriefing20") && (
             <section aria-label="Seguro Viagem GTA" className="bg-background py-10 md:py-14">
@@ -1241,6 +1252,9 @@ export default function AgencySiteHome({
           </section>
         );
         }
+
+      case "flights":
+        return bagagemOfficial ? <ImmFlightSpotlight key={key} agency="bagagem" container={container} /> : null;
 
       case "offers":
         if (bagagemOfficial || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
@@ -2043,7 +2057,7 @@ export default function AgencySiteHome({
                 window.parent !== window && /^https:\/\/lovable\.dev(?:\/|$)/.test(document.referrer)) &&
               <ImmFlightSpotlight container={container} />}
             {destinosJuFlightHome && <ImmFlightSpotlight agency="ju" container={container} />}
-            {additionalFlightAgency && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
+            {additionalFlightAgency && !bagagemOfficial && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
             {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
@@ -2635,11 +2649,11 @@ export default function AgencySiteHome({
         if (bagagemOfficial) {
           // Conta apenas as seções exibidas e reinicia no branco depois da faixa azul.
           const cruise = section.key === "authority";
-          const offersIntro = section.key === "offers";
-          const alwaysWhite = offersIntro || section.key === "destinations" || section.key === "resorts" || section.key === "newsletter";
+          const intro = section.key === "offers" || section.key === "flights" || section.key === "blog";
+          const alwaysWhite = intro || section.key === "destinations" || section.key === "resorts" || section.key === "newsletter";
           const alwaysTinted = section.key === "orlando" || section.key === "modules" || section.key === "faq";
           const gradient = alwaysTinted || (!cruise && !alwaysWhite && rendered % 2 === 1);
-          if (!offersIntro) rendered = cruise ? 0 : rendered + 1;
+          if (!intro) rendered = cruise ? 0 : rendered + 1;
           return (
             <div key={section.key}
               className={`wl-alt-surface wl-bagagem-home-surface ${cruise ? "wl-bagagem-season" : gradient ? "wl-bagagem-home-tint" : ""}`}

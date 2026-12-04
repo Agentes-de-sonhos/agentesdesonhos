@@ -4,7 +4,7 @@ import { siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { isUniversalLandingEnabled } from "@/lib/universalLandingAccess";
 import { whatsappGroupUrlFor } from "@/components/whitelabel/WhatsappGroupInvite";
 import { BRAZIL_RESORTS } from "@/components/resorts-brasil/resortsData";
-import { sectionOverrideEnabled } from "@/lib/agencySiteConfig";
+import { resolveSections, sectionOverrideEnabled } from "@/lib/agencySiteConfig";
 
 describe("Bagagem na Mão no domínio oficial", () => {
   it.each(["bagagemnamao.com.br", "www.bagagemnamao.com.br"])("aplica os ajustes somente a %s", (host) => {
@@ -14,6 +14,7 @@ describe("Bagagem na Mão no domínio oficial", () => {
     expect(profile.hero).toHaveLength(3);
     expect(profile.heroPresentation?.actionsPlacement).toBe("right");
     expect(profile.requestCenter).toMatchObject({ title: "O que você deseja planejar?", submitLabel: "Solicitar" });
+    expect(resolveSections(profile.sections).slice(0, 3).map(section => section.key)).toEqual(["flights", "offers", "blog"]);
     expect(profile.sections?.modules).toEqual({ enabled: true, order: 2.5 });
     expect(profile.clubMedSnowHome?.enabled).toBe(true);
     expect(sectionOverrideEnabled(profile.sections?.newsletter)).toBe(true);
@@ -30,6 +31,7 @@ describe("Bagagem na Mão no domínio oficial", () => {
 
   it("não altera a prévia antiga nem habilita Universal nela", () => {
     const host = "briefing-19-v1.preview.local";
+    expect(resolveSections(resolveSiteProfile(host).sections).some(section => section.key === "flights" || section.key === "blog")).toBe(false);
     expect(sectionOverrideEnabled(resolveSiteProfile(host).sections?.newsletter)).toBe(false);
     expect(resolveSiteProfile(host).headerNav).toBeUndefined();
     expect(resolveSiteProfile(host).clubMedSnowHome?.enabled).not.toBe(true);

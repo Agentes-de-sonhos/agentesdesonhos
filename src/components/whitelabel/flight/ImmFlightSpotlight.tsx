@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEven
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronDown, CreditCard, MapPin, Plane, Search } from "lucide-react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
-  flightAgencyName, flightSearchMonths, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
+  flightAgencyName, flightSearchMonths, flightSpotlightWindow, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
+  matchesFlightOrigin, pickRioFlightSpotlight, RIO_FLIGHT_ORIGIN, RIO_AIRPORTS,
   lookupImmPtAX, parseImmLocalCatalog, immFlightPaths, IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH,
   type FlightMarket, type FlightSpotlightRow,
 } from "@/lib/immFlightSpotlight";
@@ -94,8 +95,9 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
 }
 
 export default function ImmFlightSpotlight({ agency = "imm", full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { agency?: FlightAgency; full?: boolean; container?: string }) {
-  const ju = agency === "ju";
   const imm = agency === "imm";
+  const rioDefault = agency === "bagagem";
+  const defaultOrigin = rioDefault ? RIO_FLIGHT_ORIGIN : "";
   const agencyName = flightAgencyName(agency);
   const [query] = useSearchParams();
   const { key: navigationKey } = useLocation();
@@ -118,7 +120,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   const canLoadReferenceCatalog = technicalPreview && query.get("catalogo") === "local";
   const paths = immFlightPaths(window.location.pathname);
   const [market, setMarket] = useState<FlightMarket>(full && query.get("tipo") === "internacional" ? "internacional" : "nacional");
-  const [origin, setOrigin] = useState(full ? query.get("origem") || "" : "");
+  const [origin, setOrigin] = useState(() => full ? (query.get("origem") ?? defaultOrigin) : defaultOrigin);
   const [dest, setDest] = useState(full ? query.get("destino") || "" : "");
   const [month, setMonth] = useState(full ? query.get("mes") || "" : "");
   const [catalog, setCatalog] = useState<FlightSpotlightRow[] | null>(() => technicalPreview ? previewCatalog : null);
@@ -136,14 +138,18 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   const marketRows = futureFlightRows(source, market, now);
   const origins = [...new Map(marketRows.map(row => [row.airport, row.origin || "Guarulhos"]))]
     .sort((a,b) => a[1].localeCompare(b[1],"pt-BR"));
-  const fromOrigin = marketRows.filter(row => !origin || row.airport === origin);
+  const fromOrigin = marketRows.filter(row => rioDefault ? matchesFlightOrigin(row, origin) : !origin || row.airport === origin);
   const destinations = [...new Set(fromOrigin.map(row => row.destination))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
   const months = catalog ? flightSearchMonths(fromOrigin.filter(row => !dest || row.destination === dest)) : [];
   const filtered = fromOrigin.filter(r => (!dest || r.destination === dest) && (!month || r.out.startsWith(month)));
-  const rows = full ? filtered.slice(0,shown) : pickFlightSpotlight(source, market, now);
+  const rows = full ? filtered.slice(0,shown) : rioDefault
+    ? pickRioFlightSpotlight(source, market, now)
+    : pickFlightSpotlight(source, market, now);
+  const laterRioDepartures = !full && rioDefault && rows.some(row => row.out >= flightSpotlightWindow(now).limit);
   const resultsHref = (d = dest, m = month, from = origin) => {
     const params = new URLSearchParams({ tipo: market });
-    if (from) params.set("origem", from);
+    // Preserve an explicit “Qualquer origem” when the agency has a default origin.
+    if (from || rioDefault) params.set("origem", from);
     if (d) params.set("destino", d);
     if (m) params.set("mes", m);
     const href = paths.results + "?" + params;
@@ -227,7 +233,10 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   }
   function selectMarket(type: FlightMarket) {
     if (type === market) return;
-    setMarket(type); setOrigin(""); setDest(""); setMonth("");
+    setMarket(type);
+    if (!rioDefault) setOrigin("");
+    else if (origin && origin !== RIO_FLIGHT_ORIGIN && !RIO_AIRPORTS.includes(origin) && !futureFlightRows(source, type, now).some(row => row.airport === origin)) setOrigin(defaultOrigin);
+    setDest(""); setMonth("");
     rail.current?.scrollTo({ left: 0, behavior: "instant" });
     setEdges({start:true,end:rows.length<2});
   }
@@ -242,7 +251,9 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
       </div>
       <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]")}>
         <FlightSearchSelect label="Origem" icon={<Plane size={15} />} allLabel="Qualquer origem" value={origin} onChange={value=>{setOrigin(value);setDest("");setMonth("");}}>
-          {origins.map(([code,name])=><option key={code} value={code}>{name} ({code})</option>)}
+          {rioDefault && <option value={RIO_FLIGHT_ORIGIN}>Rio de Janeiro (Galeão e Santos Dumont)</option>}
+          {rioDefault && RIO_AIRPORTS.map(code => <option key={code} value={code}>{code === "GIG" ? "Galeão" : "Santos Dumont"} ({code})</option>)}
+          {origins.filter(([code]) => !rioDefault || !RIO_AIRPORTS.includes(code)).map(([code,name])=><option key={code} value={code}>{name} ({code})</option>)}
         </FlightSearchSelect>
         <FlightSearchSelect label="Destino" icon={<MapPin size={15} />} allLabel="Qualquer destino" value={dest} onChange={value=>{setDest(value);setMonth("");}}>
           {destinations.map(d=><option key={d}>{d}</option>)}
@@ -253,7 +264,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
         {!full && (
           <div className="grid gap-2 sm:grid-cols-2 md:col-span-3 lg:col-span-1 lg:flex">
             <Link className={action + " whitespace-nowrap"} to={resultsHref()}><Search size={16} aria-hidden /> Buscar passagens</Link>
-            <Link to={resultsHref("", "", "")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[color:var(--flight-blocks)] bg-[color:var(--flight-blocks)] px-4 py-2 text-sm font-semibold text-white [--flight-blocks:color-mix(in_srgb,hsl(var(--primary))_66%,black)] hover:[--flight-blocks:color-mix(in_srgb,hsl(var(--primary))_53%,black)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <Link to={resultsHref("", "", defaultOrigin)} className="wl-bagagem-flight-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[color:var(--flight-blocks)] bg-[color:var(--flight-blocks)] px-4 py-2 text-sm font-semibold text-white [--flight-blocks:color-mix(in_srgb,hsl(var(--primary))_66%,black)] hover:[--flight-blocks:color-mix(in_srgb,hsl(var(--primary))_53%,black)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
               Ver todos os bloqueios <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
@@ -277,6 +288,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
             </button>)}
           </div>
         </div>
+        {!full && rioDefault && <p className="mt-3 text-sm font-medium text-slate-700">{laterRioDepartures ? "Próximas saídas disponíveis do Rio de Janeiro" : "Saídas do Rio de Janeiro"}</p>}
         {full && searchBox}
         {full && <p className="mt-5 text-sm font-medium text-slate-600" aria-live="polite">{filtered.length === 1 ? "1 saída nesta seleção" : `${filtered.length} saídas nesta seleção`}</p>}
         {canLoadReferenceCatalog && <details open className="mt-4 text-xs text-slate-600">

@@ -1394,6 +1394,8 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         { label: "Cruzeiros 26/27", to: "/#autoridade" },
         { label: "Club Med", to: "/#campanhas" },
       ] },
+      { label: "Locação de carro", to: CAR_RENTAL_PATH },
+      { label: "Seguro viagem", to: TRAVEL_INSURANCE_PATH },
       { label: "Blog", to: "/blog" },
       { label: "Sobre", to: "/#sobre", children: [
         { label: "Quem somos", to: "/#sobre" },
@@ -1403,7 +1405,9 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     clubMedSnowHome: { enabled: true, videoUrl: bagagemClubMedVideo.url },
     sections: {
       ...BAGAGEM_NA_MAO_PREVIEW_PROFILE.sections,
+      flights: { enabled: true, order: -0.5 },
       offers: { enabled: true, order: 0 },
+      blog: { enabled: true, order: 0.25 },
       signature: { enabled: false, order: 0.5 },
       orlando: { enabled: true, order: 1.5 },
       destinations: { enabled: true, order: 2 },

@@ -18,6 +18,7 @@ export type AgencySectionKey =
   | "authority"
   | "destinations"
   | "modules"
+  | "flights"
   | "offers"
   | "about"
   | "differentials"
@@ -47,6 +48,7 @@ export const DEFAULT_SECTIONS: AgencySectionConfig[] = [
   // Assinatura editorial de posicionamento (curta) — genérica, off por padrão.
   { key: "signature", label: "Assinatura editorial", enabled: false, order: 0.5 },
   { key: "authority", label: "Autoridade editorial", enabled: false, order: 4.5 },
+  { key: "flights", label: "Passagens aéreas", enabled: false, order: 0.9 },
   { key: "offers", label: "Ofertas em destaque", enabled: true, order: 1 },
   { key: "destinations", label: "Descoberta de destinos", enabled: true, order: 2 },
   { key: "highlights", label: "Destaques", enabled: true, order: 3 },

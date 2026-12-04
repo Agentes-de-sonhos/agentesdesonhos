@@ -2546,6 +2546,44 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-bagagem-official #novidades + section a svg {
   fill: currentColor;
 }
+/* Home da Bagagem: formato do CTA de cruzeiros, sem alterar serviços, filtros ou navegação. */
+.wl-editorial.wl-mundo.wl-bagagem-official main:has(> .wl-bagagem-home-surface) :is(button, a):is(
+  .wl-qq-submit, .wl-hero-cta, .wl-cta-primary, .wl-resorts-btn, .wl-inspiration-cta,
+  .wl-newsletter-cta, .wl-orlando-home-cta, .csi-all, [data-testid="cruise-season-help"] a,
+  .wl-faq-contact-inline :is(button, a), .wl-bagagem-flight-cta, #novidades + section a,
+  .bg-primary, .bg-\[var\(--brand-primary\)\], [data-agency-whatsapp]
+):not(:is([role="tab"], .wl-qq-tab-active, .wl-qq-tab-idle, [data-region], [role="dialog"] *)) {
+  border-radius: 0.75rem !important;
+  min-height: 3rem;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: translate 180ms ease-out !important;
+}
+/* O CTA Club Med também deve manter a cor intacta ao passar o mouse. */
+.wl-editorial.wl-mundo.wl-bagagem-official main:has(> .wl-bagagem-home-surface)
+.wl-bagagem-home-surface a.bg-primary.hover\:opacity-90:hover:not([aria-disabled="true"]) {
+  opacity: 1 !important;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wl-editorial.wl-mundo.wl-bagagem-official main:has(> .wl-bagagem-home-surface) :is(button, a):is(
+    .wl-qq-submit, .wl-hero-cta, .wl-cta-primary, .wl-resorts-btn, .wl-inspiration-cta,
+    .wl-newsletter-cta, .wl-orlando-home-cta, .csi-all, [data-testid="cruise-season-help"] a,
+    .wl-faq-contact-inline :is(button, a), .wl-bagagem-flight-cta, #novidades + section a,
+    .bg-primary, .bg-\[var\(--brand-primary\)\], [data-agency-whatsapp]
+  ):not(:is([role="tab"], .wl-qq-tab-active, .wl-qq-tab-idle, [data-region], [role="dialog"] *)):hover:not(:disabled):not([aria-disabled="true"]) {
+    translate: 0 -2px;
+  }
+}
+.wl-editorial.wl-mundo.wl-bagagem-official main:has(> .wl-bagagem-home-surface) :is(button, a):is(
+  .wl-qq-submit, .wl-hero-cta, .wl-cta-primary, .wl-resorts-btn, .wl-inspiration-cta,
+  .wl-newsletter-cta, .wl-orlando-home-cta, .csi-all, [data-testid="cruise-season-help"] a,
+  .wl-faq-contact-inline :is(button, a), .wl-bagagem-flight-cta, #novidades + section a,
+  .bg-primary, .bg-\[var\(--brand-primary\)\], [data-agency-whatsapp]
+):not(:is([role="tab"], .wl-qq-tab-active, .wl-qq-tab-idle, [data-region], [role="dialog"] *)):focus-visible {
+  outline: 2px solid #19615f !important;
+  outline-offset: 3px;
+}
+
 /* Os demais serviços ficam brancos e só recebem realce ao interagir. */
 .wl-editorial.wl-mundo.wl-bagagem-official #cotacao .wl-qq-tab-active {
   background-color: var(--bagagem-turquoise) !important;
@@ -2576,14 +2614,12 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   color: #fff !important;
   text-shadow: none !important;
 }
-/* Só o vão entre logotipos e CTA: 96→76,8px no celular; 144→115,2px no desktop. */
-.wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
-  padding-top: 1.8rem;
+/* Bagagem oficial: mantenha a pergunta e o CTA próximos dos logotipos. */
+.wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season > #autoridade > [data-testid="cruise-season-companies"] {
+  padding-bottom: 1.25rem;
 }
-@media (min-width: 768px) {
-  .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
-    padding-top: 2.7rem;
-  }
+.wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
+  padding-top: 0;
 }
 /* Bagagem oficial: o turquesa #27C7C3 é o preenchimento da palavra
    "Bagagem" no logotipo oficial; a base do rodapé fica entre 4% e 10%. */

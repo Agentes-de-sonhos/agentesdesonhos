@@ -11,6 +11,7 @@ const JU_OFFICIAL_HOSTS = ["destinoscomaju.com.br", "www.destinoscomaju.com.br"]
 const NEW_FLIGHT_AGENCIES = {
   curti: { name: "Curti Viagens", hosts: ["curtiviagens.com.br", "www.curtiviagens.com.br"] },
   innovati: { name: "Innovati Travel", hosts: ["innovati.tur.br", "www.innovati.tur.br"] },
+  bagagem: { name: "Bagagem na Mão", hosts: ["bagagemnamao.com.br", "www.bagagemnamao.com.br"] },
   pristur: { name: "Pristur", hosts: ["pristur.com.br", "www.pristur.com.br"] },
 } as const;
 
@@ -100,6 +101,22 @@ export function pickFlightSpotlight(rows: readonly FlightSpotlightRow[], market:
     picked.add(row.id);
   }
   return upcoming.filter(row => picked.has(row.id)).slice(0, 6);
+}
+
+export const RIO_FLIGHT_ORIGIN = "RIO";
+export const RIO_AIRPORTS: readonly string[] = ["GIG", "SDU"];
+
+export function matchesFlightOrigin(row: Pick<FlightSpotlightRow, "airport">, origin: string) {
+  if (!origin) return true;
+  return origin === RIO_FLIGHT_ORIGIN ? RIO_AIRPORTS.includes(row.airport) : row.airport === origin;
+}
+
+export function pickRioFlightSpotlight(rows: readonly FlightSpotlightRow[], market: FlightMarket, now = new Date()) {
+  const rioRows = rows.filter(row => matchesFlightOrigin(row, RIO_FLIGHT_ORIGIN));
+  const spotlight = pickFlightSpotlight(rioRows, market, now);
+  // If the next three months have no flights, show the next available Rio flights.
+  // Never substitute another city just to fill the homepage gallery.
+  return spotlight.length ? spotlight : futureFlightRows(rioRows, market, now).slice(0, 6);
 }
 
 const airports: Record<string, string> = {"GRU":"Guarulhos","CGH":"Congonhas","VCP":"Campinas","SJP":"São José do Rio Preto","RAO":"Ribeirão Preto","GIG":"Galeão","SDU":"Santos Dumont","SSA":"Salvador","FOR":"Fortaleza","BSB":"Brasília","VIX":"Vitória","GYN":"Goiânia","CNF":"Belo Horizonte","REC":"Recife","CWB":"Curitiba","POA":"Porto Alegre"};

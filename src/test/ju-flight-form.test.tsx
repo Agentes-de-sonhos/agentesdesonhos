@@ -41,6 +41,7 @@ describe("Destinos com a Ju flight quote", () => {
   });
 
   it.each([
+    ["bagagem", "www.bagagemnamao.com.br", "Bagagem na Mão"],
     ["curti", "www.curtiviagens.com.br", "Curti Viagens"],
     ["innovati", "www.innovati.tur.br", "Innovati Travel"],
     ["pristur", "www.pristur.com.br", "Pristur"],

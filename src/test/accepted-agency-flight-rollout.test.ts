@@ -5,6 +5,7 @@ import {
 import catalog from "@/data/imm/rca-current-public.json";
 
 const launch = [
+  ["bagagem", "bagagemnamao.com.br", "Bagagem na Mão"],
   ["curti", "curtiviagens.com.br", "Curti Viagens"],
   ["innovati", "innovati.tur.br", "Innovati Travel"],
   ["pristur", "pristur.com.br", "Pristur"],

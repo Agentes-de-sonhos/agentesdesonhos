@@ -55,3 +55,11 @@ it.each(["immturismo.com.br", "www.immturismo.com.br"])("exibe somente a Coris n
   expect(screen.queryByText(/\bGTA\b/)).not.toBeInTheDocument();
   expect(screen.getByText(/Com a Coris Seguro Viagem, a IMM ajuda/)).toBeVisible();
 });
+
+it("mostra a GTA e a marca da Bagagem, sem misturar dados de outra agência", () => {
+  const { container } = render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname="www.bagagemnamao.com.br" preview/></MemoryRouter></HelmetProvider>);
+  expect(screen.getByRole("heading", { name: "Seguro Viagem GTA" })).toBeVisible();
+  expect(screen.getByText(/a Bagagem na Mão selecionou a GTA/)).toBeVisible();
+  expect(screen.queryByText(/Shopping Viagens|Coris|Allianz|Affinity/)).not.toBeInTheDocument();
+  expect(container.querySelector(".wl-alt-gradient")).toBeNull();
+});

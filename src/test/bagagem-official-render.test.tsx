@@ -63,7 +63,7 @@ describe("home oficial da Bagagem na Mão", () => {
     const clubMed = within(screen.getByTestId("club-med-snow-home"));
     expect(clubMed.getByRole("link", { name: "Conheça os resorts Club Med" })).toHaveAttribute("href", "/club-med-neve");
     const headerNav = container.querySelector<HTMLElement>("header nav")!;
-    expect(Array.from(headerNav.children).map((el) => el.matches("a") ? el.textContent?.trim() : el.firstElementChild?.textContent?.trim())).toEqual(["Início", "Destaques", "Especialidades", "Blog", "Sobre"]);
+    expect(Array.from(headerNav.children).map((el) => el.matches("a") ? el.textContent?.trim() : el.firstElementChild?.textContent?.trim())).toEqual(["Início", "Destaques", "Especialidades", "Locação de carro", "Seguro viagem", "Blog", "Sobre"]);
     const desktopNav = within(headerNav);
     expect(desktopNav.getByRole("link", { name: "Blog" })).toHaveAttribute("href", "/blog");
     const orlandoFlyout = desktopNav.getByRole("button", { name: "Orlando" });
@@ -79,6 +79,8 @@ describe("home oficial da Bagagem na Mão", () => {
     fireEvent.keyDown(orlandoFlyout, { key: "Escape" });
     expect(orlandoFlyout).toHaveAttribute("aria-expanded", "false");
     const header = within(container.querySelector<HTMLElement>("header")!);
+    expect(header.getByRole("link", { name: "Locação de carro" })).toHaveAttribute("href", "/locacao-de-carro");
+    expect(header.getByRole("link", { name: "Seguro viagem" })).toHaveAttribute("href", "/seguro-viagem");
     const mobileToggle = header.getByRole("button", { name: "Abrir menu" });
     fireEvent.click(mobileToggle);
     const disclosure = container.querySelector("header details")!;
@@ -87,7 +89,8 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(within(disclosure as HTMLElement).getByRole("link", { name: "Disney" })).toHaveAttribute("href", "/disney");
     fireEvent.click(mobileToggle);
     const surfaces = Array.from(container.querySelectorAll<HTMLElement>("[data-bagagem-section]"));
-    expect(surfaces.slice(0, 5).map((item) => item.dataset.bagagemSection)).toEqual(["offers", "orlando", "destinations", "modules", "resorts"]);
+    expect(surfaces.slice(0, 7).map((item) => item.dataset.bagagemSection)).toEqual(["flights", "offers", "blog", "orlando", "destinations", "modules", "resorts"]);
+    expect(within(surfaces[2]).getByText("Novos artigos em breve.")).toBeInTheDocument();
     expect(surfaces.filter((item) => item.classList.contains("wl-bagagem-home-tint")).map((item) => item.dataset.bagagemSection)).toEqual(["orlando", "modules", "differentials", "faq"]);
     expect(container.querySelector("#assinatura")).toBeNull();
     expect(container.querySelector("#ofertas")?.parentElement).not.toHaveClass("wl-bagagem-home-tint");
@@ -113,9 +116,12 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(container.querySelector('[data-destination="canada"] img')).toHaveAttribute("src", "/bagagem-na-mao/canada-lago-moraine.webp");
     expect(container.querySelector('[data-destination="resorts-all-inclusive"]')).toHaveAttribute("href", "/resorts-brasil/iberostar-bahia");
     expect(container.querySelectorAll('[data-testid="cruise-season-companies"] img')).toHaveLength(5);
-    const cruiseHelp = within(screen.getByTestId("cruise-season-help"));
-    expect(cruiseHelp.getByRole("link", { name: "Qual cruzeiro combina com você" })).toBeInTheDocument();
-    expect(cruiseHelp.queryByText("Em dúvida sobre o cruzeiro ideal para você?")).toBeNull();
+    const helpBlock = screen.getByTestId("cruise-season-help");
+    expect(helpBlock.previousElementSibling).toBe(screen.getByTestId("cruise-season-companies"));
+    const cruiseHelp = within(helpBlock);
+    const questionText = cruiseHelp.getByText("Em dúvida sobre o cruzeiro ideal para você?");
+    const cruiseLink = cruiseHelp.getByRole("link", { name: "Qual cruzeiro combina com você?" });
+    expect(questionText.nextElementSibling).toBe(cruiseLink);
     expect(container.querySelectorAll(".wl-step-num")).toHaveLength(4);
     const faq = within(screen.getByRole("region", { name: "Ainda tem alguma dúvida?" }));
     const question = faq.getByRole("textbox", { name: "Sua dúvida" });

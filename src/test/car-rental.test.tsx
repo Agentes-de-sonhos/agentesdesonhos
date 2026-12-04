@@ -28,7 +28,11 @@ function fillContact() {
   fireEvent.click(screen.getByRole("checkbox"));
 }
 describe("locação de carro", () => {
-  it("allows live forms only on Shopping and disables them in previews", () => {
+  it("routes live service forms only on enabled matching agency domains", () => {
+    expect(agencyServiceLandingMode("www.bagagemnamao.com.br","bagagemnamao.com.br")).toBe("live");
+    expect(agencyServiceLandingMode("bagagemnamao.com.br","www.bagagemnamao.com.br")).toBe("live");
+    expect(agencyServiceLandingMode("www.immturismo.com.br","www.bagagemnamao.com.br")).toBeNull();
+    expect(agencyServiceLandingMode("www.bagagemnamao.com.br","www.immturismo.com.br")).toBeNull();
     expect(agencyServiceLandingMode("www.immturismo.com.br","id-preview--abcdef-123.lovable.app")).toBe("preview");
     expect(agencyServiceLandingMode("www.immturismo.com.br","agentedesonhoproject.lovable.app")).toBeNull();
     expect(agencyServiceLandingMode("www.immturismo.com.br","www.immturismo.com.br")).toBe("live");
