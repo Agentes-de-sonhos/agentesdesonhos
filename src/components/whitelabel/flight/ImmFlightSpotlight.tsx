@@ -123,6 +123,23 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
     e.currentTarget.style.scrollSnapType="";
     window.setTimeout(()=>{swallowClick.current=false;},0);
   }
+  // Preview-only: the RCA 23/11 reference catalog loads automatically on the IMM preview paths.
+  const onPreviewPath = [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(window.location.pathname.replace(/\/$/, ""));
+  useEffect(() => {
+    if (!onPreviewPath || localCatalog) return;
+    let alive = true;
+    void (async () => {
+      try {
+        const raw: unknown = (await import("@/data/imm/rca-23-11-preview.json")).default;
+        const next = parseImmLocalCatalog(raw);
+        const rate = next.some(r => r.market === "internacional") ? await lookupImmPtAX().catch(() => undefined) : undefined;
+        if (!alive || localCatalog) return;
+        localCatalog = rate ? parseImmLocalCatalog(raw, rate) : next;
+        setCatalog(localCatalog);
+      } catch { /* keep examples */ }
+    })();
+    return () => { alive = false; };
+  }, [onPreviewPath]);
   async function importFile(file?: File) {
     if (!file) return;
     setBusy(true);
