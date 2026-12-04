@@ -2209,22 +2209,14 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   background: #fff !important;
 }
 
-/* Pull the parks section closer only when it follows the flights showcase. */
-#passagens-aereas:has(+ #ingressos-orlando) > div {
-  padding-bottom: 1.5rem;
-}
-#passagens-aereas + #ingressos-orlando {
-  padding-top: 1.25rem;
-}
-#passagens-aereas + #ingressos-orlando > div {
-  padding-top: 0;
+/* IMM: match the standard parks → resorts spacing, leaving both sections intact.
+   The parks and resorts each use 3.5rem on mobile and the IMM theme's 4.5rem at md+. */
+.wl-imm #passagens-aereas:has(+ #ingressos-orlando) > div {
+  padding-bottom: 3.5rem;
 }
 @media (min-width: 768px) {
-  #passagens-aereas:has(+ #ingressos-orlando) > div {
-    padding-bottom: 2rem;
-  }
-  #passagens-aereas + #ingressos-orlando {
-    padding-top: 1.5rem;
+  .wl-imm #passagens-aereas:has(+ #ingressos-orlando) > div {
+    padding-bottom: 4.5rem;
   }
 }
 
