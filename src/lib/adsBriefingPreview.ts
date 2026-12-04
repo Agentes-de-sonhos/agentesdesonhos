@@ -2756,9 +2756,9 @@ export const IMM_OFFICIAL_PROFILE: AgencySiteProfile = {
       .map(d => d.key === "resorts-brasil-review"
         ? { ...d, href: "/resorts-brasil", ctaLabel: "Ver resorts" }
         : d.key === "america-sul"
-          ? { ...d, image: "immMachuPicchu", imagePosition: "50% 42%" }
+          ? { ...d, image: "immMachuPicchu" as const, imagePosition: "50% 42%" }
           : d),
-    { key: "leste-europeu-premium-2027", image: "immLesteEuropeu", imagePosition: "65% 27%", label: "Circuito pela Europa · 2027", title: "Leste Europeu Premium", text: "Viena, Budapeste, Bratislava, Praga, Dresden e Berlim em 11 dias e 10 noites. Saídas de abril a outubro de 2027.", service: "pacotes", href: "/circuitos/leste-europeu-premium-2027", enabled: true, order: (immReviewProfile.destinations?.length ?? 0) + 1 },
+    { key: "leste-europeu-premium-2027", image: "immLesteEuropeu" as const, imagePosition: "65% 27%", label: "Circuito pela Europa · 2027", title: "Leste Europeu Premium", text: "Viena, Budapeste, Bratislava, Praga, Dresden e Berlim em 11 dias e 10 noites. Saídas de abril a outubro de 2027.", service: "pacotes", href: "/circuitos/leste-europeu-premium-2027", enabled: true, order: (immReviewProfile.destinations?.length ?? 0) + 1 },
   ],
   featuredExperience: undefined,
   // Retain IMM's own slide copy and media; the shared Mundo review profile is only the visual baseline.
