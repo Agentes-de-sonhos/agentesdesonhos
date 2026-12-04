@@ -109,7 +109,7 @@ export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpo
     rows.push({id:String(id),market:market === "BRL" ? "nacional" : "internacional",
       airport:o, origin:airports[o], destination:cities[d], destinationAirport:d, out, back,
       airline: typeof air === "string" && /^[\p{L}\p{N} .+&'()-]{1,40}$/u.test(air) ? air : undefined,
-      image: key === "JJD" ? "" : "/pilotos/voo-hotel/photos/" + (key === "POA" ? "poa-orla-32635584" : key.toLowerCase()) + ".webp",
+      image: "/pilotos/voo-hotel/photos/" + (key === "POA" ? "poa-orla-32635584" : key.toLowerCase()) + ".webp",
       priceBrl: currency === "BRL" ? total : converted, estimated: converted != null});
   }
   return rows;

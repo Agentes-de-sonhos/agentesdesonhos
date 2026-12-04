@@ -3,6 +3,13 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, Di
 
 // Credits for the selected sample images, from the flight pilot's media manifest.
 const credits = {
+  "jjd": {
+    "title": "Pedra Furada de Jericoacoara",
+    "author": "Daniel BP BR",
+    "source": "https://commons.wikimedia.org/wiki/File:Pedra_Furada_de_Jericoacoara_2026.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
   "clv": {
     "title": "Vista aérea da zona turística de Caldas Novas",
     "author": "Eric Gandolph",
