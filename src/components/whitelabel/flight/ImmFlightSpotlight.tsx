@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { ArrowLeft, ArrowRight, CalendarDays, CreditCard, MapPin, Plane, Search } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, CalendarDays, ChevronDown, CreditCard, MapPin, Plane, Search } from "lucide-react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   flightSearchMonths, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
@@ -19,7 +19,22 @@ const cardDate = (iso: string, showFullYear = false) => {
 };
 const action = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 const arrow = "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-md hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
-const select = "min-h-11 w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+const select = "min-h-12 w-full min-w-0 cursor-pointer appearance-none rounded-lg border border-slate-200 bg-white pl-9 pr-8 text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm [&>option]:text-slate-950";
+function FlightSearchSelect({ label, icon, value, onChange, allLabel, children }: {
+  label: string; icon: ReactNode; value: string; onChange: (value: string) => void; allLabel: string; children: ReactNode;
+}) {
+  return (
+    <div className="relative min-w-0">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-primary">{icon}</span>
+      <select aria-label={label} className={select + (value ? " text-slate-950" : " text-transparent")} value={value} onChange={e=>onChange(e.target.value)}>
+        <option value="">{allLabel}</option>
+        {children}
+      </select>
+      {!value && <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-9 flex items-center font-medium text-slate-950 sm:text-sm">{label}</span>}
+      <ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-600" />
+    </div>
+  );
+}
 let localCatalog: FlightSpotlightRow[] | null = null;
 
 function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: boolean; onRequest: (row: FlightSpotlightRow, trigger: HTMLButtonElement) => void }) {
@@ -204,15 +219,15 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
         </div>
       </div>
       <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]")}>
-        <label className="grid min-w-0 gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><Plane size={15} className="text-primary" aria-hidden /> Origem</span>
-          <select className={select} value={origin} onChange={e=>{setOrigin(e.target.value);setDest("");setMonth("");}}><option value="">Qualquer origem</option>{origins.map(([code,name])=><option key={code} value={code}>{name} ({code})</option>)}</select>
-        </label>
-        <label className="grid min-w-0 gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><MapPin size={15} className="text-primary" aria-hidden /> Destino</span>
-          <select className={select} value={dest} onChange={e=>{setDest(e.target.value);setMonth("");}}><option value="">Qualquer destino</option>{destinations.map(d=><option key={d}>{d}</option>)}</select>
-        </label>
-        <label className="grid min-w-0 gap-1.5 text-sm font-medium"><span className="flex items-center gap-1.5"><CalendarDays size={15} className="text-primary" aria-hidden /> Mês da saída</span>
-          <select className={select} value={month} onChange={e=>setMonth(e.target.value)}><option value="">Todos os meses</option>{months.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}</select>
-        </label>
+        <FlightSearchSelect label="Origem" icon={<Plane size={15} />} allLabel="Qualquer origem" value={origin} onChange={value=>{setOrigin(value);setDest("");setMonth("");}}>
+          {origins.map(([code,name])=><option key={code} value={code}>{name} ({code})</option>)}
+        </FlightSearchSelect>
+        <FlightSearchSelect label="Destino" icon={<MapPin size={15} />} allLabel="Qualquer destino" value={dest} onChange={value=>{setDest(value);setMonth("");}}>
+          {destinations.map(d=><option key={d}>{d}</option>)}
+        </FlightSearchSelect>
+        <FlightSearchSelect label="Mês da saída" icon={<CalendarDays size={15} />} allLabel="Todos os meses" value={month} onChange={setMonth}>
+          {months.map(m=><option key={m.key} value={m.key}>{m.label}</option>)}
+        </FlightSearchSelect>
         {!full && (
           <div className="grid gap-2 sm:grid-cols-2 md:col-span-3 lg:col-span-1 lg:flex">
             <Link className={action + " whitespace-nowrap"} to={resultsHref()}><Search size={16} aria-hidden /> Buscar passagens</Link>
