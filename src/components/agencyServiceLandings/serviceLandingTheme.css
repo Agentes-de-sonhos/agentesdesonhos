@@ -66,3 +66,82 @@
   color: #000;
   border-color: #000;
 }
+
+/* Bagagem na Mão: only these two pages inherit the official home's style. */
+.service-landing-bagagem {
+  --service-accent: var(--bagagem-turquoise, #27c7c3);
+  --service-readable: #16635f;
+  --service-on-accent: #103536;
+  --service-tint: #effbfa;
+  --service-border: #bae9e7;
+  --ring: 176 54% 28%;
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+}
+
+.wl-bagagem-official .service-landing-bagagem :is(.cr-kicker, .si-kicker) {
+  color: var(--service-readable) !important;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-shadow: none;
+}
+
+.service-landing-bagagem :is(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.service-landing-bagagem .cr-hero {
+  background: white;
+}
+.service-landing-bagagem :is(.cr-brands, #faq) {
+  background: linear-gradient(180deg, #fff 40%, var(--service-tint) 100%);
+}
+
+.wl-bagagem-official main .service-landing-bagagem :is(.cr-button, .si-action, .service-faq-send) {
+  min-height: 3rem;
+  border: 1px solid var(--service-accent);
+  border-radius: 0.75rem;
+  background: var(--service-accent);
+  color: var(--service-on-accent);
+  box-shadow: none;
+  transition: translate 180ms ease-out;
+}
+.wl-bagagem-official main .service-landing-bagagem :is(.cr-button, .si-action, .service-faq-send):hover:not(:disabled) {
+  opacity: 1;
+  filter: none;
+  box-shadow: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wl-bagagem-official main .service-landing-bagagem :is(.cr-button, .si-action, .service-faq-send):hover:not(:disabled) {
+    translate: 0 -2px;
+  }
+}
+
+.service-landing-bagagem :is(.cr-secondary, .si-back, .cr-market label, .si-step:not([aria-current=step])) {
+  background: white;
+  color: var(--service-readable);
+  border: 1px solid var(--service-border);
+  border-radius: 0.75rem;
+}
+.service-landing-bagagem :is(.cr-secondary, .si-back, .cr-market label):hover {
+  background: var(--service-tint);
+}
+.service-landing-bagagem .cr-market label {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+.service-landing-bagagem :is(.cr-market label:has(input:checked), .si-step[aria-current=step]) {
+  background: var(--service-accent);
+  color: var(--service-on-accent);
+  border-color: var(--service-accent);
+}
+.service-landing-bagagem input:is([type=radio],[type=checkbox]) {
+  accent-color: var(--service-readable);
+}
+.wl-bagagem-official .service-landing-bagagem :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--service-readable);
+  outline-offset: 3px;
+}
