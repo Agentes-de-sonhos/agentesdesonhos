@@ -132,8 +132,8 @@ export default function ImmFlightRequestDialog({ row, onClose, returnFocus }: {
             </fieldset>
             <p className="text-xs leading-relaxed text-slate-600">O parcelamento em até 10× é uma preferência, sujeita à confirmação. {preview && "Nenhum dado é enviado nesta prévia."}</p>
             {(validation || error) && <p role="alert" className="text-sm text-destructive">{validation || error}</p>}
-            {preview ? <Button type="button" className="min-h-11 w-full" onClick={() => void handleRequest()}>Simular solicitação de voo + hotel</Button> :
-              <Button type="submit" className="min-h-11 w-full" disabled={saving}>{saving ? "Enviando…" : "Solicitar cotação de voo + hotel"}</Button>}
+            {preview ? <Button type="button" className="min-h-11 w-full" onClick={() => void handleRequest()}>Solicitar orçamento de voo com hotel</Button> :
+              <Button type="submit" className="min-h-11 w-full" disabled={saving}>{saving ? "Enviando…" : "Solicitar orçamento de voo com hotel"}</Button>}
           </form>
         )}
       </DialogContent>
