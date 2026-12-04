@@ -32,6 +32,9 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
   const locked = useRef(false);
   const origin = (row.origin || "Guarulhos") + " (" + row.airport + ")";
   const route = origin + " → " + row.destination + (row.destinationAirport ? " (" + row.destinationAirport + ")" : "");
+  const returnRoute = row.returnDeparture || row.returnArrival
+    ? (row.returnDeparture || row.destinationAirport) + " → " + (row.returnArrival || row.airport)
+    : "";
   const saving = state === "submitting";
   const completed = simulation || state === "success";
 
@@ -64,10 +67,11 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
         preferred_channel: phone ? "whatsapp" : "email",
         destination: row.destination,
         summary: route + " · Ida " + fmtDate(row.out) + " · Volta " + fmtDate(row.back) +
-          " · " + adults + " adulto(s) e " + children + " criança(s) · Hospedagem: " + hotel + " · Pagamento: " + payment,
+          (returnRoute ? " (" + returnRoute + ")" : "") + " · " + adults + " adulto(s) e " + children + " criança(s) · Hospedagem: " + hotel + " · Pagamento: " + payment,
         notes,
         details: {
           tipo_viagem: "Ida e volta", origem: origin, destino: row.destination, data_ida: row.out, data_volta: row.back,
+          ...(returnRoute ? { rota_volta: returnRoute } : {}),
           adultos: adults, criancas: children, companhia: row.airline ?? "", hospedagem: hotel, pagamento: payment,
           modalidade: "Voo + hospedagem e traslados", referencia_saida: row.id,
         },
@@ -104,6 +108,7 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
             <div className="space-y-1 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
               {row.airline && <p className="font-medium">{row.airline}</p>}
               {row.sample ? <p>Datas sob consulta</p> : <p>Ida <strong>{fmtDate(row.out)}</strong> · Volta <strong>{fmtDate(row.back)}</strong></p>}
+              {returnRoute && <p className="text-xs">Trajeto da volta: {returnRoute}</p>}
               <div className="border-t border-slate-200 pt-2">
                 <p className="text-xs font-medium text-slate-600">{row.estimated ? "Estimativa em reais do aéreo com taxas" : "Valor do aéreo com taxas"}</p>
                 <p className="mt-0.5">{row.priceBrl == null ? <strong>Aéreo sob consulta</strong> : <><strong className="text-lg text-slate-950">{money.format(row.priceBrl)}</strong> por pessoa</>}</p>

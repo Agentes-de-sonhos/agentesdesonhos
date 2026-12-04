@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isDestinosJuFlightHost, canSubmitFlightForAgency, parseImmLocalCatalog, futureFlightRows } from "@/lib/immFlightSpotlight";
-import catalog from "@/data/imm/rca-23-11-preview.json";
+import catalog from "@/data/imm/rca-current-public.json";
 
 describe("Destinos com a Ju public RCA flights", () => {
   it("opts in only the two agency domains", () => {

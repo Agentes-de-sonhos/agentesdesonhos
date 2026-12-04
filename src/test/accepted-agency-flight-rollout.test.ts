@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   additionalFlightAgencyForHost, canSubmitFlightForAgency, flightAgencyName, parseImmLocalCatalog,
 } from "@/lib/immFlightSpotlight";
-import catalog from "@/data/imm/rca-04-12-confirmed-public.json";
+import catalog from "@/data/imm/rca-current-public.json";
 
 const launch = [
   ["curti", "curtiviagens.com.br", "Curti Viagens"],
@@ -29,15 +29,21 @@ describe("approved RCA agency flight rollout", () => {
     }
   });
 
-  it("loads only projected, reconciled public prices for this rollout and preserves FX conversion", () => {
-    expect(catalog).toHaveLength(90);
+  it("shares only public fares and preserves FX conversion", () => {
+    expect(catalog).toHaveLength(754);
+    const fields = new Set(["air", "back", "currency", "d", "id", "market", "o", "out", "total", "returnArrival", "returnDeparture"]);
     for (const row of catalog) {
-      expect(Object.keys(row).sort()).toEqual(["air","back","currency","d","id","market","o","out","total"]);
-      expect(row.out >= "2026-12-04" && row.out <= "2027-02-05").toBe(true);
+      expect(Object.keys(row).every(key => fields.has(key))).toBe(true);
+      expect(row.out > "2026-12-04" && row.back >= row.out && row.currency === row.market).toBe(true);
     }
     const rows = parseImmLocalCatalog(catalog, 5.6);
-    expect(rows).toHaveLength(90);
-    expect(rows.filter(row => row.market === "internacional").map(row => row.destination).sort()).toEqual(["Barcelona", "Madri"]);
+    expect(rows.filter(row => row.market === "nacional")).toHaveLength(626);
+    expect(rows.filter(row => row.market === "internacional")).toHaveLength(128);
     expect(rows.every(row => row.priceBrl != null && !row.sample)).toBe(true);
+    expect(rows.find(row => row.destination === "Barcelona")?.priceBrl).toBe(6897.24);
+    expect(rows.find(row => row.destination === "Caldas Novas" && row.out === "2027-01-03")?.priceBrl).toBe(1290);
+    expect(rows.some(row => row.airport === "GRU" && row.returnArrival === "CGH")).toBe(true);
+    expect(rows.some(row => row.destinationAirport === "EZE" && row.returnDeparture === "AEP")).toBe(true);
+    expect(rows.some(row => row.destination === "Fernando de Noronha")).toBe(true);
   });
 });

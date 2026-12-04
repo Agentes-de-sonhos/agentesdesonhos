@@ -63,7 +63,7 @@ export function immFlightPaths(pathname: string) {
 export type FlightMarket = "nacional" | "internacional";
 export type FlightSpotlightRow = {
   id: string; market: FlightMarket; destination: string; destinationAirport?: string; airport: string; origin?: string; airline?: string; out: string;
-  back: string; image: string; priceBrl?: number; estimated?: boolean; sample?: boolean;
+  back: string; returnDeparture?: string; returnArrival?: string; image: string; priceBrl?: number; estimated?: boolean; sample?: boolean;
 };
 
 const br = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" });
@@ -103,7 +103,7 @@ export function pickFlightSpotlight(rows: readonly FlightSpotlightRow[], market:
 }
 
 const airports: Record<string, string> = {"GRU":"Guarulhos","CGH":"Congonhas","VCP":"Campinas","SJP":"São José do Rio Preto","RAO":"Ribeirão Preto","GIG":"Galeão","SDU":"Santos Dumont","SSA":"Salvador","FOR":"Fortaleza","BSB":"Brasília","VIX":"Vitória","GYN":"Goiânia","CNF":"Belo Horizonte","REC":"Recife","CWB":"Curitiba","POA":"Porto Alegre"};
-const cities: Record<string, string> = {"REC":"Recife","FOR":"Fortaleza","BPS":"Porto Seguro","SSA":"Salvador","NAT":"Natal","MCZ":"Maceió","SCL":"Santiago","BCN":"Barcelona","MAD":"Madri","CUN":"Cancún","PUJ":"Punta Cana","IGU":"Foz do Iguaçu","POA":"Porto Alegre","AJU":"Aracaju","AEP":"Buenos Aires","EZE":"Buenos Aires","NVT":"Navegantes","JPA":"João Pessoa","JJD":"Jericoacoara","CLV":"Caldas Novas","USH":"Ushuaia","PMW":"Palmas","BRC":"Bariloche","SDU":"Rio de Janeiro","GIG":"Rio de Janeiro","IOS":"Ilhéus","MDZ":"Mendoza","FLN":"Florianópolis","BYO":"Bonito","MCO":"Orlando","MAO":"Manaus","AUA":"Aruba","LAX":"Los Angeles","LIS":"Lisboa","CFB":"Cabo Frio","CMN":"Casablanca","FCO":"Roma","LIM":"Lima"};
+const cities: Record<string, string> = {"REC":"Recife","FOR":"Fortaleza","BPS":"Porto Seguro","SSA":"Salvador","NAT":"Natal","MCZ":"Maceió","SCL":"Santiago","BCN":"Barcelona","MAD":"Madri","CUN":"Cancún","PUJ":"Punta Cana","IGU":"Foz do Iguaçu","POA":"Porto Alegre","AJU":"Aracaju","AEP":"Buenos Aires","EZE":"Buenos Aires","NVT":"Navegantes","JPA":"João Pessoa","JJD":"Jericoacoara","CLV":"Caldas Novas","USH":"Ushuaia","PMW":"Palmas","BRC":"Bariloche","SDU":"Rio de Janeiro","GIG":"Rio de Janeiro","IOS":"Ilhéus","MDZ":"Mendoza","FLN":"Florianópolis","BYO":"Bonito","MCO":"Orlando","MAO":"Manaus","AUA":"Aruba","LAX":"Los Angeles","LIS":"Lisboa","CFB":"Cabo Frio","CMN":"Casablanca","FCO":"Roma","LIM":"Lima","FEN":"Fernando de Noronha"};
 
 export function futureFlightRows(rows: readonly FlightSpotlightRow[], market: FlightMarket, now = new Date()) {
   const { today } = flightSpotlightWindow(now);
@@ -127,8 +127,10 @@ export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpo
   const rows: FlightSpotlightRow[] = [];
   for (const item of input) {
     if (!item || typeof item !== "object") throw new Error("Saída inválida.");
-    const {id, o, d, out, back, market, total, currency, air} = item;
+    const {id, o, d, out, back, market, total, currency, air, returnDeparture, returnArrival} = item;
     if (!Number.isSafeInteger(id) || id < 0 || ids.has(String(id)) || typeof o !== "string" || typeof d !== "string" || !Object.prototype.hasOwnProperty.call(airports,o) || !Object.prototype.hasOwnProperty.call(cities,d)
+     || (returnDeparture !== undefined && (typeof returnDeparture !== "string" || !Object.prototype.hasOwnProperty.call(cities, returnDeparture)))
+     || (returnArrival !== undefined && (typeof returnArrival !== "string" || !Object.prototype.hasOwnProperty.call(airports, returnArrival)))
      || !realDate(out) || !realDate(back) || out > back || !["BRL","USD"].includes(market)
      || (currency === null ? total !== null : currency !== market || !Number.isFinite(total) || total <= 0 || total > 1000000)) {
       throw new Error("Saída inválida.");
@@ -140,9 +142,9 @@ export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpo
       ? Number((BigInt(Math.round(total * 100)) * BigInt(Math.round(fxRate * 1e6)) * 10350n + 5_000_000_000n) / 10_000_000_000n) / 100
       : undefined;
     rows.push({id:String(id),market:market === "BRL" ? "nacional" : "internacional",
-      airport:o, origin:airports[o], destination:cities[d], destinationAirport:d, out, back,
+      airport:o, origin:airports[o], destination:cities[d], destinationAirport:d, out, back, returnDeparture, returnArrival,
       airline: typeof air === "string" && /^[\p{L}\p{N} .+&'()-]{1,40}$/u.test(air) ? air : undefined,
-      image: "/pilotos/voo-hotel/photos/" + (key === "POA" ? "poa-orla-32635584" : key === "CLV" ? "clv-lago-corumba" : key.toLowerCase()) + ".webp",
+      image: key === "FEN" ? "" : "/pilotos/voo-hotel/photos/" + (key === "POA" ? "poa-orla-32635584" : key === "CLV" ? "clv-lago-corumba" : key.toLowerCase()) + ".webp",
       priceBrl: currency === "BRL" ? total : converted, estimated: converted != null});
   }
   return rows;

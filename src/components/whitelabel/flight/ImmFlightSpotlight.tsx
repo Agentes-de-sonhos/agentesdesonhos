@@ -36,9 +36,24 @@ function FlightSearchSelect({ label, icon, value, onChange, allLabel, children }
     </div>
   );
 }
-let localCatalog: FlightSpotlightRow[] | null = null;
-let juOfficialCatalog: FlightSpotlightRow[] | null = null;
-let confirmedRcaCatalog: FlightSpotlightRow[] | null = null;
+let previewCatalog: FlightSpotlightRow[] | null = null;
+let publicCatalog: Promise<FlightSpotlightRow[]> | null = null;
+
+function loadRcaPublicCatalog() {
+  if (!publicCatalog) {
+    publicCatalog = (async () => {
+      const { default: raw } = await import("@/data/imm/rca-current-public.json");
+      const next = parseImmLocalCatalog(raw);
+      const rate = next.some(row => row.market === "internacional")
+        ? await lookupImmPtAX().catch(() => undefined) : undefined;
+      return rate ? parseImmLocalCatalog(raw, rate) : next;
+    })().catch(error => {
+      publicCatalog = null;
+      throw error;
+    });
+  }
+  return publicCatalog;
+}
 
 function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: boolean; onRequest: (row: FlightSpotlightRow, trigger: HTMLButtonElement) => void }) {
   const content = <>
@@ -53,6 +68,7 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
         <div><span className="block">Ida</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.out} className="whitespace-nowrap font-semibold tabular-nums">{cardDate(row.out)}</time>}</div>
         <div><span className="block">Volta</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.back} className="whitespace-nowrap font-semibold tabular-nums">{cardDate(row.back, row.out.slice(0, 4) !== row.back.slice(0, 4))}</time>}</div>
       </div>
+      {(row.returnDeparture || row.returnArrival) && <p className="mb-2 text-xs text-slate-600">Volta: {row.returnDeparture || row.destinationAirport} → {row.returnArrival || row.airport}</p>}
       <p className="text-base font-semibold text-slate-950">{row.priceBrl == null ? "Aéreo sob consulta" : money.format(row.priceBrl)}</p>
       <p className="text-xs text-slate-600">{row.priceBrl == null ? "Consulte valores e disponibilidade" : row.estimated ? "Estimativa do aéreo por pessoa, com taxas" : "Aéreo por pessoa, com taxas"}</p>
       <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><CreditCard size={14} aria-hidden /> Consulte pagamento em até 10×</p>
@@ -80,9 +96,7 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
 export default function ImmFlightSpotlight({ agency = "imm", full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { agency?: FlightAgency; full?: boolean; container?: string }) {
   const ju = agency === "ju";
   const imm = agency === "imm";
-  const confirmedRcaRollout = !imm && !ju;
   const agencyName = flightAgencyName(agency);
-  const cachedCatalog = () => confirmedRcaRollout ? confirmedRcaCatalog : ju ? juOfficialCatalog : localCatalog;
   const [query] = useSearchParams();
   const { key: navigationKey } = useLocation();
   // Reset the full route after it mounts, not just when its link is clicked:
@@ -98,16 +112,16 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
     setRequest(row);
   }
   const FlightTitle = full ? "h1" : "h2";
-  const canLoadReferenceCatalog = imm && query.get("catalogo") === "local"
-    && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
+  const technicalPreview = imm && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
       window.location.pathname.replace(/\/$/, ""),
     );
+  const canLoadReferenceCatalog = technicalPreview && query.get("catalogo") === "local";
   const paths = immFlightPaths(window.location.pathname);
   const [market, setMarket] = useState<FlightMarket>(full && query.get("tipo") === "internacional" ? "internacional" : "nacional");
   const [origin, setOrigin] = useState(full ? query.get("origem") || "" : "");
   const [dest, setDest] = useState(full ? query.get("destino") || "" : "");
   const [month, setMonth] = useState(full ? query.get("mes") || "" : "");
-  const [catalog, setCatalog] = useState(cachedCatalog);
+  const [catalog, setCatalog] = useState<FlightSpotlightRow[] | null>(() => technicalPreview ? previewCatalog : null);
   const [importStatus, setImportStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [shown, setShown] = useState(24);
@@ -118,7 +132,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   const swallowClick = useRef(false);
   const now = useMemo(() => new Date(), []);
   const examples = useMemo(() => immSpotlightExamples(now), [now]);
-  const source = catalog ?? (imm ? examples : []);
+  const source = catalog ?? (technicalPreview ? examples : []);
   const marketRows = futureFlightRows(source, market, now);
   const origins = [...new Map(marketRows.map(row => [row.airport, row.origin || "Guarulhos"]))]
     .sort((a,b) => a[1].localeCompare(b[1],"pt-BR"));
@@ -179,29 +193,22 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
     e.currentTarget.style.scrollSnapType="";
     window.setTimeout(()=>{swallowClick.current=false;},0);
   }
-  // New agencies get only the confirmed public subset, never the older allocation snapshot.
+  // All enabled public agency hosts use the same current supplier snapshot.
+  // The manual preview import stays isolated from production navigation.
   useEffect(() => {
-    const cached = cachedCatalog();
-    setCatalog(cached);
-    if (cached) return;
     let alive = true;
-    void (async () => {
-      try {
-        const raw: unknown = confirmedRcaRollout
-          ? (await import("@/data/imm/rca-04-12-confirmed-public.json")).default
-          : (await import("@/data/imm/rca-23-11-preview.json")).default;
-        const next = parseImmLocalCatalog(raw);
-        const rate = next.some(r => r.market === "internacional") ? await lookupImmPtAX().catch(() => undefined) : undefined;
-        if (!alive || (imm && localCatalog)) return;
-        const loaded = rate ? parseImmLocalCatalog(raw, rate) : next;
-        if (confirmedRcaRollout) confirmedRcaCatalog = loaded;
-        else if (ju) juOfficialCatalog = loaded;
-        else localCatalog = loaded;
-        setCatalog(loaded);
-      } catch { /* keep examples */ }
-    })();
+    if (technicalPreview && previewCatalog) {
+      setCatalog(previewCatalog);
+    } else {
+      setCatalog(null);
+      void loadRcaPublicCatalog().then(loaded => {
+        if (alive && !(technicalPreview && previewCatalog)) setCatalog(loaded);
+      }).catch(() => {
+        if (alive && !technicalPreview) setCatalog([]);
+      });
+    }
     return () => { alive = false; };
-  }, [agency]);
+  }, [technicalPreview]);
   async function importFile(file?: File) {
     if (!file) return;
     setBusy(true);
@@ -210,10 +217,10 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
       const raw: unknown = JSON.parse(await file.text());
       const next = parseImmLocalCatalog(raw);
       const rate = next.some(r => r.market === "internacional") ? await lookupImmPtAX() : undefined;
-      localCatalog = rate ? parseImmLocalCatalog(raw, rate) : next;
-      setCatalog(localCatalog);
+      previewCatalog = rate ? parseImmLocalCatalog(raw, rate) : next;
+      setCatalog(previewCatalog);
       setOrigin(""); setDest(""); setMonth("");
-      setImportStatus(localCatalog.length+" saídas da planilha carregadas nesta sessão. Disponibilidade sob consulta.");
+      setImportStatus(previewCatalog.length+" saídas da planilha carregadas nesta sessão. Disponibilidade sob consulta.");
     } catch {
       setImportStatus("Não consegui ler esse arquivo. Use o catálogo de referência em JSON.");
     } finally { setBusy(false); }
@@ -292,7 +299,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
           {!full && !edges.start && <button className={arrow+" left-1"} type="button" aria-label="Saídas anteriores" aria-controls="imm-flight-rail" onClick={()=>shift(-1)}><ArrowLeft size={18} aria-hidden /></button>}
           {!full && !edges.end && <button className={arrow+" right-1"} type="button" aria-label="Próximas saídas" aria-controls="imm-flight-rail" onClick={()=>shift(1)}><ArrowRight size={18} aria-hidden /></button>}
         </div>
-        {!rows.length && <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm" role="status">Nenhuma saída para esses filtros.</p>}
+        {!rows.length && <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm" role="status">{catalog ? "Nenhuma saída para esses filtros." : "Carregando saídas…"}</p>}
         <ImmFlightPhotoCredits images={rows.map(row=>row.image)} />
         {full && filtered.length > rows.length && <div className="mt-6 flex justify-center">
           <button type="button" className={action} onClick={()=>setShown(n=>n+24)}>Mostrar mais bloqueios</button>
