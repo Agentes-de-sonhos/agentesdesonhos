@@ -145,3 +145,35 @@
   outline: 2px solid var(--service-readable);
   outline-offset: 3px;
 }
+
+/* Curti Viagens: public pages match the official homepage. */
+.service-landing-curti {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+}
+.service-landing-curti .cr-hero {
+  background: white;
+}
+.service-landing-curti :is(.cr-kicker, .si-kicker) {
+  color: var(--service-accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+.service-landing-curti :is(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.service-landing-curti :is(.cr-button, .si-action, .service-faq-send) {
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  background-color: var(--service-accent);
+  border-color: var(--service-accent);
+  color: var(--service-on-accent);
+}
+.service-landing-curti .cr-market label:has(input:checked) {
+  background: var(--service-tint);
+  color: var(--service-readable);
+  border-radius: 0.5rem;
+  padding-inline: 0.5rem;
+}

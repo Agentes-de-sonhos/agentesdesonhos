@@ -1124,7 +1124,7 @@ export default function AgencySiteHome({
           </section>
           {(profile.key === "curtiViagensOfficial" || profile.key === "curtiViagensBriefing20") && (
             <section aria-label="Seguro Viagem GTA" className="bg-background py-10 md:py-14">
-              <CurtiGtaInsuranceBanner container={container} />
+              <CurtiGtaInsuranceBanner container={container} official={profile.key === "curtiViagensOfficial"} />
             </section>
           )}
           </Fragment>

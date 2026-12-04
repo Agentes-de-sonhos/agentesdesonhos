@@ -1,7 +1,7 @@
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
 import gtaLogo from "@/assets/curti-gta-logo.png.asset.json";
-import { isBagagemServiceLanding, isImmServiceLanding, isShoppingServiceLanding } from "@/lib/agencyServiceLandings";
+import { CURTI_GTA_QUOTE_URL, isBagagemServiceLanding, isCurtiServiceLanding, isImmServiceLanding, isShoppingServiceLanding } from "@/lib/agencyServiceLandings";
 import { SEO } from "@/components/seo/SEO";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CircleCheck, Headphones, Plane, ShieldCheck } from "lucide-react";
@@ -97,14 +97,20 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const shopping = isShoppingServiceLanding(hostname);
   const imm = isImmServiceLanding(hostname);
   const bagagem = isBagagemServiceLanding(hostname);
-  const gtaAgency = bagagem ? "Bagagem na Mão" : "Shopping Viagens";
-  const homeFaq = shopping || imm || bagagem;
+  const curti = isCurtiServiceLanding(hostname);
+  const gtaAgency = bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : "Shopping Viagens";
+  const homeFaq = shopping || imm || bagagem || curti;
   const softSection = homeFaq ? "bg-white" : "wl-alt-gradient";
   return <div className="bg-background">
     <SEO title="Seguro viagem no Brasil e no exterior" description="Compare condições de seguro viagem com a orientação da sua agência. Solicite uma cotação para seu roteiro." noindex={preview} />
     {preview && <p className="border-b bg-muted px-4 py-2 text-center text-sm font-medium">Prévia para revisão · Use dados fictícios. O formulário não envia dados.</p>}
     <section className="bg-card"><div className={`${siteContainer(true)} grid items-center gap-8 py-12 md:grid-cols-[1.1fr_0.9fr] md:py-20`}>
-      <div><p className={eyebrow}>Seguro viagem · Brasil e exterior</p><h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">Seguro viagem que faz sentido para o seu roteiro</h1><p className="mt-4 text-lg font-medium">A agência compara as coberturas e explica as diferenças antes de você contratar.</p><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Duas propostas com preços parecidos podem ter limites e exclusões bem diferentes. Conte como será sua viagem para receber opções que façam sentido para quem vai embarcar.</p><a className={`${btn} mt-6`} href="#cotar-seguro">Solicitar uma cotação</a></div>
+      <div><p className={eyebrow}>Seguro viagem · Brasil e exterior</p><h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">Seguro viagem que faz sentido para o seu roteiro</h1><p className="mt-4 text-lg font-medium">A agência compara as coberturas e explica as diferenças antes de você contratar.</p><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Duas propostas com preços parecidos podem ter limites e exclusões bem diferentes. Conte como será sua viagem para receber opções que façam sentido para quem vai embarcar.</p>{curti
+        ? <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a className={btn} href={CURTI_GTA_QUOTE_URL} target="_blank" rel="noopener noreferrer">Cotar meu seguro viagem</a>
+            <a className="font-medium text-primary underline underline-offset-4" href="#cotar-seguro">Solicitar ajuda da Curti Viagens</a>
+          </div>
+        : <a className={`${btn} mt-6`} href="#cotar-seguro">Solicitar uma cotação</a>}</div>
       <img className="mx-auto aspect-[4/3] h-auto w-full max-w-md rounded-2xl object-cover" src="/seguro-viagem/capa-seguro.webp" alt="Família observando os aviões enquanto aguarda o embarque no aeroporto" width={960} height={720} fetchPriority="high" />
     </div></section>
     <section className={softSection}><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Por que cotar com a agência?</p><h2 className="text-3xl font-bold tracking-tight">Compare o que importa, não só o preço</h2><div className="mt-7 grid gap-4 md:grid-cols-3">{benefits.map(({icon: Icon,title,body}) => <article key={title} className="rounded-2xl border bg-card p-5"><span className="si-benefit-icon mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true"/></span><h3 className="text-lg font-bold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{body}</p></article>)}</div></div></section>
@@ -127,7 +133,7 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
     <section className="bg-card"><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Marcas de referência</p><h2 className="text-3xl font-bold tracking-tight">Opções de seguro e assistência</h2><p className="mt-2 text-muted-foreground">Exemplos do mercado. As marcas não indicam parceria comercial nem disponibilidade para todos os roteiros.</p><ul className="mt-6 grid max-w-lg grid-cols-2 gap-3" aria-label="Exemplos de marcas">{[["Allianz Travel","allianz.png"],["Affinity Seguro Viagem","affinity.png"]].map(([name,file])=><li key={name} className="grid min-h-20 place-items-center rounded-xl border bg-white p-3"><img src={`/seguro-viagem/${file}`} alt={name} loading="lazy" className="h-10 w-32 object-contain"/></li>)}</ul></div></section>
     )}
     <section id="cotar-seguro" className={`${softSection} scroll-mt-24`}><div className={`${siteContainer(true)} grid gap-7 py-12 md:grid-cols-[0.85fr_1.15fr] md:py-16`}><div><p className={eyebrow}>Cotação em três etapas</p><h2 className="text-3xl font-bold tracking-tight">Conte como será a viagem</h2><p className="mt-3 leading-relaxed text-muted-foreground">Destino, datas e idades ajudam a equipe a selecionar as opções. Solicitar a proposta não gera cobrança nem contrata uma apólice.</p>{preview && <p className="mt-4 font-semibold">Use dados fictícios para testar.</p>}</div>{preview ? <InsuranceForm preview/> : <LiveInsuranceForm hostname={hostname}/>}</div></section>
-    {homeFaq ? <ShoppingServiceFaq agencyName={imm ? "IMM Viagens e Turismo" : bagagem ? "Bagagem na Mão" : undefined} hostname={hostname} info={info} questions={faqs} topic="seguro viagem" preview={preview} /> :
+    {homeFaq ? <ShoppingServiceFaq agencyName={imm ? "IMM Viagens e Turismo" : bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : undefined} hostname={hostname} info={info} questions={faqs} topic="seguro viagem" preview={preview} /> :
     <section className="bg-card"><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Perguntas frequentes</p><h2 className="mb-6 text-3xl font-bold tracking-tight">Antes de pedir sua cotação</h2>{faqs.map(([q,a])=><details key={q} className="mb-3 rounded-xl border bg-background p-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 leading-relaxed text-muted-foreground">{a}</p></details>)}</div></section>}
   </div>;
 }

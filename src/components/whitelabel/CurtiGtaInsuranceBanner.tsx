@@ -2,8 +2,8 @@ import { ArrowRight, BriefcaseMedical, Headset, Luggage, ShieldCheck } from "luc
 import gtaFundo from "@/assets/curti-gta-seguro-fundo.png.asset.json";
 import gtaLogo from "@/assets/curti-gta-logo.png.asset.json";
 
-// Cores oficiais da GTA (marca terceira), aplicadas apenas neste banner.
-const GTA_QUOTE_URL = "https://seguro.gtawlabel.com.br/CURTIVIAGENS";
+import { CURTI_GTA_QUOTE_URL, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { agencySiteHref } from "@/lib/agencyContextLink";
 const BENEFITS = [
   { icon: BriefcaseMedical, label: "Assistência médica 24h" },
   { icon: Luggage, label: "Extravio de bagagem" },
@@ -11,7 +11,7 @@ const BENEFITS = [
   { icon: Headset, label: "Suporte em português" },
 ];
 
-export function CurtiGtaInsuranceBanner({ container }: { container: string }) {
+export function CurtiGtaInsuranceBanner({ container, official = false }: { container: string; official?: boolean }) {
   return (
     <div className={container}>
       <div className="relative mx-auto w-full overflow-hidden rounded-3xl md:w-[77%] shadow-xl ring-1 ring-foreground/10 md:aspect-[4.62/1]">
@@ -36,10 +36,9 @@ export function CurtiGtaInsuranceBanner({ container }: { container: string }) {
         </div>
         <div className="relative p-5 pt-0 md:absolute md:bottom-0 md:right-6 md:top-0 md:flex md:items-center md:p-0">
           <a
-            href={GTA_QUOTE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[hsl(356_78%_48%)] px-6 py-3 text-sm font-bold text-background shadow-lg transition hover:bg-[hsl(356_78%_42%)] md:w-auto"
+            href={official ? agencySiteHref(TRAVEL_INSURANCE_PATH) : CURTI_GTA_QUOTE_URL}
+            {...(!official && { target: "_blank", rel: "noopener noreferrer" })}
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white shadow-lg transition md:w-auto ${official ? "wl-curti-gta-cta" : "bg-[hsl(356_78%_48%)] hover:bg-[hsl(356_78%_42%)]"}`}
           >
             Cotar meu seguro viagem <ArrowRight className="h-4 w-4" />
           </a>

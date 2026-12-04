@@ -1711,7 +1711,7 @@ export const CURTI_VIAGENS_OFFICIAL_PROFILE: AgencySiteProfile = {
   ...CURTI_VIAGENS_PREVIEW_PROFILE,
   key: "curtiViagensOfficial",
   presentation: false,
-  headerNav: CURTI_VIAGENS_PREVIEW_PROFILE.nav?.map((item) => item.label !== "Especialidades" ? item : ({
+  headerNav: CURTI_VIAGENS_PREVIEW_PROFILE.nav?.flatMap((item) => item.label !== "Especialidades" ? [item] : [{
     ...item,
     to: "/#ingressos-orlando",
     children: [
@@ -1724,7 +1724,7 @@ export const CURTI_VIAGENS_OFFICIAL_PROFILE: AgencySiteProfile = {
       { label: "Cruzeiros 26/27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
       { label: "Resorts no Brasil", to: "/#resorts" },
     ],
-  })),
+  }, { label: "Locação de carro", to: CAR_RENTAL_PATH }, { label: "Seguro viagem", to: TRAVEL_INSURANCE_PATH }]),
   sections: { ...CURTI_VIAGENS_PREVIEW_PROFILE.sections, signature: { enabled: false } },
   authority: CURTI_VIAGENS_PREVIEW_PROFILE.authority ? {
     ...CURTI_VIAGENS_PREVIEW_PROFILE.authority,

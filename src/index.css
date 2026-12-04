@@ -1585,6 +1585,14 @@ body[data-booking-selection-bar] {
 .wl-curti .wl-newsletter-cta:hover { filter: brightness(0.95); }
 .wl-curti .wl-resorts-btn { background-color: #4A7564 !important; color: #fff !important; }
 .wl-curti .wl-resorts-btn:hover { background-color: #3C6153 !important; }
+.wl-curti.wl-curti-official :is(#resorts .wl-resorts-btn, .wl-curti-gta-cta) {
+  background-color: var(--curti-detail-blue, #2d5b96) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+.wl-curti.wl-curti-official :is(#resorts .wl-resorts-btn, .wl-curti-gta-cta):hover {
+  background-color: var(--brand-primary-hover, #244978) !important;
+}
 
 /* Complete technical presentations only: preserve the reference dark cruise band
 
