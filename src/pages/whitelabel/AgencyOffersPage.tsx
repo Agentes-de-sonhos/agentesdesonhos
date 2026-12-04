@@ -209,7 +209,7 @@ export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredi
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{offer.destination}</p>
-        <OfferCardHeadline title={offer.title} nights={offer.nights ?? null} />
+        <OfferCardHeadline title={offer.title ?? null} nights={offer.nights ?? null} />
         {period && <p className="text-sm text-muted-foreground">{period}</p>}
         {(offer.included_services?.length ?? 0) > 0 && (
           <TooltipProvider delayDuration={150}>
