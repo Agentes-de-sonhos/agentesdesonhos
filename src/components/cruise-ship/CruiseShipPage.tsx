@@ -1,5 +1,5 @@
 import { canShowAgencyLuna, isLunaShip } from "@/lib/cruiseShips/lunaAgencyRelease";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./cruiseShipPage.css";
@@ -35,11 +35,18 @@ function MediaCredit({ ship }: { ship: CruiseShipContent }) {
   return <div className="media-line media-credit"><span>{ship.credit} {ship.shipSlug === "norwegian-luna" && ship.creditUrl ? <a href={ship.creditUrl} target="_blank" rel="noopener noreferrer">Acervo oficial da NCL ↗</a> : "Fonte: site oficial da companhia."}</span></div>;
 }
 
-export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle }: {
+export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle, draftPreview }: {
   ship: CruiseShipContent;
   hostname: string;
   previewVideo?: { id: string; title: string };
   previewRouteStyle?: { waterColor: string; compactSummaries: boolean };
+  /** Optional review-only slots. Never permit simulated submission on a real tenant. */
+  draftPreview?: {
+    gallery: ReactNode;
+    routes: (select: (id: string) => void) => ReactNode;
+    routeOptions: { id: string; label: string }[];
+    validForm: (form: CruiseQuoteForm) => boolean;
+  };
 }) {
   const A = ship.assets;
   const img = (k: string) => A[k] ?? "";
@@ -81,6 +88,8 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const [category, setCategory] = useState("Todas");
   const photos = ship.photos;
   const previewHost = hostname.endsWith(".preview.local");
+  const draft = previewHost ? draftPreview : undefined;
+  const [simulated, setSimulated] = useState(false);
   const agencyLuna = canShowAgencyLuna(hostname) && isLunaShip(ship.lineSlug, ship.shipSlug);
   const lunaEditorial = agencyLuna || (previewHost && isLunaShip(ship.lineSlug, ship.shipSlug));
   const embed = previewHost || agencyLuna ? previewVideo : undefined;
@@ -114,7 +123,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
 
   /* ---------------- Experiences ---------------- */
   const [tab, setTab] = useState(ship.experiences.tabs[0].key);
-  const exp = ship.experiences.tabs.find((t) => t.key === tab)!;
+  const exp = ship.experiences.tabs.find((t) => t.key === tab) ?? ship.experiences.tabs[0];
 
   /* ---------------- Itineraries ---------------- */
   const [today, setToday] = useState(brazilToday);
@@ -256,7 +265,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         .map((s) => s.date).sort()
     : [];
   const change = <K extends keyof CruiseQuoteForm>(k: K, v: CruiseQuoteForm[K]) => setForm((f) => ({ ...f, [k]: v }));
-  const canSubmit = (undecided || (!travelMonth && !travelYear) || (!!travelMonth && !!travelYear)) && validCruiseQuote(form) && state !== "submitting" && !presentation;
+  const canSubmit = (undecided || (!travelMonth && !travelYear) || (!!travelMonth && !!travelYear)) && (draft ? draft.validForm(form) : validCruiseQuote(form)) && state !== "submitting" && (!presentation || !!draft);
 
   const quoteThisRoute = () => {
     if (announcement) {
@@ -275,6 +284,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmit || inFlight.current) return;
+    if (draft) { setSimulated(true); return; }
     const currentDate = brazilToday();
     if (routeDate && (routeDate < currentDate || !dateOptions.includes(routeDate))) {
       setToday(currentDate);
@@ -304,9 +314,10 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
       await submit(payload);
     } finally { inFlight.current = false; }
   };
-  const newRequest = () => { setForm(emptyForm()); setTravelMonth(""); setTravelYear(""); setUndecided(false); setRouteChoice(""); setRouteVariant(null); setRouteDate(""); reset(); };
+  const newRequest = () => { setSimulated(false); setForm(emptyForm()); setTravelMonth(""); setTravelYear(""); setUndecided(false); setRouteChoice(""); setRouteVariant(null); setRouteDate(""); reset(); };
 
   const cur = pic >= 0 ? photos[pic] : null;
+  if (!exp) return null;
 
   return (
     <div className={lunaEditorial ? "csp csp-luna-editorial" : "csp"} ref={rootRef} data-testid="cruise-ship-page">
@@ -319,6 +330,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           </div>
         </div>
 
+        {draft?.gallery}
         {photos.length > 0 && <><div className="gallery">
           <button className="main-photo" aria-label={ship.hero.videoAria} onClick={() => hasVideo ? show(-1) : openPhoto(ship.photos.find(p => ship.assets[p.key] === img(ship.hero.image))?.key ?? ship.photos[0].key)}>
             <img src={img(ship.hero.image)} alt={ship.hero.alt} />
@@ -379,7 +391,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
 
         <section id="csp-roteiros">
           <div className="section-head route-section-head"><div><div className="eyebrow">{ship.routes.eyebrow}</div><h2>{ship.routes.titleA}<em>{ship.routes.titleB}</em></h2></div><p>{ship.routes.text}</p></div>
-          {products.length > 0 ? <div data-testid="product-routes">
+          {draft ? draft.routes(id => { setRouteChoice(id); setRouteVariant(null); setRouteDate(""); rootRef.current?.querySelector("#csp-orcamento")?.scrollIntoView?.({ behavior: "smooth" }); }) : products.length > 0 ? <div data-testid="product-routes">
             {lunaEditorial && <p className="csp-luna-swipe-hint">Deslize para ver as outras temporadas <span aria-hidden="true">→</span></p>}
             <div
               className={`csp-route-summaries${routeStyle?.compactSummaries ? " csp-route-summaries-compact" : ""}${lunaEditorial ? " csp-luna-season-rail" : ""}`}
@@ -497,10 +509,10 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
               )}
             </div>
           </div>
-          {state === "success" ? (
+          {state === "success" || simulated ? (
             <div role="status" className="csp-success">
-              <h3>Solicitação enviada com sucesso.</h3>
-              <p>Recebemos seu pedido de orçamento para o {ship.shipName}. A agência entrará em contato com você em breve.</p>
+              <h3>{simulated ? "Simulação concluída." : "Solicitação enviada com sucesso."}</h3>
+              <p>{simulated ? `Pedido de teste para ${ship.shipName}. Nenhum dado foi enviado ou salvo.` : `Recebemos seu pedido de orçamento para o ${ship.shipName}. A agência entrará em contato com você em breve.`}</p>
               <button type="button" className="button" onClick={newRequest}>Fazer outra solicitação</button>
             </div>
           ) : (
@@ -508,8 +520,8 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
               <fieldset disabled={state === "submitting"} className="csp-fieldset">
                 <div className="form-grid">
                   <label>Nome completo<Input name="nome" autoComplete="name" required maxLength={200} placeholder="Digite seu nome completo" value={form.name} onChange={(e) => change("name", e.target.value)} /></label>
-                  <label>WhatsApp com DDD<Input name="telefone" type="tel" autoComplete="tel-national" required placeholder="(11) 99999-9999" value={form.phone} onChange={(e) => change("phone", maskPhone(e.target.value))} /></label>
-                  <label>E-mail (opcional)<input name="email" type="email" autoComplete="email" maxLength={200} value={form.email} onChange={(e) => change("email", e.target.value)} /></label>
+                  <label>WhatsApp com DDD<Input name="telefone" type="tel" autoComplete="tel-national" required={!draft} placeholder="(11) 99999-9999" value={form.phone} onChange={(e) => change("phone", maskPhone(e.target.value))} /></label>
+                  <label>{draft ? "E-mail (ou WhatsApp)" : "E-mail (opcional)"}<input name="email" type="email" autoComplete="email" maxLength={200} value={form.email} onChange={(e) => change("email", e.target.value)} /></label>
                   <div className="csp-travel-period">
                     <span className="csp-field-label">Quando deseja viajar?</span>
                     <div className="csp-period-grid">
@@ -527,6 +539,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
                   </div>
                   <label>Roteiro de interesse<select name="roteiro" value={routeChoice} onChange={(e) => { setRouteChoice(e.target.value); setRouteVariant(null); setRouteDate(""); }}>
                     <option value="">{HELP_LABEL}</option>
+                    {draft?.routeOptions.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
                     {products.map(p => <option key={p.code} value={`product:${p.code}`}>{p.title} · {p.nights} noites · datas a confirmar</option>)}
                     {ship.routes.summaries?.map(r => <option key={r.title} value={`seasonal:${r.title}`}>{r.title} · {r.duration}</option>)}
                     {announcements.map(a => <option key={a.id} value={`announced:${a.id}`}>{a.title} · {a.n} noites · itinerário a confirmar</option>)}
@@ -565,7 +578,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
                 <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></div>
                 <label className="csp-consent"><input type="checkbox" checked={form.consent} onChange={(e) => change("consent", e.target.checked)} /><span>Concordo com o envio dos meus dados para que a agência entre em contato comigo sobre este orçamento, conforme a <a href={agencySiteHref("/politicasdeprivacidade")}>Política de Privacidade</a>.</span></label>
               </fieldset>
-              <button className="button" type="submit" disabled={!canSubmit}>{state === "submitting" ? "Enviando…" : "Solicite o seu orçamento"}</button>
+              <button className="button" type="submit" disabled={!canSubmit}>{draft ? "Simular pedido de orçamento" : state === "submitting" ? "Enviando…" : "Solicite o seu orçamento"}</button>
               {presentation && <p className="note" role="status">Apresentação: nenhum dado será enviado.</p>}
               {state === "error" && error && <p role="alert" className="csp-error">{error} Revise os dados e toque em “Solicite o seu orçamento” para tentar de novo.</p>}
             </form>
@@ -642,7 +655,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           <button className="close" aria-label="Fechar galeria" onClick={() => closeDialog(galleryRef.current)}>×</button>
         </div>
         {hasNativeVideo && <video id="shipVideo" ref={videoRef} hidden={pic !== -1} preload="none" controls playsInline poster={img(ship.hero.image)} onError={() => setVideoError(true)}>
-          <source src={img(ship.hero.video!)} type="video/mp4" />
+          <source src={img(ship.hero.video ?? "")} type="video/mp4" />
         </video>}
         {embed && pic === -1 && galleryOpen && <div className="csp-gallery-video">
           <iframe src={`https://www.youtube-nocookie.com/embed/${embed.id}?autoplay=0&controls=1&playsinline=1`}

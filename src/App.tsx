@@ -8,6 +8,7 @@ import { isSiteLabAdminPath } from "@/lib/sitelabModels";
 import { NOVEMBER_CAMPAIGN_PATH } from "@/lib/novemberCampaignAccess";
 const CruiseShipsPreview = lazy(() => import("@/pages/whitelabel/CruiseShipsPreview"));
 const CruiseShipLovablePreview = lazy(() => import("@/pages/whitelabel/CruiseShipLovablePreview"));
+const DisneyCruiseDraftPreview = lazy(() => import("@/pages/whitelabel/DisneyCruiseDraftPreview"));
 const NovemberCampaignPreview = lazy(() => import("@/pages/whitelabel/NovemberCampaignPreview"));
 
 import { AuthProvider } from "@/hooks/useAuth";
@@ -209,6 +210,10 @@ const queryClient = new QueryClient({
 });
 
 const App = () => {
+  // Disney editorial drafts never mount real tenant, auth, billing or workspace providers.
+  if (/^\/(?:cruzeiros|preview\/navios)\/disney-cruise-line\/disney-[a-z]+\/?$/.test(window.location.pathname)) {
+    return <QueryClientProvider client={queryClient}><TooltipProvider><ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/cruzeiros/disney-cruise-line/:ship" element={<DisneyCruiseDraftPreview />} /><Route path="/preview/navios/disney-cruise-line/:ship" element={<DisneyCruiseDraftPreview />} /></Routes></Suspense></BrowserRouter></ErrorBoundary></TooltipProvider></QueryClientProvider>;
+  }
   // Authenticated generator iframe has no workspace, tenant or billing surface.
   if (/^\/admin\/gerar-sites\/previa\/[a-z0-9-]+\/?$/.test(window.location.pathname)) {
     return <QueryClientProvider client={queryClient}><TooltipProvider><Toaster /><Sonner /><ErrorBoundary><AuthProvider><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/admin/gerar-sites/previa/:id" element={<AdminRoute><SiteGeneratorPreviewPage /></AdminRoute>} /></Routes></Suspense></BrowserRouter></AuthProvider></ErrorBoundary></TooltipProvider></QueryClientProvider>;

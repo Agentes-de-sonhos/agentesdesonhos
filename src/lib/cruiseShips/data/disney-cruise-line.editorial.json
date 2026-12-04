@@ -1,0 +1,3639 @@
+{
+  "schemaVersion": "dcl.editorial-handoff.v1",
+  "locale": "pt-BR",
+  "checkedAt": "2026-12-04",
+  "delivery": "pacote_de_conteudo_sem_publicacao",
+  "inventory": {
+    "inOperation": 8,
+    "announced": 1
+  },
+  "scope": "Temporadas e exemplos em 2027; sem promessa de cobertura integral, preço, vaga ou dia a dia não verificado.",
+  "references": {
+    "fleet": "https://disneyexperiences.com/cruise-line/",
+    "fall": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+    "summer": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/",
+    "spring": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/",
+    "terms": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+    "approvalChannel": "https://www.disneytravelagents.com/",
+    "assetPortal": "https://disneycopyright.com/organizations/disneydestinations/signin"
+  },
+  "policies": {
+    "media": "Material oficial encontrado é candidato, não licença. Sem upload, hotlink, thumbnail pública ou embed automático. A aprovação escrita deve cobrir ativo, canais, domínios, marca e agência(s) beneficiadas; preservar o crédito exato. Não reutilizar para outra agência por inferência.",
+    "gallery": "Vídeo ocupa o primeiro destaque após aprovação e teste de reprodução. Render sempre identificado. Excluir fotos com pessoas reconhecíveis e imagens de outro navio. Se não houver autorização, usar placeholder editorial neutro, sem representação inventada do navio.",
+    "routes": "Escalas ausentes não significam cruzeiro sem escala. Não inferir calendário, ordem, porto, coordenadas ou dias no mar. Exibir rotas sem sequência como cartões de temporada, sem linha de mapa. Confirmar antes de oferecer.",
+    "release": "Prévia isolada por domínio. Nenhum navio Disney entra na temporada brasileira, nos menus comuns ou no sitemap por padrão. Sem alterações até pedido de implementação aprovado."
+  },
+  "ships": [
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-magic",
+      "shipName": "Disney Magic",
+      "shipStatus": "em_operacao",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "DISNEY CRUISE LINE",
+        "titleLead": "Disney",
+        "titleTail": "Magic",
+        "tagline": "De Rapunzel no palco às paisagens do Alasca, viva o lado clássico da Disney em alto-mar.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "O navio que inaugurou a Disney Cruise Line reúne teatro, jantares temáticos e diversão ao ar livre. Você pode acompanhar Rapunzel no palco e reencontrá-la à mesa em uma noite de música. Entre um mergulho e outro, há brincadeiras para as crianças nos clubes e uma piscina tranquila para os adultos.",
+        "bestFor": "Famílias que gostam dos clássicos e querem escolher entre Caribe, Alasca e costa oeste.",
+        "facts": {
+          "class": "Magic",
+          "debut": "1998-07-30",
+          "lengthMeters": 300,
+          "grossTonnage": 84000,
+          "cabins": 875,
+          "maxGuests": 2713,
+          "crew": 950,
+          "shipyard": "Fincantieri",
+          "source": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3"
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "Mergulhos e aventura no convés",
+          "text": "O AquaDunk é a opção mais radical. Na AquaLab e na piscina do Pateta, a família encontra um ritmo mais tranquilo entre os passeios."
+        },
+        "family": {
+          "title": "Cada idade tem seu espaço",
+          "text": "O Oceaneer Club recebe as crianças com atividades temáticas. Edge e Vibe oferecem espaços próprios para pré-adolescentes e adolescentes."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Rapunzel’s Royal Table",
+              "text": "Jantar com personagens e música inspirado em Enrolados."
+            },
+            {
+              "title": "Lumière’s",
+              "text": "Salão inspirado em A Bela e a Fera."
+            },
+            {
+              "title": "Animator’s Palate",
+              "text": "A animação Disney entra em cena durante o jantar."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Duck-In Diner e Pinocchio’s Pizzeria",
+              "text": "Opções rápidas no convés."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Palo",
+              "text": "Restaurante italiano para adultos, com reserva e valor à parte."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Um tempo para os adultos",
+          "text": "Quiet Cove e Cove Café são boas pausas no dia. Consulte os tratamentos do Senses Spa; serviços e consumos especiais são cobrados à parte."
+        },
+        "entertainment": [
+          {
+            "title": "Tangled: The Musical",
+            "text": "A história de Rapunzel ganha o palco com música e cenários próprios."
+          },
+          {
+            "title": "Twice Charmed e Disney Dreams",
+            "text": "Outras produções do repertório do navio, sujeitas à programação."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "Boa escolha para quem pretende passar o dia explorando o navio."
+          },
+          {
+            "title": "Externa",
+            "text": "A vigia deixa entrar luz natural."
+          },
+          {
+            "title": "Varanda",
+            "text": "Espaço ao ar livre para aproveitar o mar no seu ritmo."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Mais espaço e atendimento Concierge, conforme a categoria."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "jan–abr 2027",
+            "region": "Caribe Ocidental e Bahamas",
+            "embarkation": "Galveston",
+            "nights": "4, 5 ou 7",
+            "description": "Saídas do Texas, algumas com Marvel Days at Sea.",
+            "source": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/"
+          },
+          {
+            "period": "mai–set 2027",
+            "region": "Alasca",
+            "embarkation": "Vancouver",
+            "nights": "6 a 8",
+            "description": "Roteiros com cidades costeiras e observação de geleiras.",
+            "source": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/"
+          },
+          {
+            "period": "set–início de nov 2027",
+            "region": "Baja e Riviera Mexicana",
+            "embarkation": "San Diego",
+            "nights": "3 a 7",
+            "description": "Roteiros pela costa do Pacífico.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-san-diego-itineraries-sail-from-sunny-california/"
+          },
+          {
+            "period": "nov–dez 2027",
+            "region": "Canal do Panamá e retorno ao Caribe",
+            "embarkation": "San Diego / Galveston",
+            "nights": "14 na travessia; 4 a 7 do Texas",
+            "description": "Travessia até Galveston seguida por novas saídas texanas.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Caribe Ocidental — Marvel Days at Sea",
+            "date": "2027-03-07",
+            "nights": 5,
+            "embarkation": "Galveston",
+            "disembarkation": "Galveston",
+            "portsOfCall": [
+              "Cozumel",
+              "Progreso"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Alasca",
+            "date": "2027-05-27",
+            "nights": 7,
+            "embarkation": "Vancouver",
+            "disembarkation": "Vancouver",
+            "portsOfCall": [
+              "Skagway",
+              "Icy Strait Point",
+              "Ward Cove / Ketchikan"
+            ],
+            "dayByDay": null,
+            "scenicExperience": "Observação da região glacial Stikine Icecap; não é desembarque.",
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Riviera Mexicana",
+            "date": "2027-10-03",
+            "nights": 7,
+            "embarkation": "San Diego",
+            "disembarkation": "San Diego",
+            "portsOfCall": [
+              "Ensenada",
+              "Cabo San Lucas",
+              "Puerto Vallarta"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-san-diego-itineraries-sail-from-sunny-california/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Travessia do Canal do Panamá",
+            "date": "2027-11-04",
+            "nights": 14,
+            "embarkation": "San Diego",
+            "disembarkation": "Galveston",
+            "portsOfCall": [
+              "Cabo San Lucas",
+              "Puerto Vallarta",
+              "Fuerte Amador",
+              "Cartagena"
+            ],
+            "dayByDay": null,
+            "scenicExperience": "Trânsito pelo Canal do Panamá.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+            "note": "Data conferida no guia de portos da Disney. Não prometer disponibilidade.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "Z6Evqg_byB4",
+          "title": "Bastidores de Tangled: The Musical no Disney Magic",
+          "kind": "bastidores_do_espetaculo",
+          "channel": "Disney Parks",
+          "url": "https://www.youtube.com/watch?v=Z6Evqg_byB4",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Exterior: Disney Magic",
+            "sourcePage": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-magic/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/magic/1205ZX_1397MS-16x9.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "magic-candidato-1"
+          },
+          {
+            "label": "Área adulta: Cove Café",
+            "sourcePage": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-magic/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/fleet-overview/magic/0318ZS_0338KP_jrod-16x9.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "magic-candidato-2"
+          },
+          {
+            "label": "Clube juvenil: Vibe",
+            "sourcePage": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-magic/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/fleet-overview/magic/0318ZS_0025KP_jrod-1-16x9.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "magic-candidato-3"
+          },
+          {
+            "label": "Cabine interna padrão",
+            "sourcePage": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-magic/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/dam/wdpro-assets/dcl/finder/staterooms/magic/category/dm11a-standard-inside-stateroom/DM11a-standard-inside-stateroom-sq.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "magic-candidato-4"
+          },
+          {
+            "label": "Exterior: proa",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/magic/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "magic-candidato-5"
+          },
+          {
+            "label": "Exterior: vista geral",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/magic/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/fleet-overview/magic/1205ZX_2167MS-16x9.jpg?2024-06-28T19%3A14%3A24+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "magic-candidato-6"
+          },
+          {
+            "label": "Exterior: lateral",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/magic/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "magic-candidato-7"
+          },
+          {
+            "label": "Gastronomia: Lumière’s",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/magic/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "magic-candidato-8"
+          },
+          {
+            "label": "Cabine: varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/magic/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "magic-candidato-9"
+          },
+          {
+            "label": "Cabine: interna (confirmar categoria)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/magic/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "magic-candidato-10"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Magic?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/magic/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-magic/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-san-diego-itineraries-sail-from-sunny-california/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    },
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-wonder",
+      "shipName": "Disney Wonder",
+      "shipStatus": "em_operacao",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "DISNEY CRUISE LINE",
+        "titleLead": "Disney",
+        "titleTail": "Wonder",
+        "tagline": "Jazz no jantar, Frozen no teatro e natureza pela janela, do Alasca à costa mexicana.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "No Disney Wonder, o jazz do Tiana’s Place traz Nova Orleans para o jantar. Há musical de Frozen, brincadeiras na água e um refúgio tranquilo para os adultos. É uma boa escolha para unir a experiência Disney a uma viagem em que a natureza também é protagonista.",
+        "bestFor": "Famílias que priorizam o Alasca ou querem um roteiro pelo Pacífico a partir da Califórnia.",
+        "facts": {
+          "class": "Magic",
+          "debut": "1999-08-15",
+          "lengthMeters": 300,
+          "grossTonnage": 84000,
+          "cabins": 875,
+          "maxGuests": 2713,
+          "crew": 950,
+          "shipyard": "Fincantieri",
+          "source": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3"
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "Água e diversão em família",
+          "text": "AquaLab, Dory’s Reef e o escorregador Twist ’n’ Spout são boas opções para as crianças; a programação de piscina varia conforme as condições."
+        },
+        "family": {
+          "title": "Atividades para idades diferentes",
+          "text": "Oceaneer Club com espaços como Andy’s Room e Marvel Super Hero Academy, além de Edge e Vibe para as faixas etárias seguintes."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Tiana’s Place",
+              "text": "Sabores da Louisiana, jazz e uma noite inspirada em A Princesa e o Sapo."
+            },
+            {
+              "title": "Triton’s",
+              "text": "Salão inspirado em A Pequena Sereia com referências francesas."
+            },
+            {
+              "title": "Animator’s Palate",
+              "text": "Uma noite em que a animação faz parte da refeição."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Pinocchio’s Pizzeria",
+              "text": "Opção informal para uma pausa no convés."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Palo",
+              "text": "Jantar italiano para maiores de idade, mediante reserva e cobrança à parte."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Pausa com vista para o mar",
+          "text": "Descanse no Quiet Cove, tome um café no Cove Café ou consulte os tratamentos do Senses Spa, cobrados à parte."
+        },
+        "entertainment": [
+          {
+            "title": "Frozen, A Musical Spectacular",
+            "text": "A história de Anna e Elsa em versão musical para o teatro do navio."
+          },
+          {
+            "title": "Disney Dreams e The Golden Mickeys",
+            "text": "Produções inspiradas em diferentes clássicos da Disney, conforme a programação."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "Prática para quem quer reservar mais do orçamento para os passeios."
+          },
+          {
+            "title": "Externa",
+            "text": "Uma vigia para observar a paisagem ao longo da viagem."
+          },
+          {
+            "title": "Varanda",
+            "text": "Espaço privativo para acompanhar a costa e os dias de navegação."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Categorias com mais espaço e serviço Concierge; consulte a acomodação ideal."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "jan–abr 2027",
+            "region": "Baja e Riviera Mexicana",
+            "embarkation": "San Diego",
+            "nights": "3 a 7",
+            "description": "Cruzeiros pelo Pacífico, com escalas conforme a partida.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-san-diego-itineraries-sail-from-sunny-california/"
+          },
+          {
+            "period": "mai–set 2027",
+            "region": "Alasca",
+            "embarkation": "Vancouver",
+            "nights": "7",
+            "description": "Viagens pelo Alasca e travessias curtas de reposicionamento nas bordas da temporada.",
+            "source": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/"
+          },
+          {
+            "period": "set–dez 2027",
+            "region": "Baja e Riviera Mexicana",
+            "embarkation": "San Diego",
+            "nights": "3 a 7",
+            "description": "Retorno à Califórnia em setembro e saídas pela costa mexicana.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-san-diego-itineraries-sail-from-sunny-california/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Baja",
+            "date": "2027-01-18",
+            "nights": 4,
+            "embarkation": "San Diego",
+            "disembarkation": "San Diego",
+            "portsOfCall": [
+              "Catalina Island",
+              "Ensenada"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Riviera Mexicana",
+            "date": "2027-02-05",
+            "nights": 7,
+            "embarkation": "San Diego",
+            "disembarkation": "San Diego",
+            "portsOfCall": [
+              "Puerto Vallarta",
+              "Cabo San Lucas",
+              "Ensenada"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Alasca",
+            "date": "2027-05-24",
+            "nights": 7,
+            "embarkation": "Vancouver",
+            "disembarkation": "Vancouver",
+            "portsOfCall": [
+              "Skagway",
+              "Juneau",
+              "Ketchikan"
+            ],
+            "dayByDay": null,
+            "scenicExperience": "Observação de geleiras na região Stikine Icecap, sem desembarque.",
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Costa do Pacífico",
+            "date": "2027-09-20",
+            "nights": 4,
+            "embarkation": "Vancouver",
+            "disembarkation": "San Diego",
+            "portsOfCall": [],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-san-diego-itineraries-sail-from-sunny-california/",
+            "note": "Travessia de reposicionamento; não listar escalas sem ficha da partida.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "pAisyO7NAeM",
+          "title": "Disney Wonder: a experiência no Alasca",
+          "kind": "recorte_da_temporada",
+          "channel": "Disney Parks",
+          "url": "https://www.youtube.com/watch?v=pAisyO7NAeM",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Gastronomia: Triton’s",
+            "sourcePage": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-wonder-cruise-ship/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/tritons/Tritons-16x9.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "wonder-candidato-1"
+          },
+          {
+            "label": "Cabine externa com varanda",
+            "sourcePage": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-wonder-cruise-ship/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/dam/wdpro-assets/dcl/finder/staterooms/wonder/category/dw05b-deluxe-oceanview-stateroom-verandah/DW05b-deluxe-oceanview-stateroom-with-verandah.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "wonder-candidato-2"
+          },
+          {
+            "label": "Exterior: Alasca",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wonder/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wonder-candidato-3"
+          },
+          {
+            "label": "Exterior: vista geral",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wonder/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wonder-candidato-4"
+          },
+          {
+            "label": "Lazer: AquaLab",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wonder/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/fleet-overview/magic/0511ZW_0410RW-1-16x9.jpg?2024-06-26T20%3A28%3A40+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wonder-candidato-5"
+          },
+          {
+            "label": "Cabine: janela",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wonder/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wonder-candidato-6"
+          },
+          {
+            "label": "Cabine: interna (confirmar categoria)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wonder/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wonder-candidato-7"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Wonder?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/wonder/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-wonder-cruise-ship/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-san-diego-itineraries-sail-from-sunny-california/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    },
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-dream",
+      "shipName": "Disney Dream",
+      "shipStatus": "em_operacao",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "DISNEY CRUISE LINE",
+        "titleLead": "Disney",
+        "titleTail": "Dream",
+        "tagline": "Combine alguns dias de mar com a Flórida e encontre A Bela e a Fera de volta ao palco.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "O Disney Dream é uma boa escolha para encaixar alguns dias de mar em uma viagem à Flórida. A família pode encarar o AquaDuck, ver A Bela e a Fera no teatro e encontrar Crush durante o jantar. Enquanto os pequenos exploram os clubes, os adultos podem descansar na piscina reservada ou planejar uma noite no Remy.",
+        "bestFor": "Primeiro cruzeiro, férias em família e combinações com Orlando.",
+        "facts": {
+          "class": "Dream",
+          "debut": "2011-01-26",
+          "lengthMeters": 340,
+          "grossTonnage": 130000,
+          "cabins": 1250,
+          "maxGuests": 4000,
+          "crew": 1458,
+          "shipyard": "Meyer Werft",
+          "source": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3"
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "AquaDuck e esporte no convés",
+          "text": "O percurso de boia em um tubo transparente é uma das marcas do Dream. Entre as pausas, a família pode aproveitar as áreas esportivas e o minigolfe."
+        },
+        "family": {
+          "title": "De Toy Story à galáxia de Star Wars",
+          "text": "Andy’s Room e áreas temáticas de Star Wars e Marvel fazem parte da programação infantil; Edge e Vibe atendem os mais velhos."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Royal Palace",
+              "text": "Salão pensado a partir dos contos de princesas da Disney."
+            },
+            {
+              "title": "Enchanted Garden",
+              "text": "Uma noite entre referências aos jardins franceses."
+            },
+            {
+              "title": "Animator’s Palate",
+              "text": "Crush, de Procurando Nemo, participa da experiência à mesa."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Restaurantes informais",
+              "text": "Alternativas para quem prefere refeições no próprio ritmo."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Palo e Remy",
+              "text": "Italiano e alta gastronomia francesa para adultos, com reserva e cobrança à parte."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Piscina, brisa e um jantar especial",
+          "text": "Quiet Cove, Satellite Falls e Meridian dão outro ritmo à viagem. Consulte o Senses Spa e experiências de especialidade à parte."
+        },
+        "entertainment": [
+          {
+            "title": "Beauty and the Beast",
+            "text": "A Bela e a Fera volta ao palco numa produção do Disney Dream."
+          },
+          {
+            "title": "Disney’s Believe e The Golden Mickeys",
+            "text": "Outras apresentações do repertório, conforme a programação."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "Algumas têm Magical Porthole, uma tela e não uma janela para o mar."
+          },
+          {
+            "title": "Externa",
+            "text": "Luz natural em categorias externas com vigia."
+          },
+          {
+            "title": "Varanda",
+            "text": "Um espaço privativo para sair ao ar livre."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Inclui categorias Concierge e a Dream Tower Suite, sujeita a disponibilidade."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "jan–abr 2027",
+            "region": "Bahamas e Caribe",
+            "embarkation": "Fort Lauderdale",
+            "nights": "3 a 7",
+            "description": "Selecione entre viagens curtas e roteiros maiores pelo Caribe; abril inclui reposicionamento.",
+            "source": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/"
+          },
+          {
+            "period": "abr–out 2027",
+            "region": "Bahamas",
+            "embarkation": "Port Canaveral",
+            "nights": "3 ou 4",
+            "description": "Saídas curtas que podem ser combinadas com Orlando.",
+            "source": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/"
+          },
+          {
+            "period": "nov–dez 2027",
+            "region": "Bahamas",
+            "embarkation": "Fort Lauderdale",
+            "nights": "3 a 5; especiais mais longos",
+            "description": "Nova fase pelo sul da Flórida com diferentes combinações de escalas.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Bahamas: dois destinos Disney",
+            "date": "2027-01-11",
+            "nights": 4,
+            "embarkation": "Fort Lauderdale",
+            "disembarkation": "Fort Lauderdale",
+            "portsOfCall": [
+              "Disney Lookout Cay at Lighthouse Point",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Caribe Oriental",
+            "date": "2027-02-19",
+            "nights": 7,
+            "embarkation": "Fort Lauderdale",
+            "disembarkation": "Fort Lauderdale",
+            "portsOfCall": [
+              "Philipsburg (St. Maarten)",
+              "San Juan",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Bahamas",
+            "date": "2027-04-27",
+            "nights": 3,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Nassau",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Bahamas: dois destinos Disney",
+            "date": "2027-05-24",
+            "nights": 4,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Disney Castaway Cay",
+              "Disney Lookout Cay at Lighthouse Point"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "m7oLRbzaIQc",
+          "title": "Conheça o Disney Dream a bordo",
+          "kind": "tour_oficial_longo",
+          "channel": "Disney Parks",
+          "url": "https://www.youtube.com/watch?v=m7oLRbzaIQc",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Exterior: Disney Dream",
+            "sourcePage": "https://disneyparksblog.com/dcl/first-look-disney-dream-updates-coming-this-fall/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/dream/004087-DCL-Q3_Key-Visual-16x9.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "dream-candidato-1"
+          },
+          {
+            "label": "Cabine familiar com vista externa",
+            "sourcePage": "https://disneyparksblog.com/dcl/first-look-disney-dream-updates-coming-this-fall/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/dam/wdpro-assets/dcl/finder/staterooms/dream/category/dd08a-deluxe-family-oceanview-stateroom-split-layout/dcl-stateroom-category-8a-sq.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "dream-candidato-2"
+          },
+          {
+            "label": "Exterior: Disney Dream",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/dream/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/dream/004087-DCL-Q3_Key-Visual-16x9.jpg?2023-02-07T12%3A44%3A12+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "dream-candidato-3"
+          },
+          {
+            "label": "Gastronomia: Enchanted Garden",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/dream/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/fantasy/dining/05302023_1335MW_xak-16x9.jpg?2024-06-06T22%3A33%3A24+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "dream-candidato-4"
+          },
+          {
+            "label": "Cabine: varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/dream/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/fantasy/stateroom/DC_02272015_1231-16x9.jpg?2024-06-06T22%3A33%3A17+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "dream-candidato-5"
+          },
+          {
+            "label": "Cabine: janela",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/dream/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "dream-candidato-6"
+          },
+          {
+            "label": "Cabine: interna (confirmar categoria)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/dream/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "dream-candidato-7"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Dream?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/dream/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/first-look-disney-dream-updates-coming-this-fall/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    },
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-fantasy",
+      "shipName": "Disney Fantasy",
+      "shipStatus": "em_operacao",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "DISNEY CRUISE LINE",
+        "titleLead": "Disney",
+        "titleTail": "Fantasy",
+        "tagline": "AquaDuck durante o dia, Aladdin à noite e tempo para aproveitar cada escala.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "Entre um dia de praia e outro, o Disney Fantasy faz do próprio navio parte da viagem. Comece pelo AquaDuck, jante em um salão inspirado em contos de fadas e termine a noite com um musical. Enquanto as crianças exploram os clubes, os adultos têm os bares do Europa e restaurantes de especialidade.",
+        "bestFor": "Famílias que querem dias de praia e uma programação de bordo com diferentes ritmos.",
+        "facts": {
+          "class": "Dream",
+          "debut": "2012-03-31",
+          "lengthMeters": 340,
+          "grossTonnage": 130000,
+          "cabins": 1250,
+          "maxGuests": 4000,
+          "crew": 1458,
+          "shipyard": "Meyer Werft",
+          "source": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3"
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "AquaDuck e atividades ao ar livre",
+          "text": "Tobogã de boia, AquaLab e Goofy’s Sports Deck ajudam a variar o programa nos dias de navegação."
+        },
+        "family": {
+          "title": "Um navio para explorar juntos e separados",
+          "text": "Oceaneer Club para os pequenos, Edge e Vibe para as faixas seguintes. Pixar Days at Sea acontece somente nas saídas anunciadas com esse tema."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Royal Court",
+              "text": "Salão inspirado nos contos de princesas."
+            },
+            {
+              "title": "Enchanted Garden",
+              "text": "Refeição em um ambiente inspirado nos jardins de Versalhes."
+            },
+            {
+              "title": "Animator’s Palate",
+              "text": "Animação e personagens à mesa; a apresentação pode variar pelo circuito."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Flo’s Café",
+              "text": "Opções rápidas e informais entre as atividades do convés."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Palo e Remy",
+              "text": "Restaurantes para adultos, com reserva e cobrança à parte."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Uma noite no Europa",
+          "text": "Passe pelo pub O’Gills, pelo lounge La Piazza ou por The Tube. Quiet Cove e Senses Spa complementam a oferta para adultos; consumos e tratamentos especiais são à parte."
+        },
+        "entertainment": [
+          {
+            "title": "Disney’s Aladdin – A Musical Spectacular",
+            "text": "Aventura musical com Aladdin, Jasmine e o Gênio."
+          },
+          {
+            "title": "Disney’s Believe e Frozen",
+            "text": "Produções adicionais do repertório anunciado, conforme a programação."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "O Magical Porthole, quando presente, é uma tela, não uma vigia real."
+          },
+          {
+            "title": "Externa",
+            "text": "Cabines externas oferecem janela, com configuração variável."
+          },
+          {
+            "title": "Varanda",
+            "text": "A varanda é uma boa opção para quem pretende passar mais tempo na cabine."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Suítes e opções Concierge, incluindo a Fantasy Tower Suite nas categorias publicadas."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "jan–abr 2027",
+            "region": "Bahamas e Caribe",
+            "embarkation": "Port Canaveral",
+            "nights": "4 ou 5",
+            "description": "Inclui partidas específicas Pixar Days at Sea; consulte a data.",
+            "source": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/"
+          },
+          {
+            "period": "mai–set 2027",
+            "region": "Bahamas e Caribe",
+            "embarkation": "Port Canaveral",
+            "nights": "4, 5 ou 10",
+            "description": "Saídas curtas e uma viagem de 10 noites pelo Caribe Sul.",
+            "source": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/"
+          },
+          {
+            "period": "set–nov 2027",
+            "region": "Bahamas e Caribe Ocidental",
+            "embarkation": "Port Canaveral",
+            "nights": "4 ou 5",
+            "description": "Roteiros de fim de ano variam conforme o calendário.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/"
+          },
+          {
+            "period": "dez 2027 em diante",
+            "region": "Caribe a partir de San Juan e Fort Lauderdale",
+            "embarkation": "San Juan / Fort Lauderdale",
+            "nights": "4 a 7; especial até 8 no ciclo 2027–28",
+            "description": "Na temporada anunciada, há uma fase em San Juan, travessia até Fort Lauderdale e saídas posteriores na Flórida.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Bahamas",
+            "date": "2027-01-06",
+            "nights": 4,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Nassau",
+              "Disney Lookout Cay at Lighthouse Point"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Bahamas: dois destinos Disney",
+            "date": "2027-03-17",
+            "nights": 4,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Disney Castaway Cay",
+              "Disney Lookout Cay at Lighthouse Point"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Caribe Sul",
+            "date": "2027-07-11",
+            "nights": 10,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "St. Maarten",
+              "Santa Lúcia",
+              "Antígua",
+              "Porto Rico",
+              "Disney Castaway Cay",
+              "Disney Lookout Cay at Lighthouse Point"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://documents.disneyvacationclub.com/vision-dam/digital/parks-platform/parks-standard-assets/disney-vacation-club/points/May-Sep-2027-Fantasy-Caribbean-2.11.26.pdf#page=1",
+            "note": "Data/ duração no DVC. As escalas constam na temporada oficial; ordem não confirmada.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Bahamas — JonasCon at Sea",
+            "date": "2027-07-25",
+            "nights": 5,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Nassau",
+              "Disney Castaway Cay",
+              "Disney Lookout Cay at Lighthouse Point"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-and-jonas-brothers-bring-jonascon-at-sea-2027/",
+            "note": "Evento anunciado em 03/12/2026, abertura de reservas anunciada para 07/12/2026. Não marcar como disponível.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "KoBDlrs7N5I",
+          "title": "Disney Fantasy: uma visita ao Royal Court Royal Tea",
+          "kind": "experiencia_especifica",
+          "channel": "Disney Parks",
+          "url": "https://www.youtube.com/watch?v=KoBDlrs7N5I",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Área adulta: Ooh La La",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-fantasy-itineraries/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/11/Ooh-La-La-2.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": "Kent Phillips / Disney",
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "fantasy-candidato-1"
+          },
+          {
+            "label": "Área adulta: The Tube",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-fantasy-itineraries/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/11/The-Tube.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": "Kent Phillips / Disney",
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "fantasy-candidato-2"
+          },
+          {
+            "label": "Cabine interna com Magical Porthole",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-fantasy-itineraries/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/fantasy/stateroom/1220BZ_0602MS-1x1.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "fantasy-candidato-3"
+          },
+          {
+            "label": "Exterior: Castaway Cay (confirmar navio no arquivo)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/fantasy/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "fantasy-candidato-4"
+          },
+          {
+            "label": "Entretenimento: teatro (confirmar foto do navio)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/fantasy/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/entertainment/buena-vista-theater/1065122258_RF9-50-16x9.jpg?2022-03-23T06%3A18%3A31+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "fantasy-candidato-5"
+          },
+          {
+            "label": "Cabine: varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/fantasy/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "fantasy-candidato-6"
+          },
+          {
+            "label": "Cabine: interna (confirmar categoria)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/fantasy/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "fantasy-candidato-7"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Fantasy?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/fantasy/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-fantasy-itineraries/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/invisible-magic-makers-behind-the-scenes-with-disney-cruise-lines-technical-production-team/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://documents.disneyvacationclub.com/vision-dam/digital/parks-platform/parks-standard-assets/disney-vacation-club/points/May-Sep-2027-Fantasy-Caribbean-2.11.26.pdf#page=1",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-and-jonas-brothers-bring-jonascon-at-sea-2027/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    },
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-wish",
+      "shipName": "Disney Wish",
+      "shipStatus": "em_operacao",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "DISNEY CRUISE LINE",
+        "titleLead": "Disney",
+        "titleTail": "Wish",
+        "tagline": "Frozen no jantar, Ariel no palco e dois jeitos de viajar: Flórida e Europa.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "Uma boa porta de entrada para o primeiro cruzeiro Disney. Nas saídas curtas da Flórida, encaixe dias no mar depois dos parques de Orlando. Na estreia europeia, o Wish vira sua base para conhecer cidades diferentes sem refazer as malas.",
+        "bestFor": "Famílias em primeiro cruzeiro e quem quer combinar Disney com uma temporada na Europa.",
+        "facts": {
+          "class": "Wish",
+          "debut": "2022-07-14",
+          "lengthMeters": 341,
+          "grossTonnage": 144000,
+          "cabins": 1254,
+          "maxGuests": 4000,
+          "crew": 1555,
+          "shipyard": "Meyer Werft",
+          "source": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3"
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "AquaMouse e piscinas",
+          "text": "A descida de boia passa por cenas animadas antes de voltar às áreas abertas do convés."
+        },
+        "family": {
+          "title": "Marvel, Star Wars e Imagineering",
+          "text": "Oceaneer Club com espaços temáticos; Edge e Vibe para as faixas etárias seguintes."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Arendelle: A Frozen Dining Adventure",
+              "text": "Jantar com música e personagens de Frozen."
+            },
+            {
+              "title": "Worlds of Marvel",
+              "text": "Uma aventura interativa em meio à refeição."
+            },
+            {
+              "title": "1923",
+              "text": "Uma homenagem aos primeiros anos da animação Disney."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Marceline Market e Festival of Foods",
+              "text": "Opções mais informais durante o dia."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Palo Steakhouse e Enchanté",
+              "text": "Especialidades para adultos, com reserva e cobrança adicional."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Refúgio para adultos",
+          "text": "Quiet Cove e Senses Spa são alternativas para descansar. No Star Wars: Hyperspace Lounge, consulte as regras de acesso e os valores de bebidas."
+        },
+        "entertainment": [
+          {
+            "title": "Disney The Little Mermaid",
+            "text": "Ariel ganha o palco numa releitura para o teatro do navio."
+          },
+          {
+            "title": "Disney Seas the Adventure e Aladdin",
+            "text": "Outras produções do repertório do Wish, conforme programação."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "Para priorizar o orçamento sem abrir mão do estilo Disney."
+          },
+          {
+            "title": "Externa",
+            "text": "Vigia e luz natural nas categorias externas."
+          },
+          {
+            "title": "Varanda",
+            "text": "Uma área privativa ao ar livre para começar ou terminar o dia."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Categorias Concierge e suítes, incluindo Wish Tower Suite."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "jan–abr 2027",
+            "region": "Bahamas",
+            "embarkation": "Port Canaveral",
+            "nights": "3 ou 4",
+            "description": "Combinação com dias de parques na Flórida.",
+            "source": "https://disneyparksblog.com/dcl/disney-wish-itineraries/"
+          },
+          {
+            "period": "abr–set 2027",
+            "region": "Travessia e Europa",
+            "embarkation": "Port Canaveral / Barcelona / Civitavecchia / Southampton",
+            "nights": "Conforme o roteiro",
+            "description": "Travessia para Barcelona, Mediterrâneo e norte da Europa, incluindo fiordes conforme a saída.",
+            "source": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/"
+          },
+          {
+            "period": "set–nov 2027",
+            "region": "Nova York, Bermudas, Canadá e Caribe",
+            "embarkation": "Southampton / Nova York / San Juan",
+            "nights": "4 a 7 nos cruzeiros de Nova York",
+            "description": "Travessia de volta para Nova York, seguida por Bermudas ou Canadá/Nova Inglaterra. Fase em San Juan em novembro.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/"
+          },
+          {
+            "period": "a partir de meados de nov 2027",
+            "region": "Bahamas",
+            "embarkation": "Port Canaveral",
+            "nights": "3 ou 4",
+            "description": "De volta às saídas curtas da Flórida; consulte a data.",
+            "source": "https://disneycruise.disney.go.com/en-eu/guest-services/departure-port-address-parking/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Bahamas",
+            "date": "2027-04-22",
+            "nights": 3,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Nassau",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": [
+              {
+                "day": 1,
+                "port": "Port Canaveral"
+              },
+              {
+                "day": 2,
+                "port": "Nassau"
+              },
+              {
+                "day": 3,
+                "port": "Disney Castaway Cay"
+              },
+              {
+                "day": 4,
+                "port": "Port Canaveral"
+              }
+            ],
+            "scenicExperience": null,
+            "source": "https://disneyparksblog.com/dcl/disney-wish-itineraries/",
+            "note": null,
+            "status": "sequencia_oficial",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": true,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Travessia rumo à Europa",
+            "date": "2027-04-25",
+            "nights": 13,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Barcelona",
+            "portsOfCall": [
+              "Madeira",
+              "Gibraltar",
+              "Cartagena (Espanha)"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/",
+            "note": "Exemplo de reposicionamento. Não apresentar como saída disponível.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Mediterrâneo",
+            "date": "2027-05-22",
+            "nights": 7,
+            "embarkation": "Barcelona",
+            "disembarkation": "Barcelona",
+            "portsOfCall": [],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneyparksblog.com/dcl/disney-wish-itineraries/",
+            "note": "Conferir a lista de escalas na ficha da data.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Mediterrâneo e Ilhas Gregas",
+            "date": "2027-05-29",
+            "nights": 9,
+            "embarkation": "Barcelona",
+            "disembarkation": "Civitavecchia (Roma)",
+            "portsOfCall": [],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneyparksblog.com/dcl/disney-wish-itineraries/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Bermudas",
+            "date": "2027-09-29",
+            "nights": 4,
+            "embarkation": "Nova York",
+            "disembarkation": "Nova York",
+            "portsOfCall": [
+              "Bermudas"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=9",
+            "note": "Folheto Disney em espelho externo, corroborado pelo anúncio oficial da temporada.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          },
+          {
+            "label": "Porto Rico e Caribe",
+            "date": "2027-11-05",
+            "nights": 7,
+            "embarkation": "San Juan",
+            "disembarkation": "San Juan",
+            "portsOfCall": [
+              "Aruba",
+              "Bonaire",
+              "Dominica",
+              "St. Maarten"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=9",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          },
+          {
+            "label": "Bahamas",
+            "date": "2027-11-16",
+            "nights": 3,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Nassau",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=9",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "oMJIrnbdpvM",
+          "title": "Primeiro olhar: Disney Wish",
+          "kind": "apresentacao_oficial",
+          "channel": "Disney Parks",
+          "url": "https://www.youtube.com/watch?v=oMJIrnbdpvM",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [
+          "https://www.youtube.com/watch?v=mgmdQcAKzw0"
+        ],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Cabine: decoração e varanda",
+            "sourcePage": "https://disneyparksblog.com/dcl/photo-tour-explore-the-themed-disney-wish-stateroom-hallways/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/wish/experience/0612ZO_0313PM_JB1-16x9.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "wish-candidato-1"
+          },
+          {
+            "label": "Interior: lustre do Nightingale’s",
+            "sourcePage": "https://disneyparksblog.com/dcl/photo-tour-explore-the-themed-disney-wish-stateroom-hallways/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2025/05/nightingales-chandelier-disney-wish-810x1080.png",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "wish-candidato-2"
+          },
+          {
+            "label": "Exterior: pôr do sol",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wish/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/wish/DCL_WISH-SIGNATURE-4_JRoh-D-16x9.jpg?2022-03-23T05%3A13%3A10+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wish-candidato-3"
+          },
+          {
+            "label": "Exterior: lateral",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wish/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wish-candidato-4"
+          },
+          {
+            "label": "Entretenimento: Wonderland Cinema",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wish/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/wish/interior-details/0617ZO_0291KP_JB-2-16x9.jpg?2024-04-01T17%3A46%3A44+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wish-candidato-5"
+          },
+          {
+            "label": "Cabine: varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wish/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wish-candidato-6"
+          },
+          {
+            "label": "Cabine: beliches (confirmar categoria)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wish/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/wish/experience/0611ZO_0118KP_JB-1x1.jpg?2023-02-01T16%3A46%3A35+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wish-candidato-7"
+          },
+          {
+            "label": "Cabine: varanda comunicante (confirmar categoria)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/wish/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/wish/experience/0612ZO_0166KP_JB-1x1.jpg?2023-02-01T16%3A46%3A35+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "wish-candidato-8"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Wish?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/wish/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/photo-tour-explore-the-themed-disney-wish-stateroom-hallways/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/live-shows-on-the-disney-wish/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-wish-itineraries/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/guest-services/departure-port-address-parking/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=9",
+          "kind": "folheto_disney_espelho"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    },
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-treasure",
+      "shipName": "Disney Treasure",
+      "shipStatus": "em_operacao",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "DISNEY CRUISE LINE",
+        "titleLead": "Disney",
+        "titleTail": "Treasure",
+        "tagline": "Uma semana pelo Caribe, com a família de Coco no jantar e Moana no teatro.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "A aventura é o tema da viagem. O Grand Hall lembra o palácio de Agrabah, de Aladdin; as noites rendem um jantar na Plaza de Coco ou uma visita ao Haunted Mansion Parlor. É ideal para alternar dias de praia e tempo suficiente para explorar o navio.",
+        "bestFor": "Famílias que preferem roteiros de uma semana e querem que o navio seja parte da viagem.",
+        "facts": {
+          "class": "Wish",
+          "debut": "2024-12-21",
+          "lengthMeters": 341,
+          "grossTonnage": 144000,
+          "cabins": 1246,
+          "maxGuests": 4000,
+          "crew": 1555,
+          "shipyard": "Meyer Werft",
+          "source": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3"
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "AquaMouse com aventura própria",
+          "text": "O passeio de boia pode incluir Curse of the Golden Egg, história do Treasure. A família também encontra piscinas e uma área aquática de Toy Story."
+        },
+        "family": {
+          "title": "Histórias a cada dia",
+          "text": "Oceaneer Club, Edge e Vibe atendem idades diferentes; os Treasure Sea’kers animam a programação do Grand Hall."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Plaza de Coco",
+              "text": "Sabores mexicanos, música e personagens de Viva: A Vida é uma Festa."
+            },
+            {
+              "title": "Worlds of Marvel",
+              "text": "História e personagens Marvel à mesa."
+            },
+            {
+              "title": "1923",
+              "text": "Gastronomia com uma homenagem à história da animação Disney."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Marceline Market e Festival of Foods",
+              "text": "Alternativas casuais entre uma atração e outra."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Palo Steakhouse, Enchanté e Jumbeaux’s Sweets",
+              "text": "Restaurantes para adultos mediante reserva e adicional; sorvetes especiais são vendidos à parte."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Pausa ou encontro à noite",
+          "text": "Quiet Cove e Senses Spa para desacelerar. Haunted Mansion Parlor, Skipper Society e Periscope Pub traduzem atrações dos parques em bares temáticos."
+        },
+        "entertainment": [
+          {
+            "title": "Disney The Tale of Moana",
+            "text": "Moana ganha um espetáculo concebido para o Treasure."
+          },
+          {
+            "title": "Beauty and the Beast e Disney Seas the Adventure",
+            "text": "Outras produções do repertório anunciado."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "Uma escolha prática para quem passa a maior parte do dia fora da cabine."
+          },
+          {
+            "title": "Externa",
+            "text": "Opções com janela para o mar."
+          },
+          {
+            "title": "Varanda",
+            "text": "Varanda privativa; temas de decoração variam por cabine."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Inclui suítes e a Tomorrow Tower Suite com inspiração no EPCOT."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "2027, calendário divulgado",
+            "region": "Caribe Oriental e Ocidental",
+            "embarkation": "Port Canaveral",
+            "nights": "7; especial de 8 noites",
+            "description": "O Treasure segue com base em Port Canaveral; as alternativas incluem escalas em destinos Disney nas Bahamas. Não confundir a saída de 6 noites exclusivamente nas Bahamas, anunciada para janeiro de 2028.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Caribe Ocidental",
+            "date": "2027-01-09",
+            "nights": 7,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Cozumel"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": "Escala listada; não é uma lista completa.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Caribe Oriental",
+            "date": "2027-05-22",
+            "nights": 7,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/es-co/special-offers/onboard-offer/",
+            "note": "Data localizada em calendário oficial. Não reproduzir a oferta comercial.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Caribe Ocidental",
+            "date": "2027-10-02",
+            "nights": 7,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Cozumel",
+              "Grand Cayman",
+              "Falmouth",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=4",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          },
+          {
+            "label": "Caribe Oriental",
+            "date": "2027-10-09",
+            "nights": 7,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Tortola",
+              "St. Thomas",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=4",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          },
+          {
+            "label": "Caribe Oriental — Very Merrytime",
+            "date": "2027-12-18",
+            "nights": 8,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Tortola",
+              "St. Thomas",
+              "San Juan",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=4",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "HOLco7bOdOU",
+          "title": "Disney Treasure: Spirit of Adventure",
+          "kind": "apresentacao_oficial",
+          "channel": "Disney Travel Professionals",
+          "url": "https://www.youtube.com/watch?v=HOLco7bOdOU",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Exterior: Disney Treasure",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-treasure-grand-hall/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2024/08/Disney-Treasure-Conveyance-2-575x431.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "treasure-candidato-1"
+          },
+          {
+            "label": "Interior: Grand Hall",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-treasure-grand-hall/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2024/11/Disney-Treasure-Grand-Hall-2-1621x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "treasure-candidato-2"
+          },
+          {
+            "label": "Bar: Haunted Mansion Parlor",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-treasure-grand-hall/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2024/11/Disney-Treasure-Haunted-Mansion-Parlor-2-1621x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "treasure-candidato-3"
+          },
+          {
+            "label": "Gastronomia: Plaza de Coco",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-treasure-grand-hall/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2024/11/Disney-Treasure-Plaza-de-Coco-2-1621x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "treasure-candidato-4"
+          },
+          {
+            "label": "Cabine do Disney Treasure",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-treasure-grand-hall/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/treasure/experience/1117ZM_0430OK_JB-1-16x9.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "treasure-candidato-5"
+          },
+          {
+            "label": "Área temática: O Rei Leão (confirmar navio)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/treasure/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/treasure/concept/Multispace/MultiSpace-Final-Rendering-1_24_23-16x9-D-ar.jpg?2023-08-30T21%3A40%3A19+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "render_oficial",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "treasure-candidato-6"
+          },
+          {
+            "label": "Cabine: varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/treasure/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "treasure-candidato-7"
+          },
+          {
+            "label": "Suíte: decoração de Mogli (confirmar categoria)",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/treasure/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "treasure-candidato-8"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Treasure?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/treasure/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-treasure-grand-hall/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-treasure-haunted-mansion-parlor/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-treasure-dining-at-plaza-de-coco/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/app/uploads/2025/03/FY25-Q4-DCL-Disney-Connect-Fact-Sheet.pdf#page=3",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/es-co/special-offers/onboard-offer/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=4",
+          "kind": "folheto_disney_espelho"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    },
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-destiny",
+      "shipName": "Disney Destiny",
+      "shipStatus": "em_operacao",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "DISNEY CRUISE LINE",
+        "titleLead": "Disney",
+        "titleTail": "Destiny",
+        "tagline": "Heróis, vilões e um jantar em O Rei Leão, entre a Flórida e o Caribe.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "Escolha entre uma volta no AquaMouse, um mergulho ou uma visita ao Grand Hall, onde o Pantera Negra recebe os viajantes. À noite, a viagem continua no jantar inspirado em O Rei Leão e no palco de Hércules. Uma opção para combinar a Flórida com dias de mar.",
+        "bestFor": "Famílias fãs de Marvel, personagens clássicos e experiências de teatro e gastronomia.",
+        "facts": {
+          "class": "Wish",
+          "debut": "2025-11-20",
+          "cabinsApprox": 1250,
+          "shipyard": "Meyer Werft",
+          "fuel": "GNL",
+          "source": "https://disneyparksblog.com/dcl/disney-destiny-christening-ceremony/",
+          "note": "Tonelagem não exibida: números diferentes entre fontes Disney e estaleiro."
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "AquaMouse e diversão aquática",
+          "text": "A história Sing a Silly Song aparece no AquaMouse. Piscinas e Toy Story Splash Zone completam o convés."
+        },
+        "family": {
+          "title": "Heróis para todas as idades",
+          "text": "Hero Zone para jogos em família, Oceaneer Club para os pequenos, Edge e Vibe para as idades seguintes."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Pride Lands: Feast of The Lion King",
+              "text": "Jantar inspirado em O Rei Leão com música e dança ao vivo."
+            },
+            {
+              "title": "Worlds of Marvel",
+              "text": "Refeição com uma aventura de Groot."
+            },
+            {
+              "title": "1923",
+              "text": "Arte da animação e referências californianas no salão."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Marceline Market e Festival of Foods",
+              "text": "Opções informais ao longo do dia."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Palo Steakhouse e Enchanté",
+              "text": "Experiências para adultos com reserva e cobrança à parte; doces especiais também são vendidos separadamente."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Entre um refúgio e um lounge temático",
+          "text": "Quiet Cove e Senses Spa oferecem uma pausa. De Vil’s Piano Lounge e The Sanctum dão outro tom à noite; consumo e tratamentos especiais à parte."
+        },
+        "entertainment": [
+          {
+            "title": "Disney Hercules",
+            "text": "Hércules enfrenta criaturas e desafios em uma produção do teatro do navio."
+          },
+          {
+            "title": "Frozen e Disney Seas the Adventure",
+            "text": "Outros espetáculos da programação anunciada."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "Uma opção prática para ampliar o orçamento das experiências."
+          },
+          {
+            "title": "Externa",
+            "text": "Janelas em categorias externas, conforme configuração."
+          },
+          {
+            "title": "Varanda",
+            "text": "Um espaço privativo ao ar livre para descansar."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Inclui categorias Concierge e suítes temáticas, como a Destiny Tower Suite."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "primeira parte de 2027",
+            "region": "Bahamas e Caribe",
+            "embarkation": "Fort Lauderdale",
+            "nights": "4 a 7",
+            "description": "Exemplos publicados para Bahamas e Caribe Ocidental/Oriental.",
+            "source": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/"
+          },
+          {
+            "period": "segunda parte de 2027",
+            "region": "Bahamas e Caribe Ocidental",
+            "embarkation": "Fort Lauderdale / Port Canaveral",
+            "nights": "3 a 7",
+            "description": "A companhia anuncia fase em Fort Lauderdale e início de saídas de Port Canaveral no fim de novembro.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Caribe Ocidental",
+            "date": "2027-02-13",
+            "nights": 5,
+            "embarkation": "Fort Lauderdale",
+            "disembarkation": "Fort Lauderdale",
+            "portsOfCall": [
+              "Cozumel",
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Bahamas: dois destinos Disney",
+            "date": "2027-03-08",
+            "nights": 5,
+            "embarkation": "Fort Lauderdale",
+            "disembarkation": "Fort Lauderdale",
+            "portsOfCall": [
+              "Disney Castaway Cay",
+              "Disney Lookout Cay at Lighthouse Point",
+              "Nassau"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Bahamas — JonasCon at Sea",
+            "date": "2027-07-26",
+            "nights": 5,
+            "embarkation": "Fort Lauderdale",
+            "disembarkation": "Fort Lauderdale",
+            "portsOfCall": [
+              "Disney Castaway Cay",
+              "Disney Lookout Cay at Lighthouse Point",
+              "Nassau"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/themed-cruises/jonascon-at-sea/",
+            "note": "Reservas anunciadas a partir de 07/12/2026. Não prometer vagas.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Bahamas — Very Merrytime",
+            "date": "2027-11-30",
+            "nights": 3,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Disney Castaway Cay"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=4",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          },
+          {
+            "label": "Caribe Ocidental — Very Merrytime",
+            "date": "2027-12-22",
+            "nights": 7,
+            "embarkation": "Port Canaveral",
+            "disembarkation": "Port Canaveral",
+            "portsOfCall": [
+              "Disney Castaway Cay",
+              "Disney Lookout Cay at Lighthouse Point",
+              "Cozumel"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=4",
+            "note": null,
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "nLPuJE2a8xU",
+          "title": "Primeiro olhar: Disney Destiny",
+          "kind": "apresentacao_oficial",
+          "channel": "Disney Parks",
+          "url": "https://www.youtube.com/watch?v=nLPuJE2a8xU",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [
+          "https://www.youtube.com/watch?v=TOcsS6Gnhwk"
+        ],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Exterior: chegada do Destiny",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-destiny-updates-latest-news-from-the-heroes-and-villains-ship/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2025/11/Disney-Cruise-Line_Disney-Destiny-Arrival-1620x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "destiny-candidato-1"
+          },
+          {
+            "label": "Exterior: popa",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-destiny-updates-latest-news-from-the-heroes-and-villains-ship/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2025/07/2025-DCL-Destiny-Ship-Log-Stern-Character-2-1440x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "destiny-candidato-2"
+          },
+          {
+            "label": "Interior: Grand Hall e estátua do Pantera Negra",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-destiny-updates-latest-news-from-the-heroes-and-villains-ship/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2025/11/Destiny_Grand-Hall_Black-Panther-Statue_Entrance-720x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "destiny-candidato-3"
+          },
+          {
+            "label": "Cabine: varanda",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-destiny-updates-latest-news-from-the-heroes-and-villains-ship/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2025/11/Destiny_Verandah-Stateroom-1658x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "destiny-candidato-4"
+          },
+          {
+            "label": "Suíte: Hero Suite",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-destiny-updates-latest-news-from-the-heroes-and-villains-ship/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2025/11/Destiny_2-story-Hero-Suites-1-1-707x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "destiny-candidato-5"
+          },
+          {
+            "label": "Suíte: IncrediSuite",
+            "sourcePage": "https://disneyparksblog.com/dcl/disney-destiny-updates-latest-news-from-the-heroes-and-villains-ship/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2025/11/Destiny_2-story-IncrediSuites-1-686x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "destiny-candidato-6"
+          },
+          {
+            "label": "Cabine: varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/destiny/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/destiny/landing-page/DCL_Destiny_Stateroom_Deluxe_Oceanview_with_Verandah-1-16x9.jpg?2026-11-09T18%3A29%3A10+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "destiny-candidato-7"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Destiny?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/destiny/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-destiny-updates-latest-news-from-the-heroes-and-villains-ship/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-destiny-grand-hall-first-look/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-destiny-hero-worthy-staterooms-suites/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-destiny-christening-ceremony/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-gb/why-cruise-disney/2026-fall-2027-spring-itineraries/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-ca/special-offers/canadian-resident-rates/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/themed-cruises/jonascon-at-sea/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=4",
+          "kind": "folheto_disney_espelho"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    },
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-adventure",
+      "shipName": "Disney Adventure",
+      "shipStatus": "em_operacao",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "DISNEY CRUISE LINE",
+        "titleLead": "Disney",
+        "titleTail": "Adventure",
+        "tagline": "Sete mundos Disney a bordo de um cruzeiro com saída de Singapura.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "Tem dia de acelerar com a Marvel, outro de mergulhar no universo de Toy Story e tempo para ver Moana à beira da piscina. Como a viagem começa e termina em Singapura, dá para combinar o cruzeiro com dias na cidade. Em algumas saídas, o roteiro acrescenta Langkawi.",
+        "bestFor": "Quem quer incluir um cruzeiro curto em uma viagem pela Ásia e aproveitar o próprio navio como destino.",
+        "facts": {
+          "debut": "2026-03-10",
+          "lengthMeters": 342,
+          "source": "https://www.meyerwerft.de/de/inhalt/05_presse/05_02_publikationen/referenzliste_kreuzfahrtschiffe-6.pdf#page=3",
+          "note": "Capacidade e tonelagem não exibidas sem conciliação de fontes."
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "Marvel Landing, Wayfinder Bay e Toy Story Place",
+          "text": "Ironcycle Test Run é a primeira montanha-russa da Disney Cruise Line. Para um ritmo diferente, há piscina e programação no Wayfinder Bay e toboáguas em Toy Story Place."
+        },
+        "family": {
+          "title": "Um navio organizado em sete áreas temáticas",
+          "text": "Além das três áreas ao ar livre, explore Imagination Garden, Discovery Reef, San Fransokyo Street e Town Square. A programação inclui jogos, cinema e shows temáticos."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Hollywood Spotlight Club e Navigator’s Club",
+              "text": "Restaurantes que incorporam encontros e histórias Disney."
+            },
+            {
+              "title": "Animator’s Palate e Animator’s Table",
+              "text": "Salões voltados ao universo da animação."
+            },
+            {
+              "title": "Enchanted Summer Restaurant e Pixar Market Restaurant",
+              "text": "Ambientes temáticos em circuitos de jantar. A companhia atribui o circuito; não presumir jantar nos seis locais."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Gramma Tala’s Kitchen e Mowgli’s Eatery",
+              "text": "Opções casuais em áreas temáticas diferentes."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Mike & Sulley’s Flavors of Asia, Palo Trattoria e café com Duffy",
+              "text": "Experiências especiais com reserva e preço à parte; confirmar regras de idade."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Tempo para respirar entre as atrações",
+          "text": "Escolha ambientes mais tranquilos conforme a programação e consulte as opções de spa e áreas para adultos. Serviços premium variam e são cobrados à parte."
+        },
+        "entertainment": [
+          {
+            "title": "Remember e Disney Seas the Adventure",
+            "text": "Produções de teatro com diferentes histórias Disney e Pixar."
+          },
+          {
+            "title": "Avengers Assemble!, Duffy and The Friend Ship e Moana: Call of the Sea",
+            "text": "Espetáculos nas áreas temáticas, conforme programação e condições."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "Cabines internas com configurações para diferentes famílias."
+          },
+          {
+            "title": "Externa",
+            "text": "Opções externas com janela, conforme a categoria."
+          },
+          {
+            "title": "Varanda",
+            "text": "A vista pode ser do mar ou de uma das áreas internas abertas, dependendo da cabine."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Opções familiares e suítes Concierge; confirme capacidade e vista antes da reserva."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "2027, itinerários regulares",
+            "region": "Singapura",
+            "embarkation": "Singapura",
+            "nights": "3 ou 4",
+            "description": "Dias de navegação nas saídas sem escalas.",
+            "source": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/"
+          },
+          {
+            "period": "2027, partidas selecionadas",
+            "region": "Singapura e Langkawi",
+            "embarkation": "Singapura",
+            "nights": "4",
+            "description": "Algumas viagens de quatro noites acrescentam escala em Langkawi, na Malásia.",
+            "source": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Cruzeiro em Singapura",
+            "date": "2027-01-25",
+            "nights": 3,
+            "embarkation": "Singapura",
+            "disembarkation": "Singapura",
+            "portsOfCall": [],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-sg/special-offers/singapore-special-rates/",
+            "note": "A partida consta no calendário oficial; não preencher escalas ou dias sem ficha.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Cruzeiro em Singapura",
+            "date": "2027-02-04",
+            "nights": 4,
+            "embarkation": "Singapura",
+            "disembarkation": "Singapura",
+            "portsOfCall": [],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-sg/special-offers/singapore-special-rates/",
+            "note": "Partida listada sem escala informada na fonte usada.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          },
+          {
+            "label": "Singapura e Langkawi",
+            "date": "2027-10-07",
+            "nights": 4,
+            "embarkation": "Singapura",
+            "disembarkation": "Singapura",
+            "portsOfCall": [
+              "Langkawi"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=15",
+            "note": "Partida selecionada; não generalizar Langkawi para todas as saídas.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "folheto_disney_espelho_externo"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "1xrib0LgVAw",
+          "title": "Conheça o Disney Adventure",
+          "kind": "apresentacao_oficial",
+          "channel": "Disney Parks",
+          "url": "https://www.youtube.com/watch?v=1xrib0LgVAw",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Exterior: chegada a Singapura",
+            "sourcePage": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/03/Disney-Adventure-Singapore-Arrival-3-1920x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "adventure-candidato-1"
+          },
+          {
+            "label": "Imagination Garden",
+            "sourcePage": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/03/Disney-Imagination-Garden-Topiary_Disney-Adventure-1-1620x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "adventure-candidato-2"
+          },
+          {
+            "label": "Marvel Landing",
+            "sourcePage": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/03/Marvel-Landing_Disney-Adventure-2-1619x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "adventure-candidato-3"
+          },
+          {
+            "label": "Wayfinder Bay",
+            "sourcePage": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/03/Wayfinder-Bay_Disney-Adventure-1-1620x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "adventure-candidato-4"
+          },
+          {
+            "label": "Discovery Reef",
+            "sourcePage": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/03/Disney-Dicovery-Reef_Disney-Adventure-1-1708x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "adventure-candidato-5"
+          },
+          {
+            "label": "Toboáguas Woody e Jessie",
+            "sourcePage": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/03/Woody-and-Jessies-Wild-Slides_Disney-Adventure-1-1719x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "adventure-candidato-6"
+          },
+          {
+            "label": "San Fransokyo Street",
+            "sourcePage": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/03/San-Fransokyo-Street-_Disney-Adventure-1-1764x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "adventure-candidato-7"
+          },
+          {
+            "label": "Town Square",
+            "sourcePage": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/03/Town-Square_Disney-Adventure-1-1620x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line / Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, crédito e ausência de pessoas reconhecíveis",
+            "assetKey": "adventure-candidato-8"
+          },
+          {
+            "label": "Área temática: Disney Imagination Garden",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/adventure/",
+            "sourceAssetUrl": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/adventure/landing/Disney-Imagination-Garden-Topiary_Disney-Adventure-1-nwm-16x9.jpg?2026-04-30T16%3A42%3A18+00%3A00=",
+            "assetMode": "url_referencia",
+            "assetType": "confirmar_foto_ou_render",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "adventure-candidato-9"
+          },
+          {
+            "label": "Cabine externa com varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/adventure/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "render_oficial",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "adventure-candidato-10"
+          },
+          {
+            "label": "Cabine: área da varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/adventure/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "render_oficial",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "adventure-candidato-11"
+          },
+          {
+            "label": "Suíte: Concierge Royal Suite",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/adventure/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "render_oficial",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "adventure-candidato-12"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Adventure?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/adventure/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/a-first-look-aboard-the-disney-adventure/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-sg/ships/adventure/accommodations/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-sg/ships/adventure/themed-areas/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://www.meyerwerft.de/de/inhalt/05_presse/05_02_publikationen/referenzliste_kreuzfahrtschiffe-6.pdf#page=3",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/new-disney-cruise-line-itineraries-summer-2027/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/disney-cruise-line-fall-2027-and-spring-2028-itineraries-announced/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-sg/special-offers/singapore-special-rates/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://static1.squarespace.com/static/63fffbd4227b3053a5d8000a/t/6a8ddfb04f59b344763e0fed/1787682736793/Flyer-Fall-2027-Spring-2028.pdf#page=15",
+          "kind": "folheto_disney_espelho"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    },
+    {
+      "lineSlug": "disney-cruise-line",
+      "lineName": "Disney Cruise Line",
+      "shipSlug": "disney-believe",
+      "shipName": "Disney Believe",
+      "shipStatus": "estreia_anunciada",
+      "releaseMode": "draft_only",
+      "hero": {
+        "eyebrow": "ESTREIA ANUNCIADA",
+        "titleLead": "Disney",
+        "titleTail": "Believe",
+        "tagline": "Encanto no palco e Frozen à mesa, no lançamento da Disney Cruise Line para dezembro de 2027.",
+        "image": null
+      },
+      "about": {
+        "title": "O navio",
+        "text": "O quarto navio da classe Wish tem estreia anunciada para dezembro de 2027. O Grand Hall remete ao encontro entre céu e mar de Moana, enquanto Encanto chega ao teatro e Frozen ganha um novo jantar em família. Uma opção para quem quer planejar as férias em torno de uma estreia.",
+        "bestFor": "Famílias interessadas em uma inauguração e nas experiências anunciadas de Encanto, Frozen e Moana.",
+        "facts": {
+          "class": "Wish",
+          "scheduledDebut": "2027-12-18",
+          "source": "https://thewaltdisneycompany.com/news/believe-cruise-ship-details/",
+          "note": "Navio anunciado; não tratar renders ou capacidades de navios irmãos como ficha técnica confirmada."
+        }
+      },
+      "experiences": {
+        "outdoor": {
+          "title": "AquaMouse e áreas de piscina",
+          "text": "A Disney anunciou a volta do AquaMouse, além das áreas de lazer ao ar livre. As experiências finais devem ser reconfirmadas antes de publicar."
+        },
+        "family": {
+          "title": "De Zootopia ao laboratório dos Imagineers",
+          "text": "A Disney anunciou uma experiência de mistério com Judy Hopps e Nick Wilde, além do Oceaneer Club com atividades de Marvel, Star Wars e Imagineering."
+        },
+        "dining": {
+          "main": [
+            {
+              "title": "Oaken’s Table: A Frozen Family Feast",
+              "text": "Jantar com sabores nórdicos, personagens e música ao vivo em uma nova história de Frozen."
+            },
+            {
+              "title": "1923",
+              "text": "Espaço dedicado às origens da animação da Disney."
+            },
+            {
+              "title": "Worlds of Marvel",
+              "text": "Uma experiência gastronômica com Rocket e Groot."
+            }
+          ],
+          "casual": [
+            {
+              "title": "Big Hero Sips e Café Kakamora",
+              "text": "Cafés temáticos de Big Hero 6 e Moana; confirme itens e valores."
+            }
+          ],
+          "paid": [
+            {
+              "title": "Palo Steakhouse e Enchanté",
+              "text": "Especialidades adultas anunciadas. Consulte reserva e valores à parte."
+            }
+          ],
+          "seatingNote": "A Disney confirma o circuito de restaurantes e a disponibilidade de experiências na saída escolhida."
+        },
+        "wellness": {
+          "title": "Quiet Cove e lounges temáticos",
+          "text": "Estão anunciadas áreas para adultos e lounges como Haunted Mansion Parlor; consulte condições e serviços adicionais antes da viagem."
+        },
+        "entertainment": [
+          {
+            "title": "Disney Encanto",
+            "text": "Adaptação de Encanto para o Walt Disney Theatre, anunciada como exclusiva do Believe."
+          },
+          {
+            "title": "Tangled: The Musical e Disney Seas the Adventure",
+            "text": "Produções anunciadas, incluindo uma versão de Tangled com cenários e efeitos renovados."
+          }
+        ]
+      },
+      "included": {
+        "usual": [
+          "Acomodação na categoria contratada",
+          "Refeições do circuito principal e opções casuais participantes",
+          "Programação de entretenimento e áreas de lazer selecionadas"
+        ],
+        "additional": [
+          "Restaurantes e bebidas especiais, tratamentos, excursões e serviços opcionais conforme tarifa e saída"
+        ],
+        "note": "A agência confirma tudo que está incluído na cotação. Não prometer atividade, acesso, personagem ou show em qualquer partida."
+      },
+      "cabins": {
+        "items": [
+          {
+            "title": "Interna",
+            "text": "Opções anunciadas para quem prefere investir nas experiências da viagem."
+          },
+          {
+            "title": "Externa",
+            "text": "Janelas conforme a categoria anunciada."
+          },
+          {
+            "title": "Varanda",
+            "text": "Espaço privativo ao ar livre; as imagens publicadas antes da estreia são ilustrativas."
+          },
+          {
+            "title": "Concierge e suítes",
+            "text": "Suítes anunciadas incluem variantes Royal e Believe Tower Suite. Não presumir configuração final."
+          }
+        ],
+        "note": "Configuração, ocupação, vista e acessibilidade variam com a cabine. Confirme os detalhes na cotação."
+      },
+      "routes": {
+        "coverage": "Panorama de temporadas e exemplos de partidas de 2027. Não equivale ao calendário completo nem informa vagas ou preços em tempo real.",
+        "seasons": [
+          {
+            "period": "dez 2027 em diante",
+            "region": "Bahamas e Caribe Ocidental",
+            "embarkation": "Fort Lauderdale",
+            "nights": "4 ou 5",
+            "description": "Temporada inaugural anunciada, com roteiros que incluem um ou os dois destinos da Disney nas Bahamas.",
+            "source": "https://disneycruise.disney.go.com/en-as/faq/disney-believe/will-disney-believe-visit-new-ports/"
+          }
+        ],
+        "examples": [
+          {
+            "label": "Viagem inaugural pelas Bahamas",
+            "date": "2027-12-18",
+            "nights": 5,
+            "embarkation": "Fort Lauderdale",
+            "disembarkation": "Fort Lauderdale",
+            "portsOfCall": [
+              "Nassau",
+              "Disney Castaway Cay",
+              "Disney Lookout Cay at Lighthouse Point"
+            ],
+            "dayByDay": null,
+            "scenicExperience": null,
+            "source": "https://disneycruise.disney.go.com/en-as/faq/disney-believe/will-disney-believe-visit-new-ports/",
+            "note": "Saída anunciada. Confirmar disponibilidade e sequência das escalas antes da cotação.",
+            "status": "exemplo_oficial_sem_ordem_confirmada",
+            "listedWithoutLiveAvailability": true,
+            "showRouteLine": false,
+            "sourceType": "fonte_disney"
+          }
+        ]
+      },
+      "gallery": {
+        "strategy": "video_na_posicao_0_quando_aprovado",
+        "video": {
+          "id": "I260jqM15EE",
+          "title": "Revelação oficial do Disney Believe",
+          "kind": "anuncio_oficial",
+          "channel": "Disney Parks",
+          "url": "https://www.youtube.com/watch?v=I260jqM15EE",
+          "position": 0,
+          "embedVerified": false,
+          "rightsStatus": "pendente_aprovacao",
+          "publishable": false
+        },
+        "videoAlternatives": [],
+        "assetStatus": "bloqueada_ate_liberacao",
+        "photoCandidates": [
+          {
+            "label": "Render oficial: Oaken’s Table",
+            "sourcePage": "https://disneyparksblog.com/dcl/what-is-on-disney-believe-ship/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/10/Disney-Believe-Oakens-Table-1912x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "render_oficial",
+            "creditLiteral": null,
+            "provenance": "Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "believe-candidato-1"
+          },
+          {
+            "label": "Render oficial: espetáculo Encanto",
+            "sourcePage": "https://disneyparksblog.com/dcl/what-is-on-disney-believe-ship/",
+            "sourceAssetUrl": "https://disneyparksblog.com/app/uploads/2026/10/Disney-Encanto-1911x1080.jpg",
+            "assetMode": "url_referencia",
+            "assetType": "render_oficial",
+            "creditLiteral": null,
+            "provenance": "Disney Parks Blog",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "believe-candidato-2"
+          },
+          {
+            "label": "Render oficial: Wishing Well",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/believe/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "render_oficial",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "believe-candidato-3"
+          },
+          {
+            "label": "Render oficial: cabine com varanda",
+            "sourcePage": "https://disneycruise.disney.go.com/en-eu/ships/believe/",
+            "sourceAssetUrl": null,
+            "assetMode": "localizar_na_pagina_oficial",
+            "assetType": "render_oficial",
+            "creditLiteral": null,
+            "provenance": "Disney Cruise Line",
+            "publishable": false,
+            "rightsStatus": "pendente_aprovacao",
+            "visualCheck": "confirmar navio, categoria, sem pessoas reconhecíveis e enquadramento",
+            "assetKey": "believe-candidato-4"
+          }
+        ],
+        "approvedAssets": []
+      },
+      "quote": {
+        "title": "Vamos planejar seu cruzeiro no Disney Believe?",
+        "text": "Conte para a {{agency_name}} quando você quer viajar e quem embarca com você. A equipe compara roteiros e cabines e prepara uma cotação de acordo com o seu perfil.",
+        "fields": [
+          "regiao_ou_rota",
+          "epoca_ou_data",
+          "adultos",
+          "criancas_e_idades",
+          "categoria_cabine",
+          "observacoes",
+          "nome",
+          "whatsapp_ou_email",
+          "consentimento"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://disneycruise.disney.go.com/en-eu/ships/believe/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://thewaltdisneycompany.com/news/believe-cruise-ship-details/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyparksblog.com/dcl/what-is-on-disney-believe-ship/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/Media/DCL/disney-believe-dcl-main/index.html",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneycruise.disney.go.com/en-as/faq/disney-believe/will-disney-believe-visit-new-ports/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://disneyexperiences.com/cruise-line/",
+          "kind": "fonte_editorial"
+        },
+        {
+          "url": "https://media.disneywebcontent.com/mydisneytools/disney-copyright-terms-and-conditions-of-use.html",
+          "kind": "direitos"
+        }
+      ]
+    }
+  ]
+}
