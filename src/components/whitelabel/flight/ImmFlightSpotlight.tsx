@@ -8,21 +8,22 @@ import {
 } from "@/lib/immFlightSpotlight";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { ImmFlightPhotoCredits, InlineFlightPhotoCredit } from "./ImmFlightPhotoCredits";
+import ImmFlightRequestDialog from "./ImmFlightRequestDialog";
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-const day = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", timeZone: "UTC" });
+const day = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 const fmt = (s: string) => day.format(new Date(s + "T12:00:00Z"));
 const action = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 const arrow = "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-md hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 const select = "min-h-11 w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 let localCatalog: FlightSpotlightRow[] | null = null;
 
-function FlightCard({ row, href }: { row: FlightSpotlightRow; href?: string }) {
+function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: boolean; onRequest: (row: FlightSpotlightRow, trigger: HTMLButtonElement) => void }) {
   const content = <>
     <div className="relative aspect-[16/9] overflow-hidden bg-slate-50">
       {row.image ? <img src={row.image} alt="" width={400} height={220} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" /> : <div aria-hidden className="grid h-full place-items-center bg-primary/10 text-primary"><Plane size={32} /></div>}
     </div>
-    <div className="p-4">
+    <div className={full ? "p-5" : "p-4"}>
       <h3 className="text-lg font-semibold leading-snug text-slate-950">{row.destination}</h3>
       <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-600"><Plane size={14} aria-hidden /> Saída de {row.origin || "Guarulhos"} ({row.airport})</p>
       {row.airline && <p className="mt-1 text-xs text-slate-600">Companhia: {row.airline}</p>}
@@ -31,13 +32,20 @@ function FlightCard({ row, href }: { row: FlightSpotlightRow; href?: string }) {
         <div><span className="block">Volta</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.back} className="font-semibold">{fmt(row.back)}</time>}</div>
       </div>
       <p className="text-base font-semibold text-slate-950">{row.priceBrl == null ? "Aéreo sob consulta" : money.format(row.priceBrl)}</p>
-      {row.priceBrl != null && <p className="text-xs text-slate-600">{row.estimated ? "Estimativa do aéreo" : "Aéreo"} por pessoa, com taxas</p>}
-      <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><CreditCard size={14} aria-hidden /> Consulte em até 10×</p>
+      <p className="text-xs text-slate-600">{row.priceBrl == null ? "Consulte valores e disponibilidade" : row.estimated ? "Estimativa do aéreo por pessoa, com taxas" : "Aéreo por pessoa, com taxas"}</p>
+      <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><CreditCard size={14} aria-hidden /> Consulte pagamento em até 10×</p>
+      {full && <p className="mt-2 text-xs leading-relaxed text-slate-600"><strong>Tarifa exclusiva em pacote.</strong> Hospedagem e traslados cotados à parte.</p>}
+      <span aria-hidden="true" className="mt-4 flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-2 py-2 text-center text-xs font-semibold text-primary-foreground">Solicitar cotação de voo + hotel <ArrowRight size={14} aria-hidden /></span>
     </div>
   </>;
   return (
-    <article className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      {href ? <Link draggable={false} className="block hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" to={href}>{content}</Link> : content}
+    <article className="relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="relative">
+        {content}
+        <button type="button" aria-haspopup="dialog" aria-label={`Solicitar cotação para ${row.destination}${row.sample ? "" : `, ida ${fmt(row.out)}`}`} draggable={false}
+          className="absolute inset-0 z-10 w-full cursor-pointer rounded-t-xl bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+          onClick={event => onRequest(row, event.currentTarget)} />
+      </div>
       <InlineFlightPhotoCredit image={row.image} />
     </article>
   );
@@ -45,6 +53,13 @@ function FlightCard({ row, href }: { row: FlightSpotlightRow; href?: string }) {
 
 export default function ImmFlightSpotlight({ full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { full?: boolean; container?: string }) {
   const [query] = useSearchParams();
+  const [request, setRequest] = useState<FlightSpotlightRow | null>(null);
+  const requestTrigger = useRef<HTMLButtonElement | null>(null);
+  function openRequest(row: FlightSpotlightRow, trigger: HTMLButtonElement) {
+    requestTrigger.current = trigger;
+    setRequest(row);
+  }
+  const FlightTitle = full ? "h1" : "h2";
   const canLoadReferenceCatalog = query.get("catalogo") === "local"
     && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
       window.location.pathname.replace(/\/$/, ""),
@@ -170,7 +185,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
-          <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Encontre sua próxima viagem</h3>
+          <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Encontre seu próximo destino</h3>
         </div>
       </div>
       <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]")}>
@@ -198,9 +213,8 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
   return (
     <section id="passagens-aereas" aria-labelledby="imm-flights-title" className="scroll-mt-28 bg-white text-slate-950">
       <div className={container + " py-12 md:py-16"}>
-        {full && <Link to={paths.home === IMM_FLIGHT_HOME_PREVIEW_PATH ? paths.home + "#passagens-aereas" : agencySiteHref("/#passagens-aereas")} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft size={16} aria-hidden /> Voltar para a página inicial</Link>}
-        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>
-        <h2 id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</h2>
+        {!full && <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>}
+        <FlightTitle id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</FlightTitle>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:flex-nowrap">
           <p className="min-w-0 text-sm text-slate-600 md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela IMM Turismo.</p>
           <div role="group" aria-label="Tipo de voo" className="ml-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm">
@@ -212,6 +226,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
           </div>
         </div>
         {full && searchBox}
+        {full && <p className="mt-5 text-sm font-medium text-slate-600" aria-live="polite">{filtered.length === 1 ? "1 saída nesta seleção" : `${filtered.length} saídas nesta seleção`}</p>}
         {canLoadReferenceCatalog && <details open className="mt-4 text-xs text-slate-600">
           <summary className="w-fit cursor-pointer underline">Carregar catálogo nesta prévia</summary>
           <label className="mt-2 block">Arquivo JSON de referência <input className="mt-1 block max-w-full" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{void importFile(e.target.files?.[0]);e.target.value="";}} /></label>
@@ -226,7 +241,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
             onClickCapture={e=>{if(swallowClick.current){e.preventDefault();e.stopPropagation();}}}
             className={full ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" : "flex cursor-grab select-none snap-x snap-mandatory gap-4 overflow-x-auto pb-1 [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"}>
             {rows.map(row => <li className={full ? "min-w-0" : "w-[80%] shrink-0 snap-start sm:w-[calc((100%_-_2rem)/3)] lg:w-[calc((100%_-_3rem)/4)]"} key={row.id}>
-              <FlightCard row={row} href={full ? undefined : resultsHref(row.destination, row.sample ? "" : row.out.slice(0,7),row.airport)} />
+              <FlightCard row={row} full={full} onRequest={openRequest} />
             </li>)}
           </ul>
           {!full && !edges.start && <button className={arrow+" left-1"} type="button" aria-label="Saídas anteriores" aria-controls="imm-flight-rail" onClick={()=>shift(-1)}><ArrowLeft size={18} aria-hidden /></button>}
@@ -239,6 +254,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
         </div>}
         {!full && searchBox}
       </div>
+      {request && <ImmFlightRequestDialog key={request.id} row={request} onClose={() => setRequest(null)} returnFocus={() => requestTrigger.current?.focus()} />}
     </section>
   );
 }

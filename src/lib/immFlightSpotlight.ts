@@ -29,7 +29,7 @@ export function immFlightPaths(pathname: string) {
 
 export type FlightMarket = "nacional" | "internacional";
 export type FlightSpotlightRow = {
-  id: string; market: FlightMarket; destination: string; airport: string; origin?: string; airline?: string; out: string;
+  id: string; market: FlightMarket; destination: string; destinationAirport?: string; airport: string; origin?: string; airline?: string; out: string;
   back: string; image: string; priceBrl?: number; estimated?: boolean; sample?: boolean;
 };
 
@@ -107,7 +107,7 @@ export function parseImmLocalCatalog(input: unknown, fxRate?: number): FlightSpo
       ? Number((BigInt(Math.round(total * 100)) * BigInt(Math.round(fxRate * 1e6)) * 10350n + 5_000_000_000n) / 10_000_000_000n) / 100
       : undefined;
     rows.push({id:String(id),market:market === "BRL" ? "nacional" : "internacional",
-      airport:o, origin:airports[o], destination:cities[d], out, back,
+      airport:o, origin:airports[o], destination:cities[d], destinationAirport:d, out, back,
       airline: typeof air === "string" && /^[\p{L}\p{N} .+&'()-]{1,40}$/u.test(air) ? air : undefined,
       image: key === "JJD" ? "" : "/pilotos/voo-hotel/photos/" + (key === "POA" ? "poa-orla-32635584" : key.toLowerCase()) + ".webp",
       priceBrl: currency === "BRL" ? total : converted, estimated: converted != null});
