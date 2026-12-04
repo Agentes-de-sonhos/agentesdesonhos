@@ -173,6 +173,25 @@ export function agencyBrandInput(info: AgencyDomainInfo | null | undefined) {
   };
 }
 
+export const CURTI_SITE_PRIMARY = "#2D5B96";
+
+export function isCurtiSiteHostname(hostname?: string | null): boolean {
+  const host = normalizeHostname(hostname ?? "");
+  return host === "curtiviagens.com.br" || host === "www.curtiviagens.com.br";
+}
+
+/** Public-site override only: management and wallets retain their own settings. */
+export function agencyPublicSiteBrandInput(info: AgencyDomainInfo) {
+  const input = agencyBrandInput(info);
+  return isCurtiSiteHostname(info.hostname) ? {
+    ...input,
+    primary: CURTI_SITE_PRIMARY,
+    secondary: CURTI_SITE_PRIMARY,
+    secondaryAuto: false,
+    onSecondary: "#FFFFFF",
+  } : input;
+}
+
 /** Display name with elegant fallback. */
 export function agencyDisplayName(info: AgencyDomainInfo | null): string {
   return info?.agency_name?.trim() || info?.owner_name?.trim() || "Sua agência de viagens";

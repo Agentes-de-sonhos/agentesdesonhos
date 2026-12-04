@@ -14,8 +14,8 @@
 }
 /* Somente Itália em Trem, que o registro de circuitos restringe à Curti. */
 .circuit-curti-italia-trem {
-  --curti-circuit-blue: #2502ff;
-  --curti-circuit-soft-blue: #5a62d4;
+  --curti-circuit-blue: var(--curti-detail-blue, #2502ff);
+  --curti-circuit-soft-blue: var(--curti-detail-blue, #5a62d4);
 }
 .circuit-curti-italia-trem :is(.circuit-eyebrow, .circuit-highlight svg, .circuit-inclusion-icon) {
   color: var(--curti-circuit-blue);
@@ -71,7 +71,7 @@
   background: var(--curti-circuit-blue);
   color: #fff;
 }
-.circuit-curti-italia-trem .circuit-price-quote:hover { background: #2002d9; }
+.circuit-curti-italia-trem .circuit-price-quote:hover { background: var(--brand-primary-hover, #2002d9); }
 .circuit-curti-italia-trem .circuit-price-quote:focus-visible {
   outline: 2px solid var(--curti-circuit-blue);
   outline-offset: 2px;

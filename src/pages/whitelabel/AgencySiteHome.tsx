@@ -177,7 +177,7 @@ import heroJuMagicKingdom from "@/assets/whitelabel/destinos-com-a-ju/hero-ju-ma
 import bannerAmanda100Limites from "@/assets/whitelabel/100-limites/banner-amanda-lisboa-bonde.png.asset.json";
 import destinosStorefrontSide from "@/assets/whitelabel/destinos-com-a-ju/storefront-side.webp.asset.json";
 import { useAgencyBrandTheme } from "@/lib/useAgencyBrandTheme";
-import { agencyBrandInput, isImmHostname } from "@/lib/agencyDomains";
+import { agencyBrandInput, isCurtiSiteHostname, isImmHostname } from "@/lib/agencyDomains";
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 import { presentationBlogPosts } from "@/lib/presentationBlogPosts";
 import { usePublicBlogList, usePublicBlogStatus } from "@/hooks/usePublicBlog";
@@ -580,7 +580,8 @@ export default function AgencySiteHome({
   // Tema global do tenant: variáveis aplicadas na raiz do documento para que
   // modais, selects, calendários e demais portals também usem a marca.
   // Paleta COMPLETA (primária/secundária/terciária) via fonte única.
-  useAgencyBrandTheme(agencyBrandInput(info));
+  // AgencySiteLayout owns the Curti palette on home and internal routes.
+  useAgencyBrandTheme(isCurtiSiteHostname(info.hostname) ? null : agencyBrandInput(info));
   const wa = agencyWhatsappNumber(info);
   const rawLocation = [info.city, info.state].filter(Boolean).join(" · ");
   const hostname = info.hostname;

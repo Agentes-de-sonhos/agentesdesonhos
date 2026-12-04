@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
-import { agencyBrandInput, type AgencyDomainInfo } from "@/lib/agencyDomains";
+import { agencyPublicSiteBrandInput, type AgencyDomainInfo } from "@/lib/agencyDomains";
 import { brandThemeVars, resolveBrandPalette } from "@/lib/brandTheme";
 import { isImmServiceLanding } from "@/lib/agencyServiceLandings";
 import "./serviceLandingTheme.css";
 
 export function ServiceLandingTheme({ info, children }: { info: AgencyDomainInfo; children: ReactNode }) {
-  const input = agencyBrandInput(info);
+  const input = agencyPublicSiteBrandInput(info);
   const colors = resolveBrandPalette(input);
 
   // Scoped to the content: never mutate the site's header/footer or other pages.

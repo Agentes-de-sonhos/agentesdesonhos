@@ -40,7 +40,8 @@ import {
   type AgencyDomainInfo,
   agencyDisplayName,
   agencyWhatsappNumber,
-  agencyBrandInput,
+  agencyPublicSiteBrandInput,
+  isCurtiSiteHostname,
   isImmHostname,
 } from "@/lib/agencyDomains";
 import {
@@ -814,8 +815,8 @@ export function AgencySiteLayout({
   navOverride?: AgencySiteNavItem[];
 }) {
   useHashScroll();
-  // A paleta específica da IMM também acompanha as páginas internas do site.
-  useAgencyBrandTheme(isImmHostname(info.hostname) ? agencyBrandInput(info) : null);
+  // As paletas específicas da IMM e da Curti acompanham as páginas internas.
+  useAgencyBrandTheme(isImmHostname(info.hostname) || isCurtiSiteHostname(info.hostname) ? agencyPublicSiteBrandInput(info) : null);
   // Propaga o tema do tenant para o `body`, para que Dialog/Popover/Select/
   // Calendar renderizados em portal herdem os tokens da agência.
   useAgencySiteThemeOnBody(info.hostname);
