@@ -24,7 +24,9 @@ describe("saídas públicas de ofertas", () => {
       travel_start: "2027-01-16", description, nights: 7,
     };
     render(<MemoryRouter><OfferCard offer={offer} href="/ofertas/ferias-pipa" fixedDeparture /></MemoryRouter>);
-    expect(screen.getByText("Saídas: 16, 22 e 24 de janeiro de 2027 · 7 noites")).toBeInTheDocument();
+    expect(screen.getByText("Saídas: 16, 22 e 24 de janeiro de 2027")).toBeInTheDocument();
+    expect(screen.getAllByText("7 noites")).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Férias em Pipa, 7 noites" })).toBeInTheDocument();
     expect(screen.getByText("Solicite uma cotação")).toBeInTheDocument();
     expect(screen.queryByText("A partir de")).not.toBeInTheDocument();
   });
