@@ -200,7 +200,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
-          <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Encontre seu próximo destino</h3>
+          <h3 className="text-lg font-semibold tracking-tight sm:text-xl">Encontre voos com bons preços</h3>
         </div>
       </div>
       <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]")}>
