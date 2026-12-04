@@ -13,6 +13,10 @@ import ImmFlightRequestDialog from "./ImmFlightRequestDialog";
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const day = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 const fmt = (s: string) => day.format(new Date(s + "T12:00:00Z"));
+const cardDate = (iso: string, showFullYear = false) => {
+  const [year, month, day] = iso.split("-");
+  return [day, month, showFullYear ? year : year.slice(-2)].join("/");
+};
 const action = "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
 const arrow = "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white text-slate-950 shadow-md hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 const select = "min-h-11 w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
@@ -20,33 +24,37 @@ let localCatalog: FlightSpotlightRow[] | null = null;
 
 function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: boolean; onRequest: (row: FlightSpotlightRow, trigger: HTMLButtonElement) => void }) {
   const content = <>
-    <div className="relative aspect-[16/9] overflow-hidden bg-slate-50">
+    <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-slate-50">
       {row.image ? <img src={row.image} alt="" width={400} height={220} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" /> : <div aria-hidden className="grid h-full place-items-center bg-primary/10 text-primary"><Plane size={32} /></div>}
     </div>
-    <div className={full ? "p-5" : "p-4"}>
+    <div className={"flex flex-1 flex-col " + (full ? "p-5" : "p-4")}>
       <h3 className="text-lg font-semibold leading-snug text-slate-950">{row.destination}</h3>
       <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-600"><Plane size={14} aria-hidden /> Saída de {row.origin || "Guarulhos"} ({row.airport})</p>
       {row.airline && <p className="mt-1 text-xs text-slate-600">Companhia: {row.airline}</p>}
       <div className="my-3 grid grid-cols-2 gap-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-700">
-        <div><span className="block">Ida</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.out} className="font-semibold">{fmt(row.out)}</time>}</div>
-        <div><span className="block">Volta</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.back} className="font-semibold">{fmt(row.back)}</time>}</div>
+        <div><span className="block">Ida</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.out} className="whitespace-nowrap font-semibold tabular-nums">{cardDate(row.out)}</time>}</div>
+        <div><span className="block">Volta</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.back} className="whitespace-nowrap font-semibold tabular-nums">{cardDate(row.back, row.out.slice(0, 4) !== row.back.slice(0, 4))}</time>}</div>
       </div>
       <p className="text-base font-semibold text-slate-950">{row.priceBrl == null ? "Aéreo sob consulta" : money.format(row.priceBrl)}</p>
       <p className="text-xs text-slate-600">{row.priceBrl == null ? "Consulte valores e disponibilidade" : row.estimated ? "Estimativa do aéreo por pessoa, com taxas" : "Aéreo por pessoa, com taxas"}</p>
       <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><CreditCard size={14} aria-hidden /> Consulte pagamento em até 10×</p>
       {full && <p className="mt-2 text-xs leading-relaxed text-slate-600"><strong>Tarifa exclusiva em pacote.</strong> Hospedagem e traslados cotados à parte.</p>}
-      <span aria-hidden="true" className="mt-4 flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-2 py-2 text-center text-xs font-semibold text-primary-foreground">Solicitar cotação de voo + hotel <ArrowRight size={14} aria-hidden /></span>
+      <div className="relative z-20 mt-2 empty:hidden [&>p]:border-0 [&>p]:p-0">
+        <InlineFlightPhotoCredit image={row.image} />
+      </div>
+      <div className="mt-auto pt-4">
+        <span aria-hidden="true" className="flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-2 py-2 text-center text-xs font-semibold text-primary-foreground">Solicitar cotação de voo + hotel <ArrowRight size={14} aria-hidden /></span>
+      </div>
     </div>
   </>;
   return (
-    <article className="relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="relative">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="relative flex flex-1 flex-col">
         {content}
         <button type="button" aria-haspopup="dialog" aria-label={`Solicitar cotação para ${row.destination}${row.sample ? "" : `, ida ${fmt(row.out)}`}`} draggable={false}
-          className="absolute inset-0 z-10 w-full cursor-pointer rounded-t-xl bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+          className="absolute inset-0 z-10 w-full cursor-pointer rounded-2xl bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
           onClick={event => onRequest(row, event.currentTarget)} />
       </div>
-      <InlineFlightPhotoCredit image={row.image} />
     </article>
   );
 }
