@@ -102,7 +102,11 @@ export default function ImmFlightRequestDialog({ row, onClose, returnFocus }: {
             <div className="space-y-1 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
               {row.airline && <p className="font-medium">{row.airline}</p>}
               {row.sample ? <p>Datas sob consulta</p> : <p>Ida <strong>{fmtDate(row.out)}</strong> · Volta <strong>{fmtDate(row.back)}</strong></p>}
-              <p>{row.priceBrl == null ? <strong>Aéreo sob consulta</strong> : <><strong>{money.format(row.priceBrl)} por pessoa</strong> · {row.estimated ? "Estimativa em reais do aéreo com taxas" : "Aéreo com taxas"}</>}</p>
+              <div className="border-t border-slate-200 pt-2">
+                <p className="text-xs font-medium text-slate-600">{row.estimated ? "Estimativa em reais do aéreo com taxas" : "Valor do aéreo com taxas"}</p>
+                <p className="mt-0.5">{row.priceBrl == null ? <strong>Aéreo sob consulta</strong> : <><strong className="text-lg text-slate-950">{money.format(row.priceBrl)}</strong> por pessoa</>}</p>
+                <p className="mt-0.5 text-xs font-medium text-slate-700">(Somente aéreo. Hospedagem e traslados não incluídos.)</p>
+              </div>
               <p className="text-xs">Horários, tarifa final e disponibilidade são confirmados na cotação.</p>
             </div>
             <p className="text-sm leading-relaxed text-slate-700"><strong>Hospedagem e traslados obrigatórios.</strong> A passagem não é vendida separadamente. A IMM Turismo cota esses serviços à parte para montar o pacote completo.</p>
