@@ -23,7 +23,7 @@ export function cadasturCertificateFor(hostname?: string | null): CadasturCertif
   if (generator) return generator.draft.navigation.cadastur && (generator.draft.institutional.cadastur || generator.draft.institutional.certificate) ? { url: generator.draft.institutional.certificate || "", agency: generator.profile.about?.title || "Agência" } : null;
   const h = hostname ?? "";
   if (h === "bagagemnamao.com.br" || h === "www.bagagemnamao.com.br") return {
-    url: "/bagagem-na-mao/certificado-cadastur.pdf",
+    url: "/bagagem-na-mao/certificado-cadastur.webp",
     agency: "Bagagem na Mão Viagens",
     validityLabel: "07/04/2026 a 07/04/2028",
   };
@@ -137,11 +137,6 @@ export function CadasturSeal({ className, lazy, hostname }: { className: string;
                   alt={`Certificado Cadastur da ${certificate.agency}`}
                   className="max-h-[80vh] w-full rounded-lg object-contain shadow-2xl"
                 />
-              )}
-              {certificate.url === "/bagagem-na-mao/certificado-cadastur.pdf" && (
-                <a href={certificate.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex rounded bg-white px-3 py-2 text-sm font-medium text-black underline">
-                  Abrir PDF em outra aba
-                </a>
               )}
             </div>
           </div>,

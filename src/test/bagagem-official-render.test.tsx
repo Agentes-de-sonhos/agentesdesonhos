@@ -91,7 +91,8 @@ describe("home oficial da Bagagem na Mão", () => {
     for (const button of [header.getAllByRole("button", { name: "Ver certificado Cadastur" })[0], certificateFooter.getByRole("button", { name: "Ver certificado Cadastur" })]) {
       fireEvent.click(button);
       const dialog = within(screen.getByRole("dialog", { name: "Certificado Cadastur" }));
-      expect(dialog.getByTitle("Certificado Cadastur da Bagagem na Mão Viagens")).toHaveAttribute("src", "/bagagem-na-mao/certificado-cadastur.pdf#view=FitH&toolbar=0");
+      expect(dialog.getByRole("img", { name: "Certificado Cadastur da Bagagem na Mão Viagens" })).toHaveAttribute("src", "/bagagem-na-mao/certificado-cadastur.webp");
+      expect(dialog.queryByTitle("Certificado Cadastur da Bagagem na Mão Viagens")).toBeNull();
       fireEvent.click(dialog.getByRole("button", { name: "Fechar" }));
       expect(screen.queryByRole("dialog", { name: "Certificado Cadastur" })).toBeNull();
     }

@@ -40,6 +40,17 @@ describe("Galeria editorial da página de ingressos", () => {
     expect(gallery.querySelector('[data-gallery-scrim="localized-desktop"]')).toBeInTheDocument();
   });
 
+  it.each(["bagagemnamao.com.br", "www.bagagemnamao.com.br"])("habilita a galeria clara na Bagagem em %s", (hostname) => {
+    render(<OrlandoEditorialGallery hostname={hostname} />);
+    const gallery = screen.getByRole("region", { name: "Parques e experiências em Orlando" });
+    expect(within(gallery).getAllByRole("img", { hidden: true })).toHaveLength(9);
+    expect(gallery.querySelector('[data-gallery-scrim="localized-desktop"]')).toBeInTheDocument();
+    expect(gallery.querySelector(".bg-gradient-to-r")).not.toBeInTheDocument();
+    const second = within(gallery).getByRole("button", { name: "Próxima experiência" });
+    fireEvent.click(second);
+    expect(within(gallery).getByRole("heading", { name: "Universal Orlando Resort" })).toBeInTheDocument();
+  });
+
   it("exibe a galeria e os três destinos do fluxo de ingressos da Shopping Viagens", () => {
     render(<><OrlandoEditorialGallery hostname="www.shoppingviagens.com.br" /><OrlandoTicketsSection hostname="www.shoppingviagens.com.br" /></>);
     const gallery = screen.getByRole("region", { name: "Parques e experiências em Orlando" });
