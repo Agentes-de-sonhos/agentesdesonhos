@@ -104,7 +104,7 @@ export function Hero({ slots = XCARET_MEDIA_SLOTS, showMascot = false }: { slots
   const total = XCARET_HERO_SLIDES.length;
   const slide = XCARET_HERO_SLIDES[current] ?? XCARET_HERO_SLIDES[0];
   return (
-    <section id="inicio" className={`relative isolate flex flex-col bg-foreground text-background ${showMascot ? "lg:min-h-[560px]" : "min-h-[640px] lg:h-[500px] lg:min-h-0"}`}>
+    <section id="inicio" className={`relative isolate flex flex-col bg-foreground text-background ${showMascot ? "overflow-clip lg:min-h-[560px] lg:overflow-visible" : "min-h-[640px] lg:h-[500px] lg:min-h-0"}`}>
       <Carousel setApi={setApi} opts={{ loop: true }} aria-label="Destaques dos parques Xcaret" className="absolute inset-0 -z-10 [&>div]:h-full">
         <CarouselContent className="ml-0 h-full">
           {XCARET_HERO_SLIDES.map((item, index) => (
@@ -141,9 +141,9 @@ export function Hero({ slots = XCARET_MEDIA_SLOTS, showMascot = false }: { slots
         </div>
       )}
       {showMascot ? <>
-        <div data-testid="xcaret-mascot-mobile-row" className={`${contentWidth} mt-1 flex items-end justify-between gap-3 lg:hidden`}>
-          <div className="mb-5"><HeroVideoButton compact /></div>
-          {mascot("pointer-events-none h-auto w-[clamp(8.5rem,42vw,13.75rem)] shrink-0 select-none object-contain")}
+        <div data-testid="xcaret-mascot-mobile-row" className={`${contentWidth} mt-5 flex justify-center lg:hidden`}>
+          <HeroVideoButton compact />
+          {mascot("pointer-events-none absolute bottom-0 right-0 z-[1] h-auto w-[clamp(11.475rem,56.7vw,18.5625rem)] translate-y-[3.8%] select-none object-contain")}
         </div>
         <div data-testid="xcaret-mascot-desktop" className={`${contentWidth} pointer-events-none absolute inset-x-0 bottom-[112px] hidden lg:flex lg:justify-end`}>
           {mascot("h-auto w-[clamp(16rem,27vw,22.5rem)] select-none object-contain")}
@@ -153,20 +153,20 @@ export function Hero({ slots = XCARET_MEDIA_SLOTS, showMascot = false }: { slots
           <div className="pointer-events-auto"><HeroVideoButton /></div>
         </div>
       )}
-      <div className={showMascot ? "relative z-10 pb-7 pt-2 lg:pb-36 lg:pt-5" : "absolute inset-x-0 bottom-28 z-10 md:bottom-32 lg:bottom-[128px]"}>
-        <div className={`${contentWidth} flex flex-col gap-3 ${showMascot ? "lg:items-start" : "lg:items-end"}`}>
+      <div className={showMascot ? "relative z-10 flex min-h-[clamp(11.75rem,57vw,18.75rem)] items-end pb-7 pt-4 lg:block lg:min-h-0 lg:pb-36 lg:pt-5" : "absolute inset-x-0 bottom-28 z-10 md:bottom-32 lg:bottom-[128px]"}>
+        <div className={`${contentWidth} flex flex-col gap-3 ${showMascot ? "pr-[48%] sm:pr-[44%] lg:items-start lg:pr-8" : "lg:items-end"}`}>
           <p className={`text-sm font-medium text-background ${showMascot ? "max-w-lg" : "max-w-xl lg:text-right"}`} aria-live="polite"><strong>{slide.name}</strong> · {slide.caption} <span className="ml-2 text-xs text-background/75">{String(current + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span></p>
 
-          <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" size="icon" aria-label="Foto anterior" onClick={() => api?.scrollPrev()} className="h-11 w-11 shrink-0 rounded-full border-background/60 bg-foreground/25 text-background hover:bg-foreground/50 hover:text-background"><ArrowLeft className="h-4 w-4" aria-hidden /></Button>
-            <div className="flex" role="group" aria-label={`Slide ${current + 1} de ${total}`}>
+          <div className={`flex items-center ${showMascot ? "gap-1 lg:gap-2" : "gap-2"}`}>
+            <Button type="button" variant="outline" size="icon" aria-label="Foto anterior" onClick={() => api?.scrollPrev()} className={`h-11 shrink-0 rounded-full border-background/60 bg-foreground/25 text-background hover:bg-foreground/50 hover:text-background ${showMascot ? "w-8 lg:w-11" : "w-11"}`}><ArrowLeft className="h-4 w-4" aria-hidden /></Button>
+            <div className={showMascot ? "grid min-w-0 flex-1 grid-cols-6 lg:flex lg:flex-none" : "flex"} role="group" aria-label={`Slide ${current + 1} de ${total}`}>
               {XCARET_HERO_SLIDES.map((item, index) => (
-                <button key={item.name} type="button" aria-label={`Ir para ${item.name}`} aria-current={index === current ? "true" : undefined} onClick={() => api?.scrollTo(index)} className="flex h-11 w-7 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-background sm:w-9">
-                  <span className={`block h-2 rounded-full bg-background transition-[width,opacity] ${index === current ? "w-5 opacity-100" : "w-2 opacity-50"}`} aria-hidden />
+                <button key={item.name} type="button" aria-label={`Ir para ${item.name}`} aria-current={index === current ? "true" : undefined} onClick={() => api?.scrollTo(index)} className={`flex h-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-background ${showMascot ? "w-full min-w-0 lg:w-9" : "w-7 sm:w-9"}`}>
+                  <span className={`block h-2 rounded-full bg-background transition-[width,opacity] ${index === current ? (showMascot ? "w-3 opacity-100 lg:w-5" : "w-5 opacity-100") : (showMascot ? "w-1.5 opacity-50 lg:w-2" : "w-2 opacity-50")}`} aria-hidden />
                 </button>
               ))}
             </div>
-            <Button type="button" variant="outline" size="icon" aria-label="Próxima foto" onClick={() => api?.scrollNext()} className="h-11 w-11 shrink-0 rounded-full border-background/60 bg-foreground/25 text-background hover:bg-foreground/50 hover:text-background"><ArrowRight className="h-4 w-4" aria-hidden /></Button>
+            <Button type="button" variant="outline" size="icon" aria-label="Próxima foto" onClick={() => api?.scrollNext()} className={`h-11 shrink-0 rounded-full border-background/60 bg-foreground/25 text-background hover:bg-foreground/50 hover:text-background ${showMascot ? "w-8 lg:w-11" : "w-11"}`}><ArrowRight className="h-4 w-4" aria-hidden /></Button>
           </div>
         </div>
       </div>
