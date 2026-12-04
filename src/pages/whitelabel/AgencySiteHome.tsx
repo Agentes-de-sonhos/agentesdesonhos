@@ -58,7 +58,7 @@ import {
 import { AgencyQuickQuote } from "@/components/whitelabel/AgencyQuickQuote";
 import { AgencyFeaturedExperienceSection } from "@/components/whitelabel/AgencyFeaturedExperienceSection";
 import { AgencyOffersHomeSection } from "@/components/whitelabel/AgencyOffersHomeSection";
-import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
+import { hasReplicatedOffersHome, destinosJuOfferHomeOrder } from "@/lib/offerReplicaPresentation";
 import { CruiseSeasonHomeTeaser } from "@/components/cruise-season/CruiseSeasonHomeTeaser";
 import { CruiseSeasonAuthorityBlock, CruiseSeasonHelp } from "@/components/cruise-season/CruiseSeasonAuthorityBlock";
 import { NovemberHomeTeaser } from "@/components/campaign/NovemberHomeTeaser";
@@ -596,6 +596,7 @@ export default function AgencySiteHome({
   const innovatiOfficial = profile.key === "innovatiOfficial";
   const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
+  const destinosJuFlightHome = isDestinosJuFlightHost(hostname);
   const showReplicaOffers = !profile.demo && !profile.presentation && hasReplicatedOffersHome(hostname);
   const replicaOffers = usePublicOffers(hostname, showReplicaOffers);
   const hasReplicaOffers = showReplicaOffers && (replicaOffers.data ?? []).some(
@@ -672,6 +673,16 @@ export default function AgencySiteHome({
     if (hasReplicaOffers) {
       overrides.offers = { enabled: true, order: 0.9 };
     }
+    if (destinosJuFlightHome) {
+      // Put the published RCA teasers below the agency introduction and move Xcaret after cruises.
+      for (const [key, order] of Object.entries(destinosJuOfferHomeOrder(hasReplicaOffers))) {
+        const sectionKey = key as AgencySectionKey;
+        const previous = overrides[sectionKey];
+        if (previous !== false) {
+          overrides[sectionKey] = { ...(typeof previous === "object" ? previous : {}), order };
+        }
+      }
+    }
     const resolved = resolveSections(overrides);
     if (generatorPreview) {
       for (const key of ["visa", "social"]) {
@@ -692,7 +703,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -2029,7 +2040,7 @@ export default function AgencySiteHome({
               isImmFlightHomePreview(window.location.hostname, hostname, noindex, window.location.search,
                 window.parent !== window && /^https:\/\/lovable\.dev(?:\/|$)/.test(document.referrer)) &&
               <ImmFlightSpotlight container={container} />}
-            {isDestinosJuFlightHost(hostname) && <ImmFlightSpotlight agency="ju" container={container} />}
+            {destinosJuFlightHome && <ImmFlightSpotlight agency="ju" container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
             {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
