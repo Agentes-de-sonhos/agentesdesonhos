@@ -10,12 +10,12 @@ const credits = {
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
-  "clv": {
-    "title": "Vista aérea da zona turística de Caldas Novas",
-    "author": "Eric Gandolph",
-    "source": "https://commons.wikimedia.org/wiki/File:Caldas_Novas_-_A%C3%A9rea.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "clv-lago-corumba": {
+    "title": "Pôr do sol no Lago Corumbá, em Caldas Novas",
+    "author": "Lucas Alves Mateus",
+    "source": "https://commons.wikimedia.org/wiki/File:Lago_Corumba_e_Parque_Estadual_da_Serra_de_Caldas_Novas.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "poa-orla-32635584": {
     "title": "Vista panorâmica da orla de Porto Alegre",
