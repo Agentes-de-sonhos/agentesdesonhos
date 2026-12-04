@@ -79,6 +79,19 @@ describe("home oficial da Bagagem na Mão", () => {
     fireEvent.keyDown(orlandoFlyout, { key: "Escape" });
     expect(orlandoFlyout).toHaveAttribute("aria-expanded", "false");
     const header = within(container.querySelector<HTMLElement>("header")!);
+    const certificateFooter = within(container.querySelector<HTMLElement>("footer")!);
+    const footerSeal = certificateFooter.getByRole("img", { name: /Selo Profissional Amigo do Autista/ });
+    expect(footerSeal).toHaveAttribute("src", "/bagagem-na-mao/selo-amigo-do-autista.png");
+    expect(footerSeal.previousElementSibling).toContainElement(certificateFooter.getByRole("button", { name: "Ver certificado Cadastur" }));
+    expect(header.queryByRole("img", { name: /Amigo do Autista/ })).toBeNull();
+    expect(header.getAllByRole("button", { name: "Ver certificado Cadastur" })).toHaveLength(2);
+    for (const button of [header.getAllByRole("button", { name: "Ver certificado Cadastur" })[0], certificateFooter.getByRole("button", { name: "Ver certificado Cadastur" })]) {
+      fireEvent.click(button);
+      const dialog = within(screen.getByRole("dialog", { name: "Certificado Cadastur" }));
+      expect(dialog.getByTitle("Certificado Cadastur da Bagagem na Mão Viagens")).toHaveAttribute("src", "/bagagem-na-mao/certificado-cadastur.pdf#view=FitH&toolbar=0");
+      fireEvent.click(dialog.getByRole("button", { name: "Fechar" }));
+      expect(screen.queryByRole("dialog", { name: "Certificado Cadastur" })).toBeNull();
+    }
     expect(header.getByRole("link", { name: "Locação de carro" })).toHaveAttribute("href", "/locacao-de-carro");
     expect(header.getByRole("link", { name: "Seguro viagem" })).toHaveAttribute("href", "/seguro-viagem");
     const mobileToggle = header.getByRole("button", { name: "Abrir menu" });

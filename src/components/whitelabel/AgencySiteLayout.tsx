@@ -182,7 +182,7 @@ export function AgencyBrandBar({
   }
 
   const karibuHeader = ["karibuBriefing21", "karibuOfficial"].includes(resolveSiteProfile(info.hostname).key);
-  const showMobileCadastur = karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial";
+  const showMobileCadastur = karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial" || navProfile.key === "bagagemNaMaoOfficial";
 
   if (editorial) {
     const mainLinks = navAll.filter((l) => l.to !== "/area-do-cliente");
@@ -625,7 +625,12 @@ export function AgencyFooter({
                 <BrandText>{name}</BrandText>
               </p>
             )}
-            {showCadastur(info.hostname) && <CadasturSeal lazy hostname={info.hostname} className="h-11 w-auto object-contain" />}
+            {bagagemOfficial ? (
+              <div className="inline-flex shrink-0 items-center gap-3" aria-label="Selos da agência">
+                <CadasturSeal lazy hostname={info.hostname} className="h-11 w-auto object-contain" />
+                <img src="/bagagem-na-mao/selo-amigo-do-autista.png" alt="Selo Profissional Amigo do Autista, Incluir Treinamentos" loading="lazy" width={52} height={52} className="size-[52px] shrink-0 object-contain" />
+              </div>
+            ) : showCadastur(info.hostname) && <CadasturSeal lazy hostname={info.hostname} className="h-11 w-auto object-contain" /> }
             </div>
             {footer?.descriptionHidden ? null : (
               <p className="mt-5 max-w-sm whitespace-pre-line text-[15px] leading-relaxed text-[hsl(var(--wl-ink)_/_0.75)]">

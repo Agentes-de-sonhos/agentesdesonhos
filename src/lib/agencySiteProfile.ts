@@ -1366,6 +1366,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
   bagagemNaMaoOfficial: {
     ...BAGAGEM_NA_MAO_PREVIEW_PROFILE,
     key: "bagagemNaMaoOfficial",
+    navDensity: "compact",
     demo: false,
     presentation: false,
     heroPresentation: { ...BAGAGEM_NA_MAO_PREVIEW_PROFILE.heroPresentation, actionsPlacement: "right" },
