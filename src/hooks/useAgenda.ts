@@ -49,7 +49,11 @@ export interface EventTypeOption {
   isCustom?: boolean;
 }
 
-export function useAgenda(year?: number) {
+const sharedWalletHosts = new Set(["destinoscomaju.com.br", "www.destinoscomaju.com.br"]);
+
+export function useAgenda(year?: number, portalHostname?: string) {
+  const normalizedHost = portalHostname?.toLowerCase().trim();
+  const teamTripsHost = normalizedHost && sharedWalletHosts.has(normalizedHost) ? normalizedHost : null;
   const { user } = useAuth();
   const { agencyOwnerId } = useAgencyOwnerId();
   const queryClient = useQueryClient();
@@ -175,10 +179,18 @@ export function useAgenda(year?: number) {
   });
 
   // Fetch user trips to show in calendar
-  const { data: userTrips = [] } = useQuery({
-    queryKey: ["agenda-trips", user?.id, currentYear],
+  const { data: userTrips = [], isError: teamTripsError } = useQuery({
+    queryKey: ["agenda-trips", user?.id, currentYear, teamTripsHost],
     queryFn: async () => {
       if (!user?.id) return [];
+      if (teamTripsHost) {
+        const { data, error } = await supabase.rpc("destinos_ju_agenda_trips", {
+          p_hostname: teamTripsHost,
+          p_year: currentYear,
+        });
+        if (error) throw error;
+        return data ?? [];
+      }
       const startDate = `${currentYear}-01-01`;
       const endDate = `${currentYear}-12-31`;
       
@@ -193,6 +205,7 @@ export function useAgenda(year?: number) {
       return data || [];
     },
     enabled: !!user?.id,
+    refetchInterval: teamTripsHost ? 30_000 : false,
   });
 
   // Fetch CRM opportunity follow-ups for the current user (personal Agenda).
@@ -719,6 +732,8 @@ export function useAgenda(year?: number) {
   return {
     allEvents: filteredEvents,
     agencyEvents,
+    teamTripsEnabled: !!teamTripsHost,
+    teamTripsError: !!teamTripsHost && teamTripsError,
     presetEvents,
     hiddenPresetEvents,
     customEventTypes,

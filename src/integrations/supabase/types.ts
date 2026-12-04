@@ -17561,6 +17561,16 @@ export type Database = {
       }
     }
     Functions: {
+      destinos_ju_agenda_trips: {
+        Args: { p_hostname: string; p_year: number }
+        Returns: {
+          id: string
+          client_name: string
+          destination: string
+          start_date: string
+          end_date: string
+        }[]
+      }
       _normalize_phone: { Args: { p: string }; Returns: string }
       academy_event_participants: {
         Args: { p_training_id: string }
