@@ -20,6 +20,21 @@ describe("landing Xcaret renderizada", () => {
     expect(screen.getByRole("button", { name: "Ir para Xcaret" }).getAttribute("aria-current")).toBe("true");
   });
 
+  it("only the opt-in hero reserves room for the mascot and both video controls", () => {
+    const plain = render(<Hero />);
+    expect(plain.queryByTestId("xcaret-mascot-mobile-row")).toBeNull();
+    expect(plain.queryByTestId("xcaret-mascot-desktop")).toBeNull();
+    plain.unmount();
+    const bespoke = render(<Hero slots={full} showMascot />);
+    const mobile = bespoke.getByTestId("xcaret-mascot-mobile-row");
+    const desktop = bespoke.getByTestId("xcaret-mascot-desktop");
+    expect(mobile.querySelector('img')?.getAttribute("src")).toContain("mascote-o-mundo-em-cores.webp");
+    expect(desktop.querySelector('img')?.getAttribute("src")).toContain("mascote-o-mundo-em-cores.webp");
+    expect(mobile.querySelector("button")?.getAttribute("aria-label")).toBe("Assistir ao vídeo sobre o Xcaret");
+    expect(bespoke.getByAltText("fixture badge")).toBeTruthy();
+    expect(bespoke.getAllByRole("button", { name: /^Ir para/ })).toHaveLength(6);
+  });
+
   it("slots null omitem imagens sem espaço vazio", () => {
     const empty = { portraitJuliana: null, trainingPhoto: null, julianaExtra: null, expertBadge: null, julianaAtDestination: null };
     const { container } = render(<><Specialist slots={empty} /><Closing slots={empty} /></>);

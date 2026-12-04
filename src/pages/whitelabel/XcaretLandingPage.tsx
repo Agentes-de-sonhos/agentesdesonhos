@@ -67,7 +67,7 @@ function XcaretHeader({ info }: { info: AgencyDomainInfo }) {
   );
 }
 
-export function HeroVideoButton() {
+export function HeroVideoButton({ compact = false }: { compact?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -75,9 +75,9 @@ export function HeroVideoButton() {
         <button
           type="button"
           aria-label="Assistir ao vídeo sobre o Xcaret"
-          className="group flex h-20 w-20 items-center justify-center rounded-full border border-background/60 bg-foreground/35 text-background shadow-lg backdrop-blur transition hover:scale-105 hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background md:h-24 md:w-24"
+          className={`group flex items-center justify-center rounded-full border border-background/60 bg-foreground/35 text-background shadow-lg backdrop-blur transition hover:scale-105 hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background ${compact ? "size-14" : "h-20 w-20 md:h-24 md:w-24"}`}
         >
-          <Play className="ml-1 h-8 w-8 md:h-10 md:w-10" aria-hidden />
+          <Play className={compact ? "ml-1 size-6" : "ml-1 h-8 w-8 md:h-10 md:w-10"} aria-hidden />
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-3xl">
@@ -92,7 +92,7 @@ export function HeroVideoButton() {
   );
 }
 
-export function Hero({ slots = XCARET_MEDIA_SLOTS }: { slots?: Slots }) {
+export function Hero({ slots = XCARET_MEDIA_SLOTS, showMascot = false }: { slots?: Slots; showMascot?: boolean }) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   useEffect(() => {
@@ -100,10 +100,11 @@ export function Hero({ slots = XCARET_MEDIA_SLOTS }: { slots?: Slots }) {
     const update = () => setCurrent(api.selectedScrollSnap());
     update(); api.on("select", update); return () => { api.off("select", update); };
   }, [api]);
+  const mascot = (className: string) => <img src="/images/xcaret/mascote-o-mundo-em-cores.webp" alt="" aria-hidden="true" width={850} height={850} decoding="async" fetchPriority="low" draggable={false} className={className} />;
   const total = XCARET_HERO_SLIDES.length;
   const slide = XCARET_HERO_SLIDES[current] ?? XCARET_HERO_SLIDES[0];
   return (
-    <section id="inicio" className="relative isolate flex min-h-[640px] flex-col bg-foreground text-background lg:h-[500px] lg:min-h-0">
+    <section id="inicio" className={`relative isolate flex flex-col bg-foreground text-background ${showMascot ? "lg:min-h-[560px]" : "min-h-[640px] lg:h-[500px] lg:min-h-0"}`}>
       <Carousel setApi={setApi} opts={{ loop: true }} aria-label="Destaques dos parques Xcaret" className="absolute inset-0 -z-10 [&>div]:h-full">
         <CarouselContent className="ml-0 h-full">
           {XCARET_HERO_SLIDES.map((item, index) => (
@@ -115,18 +116,19 @@ export function Hero({ slots = XCARET_MEDIA_SLOTS }: { slots?: Slots }) {
       </Carousel>
       <div className="wl-xcaret-hero-shade pointer-events-none absolute inset-0 -z-[5] bg-gradient-to-r from-foreground/90 via-foreground/60 to-foreground/20" aria-hidden />
       <div className="wl-xcaret-hero-shade pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-1/2 bg-gradient-to-t from-foreground/80 to-transparent" aria-hidden />
-      <div className={`${contentWidth} pointer-events-none flex flex-1 items-center pb-52 pt-14 md:pb-56 lg:items-start lg:pb-0 lg:pt-14`}>
-        <div className="pointer-events-auto max-w-3xl text-background lg:max-w-5xl">
+      <div className={`${contentWidth} pointer-events-none flex flex-1 ${showMascot ? "items-start pb-0 pt-28 lg:pt-14" : "items-center pb-52 pt-14 md:pb-56 lg:items-start lg:pb-0 lg:pt-14"}`}>
+        <div className={`pointer-events-auto min-w-0 text-background ${showMascot ? "max-w-2xl lg:max-w-[63%]" : "max-w-3xl lg:max-w-5xl"}`}>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-background/80">Riviera Maya • México</p>
           <div className="mt-5 flex items-center gap-8">
-            <h1 className="text-4xl font-semibold leading-[1.08] md:text-6xl">
+            <h1 className={`font-semibold leading-[1.08] ${showMascot ? "text-balance text-[clamp(1.875rem,7vw,3.25rem)] lg:text-5xl xl:text-6xl" : "text-4xl md:text-6xl"}`}>
               <span className="block">Xcaret. Um destino</span>
-              <span className="block lg:whitespace-nowrap">inteiro para se apaixonar.</span>
+              <span className={showMascot ? "block" : "block lg:whitespace-nowrap"}>inteiro para se apaixonar.</span>
             </h1>
-            <div className="hidden shrink-0 lg:block"><HeroVideoButton /></div>
+            {!showMascot && <div className="hidden shrink-0 lg:block"><HeroVideoButton /></div>}
           </div>
 
           <p className="mt-5 max-w-xl text-[16px] leading-7 text-background/90 md:text-lg">Parques surpreendentes, hotéis à beira-mar e experiências mexicanas em uma viagem planejada para você pela Destinos com a Ju.</p>
+          {showMascot && <div className="mt-5 hidden lg:block"><HeroVideoButton compact /></div>}
         </div>
       </div>
       {slots.expertBadge && (
@@ -138,12 +140,22 @@ export function Hero({ slots = XCARET_MEDIA_SLOTS }: { slots?: Slots }) {
           />
         </div>
       )}
-      <div data-xcaret-mobile-play className="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-center lg:hidden">
-        <div className="pointer-events-auto"><HeroVideoButton /></div>
-      </div>
-      <div className="absolute inset-x-0 bottom-28 z-10 md:bottom-32 lg:bottom-[128px]">
-        <div className={`${contentWidth} flex flex-col gap-3 lg:items-end`}>
-          <p className="max-w-xl text-sm font-medium text-background lg:text-right" aria-live="polite"><strong>{slide.name}</strong> · {slide.caption} <span className="ml-2 text-xs text-background/75">{String(current + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span></p>
+      {showMascot ? <>
+        <div data-testid="xcaret-mascot-mobile-row" className={`${contentWidth} mt-1 flex items-end justify-between gap-3 lg:hidden`}>
+          <div className="mb-5"><HeroVideoButton compact /></div>
+          {mascot("pointer-events-none h-auto w-[clamp(8.5rem,42vw,13.75rem)] shrink-0 select-none object-contain")}
+        </div>
+        <div data-testid="xcaret-mascot-desktop" className={`${contentWidth} pointer-events-none absolute inset-x-0 bottom-[112px] hidden lg:flex lg:justify-end`}>
+          {mascot("h-auto w-[clamp(16rem,27vw,22.5rem)] select-none object-contain")}
+        </div>
+      </> : (
+        <div data-xcaret-mobile-play className="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-center lg:hidden">
+          <div className="pointer-events-auto"><HeroVideoButton /></div>
+        </div>
+      )}
+      <div className={showMascot ? "relative z-10 pb-7 pt-2 lg:pb-36 lg:pt-5" : "absolute inset-x-0 bottom-28 z-10 md:bottom-32 lg:bottom-[128px]"}>
+        <div className={`${contentWidth} flex flex-col gap-3 ${showMascot ? "lg:items-start" : "lg:items-end"}`}>
+          <p className={`text-sm font-medium text-background ${showMascot ? "max-w-lg" : "max-w-xl lg:text-right"}`} aria-live="polite"><strong>{slide.name}</strong> · {slide.caption} <span className="ml-2 text-xs text-background/75">{String(current + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span></p>
 
           <div className="flex items-center gap-2">
             <Button type="button" variant="outline" size="icon" aria-label="Foto anterior" onClick={() => api?.scrollPrev()} className="h-11 w-11 shrink-0 rounded-full border-background/60 bg-foreground/25 text-background hover:bg-foreground/50 hover:text-background"><ArrowLeft className="h-4 w-4" aria-hidden /></Button>
@@ -310,7 +322,7 @@ function useTextRewrite(ref: React.RefObject<HTMLElement>, rules?: [string, stri
   }, [ref, rules]);
 }
 
-export default function XcaretLandingPage({ info, slots = XCARET_MEDIA_SLOTS, textRewrites, cardImages, noindex = false }: { info: AgencyDomainInfo; slots?: Slots; textRewrites?: [string, string][]; cardImages?: Record<string, { image: XcaretImage; position?: string }>; noindex?: boolean }) {
+export default function XcaretLandingPage({ info, slots = XCARET_MEDIA_SLOTS, textRewrites, cardImages, noindex = false, showHeroMascot = false }: { info: AgencyDomainInfo; slots?: Slots; textRewrites?: [string, string][]; cardImages?: Record<string, { image: XcaretImage; position?: string }>; noindex?: boolean; showHeroMascot?: boolean }) {
   useAgencySiteThemeOnBody(info.hostname);
   const rootRef = useRef<HTMLDivElement>(null);
   useTextRewrite(rootRef, textRewrites);
@@ -319,7 +331,7 @@ export default function XcaretLandingPage({ info, slots = XCARET_MEDIA_SLOTS, te
       {!noindex && <SEO exactTitle title="Xcaret com a Ju | Parques, Hotéis e Viagem Personalizada" description="Descubra parques, hotéis e experiências Xcaret na Riviera Maya com uma viagem personalizada pela Destinos com a Ju." canonical="https://www.destinoscomaju.com.br/xcaret" image={XCARET_IMAGES.xcaret.src} jsonLd={XCARET_JSON_LD} />}
       <XcaretHeader info={info} />
       <main>
-        <Hero slots={slots} />
+        <Hero slots={slots} showMascot={showHeroMascot} />
 
         <XcaretBookingBar hostname={info.hostname} agencyName={info.agency_name ?? "Destinos com a Ju"} />
 
