@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, CreditCard, MapPin, Plane, Search } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   flightSearchMonths, futureFlightRows, immSpotlightExamples, pickFlightSpotlight,
   lookupImmPtAX, parseImmLocalCatalog, immFlightPaths, IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH,
@@ -61,6 +61,13 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
 
 export default function ImmFlightSpotlight({ full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { full?: boolean; container?: string }) {
   const [query] = useSearchParams();
+  const { key: navigationKey } = useLocation();
+  // Reset the full route after it mounts, not just when its link is clicked:
+  // the lazy route can otherwise inherit the homepage scroll under the sticky header.
+  useLayoutEffect(() => {
+    if (!full) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [full, navigationKey]);
   const [request, setRequest] = useState<FlightSpotlightRow | null>(null);
   const requestTrigger = useRef<HTMLButtonElement | null>(null);
   function openRequest(row: FlightSpotlightRow, trigger: HTMLButtonElement) {
