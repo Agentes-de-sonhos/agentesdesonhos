@@ -73,21 +73,24 @@ export function ResortsMapViewport({ enabled = false, compactControls = false, c
 
   return (
     <div className={cn("mx-auto w-full min-w-0", compactControls && "relative", className)}>
-      <div className={cn("mb-2 flex flex-wrap items-center justify-end gap-2", compactControls && "lg:absolute lg:left-[9%] lg:top-[64%] lg:z-10 lg:mb-0 lg:flex-col lg:flex-nowrap")} role="group" aria-label="Controles do mapa">
+      <div className={cn("mb-2 flex flex-wrap justify-end gap-2", compactControls ? "items-start lg:absolute lg:-left-2 lg:-bottom-5 lg:z-10 lg:mb-0 lg:w-11 lg:flex-col lg:flex-nowrap lg:items-center" : "items-center")} role="group" aria-label="Controles do mapa">
         {compactControls ? (
           <>
             {zoomed && (
-              <Button type="button" variant="outline" size="icon" className="h-11 w-11" aria-label="Diminuir zoom" onClick={() => {
+              <Button type="button" variant="outline" size="icon" className="h-11 w-11 lg:absolute lg:bottom-full lg:mb-2" aria-label="Diminuir zoom" onClick={() => {
                 if (view.level === 1) zoomInButton.current?.focus();
                 changeZoom(-1);
               }}>
                 <ZoomOut className="h-5 w-5" aria-hidden />
               </Button>
             )}
-            <Button ref={zoomInButton} type="button" variant="outline" size="icon" className="h-11 w-11 aria-disabled:opacity-50 lg:-order-1" aria-label="Aumentar zoom"
-              aria-disabled={view.level === maxLevel} onClick={() => { if (view.level < maxLevel) changeZoom(1); }}>
-              <ZoomIn className="h-5 w-5" aria-hidden />
-            </Button>
+            <div className="flex flex-col items-center gap-1">
+              <Button ref={zoomInButton} type="button" variant="outline" size="icon" className="h-11 w-11 aria-disabled:opacity-50" aria-label="Aumentar zoom"
+                aria-disabled={view.level === maxLevel} onClick={() => { if (view.level < maxLevel) changeZoom(1); }}>
+                <ZoomIn className="h-5 w-5" aria-hidden />
+              </Button>
+              <span aria-hidden="true" className="whitespace-nowrap text-[11px] font-medium leading-4 text-muted-foreground">Zoom no mapa</span>
+            </div>
           </>
         ) : (
           <>
