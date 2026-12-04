@@ -65,9 +65,10 @@ const DisneyLandingPage = lazy(() => import("@/pages/whitelabel/DisneyLandingPag
 const DisneyHotelPage = lazy(() => import("@/pages/whitelabel/DisneyHotelPage"));
 import { isDisneyPreviewRouteEnabled } from "@/lib/disneyPreviewGate";
 const AgencyContentPage = lazy(() => import("@/pages/whitelabel/AgencyContentPage"));
+const BagagemDisneyGuidingPage = lazy(() => import("@/pages/whitelabel/BagagemDisneyGuidingPage"));
 const CarRentalPage = lazy(() => import("@/pages/whitelabel/CarRentalPage"));
 const TravelInsurancePage = lazy(() => import("@/pages/whitelabel/TravelInsurancePage"));
-import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH, agencyServiceLandingMode } from "@/lib/agencyServiceLandings";
+import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH, agencyServiceLandingMode, isBagagemServiceLanding } from "@/lib/agencyServiceLandings";
 import { ServiceLandingTheme } from "@/components/agencyServiceLandings/ServiceLandingTheme";
 const UsVisaLandingPage = lazy(() => import("@/pages/whitelabel/UsVisaLandingPage"));
 const DmcPortugalLandingPage = lazy(() => import("@/pages/whitelabel/DmcPortugalLandingPage"));
@@ -288,6 +289,10 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
           {isUniversalLandingEnabled(info.hostname) && (
             <Route path="/universal" element={arena || resolveSiteProfile(info.hostname).key === "innovatiOfficial" ? <AgencySiteLayout info={info}><UniversalLandingPage info={info} embedded /></AgencySiteLayout> : <UniversalLandingPage info={info} />} />
           )}
+          {isBagagemServiceLanding(info.hostname) && (
+            <Route path="/guiamento-remoto-disney" element={<AgencySiteLayout info={info} noWhatsapp><Suspense fallback={<ContentFallback />}><BagagemDisneyGuidingPage /></Suspense></AgencySiteLayout>} />
+          )}
+
           {/* Disney: liberada para todas as agências. */}
           {isDisneyPreviewRouteEnabled(info.hostname) && (
             <Route path="/disney" element={arena ? <AgencySiteLayout info={info}><DisneyLandingPage info={info} embedded /></AgencySiteLayout> : <DisneyLandingPage info={info} />} />

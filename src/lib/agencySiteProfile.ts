@@ -1403,6 +1403,13 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         { label: "Perguntas frequentes", to: "/#faq" },
       ] },
     ],
+    socialStrip: {
+      title: "Siga-nos nas redes",
+      links: [
+        { network: "instagram", url: "https://www.instagram.com/bagagemnamaoviagens/" },
+        { network: "facebook", url: "https://www.facebook.com/bagagemnamao/" },
+      ],
+    },
     clubMedSnowHome: { enabled: true, videoUrl: bagagemClubMedVideo.url },
     sections: {
       ...BAGAGEM_NA_MAO_PREVIEW_PROFILE.sections,

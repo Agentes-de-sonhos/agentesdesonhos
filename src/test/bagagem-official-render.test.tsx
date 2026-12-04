@@ -80,6 +80,9 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(orlandoFlyout).toHaveAttribute("aria-expanded", "false");
     const header = within(container.querySelector<HTMLElement>("header")!);
     const certificateFooter = within(container.querySelector<HTMLElement>("footer")!);
+    const socials = within(screen.getByRole("region", { name: "Siga-nos nas redes" }));
+    expect(socials.getByRole("link", { name: "Facebook da agência" })).toHaveAttribute("href", "https://www.facebook.com/bagagemnamao/");
+    expect(socials.getByRole("link", { name: "Instagram da agência" })).toHaveAttribute("href", "https://www.instagram.com/bagagemnamaoviagens/");
     const footerSeal = certificateFooter.getByRole("img", { name: /Selo Profissional Amigo do Autista/ });
     expect(footerSeal).toHaveAttribute("src", "/bagagem-na-mao/selo-amigo-do-autista.png");
     expect(footerSeal.previousElementSibling).toContainElement(certificateFooter.getByRole("button", { name: "Ver certificado Cadastur" }));
