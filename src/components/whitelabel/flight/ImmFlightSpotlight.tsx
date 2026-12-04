@@ -186,7 +186,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
         {!full && (
           <div className="grid gap-2 sm:grid-cols-2 md:col-span-3 lg:col-span-1 lg:flex">
             <Link className={action + " whitespace-nowrap"} to={resultsHref()}><Search size={16} aria-hidden /> Buscar passagens</Link>
-            <Link to={resultsHref("", "", "")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <Link to={resultsHref("", "", "")} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#B45309] bg-[#B45309] px-4 py-2 text-sm font-semibold text-white hover:border-[#92400E] hover:bg-[#92400E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
               Ver todos os bloqueios <ArrowRight size={16} aria-hidden />
             </Link>
           </div>

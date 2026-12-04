@@ -1,5 +1,12 @@
 // Credits for the selected sample images, from the flight pilot's media manifest.
 const credits = {
+  "clv": {
+    "title": "Vista aérea da zona turística de Caldas Novas",
+    "author": "Eric Gandolph",
+    "source": "https://commons.wikimedia.org/wiki/File:Caldas_Novas_-_A%C3%A9rea.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
   "poa": {
     "title": "Imagens de drone da Câmara Municipal de Porto Alegre, Orla do Guaíba, Usina do Gasômetro 09.jpg",
     "author": "Fernando Antunes / CMPA",
