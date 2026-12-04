@@ -7,6 +7,18 @@ export const IMM_FLIGHT_RESULTS_PREVIEW_PATH = IMM_FLIGHT_HOME_PREVIEW_PATH + "/
 const LOVABLE_IMM_PREVIEW_HOST = /^(?:id-)?preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9(?:\.lovable\.app|\.lovableproject(?:-dev)?\.com)$/;
 const LOVABLE_EDITOR_RUNNER = /^(?:[a-z0-9-]+\.)+lovableproject(?:-dev)?\.com$/;
 const IMM_OFFICIAL_HOSTS = ["immturismo.com.br", "www.immturismo.com.br"];
+const JU_OFFICIAL_HOSTS = ["destinoscomaju.com.br", "www.destinoscomaju.com.br"];
+export type FlightAgency = "imm" | "ju";
+
+export function isDestinosJuFlightHost(host?: string | null) {
+  return JU_OFFICIAL_HOSTS.includes(host?.toLowerCase() ?? "");
+}
+
+export function canSubmitFlightForAgency(agency: FlightAgency, host: string, sample?: boolean) {
+  if (sample) return false;
+  return (agency === "ju" ? JU_OFFICIAL_HOSTS : IMM_OFFICIAL_HOSTS).includes(host.toLowerCase());
+}
+
 
 export function isImmFlightHomePreview(
   host: string, agencyHost: string, noindex: boolean, search = "", editorEmbed = false,

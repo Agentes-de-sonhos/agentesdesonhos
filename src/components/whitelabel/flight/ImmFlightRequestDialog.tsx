@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isValidEmail, maskBrazilianPhone, normalizeBrazilianPhone } from "@/lib/agencyInspirationLead";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import type { FlightSpotlightRow } from "@/lib/immFlightSpotlight";
+import { canSubmitFlightForAgency, type FlightAgency, type FlightSpotlightRow } from "@/lib/immFlightSpotlight";
 
 const hotels = ["Bom custo-benefício", "Conforto", "Luxo", "Quero sugestões da agência"];
 const payments = ["A combinar", "À vista", ...Array.from({ length: 9 }, (_, i) => "Em " + (i + 2) + "×")];
@@ -14,14 +14,16 @@ const date = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const fmtDate = (s: string) => date.format(new Date(s + "T12:00:00Z"));
 
-export default function ImmFlightRequestDialog({ row, onClose, returnFocus }: {
+export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, returnFocus }: {
   row: FlightSpotlightRow;
+  agency?: FlightAgency;
   onClose: () => void;
   returnFocus: () => void;
 }) {
   const id = useId();
   const host = window.location.hostname.toLowerCase();
-  const preview = row.sample || (host !== "immturismo.com.br" && host !== "www.immturismo.com.br");
+  const preview = !canSubmitFlightForAgency(agency, host, row.sample);
+  const agencyName = agency === "ju" ? "Destinos com a Ju" : "IMM Turismo";
   const { state, error, submit } = useAgencySiteRequest(host);
   const [validation, setValidation] = useState("");
   const [simulation, setSimulation] = useState(false);
@@ -94,7 +96,7 @@ export default function ImmFlightRequestDialog({ row, onClose, returnFocus }: {
           <div role="status" className="space-y-3 px-5 py-8 text-center sm:px-6">
             <CheckCircle2 className="mx-auto size-9 text-primary" aria-hidden />
             <h3 className="font-semibold">{simulation ? "Pedido revisado" : "Solicitação enviada"}</h3>
-            <p className="text-sm text-slate-600">{simulation ? "Nenhum dado foi enviado. Esta foi uma simulação da prévia." : "A IMM Turismo recebeu seu pedido e entrará em contato para confirmar a cotação."}</p>
+            <p className="text-sm text-slate-600">{simulation ? "Nenhum dado foi enviado. Esta foi uma simulação da prévia." : `A ${agencyName} recebeu seu pedido e entrará em contato para confirmar a cotação.`}</p>
             <Button type="button" onClick={onClose}>Fechar</Button>
           </div>
         ) : (
@@ -109,7 +111,7 @@ export default function ImmFlightRequestDialog({ row, onClose, returnFocus }: {
               </div>
               <p className="text-xs">Horários, tarifa final e disponibilidade são confirmados na cotação.</p>
             </div>
-            <p className="text-sm leading-relaxed text-slate-700"><strong>Hospedagem e traslados obrigatórios.</strong> A passagem não é vendida separadamente. A IMM Turismo cota esses serviços à parte para montar o pacote completo.</p>
+            <p className="text-sm leading-relaxed text-slate-700"><strong>Hospedagem e traslados obrigatórios.</strong> A passagem não é vendida separadamente. A {agencyName} cota esses serviços à parte para montar o pacote completo.</p>
             <fieldset disabled={saving} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <label className={label}>Adultos<input className={field} name="adults" type="number" min={1} max={30} step={1} defaultValue={2} required /></label>
@@ -130,7 +132,7 @@ export default function ImmFlightRequestDialog({ row, onClose, returnFocus }: {
                 <div className="hidden" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
                 <label htmlFor={id} className="flex items-start gap-2 text-xs leading-relaxed text-slate-700">
                   <input id={id} name="consent" type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-primary" />
-                  <span>Autorizo a IMM Turismo a usar meus dados para responder a esta solicitação, conforme a <a href="/politicasdeprivacidade" target="_blank" rel="noopener noreferrer" className="underline">Política de Privacidade</a>.</span>
+                  <span>Autorizo a {agencyName} a usar meus dados para responder a esta solicitação, conforme a <a href="/politicasdeprivacidade" target="_blank" rel="noopener noreferrer" className="underline">Política de Privacidade</a>.</span>
                 </label>
               </>}
             </fieldset>

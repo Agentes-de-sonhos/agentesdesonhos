@@ -8,6 +8,7 @@ import {
 } from "@/lib/immFlightSpotlight";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { ImmFlightPhotoCredits, InlineFlightPhotoCredit } from "./ImmFlightPhotoCredits";
+import type { FlightAgency } from "@/lib/immFlightSpotlight";
 import ImmFlightRequestDialog from "./ImmFlightRequestDialog";
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
@@ -36,6 +37,7 @@ function FlightSearchSelect({ label, icon, value, onChange, allLabel, children }
   );
 }
 let localCatalog: FlightSpotlightRow[] | null = null;
+let juOfficialCatalog: FlightSpotlightRow[] | null = null;
 
 function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: boolean; onRequest: (row: FlightSpotlightRow, trigger: HTMLButtonElement) => void }) {
   const content = <>
@@ -74,7 +76,8 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
   );
 }
 
-export default function ImmFlightSpotlight({ full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { full?: boolean; container?: string }) {
+export default function ImmFlightSpotlight({ agency = "imm", full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { agency?: FlightAgency; full?: boolean; container?: string }) {
+  const ju = agency === "ju";
   const [query] = useSearchParams();
   const { key: navigationKey } = useLocation();
   // Reset the full route after it mounts, not just when its link is clicked:
@@ -90,7 +93,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
     setRequest(row);
   }
   const FlightTitle = full ? "h1" : "h2";
-  const canLoadReferenceCatalog = query.get("catalogo") === "local"
+  const canLoadReferenceCatalog = !ju && query.get("catalogo") === "local"
     && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
       window.location.pathname.replace(/\/$/, ""),
     );
@@ -99,7 +102,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
   const [origin, setOrigin] = useState(full ? query.get("origem") || "" : "");
   const [dest, setDest] = useState(full ? query.get("destino") || "" : "");
   const [month, setMonth] = useState(full ? query.get("mes") || "" : "");
-  const [catalog, setCatalog] = useState(localCatalog);
+  const [catalog, setCatalog] = useState(ju ? juOfficialCatalog : localCatalog);
   const [importStatus, setImportStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [shown, setShown] = useState(24);
@@ -110,7 +113,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
   const swallowClick = useRef(false);
   const now = useMemo(() => new Date(), []);
   const examples = useMemo(() => immSpotlightExamples(now), [now]);
-  const source = catalog ?? examples;
+  const source = catalog ?? (ju ? [] : examples);
   const marketRows = futureFlightRows(source, market, now);
   const origins = [...new Map(marketRows.map(row => [row.airport, row.origin || "Guarulhos"]))]
     .sort((a,b) => a[1].localeCompare(b[1],"pt-BR"));
@@ -173,20 +176,22 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
   }
   // The RCA 23/11 catalog loads automatically wherever the IMM showcase is mounted.
   useEffect(() => {
-    if (localCatalog) return;
+    if (ju ? juOfficialCatalog : localCatalog) return;
     let alive = true;
     void (async () => {
       try {
         const raw: unknown = (await import("@/data/imm/rca-23-11-preview.json")).default;
         const next = parseImmLocalCatalog(raw);
         const rate = next.some(r => r.market === "internacional") ? await lookupImmPtAX().catch(() => undefined) : undefined;
-        if (!alive || localCatalog) return;
-        localCatalog = rate ? parseImmLocalCatalog(raw, rate) : next;
-        setCatalog(localCatalog);
+        if (!alive || (!ju && localCatalog)) return;
+        const loaded = rate ? parseImmLocalCatalog(raw, rate) : next;
+        if (ju) juOfficialCatalog = loaded;
+        else localCatalog = loaded;
+        setCatalog(loaded);
       } catch { /* keep examples */ }
     })();
     return () => { alive = false; };
-  }, []);
+  }, [ju]);
   async function importFile(file?: File) {
     if (!file) return;
     setBusy(true);
@@ -246,7 +251,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
         {!full && <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>}
         <FlightTitle id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</FlightTitle>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:flex-nowrap">
-          <p className="min-w-0 basis-full text-sm text-slate-600 md:basis-auto md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela IMM Turismo.</p>
+          <p className="min-w-0 basis-full text-sm text-slate-600 md:basis-auto md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte {ju ? "pela Destinos com a Ju" : "pela IMM Turismo"}.</p>
           <div role="group" aria-label="Tipo de voo" className="mx-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm md:ml-auto md:mr-0">
             {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
               onClick={()=>selectMarket(type)}
@@ -284,7 +289,7 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
         </div>}
         {!full && searchBox}
       </div>
-      {request && <ImmFlightRequestDialog key={request.id} row={request} onClose={() => setRequest(null)} returnFocus={() => requestTrigger.current?.focus()} />}
+      {request && <ImmFlightRequestDialog key={request.id} row={request} agency={agency} onClose={() => setRequest(null)} returnFocus={() => requestTrigger.current?.focus()} />}
     </section>
   );
 }
