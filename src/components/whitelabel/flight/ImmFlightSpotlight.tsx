@@ -231,8 +231,8 @@ export default function ImmFlightSpotlight({ full = false, container = "mx-auto 
         {!full && <p className="text-xs font-semibold uppercase tracking-widest text-primary">Bloqueios aéreos</p>}
         <FlightTitle id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</FlightTitle>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:flex-nowrap">
-          <p className="min-w-0 text-sm text-slate-600 md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela IMM Turismo.</p>
-          <div role="group" aria-label="Tipo de voo" className="ml-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm">
+          <p className="min-w-0 basis-full text-sm text-slate-600 md:basis-auto md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela IMM Turismo.</p>
+          <div role="group" aria-label="Tipo de voo" className="mx-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm md:ml-auto md:mr-0">
             {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
               onClick={()=>selectMarket(type)}
               className={"rounded-full px-4 py-2.5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary " + (type === market ? "!bg-primary !text-primary-foreground" : "!bg-white !text-slate-800 hover:!bg-slate-100")}>
