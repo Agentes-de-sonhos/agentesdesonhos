@@ -88,7 +88,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
   const firstGroupPrice = c.priceFx && c.priceLines?.[0] ? groupInvestment(c.priceLines[0], c.priceFx, groupRate) : undefined;
 
   return (
-    <div className={`bg-background pb-24 text-foreground md:pb-0 ${enhanced ? "circuit-enhanced" : ""}${rail ? " circuit-curti-italia-trem" : ""}`}>
+    <div className={`bg-background pb-24 text-foreground md:pb-0 ${enhanced ? "circuit-enhanced" : ""}${c.allSectionsWhite ? " circuit-all-white" : ""}${rail ? " circuit-curti-italia-trem" : ""}`}>
       <SEO title={`${c.title} · ${c.duration}`} description={c.summary} />
 
       {/* Hero */}

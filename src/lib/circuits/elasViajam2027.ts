@@ -84,7 +84,7 @@ export const ELAS_VIAJAM_2027: CircuitTour[] = (material.roteiros as RawGroupTou
   const editorial = cur ? groupTravelEditorial(cur) : undefined;
   const before = r.encontroAntesDaSaida?.texto ? unwrap(r.encontroAntesDaSaida.texto) : "";
   return {
-    slug: r.slug, profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial"], enhancedPresentation: true, priceOnRequest: !PRICES[r.slug], priceLines: PRICES[r.slug]?.lines, priceFx: PRICES[r.slug] ? ELAS_PRICE_FX : undefined,
+    slug: r.slug, profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial"], enhancedPresentation: true, allSectionsWhite: true, priceOnRequest: !PRICES[r.slug], priceLines: PRICES[r.slug]?.lines, priceFx: PRICES[r.slug] ? ELAS_PRICE_FX : undefined,
     badge: "Elas Viajam · 2027", title: r.titulo, operator: "Elas Viajam",
     duration: `${r.duracaoNumeradaPDF ?? r.duracaoInformadaNaLamina} dias / ${r.noites} noites`,
     countries: countries[r.slug] ?? [], cities: r.mapa.paradas.map(p => p.nome),

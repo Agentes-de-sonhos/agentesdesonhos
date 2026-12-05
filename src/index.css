@@ -3095,3 +3095,13 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   -webkit-line-clamp: unset;
   font-size: clamp(.8rem, 4.2vw, 3rem);
 }
+
+/* Roteiros Elas Viajam: todas as seções em fundo branco (Fernando, 05/12/2026).
+   A classe vem de `allSectionsWhite` no próprio roteiro, então só essas páginas
+   perdem o rodízio branco/degradê. Colocada no fim do arquivo para vencer os
+   degradês por tenant, inclusive os marcados com !important. */
+.circuit-all-white.circuit-all-white { background-color: #fff !important; }
+.circuit-all-white.circuit-all-white :is(.wl-alt-gradient, .wl-soft-gradient) {
+  background-color: #fff !important;
+  background-image: none !important;
+}

@@ -21,6 +21,8 @@ export interface CircuitTour {
   priceLines?: { label: string; installments: number; amount: number; note: string }[];
   /** Opt-in: derive USD reference from the supplied BRL flyer, never alter legacy prices. */
   priceFx?: { currency: "USD"; baseRate: number; baseDate: string; markup: number };
+  /** Opt-in: every section of the page sits on a plain white background. */
+  allSectionsWhite?: boolean;
   /** Explicit nights per city when the itinerary cannot derive them. */
   cityNights?: Record<string, number>;
   slug: string;

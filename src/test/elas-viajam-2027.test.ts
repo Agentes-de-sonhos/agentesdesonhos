@@ -18,6 +18,10 @@ describe("Elas Viajam 2027", () => {
     expect(CIRCUITS).toHaveLength(4);
     expect(CIRCUITS.some(r => ELAS_VIAJAM_2027.some(g => g.slug === r.slug))).toBe(false);
   });
+  it("shows every section on a plain white background, only on these pages", () => {
+    for (const r of ELAS_VIAJAM_2027) expect(r.allSectionsWhite).toBe(true);
+    for (const r of CIRCUITS) expect(r.allSectionsWhite).toBeUndefined();
+  });
   it("preserves every supplied daily program without inventing missing days", () => {
     for (const [i,r] of ELAS_VIAJAM_2027.entries()) {
       const norm = (t: string) => t.replace(/\s+/g, " ").trim();
