@@ -23,11 +23,22 @@ export function GroupInvestments({ circuit, rate, date }: { circuit: CircuitTour
   </div>;
 }
 
-export function GroupDayText({ day }: { day: CircuitDay }) {
+export function GroupDayText({ day, collapsible = false }: { day: CircuitDay; collapsible?: boolean }) {
   const content = groupDayPresentation(day);
+  const header = <><p className="text-xs font-medium text-muted-foreground">{content.weekday}</p>
+    <h3 className="mt-1 text-lg font-semibold">{content.title}</h3></>;
+  if (collapsible) return <details className="group/day">
+    <summary className="flex cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden"><span>{header}</span><span className="mt-1 shrink-0 text-xs font-semibold text-primary"><span className="group-open/day:hidden">Ver detalhes</span><span className="hidden group-open/day:inline">Recolher</span></span></summary>
+    <GroupDayBody content={content} />
+  </details>;
   return <>
-    <p className="text-xs font-medium text-muted-foreground">{content.weekday}</p>
-    <h3 className="mt-1 text-lg font-semibold">{content.title}</h3>
+    {header}
+    <GroupDayBody content={content} />
+  </>;
+}
+
+function GroupDayBody({ content }: { content: ReturnType<typeof groupDayPresentation> }) {
+  return <>
     <div className="mt-4 space-y-4 leading-7 text-muted-foreground">{content.paragraphs.map((paragraph, i) => <p key={i}>{paragraph.split(/(\b\d{1,2}(?:h\d{2}|:\d{2})\b|[^.!?]*?opcional[^.!?]*|Café da manhã|pensão completa|(?:Pirâmide|Templo|Museu|Vale|Palácio|Necrópole|Mesquita|Estância|Bodega)\s+[\p{L}\s]+?(?=[,.()]|$))/giu).map((part, j) => j % 2 ? <strong key={j} className="font-semibold text-foreground">{part}</strong> : part)}</p>)}</div>
     {content.meals.length > 0 && <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-primary/20 pt-3 text-sm font-semibold text-primary">{content.meals.map(meal => <span key={meal} className="inline-flex items-center gap-2">{meal.startsWith("Café") ? <Coffee className="h-4 w-4 shrink-0" /> : <Utensils className="h-4 w-4 shrink-0" />}{meal}</span>)}</div>}
   </>;

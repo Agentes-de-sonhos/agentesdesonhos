@@ -26,6 +26,7 @@ const ICONS: Record<CircuitInclusionIcon, typeof Hotel> = {
   hotel: BedDouble, tours: Compass, meals: Utensils, bus: Bus, transfer: Car, guide: UserRound, boat: Ship, flight: Plane, shield: ShieldCheck, sim: Smartphone, gift: Gift, doc: FileCheck,
 };
 const wrap = "mx-auto w-full max-w-[1200px] px-5 md:px-8";
+const MoreButton = ({ onClick }: { onClick: () => void }) => <div className="col-span-full mt-2 flex justify-center"><button type="button" onClick={onClick} className="rounded-full border border-primary px-5 py-2 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">Veja mais</button></div>;
 const eyebrow = "circuit-eyebrow text-xs font-semibold uppercase tracking-[0.18em] text-primary";
 const h2 = "mt-2 text-3xl font-semibold leading-tight text-foreground md:text-4xl";
 
@@ -37,9 +38,12 @@ function waHref(info: AgencyDomainInfo, c: CircuitTour, extra = "") {
 
 export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; circuit: CircuitTour }) {
   const [open, setOpen] = useState<string[]>(["d1"]);
+  const [incShown, setIncShown] = useState(5);
+  const [notesShown, setNotesShown] = useState(3);
   const [departure, setDeparture] = useState<{ date: string; label: string } | null>(null);
   const enhanced = c.enhancedPresentation === true;
   const group = c.groupContent;
+  const sp = group ? "py-10 md:py-14" : "py-14";
   const fxCurrency = c.priceFx?.currency ?? c.currency;
   const rail = c.slug === "italia-em-trem";
   const curtiProfile = rail ? resolveSiteProfile(info.hostname) : null;
@@ -99,10 +103,9 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <h1 className="mt-3 text-4xl font-semibold leading-tight text-background md:text-6xl">{c.title}</h1>
           {enhanced ? <><div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-base leading-snug text-background md:text-lg">{(group ? c.cities.filter(city => circuitNights(c, city) > 0) : c.cities).map((city, index) => { const nights = circuitNights(c, city); return <span key={city} className="inline-flex items-center gap-3">{index > 0 && <span aria-hidden="true" className="h-4 w-px bg-background/40" />}<span className="whitespace-nowrap">{city}{nights > 0 && <> • {nights} {nights === 1 ? "noite" : "noites"}</>}</span></span>; })}</div>{brGuide.length > 0 && <button type="button" onClick={scrollToDepartures} className="mt-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-[#009C3B] px-4 py-2 text-left text-sm text-white shadow-md transition hover:bg-[#00852f] md:text-base"><BrFlag /><strong className="font-semibold">Saídas exclusivas com guia brasileiro:</strong><span>{brGuide.map(brGuideLabel).join(" · ")}</span></button>}</> : <p className="mt-2 text-background/90">{c.cities.join(" · ")}</p>}
         </div>
-        {group?.photos[0] && <p className="absolute bottom-3 right-4 hidden max-w-[45%] rounded bg-foreground/50 px-2 py-0.5 text-right text-[11px] leading-5 text-background md:block"><GroupPhotoCredit photo={group.photos[0]} /></p>}
+        {group?.photos[0] && <p className="absolute bottom-2 right-2 max-w-[60%] rounded bg-foreground/50 px-2 py-0.5 text-right text-[10px] leading-4 text-background md:bottom-3 md:right-4 md:max-w-[45%] md:text-[11px] md:leading-5"><GroupPhotoCredit photo={group.photos[0]} /></p>}
       </section>
 
-      {group?.photos[0] && <p className={`${wrap} py-2 text-xs leading-5 text-muted-foreground md:hidden`}><GroupPhotoCredit photo={group.photos[0]} /></p>}
       {c.heroCaption && <p className={`${wrap} py-2 text-xs text-muted-foreground`}>{c.heroCaption}</p>}
 
       {/* Resumo + preço */}
@@ -141,19 +144,20 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
       </div></section>
 
       {/* Inclusões */}
-      <section className="bg-card py-14">
+      <section className={`bg-card ${sp}`}>
         <div className={wrap}>
           <p className={eyebrow}>O que está incluído</p>
           <h2 className={h2}>Serviços incluídos</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {group && !c.inclusions.length && <p className="col-span-full whitespace-pre-line leading-7 text-muted-foreground">{group.included}</p>}
-            {(group ? [...c.inclusions].sort((x, y) => y.text.length - x.text.length) : c.inclusions).map((x) => { const I = ICONS[x.icon]; return (
+            {(group ? [...c.inclusions].sort((x, y) => y.text.length - x.text.length).slice(0, incShown) : c.inclusions).map((x) => { const I = ICONS[x.icon]; return (
               <div key={x.title} className="circuit-inclusion rounded-2xl border border-border bg-card p-5">
                 <span className="circuit-inclusion-icon flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><I className="h-5 w-5" /></span>
                 <h3 className="mt-4 font-semibold">{x.title}</h3>
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">{x.text}</p>
               </div>
             ); })}
+            {group && c.inclusions.length > incShown && <MoreButton onClick={() => setIncShown(n => n + 3)} />}
           </div>
           {group?.excludedList?.length ? <Accordion type="single" collapsible className="mt-8 rounded-lg border border-border bg-card px-5 md:w-[calc((100%-2rem)/2)]"><AccordionItem value="nao-inclui" className="border-0"><AccordionTrigger className="text-left font-semibold hover:no-underline">O roteiro não inclui</AccordionTrigger><AccordionContent><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground">{group.excludedList.map(x => <li key={x}>{x}</li>)}</ul></AccordionContent></AccordionItem></Accordion> : null}
           {c.inclusionsNote && <p className="mt-4 text-sm font-semibold text-foreground">{c.inclusionsNote}</p>}
@@ -161,7 +165,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
       </section>
 
       {/* Destaques + hotéis */}
-      <section className="wl-alt-gradient"><div className={`${wrap} grid gap-10 py-14 md:grid-cols-2`}>
+      <section className="wl-alt-gradient"><div className={`${wrap} grid gap-10 ${sp} md:grid-cols-2`}>
         <div>
           <p className={eyebrow}>Experiências</p>
           <h2 className={h2}>Destaques da viagem</h2>
@@ -186,7 +190,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
       </div></section>
 
       {/* Roteiro */}
-      <section className="bg-card py-14">
+      <section className={`bg-card ${sp}`}>
         <div className={wrap}>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div><p className={eyebrow}>Dia a dia</p><h2 className={h2}>Roteiro</h2></div>
@@ -219,7 +223,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
 
       
       {/* Saídas */}
-      <section id="saidas-garantidas" className={`${group ? "bg-card" : "wl-alt-gradient"} scroll-mt-24`}><div className={`${wrap} py-14`}>
+      <section id="saidas-garantidas" className={`${group ? "bg-card" : "wl-alt-gradient"} scroll-mt-24`}><div className={`${wrap} ${sp}`}>
         <p className={eyebrow}>{enhanced ? "Escolha sua data de embarque" : "Calendário"}</p>
         <h2 className={h2}>{c.departuresTitle ?? (enhanced ? "Saídas garantidas aos domingos" : "Saídas garantidas")}</h2>
         {enhanced && <p className={`mt-3 text-base leading-7 text-muted-foreground${rail ? "" : " max-w-2xl"}`}>
@@ -260,17 +264,18 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         {c.departuresNote && <p className="mt-3 text-sm text-muted-foreground">{c.departuresNote}</p>}
       </div></section>
 
-      {(group?.flightsText || (c.priceFx && c.inclusions.some(x => x.icon === "flight"))) && <section className="wl-alt-gradient py-14"><div className={wrap}><p className={eyebrow}>Transporte aéreo</p><h2 className={h2}>Voos previstos</h2>{c.priceFx ? <GroupFlights text={group?.flightsText} plans={c.inclusions.filter(x => x.icon === "flight")} /> : <p className="mt-6 whitespace-pre-line leading-7 text-muted-foreground">{group?.flightsText}</p>}</div></section>}
+      {(group?.flightsText || (c.priceFx && c.inclusions.some(x => x.icon === "flight"))) && <section className={`wl-alt-gradient ${sp}`}><div className={wrap}><p className={eyebrow}>Transporte aéreo</p><h2 className={h2}>Voos previstos</h2>{c.priceFx ? <GroupFlights text={group?.flightsText} plans={c.inclusions.filter(x => x.icon === "flight")} /> : <p className="mt-6 whitespace-pre-line leading-7 text-muted-foreground">{group?.flightsText}</p>}</div></section>}
 
       {/* Notas + FAQ */}
-      <section className="bg-card py-14">
+      <section className={`bg-card ${sp}`}>
         <div className={`${wrap} grid gap-10 md:grid-cols-2`}>
           {c.notes?.length ? (
             <div>
               <p className={eyebrow}>Antes de viajar</p>
               <h2 className={h2}>Informações importantes</h2>
               <div className="mt-6 space-y-3">
-                {c.notes.map((n) => <div key={n.title} className={`rounded-2xl border border-border bg-card p-4${rail ? " circuit-note circuit-inclusion" : ""}`}><p className="font-semibold">{n.title}</p><p className="mt-1 text-sm leading-6 text-muted-foreground">{n.text}</p></div>)}
+                {(group ? c.notes.slice(0, notesShown) : c.notes).map((n) => <div key={n.title} className={`rounded-2xl border border-border bg-card p-4${rail ? " circuit-note circuit-inclusion" : ""}`}><p className="font-semibold">{n.title}</p><p className="mt-1 text-sm leading-6 text-muted-foreground">{n.text}</p></div>)}
+                {group && c.notes.length > notesShown && <MoreButton onClick={() => setNotesShown(n => n + 3)} />}
               </div>
             </div>
           ) : null}
@@ -288,10 +293,10 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
       </section>
 
       {/* Barra fixa mobile */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
+      {!group && <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
         <div className="min-w-0"><p className="truncate text-sm font-semibold">{c.title}</p><p className="text-xs text-muted-foreground">{firstGroupPrice && c.priceLines?.[0] ? `${c.priceLines[0].installments}x de ${circuitMoney(firstGroupPrice.installment ?? firstGroupPrice.usdTotal / c.priceLines[0].installments, firstGroupPrice.installment === undefined ? "USD" : "BRL")}` : c.priceLines?.length ? `${c.priceLines[0].installments}x de ${circuitMoney(c.priceLines[0].amount, "BRL")}` : c.priceOnRequest ? price : `A partir de ${price}`}</p></div>
         {enhanced ? <Button size="sm" className="shrink-0" onClick={scrollToDepartures}>Solicitar orçamento</Button> : <Button asChild size="sm"><a href={waHref(info, c)} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-1.5 h-4 w-4" />Cotar</a></Button>}
-      </div>
+      </div>}
       {enhanced && <CircuitQuoteDialog hostname={info.hostname} circuit={c} departure={departure} onClose={() => setDeparture(null)} />}
     </div>
   );
