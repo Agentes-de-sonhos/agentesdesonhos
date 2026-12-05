@@ -99,9 +99,10 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <h1 className="mt-3 text-4xl font-semibold leading-tight text-background md:text-6xl">{c.title}</h1>
           {enhanced ? <><div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-base leading-snug text-background md:text-lg">{(group ? c.cities.filter(city => circuitNights(c, city) > 0) : c.cities).map((city, index) => { const nights = circuitNights(c, city); return <span key={city} className="inline-flex items-center gap-3">{index > 0 && <span aria-hidden="true" className="h-4 w-px bg-background/40" />}<span className="whitespace-nowrap">{city}{nights > 0 && <> • {nights} {nights === 1 ? "noite" : "noites"}</>}</span></span>; })}</div>{brGuide.length > 0 && <button type="button" onClick={scrollToDepartures} className="mt-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-[#009C3B] px-4 py-2 text-left text-sm text-white shadow-md transition hover:bg-[#00852f] md:text-base"><BrFlag /><strong className="font-semibold">Saídas exclusivas com guia brasileiro:</strong><span>{brGuide.map(brGuideLabel).join(" · ")}</span></button>}</> : <p className="mt-2 text-background/90">{c.cities.join(" · ")}</p>}
         </div>
+        {group?.photos[0] && <p className="absolute bottom-3 right-4 hidden max-w-[45%] rounded bg-foreground/50 px-2 py-0.5 text-right text-[11px] leading-5 text-background md:block"><GroupPhotoCredit photo={group.photos[0]} /></p>}
       </section>
 
-      {group?.photos[0] && <p className={`${wrap} py-2 text-xs leading-5 text-muted-foreground`}><GroupPhotoCredit photo={group.photos[0]} /></p>}
+      {group?.photos[0] && <p className={`${wrap} py-2 text-xs leading-5 text-muted-foreground md:hidden`}><GroupPhotoCredit photo={group.photos[0]} /></p>}
       {c.heroCaption && <p className={`${wrap} py-2 text-xs text-muted-foreground`}>{c.heroCaption}</p>}
 
       {/* Resumo + preço */}
