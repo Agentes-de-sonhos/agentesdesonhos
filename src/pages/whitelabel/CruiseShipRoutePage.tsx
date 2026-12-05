@@ -14,7 +14,7 @@ export default function CruiseShipRoutePage({ info }: { info: AgencyDomainInfo }
   const { line, ship: shipSlug } = useParams();
   const isLuna = isLunaShip(line, shipSlug);
   const disney = canShowBagagemDisney(info.hostname, line, shipSlug) ? findDisneyDraft(shipSlug) : null;
-  const ship = disney ? withDisneyPreviewMedia(adaptDisneyDraft(disney, info.agency_name ?? "Bagagem na Mão"))
+  const ship = disney ? withDisneyPreviewMedia(adaptDisneyDraft(disney, info.agency_name ?? "Bagagem na Mão"), true)
     : isLuna && !canShowAgencyLuna(info.hostname) ? null : findCruiseShip(line, shipSlug);
   useEffect(() => {
     if (ship) document.title = `${ship.shipName} · ${info.agency_name ?? "Cruzeiros"}`;

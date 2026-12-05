@@ -59,7 +59,7 @@ export interface CruiseShipContent {
   included: { title: string; items: { title: string; text: string }[] };
   cabins: {
     eyebrow: string; titleA: string; titleB: string; text: string;
-    items: { name: string; lead: string; detail: string; image?: string | null }[];
+    items: { name: string; lead: string; detail: string; image?: string | null; imageIsRender?: boolean }[];
     note: string;
   };
   routes: {

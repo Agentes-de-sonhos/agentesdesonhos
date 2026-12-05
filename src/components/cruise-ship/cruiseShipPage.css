@@ -617,3 +617,5 @@
 @media (min-width: 640px) and (max-width: 767px) {
   .csp.csp.csp .csp-luna-season-rail > article { flex-basis: 58vw; }
 }
+
+.csp.csp.csp .csp-cabin-render { display: block; color: #565656; margin: 0 0 6px; font-size: .75rem; }

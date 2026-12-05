@@ -42,6 +42,9 @@ import photo40 from "@/assets/disney-cruise-drafts/disney-believe-believe-candid
 import photo41 from "@/assets/disney-cruise-drafts/disney-believe-believe-candidato-2.jpg.asset.json";
 import photo42 from "@/assets/disney-cruise-drafts/disney-fantasy-fantasy-exterior-reviewed.jpg.asset.json";
 import type { CruiseShipContent } from "./types";
+import bagagemCabinManifest from "./data/bagagem-disney-cabins.json";
+
+const bagagemCabins: Record<string, Record<string, { path: string; render: boolean }>> = bagagemCabinManifest;
 
 export const DISNEY_PREVIEW_PHOTOS = [
 { ...{"ship": "disney-magic", "key": "magic-candidato-1", "label": "Exterior: Disney Magic", "category": "Exterior", "render": false, "source": "https://disneyparksblog.com/dcl/beginners-guide-to-the-disney-magic/"}, url: photo0.url },
@@ -124,8 +127,8 @@ export const DISNEY_PREVIEW_VIDEOS: Record<string, { id: string; title: string }
   }
 };
 
-/** User-declared authorization, reviewed media; never called by a public ship registry. */
-export function withDisneyPreviewMedia(ship: CruiseShipContent): CruiseShipContent {
+/** Cabins from the official Disney catalog are opt-in to the Bagagem release. */
+export function withDisneyPreviewMedia(ship: CruiseShipContent, includeBagagemCabins = false): CruiseShipContent {
   const photos = DISNEY_PREVIEW_PHOTOS.filter(p => p.ship === ship.shipSlug);
   const assets = Object.fromEntries(photos.map(p => [p.key, p.url]));
   const hero = photos.find(p => p.category === "Exterior") ?? photos[0];
@@ -137,6 +140,10 @@ export function withDisneyPreviewMedia(ship: CruiseShipContent): CruiseShipConte
     "disney-wish": { "Varanda": "wish-candidato-1" },
     "disney-destiny": { "Varanda": "destiny-candidato-4" },
   };
+  const approvedCabins = includeBagagemCabins ? bagagemCabins[ship.shipSlug] : undefined;
+  for (const [category, meta] of Object.entries(approvedCabins ?? {})) {
+    assets[`bagagem-cabin-${category}`] = meta.path;
+  }
   return { ...ship, assets,
     photos: photos.map(p => ({ key: p.key, label: `${p.render && !p.label.startsWith("Render") ? "Render oficial · " : ""}${p.label}`, category: p.category })),
     photoCategories: ["Todas", ...new Set(photos.map(p => p.category))],
@@ -146,6 +153,8 @@ export function withDisneyPreviewMedia(ship: CruiseShipContent): CruiseShipConte
     credit: `© Disney.${photos.some(p => p.render) ? " Imagens de conceito identificadas como render." : ""}`,
     creditUrl: hero?.source,
     cabins: { ...ship.cabins, items: ship.cabins.items.map(c => {
+      const approved = approvedCabins?.[c.name];
+      if (approved) return { ...c, image: `bagagem-cabin-${c.name}`, imageIsRender: approved.render };
       const key = cabinMatch[ship.shipSlug]?.[c.name];
       return { ...c, image: key && assets[key] ? key : null };
     }) },

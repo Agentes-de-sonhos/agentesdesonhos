@@ -1,0 +1,118 @@
+{
+  "disney-magic": {
+    "Externa": {
+      "path": "/bagagem-na-mao/disney-cabines/magic-externa.webp",
+      "render": false
+    },
+    "Varanda": {
+      "path": "/bagagem-na-mao/disney-cabines/magic-varanda.webp",
+      "render": false
+    },
+    "Concierge e suítes": {
+      "path": "/bagagem-na-mao/disney-cabines/magic-concierge.webp",
+      "render": false
+    }
+  },
+  "disney-wonder": {
+    "Interna": {
+      "path": "/bagagem-na-mao/disney-cabines/wonder-interna.webp",
+      "render": false
+    },
+    "Externa": {
+      "path": "/bagagem-na-mao/disney-cabines/wonder-externa.webp",
+      "render": false
+    },
+    "Concierge e suítes": {
+      "path": "/bagagem-na-mao/disney-cabines/wonder-concierge.webp",
+      "render": false
+    }
+  },
+  "disney-dream": {
+    "Interna": {
+      "path": "/bagagem-na-mao/disney-cabines/dream-interna.webp",
+      "render": false
+    },
+    "Concierge e suítes": {
+      "path": "/bagagem-na-mao/disney-cabines/dream-concierge.webp",
+      "render": true
+    }
+  },
+  "disney-fantasy": {
+    "Externa": {
+      "path": "/bagagem-na-mao/disney-cabines/fantasy-externa.webp",
+      "render": false
+    },
+    "Varanda": {
+      "path": "/bagagem-na-mao/disney-cabines/fantasy-varanda.webp",
+      "render": false
+    },
+    "Concierge e suítes": {
+      "path": "/bagagem-na-mao/disney-cabines/fantasy-concierge.webp",
+      "render": false
+    }
+  },
+  "disney-wish": {
+    "Interna": {
+      "path": "/bagagem-na-mao/disney-cabines/wish-interna.webp",
+      "render": false
+    },
+    "Externa": {
+      "path": "/bagagem-na-mao/disney-cabines/wish-externa.webp",
+      "render": false
+    },
+    "Concierge e suítes": {
+      "path": "/bagagem-na-mao/disney-cabines/wish-concierge.webp",
+      "render": false
+    }
+  },
+  "disney-treasure": {
+    "Interna": {
+      "path": "/bagagem-na-mao/disney-cabines/treasure-interna.webp",
+      "render": false
+    },
+    "Externa": {
+      "path": "/bagagem-na-mao/disney-cabines/treasure-externa.webp",
+      "render": false
+    },
+    "Varanda": {
+      "path": "/bagagem-na-mao/disney-cabines/treasure-varanda.webp",
+      "render": false
+    },
+    "Concierge e suítes": {
+      "path": "/bagagem-na-mao/disney-cabines/treasure-concierge.webp",
+      "render": false
+    }
+  },
+  "disney-destiny": {
+    "Interna": {
+      "path": "/bagagem-na-mao/disney-cabines/destiny-interna.webp",
+      "render": false
+    },
+    "Externa": {
+      "path": "/bagagem-na-mao/disney-cabines/destiny-externa.webp",
+      "render": false
+    },
+    "Concierge e suítes": {
+      "path": "/bagagem-na-mao/disney-cabines/destiny-concierge.webp",
+      "render": false
+    }
+  },
+  "disney-adventure": {
+    "Interna": {
+      "path": "/bagagem-na-mao/disney-cabines/adventure-interna.webp",
+      "render": true
+    },
+    "Externa": {
+      "path": "/bagagem-na-mao/disney-cabines/adventure-externa.webp",
+      "render": true
+    },
+    "Varanda": {
+      "path": "/bagagem-na-mao/disney-cabines/adventure-varanda.webp",
+      "render": true
+    },
+    "Concierge e suítes": {
+      "path": "/bagagem-na-mao/disney-cabines/adventure-concierge.webp",
+      "render": true
+    }
+  }
+}

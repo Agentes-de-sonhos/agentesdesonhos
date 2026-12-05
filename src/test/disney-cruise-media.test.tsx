@@ -33,3 +33,26 @@ describe("Disney reviewed preview media", () => {
     }
   });
 });
+
+describe("Bagagem Disney cabin release", () => {
+  it("supplies a distinct picture for every category on the eight ships, and declares renders", () => {
+    const ships = DISNEY_EDITORIAL.ships.filter(ship => ship.shipSlug !== "disney-believe");
+    const pictures: string[] = [];
+    let renders = 0;
+    for (const ship of ships) {
+      const base = adaptDisneyDraft(ship, "Bagagem na Mão");
+      const updated = withDisneyPreviewMedia(base, true);
+      expect(updated.cabins.items).toHaveLength(4);
+      for (const cabin of updated.cabins.items) {
+        expect(cabin.image).toBeTruthy();
+        const url = updated.assets[cabin.image!];
+        expect(url).toBeTruthy();
+        pictures.push(url);
+        if (cabin.imageIsRender) renders++;
+      }
+    }
+    expect(ships).toHaveLength(8);
+    expect(new Set(pictures).size).toBe(32);
+    expect(renders).toBe(5);
+  });
+});

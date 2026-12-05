@@ -1,0 +1,206 @@
+{
+  "credit": "© Disney",
+  "publicationScope": "Bagagem na Mão",
+  "images": [
+    {
+      "ship": "disney-magic",
+      "category": "Externa",
+      "file": "magic-externa.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/magic/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/dam/wdpro-assets/dcl/finder/staterooms/galleries/mw/oceanview/deluxe/G01-DMDW-deluxe-oceanview-stateroom-1lgporthole_cat9A-01.jpg?1793120493986=",
+      "render": false
+    },
+    {
+      "ship": "disney-magic",
+      "category": "Varanda",
+      "file": "magic-varanda.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/magic/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/magic/standard-oceanview-with-verandah-stateroom/SJA04022-16x9.jpg?2026-01-09T01%3A23%3A03+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-magic",
+      "category": "Concierge e suítes",
+      "file": "magic-concierge.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/magic/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/magic/concierge-1-bedroom-suite/JML05189-16x9.jpg?2026-01-09T01%3A33%3A10+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-wonder",
+      "category": "Interna",
+      "file": "wonder-interna.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/wonder/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/wonder/deluxe-inside-staterooms/GC_03012015_7436-16x9.jpg?2025-05-17T00%3A11%3A18+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-wonder",
+      "category": "Externa",
+      "file": "wonder-externa.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/wonder/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/wonder/deluxe-oceanview-stateroom/WPS_1287-16x9.jpg?2026-01-12T15%3A36%3A12+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-wonder",
+      "category": "Concierge e suítes",
+      "file": "wonder-concierge.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/wonder/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/wonder/concierge-1-bedroom-suite/WPS_1564-16x9.jpg?2026-01-12T15%3A31%3A09+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-dream",
+      "category": "Interna",
+      "file": "dream-interna.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/dream/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/dam/wdpro-assets/dcl/finder/staterooms/galleries/df/inside/standard/G02-DDDF-standard-inside-stateroom-cat11ABC-03.jpg?1793120500435=",
+      "render": false
+    },
+    {
+      "ship": "disney-dream",
+      "category": "Concierge e suítes",
+      "file": "dream-concierge.webp",
+      "officialPage": "https://disneyparksblog.com/dcl/first-look-disney-dream-updates-coming-this-fall/",
+      "original": "https://disneyparksblog.com/app/uploads/2024/07/Disney-Dream-Update-2024-2-767x431.jpg",
+      "render": true
+    },
+    {
+      "ship": "disney-fantasy",
+      "category": "Externa",
+      "file": "fantasy-externa.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/fantasy/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/dam/wdpro-assets/dcl/finder/staterooms/galleries/df/oceanview/deluxe/G10-DDDF-deluxe-oceanview-stateroom-cat9AB-04.jpg?1793120509259=",
+      "render": false
+    },
+    {
+      "ship": "disney-fantasy",
+      "category": "Varanda",
+      "file": "fantasy-varanda.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/fantasy/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/dam/wdpro-assets/dcl/finder/staterooms/galleries/df/verandah/deluxe/G01-DDDF-deluxe-oceanview-verandah-stateroom-cat5ABCD-01.jpg?1793120509265=",
+      "render": false
+    },
+    {
+      "ship": "disney-fantasy",
+      "category": "Concierge e suítes",
+      "file": "fantasy-concierge.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/fantasy/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/dam/wdpro-assets/dcl/finder/staterooms/galleries/df/concierge/1-bedroom/G02-DDDF-concierge-1bedroom-verandah-stateroom-catT-07.jpg?1793120509332=",
+      "render": false
+    },
+    {
+      "ship": "disney-wish",
+      "category": "Interna",
+      "file": "wish-interna.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/wish/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/dam/disney-cruise-line/assets/ww-images/F314fe9A2e.jpg?1793121067044=",
+      "render": false
+    },
+    {
+      "ship": "disney-wish",
+      "category": "Externa",
+      "file": "wish-externa.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/wish/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/wish/experience/0611ZO_0065KP_JB-16x9.jpg?2023-02-01T16%3A46%3A35+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-wish",
+      "category": "Concierge e suítes",
+      "file": "wish-concierge.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/wish/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/wish/concierge-family-oceanview-with-verandah/JML05849-16x9.jpg?2026-01-22T18%3A29%3A36+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-treasure",
+      "category": "Interna",
+      "file": "treasure-interna.webp",
+      "officialPage": "https://disneycruise.disney.go.com/ships/deck-plans/treasure/2053/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/treasure/staterooms/1027ZM_0299KP_JB-1x1.jpg?2025-05-07T19%3A39%3A02+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-treasure",
+      "category": "Externa",
+      "file": "treasure-externa.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/treasure/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/treasure/oceanview-staterooms/1031ZM_0743KP_JB-2-16x9.jpg?2025-05-21T18%3A18%3A58+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-treasure",
+      "category": "Varanda",
+      "file": "treasure-varanda.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/treasure/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/treasure/verandah-staterooms/1116ZM_0234OK_JB-2-16x9.jpg?2025-05-21T18%3A18%3A58+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-treasure",
+      "category": "Concierge e suítes",
+      "file": "treasure-concierge.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/treasure/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/treasure/staterooms/1031ZM_0448KP_JB-16x9.jpg?2025-05-07T16%3A31%3A26+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-destiny",
+      "category": "Interna",
+      "file": "destiny-interna.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/destiny/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/destiny/landing-page/DCL_Destiny_Stateroom_Inside-2.jpg?2026-11-09T18%3A29%3A10+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-destiny",
+      "category": "Externa",
+      "file": "destiny-externa.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/destiny/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/destiny/landing-page/DCL_Destiny_Stateroom_Deluxe_Oceanview-2.jpg?2026-11-09T18%3A29%3A10+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-destiny",
+      "category": "Concierge e suítes",
+      "file": "destiny-concierge.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/destiny/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/destiny/landing-page/DCL_Destiny_Stateroom_1-Story_IncrediSuite.jpg?2026-11-09T18%3A29%3A10+00%3A00=",
+      "render": false
+    },
+    {
+      "ship": "disney-adventure",
+      "category": "Interna",
+      "file": "adventure-interna.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/adventure/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/adventure/10b10c10d/10B10C10D-Mermaid-Deluxe-Inside-Stateroom-BedView-16x9.jpg?2024-11-08T01%3A12%3A55+00%3A00=",
+      "render": true
+    },
+    {
+      "ship": "disney-adventure",
+      "category": "Externa",
+      "file": "adventure-externa.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/adventure/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/adventure/8a/8A-Mermaid-BedView-16x9.jpg?2024-11-08T01%3A06%3A21+00%3A00=",
+      "render": true
+    },
+    {
+      "ship": "disney-adventure",
+      "category": "Varanda",
+      "file": "adventure-varanda.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/adventure/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/adventure/6a/6A6B6C6D-Mermaid-BedView-16x9.jpg?2024-11-08T01%3A04%3A36+00%3A00=",
+      "render": true
+    },
+    {
+      "ship": "disney-adventure",
+      "category": "Concierge e suítes",
+      "file": "adventure-concierge.webp",
+      "officialPage": "https://disneycruise.disney.go.com/pt-br/ships/adventure/staterooms-overview/",
+      "original": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/vision-dam/digital/parks-platform/parks-global-assets/disney-cruise-line/staterooms/adventure/4d/4D-Thor-MainBedroom-16x9.jpg?2024-11-08T01%3A00%3A25+00%3A00=",
+      "render": true
+    }
+  ]
+}

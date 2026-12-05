@@ -392,8 +392,8 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           >
             {ship.cabins.items.map((c) => (
               <article className="cabin" key={c.name}>
-                <div className="cabin-visual">{c.image ? <img loading="lazy" src={img(c.image)} alt={`Imagem ilustrativa da categoria ${c.name}`} /> : <div className="csp-cabin-no-photo"><span>{c.name}</span><small>Consulte a configuração da categoria</small></div>}</div>
-                <div className="cabin-copy"><h3>{c.name}</h3><p>{c.lead}{lunaEditorial && c.detail ? ` ${c.detail}` : ""}</p>{!lunaEditorial && <details><summary>Conhecer a categoria +</summary><p>{c.detail}</p></details>}<button onClick={() => chooseCabin(c.name)}>Tenho interesse ↗</button></div>
+                <div className="cabin-visual">{c.image ? <img loading="lazy" src={img(c.image)} alt={`${c.imageIsRender ? "Representação artística" : "Imagem ilustrativa"} da categoria ${c.name}`} /> : <div className="csp-cabin-no-photo"><span>{c.name}</span><small>Consulte a configuração da categoria</small></div>}</div>
+                <div className="cabin-copy"><h3>{c.name}</h3>{c.imageIsRender && <small className="csp-cabin-render">Representação artística oficial</small>}<p>{c.lead}{lunaEditorial && c.detail ? ` ${c.detail}` : ""}</p>{!lunaEditorial && <details><summary>Conhecer a categoria +</summary><p>{c.detail}</p></details>}<button onClick={() => chooseCabin(c.name)}>Tenho interesse ↗</button></div>
               </article>
             ))}
           </div>
