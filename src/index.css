@@ -3105,3 +3105,8 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   background-color: #fff !important;
   background-image: none !important;
 }
+
+/* Bagagem na Mão — only the boarding block in the Elas Viajam template. */
+.circuit-all-white > .circuit-bagagem-boarding-tint {
+  background: var(--wl-mundo-gradient, linear-gradient(180deg, #fff 40%, #effbfa 100%));
+}

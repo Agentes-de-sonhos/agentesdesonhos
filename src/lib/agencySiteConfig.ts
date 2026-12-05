@@ -117,7 +117,7 @@ export type AgencyImageSlot =
   | "dricaLondon" | "capitaisItalia" | "dricaJapan" | "dricaPrague"
   | "litoral" | "resort" | "cruzeiro" | "europa" | "europaCastelo" | "parques"
   | "immMachuPicchu" | "immViennaNight" | "immLesteEuropeu" | "immCruise" | "immDisneyCastle"
-  | "bagagemDisneyCruise" | "bagagemCanada" | "bagagemIberostarWaves"
+  | "bagagemDisneyCruise" | "bagagemCanada" | "bagagemIberostarWaves" | "bagagemPisa" | "bagagemCasteloCinderela" | "bagagemMendozaVendimia"
   | "caribeMexico" | "curtiCaribe" | "curtiBrasil" | "curtiCruzeiros" | "curtiNovaYork" | "orlandoMagicKingdom" | "portugalBelem" | "fernandoNoronha" | "cancun" | "mendoza" | "cruzeiroDisneyWish" | "nordesteResort" | "iberostarPraiaDoForte"
   | "heroVarenna" | "heroSantoriniShip" | "heroMundoGrupoVideo" | "heroMundoEuropaVideo" | "heroMundoEuropaFoto" | "heroMundoGrupoFoto" | "mundoGreciaVanessa" | "mundoNclDestaque" | "heroMundoDesenhadaVideo" | "heroMundoPlacasFoto" | "heroAirportTraveler" | "heroJuMagicKingdom" | "curtiHolambra" | "essyaMural"
   | "requinteSafari" | "requinteNeve"
@@ -186,7 +186,7 @@ export interface AgencyHeroSlide {
   /** Imagem editorial opcional por slide; ausente preserva o fallback atual. */
   image?: AgencyImageSlot;
   /** Recorte responsivo opcional da foto, resolvido pela apresentação. */
-  focalPoint?: "varenna" | "santoriniShip" | "airportTraveler" | "juMagicKingdom" | "bagagemOrlando" | "amandaRight" | "mundoGrupoFaces" | "mundoPlacas";
+  focalPoint?: "varenna" | "santoriniShip" | "airportTraveler" | "juMagicKingdom" | "bagagemOrlando" | "bagagemPisa" | "amandaRight" | "mundoGrupoFaces" | "mundoPlacas";
   /** Limita a largura do texto quando o assunto principal ocupa a direita. */
   textWidth?: "narrowLeft";
   order: number;

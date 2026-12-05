@@ -57,7 +57,12 @@ describe("home oficial da Bagagem na Mão", () => {
     fireEvent.click(controls.getByRole("button", { name: "Próximo destaque" }));
     expect(screen.getByRole("heading", { name: "Dos parques ao navio, sem apertar o roteiro" })).toBeInTheDocument();
     fireEvent.click(controls.getByRole("button", { name: "Próximo destaque" }));
-    expect(screen.getByRole("heading", { name: "Sua família não viaja em modo padrão" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "A Europa no seu ritmo" })).toBeInTheDocument();
+    expect(container.querySelector('#topo img[src="/bagagem-na-mao/pisa-eva-hamitaj.webp"]')).toHaveClass("object-[72%_center]", "md:object-[center_45%]");
+    expect(container.querySelectorAll("#destinos [data-destination]")).toHaveLength(6);
+    expect(container.querySelector('[data-destination="europa"] img')).toHaveAttribute("src", "/bagagem-na-mao/pisa-eva-hamitaj.webp");
+    expect(container.querySelector('[data-destination="parques"] img')).toHaveAttribute("src", "/bagagem-na-mao/castelo-cinderela-poppy-martinez.webp");
+    expect(container.querySelector('[data-destination="elas-viajam-mendoza"]')).toHaveAttribute("href", "/circuitos/mendoza-vendimia-2027");
     expect(screen.getByRole("heading", { name: "O que você deseja planejar?" })).toBeInTheDocument();
     expect(within(container.querySelector<HTMLElement>("#cotacao")!).getByRole("button", { name: "Solicitar" })).toBeInTheDocument();
     const clubMed = within(screen.getByTestId("club-med-snow-home"));

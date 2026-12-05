@@ -1,3 +1,4 @@
+import bagagemMendozaVendimia from "@/assets/elas-viajam/mendoza-vendimia-2027-0.webp.asset.json";
 import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
 import { additionalFlightAgencyForHost, isDestinosJuFlightHost, isImmFlightHomePreview } from "@/lib/immFlightSpotlight";
 import { resortsMapPaletteForProfile } from "@/components/resorts-brasil/InnovatiResortsMapSvg";
@@ -218,6 +219,9 @@ const DESTINATION_IMAGES: Record<string, string> = {
   bagagemOrlandoMarcia: "/bagagem-na-mao/marcia-castelo-orlando.webp",
   bagagemDisneyCruise: "/bagagem-na-mao/marcia-cruzeiro-disney.webp",
   bagagemCanada: "/bagagem-na-mao/canada-lago-moraine.webp",
+  bagagemPisa: "/bagagem-na-mao/pisa-eva-hamitaj.webp",
+  bagagemCasteloCinderela: "/bagagem-na-mao/castelo-cinderela-poppy-martinez.webp",
+  bagagemMendozaVendimia: bagagemMendozaVendimia.url,
   bagagemIberostarWaves: "/resorts/iberostar-bahia/0.jpg",
   arenaRafaelSnow: arenaRafaelSnow.url,
   arenaIberostarLicensed: arenaIberostarLicensed.url,
@@ -829,6 +833,7 @@ export default function AgencySiteHome({
     airportTraveler: "object-[68%_center] md:object-[64%_28%]",
     juMagicKingdom: "object-[74%_center] md:object-[70%_30%]",
     bagagemOrlando: "object-[79%_center] md:object-[center_30%]",
+    bagagemPisa: "object-[72%_center] md:object-[center_45%]",
     amandaRight: "object-[74%_24%] sm:object-[72%_24%] md:object-[72%_24%]",
     // O Mundo em Cores slide 3: rostos das quatro no topo — ancora no alto.
     mundoGrupoFaces: "object-[80%_28%] md:object-[center_28%]",
@@ -1391,7 +1396,7 @@ export default function AgencySiteHome({
                       <img
                         src={DESTINATION_IMAGES[d.image]}
                         style={d.imagePosition ? { objectPosition: d.imagePosition } : undefined}
-                        alt={d.image === "immMachuPicchu" ? "Ruínas de Machu Picchu e montanhas dos Andes, no Peru" : d.label ? `${d.title} — ${d.label}` : d.title}
+                        alt={d.image === "immMachuPicchu" ? "Ruínas de Machu Picchu e montanhas dos Andes, no Peru" : d.image === "bagagemPisa" ? "Torre de Pisa e Catedral da Praça dos Milagres, na Itália" : d.image === "bagagemCasteloCinderela" ? "Castelo da Cinderela no Magic Kingdom, em Orlando" : d.label ? `${d.title} — ${d.label}` : d.title}
                         loading="lazy"
                         className="h-[360px] w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03] md:h-full"
                       />
@@ -1418,6 +1423,11 @@ export default function AgencySiteHome({
                     );
                   })}
                 </div>
+                {bagagemOfficial && (
+                  <p className="mt-4 text-right text-[11px] leading-relaxed text-muted-foreground">
+                    Fotos: <a className="underline" href="https://www.pexels.com/photo/leaning-tower-of-pisa-on-a-clear-day-36435319/" target="_blank" rel="noopener noreferrer">Pisa: Eva Hamitaj</a> · <a className="underline" href="https://www.pexels.com/photo/majestic-cinderella-castle-in-disney-world-34262762/" target="_blank" rel="noopener noreferrer">Castelo da Cinderela: Poppy Martinez</a> · <a className="underline" href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Licença Pexels</a>
+                  </p>
+                )}
                 {profile.destinationCredits?.length ? (
                   <p data-testid="destination-credits" className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
                     Fotos:{" "}
@@ -2418,7 +2428,9 @@ export default function AgencySiteHome({
           {profile.heroPresentation?.overlay !== "none" && (
           <div
             className={
-              editorial
+              bagagemOfficial
+                ? "absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent md:from-black/55 md:via-black/20"
+                : editorial
                 ? profile.heroPresentation?.overlay === "strongLeft"
                   ? "absolute inset-0 bg-gradient-to-r from-[hsl(220_12%_7%/0.96)] via-[hsl(220_12%_7%/0.7)] to-[hsl(220_12%_7%/0.12)] md:from-[hsl(220_12%_7%/0.94)] md:via-[hsl(220_12%_7%/0.58)] md:to-[hsl(220_12%_7%/0.06)]"
                   : "absolute inset-0 bg-gradient-to-r from-[hsl(220_12%_7%/0.9)] via-[hsl(220_12%_7%/0.6)] to-[hsl(220_12%_7%/0.05)]"
@@ -2426,12 +2438,13 @@ export default function AgencySiteHome({
             }
           />
           )}
-          {editorial && profile.heroPresentation?.overlay !== "none" && (
+          {editorial && !bagagemOfficial && profile.heroPresentation?.overlay !== "none" && (
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-[hsl(220_12%_7%/0.6)] via-[hsl(220_12%_7%/0.28)] to-[hsl(220_12%_7%/0.18)] md:bg-gradient-to-t md:from-[hsl(220_12%_7%/0.45)] md:via-transparent md:to-transparent"
             />
           )}
+          {bagagemOfficial && <style>{`#topo h1, #topo p { text-shadow: 0 2px 10px hsl(220 15% 8% / .65), 0 1px 3px hsl(220 15% 8% / .62); }`}</style>}
           {profile.heroPresentation?.overlay === "none" && (
             <>
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[hsl(220_12%_7%/0.5)] via-[hsl(220_12%_7%/0.22)] to-transparent md:from-[hsl(220_12%_7%/0.42)] md:via-[hsl(220_12%_7%/0.14)]" />

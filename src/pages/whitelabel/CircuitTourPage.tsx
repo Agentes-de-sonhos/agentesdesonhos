@@ -223,7 +223,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
 
       
       {/* Saídas */}
-      <section id="saidas-garantidas" className={`${group ? "bg-card" : "wl-alt-gradient"} scroll-mt-24`}><div className={`${wrap} ${sp}`}>
+      <section id="saidas-garantidas" className={`${c.allSectionsWhite && resolveSiteProfile(info.hostname).key === "bagagemNaMaoOfficial" ? "circuit-bagagem-boarding-tint" : group ? "bg-card" : "wl-alt-gradient"} scroll-mt-24`}><div className={`${wrap} ${sp}`}>
         <p className={eyebrow}>{enhanced ? "Escolha sua data de embarque" : "Calendário"}</p>
         <h2 className={h2}>{c.departuresTitle ?? (enhanced ? "Saídas garantidas aos domingos" : "Saídas garantidas")}</h2>
         {enhanced && <p className={`mt-3 text-base leading-7 text-muted-foreground${rail ? "" : " max-w-2xl"}`}>

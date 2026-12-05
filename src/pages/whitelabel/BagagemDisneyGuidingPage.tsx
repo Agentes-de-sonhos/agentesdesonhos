@@ -74,9 +74,19 @@ export default function BagagemDisneyGuidingPage({ preview = false }: { preview?
       <Accordion type="single" collapsible>{page.duvidas.perguntas.map((faq, index) => <AccordionItem key={faq.pergunta} value={`guiding-faq-${index}`}><AccordionTrigger className="gap-4 text-left text-base font-semibold">{faq.pergunta}</AccordionTrigger><AccordionContent className={body}>{faq.resposta}</AccordionContent></AccordionItem>)}</Accordion>
     </div></section>
 
-    <section className="bg-background"><div className={`${container} py-12 md:py-16`}>
-      <Heading eyebrow="FALE COM A MÁRCIA" title={page.encerramento.titulo} />
-      <p className={`${body} max-w-3xl`}>{page.encerramento.texto}</p><p className="mt-5 font-semibold">{page.encerramento.assinatura}</p><div className="mt-7"><Contact>{page.encerramento.acao}</Contact></div>
-    </div></section>
+    <section aria-labelledby="guiding-marcia-title" className="relative isolate overflow-hidden bg-white">
+      <div className={`${container} relative z-10 py-10 md:py-14 lg:py-16`}>
+        <div className="max-w-xl md:w-[49%]">
+          <Heading id="guiding-marcia-title" eyebrow="FALE COM A MÁRCIA" title={page.encerramento.titulo} />
+          <p className={body}>{page.encerramento.texto}</p>
+          <p className="mt-5 font-semibold">{page.encerramento.assinatura}</p>
+          <div className="mt-7"><Contact>{page.encerramento.acao}</Contact></div>
+        </div>
+      </div>
+      <div className="pointer-events-none relative aspect-[3/2] md:absolute md:inset-y-0 md:right-0 md:w-[54%] md:aspect-auto">
+        <img src="/bagagem-na-mao/guiamento-disney/marcia-no-magic-kingdom.webp" alt="Ilustração da mascote da Márcia na Main Street, em frente ao Castelo da Cinderela" width={1420} height={947} loading="lazy" decoding="async" className="h-full w-full object-cover object-[65%_38%]" />
+        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-white via-transparent to-transparent md:bg-gradient-to-r md:from-white md:via-white/0" />
+      </div>
+    </section>
   </article>;
 }

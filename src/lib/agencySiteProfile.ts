@@ -1373,7 +1373,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     hero: [
       { kicker: "ORLANDO EM FAMÍLIA", title: "Mais tempo nos parques. Menos correria entre eles.", subtitle: "Disney, Universal, ingressos e hospedagem no mesmo planejamento, com dias de descanso entre os parques e atenção às idades das crianças.", image: "bagagemOrlandoMarcia", focalPoint: "bagagemOrlando", order: 1, enabled: true },
       { kicker: "DISNEY CRUISE LINE", title: "Dos parques ao navio, sem apertar o roteiro", subtitle: "A Márcia ajuda a escolher navio, cabine e porto de embarque e a encaixar o cruzeiro antes ou depois dos dias em Orlando.", image: "cruzeiroDisneyWish", order: 2, enabled: true },
-      { kicker: "VIAGENS SOB MEDIDA COM MÁRCIA BACCARINI", title: "Sua família não viaja em modo padrão", subtitle: "Da primeira conversa ao embarque, a Márcia monta o roteiro com vocês: o que vale incluir, o que pode ficar de fora e onde deixar tempo livre.", image: "bagagemCanada", imageCredit: { author: "Gorgo", source: "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg", license: "domínio público", licenseUrl: "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg#Licensing" }, order: 3, enabled: true },
+      { kicker: "EUROPA SOB MEDIDA", title: "A Europa no seu ritmo", subtitle: "Da primeira conversa ao embarque, a Márcia monta seu roteiro pela Europa com você, da escolha das cidades aos dias livres para descobrir cada lugar no seu ritmo.", image: "bagagemPisa", focalPoint: "bagagemPisa", imageCredit: { author: "Eva Hamitaj", source: "https://www.pexels.com/photo/leaning-tower-of-pisa-on-a-clear-day-36435319/", license: "Licença Pexels", licenseUrl: "https://www.pexels.com/license/" }, order: 3, enabled: true },
     ],
     requestCenter: {
       ...BAGAGEM_NA_MAO_PREVIEW_PROFILE.requestCenter,
@@ -1469,12 +1469,18 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         position: "center 25%",
       }],
     },
-    destinations: BAGAGEM_NA_MAO_PREVIEW_PROFILE.destinations?.map((destination) => {
-      if (destination.key === "eua-canada") return { ...destination, key: "canada", image: "bagagemCanada", label: "Canadá", title: "Canadá", text: "Combine as Montanhas Rochosas e os lagos de Banff com cidades canadenses em um roteiro sob medida." };
-      if (destination.key === "resorts-all-inclusive") return { ...destination, image: "bagagemIberostarWaves", label: "Praia do Forte · Bahia", title: "Iberostar Waves Bahia", text: "Resort all-inclusive à beira-mar na Praia do Forte, para descansar e aproveitar a Bahia em família.", href: "/resorts-brasil/iberostar-bahia", ctaLabel: "Conhecer o resort" };
-      if (destination.key === "cruzeiros") return { ...destination, image: "bagagemDisneyCruise", imagePosition: "center 28%" };
+    destinations: [...(BAGAGEM_NA_MAO_PREVIEW_PROFILE.destinations ?? []).map((destination) => {
+      if (destination.key === "eua-canada") return { ...destination, key: "canada", image: "bagagemCanada" as const, label: "Canadá", title: "Canadá", text: "Combine as Montanhas Rochosas e os lagos de Banff com cidades canadenses em um roteiro sob medida." };
+      if (destination.key === "resorts-all-inclusive") return { ...destination, image: "bagagemIberostarWaves" as const, label: "Praia do Forte · Bahia", title: "Iberostar Waves Bahia", text: "Resort all-inclusive à beira-mar na Praia do Forte, para descansar e aproveitar a Bahia em família.", href: "/resorts-brasil/iberostar-bahia", ctaLabel: "Conhecer o resort" };
+      if (destination.key === "cruzeiros") return { ...destination, image: "bagagemDisneyCruise" as const, imagePosition: "center 28%" };
+      if (destination.key === "europa") return { ...destination, image: "bagagemPisa" as const, imagePosition: "65% 47%" };
+      if (destination.key === "parques") return { ...destination, image: "bagagemCasteloCinderela" as const, imagePosition: "center 34%" };
       return destination;
-    }),
+    }), {
+      key: "elas-viajam-mendoza", image: "bagagemMendozaVendimia", label: "Grupo Elas Viajam",
+      title: "Mendoza & Vendimia", text: "Vinícolas e a Festa da Vendimia em um roteiro em grupo para mulheres aos pés dos Andes.",
+      href: "/circuitos/mendoza-vendimia-2027", ctaLabel: "Conhecer o roteiro", service: "pacotes", enabled: true, order: 6,
+    }],
     seo: { title: "Bagagem na Mão Viagens", description: "Orlando, Nova York, cruzeiros e viagens em família com planejamento e suporte da Bagagem na Mão Viagens, no Rio de Janeiro." },
   },
   curtiViagensBriefing20: CURTI_VIAGENS_PREVIEW_PROFILE,
