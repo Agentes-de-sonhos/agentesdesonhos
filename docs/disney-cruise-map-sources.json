@@ -1,0 +1,254 @@
+{
+  "checkedAt": "2026-12-05",
+  "cityDataset": "https://download.geonames.org/export/dump/cities500.zip",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "geography": "Natural Earth 1:110m countries, public domain",
+  "geographySource": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson",
+  "points": [
+    {
+      "label": "Galveston",
+      "referenceCity": "Galveston",
+      "geonamesId": "4692883",
+      "source": "https://www.geonames.org/4692883/"
+    },
+    {
+      "label": "Vancouver",
+      "referenceCity": "Vancouver",
+      "geonamesId": "6173331",
+      "source": "https://www.geonames.org/6173331/"
+    },
+    {
+      "label": "San Diego",
+      "referenceCity": "San Diego",
+      "geonamesId": "5391811",
+      "source": "https://www.geonames.org/5391811/"
+    },
+    {
+      "label": "Fort Lauderdale",
+      "referenceCity": "Fort Lauderdale",
+      "geonamesId": "4155966",
+      "source": "https://www.geonames.org/4155966/"
+    },
+    {
+      "label": "Port Canaveral",
+      "referenceCity": "Cape Canaveral",
+      "geonamesId": "4149959",
+      "source": "https://www.geonames.org/4149959/"
+    },
+    {
+      "label": "Barcelona",
+      "referenceCity": "Barcelona",
+      "geonamesId": "3128760",
+      "source": "https://www.geonames.org/3128760/"
+    },
+    {
+      "label": "Civitavecchia (Roma)",
+      "referenceCity": "Civitavecchia",
+      "geonamesId": "3178587",
+      "source": "https://www.geonames.org/3178587/"
+    },
+    {
+      "label": "Singapura",
+      "referenceCity": "Singapore",
+      "geonamesId": "1880252",
+      "source": "https://www.geonames.org/1880252/"
+    },
+    {
+      "label": "Nova York",
+      "referenceCity": "New York City",
+      "geonamesId": "5128581",
+      "source": "https://www.geonames.org/5128581/"
+    },
+    {
+      "label": "Nassau",
+      "referenceCity": "Nassau",
+      "geonamesId": "3571824",
+      "source": "https://www.geonames.org/3571824/"
+    },
+    {
+      "label": "Cozumel",
+      "referenceCity": "Cozumel",
+      "geonamesId": "3530103",
+      "source": "https://www.geonames.org/3530103/"
+    },
+    {
+      "label": "Progreso",
+      "referenceCity": "Progreso",
+      "geonamesId": "3521108",
+      "source": "https://www.geonames.org/3521108/"
+    },
+    {
+      "label": "Skagway",
+      "referenceCity": "Skagway",
+      "geonamesId": "5557317",
+      "source": "https://www.geonames.org/5557317/"
+    },
+    {
+      "label": "Icy Strait Point",
+      "referenceCity": "Hoonah",
+      "geonamesId": "5847155",
+      "source": "https://www.geonames.org/5847155/"
+    },
+    {
+      "label": "Ketchikan",
+      "referenceCity": "Ketchikan",
+      "geonamesId": "5554428",
+      "source": "https://www.geonames.org/5554428/"
+    },
+    {
+      "label": "Ward Cove / Ketchikan",
+      "referenceCity": "Ketchikan",
+      "geonamesId": "5554428",
+      "source": "https://www.geonames.org/5554428/"
+    },
+    {
+      "label": "Juneau",
+      "referenceCity": "Juneau",
+      "geonamesId": "5554072",
+      "source": "https://www.geonames.org/5554072/"
+    },
+    {
+      "label": "Ensenada",
+      "referenceCity": "Ensenada",
+      "geonamesId": "4006702",
+      "source": "https://www.geonames.org/4006702/"
+    },
+    {
+      "label": "Cabo San Lucas",
+      "referenceCity": "Cabo San Lucas",
+      "geonamesId": "3985710",
+      "source": "https://www.geonames.org/3985710/"
+    },
+    {
+      "label": "Puerto Vallarta",
+      "referenceCity": "Puerto Vallarta",
+      "geonamesId": "3991328",
+      "source": "https://www.geonames.org/3991328/"
+    },
+    {
+      "label": "Cartagena",
+      "referenceCity": "Cartagena",
+      "geonamesId": "3687238",
+      "source": "https://www.geonames.org/3687238/"
+    },
+    {
+      "label": "Cartagena (Espanha)",
+      "referenceCity": "Cartagena",
+      "geonamesId": "2520058",
+      "source": "https://www.geonames.org/2520058/"
+    },
+    {
+      "label": "Catalina Island",
+      "referenceCity": "Avalon",
+      "geonamesId": "5325305",
+      "source": "https://www.geonames.org/5325305/"
+    },
+    {
+      "label": "Philipsburg (St. Maarten)",
+      "referenceCity": "Philipsburg",
+      "geonamesId": "3513392",
+      "source": "https://www.geonames.org/3513392/"
+    },
+    {
+      "label": "St. Maarten",
+      "referenceCity": "Philipsburg",
+      "geonamesId": "3513392",
+      "source": "https://www.geonames.org/3513392/"
+    },
+    {
+      "label": "San Juan",
+      "referenceCity": "San Juan",
+      "geonamesId": "4568127",
+      "source": "https://www.geonames.org/4568127/"
+    },
+    {
+      "label": "Porto Rico",
+      "referenceCity": "San Juan",
+      "geonamesId": "4568127",
+      "source": "https://www.geonames.org/4568127/"
+    },
+    {
+      "label": "Falmouth",
+      "referenceCity": "Falmouth",
+      "geonamesId": "3490520",
+      "source": "https://www.geonames.org/3490520/"
+    },
+    {
+      "label": "Grand Cayman",
+      "referenceCity": "George Town",
+      "geonamesId": "3580661",
+      "source": "https://www.geonames.org/3580661/"
+    },
+    {
+      "label": "Gibraltar",
+      "referenceCity": "Gibraltar",
+      "geonamesId": "2411585",
+      "source": "https://www.geonames.org/2411585/"
+    },
+    {
+      "label": "Madeira",
+      "referenceCity": "Funchal",
+      "geonamesId": "2267827",
+      "source": "https://www.geonames.org/2267827/"
+    },
+    {
+      "label": "Bonaire",
+      "referenceCity": "Kralendijk",
+      "geonamesId": "3513563",
+      "source": "https://www.geonames.org/3513563/"
+    },
+    {
+      "label": "Aruba",
+      "referenceCity": "Oranjestad",
+      "geonamesId": "3577154",
+      "source": "https://www.geonames.org/3577154/"
+    },
+    {
+      "label": "Santa Lúcia",
+      "referenceCity": "Castries",
+      "geonamesId": "3576812",
+      "source": "https://www.geonames.org/3576812/"
+    },
+    {
+      "label": "Dominica",
+      "referenceCity": "Roseau",
+      "geonamesId": "3575635",
+      "source": "https://www.geonames.org/3575635/"
+    },
+    {
+      "label": "Antígua",
+      "referenceCity": "Saint John’s",
+      "geonamesId": "3576022",
+      "source": "https://www.geonames.org/3576022/"
+    },
+    {
+      "label": "Tortola",
+      "referenceCity": "Road Town",
+      "geonamesId": "3577430",
+      "source": "https://www.geonames.org/3577430/"
+    },
+    {
+      "label": "St. Thomas",
+      "referenceCity": "Charlotte Amalie",
+      "geonamesId": "4795467",
+      "source": "https://www.geonames.org/4795467/"
+    },
+    {
+      "label": "Langkawi",
+      "referenceCity": "Kuah",
+      "geonamesId": "1222396",
+      "source": "https://www.geonames.org/1222396/"
+    }
+  ],
+  "islands": [
+    {
+      "label": "Disney Castaway Cay",
+      "source": "https://en.wikipedia.org/wiki/Castaway_Cay",
+      "coordinates": [
+        26.090556,
+        -77.539972
+      ]
+    }
+  ],
+  "limitations": "City or island reference points, not exact terminal positions. No guessed points for unmapped destinations. Only verified complete sequence can have a schematic line; 36 other examples remain unordered."
+}

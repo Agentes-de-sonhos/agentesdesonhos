@@ -75,8 +75,8 @@ export interface CruiseShipContent {
     /** Official products whose complete port sequence is not yet verified. Never draw inferred routes. */
     announcements?: { id: string; title: string; n: number; region: string; text: string; dates: string[]; note: string; source: string }[];
     summaries?: { title: string; duration: string; text: string; source: string }[];
-    /** Official itinerary products with a verified day order but no published dates (no inferred dates/prices). */
-    products?: { code: string; region: string; nights: number; title: string; days: { day: number; port: string }[]; source: string }[];
+    /** Verified products, or explicitly unordered editorial examples. Never infer missing days. */
+    products?: { code: string; region: string; nights: number; title: string; days: { day: number; port: string }[]; source: string; exampleDate?: string; unorderedPorts?: string[]; note?: string }[];
   };
   quote: { eyebrow: string; titleA: string; titleB: string; textA: string; textB: string };
   sources?: { label: string; url: string }[];

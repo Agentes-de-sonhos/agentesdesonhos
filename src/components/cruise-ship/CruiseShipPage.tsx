@@ -10,6 +10,7 @@ import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { Input } from "@/components/ui/input";
 import { brazilToday } from "@/lib/cruiseShips/season";
 import { agencySiteHref } from "@/lib/agencyContextLink";
+import { cruiseProductMap } from "@/lib/cruiseShips/productMap";
 
 /**
  * Shared cruise ship page (approved Harmony layout). Rendered INSIDE the
@@ -32,7 +33,7 @@ function openDialog(d: HTMLDialogElement | null) { if (d && !d.open) { if (typeo
 function closeDialog(d: HTMLDialogElement | null) { if (d) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); } }
 
 function MediaCredit({ ship }: { ship: CruiseShipContent }) {
-  return <div className="media-line media-credit"><span>{ship.credit} {ship.shipSlug === "norwegian-luna" && ship.creditUrl ? <a href={ship.creditUrl} target="_blank" rel="noopener noreferrer">Acervo oficial da NCL ↗</a> : "Fonte: site oficial da companhia."}</span></div>;
+  return <div className="media-line media-credit"><span>{ship.credit} {(ship.shipSlug === "norwegian-luna" || ship.lineSlug === "disney-cruise-line") && ship.creditUrl ? <a href={ship.creditUrl} target="_blank" rel="noopener noreferrer">{ship.shipSlug === "norwegian-luna" ? "Acervo oficial da NCL ↗" : "Fonte oficial da companhia ↗"}</a> : "Fonte: site oficial da companhia."}</span></div>;
 }
 
 export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle, draftPreview }: {
@@ -42,8 +43,8 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   previewRouteStyle?: { waterColor: string; compactSummaries: boolean };
   /** Optional review-only slots. Never permit simulated submission on a real tenant. */
   draftPreview?: {
-    gallery: ReactNode;
-    routes: (select: (id: string) => void) => ReactNode;
+    gallery?: ReactNode;
+    routes?: (select: (id: string) => void) => ReactNode;
     routeOptions: { id: string; label: string }[];
     validForm: (form: CruiseQuoteForm) => boolean;
   };
@@ -171,7 +172,9 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const [productCode, setProductCode] = useState(products.find(p => p.region === productRegions[0])?.code ?? "");
   useEffect(() => { setProductCode(c => regionProducts.some(p => p.code === c) ? c : regionProducts[0]?.code ?? ""); }, [productRegion]); // eslint-disable-line react-hooks/exhaustive-deps
   const product = products.find(p => p.code === productCode) ?? null;
-  const mapPorts = useMemo(() => variant?.ports ?? product?.days.map(d => d.port).filter(p => ship.routes.coordinates[p]) ?? [], [variant, product, ship]);
+  const productMap = useMemo(() => cruiseProductMap(product, ship.routes.coordinates), [product, ship]);
+  const mapPorts = useMemo(() => variant?.ports ?? productMap.ports, [variant, productMap]);
+  const drawMapLine = variant ? true : productMap.drawLine;
   const months = variant ? variantMonths(variant) : [];
 
   const mapEl = useRef<HTMLDivElement>(null);
@@ -184,6 +187,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   useEffect(() => {
     let cancelled = false;
     if (!mapEl.current || typeof window === "undefined") return;
+    setMapReady(false);
     import("leaflet").then((mod) => {
       const L = (mod as unknown as { default?: typeof import("leaflet") }).default ?? mod;
       if (cancelled || !mapEl.current || mapRef.current) return;
@@ -211,7 +215,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
     const layer = L.layerGroup().addTo(map);
     layerRef.current = layer;
     const points = mapPorts.map((p) => ship.routes.coordinates[p]).filter(Boolean) as [number, number][];
-    L.polyline(points, { color, weight: 2, dashArray: "5 8", opacity: 0.65 }).addTo(layer);
+    if (drawMapLine) L.polyline(points, { color, weight: 2, dashArray: "5 8", opacity: 0.65 }).addTo(layer);
     [...new Set(mapPorts)].forEach((p, i) => {
       const c = ship.routes.coordinates[p];
       if (!c) return;
@@ -220,7 +224,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
     });
     map.invalidateSize();
     if (points.length) map.fitBounds(points, { paddingTopLeft: [65, 55], paddingBottomRight: [100, 40], maxZoom: 7 });
-  }, [mapPorts, mapReady, ship]);
+  }, [mapPorts, mapReady, ship, drawMapLine]);
 
   const scrollTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -391,7 +395,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
 
         <section id="csp-roteiros">
           <div className="section-head route-section-head"><div><div className="eyebrow">{ship.routes.eyebrow}</div><h2>{ship.routes.titleA}<em>{ship.routes.titleB}</em></h2></div><p>{ship.routes.text}</p></div>
-          {draft ? draft.routes(id => { setRouteChoice(id); setRouteVariant(null); setRouteDate(""); rootRef.current?.querySelector("#csp-orcamento")?.scrollIntoView?.({ behavior: "smooth" }); }) : products.length > 0 ? <div data-testid="product-routes">
+          {draft?.routes ? draft.routes(id => { setRouteChoice(id); setRouteVariant(null); setRouteDate(""); rootRef.current?.querySelector("#csp-orcamento")?.scrollIntoView?.({ behavior: "smooth" }); }) : products.length > 0 ? <div data-testid="product-routes">
             {lunaEditorial && <p className="csp-luna-swipe-hint">Deslize para ver as outras temporadas <span aria-hidden="true">→</span></p>}
             <div
               className={`csp-route-summaries${routeStyle?.compactSummaries ? " csp-route-summaries-compact" : ""}${lunaEditorial ? " csp-luna-season-rail" : ""}`}
@@ -401,7 +405,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             >
               {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p>{!routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
             </div>
-            {!routeStyle?.compactSummaries && <p className="note">Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência.</p>}
+            {!routeStyle?.compactSummaries && <p className="note">{draft ? "Exemplos de partidas publicados pela companhia, sem garantia de disponibilidade. O dia a dia e o traçado aparecem somente quando a sequência completa está conferida." : "Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência."}</p>}
             {lunaEditorial ? <>
               <p className="luna-route-guide" id="csp-luna-embarkation">Escolha de onde quer embarcar para ver os roteiros.</p>
               <div className="route-tabs luna-port-options" role="group" aria-labelledby="csp-luna-embarkation">
@@ -421,20 +425,22 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             </> : <div className="route-tabs" role="tablist" aria-label="Regiões dos roteiros">
               {productRegions.map((r) => <button key={r} role="tab" aria-selected={productRegion === r} className={productRegion === r ? "active" : undefined} onClick={() => setProductRegion(r)}><span>{r}</span><small>{products.filter(p => p.region === r).length} itinerários oficiais</small></button>)}
             </div>}
-            <div className="route-selectors"><label>Itinerário<select aria-label="Itinerário" value={productCode} onChange={(e) => setProductCode(e.target.value)}>{regionProducts.map(p => <option key={p.code} value={p.code}>{p.nights} noites · {p.title}</option>)}</select></label></div>
+            <div className="route-selectors"><label>Itinerário<select aria-label="Itinerário" value={productCode} onChange={(e) => setProductCode(e.target.value)}>{regionProducts.map(p => <option key={p.code} value={p.code}>{p.nights} noites · {p.title}{p.exampleDate ? ` · ${dateLabel(p.exampleDate)}` : ""}</option>)}</select></label></div>
             <div className="route-explorer">
               <div className="map-wrapper">
                 <div id="itineraryMap" ref={mapEl} role="region" style={routeStyle ? { backgroundColor: routeStyle.waterColor } : undefined} aria-label={product ? `Mapa conceitual: ${product.title}` : "Mapa conceitual das escalas"} />
                 <p className="note" aria-live="polite">{mapStatus}</p>
-                <div className="map-legend"><span>● Portos</span><span>┄ Ligação esquemática, não é a rota de navegação</span></div>
+                <div className="map-legend"><span>● {draft ? "Referências de cidades e destinos, não terminais exatos" : "Portos"}</span><span>{drawMapLine ? "┄ Ligação esquemática, não é a rota de navegação" : "Escalas sem ordem confirmada · sem traçado"}</span></div>
+                {draft && <p className="note">Pontos: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.{productMap.missing.length > 0 ? ` Sem ponto validado: ${productMap.missing.join(" · ")}.` : ""}</p>}
               </div>
               <div className="route-details" role="tabpanel" aria-live="polite" data-testid="route-details">
                 {product && <>
-                  <div className="eyebrow">{product.nights} NOITES · ITINERÁRIO OFICIAL · DATAS A CONSULTAR</div>
+                  <div className="eyebrow">{product.nights} NOITES · {product.exampleDate ? `${dateLabel(product.exampleDate)} · PARTIDA DE EXEMPLO` : "ITINERÁRIO OFICIAL · DATAS A CONSULTAR"}</div>
                   <h3>{product.title}</h3>
-                  <ol className="day-list">{product.days.map(d => <li key={d.day} className={d.port === "Navegação" ? "sea-day" : undefined}><span>Dia {d.day}</span><b>{d.port}</b></li>)}</ol>
+                  {product.unorderedPorts ? <><p className="note">Destinos identificados, sem ordem ou dias confirmados. Não representa um itinerário completo.</p><ul className="day-list">{product.unorderedPorts.map(p => <li key={p}><b>{p}</b></li>)}</ul></> : <ol className="day-list">{product.days.map(d => <li key={d.day} className={d.port === "Navegação" ? "sea-day" : undefined}><span>Dia {d.day}</span><b>{d.port}</b></li>)}</ol>}
+                  {product.note && <p className="note">{product.note}</p>}
                   {!lunaEditorial && <>
-                    <p className="note">Ordem dos dias conforme a ficha oficial ({product.code}). Escalas podem mudar por decisão da companhia.</p>
+                    <p className="note">{product.unorderedPorts ? "Consulte a agência para confirmar o itinerário completo." : "Ordem dos dias conforme a ficha oficial."} Escalas podem mudar por decisão da companhia; não há garantia de vagas.</p>
                     <a className="textlink" href={product.source} target="_blank" rel="noopener noreferrer">Ficha oficial do itinerário ↗</a>
                   </>}
                   <p><button className="button" onClick={() => { setRouteChoice(`product:${product.code}`); setRouteVariant(null); setRouteDate(""); if (state === "success" || state === "error") reset(); rootRef.current?.querySelector("#csp-orcamento")?.scrollIntoView?.({ behavior: "smooth" }); }}>Quero orçamento deste roteiro</button></p>
@@ -540,7 +546,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
                   <label>Roteiro de interesse<select name="roteiro" value={routeChoice} onChange={(e) => { setRouteChoice(e.target.value); setRouteVariant(null); setRouteDate(""); }}>
                     <option value="">{HELP_LABEL}</option>
                     {draft?.routeOptions.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}
-                    {products.map(p => <option key={p.code} value={`product:${p.code}`}>{p.title} · {p.nights} noites · datas a confirmar</option>)}
+                    {products.map(p => <option key={p.code} value={`product:${p.code}`}>{p.title} · {p.nights} noites · {p.exampleDate ? `${dateLabel(p.exampleDate)} · a confirmar` : "datas a confirmar"}</option>)}
                     {ship.routes.summaries?.map(r => <option key={r.title} value={`seasonal:${r.title}`}>{r.title} · {r.duration}</option>)}
                     {announcements.map(a => <option key={a.id} value={`announced:${a.id}`}>{a.title} · {a.n} noites · itinerário a confirmar</option>)}
                     {groups.map((g) => <option key={g.id} value={g.id}>{g.region} · {g.n} noites · {g.title}</option>)}

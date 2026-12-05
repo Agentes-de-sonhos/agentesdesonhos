@@ -128,6 +128,7 @@ export const DISNEY_PREVIEW_VIDEOS: Record<string, { id: string; title: string }
 export function withDisneyPreviewMedia(ship: CruiseShipContent): CruiseShipContent {
   const photos = DISNEY_PREVIEW_PHOTOS.filter(p => p.ship === ship.shipSlug);
   const assets = Object.fromEntries(photos.map(p => [p.key, p.url]));
+  const hero = photos.find(p => p.category === "Exterior") ?? photos[0];
   const cabinMatch: Record<string, Record<string, string>> = {
     "disney-magic": { "Interna": "magic-candidato-4" },
     "disney-wonder": { "Varanda": "wonder-candidato-2" },
@@ -137,7 +138,13 @@ export function withDisneyPreviewMedia(ship: CruiseShipContent): CruiseShipConte
     "disney-destiny": { "Varanda": "destiny-candidato-4" },
   };
   return { ...ship, assets,
-    credit: "© Disney.",
+    photos: photos.map(p => ({ key: p.key, label: `${p.render && !p.label.startsWith("Render") ? "Render oficial · " : ""}${p.label}`, category: p.category })),
+    photoCategories: ["Todas", ...new Set(photos.map(p => p.category))],
+    hero: hero ? { image: hero.key, video: null, alt: hero.label, caption: ship.shipName, captionSmall: hero.render ? "Imagem de conceito · Render oficial" : hero.label, videoAria: `Ver vídeo e fotos do ${ship.shipName}` } : ship.hero,
+    tiles: photos.filter(p => p !== hero).slice(0, 3).map(p => ({ photo: p.key, alt: p.label, label: p.render ? `Render oficial · ${p.label}` : p.label })),
+    albumTile: { image: photos.at(-1)?.key ?? "", alt: "" },
+    credit: `© Disney.${photos.some(p => p.render) ? " Imagens de conceito identificadas como render." : ""}`,
+    creditUrl: hero?.source,
     cabins: { ...ship.cabins, items: ship.cabins.items.map(c => {
       const key = cabinMatch[ship.shipSlug]?.[c.name];
       return { ...c, image: key && assets[key] ? key : null };

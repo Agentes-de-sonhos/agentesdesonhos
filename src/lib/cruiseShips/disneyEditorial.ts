@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DISNEY_DESTINATION_COORDINATES } from "./disneyGeography";
 import rawEditorial from "./data/disney-cruise-line.editorial.json";
 import type { CruiseShipContent } from "./types";
 import { validCruiseQuote, type CruiseQuoteForm } from "./quoteRequest";
@@ -46,7 +47,7 @@ export function confirmedDisneyDays(route: DisneyRouteExample) {
   const days = route.dayByDay;
   if (!route.showRouteLine || route.status !== "sequencia_oficial" || !days || days.length !== route.nights + 1) return null;
   if (!days.every((d, i) => d.day === i + 1) || days[0]?.port !== route.embarkation || days.at(-1)?.port !== route.disembarkation) return null;
-  return days;
+  return days.flatMap(d => typeof d.day === "number" && typeof d.port === "string" ? [{ day: d.day, port: d.port }] : []);
 }
 /** Email-only contact is supported in the isolated simulation; legacy quote rules remain unchanged. */
 export function validDisneyPreviewQuote(form: CruiseQuoteForm) {
@@ -99,8 +100,17 @@ export function adaptDisneyDraft(s: DisneyEditorialShip, agencyName: string): Cr
       items: s.cabins.items.map(x => ({ name: x.title, lead: x.text, detail: s.cabins.note, image: null })), note: s.cabins.note },
     routes: { eyebrow: "TEMPORADAS E ROTEIROS", titleA: "Escolha de onde ", titleB: "quer embarcar", text: s.routes.coverage,
       homePortEyebrow: "PORTOS DE EMBARQUE", homePortText: [...new Set(s.routes.seasons.map(x => x.embarkation))].join(" · "),
-      regions: [...new Set(s.routes.seasons.map(x => x.region))], regionRules: [], fallbackRegion: s.routes.seasons[0]?.region ?? "A consultar",
-      coordinates: {}, geography: "", feed: { checkedAt: DISNEY_EDITORIAL.checkedAt, from: "2027-01-01", to: "2027-12-31", scope: s.routes.coverage, sailings: [] },
+      regions: [...new Set(s.routes.examples.map(x => x.embarkation))], regionRules: [], fallbackRegion: s.routes.examples[0]?.embarkation ?? "A consultar",
+      coordinates: DISNEY_DESTINATION_COORDINATES, geography: "/maps/cruise-world.geojson", feed: { checkedAt: DISNEY_EDITORIAL.checkedAt, from: "2027-01-01", to: "2027-12-31", scope: s.routes.coverage, sailings: [] },
+      products: s.routes.examples.map((e, i) => {
+        const days = confirmedDisneyDays(e);
+        return { code: `disney-example-${i}`, region: e.embarkation, nights: e.nights, title: e.label, source: e.source,
+          exampleDate: e.date, days: days ?? [],
+          unorderedPorts: days ? undefined : [...new Set([e.embarkation, ...e.portsOfCall, e.disembarkation])],
+          note: [e.note, e.scenicExperience ? `${e.scenicExperience} Experiência panorâmica ou trânsito, não escala de desembarque.` : null,
+            e.sourceType === "folheto_disney_espelho_externo" ? "Folheto Disney em espelho externo: requer reconferência." : null].filter(Boolean).join(" "),
+        };
+      }),
       summaries: s.routes.seasons.map(x => ({ title: `${x.region} · ${x.embarkation}`, duration: x.period, text: x.description, source: x.source })),
     },
     quote: { eyebrow: "SOLICITE SEU ORÇAMENTO", titleA: "Vamos planejar", titleB: `sua viagem no ${s.shipName}?`,
