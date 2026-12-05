@@ -69,8 +69,8 @@ function MapDrawing({ map, circuit, large }: { map: GroupCircuitMap; circuit: Ci
 export function GroupCircuitMapView({ map, circuit }: { map: GroupCircuitMap; circuit: CircuitTour }) {
   const [open, setOpen] = useState(false);
   return <>
-    <figure className="relative mx-auto mt-6 max-w-xl overflow-hidden rounded-lg border border-border">
-      <Button variant="ghost" onClick={() => setOpen(true)} className="block h-auto w-full cursor-zoom-in p-0" aria-label="Ampliar mapa do roteiro"><MapDrawing map={map} circuit={circuit} /></Button>
+    <figure className="relative mx-auto mt-6 w-full max-w-3xl overflow-hidden rounded-lg border border-border">
+      <button type="button" onClick={() => setOpen(true)} className="block w-full cursor-zoom-in" aria-label="Ampliar mapa do roteiro"><MapDrawing map={map} circuit={circuit} /></button>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)} className="absolute right-2 top-2 text-xs"><Maximize2 /> Ampliar mapa</Button>
     </figure>
     <Dialog open={open} onOpenChange={setOpen}><DialogContent className="max-h-[94dvh] max-w-5xl overflow-y-auto p-3 sm:p-4"><DialogTitle className="pr-8 text-base leading-6">Mapa do roteiro · {map.paradas.map(p => p.nome).join(" → ")}</DialogTitle>

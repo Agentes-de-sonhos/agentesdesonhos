@@ -97,7 +97,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         <div className={`${wrap} absolute inset-x-0 bottom-0 pb-10`}>
           <span className="circuit-eyebrow inline-block rounded-full bg-background/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">{c.badge}</span>
           <h1 className="mt-3 text-4xl font-semibold leading-tight text-background md:text-6xl">{c.title}</h1>
-          {enhanced ? <><div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-base leading-snug text-background md:text-lg">{c.cities.map((city, index) => { const nights = circuitNights(c, city); return <span key={city} className="inline-flex items-center gap-3">{index > 0 && <span aria-hidden="true" className="h-4 w-px bg-background/40" />}<span className="whitespace-nowrap">{city}{nights > 0 && <> • {nights} {nights === 1 ? "noite" : "noites"}</>}</span></span>; })}</div>{brGuide.length > 0 && <button type="button" onClick={scrollToDepartures} className="mt-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-[#009C3B] px-4 py-2 text-left text-sm text-white shadow-md transition hover:bg-[#00852f] md:text-base"><BrFlag /><strong className="font-semibold">Saídas exclusivas com guia brasileiro:</strong><span>{brGuide.map(brGuideLabel).join(" · ")}</span></button>}</> : <p className="mt-2 text-background/90">{c.cities.join(" · ")}</p>}
+          {enhanced ? <><div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-base leading-snug text-background md:text-lg">{(group ? c.cities.filter(city => circuitNights(c, city) > 0) : c.cities).map((city, index) => { const nights = circuitNights(c, city); return <span key={city} className="inline-flex items-center gap-3">{index > 0 && <span aria-hidden="true" className="h-4 w-px bg-background/40" />}<span className="whitespace-nowrap">{city}{nights > 0 && <> • {nights} {nights === 1 ? "noite" : "noites"}</>}</span></span>; })}</div>{brGuide.length > 0 && <button type="button" onClick={scrollToDepartures} className="mt-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-[#009C3B] px-4 py-2 text-left text-sm text-white shadow-md transition hover:bg-[#00852f] md:text-base"><BrFlag /><strong className="font-semibold">Saídas exclusivas com guia brasileiro:</strong><span>{brGuide.map(brGuideLabel).join(" · ")}</span></button>}</> : <p className="mt-2 text-background/90">{c.cities.join(" · ")}</p>}
         </div>
       </section>
 
@@ -226,18 +226,18 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         </p>}
         {enhanced && brGuide.length > 0 && <p className="mt-3 inline-flex items-center gap-4 rounded-2xl border border-primary/30 bg-card px-4 py-2 text-sm"><span aria-hidden="true" className="relative h-5 w-5 shrink-0 rounded bg-[#009C3B] ring-2 ring-primary ring-offset-2"><GuideCornerFlag /></span><span> <strong className="font-semibold text-primary">Datas destacadas</strong> têm guia acompanhante brasileiro exclusivo. As demais contam com guia em espanhol.</span></p>}
         {enhanced ? (
-          <div className={`relative mt-6${group ? " max-w-xs" : ""}`}>
+          <div className={`relative mt-6${group ? " max-w-sm" : ""}`}>
             {!monthEdges.start && <Button type="button" variant="outline" size="icon" aria-label="Meses anteriores" onClick={() => scrollMonths(-1)} className="circuit-calendar-arrow absolute -left-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full border-border bg-background text-primary shadow-md hover:bg-background hover:text-primary sm:-left-5"><ChevronLeft className="h-5 w-5" /></Button>}
             {!monthEdges.end && <Button type="button" variant="outline" size="icon" aria-label="Próximos meses" onClick={() => scrollMonths(1)} className="circuit-calendar-arrow absolute -right-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full border-border bg-background text-primary shadow-md hover:bg-background hover:text-primary sm:-right-5"><ChevronRight className="h-5 w-5" /></Button>}
             <div ref={monthsRef} onScroll={updateMonthEdges} className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {upcoming.map((m) => (
                 <div key={m.month} className={`circuit-calendar-month w-full shrink-0 snap-start rounded-lg border border-border bg-card p-4${group ? "" : " sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]"}`}>
                   <p className="flex items-center gap-2 font-semibold"><CalendarDays className="h-4 w-4 text-primary" />{m.month}</p>
-                  <div className={rail ? "circuit-calendar-grid mt-3" : "mt-3 flex flex-wrap gap-2"}>
+                  {group ? <FullMonth month={m.month} days={m.days} onPick={(d) => setDeparture({ date: circuitDepartureDate(m.month, d), label: `${d} de ${m.month}` })} /> : <div className={rail ? "circuit-calendar-grid mt-3" : "mt-3 flex flex-wrap gap-2"}>
                     {m.days.map((d) => { const iso = circuitDepartureDate(m.month, d); const br = brGuide.includes(iso); return (
                       <Button key={d} variant="ghost" className={`circuit-calendar-day relative h-10 w-10 p-0 ${br ? "!bg-[#009C3B] !text-white ring-2 ring-primary ring-offset-2 hover:!bg-[#00852f]" : "bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground"}`} aria-label={`Solicitar orçamento: ${d} de ${m.month}${br ? " (guia brasileiro)" : ""}`} onClick={() => setDeparture({ date: iso, label: `${d} de ${m.month}${br ? " · com guia brasileiro" : ""}` })}>{d}{br && <GuideCornerFlag />}</Button>
                     ); })}
-                  </div>
+                  </div>}
                 </div>
               ))}
             </div>
@@ -309,4 +309,19 @@ export default function CircuitTourPage({ info }: { info: AgencyDomainInfo }) {
   const circuit = findCircuit(slug, info.hostname);
   if (!circuit) return <div className={`${wrap} py-24 text-center text-muted-foreground`}>Circuito não encontrado.</div>;
   return <CircuitTourView info={info} circuit={circuit} />;
+}
+
+function FullMonth({ month, days, onPick }: { month: string; days: number[]; onPick: (d: number) => void }) {
+  const [name, year] = month.split(" ");
+  const mi = BR_MONTHS.indexOf(name);
+  const y = Number(year);
+  const total = new Date(y, mi + 1, 0).getDate();
+  const lead = new Date(y, mi, 1).getDay();
+  return <div className="mt-3 grid grid-cols-7 gap-1 text-center text-sm">
+    {["D", "S", "T", "Q", "Q", "S", "S"].map((w, i) => <span key={i} className="py-1 text-xs font-semibold text-muted-foreground">{w}</span>)}
+    {Array.from({ length: lead }, (_, i) => <span key={"b" + i} />)}
+    {Array.from({ length: total }, (_, i) => i + 1).map(d => days.includes(d)
+      ? <Button key={d} variant="ghost" className="circuit-calendar-day h-9 w-full p-0 bg-primary text-primary-foreground font-semibold hover:bg-primary/90 hover:text-primary-foreground" aria-label={`Solicitar orçamento: ${d} de ${month}`} onClick={() => onPick(d)}>{d}</Button>
+      : <span key={d} aria-hidden="true" className="flex h-9 items-center justify-center text-muted-foreground/50">{d}</span>)}
+  </div>;
 }
