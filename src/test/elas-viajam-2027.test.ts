@@ -50,11 +50,13 @@ describe("Elas Viajam 2027", () => {
   it("shows the Tunisia flyer air price: 15x R$ 379", () => {
     expect(ELAS_VIAJAM_2027[3].priceLines?.[1]).toMatchObject({ installments: 15, amount: 379 });
   });
-  it("keeps the remaining program on request without installment terms", () => {
-    for (const r of ELAS_VIAJAM_2027.slice(4)) {
-      expect(r.priceOnRequest).toBe(true);
-      expect(r.brlInstallments).toBeUndefined();
-    }
+  it("shows the Singapore and Bali flyer land price: 15x R$ 2.647", () => {
+    const s = ELAS_VIAJAM_2027[4];
+    expect(s.priceOnRequest).toBe(false);
+    expect(s.priceLines?.[0]).toMatchObject({ installments: 15, amount: 2647 });
+  });
+  it("shows the Singapore and Bali flyer air price: 15x R$ 714", () => {
+    expect(ELAS_VIAJAM_2027[4].priceLines?.[1]).toMatchObject({ installments: 15, amount: 714 });
   });
   it("preserves the five departure dates", () => {
     expect(ELAS_VIAJAM_2027.map(r => circuitDepartureDate(r.departures[0].month, r.departures[0].days[0]))).toEqual(["2027-02-03","2027-03-02","2027-03-29","2027-04-21","2027-08-02"]);
