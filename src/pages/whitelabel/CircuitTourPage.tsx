@@ -4,6 +4,8 @@ import { fxRateUrl, isValidRate } from "@/lib/fxConversion";
 import { circuitNights, circuitMoney, convertCircuitPrice, circuitDepartureDate, tourismRate, upcomingDepartures } from "@/lib/circuits/presentation";
 import { CircuitQuoteDialog } from "@/components/whitelabel/CircuitQuoteDialog";
 import { CircuitTimeline } from "@/components/whitelabel/CircuitTimeline";
+import { GroupInvestments, GroupFlights } from "@/components/whitelabel/GroupTourDetails";
+import { groupInvestment } from "@/lib/circuits/groupTourEditorial";
 import { ItaliaEmTremRouteMap } from "@/components/whitelabel/ItaliaEmTremRouteMap";
 import { CircuitRouteMap } from "@/components/whitelabel/CircuitRouteMap";
 import { GroupCircuitMapView } from "@/components/whitelabel/GroupCircuitMap";
@@ -38,16 +40,17 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
   const [departure, setDeparture] = useState<{ date: string; label: string } | null>(null);
   const enhanced = c.enhancedPresentation === true;
   const group = c.groupContent;
+  const fxCurrency = c.priceFx?.currency ?? c.currency;
   const rail = c.slug === "italia-em-trem";
   const curtiProfile = rail ? resolveSiteProfile(info.hostname) : null;
   const faqWhatsapp = curtiProfile?.key === "curtiViagensOfficial"
     ? agencyWhatsappNumber({ ...info, phone: curtiProfile.footer?.whatsapp ?? info.phone })
     : null;
   const { data: fx, isError: fxError } = useQuery({
-    queryKey: ["circuit-fx", c.currency, "BRL"],
-    enabled: enhanced && !c.priceOnRequest && c.currency !== "BRL",
+    queryKey: ["circuit-fx", fxCurrency, "BRL"],
+    enabled: enhanced && !c.priceOnRequest && fxCurrency !== "BRL",
     queryFn: async () => {
-      const response = await fetch(fxRateUrl(c.currency, "BRL"), { headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string } });
+      const response = await fetch(fxRateUrl(fxCurrency, "BRL"), { headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string } });
       if (!response.ok) throw new Error("Cotação indisponível");
       const data = await response.json();
       if (!isValidRate(data?.rate)) throw new Error("Cotação inválida");
@@ -55,7 +58,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
     },
     staleTime: 60 * 60 * 1000, refetchInterval: 60 * 60 * 1000, refetchOnWindowFocus: false, retry: 1,
   });
-  const converted = enhanced && !fxError ? convertCircuitPrice(c.fromPrice, tourismRate(fx?.rate)) : undefined;
+  const converted = enhanced && !c.priceFx && !fxError ? convertCircuitPrice(c.fromPrice, tourismRate(fx?.rate)) : undefined;
   const upcoming = upcomingDepartures(c.departures);
   const monthsRef = useRef<HTMLDivElement>(null);
   const [monthEdges, setMonthEdges] = useState({ start: true, end: false });
@@ -77,6 +80,8 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
   const installmentPrice = installmentCents != null ? circuitMoney(installmentCents / 100, "BRL") : null;
   const referenceRate = fx ? (tourismRate(fx.rate) ?? fx.rate).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 }) : null;
   const referenceDate = fx?.date?.split("-").reverse().join("/");
+  const groupRate = !fxError && isValidRate(fx?.rate) ? fx.rate : undefined;
+  const firstGroupPrice = c.priceFx && c.priceLines?.[0] ? groupInvestment(c.priceLines[0], c.priceFx, groupRate) : undefined;
 
   return (
     <div className={`bg-background pb-24 text-foreground md:pb-0 ${enhanced ? "circuit-enhanced" : ""}${rail ? " circuit-curti-italia-trem" : ""}`}>
@@ -116,7 +121,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         </div>
         <aside className="h-fit rounded-2xl border border-border bg-card p-6 shadow-sm md:sticky md:top-24">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.priceOnRequest || c.priceLines?.length ? "Investimento" : "A partir de"}</p>
-          {c.priceLines?.length ? <div className="mt-2 space-y-4">{c.priceLines.map(l => <div key={l.label}><p className="text-sm font-medium text-foreground">{l.label}</p><p className="text-3xl font-semibold text-primary"><span className="whitespace-nowrap">{l.installments}x de</span> <span className="whitespace-nowrap">{circuitMoney(l.amount, "BRL")}</span></p><p className="text-xs text-muted-foreground">{l.note}</p></div>)}</div> : <p className="mt-1 text-4xl font-semibold text-primary">
+          {c.priceFx ? <GroupInvestments circuit={c} rate={groupRate} date={fx?.date} /> : c.priceLines?.length ? <div className="mt-2 space-y-4">{c.priceLines.map(l => <div key={l.label}><p className="text-sm font-medium text-foreground">{l.label}</p><p className="text-3xl font-semibold text-primary"><span className="whitespace-nowrap">{l.installments}x de</span> <span className="whitespace-nowrap">{circuitMoney(l.amount, "BRL")}</span></p><p className="text-xs text-muted-foreground">{l.note}</p></div>)}</div> : <p className="mt-1 text-4xl font-semibold text-primary">
             {installmentPrice ? <><span className="whitespace-nowrap">{installments}x de</span>{" "}<span className="whitespace-nowrap">{installmentPrice}</span></> : price}
           </p>}
           {downPaymentCents > 0 && installmentPrice && <p className="mt-2 text-sm text-foreground">+ entrada de {circuitMoney(downPaymentCents / 100, "BRL")} ({downPaymentPercent}%)</p>}
@@ -149,7 +154,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
               </div>
             ); })}
           </div>
-          {group?.excludedList?.length ? <Accordion type="single" collapsible className="mt-8 rounded-2xl border border-border bg-card px-5"><AccordionItem value="nao-inclui" className="border-0"><AccordionTrigger className="text-left font-semibold hover:no-underline">O roteiro não inclui</AccordionTrigger><AccordionContent><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground">{group.excludedList.map(x => <li key={x}>{x}</li>)}</ul></AccordionContent></AccordionItem></Accordion> : null}
+          {group?.excludedList?.length ? <Accordion type="single" collapsible className="mt-8 rounded-lg border border-border bg-card px-5 md:w-[calc((100%-2rem)/2)]"><AccordionItem value="nao-inclui" className="border-0"><AccordionTrigger className="text-left font-semibold hover:no-underline">O roteiro não inclui</AccordionTrigger><AccordionContent><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground">{group.excludedList.map(x => <li key={x}>{x}</li>)}</ul></AccordionContent></AccordionItem></Accordion> : null}
           {c.inclusionsNote && <p className="mt-4 text-sm font-semibold text-foreground">{c.inclusionsNote}</p>}
         </div>
       </section>
@@ -192,7 +197,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           {group ? <GroupCircuitMapView map={group.map} circuit={c} /> : rail ? <ItaliaEmTremRouteMap circuit={c} /> : <CircuitRouteMap circuit={c} />}
                     {group?.pendingItinerary && <p className="mt-8 leading-7 text-muted-foreground">{group.pendingItinerary}</p>}
           {group?.regions?.map(region => <div key={region.titulo} className="mt-8"><h3 className="text-xl font-semibold">{region.titulo}</h3><ul className="mt-4 space-y-3">{region.itens.map((item, i) => <li key={i} className="leading-7 text-muted-foreground">{item}</li>)}</ul></div>)}
-          {enhanced ? <CircuitTimeline days={c.itinerary} breakfastCup={rail} /> : <Accordion type="multiple" value={open} onValueChange={setOpen} className="mt-6 space-y-3">
+          {enhanced ? <CircuitTimeline days={c.itinerary} breakfastCup={rail} groupEditorial={!!c.priceFx} /> : <Accordion type="multiple" value={open} onValueChange={setOpen} className="mt-6 space-y-3">
             {c.itinerary.map((d) => (
               <AccordionItem key={d.day} value={`d${d.day}`} className="rounded-2xl border border-border bg-card px-5">
                 <AccordionTrigger className="text-left hover:no-underline">
@@ -221,12 +226,12 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         </p>}
         {enhanced && brGuide.length > 0 && <p className="mt-3 inline-flex items-center gap-4 rounded-2xl border border-primary/30 bg-card px-4 py-2 text-sm"><span aria-hidden="true" className="relative h-5 w-5 shrink-0 rounded bg-[#009C3B] ring-2 ring-primary ring-offset-2"><GuideCornerFlag /></span><span> <strong className="font-semibold text-primary">Datas destacadas</strong> têm guia acompanhante brasileiro exclusivo. As demais contam com guia em espanhol.</span></p>}
         {enhanced ? (
-          <div className="relative mt-6">
+          <div className={`relative mt-6${group ? " max-w-xs" : ""}`}>
             {!monthEdges.start && <Button type="button" variant="outline" size="icon" aria-label="Meses anteriores" onClick={() => scrollMonths(-1)} className="circuit-calendar-arrow absolute -left-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full border-border bg-background text-primary shadow-md hover:bg-background hover:text-primary sm:-left-5"><ChevronLeft className="h-5 w-5" /></Button>}
             {!monthEdges.end && <Button type="button" variant="outline" size="icon" aria-label="Próximos meses" onClick={() => scrollMonths(1)} className="circuit-calendar-arrow absolute -right-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full border-border bg-background text-primary shadow-md hover:bg-background hover:text-primary sm:-right-5"><ChevronRight className="h-5 w-5" /></Button>}
             <div ref={monthsRef} onScroll={updateMonthEdges} className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {upcoming.map((m) => (
-                <div key={m.month} className="circuit-calendar-month w-full shrink-0 snap-start rounded-2xl border border-border bg-card p-4 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
+                <div key={m.month} className={`circuit-calendar-month w-full shrink-0 snap-start rounded-lg border border-border bg-card p-4${group ? "" : " sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]"}`}>
                   <p className="flex items-center gap-2 font-semibold"><CalendarDays className="h-4 w-4 text-primary" />{m.month}</p>
                   <div className={rail ? "circuit-calendar-grid mt-3" : "mt-3 flex flex-wrap gap-2"}>
                     {m.days.map((d) => { const iso = circuitDepartureDate(m.month, d); const br = brGuide.includes(iso); return (
@@ -254,7 +259,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         {c.departuresNote && <p className="mt-3 text-sm text-muted-foreground">{c.departuresNote}</p>}
       </div></section>
 
-      {group?.flightsText && <section className="wl-alt-gradient py-14"><div className={wrap}><p className={eyebrow}>Transporte aéreo</p><h2 className={h2}>Voos previstos</h2><p className="mt-6 whitespace-pre-line leading-7 text-muted-foreground">{group.flightsText}</p></div></section>}
+      {(group?.flightsText || (c.priceFx && c.inclusions.some(x => x.icon === "flight"))) && <section className="wl-alt-gradient py-14"><div className={wrap}><p className={eyebrow}>Transporte aéreo</p><h2 className={h2}>Voos previstos</h2>{c.priceFx ? <GroupFlights text={group?.flightsText} plans={c.inclusions.filter(x => x.icon === "flight")} /> : <p className="mt-6 whitespace-pre-line leading-7 text-muted-foreground">{group?.flightsText}</p>}</div></section>}
 
       {/* Notas + FAQ */}
       <section className="bg-card py-14">
@@ -283,7 +288,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
 
       {/* Barra fixa mobile */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
-        <div className="min-w-0"><p className="truncate text-sm font-semibold">{c.title}</p><p className="text-xs text-muted-foreground">{c.priceLines?.length ? `${c.priceLines[0].installments}x de ${circuitMoney(c.priceLines[0].amount, "BRL")}` : c.priceOnRequest ? price : `A partir de ${price}`}</p></div>
+        <div className="min-w-0"><p className="truncate text-sm font-semibold">{c.title}</p><p className="text-xs text-muted-foreground">{firstGroupPrice && c.priceLines?.[0] ? `${c.priceLines[0].installments}x de ${circuitMoney(firstGroupPrice.installment ?? firstGroupPrice.usdTotal / c.priceLines[0].installments, firstGroupPrice.installment === undefined ? "USD" : "BRL")}` : c.priceLines?.length ? `${c.priceLines[0].installments}x de ${circuitMoney(c.priceLines[0].amount, "BRL")}` : c.priceOnRequest ? price : `A partir de ${price}`}</p></div>
         {enhanced ? <Button size="sm" className="shrink-0" onClick={scrollToDepartures}>Solicitar orçamento</Button> : <Button asChild size="sm"><a href={waHref(info, c)} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-1.5 h-4 w-4" />Cotar</a></Button>}
       </div>
       {enhanced && <CircuitQuoteDialog hostname={info.hostname} circuit={c} departure={departure} onClose={() => setDeparture(null)} />}

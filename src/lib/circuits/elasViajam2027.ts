@@ -7,6 +7,7 @@ import bali from "@/assets/elas-viajam/singapura-bali-2027-0.webp.asset.json";
 import singapore from "@/assets/elas-viajam/singapura-bali-2027-1.webp.asset.json";
 import type { CircuitTour } from "./types";
 import { ELAS_VIAJAM_CURATED } from "./elasViajamCurated";
+import { ELAS_PRICE_FX, groupTravelEditorial } from "./groupTourEditorial";
 /** PDF text keeps hard line wraps; keep only paragraph breaks. */
 const unwrap = (t: string) => t.replace(/\r/g, "").split(/\n{2,}/).map(p => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean).join("\n\n");
 import type { GroupCircuitMap, GroupCircuitPhoto } from "./groupContent";
@@ -72,21 +73,22 @@ export const ELAS_VIAJAM_2027: CircuitTour[] = (material.roteiros as RawGroupTou
   const photos = r.imagens.map((p, i) => ({ ...p, url: media[r.slug]?.[i] ?? "" }));
   const days = r.roteiroDiaADia ?? [];
   const cur = ELAS_VIAJAM_CURATED[r.slug];
+  const editorial = cur ? groupTravelEditorial(cur) : undefined;
   const before = r.encontroAntesDaSaida?.texto ? unwrap(r.encontroAntesDaSaida.texto) : "";
   return {
-    slug: r.slug, profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial"], enhancedPresentation: true, priceOnRequest: !PRICES[r.slug], priceLines: PRICES[r.slug]?.lines,
+    slug: r.slug, profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial"], enhancedPresentation: true, priceOnRequest: !PRICES[r.slug], priceLines: PRICES[r.slug]?.lines, priceFx: PRICES[r.slug] ? ELAS_PRICE_FX : undefined,
     badge: "Elas Viajam · 2027", title: r.titulo, operator: "Elas Viajam",
     duration: `${r.duracaoNumeradaPDF ?? r.duracaoInformadaNaLamina} dias / ${r.noites} noites`,
     countries: countries[r.slug] ?? [], cities: r.mapa.paradas.map(p => p.nome),
     heroImage: photos[0]?.url ?? "", heroAlt: photos[0]?.alt ?? r.titulo,
     pdfUrl: r.fontePDF, summary: r.apresentacao ? unwrap(r.apresentacao) : "Singapura, Yogyakarta, Ubud e Nusa Dua.",
     currency: "BRL", fromPrice: 0, priceNote: PRICES[r.slug]?.note ?? "Valores, disponibilidade e condições vigentes sob consulta.",
-    inclusions: cur?.inclusions ?? [], highlights: cur?.highlights ?? [], hotels: cur?.hotels ?? [], hotelsNote: cur?.hotelsNote, cityNights: cur?.cityNights, notes: cur?.notes,
+    inclusions: cur?.inclusions ?? [], highlights: cur?.highlights ?? [], hotels: cur?.hotels ?? [], hotelsNote: cur?.hotelsNote, cityNights: cur?.cityNights, notes: editorial?.notes ?? cur?.notes,
     itinerary: days.map((d, i) => ({ day: d.dia, weekday: unwrap(d.cabecalhoOriginal), title: unwrap(d.tituloOriginal), description: (i === 0 && before ? before + "\n\n" : "") + unwrap(d.texto) })),
     departures: [{ month: `${months[month - 1]} ${year}`, days: [day] }],
     departuresTitle: "Saída prevista", departurePrompt: "Selecione a data para solicitar seu orçamento",
-    departuresNote: "Data informada no material da operadora. Disponibilidade sujeita à confirmação.",
-    faq: [
+    departuresNote: "Data informada no material da agência. Disponibilidade sujeita à confirmação.",
+    faq: editorial?.faq ?? [
       { q: "Como consultar valores e disponibilidade?", a: "Solicite uma cotação para confirmar os valores e as condições vigentes com a agência." },
       { q: "Onde consultar o programa original?", a: "O PDF da operadora está disponível no botão Baixar roteiro em PDF." },
     ],

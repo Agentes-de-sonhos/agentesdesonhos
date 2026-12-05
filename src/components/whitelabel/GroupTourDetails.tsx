@@ -1,0 +1,47 @@
+import { ArrowRight, Coffee, Plane, Utensils } from "lucide-react";
+import type { CircuitDay, CircuitTour } from "@/lib/circuits/types";
+import { groupDayPresentation, groupFlights, groupInvestment } from "@/lib/circuits/groupTourEditorial";
+import { circuitMoney } from "@/lib/circuits/presentation";
+
+export function GroupInvestments({ circuit, rate, date }: { circuit: CircuitTour; rate?: number; date?: string }) {
+  const config = circuit.priceFx;
+  if (!config) return null;
+  return <div className="mt-3 space-y-5">
+    {circuit.priceLines?.map(line => {
+      const value = groupInvestment(line, config, rate);
+      return <div key={line.label} className="border-b border-border pb-4 last:border-0 last:pb-0">
+        <p className="text-sm font-semibold">{line.label}</p>
+        <p className="mt-1 text-3xl font-semibold leading-tight text-primary">{line.installments}x de <span className="whitespace-nowrap">{circuitMoney(value.installment ?? value.usdTotal / line.installments, value.installment === undefined ? "USD" : "BRL")}</span></p>
+        <p className="mt-2 text-sm font-semibold">À vista: <span className="whitespace-nowrap">{circuitMoney(value.total ?? value.usdTotal, value.total === undefined ? "USD" : "BRL")}</span></p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">{line.note}</p>
+        {value.total !== undefined && <p className="mt-1 text-xs text-muted-foreground">Referência: {circuitMoney(value.usdTotal, "USD")}</p>}
+      </div>;
+    })}
+    <div className="text-xs leading-5 text-muted-foreground">
+      {rate ? <><p>Câmbio{date ? ` de ${date.split("-").reverse().join("/")}` : " disponível"}: US$ 1 = {circuitMoney(rate * (1 + config.markup), "BRL")} · acréscimo de 3,5%.</p><p>Estimativa atualizada pela cotação disponível. À vista sem desconto adicional informado.</p></> : <p>Cotação em reais indisponível no momento. Referência em dólar exibida até a atualização.</p>}
+      <p>Base dos valores: 01/12/2026 · US$ 1 = R$ 5,72.</p>
+    </div>
+  </div>;
+}
+
+export function GroupDayText({ day }: { day: CircuitDay }) {
+  const content = groupDayPresentation(day);
+  return <>
+    <p className="text-xs font-medium text-muted-foreground">{content.weekday}</p>
+    <h3 className="mt-1 text-lg font-semibold">{content.title}</h3>
+    <div className="mt-4 space-y-4 leading-7 text-muted-foreground">{content.paragraphs.map((paragraph, i) => <p key={i}>{paragraph.split(/(\b\d{1,2}(?:h\d{2}|:\d{2})\b|[^.!?]*?opcional[^.!?]*|Café da manhã|pensão completa|(?:Pirâmide|Templo|Museu|Vale|Palácio|Necrópole|Mesquita|Estância|Bodega)\s+[\p{L}\s]+?(?=[,.()]|$))/giu).map((part, j) => j % 2 ? <strong key={j} className="font-semibold text-foreground">{part}</strong> : part)}</p>)}</div>
+    {content.meals.length > 0 && <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-primary/20 pt-3 text-sm font-semibold text-primary">{content.meals.map(meal => <span key={meal} className="inline-flex items-center gap-2">{meal.startsWith("Café") ? <Coffee className="h-4 w-4 shrink-0" /> : <Utensils className="h-4 w-4 shrink-0" />}{meal}</span>)}</div>}
+  </>;
+}
+
+export function GroupFlights({ text, plans = [] }: { text?: string; plans?: CircuitTour["inclusions"] }) {
+  const flights = groupFlights(text ?? "");
+  if (!flights.length) return <><div className="mt-6 grid gap-4 md:grid-cols-2">{plans.map(plan => <article key={plan.title} className="rounded-lg border border-border bg-card p-5"><Plane className="h-5 w-5 text-primary" /><h3 className="mt-3 font-semibold">{plan.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{plan.text}</p></article>)}</div><p className="mt-4 text-xs text-muted-foreground">Datas, números dos voos e horários a confirmar com a agência.</p></>;
+  return <>
+    <div className="mt-6 grid gap-4 md:grid-cols-2">{flights.map((flight, i) => <article key={i} className="rounded-lg border border-border bg-card p-5">
+      <div className="flex items-center justify-between gap-3 text-sm"><span className="font-semibold text-primary">{flight.date} · 2027</span><span className="inline-flex items-center gap-2 text-muted-foreground"><Plane className="h-4 w-4" />{flight.code}</span></div>
+      <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3"><div><p className="text-xl font-semibold">{flight.departure}</p><p className="mt-1 text-sm">{flight.origin}</p><p className="mt-1 text-xs text-muted-foreground">Saída</p></div><ArrowRight className="h-5 w-5 text-primary" /><div className="text-right"><p className="text-xl font-semibold">{flight.arrival}</p><p className="mt-1 text-sm">{flight.destination}</p><p className="mt-1 text-xs text-muted-foreground">Chegada</p></div></div>
+    </article>)}</div>
+    <p className="mt-4 text-xs leading-5 text-muted-foreground">Datas e horários previstos, sujeitos a reconfirmação pela companhia aérea. Confirme com a agência as datas de conexão e chegada de cada trecho.</p>
+  </>;
+}

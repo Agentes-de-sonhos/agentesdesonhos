@@ -19,6 +19,8 @@ export interface CircuitTour {
   priceOnRequest?: boolean;
   /** Literal operator price lines (e.g. land + air), shown instead of the computed price. */
   priceLines?: { label: string; installments: number; amount: number; note: string }[];
+  /** Opt-in: derive USD reference from the supplied BRL flyer, never alter legacy prices. */
+  priceFx?: { currency: "USD"; baseRate: number; baseDate: string; markup: number };
   /** Explicit nights per city when the itinerary cannot derive them. */
   cityNights?: Record<string, number>;
   slug: string;
