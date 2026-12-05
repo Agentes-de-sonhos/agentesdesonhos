@@ -61,13 +61,36 @@ export default function BagagemDisneyGuidingPage({ preview = false }: { preview?
       <div className="space-y-5">{page.exemplo.mensagens.map(message => <blockquote key={message.de} className="border-l-2 border-primary pl-5"><p className="mb-2 text-sm font-semibold">{message.de}</p><p className={body}>{message.texto}</p></blockquote>)}</div>
     </div></section>
 
-    <section id="investimento" className="scroll-mt-28 bg-background"><div className={`${container} py-12 md:py-16`}>
-      <Heading eyebrow="PLANEJE SEU DIA DE PARQUE" title={page.investimento.titulo} />
-      <div className="grid gap-8 md:grid-cols-2">
-        <div><CalendarDays className="guiding-icon mb-4 h-7 w-7" aria-hidden="true" /><p className="text-2xl font-semibold leading-relaxed">{page.investimento.preco_principal}</p><p className={`${body} mt-4`}>{page.investimento.adicionais}</p><p className={`${body} mt-4`}>{page.investimento.criterio_do_grupo}</p></div>
-        <div className="space-y-4 border-t border-border pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0"><p className={body}>{page.investimento.reserva}</p><p className={body}>{page.investimento.pagamento}</p><p className={body}>{page.investimento.condicoes}</p><p className="font-medium leading-7">{page.convite}</p><Contact>{page.acao}</Contact></div>
+    <section id="investimento" aria-labelledby="guiding-investment-title" className="scroll-mt-28 bg-background">
+      <div className={`${container} py-12 md:py-16`}>
+        <p className={AGENCY_SECTION_EYEBROW_CLASS}>PLANEJE SEU DIA DE PARQUE</p>
+        <div className="flex items-start gap-3">
+          <CalendarDays className="guiding-icon mt-1.5 h-6 w-6 shrink-0 md:h-7 md:w-7" aria-hidden="true" />
+          <h2 id="guiding-investment-title" className={AGENCY_SECTION_TITLE_CLASS}>{page.investimento.titulo}</h2>
+        </div>
+
+        <div className="mt-6 grid gap-6 md:grid-cols-2 md:gap-10">
+          <div className="space-y-3">
+            <h3 className="text-lg font-semibold">Como funciona a reserva</h3>
+            <p className={body}>{page.investimento.reserva}</p>
+            <p className={body}>{page.investimento.pagamento}</p>
+            <p className={body}>{page.investimento.condicoes}</p>
+          </div>
+          <div className="space-y-3 border-t border-border pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+            <h3 className="text-lg font-semibold">Como o grupo é definido</h3>
+            <p className={body}>{page.investimento.criterio_do_grupo}</p>
+            <p className={body}>{page.investimento.adicionais}</p>
+          </div>
+        </div>
+
+        <div className="mt-7 rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6">
+          <p className="text-sm font-semibold">Valor do guiamento</p>
+          <p className="mt-2 text-xl font-semibold leading-snug md:text-2xl">{page.investimento.preco_principal}</p>
+          <p className={`${body} mt-3`}>{page.convite}</p>
+          <div className="mt-4"><Contact>{page.acao}</Contact></div>
+        </div>
       </div>
-    </div></section>
+    </section>
 
     <section className="guiding-tint"><div className={`${container} grid gap-8 py-12 md:grid-cols-[.8fr_1.2fr] md:py-16`}>
       <Heading eyebrow="PERGUNTAS FREQUENTES" title={page.duvidas.titulo} />
