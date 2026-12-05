@@ -17,6 +17,8 @@ export interface CircuitTour {
   /** Literal operator material; opt-in only, leaving existing tours unchanged. */
   groupContent?: GroupCircuitContent;
   priceOnRequest?: boolean;
+  /** Literal operator price lines (e.g. land + air), shown instead of the computed price. */
+  priceLines?: { label: string; installments: number; amount: number; note: string }[];
   /** Explicit nights per city when the itinerary cannot derive them. */
   cityNights?: Record<string, number>;
   slug: string;

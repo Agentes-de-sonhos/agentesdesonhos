@@ -30,6 +30,16 @@ const countries: Record<string, string[]> = {
   "tailandia-2027": ["Tailândia"], "mendoza-vendimia-2027": ["Argentina"],
   "egito-nilo-2027": ["Egito"], "tunisia-2027": ["Tunísia"], "singapura-bali-2027": ["Singapura", "Indonésia"],
 };
+/** Literal operator flyer values (Orinter, vendas 01/12/26 a 31/12/26). */
+const PRICES: Record<string, { lines: NonNullable<CircuitTour["priceLines"]>; note: string }> = {
+  "tailandia-2027": {
+    lines: [
+      { label: "Terrestre · Categoria Superior", installments: 15, amount: 1719, note: "Por pessoa em apartamento duplo" },
+      { label: "Aéreo", installments: 15, amount: 759, note: "Com taxas de embarque incluídas" },
+    ],
+    note: "Valor referencial por pessoa em reais, apartamento duplo standard com café da manhã. Base de câmbio 01/12/2026 (USD 1,00 = R$ 5,72), atualizado no dia do pagamento. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra só da parte terrestre sujeita a suplemento. Condições válidas para vendas de 01/12/26 a 31/12/26, sujeitas à disponibilidade.",
+  },
+};
 const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 /** Only the two approved agencies; no global menu or sitemap rollout. */
 export const ELAS_VIAJAM_2027: CircuitTour[] = (material.roteiros as RawGroupTour[]).map(r => {
@@ -39,13 +49,13 @@ export const ELAS_VIAJAM_2027: CircuitTour[] = (material.roteiros as RawGroupTou
   const cur = ELAS_VIAJAM_CURATED[r.slug];
   const before = r.encontroAntesDaSaida?.texto ? unwrap(r.encontroAntesDaSaida.texto) : "";
   return {
-    slug: r.slug, profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial"], enhancedPresentation: true, priceOnRequest: true,
+    slug: r.slug, profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial"], enhancedPresentation: true, priceOnRequest: !PRICES[r.slug], priceLines: PRICES[r.slug]?.lines,
     badge: "Elas Viajam · 2027", title: r.titulo, operator: "Elas Viajam",
     duration: `${r.duracaoNumeradaPDF ?? r.duracaoInformadaNaLamina} dias / ${r.noites} noites`,
     countries: countries[r.slug] ?? [], cities: r.mapa.paradas.map(p => p.nome),
     heroImage: photos[0]?.url ?? "", heroAlt: photos[0]?.alt ?? r.titulo,
     pdfUrl: r.fontePDF, summary: r.apresentacao ? unwrap(r.apresentacao) : "Singapura, Yogyakarta, Ubud e Nusa Dua.",
-    currency: "BRL", fromPrice: 0, priceNote: "Valores, disponibilidade e condições vigentes sob consulta.",
+    currency: "BRL", fromPrice: 0, priceNote: PRICES[r.slug]?.note ?? "Valores, disponibilidade e condições vigentes sob consulta.",
     inclusions: cur?.inclusions ?? [], highlights: cur?.highlights ?? [], hotels: cur?.hotels ?? [], hotelsNote: cur?.hotelsNote, cityNights: cur?.cityNights, notes: cur?.notes,
     itinerary: days.map((d, i) => ({ day: d.dia, weekday: unwrap(d.cabecalhoOriginal), title: unwrap(d.tituloOriginal), description: (i === 0 && before ? before + "\n\n" : "") + unwrap(d.texto) })),
     departures: [{ month: `${months[month - 1]} ${year}`, days: [day] }],

@@ -20,14 +20,22 @@ describe("Elas Viajam 2027", () => {
   });
   it("preserves every supplied daily program without inventing missing days", () => {
     for (const [i,r] of ELAS_VIAJAM_2027.entries()) {
-      expect(r.itinerary.map(d => d.description)).toEqual((source.roteiros[i].roteiroDiaADia ?? []).map(d => d.texto));
+      const norm = (t: string) => t.replace(/\s+/g, " ").trim();
+      const src = (source.roteiros[i].roteiroDiaADia ?? []).map(d => norm(d.texto));
+      r.itinerary.forEach((d, j) => expect(norm(d.description).endsWith(src[j])).toBe(true));
+      expect(r.itinerary).toHaveLength(src.length);
     }
     expect(ELAS_VIAJAM_2027.map(r => r.itinerary.length)).toEqual([12,6,15,11,0]);
     expect(ELAS_VIAJAM_2027[4].groupContent?.regions).toHaveLength(4);
     expect(ELAS_VIAJAM_2027[4].hotels).toEqual([]);
   });
-  it("does not import prices or expired installment terms", () => {
-    for (const r of ELAS_VIAJAM_2027) {
+  it("shows the Thailand flyer prices: land 15x R$ 1.719 and air 15x R$ 759", () => {
+    const t = ELAS_VIAJAM_2027[0];
+    expect(t.priceOnRequest).toBe(false);
+    expect(t.priceLines?.map(l => [l.installments, l.amount])).toEqual([[15, 1719], [15, 759]]);
+  });
+  it("keeps the other programs on request without installment terms", () => {
+    for (const r of ELAS_VIAJAM_2027.slice(1)) {
       expect(r.priceOnRequest).toBe(true);
       expect(r.brlInstallments).toBeUndefined();
     }

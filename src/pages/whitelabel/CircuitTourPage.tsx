@@ -115,10 +115,10 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <p className={`mt-6 text-lg leading-8 text-muted-foreground${group ? " whitespace-pre-line" : ""}`}>{c.summary}</p>
         </div>
         <aside className="h-fit rounded-2xl border border-border bg-card p-6 shadow-sm md:sticky md:top-24">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.priceOnRequest ? "Investimento" : "A partir de"}</p>
-          <p className="mt-1 text-4xl font-semibold text-primary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.priceOnRequest || c.priceLines?.length ? "Investimento" : "A partir de"}</p>
+          {c.priceLines?.length ? <div className="mt-2 space-y-4">{c.priceLines.map(l => <div key={l.label}><p className="text-sm font-medium text-foreground">{l.label}</p><p className="text-3xl font-semibold text-primary"><span className="whitespace-nowrap">{l.installments}x de</span> <span className="whitespace-nowrap">{circuitMoney(l.amount, "BRL")}</span></p><p className="text-xs text-muted-foreground">{l.note}</p></div>)}</div> : <p className="mt-1 text-4xl font-semibold text-primary">
             {installmentPrice ? <><span className="whitespace-nowrap">{installments}x de</span>{" "}<span className="whitespace-nowrap">{installmentPrice}</span></> : price}
-          </p>
+          </p>}
           {downPaymentCents > 0 && installmentPrice && <p className="mt-2 text-sm text-foreground">+ entrada de {circuitMoney(downPaymentCents / 100, "BRL")} ({downPaymentPercent}%)</p>}
           {installmentPrice && <p className="mt-2 text-sm font-medium text-foreground">{rail ? "Total:" : "Total em reais:"} {price}{rail && " por pessoa em acomodação dupla"}</p>}
           {rail && !installmentPrice && <p className="mt-2 text-sm text-muted-foreground">Por pessoa em acomodação dupla. Condição: entrada de {downPaymentPercent}% e saldo em até {installments}x, com valores em reais na cotação.</p>}
@@ -283,7 +283,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
 
       {/* Barra fixa mobile */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
-        <div className="min-w-0"><p className="truncate text-sm font-semibold">{c.title}</p><p className="text-xs text-muted-foreground">{c.priceOnRequest ? price : `A partir de ${price}`}</p></div>
+        <div className="min-w-0"><p className="truncate text-sm font-semibold">{c.title}</p><p className="text-xs text-muted-foreground">{c.priceLines?.length ? `${c.priceLines[0].installments}x de ${circuitMoney(c.priceLines[0].amount, "BRL")}` : c.priceOnRequest ? price : `A partir de ${price}`}</p></div>
         {enhanced ? <Button size="sm" className="shrink-0" onClick={scrollToDepartures}>Solicitar orçamento</Button> : <Button asChild size="sm"><a href={waHref(info, c)} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-1.5 h-4 w-4" />Cotar</a></Button>}
       </div>
       {enhanced && <CircuitQuoteDialog hostname={info.hostname} circuit={c} departure={departure} onClose={() => setDeparture(null)} />}
