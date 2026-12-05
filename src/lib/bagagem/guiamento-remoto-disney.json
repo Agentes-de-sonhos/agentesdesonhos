@@ -5,7 +5,7 @@
     "titulo": "Guiamento Remoto nos Parques Disney",
     "apresentacao": "Sou a Márcia, da Bagagem na Mão. Enquanto você aproveita o parque com a sua família, eu te ajudo pelo WhatsApp a decidir o próximo passo. Envio áudios, mensagens e mapas para vocês saberem aonde ir, quando vale esperar e onde fazer aquela pausa para o lanche.",
     "convite": "Me conte quais parques vocês querem visitar e em que datas.",
-    "acao": "Consultar disponibilidade para meus dias de parque",
+    "acao": "Consultar disponibilidade",
     "parques": [
       "Magic Kingdom",
       "EPCOT",
@@ -92,7 +92,7 @@
       "titulo": "O que a sua família mais quer viver na Disney?",
       "texto": "Me conte as datas, os parques e quem vai com você. Quero saber o que faria cada pessoa voltar para casa com uma história boa para contar.",
       "assinatura": "Márcia · Bagagem na Mão Viagens",
-      "acao": "Consultar disponibilidade do guiamento"
+      "acao": "Consultar disponibilidade"
     }
   }
 }
