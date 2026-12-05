@@ -12,8 +12,9 @@ describe("Bagagem na Mão no domínio oficial", () => {
     expect(profile.key).toBe("bagagemNaMaoOfficial");
     expect(siteThemeRootClass(host)).toContain("wl-bagagem-official");
     const orlando = profile.headerNav?.find(item => item.label === "Especialidades")?.children?.find(item => item.label === "Orlando");
-    expect(orlando?.children?.map(item => item.label)).toEqual(["Disney", "Universal", "Parques e experiências"]);
-    expect(profile.headerNav?.find(item => item.label === "Especialidades")?.children).toContainEqual({ label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" });
+    expect(orlando?.children?.map(item => item.label)).toEqual(["Disney", "Guiamento remoto nos parques da Disney", "Universal", "Parques e experiências"]);
+    expect(orlando?.children).toContainEqual({ label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" });
+    expect(profile.headerNav?.find(item => item.label === "Especialidades")?.children).not.toContainEqual({ label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" });
     expect(profile.hero).toHaveLength(3);
     expect(profile.heroPresentation?.actionsPlacement).toBe("right");
     expect(profile.requestCenter).toMatchObject({ title: "O que você deseja planejar?", submitLabel: "Solicitar" });

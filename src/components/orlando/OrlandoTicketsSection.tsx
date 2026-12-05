@@ -467,7 +467,12 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
                 </div>
                 <div className="relative flex min-h-[260px] items-end justify-center md:h-full md:min-h-[300px] md:justify-start">
                   <img src={ticketsHand.url} alt="Mão segurando ingressos de parques de Orlando" loading="lazy" className="pointer-events-none h-[250px] w-auto object-contain object-bottom md:absolute md:bottom-0 md:left-0 md:h-[290px]" />
-                  <Button asChild size="lg" className="wl-orlando-home-cta absolute bottom-5 left-1/2 w-[calc(100%-3rem)] -translate-x-1/2 rounded-xl shadow-lg md:bottom-8 md:left-auto md:right-6 md:w-auto md:translate-x-0">
+                  <Button asChild size="lg" className={cn(
+                    "wl-orlando-home-cta absolute bottom-5 rounded-xl shadow-lg md:bottom-8 md:left-auto md:right-6 md:w-auto",
+                    resolveSiteProfile(hostname).key === "bagagemNaMaoOfficial"
+                      ? "max-md:inset-x-4 max-md:h-auto max-md:min-h-12 max-md:whitespace-normal max-md:px-3 max-md:py-2 max-md:text-center max-md:leading-tight"
+                      : "left-1/2 w-[calc(100%-3rem)] -translate-x-1/2 md:translate-x-0",
+                  )}>
                     <a href={agencySiteHref("/ingressos-orlando")}>Calcular meus dias e solicitar ingressos <ArrowRight className="ml-2 h-4 w-4" /></a>
                   </Button>
                 </div>

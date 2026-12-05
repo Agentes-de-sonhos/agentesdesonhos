@@ -65,7 +65,9 @@ type StepId = "pick" | "period" | "days" | "hopper" | "water" | "summary" | "con
 export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
   const { submit, state, error, reset, simulated } = useDisneyPreviewRequest(hostname);
   const isJu = isJuUniversalProfile(hostname);
-  const isPristur = ["pristurBriefing22", "pristurOfficial"].includes(resolveSiteProfile(hostname).key);
+  const profileKey = resolveSiteProfile(hostname).key;
+  const isPristur = ["pristurBriefing22", "pristurOfficial"].includes(profileKey);
+  const isBagagem = profileKey === "bagagemNaMaoOfficial";
   const today = useMemo(todayIso, []);
   const monthOptions = useMemo(() => upcomingMonths(today, 24), [today]);
   const years = useMemo(() => Array.from(new Set(monthOptions.map((m) => m.slice(0, 4)))), [monthOptions]);
@@ -191,11 +193,15 @@ export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
         {isPristur && <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
           <img src="/pristur/priscila-disney.webp" alt="Priscila Vasconcelos com o Castelo da Cinderela ao fundo" className="h-full w-full object-cover" />
         </span>}
-        <div className={isJu || isPristur ? "text-center sm:text-left" : "w-full text-center"}>
+        {isBagagem && <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
+          <img src="/bagagem-na-mao/marcia-magic-kingdom.jpg" alt="Márcia, da Bagagem na Mão, no Magic Kingdom" width={1152} height={2048} className="absolute inset-0 h-full w-full scale-[3.4] object-cover" style={{ objectPosition: "center 58%", transformOrigin: "63.2% 50%" }} />
+        </span>}
+        <div className={isJu || isPristur || isBagagem ? "text-center sm:text-left" : "w-full text-center"}>
           {isJu && <p className="text-sm font-semibold text-primary">Oi, eu sou a Ju!</p>}
           {isPristur && <p className="text-sm font-semibold text-primary">Olá, eu sou a Priscila!</p>}
+          {isBagagem && <p className="text-sm font-semibold text-primary">Oi, eu sou a Márcia!</p>}
           <h2 className="mt-1 text-balance text-3xl font-semibold leading-tight md:text-4xl">Vamos planejar seus ingressos Disney?</h2>
-          <p className="mt-3 leading-7 text-muted-foreground">{isJu ? "Me conte o que você quer viver no Walt Disney World. Eu indico a opção de ingresso para a cotação e confirmo produto, validade e preço para as suas datas." : isPristur ? "Me conte o que você quer viver no Walt Disney World. Eu ajudo a encontrar a opção de ingresso e confirmo produto, validade e preço para as suas datas." : "Conte o que você quer viver no Walt Disney World. Indicamos a opção de ingresso para a cotação e confirmamos produto, validade e preço para as suas datas."}</p>
+          <p className="mt-3 leading-7 text-muted-foreground">{isJu ? "Me conte o que você quer viver no Walt Disney World. Eu indico a opção de ingresso para a cotação e confirmo produto, validade e preço para as suas datas." : isPristur ? "Me conte o que você quer viver no Walt Disney World. Eu ajudo a encontrar a opção de ingresso e confirmo produto, validade e preço para as suas datas." : isBagagem ? "Me conte o que você quer viver no Walt Disney World. Eu te ajudo a escolher os ingressos e confirmo as opções, a validade e o preço para as suas datas." : "Conte o que você quer viver no Walt Disney World. Indicamos a opção de ingresso para a cotação e confirmamos produto, validade e preço para as suas datas."}</p>
         </div>
       </div>
       {simulated && <p className="rounded-md border border-dashed border-border bg-muted/50 p-3 text-center text-xs text-muted-foreground">Prévia: os envios deste formulário são simulados e não chegam ao CRM.</p>}

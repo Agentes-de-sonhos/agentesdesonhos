@@ -1388,10 +1388,10 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
       { label: "Especialidades", to: "/#ingressos-orlando", children: [
         { label: "Orlando", to: "/#ingressos-orlando", children: [
           { label: "Disney", to: "/disney" },
+          { label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" },
           { label: "Universal", to: "/universal" },
           { label: "Parques e experiências", to: "/#ingressos-orlando" },
         ] },
-        { label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" },
         { label: "Resorts no Brasil", to: "/#resorts" },
         { label: "Cruzeiros 26/27", to: "/#autoridade" },
         { label: "Club Med", to: "/#campanhas" },

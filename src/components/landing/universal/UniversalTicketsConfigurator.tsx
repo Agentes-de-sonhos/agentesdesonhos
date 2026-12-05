@@ -79,6 +79,7 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
   const isCurti = ["curtiViagensOfficial", "curtiViagensBriefing20"].includes(profileKey);
   const isEssya = ["essyaCurtiPreview", "essyaOfficial"].includes(profileKey);
   const isPristur = ["pristurBriefing22", "pristurOfficial"].includes(profileKey);
+  const isBagagem = profileKey === "bagagemNaMaoOfficial";
   const today = useMemo(todayIso, []);
   const monthOptions = useMemo(() => upcomingMonths(today, 24), [today]);
   const years = useMemo(() => Array.from(new Set(monthOptions.map((m) => m.slice(0, 4)))), [monthOptions]);
@@ -227,18 +228,24 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
             <img src="/pristur/priscila-universal.webp" alt="Priscila Vasconcelos com o globo da Universal ao fundo" className="h-full w-full object-cover" />
           </span>
         )}
-        <div className={isJu || isMundo || isCurti || isEssya || isPristur ? "text-center sm:text-left" : "w-full text-center"}>
+        {isBagagem && (
+          <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
+            <img src="/bagagem-na-mao/marcia-epic-universe.png" alt="Márcia, da Bagagem na Mão, no Universal Epic Universe" width={481} height={474} className="absolute inset-0 h-full w-full scale-[2.3] object-cover" style={{ transformOrigin: "62.5% 58%" }} />
+          </span>
+        )}
+        <div className={isJu || isMundo || isCurti || isEssya || isPristur || isBagagem ? "text-center sm:text-left" : "w-full text-center"}>
           {isJu && <p className="text-sm font-semibold text-primary">Oi, eu sou a Ju!</p>}
           {isMundo && <p className="text-sm font-semibold text-primary">Oi, eu sou a Vanessa!</p>}
           {isCurti && <p className="text-sm font-semibold text-primary">Oi, eu sou o Ricardo!</p>}
           {isEssya && <p className="text-sm font-semibold text-primary">Oi, eu sou a Cristiane.</p>}
           {isPristur && <p className="text-sm font-semibold text-primary">Olá, eu sou a Priscila!</p>}
+          {isBagagem && <p className="text-sm font-semibold text-primary">Oi, eu sou a Márcia!</p>}
           <h2 className="mt-1 text-balance text-3xl font-semibold leading-tight md:text-4xl">Vamos encontrar o seu ingresso?</h2>
           <p className="mt-3 text-pretty leading-7 text-muted-foreground">{isJu
             ? "Me conte quais parques você quer conhecer, quando vai estar em Orlando e quantos dias quer aproveitar. Eu monto a cotação com o ingresso certo para o seu plano."
             : isEssya
               ? "Me conte quais parques você quer conhecer, quando vai estar em Orlando e quantos dias quer aproveitar. Eu monto a cotação com o ingresso certo para o seu plano."
-              : isPristur
+              : isPristur || isBagagem
                 ? "Me conte quais parques você quer conhecer, quando vai estar em Orlando e quantos dias quer aproveitar. Eu ajudo você a escolher o ingresso para o seu plano."
               : "Conte quais parques você quer conhecer, quando vai estar em Orlando e quantos dias quer aproveitar. Montamos a cotação com o ingresso certo para o seu plano."}</p>
         </div>

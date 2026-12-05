@@ -2624,7 +2624,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 /* Bagagem oficial: mantenha a pergunta e o CTA próximos dos logotipos. */
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season > #autoridade > [data-testid="cruise-season-companies"] {
-  padding-bottom: 1.25rem;
+  padding-bottom: clamp(1.75rem, 2.5vw, 2rem);
 }
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
   padding-top: 0;
@@ -2654,6 +2654,23 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 /* Bagagem oficial: só o painel de texto, nunca o fundo externo ou a foto. */
 .wl-editorial.wl-mundo.wl-bagagem-official #novidades .wl-bagagem-newsletter-panel {
   background-color: var(--bagagem-turquoise);
+}
+/* Preserve the photo's natural colors; blend only the edge next to the copy. */
+.wl-editorial.wl-mundo.wl-bagagem-official #novidades .wl-bagagem-newsletter-panel + div::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(2rem, 11vw, 3.25rem);
+  background: linear-gradient(to bottom, var(--bagagem-turquoise) 0%, color-mix(in srgb, var(--bagagem-turquoise) 40%, transparent) 42%, transparent 100%);
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .wl-editorial.wl-mundo.wl-bagagem-official #novidades .wl-bagagem-newsletter-panel + div::after {
+    inset: 0 auto 0 0;
+    width: clamp(4rem, 8vw, 6rem);
+    height: auto;
+    background: linear-gradient(to right, var(--bagagem-turquoise) 0%, color-mix(in srgb, var(--bagagem-turquoise) 46%, transparent) 48%, transparent 100%);
+  }
 }
 .wl-editorial.wl-mundo.wl-bagagem-official #novidades .wl-bagagem-newsletter-panel :is(p, h2, .wl-kicker svg) {
   color: #fff !important;
