@@ -7,7 +7,6 @@ export function GroupInvestments({ circuit, rate, date }: { circuit: CircuitTour
   const config = circuit.priceFx;
   if (!config) return null;
   return <div className="mt-3 space-y-5">
-    <p className="text-xs italic text-muted-foreground">Preços a partir de:</p>
     {circuit.priceLines?.map(line => {
       const value = groupInvestment(line, config, rate);
       return <div key={line.label} className="border-b border-border pb-4 last:border-0 last:pb-0">

@@ -120,7 +120,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <p className={`mt-6 text-lg leading-8 text-muted-foreground${group ? " whitespace-pre-line" : ""}`}>{c.summary}</p>
         </div>
         <aside className="h-fit rounded-2xl border border-border bg-card p-6 shadow-sm md:sticky md:top-24">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.priceOnRequest || c.priceLines?.length ? "Investimento" : "A partir de"}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.priceOnRequest || c.priceLines?.length ? "Investimento" : "A partir de"}{c.priceFx && <span className="ml-3 font-normal normal-case italic tracking-normal">Preços a partir de:</span>}</p>
           {c.priceFx ? <GroupInvestments circuit={c} rate={groupRate} date={fx?.date} /> : c.priceLines?.length ? <div className="mt-2 space-y-4">{c.priceLines.map(l => <div key={l.label}><p className="text-sm font-medium text-foreground">{l.label}</p><p className="text-3xl font-semibold text-primary"><span className="whitespace-nowrap">{l.installments}x de</span> <span className="whitespace-nowrap">{circuitMoney(l.amount, "BRL")}</span></p><p className="text-xs text-muted-foreground">{l.note}</p></div>)}</div> : <p className="mt-1 text-4xl font-semibold text-primary">
             {installmentPrice ? <><span className="whitespace-nowrap">{installments}x de</span>{" "}<span className="whitespace-nowrap">{installmentPrice}</span></> : price}
           </p>}
@@ -146,7 +146,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <h2 className={h2}>Serviços incluídos</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {group && !c.inclusions.length && <p className="col-span-full whitespace-pre-line leading-7 text-muted-foreground">{group.included}</p>}
-            {c.inclusions.map((x) => { const I = ICONS[x.icon]; return (
+            {(group ? [...c.inclusions].sort((x, y) => y.text.length - x.text.length) : c.inclusions).map((x) => { const I = ICONS[x.icon]; return (
               <div key={x.title} className="circuit-inclusion rounded-2xl border border-border bg-card p-5">
                 <span className="circuit-inclusion-icon flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><I className="h-5 w-5" /></span>
                 <h3 className="mt-4 font-semibold">{x.title}</h3>
