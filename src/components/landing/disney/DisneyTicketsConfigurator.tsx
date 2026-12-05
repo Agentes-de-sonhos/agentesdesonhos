@@ -194,7 +194,7 @@ export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
           <img src="/pristur/priscila-disney.webp" alt="Priscila Vasconcelos com o Castelo da Cinderela ao fundo" className="h-full w-full object-cover" />
         </span>}
         {isBagagem && <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
-          <img src="/bagagem-na-mao/marcia-disney-ingressos.webp" alt="Márcia, da Bagagem na Mão, no Magic Kingdom" width={680} height={597} className="absolute inset-0 h-full w-full scale-[3] object-cover" style={{ transformOrigin: "60% 61%" }} />
+          <img src="/bagagem-na-mao/marcia-magic-kingdom.jpg" alt="Márcia, da Bagagem na Mão, no Magic Kingdom" width={1152} height={2048} className="absolute inset-0 h-full w-full scale-[3.4] object-cover" style={{ objectPosition: "center 58%", transformOrigin: "63.2% 50%" }} />
         </span>}
         <div className={isJu || isPristur || isBagagem ? "text-center sm:text-left" : "w-full text-center"}>
           {isJu && <p className="text-sm font-semibold text-primary">Oi, eu sou a Ju!</p>}
