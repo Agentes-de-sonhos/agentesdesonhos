@@ -2,6 +2,7 @@ import type { CircuitTour } from "./types";
 import { convertWithRate, isValidRate } from "@/lib/fxConversion";
 
 export function circuitNights(circuit: CircuitTour, city: string): number {
+  if (circuit.cityNights) return circuit.cityNights[city] ?? 0;
   return circuit.itinerary.filter(day => day.overnightCity === city).length;
 }
 

@@ -11,6 +11,7 @@ export interface GroupCircuitPhoto {
 export interface GroupCircuitContent {
   included: string;
   excluded: string;
+  excludedList?: string[];
   hotelsText?: string;
   flightsText?: string;
   beforeDeparture?: string;

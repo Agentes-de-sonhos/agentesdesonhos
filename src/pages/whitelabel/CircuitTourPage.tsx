@@ -7,12 +7,12 @@ import { CircuitTimeline } from "@/components/whitelabel/CircuitTimeline";
 import { ItaliaEmTremRouteMap } from "@/components/whitelabel/ItaliaEmTremRouteMap";
 import { CircuitRouteMap } from "@/components/whitelabel/CircuitRouteMap";
 import { GroupCircuitMapView } from "@/components/whitelabel/GroupCircuitMap";
-import { GroupCircuitPhotos, GroupPhotoCredit } from "@/components/whitelabel/GroupCircuitPhotos";
+import { GroupPhotoCredit } from "@/components/whitelabel/GroupCircuitPhotos";
 import { AgencyFaqContact } from "@/components/whitelabel/AgencyFaqContact";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import "./circuit-tour.css";
 import { useParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, BedDouble, Bus, CalendarDays, Clock, Car, Compass, Download, Hotel, Ship, MapPin, MessageCircle, Plane, Star, UserRound, Utensils } from "lucide-react";
+import { ChevronLeft, ChevronRight, Gift, ShieldCheck, Smartphone, FileCheck, BedDouble, Bus, CalendarDays, Clock, Car, Compass, Download, Hotel, Ship, MapPin, MessageCircle, Plane, Star, UserRound, Utensils } from "lucide-react";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -21,7 +21,7 @@ import { findCircuit, formatCircuitPrice, type CircuitTour } from "@/lib/circuit
 import type { CircuitInclusionIcon } from "@/lib/circuits/types";
 
 const ICONS: Record<CircuitInclusionIcon, typeof Hotel> = {
-  hotel: BedDouble, tours: Compass, meals: Utensils, bus: Bus, transfer: Car, guide: UserRound, boat: Ship, flight: Plane,
+  hotel: BedDouble, tours: Compass, meals: Utensils, bus: Bus, transfer: Car, guide: UserRound, boat: Ship, flight: Plane, shield: ShieldCheck, sim: Smartphone, gift: Gift, doc: FileCheck,
 };
 const wrap = "mx-auto w-full max-w-[1200px] px-5 md:px-8";
 const eyebrow = "circuit-eyebrow text-xs font-semibold uppercase tracking-[0.18em] text-primary";
@@ -88,7 +88,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           {c.heroMobileImage && <source media="(max-width: 639px)" srcSet={c.heroMobileImage} type="image/webp" />}
           <img src={c.heroImage} alt={c.heroAlt} width={c.heroImageSize?.width ?? 1920} height={c.heroImageSize?.height ?? 912} className="h-[420px] w-full object-cover md:h-[520px]" fetchPriority="high" />
         </picture>
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
+        <div className={`absolute inset-0 bg-gradient-to-t ${group ? "from-foreground/60 via-foreground/10" : "from-foreground/80 via-foreground/30"} to-transparent`} />
         <div className={`${wrap} absolute inset-x-0 bottom-0 pb-10`}>
           <span className="circuit-eyebrow inline-block rounded-full bg-background/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">{c.badge}</span>
           <h1 className="mt-3 text-4xl font-semibold leading-tight text-background md:text-6xl">{c.title}</h1>
@@ -140,7 +140,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <p className={eyebrow}>O que está incluído</p>
           <h2 className={h2}>Serviços incluídos</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {group && <p className="col-span-full whitespace-pre-line leading-7 text-muted-foreground">{group.included}</p>}
+            {group && !c.inclusions.length && <p className="col-span-full whitespace-pre-line leading-7 text-muted-foreground">{group.included}</p>}
             {c.inclusions.map((x) => { const I = ICONS[x.icon]; return (
               <div key={x.title} className="circuit-inclusion rounded-2xl border border-border bg-card p-5">
                 <span className="circuit-inclusion-icon flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><I className="h-5 w-5" /></span>
@@ -149,7 +149,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
               </div>
             ); })}
           </div>
-          {group?.excluded && <><h3 className="mt-8 text-xl font-semibold">Não incluído</h3><p className="mt-4 whitespace-pre-line leading-7 text-muted-foreground">{group.excluded}</p></>}
+          {group?.excludedList?.length ? <Accordion type="single" collapsible className="mt-8 rounded-2xl border border-border bg-card px-5"><AccordionItem value="nao-inclui" className="border-0"><AccordionTrigger className="text-left font-semibold hover:no-underline">O roteiro não inclui</AccordionTrigger><AccordionContent><ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 text-muted-foreground">{group.excludedList.map(x => <li key={x}>{x}</li>)}</ul></AccordionContent></AccordionItem></Accordion> : null}
           {c.inclusionsNote && <p className="mt-4 text-sm font-semibold text-foreground">{c.inclusionsNote}</p>}
         </div>
       </section>
@@ -160,17 +160,17 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <p className={eyebrow}>Experiências</p>
           <h2 className={h2}>Destaques da viagem</h2>
           <ul className="mt-6 space-y-3">
-            {(group && c.highlights.length === 0 ? group.regions?.map(r => r.titulo) ?? [] : c.highlights).map((h) => <li key={h} className="circuit-highlight flex gap-3"><Star className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span data-text={h}>{h}</span></li>)}
+            {c.highlights.map((h) => <li key={h} className="circuit-highlight flex gap-3"><Star className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span data-text={h}>{h}</span></li>)}
           </ul>
         </div>
         <div>
           <p className={eyebrow}>Hospedagem</p>
           <h2 className={h2}>Hotéis previstos</h2>
-          {group && <p className="mt-6 whitespace-pre-line leading-7 text-muted-foreground">{group.hotelsText ?? "Os nomes dos hotéis não constam no material recebido. Hospedagem a confirmar."}</p>}
+          {group && !c.hotels.length && <p className="mt-6 leading-7 text-muted-foreground">Os nomes dos hotéis não constam no material recebido. Hospedagem a confirmar.</p>}
           <div className="mt-6 divide-y divide-border rounded-2xl border border-border bg-card">
             {c.hotels.map((h) => (
               <div key={h.city} className="flex flex-col gap-2 p-4 sm:flex-row sm:gap-4">
-                <span className="shrink-0 font-semibold sm:w-40">{h.city}{enhanced && circuitNights(c, h.overnightCity ?? h.city) > 0 && <> • {circuitNights(c, h.overnightCity ?? h.city)} {circuitNights(c, h.overnightCity ?? h.city) === 1 ? "noite" : "noites"}</>}</span>
+                <span className="shrink-0 font-semibold sm:w-48">{h.city}{enhanced && circuitNights(c, h.overnightCity ?? h.city) > 0 && <> • {circuitNights(c, h.overnightCity ?? h.city)} {circuitNights(c, h.overnightCity ?? h.city) === 1 ? "noite" : "noites"}</>}</span>
                 <span className="text-sm leading-6 text-muted-foreground">{h.options.join(" ou ")}</span>
               </div>
             ))}
@@ -190,8 +190,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
             </div>}
           </div>
           {group ? <GroupCircuitMapView map={group.map} /> : rail ? <ItaliaEmTremRouteMap circuit={c} /> : <CircuitRouteMap circuit={c} />}
-          {group?.beforeDeparture && <p className="mt-8 whitespace-pre-line leading-7 text-muted-foreground">{group.beforeDeparture}</p>}
-          {group?.pendingItinerary && <p className="mt-8 leading-7 text-muted-foreground">{group.pendingItinerary}</p>}
+                    {group?.pendingItinerary && <p className="mt-8 leading-7 text-muted-foreground">{group.pendingItinerary}</p>}
           {group?.regions?.map(region => <div key={region.titulo} className="mt-8"><h3 className="text-xl font-semibold">{region.titulo}</h3><ul className="mt-4 space-y-3">{region.itens.map((item, i) => <li key={i} className="leading-7 text-muted-foreground">{item}</li>)}</ul></div>)}
           {enhanced ? <CircuitTimeline days={c.itinerary} breakfastCup={rail} /> : <Accordion type="multiple" value={open} onValueChange={setOpen} className="mt-6 space-y-3">
             {c.itinerary.map((d) => (
@@ -212,8 +211,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         </div>
       </section>
 
-      {group && <GroupCircuitPhotos photos={group.photos} />}
-
+      
       {/* Saídas */}
       <section id="saidas-garantidas" className={`${group ? "bg-card" : "wl-alt-gradient"} scroll-mt-24`}><div className={`${wrap} py-14`}>
         <p className={eyebrow}>{enhanced ? "Escolha sua data de embarque" : "Calendário"}</p>
