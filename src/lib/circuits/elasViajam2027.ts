@@ -50,6 +50,13 @@ const PRICES: Record<string, { lines: NonNullable<CircuitTour["priceLines"]>; no
     ],
     note: "Valor referencial por pessoa em reais, apartamento duplo standard com café da manhã. Base de câmbio 01/12/2026 (USD 1,00 = R$ 5,72), atualizado no dia do pagamento. Não inclui taxas de embarque, segurança, governamentais e ambientais. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra só da parte terrestre sujeita a suplemento. Condições válidas para vendas de 01/12/26 a 31/12/26, sujeitas à disponibilidade.",
   },
+  "tunisia-2027": {
+    lines: [
+      { label: "Terrestre · Categoria Superior", installments: 15, amount: 2465, note: "Por pessoa em apartamento duplo" },
+      { label: "Aéreo · bloco NET", installments: 15, amount: 379, note: "Com taxas de embarque incluídas" },
+    ],
+    note: "Valor referencial por pessoa em reais, apartamento duplo standard com café da manhã. Base de câmbio 01/12/2026 (USD 1,00 = R$ 5,72), atualizado no dia do pagamento. A lâmina informa taxas de embarque incluídas no bloco aéreo NET; nas condições gerais, informa taxas de embarque, segurança, governamentais e ambientais não incluídas. Confirme as taxas aplicáveis na cotação. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra só da parte terrestre sujeita a suplemento. Condições válidas para vendas de 01/12/26 a 31/12/26, sujeitas à disponibilidade.",
+  },
 };
 const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 /** Only the two approved agencies; no global menu or sitemap rollout. */

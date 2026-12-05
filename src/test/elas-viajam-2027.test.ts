@@ -42,8 +42,16 @@ describe("Elas Viajam 2027", () => {
     expect(e.priceOnRequest).toBe(false);
     expect(e.priceLines?.map(l => [l.installments, l.amount])).toEqual([[15, 2279], [15, 442]]);
   });
-  it("keeps the other programs on request without installment terms", () => {
-    for (const r of ELAS_VIAJAM_2027.slice(3)) {
+  it("shows the Tunisia flyer land price: 15x R$ 2.465 per person in a double room", () => {
+    const t = ELAS_VIAJAM_2027[3];
+    expect(t.priceOnRequest).toBe(false);
+    expect(t.priceLines?.[0]).toMatchObject({ installments: 15, amount: 2465 });
+  });
+  it("shows the Tunisia flyer air price: 15x R$ 379", () => {
+    expect(ELAS_VIAJAM_2027[3].priceLines?.[1]).toMatchObject({ installments: 15, amount: 379 });
+  });
+  it("keeps the remaining program on request without installment terms", () => {
+    for (const r of ELAS_VIAJAM_2027.slice(4)) {
       expect(r.priceOnRequest).toBe(true);
       expect(r.brlInstallments).toBeUndefined();
     }
