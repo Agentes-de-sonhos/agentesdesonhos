@@ -7,19 +7,19 @@ export function GroupInvestments({ circuit, rate, date }: { circuit: CircuitTour
   const config = circuit.priceFx;
   if (!config) return null;
   return <div className="mt-3 space-y-5">
+    <p className="text-xs italic text-muted-foreground">Preços a partir de:</p>
     {circuit.priceLines?.map(line => {
       const value = groupInvestment(line, config, rate);
       return <div key={line.label} className="border-b border-border pb-4 last:border-0 last:pb-0">
         <p className="text-sm font-semibold">{line.label}</p>
         <p className="mt-1 text-3xl font-semibold leading-tight text-primary">{line.installments}x de <span className="whitespace-nowrap">{circuitMoney(value.installment ?? value.usdTotal / line.installments, value.installment === undefined ? "USD" : "BRL")}</span></p>
-        <p className="mt-2 text-sm font-semibold">À vista: <span className="whitespace-nowrap">{circuitMoney(value.total ?? value.usdTotal, value.total === undefined ? "USD" : "BRL")}</span></p>
+        <p className="mt-2 text-sm font-semibold">Valor total: <span className="whitespace-nowrap">{circuitMoney(value.total ?? value.usdTotal, value.total === undefined ? "USD" : "BRL")}</span></p>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">{line.note}</p>
-        {value.total !== undefined && <p className="mt-1 text-xs text-muted-foreground">Referência: {circuitMoney(value.usdTotal, "USD")}</p>}
+        {value.total !== undefined && <p className="mt-1 text-xs text-muted-foreground">Valor em dólar: {circuitMoney(value.usdTotal, "USD")}</p>}
       </div>;
     })}
     <div className="text-xs leading-5 text-muted-foreground">
-      {rate ? <><p>Câmbio{date ? ` de ${date.split("-").reverse().join("/")}` : " disponível"}: US$ 1 = {circuitMoney(rate * (1 + config.markup), "BRL")} · acréscimo de 3,5%.</p><p>Estimativa atualizada pela cotação disponível. À vista sem desconto adicional informado.</p></> : <p>Cotação em reais indisponível no momento. Referência em dólar exibida até a atualização.</p>}
-      <p>Base dos valores: 01/12/2026 · US$ 1 = R$ 5,72.</p>
+      {rate ? <><p>Câmbio{date ? ` de ${date.split("-").reverse().join("/")}` : " disponível"}: US$ 1 = {circuitMoney(rate * (1 + config.markup), "BRL")}</p></> : <p>Cotação em reais indisponível no momento. Valor em dólar exibido até a atualização.</p>}
     </div>
   </div>;
 }

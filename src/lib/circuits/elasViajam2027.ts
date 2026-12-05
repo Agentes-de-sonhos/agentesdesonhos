@@ -38,32 +38,32 @@ const PRICES: Record<string, { lines: NonNullable<CircuitTour["priceLines"]>; no
       { label: "Terrestre · Categoria Superior", installments: 15, amount: 1719, note: "Por pessoa em apartamento duplo" },
       { label: "Aéreo", installments: 15, amount: 759, note: "Com taxas de embarque incluídas" },
     ],
-    note: "Valor referencial por pessoa em reais, apartamento duplo standard com café da manhã. Base de câmbio 01/12/2026 (USD 1,00 = R$ 5,72), atualizado no dia do pagamento. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra só da parte terrestre sujeita a suplemento. Condições válidas para vendas de 01/12/26 a 31/12/26, sujeitas à disponibilidade.",
+    note: "Valores por pessoa em apartamento duplo standard com café da manhã. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra somente da parte terrestre sujeita a suplemento. Confirme as taxas aplicáveis na cotação. Preços a partir de, sujeitos a alteração sem prévio aviso e disponibilidade de lugares a confirmar.",
   },
   "mendoza-vendimia-2027": {
     lines: [{ label: "Duplo · Categoria Superior", installments: 15, amount: 1373, note: "Por pessoa em apartamento duplo" }],
-    note: "Valor referencial por pessoa em reais, apartamento duplo standard com café da manhã. Base de câmbio 01/12/2026 (USD 1,00 = R$ 5,72), atualizado no dia do pagamento. Não inclui taxas de embarque, segurança, governamentais e ambientais. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra só da parte terrestre sujeita a suplemento. Condições válidas para vendas de 01/12/26 a 31/12/26, sujeitas à disponibilidade.",
+    note: "Valores por pessoa em apartamento duplo standard com café da manhã. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra somente da parte terrestre sujeita a suplemento. Não inclui taxas de embarque, segurança, governamentais e ambientais. Confirme as taxas aplicáveis na cotação. Preços a partir de, sujeitos a alteração sem prévio aviso e disponibilidade de lugares a confirmar.",
   },
   "egito-nilo-2027": {
     lines: [
       { label: "Terrestre · Categoria Superior", installments: 15, amount: 2279, note: "Por pessoa em apartamento duplo" },
       { label: "Aéreo · bloco NET", installments: 15, amount: 442, note: "Com taxas de embarque incluídas" },
     ],
-    note: "Valor referencial por pessoa em reais, apartamento duplo standard com café da manhã. Base de câmbio 01/12/2026 (USD 1,00 = R$ 5,72), atualizado no dia do pagamento. Não inclui taxas de embarque, segurança, governamentais e ambientais. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra só da parte terrestre sujeita a suplemento. Condições válidas para vendas de 01/12/26 a 31/12/26, sujeitas à disponibilidade.",
+    note: "Valores por pessoa em apartamento duplo standard com café da manhã. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra somente da parte terrestre sujeita a suplemento. Confirme as taxas aplicáveis na cotação. Preços a partir de, sujeitos a alteração sem prévio aviso e disponibilidade de lugares a confirmar.",
   },
   "tunisia-2027": {
     lines: [
       { label: "Terrestre · Categoria Superior", installments: 15, amount: 2465, note: "Por pessoa em apartamento duplo" },
       { label: "Aéreo · bloco NET", installments: 15, amount: 379, note: "Com taxas de embarque incluídas" },
     ],
-    note: "Valor referencial por pessoa em reais, apartamento duplo standard com café da manhã. Base de câmbio 01/12/2026 (USD 1,00 = R$ 5,72), atualizado no dia do pagamento. A lâmina informa taxas de embarque incluídas no bloco aéreo NET; nas condições gerais, informa taxas de embarque, segurança, governamentais e ambientais não incluídas. Confirme as taxas aplicáveis na cotação. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra só da parte terrestre sujeita a suplemento. Condições válidas para vendas de 01/12/26 a 31/12/26, sujeitas à disponibilidade.",
+    note: "Valores por pessoa em apartamento duplo standard com café da manhã. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra somente da parte terrestre sujeita a suplemento. Confirme as taxas aplicáveis na cotação. Preços a partir de, sujeitos a alteração sem prévio aviso e disponibilidade de lugares a confirmar.",
   },
   "singapura-bali-2027": {
     lines: [
       { label: "Terrestre · Categoria Superior", installments: 15, amount: 2647, note: "Por pessoa em apartamento duplo" },
       { label: "Aéreo · bloco NET", installments: 15, amount: 714, note: "Com taxas de embarque incluídas" },
     ],
-    note: "Valor referencial por pessoa em reais, apartamento duplo standard com café da manhã. Base de câmbio 01/12/2026 (USD 1,00 = R$ 5,72), atualizado no dia do pagamento. A lâmina informa taxas de embarque incluídas no bloco aéreo NET; nas condições gerais, informa taxas de embarque, segurança, governamentais e ambientais não incluídas. Confirme as taxas aplicáveis na cotação. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra só da parte terrestre sujeita a suplemento. Condições válidas para vendas de 01/12/26 a 31/12/26, sujeitas à disponibilidade.",
+    note: "Valores por pessoa em apartamento duplo standard com café da manhã. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra somente da parte terrestre sujeita a suplemento. Confirme as taxas aplicáveis na cotação. Preços a partir de, sujeitos a alteração sem prévio aviso e disponibilidade de lugares a confirmar.",
   },
 };
 const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
