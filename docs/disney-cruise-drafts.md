@@ -1,6 +1,6 @@
 # Disney Cruise Line — nove rascunhos editoriais
 
-Fonte: pacote enviado pelo proprietário, `dcl.editorial-handoff.v1`, data-base 04/12/2026. O JSON original permanece íntegro em `src/lib/cruiseShips/data/disney-cruise-line.editorial.json`; os candidatos não são importados pelo adaptador nem carregados como mídia.
+Fonte: pacote enviado pelo proprietário, `dcl.editorial-handoff.v1`, data-base 04/12/2026. O JSON original permanece íntegro em `src/lib/cruiseShips/data/disney-cruise-line.editorial.json`; o adaptador editorial continua sem mídia, e somente o wrapper técnico aplica o manifesto de mídias conferidas, sob autorização declarada por Fernando.
 
 ## Revisão
 
@@ -36,11 +36,15 @@ Também disponível por `/preview/navios/disney-cruise-line/<shipSlug>`. Seletor
 - 36 exemplos sem ordem diária validada: somente cartões; escalas não conectadas por linha e experiências panorâmicas não viram desembarque.
 - Nenhum mapa: o pacote não fornece coordenadas comprovadas. Não inventamos geografia; mesmo a sequência completa é exibida como lista, não traçado marítimo.
 - Adventure: não generaliza Langkawi para todas as saídas e não converte ausência de informação em viagem sem escalas.
-- 0 fotos e 0 vídeos carregados. 70 candidatas de fotos e 9 referências de vídeo seguem internas, sem hotlink, download ou embed. Liberação escrita por ativo/canal/domínio/agência, crédito literal e revisão visual continuam pendentes; embeds não verificados.
+- Autorização declarada por Fernando Nobre no chat em 04/12/2026: “não precisa de arquivo, eu me responsabilizo pela autorização”. Registrada como declaração do proprietário, não como licença Disney independentemente comprovada; limitada a esta etapa de prévias, sem publicação/ativação por agência.
+- 43 imagens conferidas e importadas via assets CDN, originais sem conversão/corte do arquivo: Magic 5, Wonder 2, Dream 4, Fantasy 4, Wish 6, Treasure 6, Destiny 6, Adventure 8, Believe 2. Crédito © Disney com fontes oficiais; três renders explicitamente identificados (Sarabi/Treasure e dois conceitos Believe).
+- 47 candidatas com URL direta responderam 200. Excluídas a AquaLab do Wonder (pessoas reconhecíveis e caminho Magic), um teatro Fantasy sem identificação específica confirmada e três duplicatas. Adicionada uma foto externa Fantasy localizada na fonte oficial já referenciada. Foto externa Wonder continua pendente: a fonte extra trouxe um card promocional, não usado como fotografia do navio. Não inventamos imagens para completar categorias.
+- 8 vídeos oficiais incorporados, com reprodução real confirmada em computador e celular: Magic, Wonder, Fantasy, Wish, Treasure, Destiny, Adventure e Believe. Dream não incorporado: seu vídeo reproduz, mas o título real é um passeio Port Everglades/Lookout Cay sem identificar Dream; aguardando confirmação do navio. URLs e resultado estão no manifesto interno `docs/disney-cruise-media-review.json`.
+- Galeria técnica independente, categorias, imagens ampliadas sem corte, setas/teclado, vídeo sob clique e botão X fora da área do player. Referências restantes sem URL ou correspondência segura continuam pendentes; não houve reaproveitamento entre navios.
 - Fontes e dados foram preservados do pacote, não reconferidos como calendário ou oferta em tempo real. Folhetos em espelho externo continuam sinalizados para reconferência.
 
 ## Validação
 
-- 71 testes aprovados: 11 novos (validação, inventário, isolamento, mídia bloqueada, contagens, dia a dia, Believe, nome por apresentação e simulação) e 60 regressões Luna/Harmony/navios brasileiros.
-- Playwright: nove páginas em 1321×935 e 390×844, gastronomia/entretenimento, filtros, escolha de rota, e-mail sem telefone, uma criança de 8 anos, consentimento e conclusão simulada. Zero erros de execução, zero chamadas de auth/dados/funções, zero mídia candidata e nenhum overflow horizontal do documento.
-- Capturas locais em `/tmp/browser/disney-drafts/`; aparência de abertura, exemplos e confirmação conferida. Log automático: build OK.
+- 76 testes aprovados: 16 Disney (editorial e mídia) e 60 regressões Luna/Harmony/navios brasileiros.
+- Playwright: nove páginas em 1321×935 e 390×844, gastronomia/entretenimento, filtros, escolha de rota, e-mail sem telefone, uma criança de 8 anos, consentimento e conclusão simulada. Zero erros de execução, zero chamadas de auth/dados/funções e nenhum overflow horizontal do documento. Nova conferência das nove galerias em ambas as telas: imagens carregadas, oito players reproduzindo, foto ampliada, fechamento e cotação simulada.
+- Capturas locais em `/tmp/browser/disney-drafts/` e `/tmp/browser/disney-media/`; aparência de abertura, exemplos e confirmação conferida. Log automático: build OK.

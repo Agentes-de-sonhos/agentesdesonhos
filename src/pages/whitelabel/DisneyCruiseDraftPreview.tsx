@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Film } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { CruiseShipPage } from "@/components/cruise-ship/CruiseShipPage";
 import { DisneyDraftRoutes } from "@/components/cruise-ship/DisneyDraftRoutes";
+import { DisneyDraftGallery } from "@/components/cruise-ship/DisneyDraftGallery";
+import { withDisneyPreviewMedia } from "@/lib/cruiseShips/disneyPreviewMedia";
 import { adaptDisneyDraft, canReviewDisney, DISNEY_EDITORIAL, findDisneyDraft, validDisneyPreviewQuote } from "@/lib/cruiseShips/disneyEditorial";
 import "@/components/cruise-ship/disneyDraft.css";
 
@@ -13,7 +14,7 @@ export default function DisneyCruiseDraftPreview() {
   const allowed = canReviewDisney(window.location.hostname);
   const source = findDisneyDraft(slug);
   const [agencyName, setAgencyName] = useState("Agência em revisão");
-  const ship = useMemo(() => source ? adaptDisneyDraft(source, agencyName) : null, [source, agencyName]);
+  const ship = useMemo(() => source ? withDisneyPreviewMedia(adaptDisneyDraft(source, agencyName)) : null, [source, agencyName]);
   useEffect(() => {
     if (!allowed || !source) return;
     const previous = document.title;
@@ -31,7 +32,7 @@ export default function DisneyCruiseDraftPreview() {
       <label>Agência na apresentação<Input aria-label="Agência na apresentação" value={agencyName} maxLength={100} onChange={e => setAgencyName(e.target.value)} /></label>
     </div></header>
     <CruiseShipPage key={source.shipSlug} ship={ship} hostname={`${source.shipSlug}.preview.local`} draftPreview={{
-      gallery: <div className="dcl-media" aria-label="Mídia aguardando autorização"><div className="dcl-media-main"><Film aria-hidden="true" /><strong>Vídeo e fotos aguardando autorização</strong><p>{source.shipName}: nenhum candidato de mídia foi carregado nesta apresentação.</p></div><div className="dcl-media-categories">{["Exterior", "Gastronomia", "Lazer", "Cabines"].map(x => <span key={x}>{x}</span>)}</div></div>,
+      gallery: <DisneyDraftGallery slug={source.shipSlug} name={source.shipName} />,
       routes: select => <DisneyDraftRoutes ship={source} select={select} />,
       routeOptions: source.routes.examples.map(e => ({ id: `example:${e.date}:${e.label}`, label: `${e.label} · ${e.date.split("-").reverse().join("/")} · ${e.nights} noites · a confirmar` })),
       validForm: validDisneyPreviewQuote,
