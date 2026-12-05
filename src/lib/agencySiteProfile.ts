@@ -1374,7 +1374,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     hero: [
       { kicker: "ORLANDO EM FAMÍLIA", title: "Mais tempo nos parques. Menos correria entre eles.", subtitle: "Disney, Universal, ingressos e hospedagem no mesmo planejamento, com dias de descanso entre os parques e atenção às idades das crianças.", image: "bagagemOrlandoMarcia", focalPoint: "bagagemOrlando", order: 1, enabled: true },
       { kicker: "DISNEY CRUISE LINE", title: "Dos parques ao navio, sem apertar o roteiro", subtitle: "A Márcia ajuda a escolher navio, cabine e porto de embarque e a encaixar o cruzeiro antes ou depois dos dias em Orlando.", image: "cruzeiroDisneyWish", order: 2, enabled: true },
-      { kicker: "EUROPA SOB MEDIDA", title: "A Europa no seu ritmo", subtitle: "Da primeira conversa ao embarque, a Márcia monta seu roteiro pela Europa com você, da escolha das cidades aos dias livres para descobrir cada lugar no seu ritmo.", image: "bagagemPisa", focalPoint: "bagagemPisa", imageCredit: { author: "Eva Hamitaj", source: "https://www.pexels.com/photo/leaning-tower-of-pisa-on-a-clear-day-36435319/", license: "Licença Pexels", licenseUrl: "https://www.pexels.com/license/" }, order: 3, enabled: true },
+      { kicker: "EUROPA SOB MEDIDA", title: "A Europa no seu ritmo", subtitle: "Da primeira conversa ao embarque, a Márcia monta seu roteiro pela Europa com você, da escolha das cidades aos dias livres para descobrir cada lugar no seu ritmo.", image: "bagagemPisaHero", focalPoint: "bagagemPisa", order: 3, enabled: true },
     ],
     requestCenter: {
       ...BAGAGEM_NA_MAO_PREVIEW_PROFILE.requestCenter,
@@ -1439,8 +1439,8 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
       newsletter: {
         kicker: "NOVIDADES DA BAGAGEM NA MÃO",
         title: "Oportunidades e atendimento pelo WhatsApp",
-        subtitle: "Quer acompanhar as novidades da Bagagem na Mão? Confirme seus dados para receber o convite do grupo.",
-        cta: "Solicitar acesso ao grupo",
+        subtitle: "Quer acompanhar as novidades da Bagagem na Mão? Confirme seus dados para abrir o grupo no WhatsApp.",
+        cta: "Entrar no grupo de oportunidades",
       },
     },
     newsletterMedia: { src: "/bagagem-na-mao/marcia-cruzeiro-disney.webp", alt: "Márcia Baccarini a bordo em um cruzeiro Disney" },
@@ -1453,9 +1453,9 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
     whatsappChannels: undefined,
     inspirationDialog: {
       title: "Grupo de oportunidades da Bagagem na Mão",
-      description: "Confirme seus dados para solicitar acesso ao grupo da agência no WhatsApp.",
-      submitLabel: "Confirmar dados",
-      notice: "Ao confirmar, você autoriza a Bagagem na Mão a usar estes dados para registrar sua solicitação de acesso e entrar em contato sobre o grupo.",
+      description: "Confirme seus dados e você será direcionado ao grupo da agência no WhatsApp.",
+      submitLabel: "Confirmar e abrir o grupo",
+      notice: "Ao confirmar, você autoriza a Bagagem na Mão a usar estes dados para registrar seu cadastro e entrar em contato sobre o grupo.",
     },
     authority: BAGAGEM_NA_MAO_PREVIEW_PROFILE.authority && {
       ...BAGAGEM_NA_MAO_PREVIEW_PROFILE.authority,

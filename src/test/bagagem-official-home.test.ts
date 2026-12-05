@@ -15,7 +15,8 @@ describe("Bagagem na Mão no domínio oficial", () => {
     expect(orlando?.children?.map(item => item.label)).toEqual(["Disney", "Universal", "Parques e experiências"]);
     expect(profile.headerNav?.find(item => item.label === "Especialidades")?.children).toContainEqual({ label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" });
     expect(profile.hero).toHaveLength(3);
-    expect(profile.hero?.[2]).toMatchObject({ title: "A Europa no seu ritmo", image: "bagagemPisa" });
+    expect(profile.hero?.[2]).toMatchObject({ title: "A Europa no seu ritmo", image: "bagagemPisaHero" });
+    expect(profile.hero?.[2]?.imageCredit).toBeUndefined();
     expect(profile.destinations).toHaveLength(6);
     expect(profile.destinations?.find(item => item.key === "europa")?.image).toBe("bagagemPisa");
     expect(profile.destinations?.find(item => item.key === "parques")?.image).toBe("bagagemCasteloCinderela");

@@ -48,6 +48,15 @@ export function AgencyResortsSection({
   const all = selected ? visible.filter((r) => r.uf === selected) : initial.resorts;
   const shown = all.slice(0, MAX_CARDS);
   const ufs = STATES.filter(([uf]) => counts[uf]).sort((a, b) => counts[b[0]] - counts[a[0]]);
+  const showCatalogCtaAfterCards = mapPalette === "bagagem";
+  const catalogCta = (
+      <Button asChild className="wl-resorts-btn rounded-full">
+        <a href={allHref}>
+          {selected && all.length > MAX_CARDS ? `Ver todos os ${all.length} resorts de ${STATE_NAME[selected!]}` : "Ver todos os resorts"}
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </a>
+      </Button>
+  );
   const renderMarker = (uf: string) => {
     const { cx, cy } = BRAZIL_STATE_PATHS[uf];
     const active = selected === uf;
@@ -132,12 +141,7 @@ export function AgencyResortsSection({
           )}
         </svg>)}
           </ResortsMapViewport>
-          <Button asChild className="wl-resorts-btn rounded-full">
-            <a href={allHref}>
-              {selected && all.length > MAX_CARDS ? `Ver todos os ${all.length} resorts de ${STATE_NAME[selected!]}` : "Ver todos os resorts"}
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+          {!showCatalogCtaAfterCards && catalogCta}
         </div>
 
         {/* Estados (celular) */}
@@ -194,6 +198,7 @@ export function AgencyResortsSection({
               );
             })}
           </ul>
+          {showCatalogCtaAfterCards && <div className="mt-6 flex justify-center">{catalogCta}</div>}
         </div>
       </div>
     </div>

@@ -120,6 +120,11 @@ export function AgencyInspirationDialog({
         setConfirmedGroup(confirmedUrl);
         setDone(true);
         submittingRef.current = false;
+        // Bagagem opens the invite only after the CRM returns a confirmed URL.
+        // Leave the confirmation button as a fallback if navigation is blocked.
+        if (requireCrmGroupAccess && !requireInnovatiCrmGroupAccess) {
+          window.location.assign(confirmedUrl);
+        }
         return;
       }
       if (safeUrl) {
