@@ -2624,7 +2624,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 /* Bagagem oficial: mantenha a pergunta e o CTA próximos dos logotipos. */
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season > #autoridade > [data-testid="cruise-season-companies"] {
-  padding-bottom: 1.25rem;
+  padding-bottom: clamp(1.75rem, 2.5vw, 2rem);
 }
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
   padding-top: 0;
