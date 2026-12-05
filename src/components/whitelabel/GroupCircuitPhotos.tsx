@@ -1,0 +1,7 @@
+import type { GroupCircuitPhoto } from "@/lib/circuits/groupContent";
+export function GroupPhotoCredit({ photo }: { photo: GroupCircuitPhoto }) {
+  return <span><a href={photo.fonte} target="_blank" rel="noopener noreferrer" className="underline">{photo.autor}</a> · <a href={photo.linkLicenca} target="_blank" rel="noopener noreferrer" className="underline">{photo.licenca}</a> · {photo.transformacao}</span>;
+}
+export function GroupCircuitPhotos({ photos }: { photos: GroupCircuitPhoto[] }) {
+  return <section className="wl-alt-gradient py-14"><div className="mx-auto max-w-[1200px] px-5 md:px-8"><p className="text-xs font-semibold uppercase text-primary">Destinos</p><h2 className="mt-2 text-3xl font-semibold md:text-4xl">Imagens da viagem</h2><div className="mt-8 grid gap-6 sm:grid-cols-2">{photos.map(photo => <figure key={photo.url}><a href={photo.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir imagem: ${photo.alt}`}><img src={photo.url} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full rounded-lg bg-muted object-contain" /></a><figcaption className="mt-2 text-xs leading-5 text-muted-foreground"><p>{photo.alt}</p><GroupPhotoCredit photo={photo} /></figcaption></figure>)}</div></div></section>;
+}

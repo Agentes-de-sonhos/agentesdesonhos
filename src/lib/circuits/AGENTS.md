@@ -1,0 +1,2 @@
+- Group tours reuse CircuitTourView through optional literal content, source GeoJSON, credited CDN media and price-on-request; their registry stays separate from global lists and requires approved agency profiles. Why: preserve existing tours without fabricated days, nights or prices.
+- Technical group-tour previews mount before tenant/auth providers with a synthetic hostname and disabled submissions. Why: review must not create agency requests.

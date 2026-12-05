@@ -1,0 +1,2467 @@
+{
+  "schema": "elas-viajam.roteiros-grupo.v2",
+  "idioma": "pt-BR",
+  "ano": 2027,
+  "fonte": "https://www.elasviajam.com.br/roteiros-2026",
+  "instrucoesImportacao": [
+    "Usar o template de roteiro em grupo já instalado. Este JSON contém conteúdo, não cria layout.",
+    "Preservar literais do PDF e espaçamento lógico. Renderizar texto com white-space: pre-line ou quebrar em parágrafos sem editar a redação. Não exibir revisaoInterna para o público.",
+    "Para cada imagem, gravar os bytes base64 como arquivo WebP, usar alt e mostrar crédito com link para fonte e licença. Não é necessário enviar imagens separadamente.",
+    "Usar mapa.geojson como camada de pontos e segmentos esquemáticos. Para labels, usar ordem e nome. Não mostrar linhas como traçados reais.",
+    "Confirmar com a operadora o uso comercial dos textos, os pontos de revisão e as condições em vigor antes de publicar."
+  ],
+  "menu": {
+    "titulo": "Roteiros em grupo",
+    "itens": [
+      {
+        "label": "Tailândia",
+        "slug": "tailandia-2027"
+      },
+      {
+        "label": "Mendoza & Vendimia",
+        "slug": "mendoza-vendimia-2027"
+      },
+      {
+        "label": "Egito",
+        "slug": "egito-nilo-2027"
+      },
+      {
+        "label": "Tunísia",
+        "slug": "tunisia-2027"
+      },
+      {
+        "label": "Singapura & Bali",
+        "slug": "singapura-bali-2027"
+      }
+    ]
+  },
+  "roteiros": [
+    {
+      "slug": "tailandia-2027",
+      "titulo": "Tailândia",
+      "dataSaida": "2027-02-03",
+      "noites": 9,
+      "duracaoNumeradaPDF": 12,
+      "fontePDF": "https://www.elasviajam.com.br/_files/ugd/114383_900a8f72dda340d9a9e0868a3545c1cd.pdf",
+      "apresentacao": "BEM-VINDAS\n\nPrepare-se para uma aventura repleta de descobertas culturais, beleza natural e\nexperiências gastronômicas inesquecíveis. Não perca a oportunidade de vivenciar a magia\nda Tailândia em uma viagem feita sob medida para mulheres que buscam a combinação\nperfeita de aventura, cultura e relaxamento.",
+      "roteiroDiaADia": [
+        {
+          "dia": 1,
+          "data": "2027-02-03",
+          "tituloOriginal": "",
+          "cabecalhoOriginal": "1º Dia - 03/02/27",
+          "texto": "Embarque no voo QR774 com saída prevista para às 02h10 da manhã.\nPernoite a bordo.",
+          "paginaFonte": 6
+        },
+        {
+          "dia": 2,
+          "data": "2027-02-04",
+          "tituloOriginal": "DOHA ✈ BANGKOK",
+          "cabecalhoOriginal": "2º - Dia 04/02/27",
+          "texto": "Conexão no voo QR834 com saída prevista para às 02h00, destino a Bangkok. Chegada\nao Aeroporto de Bangkok prevista para às 12h15, onde nosso guia nos aguarda para o\ntraslado ao nosso hotel. Tempo livre para descanso. Jantar livre .Acomodação e pernoite.\nSugestão: Aproveite esta 1ª noite para descansar e se ambientar com o novo fuso!",
+          "paginaFonte": 6
+        },
+        {
+          "dia": 3,
+          "data": "2027-02-05",
+          "tituloOriginal": "BANGKOK",
+          "cabecalhoOriginal": "3º - Dia 05/02/27",
+          "texto": "Café da manhã no hotel. Em horário programado às 08h00 sairemos para nosso primeiro\npasseio em Bangkok! Visitaremos três dos templos budistas mais populares, começando\npor Wat Traimit. Situado à beira de Chinatown na Yaowarat Road, perto da estação\nferroviária Hualampong, Wat Traimit abriga o maior Buda de ouro maciço do mundo,\nmedindo cerca de cinco metros de altura, pesando cinco toneladas e meia. Em seguida,\nWat Pho, o maior templo de Bangkok, templo do enorme Buda reclinado e os Chedis\ndos Reis. Este se encontra atrás do Templo do Buda. É um dos maiores templos na\ncidade e famoso por seu gigantesco Buda reclinado medindo 46 metros de comprimento e\ncoberto de ouro. Em seguida, visita ao Palácio Real, que é sem dúvida o mais famoso\nmonumento da cidade. Construído em 1782, e por 150 anos, a casa do rei tailandês, a\nCorte Real e a sede administrativa do governo, o Grand Palace em Bangkok é um edifício\nantigo que continua a impressionar os visitantes com a sua bela arquitetura e detalhes.\nDentro do complexo está Wat Phra Kaew ou o Templo do Buda Esmeralda (oficialmente\nconhecido como Wat Phra Sri Rattana Satsadaram), considerado o mais importante\ntemplo budista na Tailândia, consagra a imagem de um Buda meticulosamente esculpido\nem um único bloco de jade. Retorno ao hotel aproximadamente às 12h00. Restante do\ndia livre. Almoço e jantar livres. Acomodação e pernoite.\nOpcionais sugeridos: Passeio Bangkok by Night",
+          "paginaFonte": 8
+        },
+        {
+          "dia": 4,
+          "data": "2027-02-06",
+          "tituloOriginal": "BANGKOK",
+          "cabecalhoOriginal": "4º Dia - 06/02/27",
+          "texto": "Café da manhã no hotel. Em horário programado às 07h00 saída para um dia\nsurpreendente! Hoje faremos um passeio instigante aos Mercados do Trem Maeklong e o\nMercado Flutuante Damnoen Saduak. Em horário programado, saída do hotel por\nestrada onde percorreremos aproximadamente 80km em direção sudoeste da cidade para\nvisitar o famoso mercado do trem. Observe quando o trem se aproxima do mercado, os\ncomerciantes dobram sua estação de vendas para permitir que o trem atravesse o meio do\nmercado! Após a visita, iremos ao mercado flutuante de Dammnoen Saduak. Em seguida\npegamos um barco para navegar pelos canais até chegarmos ao mercado e observar os\nmoradores comercializam seus produtos como frutas, verduras, etc. Ao final do passeio,\nretorno ao hotel aproximadamente às 12h30. Almoço e jantar livres. Acomodação e\npernoite. Opcional sugerido: Dinner Cruise by Wonderful Pearl.Compras no Asiatique;\nshopping a céu aberto com várias lojinhas, restaurantes, barracas de rua e a Asiatique\nSkywheel: a maior Roda Gigante da Tailândia.\nCompras no IconSiam: O Shopping de luxo mais icônico de Bangkok.",
+          "paginaFonte": 10
+        },
+        {
+          "dia": 5,
+          "data": "2027-02-07",
+          "tituloOriginal": "BANGKOK ✈ CHIANG RAI",
+          "cabecalhoOriginal": "5º Dia - 07/02/27",
+          "texto": "Em horário programado às 05h00 teremos nosso traslado ao Aeroporto de Bangkok para\nembarque em voo com saída para Chiang Rai. Chegada em Chiang Rai prevista para às\n09h40 e recepção. Prosseguiremos para o Shopping Central Chiang Rai (CentralPlaza)\ncom tempo livre para compras, seguido de almoço incluído em restaurante local. Em\nseguida partirmos para o distrito de Mae Chan, ao norte de Chiang Rai. Continuaremos\nentão a pé, subindo as colinas por ruas estreitas para visitar uma aldeia das minorias\nétnicas Akha e Yao. Nosso último destino do dia será uma das aldeias Karen, onde\nconheceremos esta famosa tribo das montanhas – o maior grupo étnico minoritário da\nTailândia. Esta tribo originária do Tibete emigrou para o que hoje é conhecido como\nMianmar há cerca de dois mil anos. Durante o século XVIII, estima-se que o conflito\npolítico e a perseguição encorajaram a sua migração em massa para o norte da Tailândia,\nonde ainda hoje não têm estatuto de residência oficial. A tribo é mais reconhecida pelas\nmulheres Kayan – um subgrupo das Po (Red Karen) – cujos pescoços são adornados\ncom anéis de latão. Às vezes, mesmo a partir dos cinco anos de idade, a pressão\nconstante empurra as clavículas e as costelas para baixo, dando a impressão de um\npescoço alongado; a razão por trás do apelido de “mulheres girafas”. Ao final do passeio\ntraslado ao hotel aproximadamente às 16h30. Jantar incluído no hotel. Acomodação e\npernoite.",
+          "paginaFonte": 12
+        },
+        {
+          "dia": 6,
+          "data": "2027-02-08",
+          "tituloOriginal": "CHIANG RAI / CHIANG MAI",
+          "cabecalhoOriginal": "6º Dia - 08/02/27",
+          "texto": "Café da manhã no hotel. Em horário programado às 08h30 sairemos do hotel para o píer\ne faremos um agradável passeio de barco tradicional no Rio Kok, visitando as tribos\nKaren que vivem em cabanas de bambu no meio da selva. Continuaremos com a visita ao\nTemplo Wat Rong Suea Tean, também conhecido como Templo Azul, outro templo\nbudista moderno incomum que se distingue por sua intensa cor azul e estátuas\nelaboradas. Em seguida, visitaremos o famoso templo branco de Wat Rong Khun. Após a\nvisita, iremos de Chiang Rai a Chiang Mai por estrada (aproximadamente 03 horas de\npercurso). Chegada em Chiang Mai e almoço incluído em um restaurante local. Visita ao\ncomplexo do templo Wat Doi Suthep, o mais conhecido em Chiang Mai, localizado no\ntopo de uma pequena colina a 15km a noroeste da cidade. Retorno ao hotel\naproximadamente às 18h30. Jantar incluído no hotel, acomodação e pernoite.\nCompras: Warorot Market & Ton Lamyai Market, Night Bazar (Kalare /Anusam\nMarket).",
+          "paginaFonte": 15
+        },
+        {
+          "dia": 7,
+          "data": "2027-02-09",
+          "tituloOriginal": "CHIANG MAI",
+          "cabecalhoOriginal": "7º Dia - 09/02/27",
+          "texto": "Café da manhã no hotel. Em horário programado às 07h00 saída para um passeio\nmágico: iremos para o santuário de elefantes para aprender sobre esses animais e realizar\nvárias atividades, incluindo dar alimentos e banho, uma experiência inesquecível. Retorno\nao hotel aproximadamente às 12h00. Almoço livre (não incluído). Tarde livre para\natividades pessoais, descanso ou desfrutar da estrutura do hotel. Em horário programado\nàs 18h45 saída para um típico e vibrante Jantar Kantoke, incluído em nossa programação.\nApós o jantar, retorno ao hotel, acomodação e pernoite.\nCompras: Warorot Market & Ton Lamyai Market, Night Bazar (Kalare /Anusam\nMarket)",
+          "paginaFonte": 18
+        },
+        {
+          "dia": 8,
+          "data": "2027-02-10",
+          "tituloOriginal": "CHIANG MAI ✈ PHUKET",
+          "cabecalhoOriginal": "08º Dia - 10/02/27",
+          "texto": "Café da manhã no hotel. Manhã livre e check out. Em horário programado às 13h00,\ntraslado ao aeroporto de Chiang Mai para embarque em voo com saída prevista para às\n15h30 e destino a Phuket. Chegada prevista em Phuket às 17h30 e traslado ao hotel.\nAlmoço e jantar livres. Restante do dia livre para descanso ou para desfrutar da estrutura\ndo hotel. Acomodação e pernoite.",
+          "paginaFonte": 20
+        },
+        {
+          "dia": 9,
+          "data": "2027-02-11",
+          "tituloOriginal": "PHUKET",
+          "cabecalhoOriginal": "09º Dia - 11/02/27",
+          "texto": "Café da manhã no hotel. Em horário programado às 07h30, traslado ao cais para\nembarque em lancha com destino às belíssimas Ilhas Phi Phi. Formada por duas ilhas:\nKoh Phi Phi Don e Koh Phi Phi Leh, onde foi filmado o filme 'A Praia', produzido num\nlugar chamado Maya Bay, uma praia fascinante e tranquila. Retornando a Koh Phi Phi\nDon, você descobrirá as colinas pitorescas, falésias impressionantes, longas praias de\náguas esmeraldas e sua colorida vida marinha. Almoço incluído em restaurante local. Ao\nfinal do passeio, retorno ao hotel aproximadamente às 16h00. Jantar livre. Acomodação e\npernoite.\nCompras: Jungceylon Shopping Center, OTOP Patong Market",
+          "paginaFonte": 21
+        },
+        {
+          "dia": 10,
+          "data": "2027-02-12",
+          "tituloOriginal": "PHUKET",
+          "cabecalhoOriginal": "10º Dia - 12/02/27",
+          "texto": "Café da manhã no hotel. Dia livre para atividades pessoais. Almoço e jantar livres.\nAcomodação e pernoite.\nOpcionais sugeridos: Phang Nga Bay - James Bond Island",
+          "paginaFonte": 22
+        },
+        {
+          "dia": 11,
+          "data": "2027-02-13",
+          "tituloOriginal": "PHUKET ✈ DOHA",
+          "cabecalhoOriginal": "11º Dia - 13/02/27",
+          "texto": "Café da manhã no hotel e manhã livre. Em horário programado às 16h00, traslado ao\naeroporto de Phuket para embarque em voo QR847 com saída prevista para às 20h30\npara conexão em Doha. Conexão QR847 às 23h35 e embarque para São Paulo no\nQR779 ás 01h35.",
+          "paginaFonte": 23
+        },
+        {
+          "dia": 12,
+          "data": "2027-02-14",
+          "tituloOriginal": "SÃO PAULO",
+          "cabecalhoOriginal": "12º Dia - 14/02/27",
+          "texto": "Chegada ao Aeroporto Internacional de Guarulhos.\nFim de uma viagem inesquecível repleta de experiências, novas amizades e memórias para\ntoda a vida. Obrigada por viajar com o Elas Viajam. Até a próxima aventura!",
+          "paginaFonte": 23
+        }
+      ],
+      "inclusoesEExclusoes": {
+        "inclui": "O ROTEIRO INCLUI\nBilhete aéreo internacional em classe econômica Guarulhos / Bangkok – Phuket/ Guarulhos voando Qatar\nAirways (com 01 bagagem despachada);\nBilhetes aéreos internos Bangkok/Chiang Rai & Chiang Mai/Phuket em classe econômica;\n03 noites de hospedagem em Bangkok com café da manhã;\n01 noite de hospedagem em Chiang Rai (café da manhã e jantar);\n02 noites de hospedagem em Chiang Mai (café da manhã e jantar);\n03 noites de hospedagem em Phuket com café da manhã;\nRefeições mencionadas no itinerário 03 almoços e 03 jantares;\nTraslados e passeios em serviço privativo com guia local em espanhol;\nEntradas nos monumentos visitados;\nBangkok: visita aos templos mais famosos, Palácio Real e aos Mercados Flutuante e do Trem;\nChiang Rai: visita a aldeias locais incluindo a das mulheres girafa, Wat Rong Suea Tean (Templo Azul) e Wat\nRong Khun (Templo branco);\nChiang Mai: Templo Wat Doi Suthep, Mae Sae e as fazendas de orquídeas, Santuário de Elefantes e Jantar\ntípico Kantoke;\nPhuket: Passeio às famosas Ilhas Phi Phi;\nAssistência Médica Universal Assistance - Seguro Viagem 60K;\n01 guia Elas Viajam acompanhando o grupo durante toda a viagem;\nChip eSIM Plano América até 14 dias\nSpecial Gift Elas Viajam.",
+        "naoInclui": "O ROTEIRO NÃO INCLUI\nGorjetas para o guia turístico ou motorista\nBebidas durante as refeições;\nDespesas pessoais;\nPasseios opcionais sugeridos;\nRefeições não mencionadas;\nDespesas pessoais como bebidas, extras, frigobar presentes, lavanderia em hotéis, etc;\nExcesso de bagagem;\nTaxas de segurança, ambiental, turismo (city tax);\nServiços não descritos no item O que inclui."
+      },
+      "hoteisPrevistos": {
+        "texto": "HOTEL EM BANGKOK\nTHE SALIL RIVERSIDE\n\nÀs margens do rio Chao Phraya, o The Salil Riverside encanta com sua atmosfera elegante e\nacolhedora. Um refúgio sofisticado, onde cada detalhe foi pensado para proporcionar bem-estar:\nquartos charmosos, gastronomia à beira-rio e momentos de puro relaxamento no spa ou na\npiscina. Um lugar para desacelerar, se inspirar e se deixar envolver pelo charme de Bangkok.\n\nHOTEL EM CHIANG RAI\nTHE RIVERIE BY KATATHANI\n\nEntre no encanto do norte da Tailândia no The Riverie by Katathani – onde o charme Lanna\nencontra conforto refinado. Com suítes elegantes, jardins luxuriantes e toques de cultura local,\né o refúgio perfeito para quem quer relaxar com estilo. Imagine acordar com vista para o rio,\nsaborear delícias autênticas em seus restaurantes, mergulhar no spa ou simplesmente se perder\nna serenidade dos espaços verdes. É um convite para desacelerar, inspirar e se deixar envolver\npelas cores, aromas e tranquilidade de Chiang Rai.\n\nHOTEL EM CHIANG MAI\nMELIA CHIANG MAI\n\nNo coração de Chiang Mai, o Meliá Chiang Mai combina elegância contemporânea com o\ncharme tailandês. Quartos aconchegantes, experiências gastronômicas deliciosas e um rooftop\nbar com vistas inesquecíveis fazem deste hotel um refúgio sofisticado para viver a magia do\nnorte da Tailândia.\n\nHOTEL EM PHUKET\nDOUBLETREE BY HILTON PHUKET\n\nLocalizado em frente à famosa Praia de Patong, o DoubleTree by Hilton Phuket Banthai Resort\noferece uma excelente combinação de conforto, lazer e praticidade. O hotel conta com piscinas\nao ar livre, restaurantes, academia e fácil acesso aos principais centros de compras, vida noturna\ne atrações da região, sendo uma ótima opção para quem deseja explorar Phuket com\ncomodidade.",
+        "paginasFonte": [
+          29,
+          30
+        ]
+      },
+      "voos": {
+        "texto": "DATA VOO ORIGEM SAÍDA DESTINO CHEGADA\n\n03 FEVEREIRO QR774 SÃO PAULO 02:10 DOHA 21:40\n\n03 FEVEREIRO QR834 DOHA 02:00 BANGKOK 12:15\n\n13 FEVEREIRO QR847 PHUKET 20:30 DOHA 23:35\n\n14 FEVEREIRO QR779 DOHA 01:35 SÃO PAULO 10:40",
+        "paginasFonte": [
+          27
+        ]
+      },
+      "mapa": {
+        "paradas": [
+          {
+            "ordem": 1,
+            "nome": "Bangkok",
+            "latitude": 13.7563,
+            "longitude": 100.5018,
+            "dias": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "ordem": 2,
+            "nome": "Maeklong",
+            "latitude": 13.4073,
+            "longitude": 100.0014,
+            "dias": [
+              4
+            ]
+          },
+          {
+            "ordem": 3,
+            "nome": "Damnoen Saduak",
+            "latitude": 13.5191,
+            "longitude": 99.9583,
+            "dias": [
+              4
+            ]
+          },
+          {
+            "ordem": 4,
+            "nome": "Chiang Rai",
+            "latitude": 19.9105,
+            "longitude": 99.8406,
+            "dias": [
+              5,
+              6
+            ]
+          },
+          {
+            "ordem": 5,
+            "nome": "Chiang Mai",
+            "latitude": 18.7883,
+            "longitude": 98.9853,
+            "dias": [
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "ordem": 6,
+            "nome": "Phuket",
+            "latitude": 7.8804,
+            "longitude": 98.3923,
+            "dias": [
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "ordem": 7,
+            "nome": "Ilhas Phi Phi",
+            "latitude": 7.7407,
+            "longitude": 98.7784,
+            "dias": [
+              9
+            ]
+          }
+        ],
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Bangkok",
+                "ordem": 1,
+                "dias": [
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  100.5018,
+                  13.7563
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Maeklong",
+                "ordem": 2,
+                "dias": [
+                  4
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  100.0014,
+                  13.4073
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Damnoen Saduak",
+                "ordem": 3,
+                "dias": [
+                  4
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  99.9583,
+                  13.5191
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Chiang Rai",
+                "ordem": 4,
+                "dias": [
+                  5,
+                  6
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  99.8406,
+                  19.9105
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Chiang Mai",
+                "ordem": 5,
+                "dias": [
+                  6,
+                  7,
+                  8
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  98.9853,
+                  18.7883
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Phuket",
+                "ordem": 6,
+                "dias": [
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  98.3923,
+                  7.8804
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Ilhas Phi Phi",
+                "ordem": 7,
+                "dias": [
+                  9
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  98.7784,
+                  7.7407
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Bangkok",
+                  "Maeklong",
+                  "Damnoen Saduak",
+                  "Bangkok"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    100.5018,
+                    13.7563
+                  ],
+                  [
+                    100.0014,
+                    13.4073
+                  ],
+                  [
+                    99.9583,
+                    13.5191
+                  ],
+                  [
+                    100.5018,
+                    13.7563
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "aereo",
+                "paradas": [
+                  "Bangkok",
+                  "Chiang Rai"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    100.5018,
+                    13.7563
+                  ],
+                  [
+                    99.8406,
+                    19.9105
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "terrestre",
+                "paradas": [
+                  "Chiang Rai",
+                  "Chiang Mai"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    99.8406,
+                    19.9105
+                  ],
+                  [
+                    98.9853,
+                    18.7883
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "aereo",
+                "paradas": [
+                  "Chiang Mai",
+                  "Phuket"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    98.9853,
+                    18.7883
+                  ],
+                  [
+                    98.3923,
+                    7.8804
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "barco",
+                "paradas": [
+                  "Phuket",
+                  "Ilhas Phi Phi",
+                  "Phuket"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    98.3923,
+                    7.8804
+                  ],
+                  [
+                    98.7784,
+                    7.7407
+                  ],
+                  [
+                    98.3923,
+                    7.8804
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "nota": "Mapa esquemático das principais paradas no destino. Coordenadas aproximadas; as linhas não representam vias, rotas aéreas ou navegação exatas."
+      },
+      "imagens": [
+        {
+          "papel": "capa",
+          "nomeArquivo": "tailandia.webp",
+          "alt": "Wat Arun visto do rio Chao Phraya ao entardecer.",
+          "autor": "Trip.with.taste",
+          "licenca": "CC BY-SA 4.0",
+          "linkLicenca": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "fonte": "https://commons.wikimedia.org/wiki/File:Wat_Arun_on_the_sunset.jpg",
+          "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Wat_Arun_on_the_sunset.jpg",
+          "credito": "Trip.with.taste / Wikimedia Commons · CC BY-SA 4.0",
+          "transformacao": "Redimensionada e convertida para WebP, sem recorte.",
+          "width": 1440,
+          "height": 960,
+          "mimeType": "image/webp"
+        }
+      ],
+      "encontroAntesDaSaida": {
+        "data": "2027-02-02",
+        "texto": "SÃO PAULO ✈ DOHA\nDia - 02/02/27\nOlá, sejam bem-vindas!\nApresentação no aeroporto de São Paulo as 22 horas ,Terminal 3 | QATAR",
+        "paginaFonte": 6
+      }
+    },
+    {
+      "slug": "mendoza-vendimia-2027",
+      "titulo": "Mendoza & Vendimia",
+      "dataSaida": "2027-03-02",
+      "noites": 5,
+      "duracaoNumeradaPDF": 6,
+      "fontePDF": "https://www.elasviajam.com.br/_files/ugd/114383_d0a1ba45ed3144b09baa7fbbb71e5efa.pdf",
+      "apresentacao": "MENDOZA | ARGENTINA\n\nFESTA NACIONAL DA VENDIMIA\nTodos os anos, no mês de março, Mendoza se\ntransforma em um grande palco para celebrar uma de\nsuas maiores paixões: o vinho!\nA tradicional Festa Nacional da Vendimia é um\nespetáculo emocionante que reúne centenas de\nartistas e bailarinos em uma apresentação grandiosa\nde dança, música, luzes e cores.\nMais do que celebrar a colheita das uvas, a festa\nhomenageia a Virgem da Carrodilla, padroeira dos\nvinhedos, e todas as pessoas que fazem parte da\nhistória e da tradição vitivinícola argentina.\nConsiderada uma das celebrações mais emblemáticas\nda Argentina, a Festa Nacional da Vendimia\nproporciona uma oportunidade singular de conhecer\na cultura, as tradições e a essência de Mendoza.\n\nCatia Frias\nELAS VIAJAM\n\nMENDOZA & VENDIMIA\nImagine brindar à vida entre vinhedos, a majestosa Cordilheira dos Andes e a energia\ncontagiante da Festa Nacional da Vendimia, uma das celebrações mais emblemáticas\nda Argentina, que homenageia a colheita da uva com música, dança e espetáculos\ninesquecíveis.\nUma escapada especial para mulheres que desejam celebrar a amizade, descobrir\nsabores extraordinários e viver momentos de puro encanto em meio a vinhos\npremiados, paisagens deslumbrantes e experiências que inspiram. Afinal, às vezes,\ntudo o que precisamos são alguns dias dedicados a nós mesmas, novas histórias para\ncontar e bons motivos para brindar à vida.",
+      "roteiroDiaADia": [
+        {
+          "dia": 1,
+          "data": "2027-03-02",
+          "tituloOriginal": "São Paulo Mendoza",
+          "cabecalhoOriginal": "1º Dia 02/03/27",
+          "texto": "Olá, sejam bem-vindas!\nEm horário programado nos encontraremos no Aeroporto Internacional de São Paulo\n(Guarulhos) para check-in. Embarque no voo LA8019, com saída prevista para as\n8h15. Chegada prevista em Mendoza às 12h05, encontro com nosso guia e traslado\nao hotel. Almoço livre (não incluído).\nApós o check-in, haverá tempo para descansar e aproveitar as instalações do hotel,\nlocalizado no coração de Mendoza, uma cidade que combina a tranquilidade de suas\nruas arborizadas com uma vibrante cena gastronômica e cultural.\nEm horário programado, saída em traslado privativo para um jantar especial no\nrestaurante Chama, com menu de três etapas harmonizado com vinhos selecionados.\nA experiência inclui um menu de três etapas acompanhado de vinhos selecionados,\nem uma proposta gastronômica que valoriza os sabores e as técnicas da cozinha\ncontemporânea.\nAo final do jantar, retorno ao hotel. Acomodação e pernoite.",
+          "paginaFonte": 6
+        },
+        {
+          "dia": 2,
+          "data": "2027-03-03",
+          "tituloOriginal": "MENDOZA | ESTÂNCIA USPALLATA\nSabores e tradições da montanha",
+          "cabecalhoOriginal": "2º Dia 03/03/27",
+          "texto": "Café da manhã no hotel.\nEm horário programado, saída para a Estância Uspallata, situada em meio às\npaisagens da Cordilheira dos Andes. A região oferece paisagens de grande beleza,\ncom montanhas imponentes, amplos horizontes e a atmosfera autêntica da vida rural\nargentina.\nNesta jornada, a gastronomia será a protagonista. Participaremos de uma aula de\nculinária (cooking class), conduzida por profissionais da cozinha local, para conhecer\ntécnicas, ingredientes e tradições que fazem parte da identidade gastronômica da\nregião.\nSerá uma experiência participativa e sensorial, que permitirá descobrir os sabores\nlocais de uma maneira descontraída, em contato com a natureza e a cultura\nmendocina. Ao longo da atividade, a proposta é vivenciar a cozinha como uma\nexpressão da história e dos costumes locais, valorizando os produtos regionais e a\nhospitalidade característica das estâncias argentinas.\nAo final da experiência, retorno a Mendoza em traslado privativo.Chegada ao hotel,\ntempo livre para descanso e atividades pessoais. Acomodação e pernoite.",
+          "paginaFonte": 8
+        },
+        {
+          "dia": 3,
+          "data": "2027-03-04",
+          "tituloOriginal": "MENDOZA | ESTÂNCIA LAMADRID\nA arte de criar seu próprio vinho",
+          "cabecalhoOriginal": "3º Dia 04/03/27",
+          "texto": "Café da manhã no hotel.\nEm horário programado, saída para a Bodega Lamadrid, localizada na região de Luján\nde Cuyo, reconhecida pela qualidade de seus vinhos e pela forte identidade\nvitivinícola.\nNesta visita, participaremos de uma experiência enológica interativa de blending, na\nqual descobriremos como diferentes variedades de uvas podem ser combinadas para\ncriar um vinho de corte equilibrado e expressivo.\nPor meio de uma degustação orientada, exploraremos as características de diferentes\nuvas e aprenderemos sobre seus aromas, sabores, estrutura e personalidade. Em\nseguida, colocaremos os conhecimentos em prática, criando nossa própria\ncombinação de vinhos e descobrindo o papel da criatividade e da precisão no trabalho\nde um enólogo. A experiência se completa com um almoço harmonizado em várias\netapas, acompanhado por vinhos selecionados da Bodega Lamadrid. Uma proposta\ngastronômica que valoriza a expressão dos vinhos da casa e a combinação entre\nsabores, texturas e aromas. Ao final da atividade, retorno ao hotel e tempo livre para\naproveitar a cidade.",
+          "paginaFonte": 10
+        },
+        {
+          "dia": 4,
+          "data": "2027-03-05",
+          "tituloOriginal": "MENDOZA | CAMINHOS DO VINHO\nDE LUJÁN DE CUYO\nBodega Chandon | Um brinde entre vinhedos",
+          "cabecalhoOriginal": "4º Dia 05/03/27",
+          "texto": "Em meio à paisagem dos vinhedos, desfrutaremos de produtos regionais e iguarias\nselecionadas para a ocasião, acompanhados pelos espumantes Chandon. Uma pausa\npara apreciar os sabores locais, brindar entre amigas e contemplar a beleza de\nMendoza.\nDurante a jornada, haverá cobertura fotográfica com fotógrafo profissional,\nregistrando os momentos especiais do grupo, a beleza dos vinhedos, os detalhes das\nexperiências gastronômicas e a atmosfera única da vinícola escolhida. Um registro\nespecial para guardar as lembranças dessa experiência em Mendoza.\nAo final da experiência, retorno ao hotel e tempo livre para aproveitar a cidade,\ndescansar ou realizar atividades pessoais.",
+          "paginaFonte": 12
+        },
+        {
+          "dia": 5,
+          "data": "2027-03-06",
+          "tituloOriginal": "MENDOZA | FESTA NACIONAL DA\nVENDIMIA\nA grande celebração de Mendoza",
+          "cabecalhoOriginal": "5º Dia 06/03/27",
+          "texto": "Café da manhã no hotel.\nManhã e tarde livres para desfrutar de Mendoza no próprio ritmo, passear pelo\ncentro ou simplesmente relaxar antes da grande celebração da noite.\nÀ noite, saída em traslado para participar do Ato Central da Festa Nacional da\nVendimia, uma das celebrações culturais mais importantes da Argentina.\nRealizada anualmente em Mendoza, a festa homenageia o trabalho dos produtores, a\ncolheita das uvas e a profunda ligação entre a identidade regional e a cultura do\nvinho. O espetáculo reúne música, dança, cenografia, iluminação e manifestações\nartísticas que narram a história e as tradições da província.\nA experiência inclui ingresso para o setor Tempranillo, além de uma lunch box para\ndesfrutar durante a programação.\nSerá uma noite especial para vivenciar a energia, a emoção e o orgulho de uma\ncelebração que representa a essência de Mendoza e sua tradição vitivinícola.\nAo término do evento, retorno ao hotel em traslado previamente organizado pela\nequipe. Acomodação e pernoite.\nInclui: traslado ao Ato Central da Festa Nacional da Vendimia, ingresso para o setor\nTempranillo e lunch box.",
+          "paginaFonte": 14
+        },
+        {
+          "dia": 6,
+          "data": "2027-03-07",
+          "tituloOriginal": "MENDOZA GUARULHOS",
+          "cabecalhoOriginal": "6º Dia 07/03/27",
+          "texto": "Café da manhã e manhã livre. Em horário programado às 12h15, traslado ao\nAeroporto de Mendoza para embarque em nosso voo de retorno.\nAté nossa próxima viagem!",
+          "paginaFonte": 16
+        }
+      ],
+      "inclusoesEExclusoes": {
+        "inclui": "O ROTEIRO INCLUI\nVoos Latam (SP): Ida e volta com bagagem de 23kg garantida para trazer seus\nvinhos.\nDescanso Merecido: 5 noites de hospedagem com um café da manhã delicioso.\nZero Preocupações: Todos os traslados privativos inclusos. Nossa equipe cuida da\nrota!\nSabores Locais: Uma divertida Cooking Class na deslumbrante Estância Uspallata.\nAlta Gastronomia: Jantar inesquecível de três etapas com vinhos no Restaurante\nChama.\nDia de Enóloga: Blending Session e almoço harmonizado na charmosa Bodega\nLamadrid.\nCenário de Cinema: Piquenique nos jardins da Bodega Chandon com cobertura\nfotográfica.\nExperiência VIP: Ingresso garantido para a Festa Nacional da Vendimia.\nViagem Protegida: Seguro Viagem Internacional com cobertura de 30K.\nCuidado 24h: Guia exclusiva acompanhando nosso grupo em todos os momentos.\nMimos: Special Gift surpresa do Elas Viajam.",
+        "naoInclui": "O ROTEIRO NÃO INCLUI\nGorjetas para o guia turístico ou motorista;\nBebidas durante as refeições;\nDespesas pessoais;\nPasseios opcionais sugeridos;\nRefeições não mencionadas;\nDespesas pessoais como extras, frigobar presentes, lavanderia em hotéis, etc;\nExcesso de bagagem;\nTaxas de segurança, ambiental, turismo (city tax);\nServiços não descritos no item O que inclui."
+      },
+      "hoteisPrevistos": {
+        "texto": "HOTEL\nHUALTA HOTEL MENDOZA, CURIO COLLECTION BY HILTON\n\nNo coração de Mendoza, o Hualta Hotel combina a atmosfera de um hotel vinícola\nurbano com elegância contemporânea, gastronomia de destaque, piscina ao ar livre,\nspa e rooftop com vistas para a Cordilheira dos Andes.",
+        "paginasFonte": [
+          18
+        ]
+      },
+      "voos": {
+        "texto": "VOOS CONFIRMADOS\n\nDATA VOO ORIGEM SAÍDA DESTINO CHEGADA\n\n02 MARÇO LA8019 SÃO PAULO 08:15 MENDOZA 12:05\n\n07 MARÇO LA435 MENDOZA 12:15 SANTIAGO 13:12\n\n07 MARÇO LA8155 SANTIAGO 15:50 SÃO PAULO 19:50\n\nWWW.ELASVIAJAM.COM.BR",
+        "paginasFonte": [
+          17
+        ]
+      },
+      "mapa": {
+        "paradas": [
+          {
+            "ordem": 1,
+            "nome": "Mendoza",
+            "latitude": -32.8895,
+            "longitude": -68.8458,
+            "dias": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "ordem": 2,
+            "nome": "Uspallata",
+            "latitude": -32.5934,
+            "longitude": -69.3488,
+            "dias": [
+              2
+            ]
+          },
+          {
+            "ordem": 3,
+            "nome": "Luján de Cuyo",
+            "latitude": -33.0408,
+            "longitude": -68.8843,
+            "dias": [
+              3,
+              4
+            ]
+          }
+        ],
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Mendoza",
+                "ordem": 1,
+                "dias": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  -68.8458,
+                  -32.8895
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Uspallata",
+                "ordem": 2,
+                "dias": [
+                  2
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  -69.3488,
+                  -32.5934
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Luján de Cuyo",
+                "ordem": 3,
+                "dias": [
+                  3,
+                  4
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  -68.8843,
+                  -33.0408
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Mendoza",
+                  "Uspallata",
+                  "Mendoza"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -68.8458,
+                    -32.8895
+                  ],
+                  [
+                    -69.3488,
+                    -32.5934
+                  ],
+                  [
+                    -68.8458,
+                    -32.8895
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Mendoza",
+                  "Luján de Cuyo",
+                  "Mendoza"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    -68.8458,
+                    -32.8895
+                  ],
+                  [
+                    -68.8843,
+                    -33.0408
+                  ],
+                  [
+                    -68.8458,
+                    -32.8895
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "nota": "Mapa esquemático das principais paradas no destino. Coordenadas aproximadas; as linhas não representam vias, rotas aéreas ou navegação exatas."
+      },
+      "imagens": [
+        {
+          "papel": "capa",
+          "nomeArquivo": "mendoza.webp",
+          "alt": "Vinhedos do Vale do Uco com a Cordilheira dos Andes ao fundo.",
+          "autor": "David",
+          "licenca": "CC BY 2.0",
+          "linkLicenca": "https://creativecommons.org/licenses/by/2.0/",
+          "fonte": "https://commons.wikimedia.org/wiki/File:Vineyard_in_Mendoza%2C_Argentina.jpg",
+          "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Vineyard_in_Mendoza%2C_Argentina.jpg",
+          "credito": "David / Wikimedia Commons · CC BY 2.0",
+          "transformacao": "Redimensionada e convertida para WebP, sem recorte.",
+          "width": 1440,
+          "height": 893,
+          "mimeType": "image/webp"
+        }
+      ]
+    },
+    {
+      "slug": "egito-nilo-2027",
+      "titulo": "Egito",
+      "dataSaida": "2027-03-29",
+      "noites": 12,
+      "duracaoNumeradaPDF": 15,
+      "fontePDF": "https://www.elasviajam.com.br/_files/ugd/114383_d97750afa8e14f4eaec0579b99538d3d.pdf",
+      "apresentacao": "BEM-VINDAS\nBem-vinda ao Egito, a terra dos faraós, dos templos milenares e do lendário\nRio Nilo. Em cada dia desta jornada, você descobrirá paisagens que\natravessaram séculos e viverá experiências únicas ao lado de mulheres incríveis.\nPrepare-se para uma viagem que ficará para sempre na sua história.",
+      "roteiroDiaADia": [
+        {
+          "dia": 1,
+          "data": "2027-03-29",
+          "tituloOriginal": "SÃO PAULO DOHA",
+          "cabecalhoOriginal": "1º Dia | 29/03/27 - Saída do Brasil",
+          "texto": "Olá, sejam bem-vindas!\nBem-vindas! Nosso encontro será no Aeroporto Internacional de Guarulhos,\nàs 06h40 Terminal 3 balcão da companhia aérea Qatar Airways. para check\nin. Embarque em voo com destino ao Cairo com conexão em Doha. Pernoite a\nbordo.",
+          "paginaFonte": 6
+        },
+        {
+          "dia": 2,
+          "data": "2027-03-30",
+          "tituloOriginal": "DOHA CAIRO",
+          "cabecalhoOriginal": "2º Dia | 30/03/27",
+          "texto": "Chegada em Doha e conexão em voo com destino ao Cairo ( 08h30).\nChegada ao aeroporto de Cairo prevista para às 11h05 e traslado ao hotel.\nCheck-in disponível.\nTransfer privativo em veículo executivo com ar-condicionado até o hotel\nselecionado. Check-in e acomodação para descanso após a chegada.\nHospedagem no Cairo.",
+          "paginaFonte": 6
+        },
+        {
+          "dia": 3,
+          "data": "2027-03-31",
+          "tituloOriginal": "CAIRO",
+          "cabecalhoOriginal": "3º Dia 31/03/27",
+          "texto": "Café da manhã no hotel. Hoje será o dia de conhecer um dos cenários mais\nfascinantes da humanidade. Acompanhadas por um guia egiptólogo privativo,\nseguiremos para a lendária Necrópole de Gizé, onde a história ganha vida\ndiante de nossos olhos. Visitaremos a grandiosa Pirâmide de Quéops, a única\ndas Sete Maravilhas do Mundo Antigo ainda existente, além das Pirâmides de\nQuéfren e Miquerinos, da icônica Esfinge e do Templo do Vale. Para tornar a\nexperiência ainda mais especial, desfrutaremos de um almoço/sem bebidas em\nrenomado restaurante local, com uma vista inesquecível para as Pirâmides de\nGizé.\nRetorno ao hotel e restante do dia livre para relaxar, aproveitar a hospedagem\nou simplesmente contemplar as emoções de um dia memorável.\n\nCafé da manhã incluído Almoço incluído",
+          "paginaFonte": 9
+        },
+        {
+          "dia": 4,
+          "data": "2027-04-01",
+          "tituloOriginal": "CAIRO",
+          "cabecalhoOriginal": "4º Dia 01/04/27",
+          "texto": "Café da manhã no hotel. Nosso dia será uma bela visita ao impressionante\nGrande Museu Egípcio (GEM), considerado o maior e mais moderno museu\narqueológico do mundo, reunindo milhares de tesouros da civilização egípcia.\nDestaque para a monumental estátua de Ramsés II, galerias cronológicas e\nexperiências imersivas que conectam passado e presente. Continuação para\nSaqqara, onde está localizada a famosa Pirâmide de Degraus de Djoser,\nconsiderada a primeira construção em pedra da humanidade.\nSeguiremos para Memphis, antiga capital do Egito faraônico, com visita ao\nmuseu a céu aberto e ao colossal Ramsés II. Almoço sem bebidas em\nrestaurante local, com vista privilegiada para as Pirâmides de Gizé.\nRetorno ao hotel.\n\nCafé da manhã incluído Almoço incluído",
+          "paginaFonte": 11
+        },
+        {
+          "dia": 5,
+          "data": "2027-04-02",
+          "tituloOriginal": "CAIRO",
+          "cabecalhoOriginal": "5º Dia 02/04/27",
+          "texto": "Após o café da manhã, conheceremos o fascinante Museu Nacional da\nCivilização Egípcia, onde a história do Egito ganha vida através de relíquias\núnicas, incluindo a famosa Sala das Múmias Reais. Seguiremos para a histórica\nCidadela de Saladino e para a impressionante Mesquita de Muhammad Ali,\num dos grandes símbolos do Cairo islâmico, de onde teremos belas vistas da\ncidade. Almoço em restaurante local selecionado (incluído, sem bebidas).\nApós um breve descanso no hotel, sairemos para explorar o vibrante Khan El\nKhalili, o mais famoso bazar do Egito, repleto de cores, aromas, artesanato e\ntradições que refletem a alma do Oriente.\nRetorno ao hotel e hospedagem no Cairo.\n\nCafé da manhã incluído Almoço incluído",
+          "paginaFonte": 13
+        },
+        {
+          "dia": 6,
+          "data": "2027-04-03",
+          "tituloOriginal": "CAIRO",
+          "cabecalhoOriginal": "6º Dia 03/04/27",
+          "texto": "Após o café da manhã, o dia será livre para que você aproveite o Cairo da\nmaneira que preferir. Aproveite para explorar os famosos bazares, como o\nKhan El Khalili, conhecer cafés tradicionais ou simplesmente relaxar e\nabsorver a atmosfera vibrante da capital egípcia.\nNossa equipe estará disponível para orientar sobre passeios opcionais,\nsugestões de compras, restaurantes e experiências culturais para quem desejar\naproveitar ainda mais o destino.\n\nCafé da manhã incluído",
+          "paginaFonte": 14
+        },
+        {
+          "dia": 7,
+          "data": "2027-04-04",
+          "tituloOriginal": "CAIRO/ LUXOR",
+          "cabecalhoOriginal": "7º Dia | 04/04/27",
+          "texto": "Café da manhã no hotel.\nEm horário oportuno, traslado ao aeroporto do Cairo para embarque em voo\ndoméstico com destino a Luxor, antiga Tebas e considerada o maior museu a\ncéu aberto do mundo.\nChegada, recepção e traslado ao hotel para hospedagem.\nÀ tarde, visita ao majestoso Templo de Luxor, um dos monumentos mais\nimpressionantes do Antigo Egito, localizado às margens do Rio Nilo.\nConstruído principalmente durante os reinados de Amenhotep III e Ramsés II,\no templo foi dedicado ao deus Amon-Rá e desempenhou papel fundamental\nnas grandes cerimônias religiosas do Império Novo. Com suas colunas\nmonumentais, estátuas imponentes e atmosfera única ao entardecer, o Templo\nde Luxor é considerado um dos enclaves mais belos e emblemáticos do Egito.\nO complexo integra o antigo conjunto religioso de Tebas, declarado\nPatrimônio Mundial da UNESCO em 1979.\nRetorno ao hotel.Jantar incluído sem bebidas.\n\nCafé da manhã incluído Jantar incluído",
+          "paginaFonte": 16
+        },
+        {
+          "dia": 8,
+          "data": "2027-04-05",
+          "tituloOriginal": "LUXOR - CRUZEIRO PELO NILO",
+          "cabecalhoOriginal": "8º Dia 05/04/27",
+          "texto": "Café da manhã no hotel em Luxor e check-out. Traslado ao cruzeiro para\nrealização do check-in e início da hospedagem a bordo. Almoço servido a\nbordo do cruzeiro.\nÀ tarde, saída para visitar o majestoso Templo de Karnak, considerado o maior\ncomplexo religioso do Antigo Egito, dedicado ao culto do deus Amon-Rá. O\ntemplo impressiona por suas gigantescas colunas, obeliscos e grandiosos salões\nque refletem toda a imponência da civilização faraônica. Ao final da visita,\nretorno ao cruzeiro.\nJantar e pernoite a bordo.\nRefeições incluídas: café da manhã no hotel, almoço e jantar no cruzeiro\n(pensão completa).\n\nCafé da manhã incluído Almoço e jantar incluídos",
+          "paginaFonte": 19
+        },
+        {
+          "dia": 9,
+          "data": "2027-04-06",
+          "tituloOriginal": "LUXOR - CRUZEIRO PELO NILO",
+          "cabecalhoOriginal": "9º Dia | 06/04/27",
+          "texto": "Café da manhã a bordo.\nSaída para visitar o famoso Vale dos Reis e das Rainhas, um impressionante\nsítio arqueológico onde se encontram dezenas de tumbas escavadas nas\nmontanhas, construídas para faraós e membros da realeza do Antigo Egito.\nContinuação até o majestoso Templo de Hatshepsut, um dos mais belos\nmonumentos do Egito Antigo, construído em homenagem à poderosa rainha-\nfaraó Hatshepsut. Visita aos Colossos de Memnon, duas gigantescas estátuas\nde pedra do faraó Amenhotep III, consideradas um dos símbolos mais\nemblemáticos de Luxor. Retorno ao cruzeiro e almoço servido a bordo\nenquanto navegamos em direção a Edfu, atravessando a famosa eclusa de Esna.\nJantar e pernoite a bordo do cruzeiro.\n\nCafé da manhã incluído Almoço e jantar incluídos",
+          "paginaFonte": 21
+        },
+        {
+          "dia": 10,
+          "data": "2027-04-07",
+          "tituloOriginal": "LUXOR / EDFU, KOM OMBO\nCRUZEIRO PELO NILO",
+          "cabecalhoOriginal": "10º Dia 07/04/27",
+          "texto": "Café da manhã a bordo. Hoje navegaremos por alguns dos cenários mais\nencantadores do Rio Nilo. Nossa primeira parada será o magnífico Templo de\nEdfu, dedicado ao deus Hórus e considerado um dos templos mais bem\npreservados de todo o Egito, revelando a grandiosidade e os mistérios da antiga\ncivilização faraônica. De volta ao cruzeiro, seguiremos navegando pelas\npaisagens serenas do Nilo até Kom Ombo, aproveitando cada momento desta\nexperiência única. Ao entardecer, visitaremos o singular Templo de Kom\nOmbo, dedicado aos deuses Sobek e Hórus, um local repleto de simbolismos\nligados à cura, fertilidade e espiritualidade, que guarda histórias fascinantes do\nEgito Antigo. Retorno ao cruzeiro para mais uma noite especial navegando\nrumo a Aswan, desfrutando do conforto da embarcação e da atmosfera mágica\ndas águas do Nilo.\n\nCafé da manhã incluído Almoço e jantar incluídos",
+          "paginaFonte": 22
+        },
+        {
+          "dia": 11,
+          "data": "2027-04-08",
+          "tituloOriginal": "ASWAN, CRUZEIRO PELO NILO",
+          "cabecalhoOriginal": "11º Dia | 08/04/27",
+          "texto": "Café da manhã a bordo. Hoje viveremos um dos dias mais charmosos da\nnavegação pelo Nilo. Nossa primeira experiência será no belíssimo Templo de\nPhilae, dedicado à deusa Ísis, um dos monumentos mais românticos e\nencantadores do Egito, cercado pelas águas tranquilas do rio. Após a visita,\nretorno ao cruzeiro para almoço a bordo. À tarde, embarcaremos em uma\ntradicional feluca para apreciar as paisagens de Aswan de uma forma autêntica\ne especial. Seguiremos até a colorida Vila Núbia, onde teremos contato com\numa cultura vibrante, marcada pela hospitalidade, pelas tradições ancestrais e\npelo artesanato local. Retorno ao cruzeiro para aproveitar mais uma noite\nnavegando pelo lendário Rio Nilo.\n\nCafé da manhã incluído Almoço e jantar incluídos",
+          "paginaFonte": 23
+        },
+        {
+          "dia": 12,
+          "data": "2027-04-09",
+          "tituloOriginal": "ASWAN, ABU SIMBEL",
+          "cabecalhoOriginal": "12º Dia | 09/04/27",
+          "texto": "Café da manhã a bordo e desembarque do cruzeiro.\nHoje viveremos um dos momentos mais emocionantes da nossa jornada pelo\nEgito. Seguiremos até Abu Simbel para conhecer os impressionantes templos\nconstruídos por Ramsés II, uma das obras mais extraordinárias deixadas pela\ncivilização faraônica. Esculpidos diretamente na rocha há mais de 3.200 anos,\nos templos encantam pela sua grandiosidade, beleza e pelos detalhes que\natravessaram milênios. Também visitaremos o delicado Templo de Nefertari,\ndedicado à grande rainha do Egito e considerado um dos mais belos símbolos\nde amor da Antiguidade. Almoço incluído em restaurante local (sem bebidas)\nRetorno a Aswan, hospedagem no hotel e restante da noite livre para relaxar e\naproveitar os últimos momentos às margens do lendário Rio Nilo.\n\nCafé da manhã incluído Almoço incluído",
+          "paginaFonte": 24
+        },
+        {
+          "dia": 13,
+          "data": "2027-04-10",
+          "tituloOriginal": "ASWAN CAIRO",
+          "cabecalhoOriginal": "13º Dia | 10/04/27",
+          "texto": "Café da manhã no hotel. Em horário determinado, traslado ao aeroporto de\nAswan para embarque com destino ao Cairo.\nApós a chegada, recepção e traslado ao hotel para acomodação. Tempo livre\npara descansar ou aproveitar os últimos momentos nesta viagem tão especial.\nÀ noite, nos reuniremos para um elegante jantar de despedida em um rooftop\ncom vista privilegiada para as majestosas Pirâmides de Gizé, celebrando as\nexperiências, descobertas e conexões vividas ao longo desta jornada\ninesquecível pelo Egito.\nRetorno ao hotel.\nCafé da manhã incluído Jantar incluídos",
+          "paginaFonte": 26
+        },
+        {
+          "dia": 14,
+          "data": "2027-04-11",
+          "tituloOriginal": "CAIRO DOHA",
+          "cabecalhoOriginal": "14º Dia | 11/04/27",
+          "texto": "Após o café da manhã, você terá a manhã livre para aproveitar os últimos\nmomentos no Cairo. Uma ótima oportunidade para fazer as últimas compras,\nrelaxar no hotel ou revisitar algum cantinho especial da cidade.\nEm horário programado, traslado privativo ao aeroporto para embarque com\ndestino a Doha. O voo está previsto para 18h50, com chegada prevista às\n22h55, onde faremos conexão para o voo de retorno ao Brasil.\n\nCafé da manhã incluído",
+          "paginaFonte": 27
+        },
+        {
+          "dia": 15,
+          "data": "2027-04-12",
+          "tituloOriginal": "DOHA SÃO PAULO",
+          "cabecalhoOriginal": "15º Dia | 12/04/27",
+          "texto": "Embarque com destino a São Paulo, Guarulhos previsto para 01h25 da madrugada\nChegada em Guarulhos prevista para às 10h35\nBem-vindas de volta! Até a próxima aventura só para mulheres !",
+          "paginaFonte": 28
+        }
+      ],
+      "inclusoesEExclusoes": {
+        "inclui": "O ROTEIRO INCLUI\n\nBilhete aéreo internacional em classe econômica voando QATAR\nAirways: Guarulhos / Doha/Cairo/Doha /Guarulhos com bagagem\nincluída;\nVoo doméstico, Cairo/ Luxor - Aswan/Cairo com bagagem incluída;\n06 noites de hospedagem no Cairo com café da manhã;\n01 noite de hospedagem em Luxor com café da manhã e Jantar;\n04 noites de hospedagem em Cruzeiro de Luxo Tulip - Luxor a Aswan\ncom regime de pensão completa;\n01 noite de hospedagem em Aswan com café da manhã;\nTraslados privativos;\nSeleção especial de passeios em serviço privativo com guia local em\nportuguês;\nFones de ouvido para maior conforto durante as visitas guiadas;\nVisto entrada no Egito;\nCafé da manhã diário, 8 almoços e 6 jantares incluidos na programação;\nEntradas nas atrações mencionadas estao incluídas;\nChip de internet durante a viagem;\nAssistência Médica Universal Assistance - Seguro Viagem 60K;\n01 guia acompanhando o grupo durante toda a viagem;\nSpecial Gift Elas Viajam.",
+        "naoInclui": "O ROTEIRO NÃO INCLUI\nTaxas de segurança, ambiental, turismo ou qualquer outra entrada não\nmencionada;\nDespesas com documentação;\nPasseios e refeições opcionais não incluídos;\nRefeições não mencionadas;\nBebidas durante as refeições;\nGorjetas USD 75,00 (obrigatorio pagar no local) + Gorjetas Motorista\nUSD\nDespesas de caráter pessoal;\nExcesso de bagagem;"
+      },
+      "hoteisPrevistos": {
+        "texto": "CRUZEIRO\nMAZAJ TULIP NILE CRUISE - 5 ESTRELAS\n\nDurante quatro noites, nosso hotel será o elegante Mazaj Tulip, um sofisticado\ncruzeiro 5 estrelas que navega pelas águas do lendário Rio Nilo. Enquanto\ntemplos milenares, palmeiras e pequenas vilas egípcias desfilam diante dos seus\nolhos, você desfrutará de acomodações confortáveis, gastronomia de\nexcelência, piscina com vista panorâmica, spa e momentos de puro\nrelaxamento. Uma experiência única, onde o próprio trajeto se torna uma das\nmaiores atrações da viagem.\n\nHOTEIS DO ROTEIRO\n\nMais do que somente escolher hotéis, fazemos uma curadoria de\nexperiências.\nNo Elas Viajam, cada hotel é escolhido com muito critério para que você\nse sinta acolhida, segura e confortável em todos os momentos da viagem.\nAvaliamos localização estratégica, qualidade dos serviços, conforto das\nacomodações, gastronomia, atendimento e a experiência que cada lugar\nproporciona.\nBuscamos hotéis que estejam em sintonia com o estilo de cada destino,\nvalorizando autenticidade, charme e bem-estar, para que cada hospedagem\nseja uma extensão da própria viagem. Afinal, acreditamos que um bom\nhotel não é apenas um lugar para dormir, mas um espaço para relaxar,\ncompartilhar momentos, criar conexões e viver experiências inesquecíveis.\nPorque, para nós, cada detalhe importa. E uma viagem extraordinária\ncomeça com escolhas feitas com carinho, conhecimento e excelência.\nCAIRO: HILTON CAIRO NILE MAADI\nLUXOR: SONESTA ST GEORGE HOTEL\nASWAN: SONESTA NOUBA\n\nHOTEL NO CAIRO\nHILTON CAIRO NILE MAADI\n\nO Hilton Cairo Nile Maadi é um elegante hotel 5 estrelas da renomada rede\nHilton, localizado às margens do Rio Nilo. Combinando conforto, sofisticação\ne serviços de alto padrão, é o lugar ideal para relaxar após dias repletos de\ndescobertas pela fascinante capital egípcia. Entre seus destaques estão a piscina\nao ar livre, spa, academia e excelentes opções gastronômicas, como o O’Nile,\ncom vista para o Rio Nilo, o Dayma, especializado em culinária regional, e o\nTonic, um agradável bar à beira da piscina. Uma hospedagem que reúne\nlocalização privilegiada, infraestrutura completa e a reconhecida qualidade\nHilton para tornar sua experiência no Cairo ainda mais especial.\n\nHOTEL EM LUXOR\nSONESTA ST GEORGE HOTEL\nElegante e acolhedor, o Sonesta St. George Hotel Luxor é a combinação\nperfeita entre conforto e sofisticação. Desfrute de quartos refinados, um\nspa relaxante, piscina, excelentes restaurantes e uma localização\nprivilegiada, próxima aos famosos Templos de Luxor e Karnak. Um\nconvite para viver dias inesquecíveis em uma das cidades mais fascinantes\ndo Egito.\n\nASWAN\nSONESTA ST GEORGE HOTEL\nEm um cenário tranquilo e acolhedor, o Sonesta Nouba Hotel Aswan\nconvida você a desacelerar e apreciar a beleza única do sul do Egito. Com\nquartos confortáveis, piscina ao ar livre, restaurantes e uma atmosfera\ninspirada na cultura núbia, o hotel proporciona uma estadia autêntica e\nrelaxante, perfeita para explorar os encantos de Aswan com todo o\nconforto.",
+        "paginasFonte": [
+          18,
+          34,
+          35,
+          36,
+          37
+        ]
+      },
+      "voos": {
+        "texto": "DATA VOO ORIGEM SAÍDA DESTINO CHEGADA\n\n29 MARÇO QR786 SÃO PAULO 10:40 DOHA 06:30\n\n30 MARÇO QR1303 DOHA 08:30 CAIRO 11:05\n\n11 ABRIL QR1302 CAIRO 18:50 DOHA 22:25\n\n12 ABRIL QR779 DOHA 01:25 SÃO PAULO 10:35",
+        "paginasFonte": [
+          32
+        ]
+      },
+      "mapa": {
+        "paradas": [
+          {
+            "ordem": 1,
+            "nome": "Cairo",
+            "latitude": 30.0444,
+            "longitude": 31.2357,
+            "dias": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              13,
+              14
+            ]
+          },
+          {
+            "ordem": 2,
+            "nome": "Gizé",
+            "latitude": 29.9792,
+            "longitude": 31.1342,
+            "dias": [
+              3
+            ]
+          },
+          {
+            "ordem": 3,
+            "nome": "Saqqara",
+            "latitude": 29.8713,
+            "longitude": 31.2164,
+            "dias": [
+              4
+            ]
+          },
+          {
+            "ordem": 4,
+            "nome": "Mênfis",
+            "latitude": 29.849,
+            "longitude": 31.2543,
+            "dias": [
+              4
+            ]
+          },
+          {
+            "ordem": 5,
+            "nome": "Luxor",
+            "latitude": 25.6872,
+            "longitude": 32.6396,
+            "dias": [
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "ordem": 6,
+            "nome": "Edfu",
+            "latitude": 24.9803,
+            "longitude": 32.8739,
+            "dias": [
+              10
+            ]
+          },
+          {
+            "ordem": 7,
+            "nome": "Kom Ombo",
+            "latitude": 24.4521,
+            "longitude": 32.9284,
+            "dias": [
+              10
+            ]
+          },
+          {
+            "ordem": 8,
+            "nome": "Aswan",
+            "latitude": 24.0889,
+            "longitude": 32.8998,
+            "dias": [
+              11,
+              12,
+              13
+            ]
+          },
+          {
+            "ordem": 9,
+            "nome": "Abu Simbel",
+            "latitude": 22.3372,
+            "longitude": 31.6258,
+            "dias": [
+              12
+            ]
+          }
+        ],
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Cairo",
+                "ordem": 1,
+                "dias": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  13,
+                  14
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  31.2357,
+                  30.0444
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Gizé",
+                "ordem": 2,
+                "dias": [
+                  3
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  31.1342,
+                  29.9792
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Saqqara",
+                "ordem": 3,
+                "dias": [
+                  4
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  31.2164,
+                  29.8713
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Mênfis",
+                "ordem": 4,
+                "dias": [
+                  4
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  31.2543,
+                  29.849
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Luxor",
+                "ordem": 5,
+                "dias": [
+                  7,
+                  8,
+                  9
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  32.6396,
+                  25.6872
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Edfu",
+                "ordem": 6,
+                "dias": [
+                  10
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  32.8739,
+                  24.9803
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Kom Ombo",
+                "ordem": 7,
+                "dias": [
+                  10
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  32.9284,
+                  24.4521
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Aswan",
+                "ordem": 8,
+                "dias": [
+                  11,
+                  12,
+                  13
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  32.8998,
+                  24.0889
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Abu Simbel",
+                "ordem": 9,
+                "dias": [
+                  12
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  31.6258,
+                  22.3372
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Cairo",
+                  "Gizé",
+                  "Cairo"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    31.2357,
+                    30.0444
+                  ],
+                  [
+                    31.1342,
+                    29.9792
+                  ],
+                  [
+                    31.2357,
+                    30.0444
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Cairo",
+                  "Saqqara",
+                  "Mênfis",
+                  "Cairo"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    31.2357,
+                    30.0444
+                  ],
+                  [
+                    31.2164,
+                    29.8713
+                  ],
+                  [
+                    31.2543,
+                    29.849
+                  ],
+                  [
+                    31.2357,
+                    30.0444
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "aereo",
+                "paradas": [
+                  "Cairo",
+                  "Luxor"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    31.2357,
+                    30.0444
+                  ],
+                  [
+                    32.6396,
+                    25.6872
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "cruzeiro",
+                "paradas": [
+                  "Luxor",
+                  "Edfu",
+                  "Kom Ombo",
+                  "Aswan"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    32.6396,
+                    25.6872
+                  ],
+                  [
+                    32.8739,
+                    24.9803
+                  ],
+                  [
+                    32.9284,
+                    24.4521
+                  ],
+                  [
+                    32.8998,
+                    24.0889
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Aswan",
+                  "Abu Simbel",
+                  "Aswan"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    32.8998,
+                    24.0889
+                  ],
+                  [
+                    31.6258,
+                    22.3372
+                  ],
+                  [
+                    32.8998,
+                    24.0889
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "aereo",
+                "paradas": [
+                  "Aswan",
+                  "Cairo"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    32.8998,
+                    24.0889
+                  ],
+                  [
+                    31.2357,
+                    30.0444
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "nota": "Mapa esquemático das principais paradas no destino. Coordenadas aproximadas; as linhas não representam vias, rotas aéreas ou navegação exatas."
+      },
+      "imagens": [
+        {
+          "papel": "capa",
+          "nomeArquivo": "egito2.webp",
+          "alt": "Vista aérea das pirâmides e da necrópole de Gizé.",
+          "autor": "Robster1983",
+          "licenca": "CC0 1.0",
+          "linkLicenca": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "fonte": "https://commons.wikimedia.org/wiki/File:Giza-pyramids.JPG",
+          "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/9/94/Giza-pyramids.JPG",
+          "credito": "Robster1983 / Wikimedia Commons · CC0 1.0",
+          "transformacao": "Redimensionada e convertida para WebP, sem recorte.",
+          "width": 1440,
+          "height": 949,
+          "mimeType": "image/webp"
+        }
+      ]
+    },
+    {
+      "slug": "tunisia-2027",
+      "titulo": "Tunísia",
+      "dataSaida": "2027-04-21",
+      "noites": 9,
+      "duracaoNumeradaPDF": 11,
+      "fontePDF": "https://www.elasviajam.com.br/_files/ugd/114383_086ad9436f704db5ae58e3da5a523b09.pdf",
+      "apresentacao": "BEM-VINDAS\n\nBem-vindas à Tunísia!\nUm país que surpreende quem chega esperando só sol e deserto. No norte da África,\nbanhada pelo Mediterrâneo, ela guarda camadas de história que vão dos cartagineses aos\nromanos, dos árabes aos otomanos, cada civilização deixando sua marca nas pedras, nos\nmosaicos, na própria paisagem.\nMas a Tunísia não se resume a ruínas e dunas. É a Medina de Túnis pulsando vida nas\nsuas ruelas estreitas, os mercados onde pechinchar é quase um ritual, os festivais que\ntomam as praças com cores e música. É um povo que recebe o visitante como quem\nrecebe um convidado antigo, com generosidade, curiosidade e vontade genuína de\ncompartilhar suas tradições.",
+      "roteiroDiaADia": [
+        {
+          "dia": 1,
+          "data": "2027-04-21",
+          "tituloOriginal": "SÃO PAULO",
+          "cabecalhoOriginal": "1º Dia 21/04/27 - Saída do Brasil",
+          "texto": "Bem-vindas! Nosso encontro com a guia será no Aeroporto Internacional de Guarulhos\nTerminal Internacional - Check in da cia Qatar Airways.",
+          "paginaFonte": 6
+        },
+        {
+          "dia": 2,
+          "data": "2027-04-22",
+          "tituloOriginal": "TUNIS",
+          "cabecalhoOriginal": "2º Dia 22/04/27",
+          "texto": "Chegada ao aeroporto de Tunis, com recepção e traslado direto para o hotel. O\nprimeiro dia é para relaxar sem pressa: entre jardins mediterrâneos, piscina infinita e\numa vista deslumbrante para o mar, o elegante Four Seasons Hotel Tunis é o\nconvite perfeito para desacelerar, respirar fundo e dar início à viagem em total\nserenidade.\n\nFour Seasons Hotel Tunis",
+          "paginaFonte": 6
+        },
+        {
+          "dia": 3,
+          "data": "2027-04-23",
+          "tituloOriginal": "BARDO/ MEDINA/ SIDI BOU SAID",
+          "cabecalhoOriginal": "3º Dia 23/04/27",
+          "texto": "Depois do café da manhã, saída para visitar o Museu do Bardo e sua famosa coleção de\nmosaicos romanos, um dos maiores acervos do gênero no mundo. Em seguida, é hora de\nconhecer a própria Tunis: cidade com origens que remontam ao século IX a.C., moldada\nao longo dos séculos por cartagineses, romanos, árabes, otomanos e, mais tarde, pela\nadministração francesa. O passeio pela medina revela essa história em camadas, entre\narquitetura tradicional, monumentos e o movimento do comércio local.\nO almoço é na própria medina, no restaurante Dar El Jeld, seguido de tempo livre para\ncompras. À tarde, seguimos para Sidi Bou Said, a pitoresca vila costeira conhecida por\nsuas casas brancas com portas e janelas em azul-intenso e por vistas privilegiadas sobre o\nMediterrâneo. Vale perder-se pelas ruelas, parar num café tradicional e absorver a\natmosfera arabie-mourisca que dá charme ao lugar.\nRetorno ao hotel para pernoite no Four Seasons Tunis 5*\n\nVila Costeira",
+          "paginaFonte": 8
+        },
+        {
+          "dia": 4,
+          "data": "2027-04-24",
+          "tituloOriginal": "DOUGGA/ ROTA DO AZEITE/\nTESTOUR/ TUNIS",
+          "cabecalhoOriginal": "4º Dia 24/04/27",
+          "texto": "Saída às 8h em direção a Dougga, onde nos aguardam as mais importantes ruínas\nromanas da Áfric, Patrimônio Mundial da UNESCO. Entre banhos públicos, um teatro\ncom capacidade para 3.500 lugares e diversos templos, é possível reconstituir como vivia\na alta sociedade romana séculos atrás.\nSeguimos para uma degustação de azeite de oliva, à descoberta de um dos melhores do\nmundo: o azeite Triomphe de Thuccabor. O almoço está incluído na fazenda Dar Ismail,\nantes de seguirmos para Testour, cidade fundada no século XVII por refugiados\nespanhóis, que preserva com orgulho suas origens no festival de malouf, música que\nmistura influências árabes e espanholas. Uma parada externa na grande mesquita local,\nerguida em estilo hispano-mourisco, revela um dos exemplos mais notáveis dessa arte na\nTunísia.\nRetorno ao hotel para pernoite no Four Seasons Tunis 5*\n\nCapitólio de Dougga",
+          "paginaFonte": 10
+        },
+        {
+          "dia": 5,
+          "data": "2027-04-25",
+          "tituloOriginal": "CARTAGO/ MONASTIR/ SOUSSE",
+          "cabecalhoOriginal": "5º Dia 25/04/27",
+          "texto": "Após o café da manhã, visita ao sítio arqueológico de Cartago, onde vestígios das\ncivilizações púnica e romana contam parte essencial da história do Mediterrâneo. As\nmajestosas Termas de Antonino e o anfiteatro romano — hoje palco do prestigiado\nFestival Internacional de Cartago, são paradas obrigatórias.\nSeguimos para Monastir, onde o almoço no restaurante Le Central é a oportunidade de\nprovar especialidades da gastronomia local. À tarde, os principais monumentos da cidade:\no Ribat de Monastir, uma das fortalezas islâmicas mais bem preservadas do Norte da\nÁfrica, com vistas magníficas sobre o Mediterrâneo, e o Mausoléu de Habib Bourguiba,\ndedicado ao primeiro Presidente da Tunísia, um marco de grande valor histórico e\narquitetônico.\nAo final da tarde, seguimos para Sousse, a \"Pérola do Sahel\". Chegada e instalação no\nMövenpick Resort & Marine Spa Sousse 5*, com o restante da tarde livre para aproveitar\nas instalações do hotel. Jantar e pernoite.\n\nRibat de Monastir",
+          "paginaFonte": 12
+        },
+        {
+          "dia": 6,
+          "data": "2027-04-26",
+          "tituloOriginal": "SOUSSE/ EL JEM/ MATMATA/ DOUZ",
+          "cabecalhoOriginal": "6º Dia 26/04/27",
+          "texto": "Após o café da manhã, seguimos para El Jem, onde se ergue o magnífico anfiteatro\nromano, o terceiro maior do mundo. Ao entrar na arena, é quase possível ouvir o eco\ndistante das multidões que, séculos atrás, assistiam aos combates de gladiadores; um\nverdadeiro mergulho no passado romano da África.\nA aventura continua até Matmata, vilarejo berbere no sul da Tunísia conhecido por suas\nhabitações trogloditas escavadas na rocha. Visitar essas casas subterrâneas é como voltar\nno tempo, descobrindo um modo de vida tradicional que resiste até hoje às condições\nrigorosas do deserto. O almoço é servido em um restaurante local, o Le Berber.\nDe Matmata, seguimos para Douz, a \"porta do deserto\", onde chegamos para check-in\nno The Residence Douz 5*, hora de descansar e aproveitar as instalações do hotel antes\nda noite.\n\nCeleiros fortificados",
+          "paginaFonte": 14
+        },
+        {
+          "dia": 7,
+          "data": "2027-04-27",
+          "tituloOriginal": "DOUZ/ CHOTT EL DJERID/ TOZEUR",
+          "cabecalhoOriginal": "7º Dia 27/04/27",
+          "texto": "Após o café da manhã, partimos de Douz, a \"porta do deserto\" — onde começa o\nuniverso saariano, com suas dunas douradas e a atmosfera autêntica das tradições\nnômades.\nSeguimos para o impressionante Chott El Jerid, um dos maiores lagos salgados do Saara:\numa paisagem espetacular, em tons que variam entre branco, rosa e prata, com frequentes\nefeitos de miragem que tornam a cena ainda mais surreal.\nChegamos então ao oásis de Tozeur, famosa por seu extenso palmeiral e pela arquitetura\ntradicional em tijolos de argila com motivos geométricos únicos. Após a instalação no\nhotel, o almoço é servido no restaurante Dar Tozeur, com a tarde livre para explorar o\noásis ou aproveitar as instalações do hotel. Noite no The Mora Sahara Tozeur 5*.\n\nCenário do filme Star Wars",
+          "paginaFonte": 16
+        },
+        {
+          "dia": 8,
+          "data": "2027-04-28",
+          "tituloOriginal": "TOZEUR",
+          "cabecalhoOriginal": "8º Dia 28/04/27",
+          "texto": "Dia dedicado a uma excursão de 4x4 pela região de Tozeur, em busca dos oásis de\nmontanha do sul da Tunísia. A rota passa por Chebika, famosa por suas cascatas naturais\ne paisagens espetaculares, segue até Tamerza, conhecida pelo canyon impressionante e\npela antiga aldeia abandonada, e chega a Ong Jmal, cenário desértico emblemático com\nformações rochosas únicas, paisagens que parecem tiradas de um filme.\nO almoço é no Hotel Tamerghza Palace, antes do regresso a Tozeur no fim do dia. À\nnoite, um jantar berbere no hotel The Mora Sahara Tozeur promete uma experiência\ngastronômica tradicional em ambiente autêntico.\n. Pernoite no The Mora Sahara Tozeur 5*\n\nOásis de Chebika",
+          "paginaFonte": 18
+        },
+        {
+          "dia": 9,
+          "data": "2027-04-29",
+          "tituloOriginal": "TOZEUR/ KAIROUAN/ HAMMAMET",
+          "cabecalhoOriginal": "9º Dia 29/04/27",
+          "texto": "Visita a Kairouan, uma das cidades mais sagradas do Islã. Conhecemos a Grande\nMesquita de Okba Ibn Nafaa, a primeira erguida no continente africano, no ano 671\nd.C., e o Mausoléu de Sidi Sahbi, dedicado ao barbeiro do Profeta Maomé. Como a\ncidade é famosa pela fabricação de tapetes, a visita a uma fábrica local completa o\npasseio.\nApós o almoço no restaurante El Brija, seguimos até Hammamet, encantadora cidade\ncosteira onde praia e relaxamento tomam conta do fim do dia. Pernoite no La Badira 5*.\n\nOásis de Chebika",
+          "paginaFonte": 20
+        },
+        {
+          "dia": 10,
+          "data": "2027-04-30",
+          "tituloOriginal": "HAMMAMET",
+          "cabecalhoOriginal": "10º Dia 30/04/27",
+          "texto": "Após o café da manhã, saída para descobrir a Medina de Hammamet, um dos mais belos\ntesouros históricos e culturais da Tunísia. Suas ruas pitorescas, ladeadas por casas caiadas\nde branco e lojas de artesanato, encantam pelas cores vibrantes e pela atmosfera\nautêntica, não à toa, a medina inspirou artistas como o célebre pintor suíço Paul Klee,\nfascinado por sua luz e seu charme singular.\nSeguimos para a Rota dos Vinhos do Cap Bon, principal terroir vitivinícola da Tunísia.\nNo domínio Neferis, conhecemos os vinhedos e adegas e acompanhamos as etapas da\nprodução dos vinhos tunisianos, finalizando com uma degustação de quatro rótulos das\nlinhas Selian e Magnifique, acompanhada por charcutaria, frutos secos e queijos locais.\nDe volta a Hammamet, o almoço é no elegante e acolhedor restaurante Lella Fatma. A\ntarde fica livre para aproveitar as instalações do La Badira ou a praia, em clima de\nrelaxamento à beira do Mediterrâneo. À noite, um jantar de despedida especial no hotel\nBarbarousse Beach, num ambiente acolhedor e com um cenário excepcional à beira-mar.\nPernoite no La Badira 5*.",
+          "paginaFonte": 22
+        },
+        {
+          "dia": 11,
+          "data": "2027-05-01",
+          "tituloOriginal": "HAMMAMET/ TUNIS / SÃO PAULO",
+          "cabecalhoOriginal": "11º Dia 01/05/27",
+          "texto": "Após o café da manhã, traslado para o aeroporto de Tunis, com assistência no check-in\npara o embarque de volta ao Brasil.\n\nHammamet",
+          "paginaFonte": 23
+        }
+      ],
+      "inclusoesEExclusoes": {
+        "inclui": "O ROTEIRO INCLUI\nBilhete aéreo internacional em classe econômica voando Qatar Airways;\n03 noites em Tunis com café da manhã;\n01 noite em Sousse com café da manhã;\n01 noite em Douz com café da manhã;\n02 noites em Tozeur com café da manhã;\n02 noites em Hammamet com café da manhã;\nRefeições incluídas: 07 almoços e 01 jantar;\nGuia local acompanhante;\nTraslados em serviço privativo.\n\nTUNIS\nPasseio de dia inteiro ao Museu do Bardo (mosaicos romanos);\nPasseio pela Medina de Tunis (arquitetura, monumentos, comércio local);\nPasseio a Sidi Bou Said (vila costeira, ruelas, café tradicional).\n\nDOUGGA/ ROTA DO AZEITE /TESTOUR\nPasseio de dia inteiro às ruínas romanas de Dougga (Patrimônio Mundial UNESCO)\nDegustação de azeite de oliva (Triomphe de Thuccabor);\nPasseio a Testour (grande mesquita hispano-mourisca, cidade fundada por refugiados\nespanhóis).\n\nCARTAGO/ MONASTIR/ SOUSSE\nPasseio ao sítio arqueológico de Cartago (Termas de Antonino, anfiteatro romano);\nPasseios em Monastir: Ribat de Monastir e Mausoléu de Habib Bourguiba.\n\nSOUSSE/ EL JEM/ MATMATA/ DOUZ\nPasseio ao anfiteatro romano de El Jem;\nPasseio às casas trogloditas berberes de Matmata.\n\nDOUZ/ CHOTT EL DJERID/ TOZEUR\nPasseio pelo deserto do Saara saindo de Douz;\nPasseio ao lago salgado Chott El Jerid;\nPasseio pelos oásis de Tozeur (palmeiral e arquitetura tradicional).\n\nTOZEUR\nExcursão de dia inteiro de 4x4 pelos oásis de montanha: Chebika, Tamerza\ne Ong Jmal;\nJantar berbere com noite folclórica~.\n\nTOZEUR/ KAIROUAN/ HAMMAMET\nPasseio a Kairouan: Grande Mesquita de Okba Ibn Nafaa e Mausoléu de Sidi Sahbi;\nVisita a uma fábrica de tapetes local.\n\nHAMMAMET\nPasseio à Medina de Hammamet;\nPasseio à Rota dos Vinhos do Cap Bon (Domínio Kefirs, com degustação de 4\nrótulos);\nJantar de despedida no Barbarousse Beach.",
+        "naoInclui": "O ROTEIRO NÃO INCLÚI\nTaxas de segurança, ambiental, turismo ou qualquer outra entrada não mencionada;\nDespesas com documentação;\nPasseios opcionais sugeridos\nRefeições não mencionadas;\nBebidas durante as refeições;\nGorjetas;\nDespesas de caráter pessoal;\nExcesso de bagagem;\nServiços não descritos no item O que inclui."
+      },
+      "hoteisPrevistos": {
+        "texto": "HOTEL EM TUNIS\nFOUR SEASONS\n\nLuxuoso resort à beira do Mar Mediterrâneo, com quartos sofisticados, praia privativa, spa e\nexcelente gastronomia. Sua localização privilegiada permite explorar facilmente Cartago, Sidi\nBou Saïd e a Medina de Tunis, combinando conforto, exclusividade e cultura tunisiana. Ideal\npara quem busca relaxar em um ambiente elegante sem abrir mão de experiências históricas e\nculturais.\n\nHOTEL EM SOUSSE\nMÖVENPICK SOUSSE\n\nElegante resort 5 estrelas à beira do Mar Mediterrâneo, com praia privativa, piscinas, spa e\nexcelente estrutura de lazer. Sua localização privilegiada permite explorar a histórica Medina de\nSousse, o Porto El Kantaoui e outras atrações da região, combinando conforto, cultura e\nmomentos de relaxamento.\n\nHOTEL EM DOUZ\nTHE RESIDENCE DOUZ\n\nLocalizado às portas do Deserto do Saara, combina arquitetura tradicional tunisiana com\nconforto e sofisticação em meio a dunas e palmeiras. Oferece acomodações elegantes, spa,\npiscinas e experiências autênticas, sendo o ponto de partida ideal para explorar o deserto e\nvivenciar a cultura berbere.\n\nTOZEUR\nTHE MORA SAHARA TOZEUR\n\nInspirado na beleza do Saara, este sofisticado resort oferece suítes e vilas elegantes, spa,\npiscinas e experiências exclusivas em meio às dunas. É o ponto de partida ideal para explorar o\nChott El Jerid, os oásis de montanha, aldeias berberes e cenários famosos de filmes como Star\nWars.\n\nHOTEL EM HAMMAMET\nLA BADIRA\n\nExclusivo para adultos, este elegante hotel à beira-mar em Hammamet combina design\ncontemporâneo com inspiração na arquitetura tunisiana e vistas deslumbrantes do\nMediterrâneo. Conta com suítes amplas, spa by Clarins, piscinas e gastronomia refinada, sendo\nideal para quem busca tranquilidade, sofisticação e uma experiência de alto padrão.\n\nHoteis previstos ou similares. Imagens ilustrativas.",
+        "paginasFonte": [
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      },
+      "voos": {
+        "texto": "DATA VOO ORIGEM SAÍDA DESTINO CHEGADA\n\n21 ABRIL QR786 SÃO PAULO 10:40 DOHA 06:30\n\n22 ABRIL QR1339 DOHA 08:55 TUNIS 13:10\n\n01 MAIO QR1400 TUNIS 16:00 DOHA 23:35\n\n02 MAIO QR779 DOHA 01:55 SÃO PAULO 10:35",
+        "paginasFonte": [
+          28
+        ]
+      },
+      "mapa": {
+        "paradas": [
+          {
+            "ordem": 1,
+            "nome": "Tunis",
+            "latitude": 36.8065,
+            "longitude": 10.1815,
+            "dias": [
+              2,
+              3,
+              4,
+              5,
+              11
+            ]
+          },
+          {
+            "ordem": 2,
+            "nome": "Sidi Bou Saïd",
+            "latitude": 36.8687,
+            "longitude": 10.3417,
+            "dias": [
+              3
+            ]
+          },
+          {
+            "ordem": 3,
+            "nome": "Dougga",
+            "latitude": 36.4222,
+            "longitude": 9.219,
+            "dias": [
+              4
+            ]
+          },
+          {
+            "ordem": 4,
+            "nome": "Testour",
+            "latitude": 36.5513,
+            "longitude": 9.4431,
+            "dias": [
+              4
+            ]
+          },
+          {
+            "ordem": 5,
+            "nome": "Cartago",
+            "latitude": 36.8531,
+            "longitude": 10.323,
+            "dias": [
+              5
+            ]
+          },
+          {
+            "ordem": 6,
+            "nome": "Monastir",
+            "latitude": 35.7643,
+            "longitude": 10.8113,
+            "dias": [
+              5
+            ]
+          },
+          {
+            "ordem": 7,
+            "nome": "Sousse",
+            "latitude": 35.8245,
+            "longitude": 10.6346,
+            "dias": [
+              5,
+              6
+            ]
+          },
+          {
+            "ordem": 8,
+            "nome": "El Jem",
+            "latitude": 35.2964,
+            "longitude": 10.7064,
+            "dias": [
+              6
+            ]
+          },
+          {
+            "ordem": 9,
+            "nome": "Matmata",
+            "latitude": 33.5445,
+            "longitude": 9.9688,
+            "dias": [
+              6
+            ]
+          },
+          {
+            "ordem": 10,
+            "nome": "Douz",
+            "latitude": 33.4663,
+            "longitude": 9.0209,
+            "dias": [
+              6,
+              7
+            ]
+          },
+          {
+            "ordem": 11,
+            "nome": "Chott El Djerid",
+            "latitude": 33.6931,
+            "longitude": 8.4365,
+            "dias": [
+              7
+            ]
+          },
+          {
+            "ordem": 12,
+            "nome": "Tozeur",
+            "latitude": 33.9197,
+            "longitude": 8.1335,
+            "dias": [
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "ordem": 13,
+            "nome": "Chebika",
+            "latitude": 34.3196,
+            "longitude": 7.9366,
+            "dias": [
+              8
+            ]
+          },
+          {
+            "ordem": 14,
+            "nome": "Tamerza",
+            "latitude": 34.3825,
+            "longitude": 7.9437,
+            "dias": [
+              8
+            ]
+          },
+          {
+            "ordem": 15,
+            "nome": "Ong Jmal",
+            "latitude": 34.0125,
+            "longitude": 7.8423,
+            "dias": [
+              8
+            ]
+          },
+          {
+            "ordem": 16,
+            "nome": "Kairouan",
+            "latitude": 35.6781,
+            "longitude": 10.0963,
+            "dias": [
+              9
+            ]
+          },
+          {
+            "ordem": 17,
+            "nome": "Hammamet",
+            "latitude": 36.4,
+            "longitude": 10.6167,
+            "dias": [
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "ordem": 18,
+            "nome": "Cap Bon",
+            "latitude": 36.72,
+            "longitude": 10.7,
+            "dias": [
+              10
+            ]
+          }
+        ],
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Tunis",
+                "ordem": 1,
+                "dias": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  11
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.1815,
+                  36.8065
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Sidi Bou Saïd",
+                "ordem": 2,
+                "dias": [
+                  3
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.3417,
+                  36.8687
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Dougga",
+                "ordem": 3,
+                "dias": [
+                  4
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  9.219,
+                  36.4222
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Testour",
+                "ordem": 4,
+                "dias": [
+                  4
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  9.4431,
+                  36.5513
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Cartago",
+                "ordem": 5,
+                "dias": [
+                  5
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.323,
+                  36.8531
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Monastir",
+                "ordem": 6,
+                "dias": [
+                  5
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.8113,
+                  35.7643
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Sousse",
+                "ordem": 7,
+                "dias": [
+                  5,
+                  6
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.6346,
+                  35.8245
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "El Jem",
+                "ordem": 8,
+                "dias": [
+                  6
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.7064,
+                  35.2964
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Matmata",
+                "ordem": 9,
+                "dias": [
+                  6
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  9.9688,
+                  33.5445
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Douz",
+                "ordem": 10,
+                "dias": [
+                  6,
+                  7
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  9.0209,
+                  33.4663
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Chott El Djerid",
+                "ordem": 11,
+                "dias": [
+                  7
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  8.4365,
+                  33.6931
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Tozeur",
+                "ordem": 12,
+                "dias": [
+                  7,
+                  8,
+                  9
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  8.1335,
+                  33.9197
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Chebika",
+                "ordem": 13,
+                "dias": [
+                  8
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  7.9366,
+                  34.3196
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Tamerza",
+                "ordem": 14,
+                "dias": [
+                  8
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  7.9437,
+                  34.3825
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Ong Jmal",
+                "ordem": 15,
+                "dias": [
+                  8
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  7.8423,
+                  34.0125
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Kairouan",
+                "ordem": 16,
+                "dias": [
+                  9
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.0963,
+                  35.6781
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Hammamet",
+                "ordem": 17,
+                "dias": [
+                  9,
+                  10,
+                  11
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.6167,
+                  36.4
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Cap Bon",
+                "ordem": 18,
+                "dias": [
+                  10
+                ]
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  10.7,
+                  36.72
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Tunis",
+                  "Sidi Bou Saïd",
+                  "Tunis"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    10.1815,
+                    36.8065
+                  ],
+                  [
+                    10.3417,
+                    36.8687
+                  ],
+                  [
+                    10.1815,
+                    36.8065
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Tunis",
+                  "Dougga",
+                  "Testour",
+                  "Tunis"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    10.1815,
+                    36.8065
+                  ],
+                  [
+                    9.219,
+                    36.4222
+                  ],
+                  [
+                    9.4431,
+                    36.5513
+                  ],
+                  [
+                    10.1815,
+                    36.8065
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "terrestre",
+                "paradas": [
+                  "Tunis",
+                  "Cartago",
+                  "Monastir",
+                  "Sousse",
+                  "El Jem",
+                  "Matmata",
+                  "Douz",
+                  "Chott El Djerid",
+                  "Tozeur"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    10.1815,
+                    36.8065
+                  ],
+                  [
+                    10.323,
+                    36.8531
+                  ],
+                  [
+                    10.8113,
+                    35.7643
+                  ],
+                  [
+                    10.6346,
+                    35.8245
+                  ],
+                  [
+                    10.7064,
+                    35.2964
+                  ],
+                  [
+                    9.9688,
+                    33.5445
+                  ],
+                  [
+                    9.0209,
+                    33.4663
+                  ],
+                  [
+                    8.4365,
+                    33.6931
+                  ],
+                  [
+                    8.1335,
+                    33.9197
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Tozeur",
+                  "Chebika",
+                  "Tamerza",
+                  "Ong Jmal",
+                  "Tozeur"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    8.1335,
+                    33.9197
+                  ],
+                  [
+                    7.9366,
+                    34.3196
+                  ],
+                  [
+                    7.9437,
+                    34.3825
+                  ],
+                  [
+                    7.8423,
+                    34.0125
+                  ],
+                  [
+                    8.1335,
+                    33.9197
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "terrestre",
+                "paradas": [
+                  "Tozeur",
+                  "Kairouan",
+                  "Hammamet"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    8.1335,
+                    33.9197
+                  ],
+                  [
+                    10.0963,
+                    35.6781
+                  ],
+                  [
+                    10.6167,
+                    36.4
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "passeio",
+                "paradas": [
+                  "Hammamet",
+                  "Cap Bon",
+                  "Hammamet"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    10.6167,
+                    36.4
+                  ],
+                  [
+                    10.7,
+                    36.72
+                  ],
+                  [
+                    10.6167,
+                    36.4
+                  ]
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "terrestre",
+                "paradas": [
+                  "Hammamet",
+                  "Tunis"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    10.6167,
+                    36.4
+                  ],
+                  [
+                    10.1815,
+                    36.8065
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "nota": "Mapa esquemático das principais paradas no destino. Coordenadas aproximadas; as linhas não representam vias, rotas aéreas ou navegação exatas."
+      },
+      "imagens": [
+        {
+          "papel": "capa",
+          "nomeArquivo": "tunisia2.webp",
+          "alt": "Ruínas do teatro romano de Dougga sob céu aberto.",
+          "autor": "Monaam Ben Fredj",
+          "licenca": "CC BY-SA 4.0",
+          "linkLicenca": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "fonte": "https://commons.wikimedia.org/wiki/File:The_Theatre_of_Dougga%2C_Tunisia.jpg",
+          "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/a/a3/The_Theatre_of_Dougga%2C_Tunisia.jpg",
+          "credito": "Monaam Ben Fredj / Wikimedia Commons · CC BY-SA 4.0",
+          "transformacao": "Redimensionada e convertida para WebP, sem recorte.",
+          "width": 1440,
+          "height": 961,
+          "mimeType": "image/webp"
+        }
+      ]
+    },
+    {
+      "slug": "singapura-bali-2027",
+      "titulo": "Singapura & Bali",
+      "dataSaida": "2027-08-02",
+      "noites": 12,
+      "duracaoInformadaNaLamina": 15,
+      "fontePDF": "https://www.elasviajam.com.br/_files/ugd/114383_bdbff2e47e9d4720912ebb6d756de9cc.pdf",
+      "roteiroDiaADia": null,
+      "motivoRoteiroPendente": "A lâmina oficial não detalha a programação por dia.",
+      "programacaoPorRegiao": [
+        {
+          "titulo": "Singapura",
+          "itens": [
+            "Entradas para o lindo espetáculo Garden Rhapsody no Supertree Grove",
+            "Visita ao Jardim Botânico de Singapura (Patrimônio UNESCO), ao Jardim Nacional das Orquídeas,",
+            "Passeio pelo instigante Bairro Kampong, a vibrante Glam & Haji Lane, e a movimentada Chinatown e seu Templo do Dente de Buda",
+            "Tour de compras em Marina Bay Sands e The Shoppes, um dos centros comerciais de luxo de Singapura",
+            "Drink especial “Singapore Sling” no Hotel Raffles",
+            "Tour de Compras na Orchard Road, um dos destinos de compras mais emblemáticos da cidade, além do ION Orchard, Takashimaya e Paragon Mall."
+          ]
+        },
+        {
+          "titulo": "Yogyakarta – Indonésia",
+          "itens": [
+            "Visita ao Templo de Borobudur, um dos maiores monumentos budistas do mundo!",
+            "Visita ao Templo de Prambanan, o maior templo hindu na Indonésia dedica ao Shiva"
+          ]
+        },
+        {
+          "titulo": "Bali – Ubud",
+          "itens": [
+            "Visita à Floresta Sagrada dos Macacos, um santuário natural e espiritual",
+            "Visita ao Palácio Real de Ubud (Puri Saren)",
+            "Compras no Mercado Tradicional de Ubud.",
+            "Visita ao Templo Gunung Kawi",
+            "Visita ao Templo Tirta Empul e suas águas sagradas",
+            "Visita à Região de Kintamani com vista impressionante para Monte Batur e Lago Batur",
+            "Visita ao Templo Lempuyang e sua “Porta do Céu”",
+            "Visita ao Templo Besakih, o Templo Mãe de Bali",
+            "Visita a uma plantação local de café."
+          ]
+        },
+        {
+          "titulo": "Bali – Nusa Dua",
+          "itens": [
+            "Tour de compras em Seminyak Village",
+            "Visita ao lindíssimo Templo Taman Ayun",
+            "Pôr do sol no Templo Tanah Lot",
+            "Jantar Real Tugudom, uma experiência teatral e gastronômica!"
+          ]
+        }
+      ],
+      "inclusoesEExclusoes": {
+        "inclui": "O Pacote Inclui:\nBilhete aéreo internacional em classe econômica voando Qatar Airways Guarulhos / Singapura – Denpasar / Guarulhos em incluindo 01 bagagem despachada\nBilhetes aéreos internos Singapura / Yogyakarta & Yogyakarta / Denpasar em classe econômica incluindo 01 bagagem de 20kg\n03 noites em Singapura\n02 noites em Yogyakarta\n04 noites em Ubud com\n03 noites em Nusa Dua\nCafé da manhã diário, 04 almoços e 03 jantares\nTraslados e passeios em serviço privativo em espanhol\n01 dia de fotógrafo profissional\nSeguro Viagem 60K\n01 guia acompanhante desde o Brasil",
+        "naoInclui": null,
+        "observacaoOriginalDaLamina": "Não estão inclusas as taxas (embarque, segurança, ambiental, entre outras). *Bilhete aéreo incluso em classe econômica. *Almoços e jantares não incluem bebidas."
+      },
+      "hoteisPrevistos": null,
+      "mapa": {
+        "paradas": [
+          {
+            "ordem": 1,
+            "nome": "Singapura",
+            "latitude": 1.2897,
+            "longitude": 103.8501,
+            "dias": []
+          },
+          {
+            "ordem": 2,
+            "nome": "Yogyakarta",
+            "latitude": -7.7956,
+            "longitude": 110.3695,
+            "dias": []
+          },
+          {
+            "ordem": 3,
+            "nome": "Ubud",
+            "latitude": -8.5069,
+            "longitude": 115.2625,
+            "dias": []
+          },
+          {
+            "ordem": 4,
+            "nome": "Nusa Dua",
+            "latitude": -8.8005,
+            "longitude": 115.2317,
+            "dias": []
+          }
+        ],
+        "geojson": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Singapura",
+                "ordem": 1,
+                "dias": []
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  103.8501,
+                  1.2897
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Yogyakarta",
+                "ordem": 2,
+                "dias": []
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  110.3695,
+                  -7.7956
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Ubud",
+                "ordem": 3,
+                "dias": []
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  115.2625,
+                  -8.5069
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "nome": "Nusa Dua",
+                "ordem": 4,
+                "dias": []
+              },
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  115.2317,
+                  -8.8005
+                ]
+              }
+            },
+            {
+              "type": "Feature",
+              "properties": {
+                "tipo": "sequenciaDeBases",
+                "paradas": [
+                  "Singapura",
+                  "Yogyakarta",
+                  "Ubud",
+                  "Nusa Dua"
+                ]
+              },
+              "geometry": {
+                "type": "LineString",
+                "coordinates": [
+                  [
+                    103.8501,
+                    1.2897
+                  ],
+                  [
+                    110.3695,
+                    -7.7956
+                  ],
+                  [
+                    115.2625,
+                    -8.5069
+                  ],
+                  [
+                    115.2317,
+                    -8.8005
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "nota": "Mapa esquemático das principais paradas no destino. Coordenadas aproximadas; as linhas não representam vias, rotas aéreas ou navegação exatas."
+      },
+      "imagens": [
+        {
+          "papel": "capa",
+          "nomeArquivo": "bali.webp",
+          "alt": "Telhados escalonados e jardins do templo Taman Ayun, em Bali.",
+          "autor": "Ken Eckert",
+          "licenca": "CC BY-SA 4.0",
+          "linkLicenca": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "fonte": "https://commons.wikimedia.org/wiki/File:Taman_Ayun%2C_Bali%2C_Indonesia.jpg",
+          "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/d/df/Taman_Ayun%2C_Bali%2C_Indonesia.jpg",
+          "credito": "Ken Eckert / Wikimedia Commons · CC BY-SA 4.0",
+          "transformacao": "Redimensionada e convertida para WebP, sem recorte.",
+          "width": 1024,
+          "height": 760,
+          "mimeType": "image/webp"
+        },
+        {
+          "papel": "galeria",
+          "nomeArquivo": "singapura.webp",
+          "alt": "Vista noturna de Singapura a partir da região de Marina Bay.",
+          "autor": "Reema Jalihal",
+          "licenca": "CC0 1.0",
+          "linkLicenca": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "fonte": "https://commons.wikimedia.org/wiki/File:Skyline_of_Singapore_from_Marina_Bay_Sands.jpg",
+          "urlOriginal": "https://upload.wikimedia.org/wikipedia/commons/8/87/Skyline_of_Singapore_from_Marina_Bay_Sands.jpg",
+          "credito": "Reema Jalihal / Wikimedia Commons · CC0 1.0",
+          "transformacao": "Redimensionada e convertida para WebP, sem recorte.",
+          "width": 810,
+          "height": 1080,
+          "mimeType": "image/webp"
+        }
+      ],
+      "referenciaMaterialCompleto": "https://esplanadaviagens.com.br/roteiros/elas-viajam/elas-viajam-singapura-bali-2027/"
+    }
+  ]
+}

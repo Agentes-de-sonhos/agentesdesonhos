@@ -6,6 +6,8 @@ import { CircuitQuoteDialog } from "@/components/whitelabel/CircuitQuoteDialog";
 import { CircuitTimeline } from "@/components/whitelabel/CircuitTimeline";
 import { ItaliaEmTremRouteMap } from "@/components/whitelabel/ItaliaEmTremRouteMap";
 import { CircuitRouteMap } from "@/components/whitelabel/CircuitRouteMap";
+import { GroupCircuitMapView } from "@/components/whitelabel/GroupCircuitMap";
+import { GroupCircuitPhotos, GroupPhotoCredit } from "@/components/whitelabel/GroupCircuitPhotos";
 import { AgencyFaqContact } from "@/components/whitelabel/AgencyFaqContact";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import "./circuit-tour.css";
@@ -35,6 +37,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
   const [open, setOpen] = useState<string[]>(["d1"]);
   const [departure, setDeparture] = useState<{ date: string; label: string } | null>(null);
   const enhanced = c.enhancedPresentation === true;
+  const group = c.groupContent;
   const rail = c.slug === "italia-em-trem";
   const curtiProfile = rail ? resolveSiteProfile(info.hostname) : null;
   const faqWhatsapp = curtiProfile?.key === "curtiViagensOfficial"
@@ -42,7 +45,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
     : null;
   const { data: fx, isError: fxError } = useQuery({
     queryKey: ["circuit-fx", c.currency, "BRL"],
-    enabled: enhanced && c.currency !== "BRL",
+    enabled: enhanced && !c.priceOnRequest && c.currency !== "BRL",
     queryFn: async () => {
       const response = await fetch(fxRateUrl(c.currency, "BRL"), { headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string } });
       if (!response.ok) throw new Error("Cotação indisponível");
@@ -62,7 +65,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
   const scrollToDepartures = () => document.getElementById("saidas-garantidas")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   const brGuide = c.brazilianGuideDepartures ?? [];
   const allDays = c.itinerary.map((d) => `d${d.day}`);
-  const price = enhanced ? circuitMoney(converted ?? c.fromPrice, converted == null ? c.currency : "BRL") : formatCircuitPrice(c.fromPrice, c.currency);
+  const price = c.priceOnRequest ? "Sob consulta" : enhanced ? circuitMoney(converted ?? c.fromPrice, converted == null ? c.currency : "BRL") : formatCircuitPrice(c.fromPrice, c.currency);
   const installments = c.brlInstallments;
   const downPaymentPercent = c.brlDownPaymentPercent ?? 0;
   const totalCents = converted != null ? Math.round(converted * 100) : null;
@@ -93,6 +96,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         </div>
       </section>
 
+      {group?.photos[0] && <p className={`${wrap} py-2 text-xs leading-5 text-muted-foreground`}><GroupPhotoCredit photo={group.photos[0]} /></p>}
       {c.heroCaption && <p className={`${wrap} py-2 text-xs text-muted-foreground`}>{c.heroCaption}</p>}
 
       {/* Resumo + preço */}
@@ -108,10 +112,10 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
               <span key={t} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm"><I className="h-4 w-4 text-primary" />{t}</span>
             ))}
           </div>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">{c.summary}</p>
+          <p className={`mt-6 text-lg leading-8 text-muted-foreground${group ? " whitespace-pre-line" : ""}`}>{c.summary}</p>
         </div>
         <aside className="h-fit rounded-2xl border border-border bg-card p-6 shadow-sm md:sticky md:top-24">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">A partir de</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.priceOnRequest ? "Investimento" : "A partir de"}</p>
           <p className="mt-1 text-4xl font-semibold text-primary">
             {installmentPrice ? <><span className="whitespace-nowrap">{installments}x de</span>{" "}<span className="whitespace-nowrap">{installmentPrice}</span></> : price}
           </p>
@@ -136,6 +140,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <p className={eyebrow}>O que está incluído</p>
           <h2 className={h2}>Serviços incluídos</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {group && <p className="col-span-full whitespace-pre-line leading-7 text-muted-foreground">{group.included}</p>}
             {c.inclusions.map((x) => { const I = ICONS[x.icon]; return (
               <div key={x.title} className="circuit-inclusion rounded-2xl border border-border bg-card p-5">
                 <span className="circuit-inclusion-icon flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><I className="h-5 w-5" /></span>
@@ -144,6 +149,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
               </div>
             ); })}
           </div>
+          {group?.excluded && <><h3 className="mt-8 text-xl font-semibold">Não incluído</h3><p className="mt-4 whitespace-pre-line leading-7 text-muted-foreground">{group.excluded}</p></>}
           {c.inclusionsNote && <p className="mt-4 text-sm font-semibold text-foreground">{c.inclusionsNote}</p>}
         </div>
       </section>
@@ -154,12 +160,13 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <p className={eyebrow}>Experiências</p>
           <h2 className={h2}>Destaques da viagem</h2>
           <ul className="mt-6 space-y-3">
-            {c.highlights.map((h) => <li key={h} className="circuit-highlight flex gap-3"><Star className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span data-text={h}>{h}</span></li>)}
+            {(group && c.highlights.length === 0 ? group.regions?.map(r => r.titulo) ?? [] : c.highlights).map((h) => <li key={h} className="circuit-highlight flex gap-3"><Star className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span data-text={h}>{h}</span></li>)}
           </ul>
         </div>
         <div>
           <p className={eyebrow}>Hospedagem</p>
           <h2 className={h2}>Hotéis previstos</h2>
+          {group && <p className="mt-6 whitespace-pre-line leading-7 text-muted-foreground">{group.hotelsText ?? "Os nomes dos hotéis não constam no material recebido. Hospedagem a confirmar."}</p>}
           <div className="mt-6 divide-y divide-border rounded-2xl border border-border bg-card">
             {c.hotels.map((h) => (
               <div key={h.city} className="flex flex-col gap-2 p-4 sm:flex-row sm:gap-4">
@@ -182,7 +189,10 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
               <Button variant="outline" size="sm" onClick={() => setOpen([])}>Recolher todos</Button>
             </div>}
           </div>
-          {rail ? <ItaliaEmTremRouteMap circuit={c} /> : <CircuitRouteMap circuit={c} />}
+          {group ? <GroupCircuitMapView map={group.map} /> : rail ? <ItaliaEmTremRouteMap circuit={c} /> : <CircuitRouteMap circuit={c} />}
+          {group?.beforeDeparture && <p className="mt-8 whitespace-pre-line leading-7 text-muted-foreground">{group.beforeDeparture}</p>}
+          {group?.pendingItinerary && <p className="mt-8 leading-7 text-muted-foreground">{group.pendingItinerary}</p>}
+          {group?.regions?.map(region => <div key={region.titulo} className="mt-8"><h3 className="text-xl font-semibold">{region.titulo}</h3><ul className="mt-4 space-y-3">{region.itens.map((item, i) => <li key={i} className="leading-7 text-muted-foreground">{item}</li>)}</ul></div>)}
           {enhanced ? <CircuitTimeline days={c.itinerary} breakfastCup={rail} /> : <Accordion type="multiple" value={open} onValueChange={setOpen} className="mt-6 space-y-3">
             {c.itinerary.map((d) => (
               <AccordionItem key={d.day} value={`d${d.day}`} className="rounded-2xl border border-border bg-card px-5">
@@ -202,8 +212,10 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         </div>
       </section>
 
+      {group && <GroupCircuitPhotos photos={group.photos} />}
+
       {/* Saídas */}
-      <section id="saidas-garantidas" className="wl-alt-gradient scroll-mt-24"><div className={`${wrap} py-14`}>
+      <section id="saidas-garantidas" className={`${group ? "bg-card" : "wl-alt-gradient"} scroll-mt-24`}><div className={`${wrap} py-14`}>
         <p className={eyebrow}>{enhanced ? "Escolha sua data de embarque" : "Calendário"}</p>
         <h2 className={h2}>{c.departuresTitle ?? (enhanced ? "Saídas garantidas aos domingos" : "Saídas garantidas")}</h2>
         {enhanced && <p className={`mt-3 text-base leading-7 text-muted-foreground${rail ? "" : " max-w-2xl"}`}>
@@ -244,6 +256,8 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
         {c.departuresNote && <p className="mt-3 text-sm text-muted-foreground">{c.departuresNote}</p>}
       </div></section>
 
+      {group?.flightsText && <section className="wl-alt-gradient py-14"><div className={wrap}><p className={eyebrow}>Transporte aéreo</p><h2 className={h2}>Voos previstos</h2><p className="mt-6 whitespace-pre-line leading-7 text-muted-foreground">{group.flightsText}</p></div></section>}
+
       {/* Notas + FAQ */}
       <section className="bg-card py-14">
         <div className={`${wrap} grid gap-10 md:grid-cols-2`}>
@@ -271,7 +285,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
 
       {/* Barra fixa mobile */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
-        <div className="min-w-0"><p className="truncate text-sm font-semibold">{c.title}</p><p className="text-xs text-muted-foreground">A partir de {price}</p></div>
+        <div className="min-w-0"><p className="truncate text-sm font-semibold">{c.title}</p><p className="text-xs text-muted-foreground">{c.priceOnRequest ? price : `A partir de ${price}`}</p></div>
         {enhanced ? <Button size="sm" className="shrink-0" onClick={scrollToDepartures}>Solicitar orçamento</Button> : <Button asChild size="sm"><a href={waHref(info, c)} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-1.5 h-4 w-4" />Cotar</a></Button>}
       </div>
       {enhanced && <CircuitQuoteDialog hostname={info.hostname} circuit={c} departure={departure} onClose={() => setDeparture(null)} />}

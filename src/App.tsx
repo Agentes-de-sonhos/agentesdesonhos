@@ -9,6 +9,7 @@ import { NOVEMBER_CAMPAIGN_PATH } from "@/lib/novemberCampaignAccess";
 const CruiseShipsPreview = lazy(() => import("@/pages/whitelabel/CruiseShipsPreview"));
 const CruiseShipLovablePreview = lazy(() => import("@/pages/whitelabel/CruiseShipLovablePreview"));
 const DisneyCruiseDraftPreview = lazy(() => import("@/pages/whitelabel/DisneyCruiseDraftPreview"));
+const ElasViajamPreview = lazy(() => import("@/pages/whitelabel/ElasViajamPreview"));
 const NovemberCampaignPreview = lazy(() => import("@/pages/whitelabel/NovemberCampaignPreview"));
 
 import { AuthProvider } from "@/hooks/useAuth";
@@ -210,6 +211,9 @@ const queryClient = new QueryClient({
 });
 
 const App = () => {
+  if (/^\/preview\/roteiros\/elas-viajam(?:\/|$)/.test(window.location.pathname)) {
+    return <QueryClientProvider client={queryClient}><TooltipProvider><ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/preview/roteiros/elas-viajam/:slug?" element={<ElasViajamPreview />} /></Routes></Suspense></BrowserRouter></ErrorBoundary></TooltipProvider></QueryClientProvider>;
+  }
   // Disney editorial drafts never mount real tenant, auth, billing or workspace providers.
   if (/^\/(?:cruzeiros|preview\/navios)\/disney-cruise-line\/disney-[a-z]+\/?$/.test(window.location.pathname)) {
     return <QueryClientProvider client={queryClient}><TooltipProvider><ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/cruzeiros/disney-cruise-line/:ship" element={<DisneyCruiseDraftPreview />} /><Route path="/preview/navios/disney-cruise-line/:ship" element={<DisneyCruiseDraftPreview />} /></Routes></Suspense></BrowserRouter></ErrorBoundary></TooltipProvider></QueryClientProvider>;

@@ -1,5 +1,6 @@
 /** Modelo declarativo único para circuitos pela Europa. Cadastre um novo circuito
  * criando um arquivo de dados e registrando-o em `src/lib/circuits/index.ts`. */
+import type { GroupCircuitContent } from "./groupContent";
 export type CircuitInclusionIcon = "hotel" | "tours" | "meals" | "bus" | "transfer" | "guide" | "boat" | "flight";
 
 export interface CircuitDay {
@@ -13,6 +14,9 @@ export interface CircuitDay {
 }
 
 export interface CircuitTour {
+  /** Literal operator material; opt-in only, leaving existing tours unchanged. */
+  groupContent?: GroupCircuitContent;
+  priceOnRequest?: boolean;
   slug: string;
   /** Perfis de site que podem abrir o circuito; ausente = todos. */
   profiles?: string[];
