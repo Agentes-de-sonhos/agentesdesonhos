@@ -34,8 +34,11 @@ describe("Elas Viajam 2027", () => {
     expect(t.priceOnRequest).toBe(false);
     expect(t.priceLines?.map(l => [l.installments, l.amount])).toEqual([[15, 1719], [15, 759]]);
   });
+  it("shows the Mendoza flyer price: 15x R$ 1.373", () => {
+    expect(ELAS_VIAJAM_2027[1].priceLines?.map(l => [l.installments, l.amount])).toEqual([[15, 1373]]);
+  });
   it("keeps the other programs on request without installment terms", () => {
-    for (const r of ELAS_VIAJAM_2027.slice(1)) {
+    for (const r of ELAS_VIAJAM_2027.slice(2)) {
       expect(r.priceOnRequest).toBe(true);
       expect(r.brlInstallments).toBeUndefined();
     }
