@@ -194,6 +194,9 @@
 .csp.csp.csp .route-explorer{display:grid;grid-template-columns:1.4fr 1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--cream)}
 .csp.csp.csp .map-wrapper{min-width:0;background:#eeeeee;padding:16px}
 .csp.csp.csp #itineraryMap{height:410px;background:#eeeeee;z-index:0;border-radius:6px}
+.csp[data-disney-ship] #itineraryMap{contain:layout paint}
+.csp.csp.csp[data-disney-ship] #csp-sobre .section-head>p{white-space:normal}
+@media(max-width:767px){.csp.csp.csp[data-disney-ship] .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.csp.csp.csp[data-disney-ship] .stats b{font-size:24px}}
 .csp.csp.csp .map-legend{font-size:10px;display:flex;gap:20px;margin:12px 0 0;color:var(--teal)}
 .csp.csp.csp .route-details{padding:28px}
 .csp.csp.csp .route-details h3{font-size:26px;letter-spacing:-.8px;margin:0 0 8px}

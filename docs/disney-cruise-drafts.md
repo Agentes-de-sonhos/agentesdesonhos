@@ -4,6 +4,12 @@ Fonte: pacote enviado pelo proprietário, `dcl.editorial-handoff.v1`, data-base 
 
 ## Revisão
 
+### Ativação Bagagem na Mão — 05/12/2026
+
+Fernando aprovou somente Magic, Wonder, Dream, Fantasy, Wish, Treasure, Destiny e Adventure em Especialidades → Disney Cruise Line. Os dois hosts oficiais da Bagagem reutilizam o template e o remetente de pedidos da agência, com mídias conferidas sob a declaração do proprietário e esta aprovação de publicação. Believe continua apenas em revisão técnica; os catálogos globais e a temporada brasileira não mudam. A senha existente do site permanece intacta.
+
+Publicação solicitada (não equivale a implantação concluída). 77 testes passaram, incluindo isolamento por domínio e envio pelo remetente compartilhado; oito páginas conferidas em desktop/mobile na apresentação isolada, sem excesso horizontal. A conferência no domínio oficial encontrou a senha do site; não foi criado pedido fictício nem confirmada leitura real no CRM. As pendências de fotografia externa Wonder e vídeo Dream abaixo continuam válidas. Seis alertas críticos preexistentes de acesso da comunidade foram informados e Fernando autorizou tentar publicar sem os alterar.
+
 Base da prévia: `https://id-preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app`
 
 | Navio | Caminho |

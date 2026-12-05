@@ -1,3 +1,4 @@
-- [ ] Liberar os oito navios Disney exclusivamente para Bagagem na Mão e incluir o submenu.
-- [ ] Conferir páginas, mídia, mapas e pedidos sem criar solicitações fictícias na agência.
-- [ ] Concluir a publicação solicitada, se disponível.
+- [x] Liberar os oito navios Disney exclusivamente para Bagagem na Mão e incluir o submenu.
+- [x] Conferir as oito páginas em desktop/mobile e o remetente compartilhado em teste (77 testes); nenhum pedido fictício criado.
+- [x] Solicitar publicação após autorização para prosseguir com os seis alertas críticos existentes.
+- [ ] Conferir envio e leitura no CRM real: depende de acesso à senha atual do site e de um pedido real autorizado.

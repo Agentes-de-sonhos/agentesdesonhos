@@ -326,7 +326,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   if (!exp) return null;
 
   return (
-    <div className={lunaEditorial ? "csp csp-luna-editorial" : "csp"} ref={rootRef} data-testid="cruise-ship-page">
+    <div className={lunaEditorial ? "csp csp-luna-editorial" : "csp"} ref={rootRef} data-disney-ship={ship.lineSlug === "disney-cruise-line" ? "true" : undefined} data-testid="cruise-ship-page">
       <main>
         <div className="intro">
           <div className="eyebrow">{ship.eyebrow}</div>
