@@ -189,7 +189,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
               <Button variant="outline" size="sm" onClick={() => setOpen([])}>Recolher todos</Button>
             </div>}
           </div>
-          {group ? <GroupCircuitMapView map={group.map} /> : rail ? <ItaliaEmTremRouteMap circuit={c} /> : <CircuitRouteMap circuit={c} />}
+          {group ? <GroupCircuitMapView map={group.map} circuit={c} /> : rail ? <ItaliaEmTremRouteMap circuit={c} /> : <CircuitRouteMap circuit={c} />}
                     {group?.pendingItinerary && <p className="mt-8 leading-7 text-muted-foreground">{group.pendingItinerary}</p>}
           {group?.regions?.map(region => <div key={region.titulo} className="mt-8"><h3 className="text-xl font-semibold">{region.titulo}</h3><ul className="mt-4 space-y-3">{region.itens.map((item, i) => <li key={i} className="leading-7 text-muted-foreground">{item}</li>)}</ul></div>)}
           {enhanced ? <CircuitTimeline days={c.itinerary} breakfastCup={rail} /> : <Accordion type="multiple" value={open} onValueChange={setOpen} className="mt-6 space-y-3">

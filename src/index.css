@@ -74,6 +74,13 @@ img {
 
 @layer base {
   :root {
+    --route-map-water: hsl(201 31% 94%);
+    --route-map-land: hsl(50 23% 96%);
+    --route-map-boundary: hsl(188 12% 76%);
+    --route-map-country: hsl(196 10% 58%);
+    --route-map-marker: hsl(0 0% 100%);
+    --route-map-ink: hsl(194 29% 13%);
+    --route-map-detail: hsl(199 13% 37%);
     --fin-dashboard: 245 70% 58%;
     --fin-vendas: 221 83% 53%;
     --fin-entradas: 160 84% 36%;
