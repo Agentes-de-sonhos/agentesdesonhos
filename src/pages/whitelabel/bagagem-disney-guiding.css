@@ -1,7 +1,8 @@
 /* Page-only roles; brand values continue to come from the official site. */
 .bagagem-guiding {
   --guiding-hero-foreground: hsl(var(--background));
-  --guiding-hero-veil: linear-gradient(90deg, hsl(var(--foreground) / 66%) 0%, hsl(var(--foreground) / 20%) 75%);
+  --guiding-hero-veil: linear-gradient(90deg, hsl(var(--foreground) / 42%) 0%, hsl(var(--foreground) / 8%) 75%);
+  --guiding-surface: hsl(0 0% 100%);
   --guiding-tint: var(--wl-mundo-gradient);
   --guiding-readable: hsl(var(--foreground));
   --guiding-on-accent: hsl(var(--foreground));
@@ -9,7 +10,8 @@
 }
 .bagagem-guiding .guiding-hero { color: var(--guiding-hero-foreground); }
 .bagagem-guiding .guiding-hero::after { content: ''; position: absolute; inset: 0; background: var(--guiding-hero-veil); }
-.bagagem-guiding .guiding-tint { background: var(--guiding-tint); }
+.wl-editorial.wl-mundo .bagagem-guiding > section { background: var(--guiding-surface) !important; }
+.wl-editorial.wl-mundo .bagagem-guiding > section.guiding-tint { background: var(--guiding-tint) !important; }
 .bagagem-guiding .guiding-icon { color: var(--guiding-readable); }
 .bagagem-guiding .guiding-action { background: var(--brand-primary); color: var(--guiding-on-accent); min-height: 3rem; border-radius: .75rem; height: auto; white-space: normal; text-align: center; }
 .bagagem-guiding :is(h1, h2, h3, p, a, button) { letter-spacing: 0; }
