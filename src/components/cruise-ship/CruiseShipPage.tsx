@@ -33,7 +33,8 @@ const emptyForm = (): CruiseQuoteForm => ({ name: "", phone: "", email: "", peri
 function openDialog(d: HTMLDialogElement | null) { if (d && !d.open) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); } }
 function closeDialog(d: HTMLDialogElement | null) { if (d) { if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); } }
 
-function MediaCredit({ ship }: { ship: CruiseShipContent }) {
+function MediaCredit({ ship, plainDisneyCredit }: { ship: CruiseShipContent; plainDisneyCredit: boolean }) {
+  if (plainDisneyCredit) return <div className="media-line media-credit"><span>{ship.credit}</span></div>;
   return <div className="media-line media-credit"><span>{ship.credit} {(ship.shipSlug === "norwegian-luna" || ship.lineSlug === "disney-cruise-line") && ship.creditUrl ? <a href={ship.creditUrl} target="_blank" rel="noopener noreferrer">{ship.shipSlug === "norwegian-luna" ? "Acervo oficial da NCL ↗" : "Fonte oficial da companhia ↗"}</a> : "Fonte: site oficial da companhia."}</span></div>;
 }
 
@@ -95,6 +96,10 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const agencyLuna = canShowAgencyLuna(hostname) && isLunaShip(ship.lineSlug, ship.shipSlug);
   const lunaEditorial = agencyLuna || (previewHost && isLunaShip(ship.lineSlug, ship.shipSlug));
   const agencyDisney = canShowBagagemDisney(hostname, ship.lineSlug, ship.shipSlug);
+  const shipStats = agencyDisney
+    ? [...ship.about.stats, ...(ship.tech.facts ?? []).filter(fact => !ship.about.stats.some(stat => stat.label === fact.label))]
+    : ship.about.stats;
+  const statsColumns = agencyDisney && shipStats.length > 6 ? 4 : Math.min(shipStats.length, 6);
   const embed = previewHost || agencyLuna || agencyDisney ? previewVideo : undefined;
   const routeStyle = previewHost || agencyLuna ? previewRouteStyle : undefined;
   const hasNativeVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
@@ -350,12 +355,12 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             <img src={img(ship.albumTile.image)} alt="" /><span>⊞ Ver todas as {photos.length} fotos</span>
           </button>
         </div>
-        <MediaCredit ship={ship} /></>}
+        <MediaCredit ship={ship} plainDisneyCredit={agencyDisney} /></>}
 
         <section id="csp-sobre">
           <div className="section-head"><div><div className="eyebrow">{ship.about.eyebrow}</div><h2>{ship.about.titleA}<br /><em>{ship.about.titleB}</em></h2></div><p>{ship.about.text}</p></div>
-          <div className="stats" style={{ "--stats-count": Math.min(ship.about.stats.length, 6) } as CSSProperties}>{ship.about.stats.map((s) => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}</div>
-          {!lunaEditorial && <div className="tech-entry"><div><strong>{ship.about.techTitle}</strong><p>{ship.about.techText}</p></div><button className="button" aria-haspopup="dialog" onClick={() => openDialog(techRef.current)}>{ship.about.techButton}</button></div>}
+          <div className="stats" style={{ "--stats-count": statsColumns } as CSSProperties}>{shipStats.map((s) => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+          {!lunaEditorial && !agencyDisney && <div className="tech-entry"><div><strong>{ship.about.techTitle}</strong><p>{ship.about.techText}</p></div><button className="button" aria-haspopup="dialog" onClick={() => openDialog(techRef.current)}>{ship.about.techButton}</button></div>}
           {agencyLuna && !photos.length && <p className="note"><a href="https://www.ncl.com/cruise-ships/norwegian-luna" target="_blank" rel="noopener noreferrer">Veja as fotos e o vídeo oficiais no site da Norwegian Cruise Line ↗</a></p>}
           {!lunaEditorial && <div className="why">{ship.about.why.map((w, i) => <div key={w.title}><span className="number">{String(i + 1).padStart(2, "0")}</span><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>}
         </section>
@@ -367,7 +372,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             {ship.experiences.tabs.map((t) => <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}>{t.label}</button>)}
           </div>
           <div className="experience-panel" role="tabpanel">
-            {img(exp.image) && <div className="experience-media"><img src={img(exp.image)} alt={exp.title} /><MediaCredit ship={ship} /></div>}
+            {img(exp.image) && <div className="experience-media"><img src={img(exp.image)} alt={exp.title} /><MediaCredit ship={ship} plainDisneyCredit={agencyDisney} /></div>}
             <div className="panel-copy"><div className="eyebrow">{ship.shipName.toUpperCase()}</div><h3>{exp.title}</h3><p>{exp.text}</p><ul>{exp.items.map((x) => <li key={x}>{x}</li>)}</ul></div>
           </div>
           <div className="included" aria-labelledby="includedTitle">
@@ -392,7 +397,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
               </article>
             ))}
           </div>
-          {photos.length > 0 && <MediaCredit ship={ship} />}
+          {photos.length > 0 && <MediaCredit ship={ship} plainDisneyCredit={agencyDisney} />}
         </section>
 
         <section id="csp-roteiros">
@@ -405,9 +410,9 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
               aria-label={lunaEditorial ? "Temporadas do Norwegian Luna" : undefined}
               tabIndex={lunaEditorial ? 0 : undefined}
             >
-              {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p>{!routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
+              {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p>{!agencyDisney && !routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
             </div>
-            {!routeStyle?.compactSummaries && <p className="note">{draft ? "Exemplos de partidas publicados pela companhia, sem garantia de disponibilidade. O dia a dia e o traçado aparecem somente quando a sequência completa está conferida." : "Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência."}</p>}
+            {!routeStyle?.compactSummaries && <p className="note">{agencyDisney ? "Consulte a agência para confirmar itinerários, datas, preços e disponibilidade." : draft ? "Exemplos de partidas publicados pela companhia, sem garantia de disponibilidade. O dia a dia e o traçado aparecem somente quando a sequência completa está conferida." : "Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência."}</p>}
             {lunaEditorial ? <>
               <p className="luna-route-guide" id="csp-luna-embarkation">Escolha de onde quer embarcar para ver os roteiros.</p>
               <div className="route-tabs luna-port-options" role="group" aria-labelledby="csp-luna-embarkation">
@@ -442,8 +447,8 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
                   {product.unorderedPorts ? <><p className="note">Destinos identificados, sem ordem ou dias confirmados. Não representa um itinerário completo.</p><ul className="day-list">{product.unorderedPorts.map(p => <li key={p}><b>{p}</b></li>)}</ul></> : <ol className="day-list">{product.days.map(d => <li key={d.day} className={d.port === "Navegação" ? "sea-day" : undefined}><span>Dia {d.day}</span><b>{d.port}</b></li>)}</ol>}
                   {product.note && <p className="note">{product.note}</p>}
                   {!lunaEditorial && <>
-                    <p className="note">{product.unorderedPorts ? "Consulte a agência para confirmar o itinerário completo." : "Ordem dos dias conforme a ficha oficial."} Escalas podem mudar por decisão da companhia; não há garantia de vagas.</p>
-                    <a className="textlink" href={product.source} target="_blank" rel="noopener noreferrer">Ficha oficial do itinerário ↗</a>
+                    <p className="note">{(agencyDisney || product.unorderedPorts) ? "Consulte a agência para confirmar o itinerário completo." : "Ordem dos dias conforme a ficha oficial."} Escalas podem mudar por decisão da companhia; não há garantia de vagas.</p>
+                    {!agencyDisney && <a className="textlink" href={product.source} target="_blank" rel="noopener noreferrer">Ficha oficial do itinerário ↗</a>}
                   </>}
                   <p><button className="button" onClick={() => { setRouteChoice(`product:${product.code}`); setRouteVariant(null); setRouteDate(""); if (state === "success" || state === "error") reset(); rootRef.current?.querySelector("#csp-orcamento")?.scrollIntoView?.({ behavior: "smooth" }); }}>Quero orçamento deste roteiro</button></p>
                 </>}
@@ -594,7 +599,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         </section>
       </main>
 
-      {!lunaEditorial && <dialog ref={techRef} id="techDialog" aria-labelledby="techTitle" onClick={backdropClose}>
+      {!lunaEditorial && !agencyDisney && <dialog ref={techRef} id="techDialog" aria-labelledby="techTitle" onClick={backdropClose}>
         <button className="close" aria-label="Fechar ficha técnica" onClick={() => closeDialog(techRef.current)}>×</button>
         <header className="tech-header">
           <div className="eyebrow">{ship.shipName.toUpperCase()}</div>
@@ -650,7 +655,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             <button key={p.key} onClick={() => openPhoto(p.key)}><img loading="lazy" src={img(p.key)} alt={p.label} /><span>{p.label}</span></button>
           ))}
         </div>
-        <MediaCredit ship={ship} />
+        <MediaCredit ship={ship} plainDisneyCredit={agencyDisney} />
       </dialog>
 
       <dialog ref={galleryRef} id="galleryDialog" className={pic === -1 && hasVideo ? "csp-gallery-showing-video" : undefined} aria-label={`Vídeo e fotos do ${ship.shipName}`} onClick={backdropClose}
@@ -681,7 +686,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           {hasVideo && <button aria-label="Assistir ao vídeo" className={`video-thumb${pic === -1 ? " active" : ""}`} aria-pressed={pic === -1} onClick={() => setPic(-1)}><PlayIcon /></button>}
           {photos.map((p, i) => <button key={p.key} aria-label={`Ver ${p.label}`} className={pic === i ? "active" : undefined} aria-pressed={pic === i} onClick={() => setPic(i)}><img loading="lazy" src={img(p.key)} alt="" /></button>)}
         </div>
-        <MediaCredit ship={ship} />
+        <MediaCredit ship={ship} plainDisneyCredit={agencyDisney} />
       </dialog>
     </div>
   );
