@@ -20,6 +20,7 @@ const DisneyHotelPage = lazy(() => import("@/pages/whitelabel/DisneyHotelPage"))
 import { getUniversalHotelPage } from "@/components/landing/universal/universalHotelsCatalog";
 
 const AgencySiteHome = lazy(() => import("@/pages/whitelabel/AgencySiteHome"));
+const BagagemDisneyGuidingPage = lazy(() => import("@/pages/whitelabel/BagagemDisneyGuidingPage"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const XcaretLandingPage = lazy(() => import("@/pages/whitelabel/XcaretLandingPage"));
 const UsVisaLandingPage = lazy(() => import("@/pages/whitelabel/UsVisaLandingPage"));
@@ -143,9 +144,11 @@ export default function AdsBriefingPreview() {
   }, [allowed, fixture, base, immFlight, navigate]);
 
   const pages = fixture?.pages ?? {};
+  const bagagemGuiding = fixture?.jobId === "briefing-19-v1" && subPath === "guiamento-remoto-disney";
   const resortSlug = /^resorts-brasil\/([a-z0-9-]+)$/.exec(subPath)?.[1];
   const snowSlug = /^club-med-neve\/([a-z0-9-]+)$/.exec(subPath)?.[1];
   const known =
+    bagagemGuiding ||
     subPath === "" ||
     /^(circuitos\/[a-z0-9-]+|cruzeiros\/temporada-brasileira-2026-2027|cruzeiros\/[a-z0-9-]+\/[a-z0-9-]+|disney|universal|(?:disney|universal)\/hoteis\/[a-z0-9-]+)$/.test(subPath) ||
     (immFlight && subPath === "passagens-aereas") ||
@@ -160,6 +163,8 @@ export default function AdsBriefingPreview() {
 
   function renderPage() {
     if (!fixture) return null;
+    // The official identity is only used for this isolated technical review.
+    if (bagagemGuiding) return <AgencySiteLayout info={{ ...fixture.info, hostname: "bagagemnamao.com.br" }} noWhatsapp><BagagemDisneyGuidingPage preview /></AgencySiteLayout>;
     const info = fixture.info;
     if (subPath === "xcaret" && pages.xcaret) {
       return <XcaretLandingPage info={info} slots={pages.xcaret.slots} textRewrites={pages.xcaret.textRewrites} noindex />;

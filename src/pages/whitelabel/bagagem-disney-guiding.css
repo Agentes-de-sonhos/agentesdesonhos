@@ -1,0 +1,25 @@
+/* Page-only roles; brand values continue to come from the official site. */
+.bagagem-guiding {
+  --guiding-hero-foreground: hsl(var(--background));
+  --guiding-hero-veil: linear-gradient(90deg, hsl(var(--foreground) / 66%) 0%, hsl(var(--foreground) / 20%) 75%);
+  --guiding-tint: var(--wl-mundo-gradient);
+  --guiding-readable: hsl(var(--foreground));
+  --guiding-on-accent: hsl(var(--foreground));
+  letter-spacing: 0;
+}
+.bagagem-guiding .guiding-hero { color: var(--guiding-hero-foreground); }
+.bagagem-guiding .guiding-hero::after { content: ''; position: absolute; inset: 0; background: var(--guiding-hero-veil); }
+.bagagem-guiding .guiding-tint { background: var(--guiding-tint); }
+.bagagem-guiding .guiding-icon { color: var(--guiding-readable); }
+.bagagem-guiding .guiding-action { background: var(--brand-primary); color: var(--guiding-on-accent); min-height: 3rem; border-radius: .75rem; height: auto; white-space: normal; text-align: center; }
+.bagagem-guiding :is(h1, h2, h3, p, a, button) { letter-spacing: 0; }
+.bagagem-guiding .guiding-action:hover { background: var(--brand-primary); opacity: .9; }
+/* Keep the shared header tooltip inside the viewport on this page only. */
+@media (max-width: 639px) {
+  .wl-bagagem-official:has(.bagagem-guiding) header .wl-cadastur-tooltip {
+    left: auto;
+    right: 0;
+    transform: none;
+    max-width: calc(100vw - 2.5rem);
+  }
+}

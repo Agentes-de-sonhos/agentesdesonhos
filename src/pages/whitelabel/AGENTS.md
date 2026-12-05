@@ -1,0 +1,2 @@
+- Bagagem Disney remote guiding renders the supplied editorial JSON using shared site typography, inherited official brand tokens and the approved profile WhatsApp channel; styles are page-scoped. Why: match the agency site without changing other tenants or booking behavior.
+- Its technical review uses the existing ADS fixture gate and backend/action blocking with official chrome only for the exact guiding subpath. Why: inspect the complete agency identity without bypassing the public password gate.

@@ -1,0 +1,98 @@
+{
+  "agencia": "Bagagem na Mão Viagens",
+  "rota": "/guiamento-remoto-disney",
+  "pagina": {
+    "titulo": "Guiamento Remoto nos Parques Disney",
+    "apresentacao": "Sou a Márcia, da Bagagem na Mão. Enquanto você aproveita o parque com a sua família, eu te ajudo pelo WhatsApp a decidir o próximo passo. Envio áudios, mensagens e mapas para vocês saberem aonde ir, quando vale esperar e onde fazer aquela pausa para o lanche.",
+    "convite": "Me conte quais parques vocês querem visitar e em que datas.",
+    "acao": "Consultar disponibilidade para meus dias de parque",
+    "parques": [
+      "Magic Kingdom",
+      "EPCOT",
+      "Disney’s Hollywood Studios",
+      "Disney’s Animal Kingdom"
+    ],
+    "como_funciona": {
+      "titulo": "Como vou acompanhar vocês",
+      "etapas": [
+        {
+          "titulo": "Antes da viagem, quero conhecer sua família",
+          "texto": "Em um questionário, vocês me contam o que cada pessoa quer viver na Disney. Quem sonha em conhecer uma princesa? Quem quer ir às montanhas-russas? Com essas respostas e o horário que vocês pretendem chegar e sair, preparo um roteiro para o grupo."
+        },
+        {
+          "titulo": "Juntos, escolhemos as prioridades",
+          "texto": "Organizo as atrações, os shows, os encontros com personagens e as refeições. Também explico quando usar a fila convencional e, se vocês quiserem comprar passes Lightning Lane, ajudo a escolher as experiências e os horários disponíveis que combinam com o passeio."
+        },
+        {
+          "titulo": "No parque, o roteiro acompanha o ritmo de vocês",
+          "texto": "Quando entrarem no parque, me avisem pelo WhatsApp. Ao longo do dia, basta me contar quando entrarem ou saírem de uma fila e quando quiserem mudar os planos. Se as crianças quiserem parar para tomar um sorvete, ajusto o próximo passo e mando o caminho."
+        }
+      ]
+    },
+    "exemplo": {
+      "titulo": "Uma conversa no Magic Kingdom",
+      "identificacao": "Exemplo ilustrativo de acompanhamento pelo WhatsApp",
+      "mensagens": [
+        {
+          "de": "Família",
+          "texto": "Márcia, acabamos de sair do Peter Pan. As crianças estão com fome e querem ver o desfile. Pra onde vamos?"
+        },
+        {
+          "de": "Márcia",
+          "texto": "Vamos ficar por essa região. Vou conferir o horário do desfile e mandar no mapa uma opção para comer por perto. Assim vocês conseguem descansar sem precisar atravessar o parque agora."
+        }
+      ]
+    },
+    "investimento": {
+      "titulo": "Investimento e reserva",
+      "preco_principal": "R$ 1.200 por grupo, por dia de parque, para até 5 pessoas.",
+      "adicionais": "Para grupos de 6 a 8 pessoas, acrescente R$ 50 por dia por pessoa que exceder as cinco primeiras.",
+      "criterio_do_grupo": "Para a tarifa da Bagagem na Mão, cada conta do My Disney Experience é considerada um grupo. Se vocês usam contas diferentes, me avisem na consulta para eu calcular o valor correto.",
+      "reserva": "Para reservar, o sinal é de R$ 200 por data agendada. O saldo vence 15 dias antes do primeiro dia de guiamento.",
+      "pagamento": "Pagamento em reais ou em dólares, com conversão pela cotação da Nomad do dia.",
+      "condicoes": "Antes de reservar, consulte as condições de alteração, cancelamento e reembolso para as suas datas."
+    },
+    "inclusoes": {
+      "titulo": "O que está incluído no guiamento",
+      "itens": [
+        "Planejamento personalizado e acompanhamento remoto pelo WhatsApp, com mensagens, áudios e mapas.",
+        "Orientação em tempo real sobre filas, atrações e horários disponíveis no My Disney Experience.",
+        "Reserva antecipada de restaurantes, conforme disponibilidade.",
+        "Sugestões de refeições e lanches ao longo do percurso.",
+        "Orientação para encontrar personagens e encaixar desfiles e shows no dia."
+      ],
+      "custos_separados": "A diária cobre o guiamento. Ingressos dos parques, alimentação e passes Lightning Lane são pagos à parte. O valor de cada passe aparece no aplicativo antes da compra."
+    },
+    "duvidas": {
+      "titulo": "Dúvidas sobre o dia de parque",
+      "perguntas": [
+        {
+          "pergunta": "Preciso comprar fila rápida para contratar o guiamento?",
+          "resposta": "Os passes são opcionais. Posso montar o seu dia com filas convencionais, shows, personagens e pausas. Se quiser usar as filas rápidas, ajudo você a avaliar onde o gasto faz sentido para a sua família."
+        },
+        {
+          "pergunta": "Qual é a diferença entre Multi Pass e Single Pass?",
+          "resposta": "O Lightning Lane Multi Pass permite selecionar antecipadamente até três experiências participantes em um parque. Depois de usar a primeira seleção, você pode escolher outra disponível. O Lightning Lane Single Pass é comprado separadamente para uma atração específica de alta procura. Preços, experiências e horários variam. Consulte o My Disney Experience para a sua data."
+        },
+        {
+          "pergunta": "Quando posso escolher as atrações?",
+          "resposta": "A antecedência depende do hotel e do tipo de ingresso. Antes da viagem, verificamos a janela aplicável às suas datas e combinamos quais atrações priorizar. As opções dependem da disponibilidade no aplicativo."
+        },
+        {
+          "pergunta": "E se quisermos repetir uma atração?",
+          "resposta": "O Multi Pass permite uma entrada por experiência participante no dia. Se a atração tiver fila convencional, vocês podem usá-la para repetir o passeio."
+        },
+        {
+          "pergunta": "Posso escolher o horário de chegada e fazer pausas?",
+          "resposta": "Sim. Combinamos o período do acompanhamento antes da visita. Chegar cedo pode ampliar as opções, mas o roteiro parte dos horários e das prioridades de vocês. Durante o passeio, mantenham um celular com internet para receber as mensagens e avisar quando quiserem fazer uma pausa."
+        }
+      ]
+    },
+    "encerramento": {
+      "titulo": "O que a sua família mais quer viver na Disney?",
+      "texto": "Me conte as datas, os parques e quem vai com você. Quero saber o que faria cada pessoa voltar para casa com uma história boa para contar.",
+      "assinatura": "Márcia · Bagagem na Mão Viagens",
+      "acao": "Consultar disponibilidade do guiamento"
+    }
+  }
+}
