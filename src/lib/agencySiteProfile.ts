@@ -1392,6 +1392,13 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
           { label: "Parques e experiências", to: "/#ingressos-orlando" },
         ] },
         { label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" },
+        { label: "Grupo Elas Viajam", to: "/circuitos/tailandia-2027", children: [
+          { label: "Tailândia", to: "/circuitos/tailandia-2027" },
+          { label: "Mendoza & Vendimia", to: "/circuitos/mendoza-vendimia-2027" },
+          { label: "Egito & Nilo", to: "/circuitos/egito-nilo-2027" },
+          { label: "Tunísia", to: "/circuitos/tunisia-2027" },
+          { label: "Singapura & Bali", to: "/circuitos/singapura-bali-2027" },
+        ] },
         { label: "Resorts no Brasil", to: "/#resorts" },
         { label: "Cruzeiros 26/27", to: "/#autoridade" },
         { label: "Club Med", to: "/#campanhas" },
