@@ -1,3 +1,4 @@
+import { BagagemHighlightPhotoCredits } from "@/components/whitelabel/BagagemHighlightPhotoCredits";
 import bagagemMendozaVendimia from "@/assets/elas-viajam/mendoza-vendimia-2027-0.webp.asset.json";
 import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
 import { additionalFlightAgencyForHost, isDestinosJuFlightHost, isImmFlightHomePreview } from "@/lib/immFlightSpotlight";
@@ -220,6 +221,7 @@ const DESTINATION_IMAGES: Record<string, string> = {
   bagagemDisneyCruise: "/bagagem-na-mao/marcia-cruzeiro-disney.webp",
   bagagemCanada: "/bagagem-na-mao/canada-lago-moraine.webp",
   bagagemPisa: "/bagagem-na-mao/pisa-eva-hamitaj.webp",
+  bagagemPisaHero: "/bagagem-na-mao/pisa-europa-ilustrativa.webp",
   bagagemCasteloCinderela: "/bagagem-na-mao/castelo-cinderela-poppy-martinez.webp",
   bagagemMendozaVendimia: bagagemMendozaVendimia.url,
   bagagemIberostarWaves: "/resorts/iberostar-bahia/0.jpg",
@@ -833,7 +835,7 @@ export default function AgencySiteHome({
     airportTraveler: "object-[68%_center] md:object-[64%_28%]",
     juMagicKingdom: "object-[74%_center] md:object-[70%_30%]",
     bagagemOrlando: "object-[79%_center] md:object-[center_30%]",
-    bagagemPisa: "object-[72%_center] md:object-[center_45%]",
+    bagagemPisa: "object-[87%_center] md:object-[center_60%]",
     amandaRight: "object-[74%_24%] sm:object-[72%_24%] md:object-[72%_24%]",
     // O Mundo em Cores slide 3: rostos das quatro no topo — ancora no alto.
     mundoGrupoFaces: "object-[80%_28%] md:object-[center_28%]",
@@ -1197,7 +1199,7 @@ export default function AgencySiteHome({
           return <AgencyOffersHomeSection key={key} hostname={info.hostname} container={container} />;
         }
         if (profile.clubMedSnowHome?.enabled) {
-          return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} />;
+          return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle={bagagemOfficial || profile.key === "bagagemNaMaoBriefing19"} />;
         }
         {
         if (profile.featuredExperience?.enabled) {
@@ -1423,11 +1425,7 @@ export default function AgencySiteHome({
                     );
                   })}
                 </div>
-                {bagagemOfficial && (
-                  <p className="mt-4 text-right text-[11px] leading-relaxed text-muted-foreground">
-                    Fotos: <a className="underline" href="https://www.pexels.com/photo/leaning-tower-of-pisa-on-a-clear-day-36435319/" target="_blank" rel="noopener noreferrer">Pisa: Eva Hamitaj</a> · <a className="underline" href="https://www.pexels.com/photo/majestic-cinderella-castle-in-disney-world-34262762/" target="_blank" rel="noopener noreferrer">Castelo da Cinderela: Poppy Martinez</a> · <a className="underline" href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Licença Pexels</a>
-                  </p>
-                )}
+                {bagagemOfficial && <BagagemHighlightPhotoCredits images={DESTINATION_IMAGES} />}
                 {profile.destinationCredits?.length ? (
                   <p data-testid="destination-credits" className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
                     Fotos:{" "}
@@ -2419,7 +2417,7 @@ export default function AgencySiteHome({
           ) : current.image ? (
             <img
               src={current.image}
-              alt={`${name} — ${(current.title ?? "").replace(/\s*\n\s*/g, " ")}`}
+              alt={current.image === DESTINATION_IMAGES.bagagemPisaHero ? "Imagem ilustrativa da Torre de Pisa, na Itália" : `${name} — ${(current.title ?? "").replace(/\s*\n\s*/g, " ")}`}
               className={`h-full w-full object-cover ${heroImagePositionClass}`}
             />
           ) : (

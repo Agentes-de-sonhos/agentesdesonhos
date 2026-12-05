@@ -2,7 +2,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
 
-export type BrandedResortsMapPalette = "innovati" | "shopping";
+export type BrandedResortsMapPalette = "innovati" | "shopping" | "bagagem";
 
 const PALETTES = {
   innovati: {
@@ -10,6 +10,12 @@ const PALETTES = {
     hover: "fill-[#8DB5DF]",
     active: "fill-[#FFBE85]",
     marker: "fill-[#254F87]",
+  },
+  bagagem: {
+    available: "fill-[#D4F4F2] [@media(hover:hover)]:group-hover:fill-[#99E8E3] group-focus-visible:fill-[#99E8E3]",
+    hover: "fill-[#99E8E3]",
+    active: "fill-[var(--bagagem-turquoise,#27C7C3)]",
+    marker: "fill-[#19615F]",
   },
   shopping: {
     available: "fill-[var(--shopping-map-tint,#F1D5D6)] [@media(hover:hover)]:group-hover:fill-[var(--shopping-brand-red,#B91C24)] group-focus-visible:fill-[var(--shopping-brand-red,#B91C24)]",
@@ -20,6 +26,7 @@ const PALETTES = {
 } as const;
 
 export function resortsMapPaletteForProfile(profile: string): BrandedResortsMapPalette | undefined {
+  if (profile === "bagagemNaMaoOfficial") return "bagagem";
   return profile === "shoppingOfficial" ? "shopping" : profile === "innovatiOfficial" ? "innovati" : undefined;
 }
 

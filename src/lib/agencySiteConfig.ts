@@ -117,7 +117,7 @@ export type AgencyImageSlot =
   | "dricaLondon" | "capitaisItalia" | "dricaJapan" | "dricaPrague"
   | "litoral" | "resort" | "cruzeiro" | "europa" | "europaCastelo" | "parques"
   | "immMachuPicchu" | "immViennaNight" | "immLesteEuropeu" | "immCruise" | "immDisneyCastle"
-  | "bagagemDisneyCruise" | "bagagemCanada" | "bagagemIberostarWaves" | "bagagemPisa" | "bagagemCasteloCinderela" | "bagagemMendozaVendimia"
+  | "bagagemDisneyCruise" | "bagagemCanada" | "bagagemIberostarWaves" | "bagagemPisa" | "bagagemPisaHero" | "bagagemCasteloCinderela" | "bagagemMendozaVendimia"
   | "caribeMexico" | "curtiCaribe" | "curtiBrasil" | "curtiCruzeiros" | "curtiNovaYork" | "orlandoMagicKingdom" | "portugalBelem" | "fernandoNoronha" | "cancun" | "mendoza" | "cruzeiroDisneyWish" | "nordesteResort" | "iberostarPraiaDoForte"
   | "heroVarenna" | "heroSantoriniShip" | "heroMundoGrupoVideo" | "heroMundoEuropaVideo" | "heroMundoEuropaFoto" | "heroMundoGrupoFoto" | "mundoGreciaVanessa" | "mundoNclDestaque" | "heroMundoDesenhadaVideo" | "heroMundoPlacasFoto" | "heroAirportTraveler" | "heroJuMagicKingdom" | "curtiHolambra" | "essyaMural"
   | "requinteSafari" | "requinteNeve"

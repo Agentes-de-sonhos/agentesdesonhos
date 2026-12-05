@@ -58,7 +58,7 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(screen.getByRole("heading", { name: "Dos parques ao navio, sem apertar o roteiro" })).toBeInTheDocument();
     fireEvent.click(controls.getByRole("button", { name: "Próximo destaque" }));
     expect(screen.getByRole("heading", { name: "A Europa no seu ritmo" })).toBeInTheDocument();
-    expect(container.querySelector('#topo img[src="/bagagem-na-mao/pisa-eva-hamitaj.webp"]')).toHaveClass("object-[72%_center]", "md:object-[center_45%]");
+    expect(container.querySelector('#topo img[src="/bagagem-na-mao/pisa-europa-ilustrativa.webp"]')).toHaveClass("object-[87%_center]", "md:object-[center_60%]");
     expect(container.querySelectorAll("#destinos [data-destination]")).toHaveLength(6);
     expect(container.querySelector('[data-destination="europa"] img')).toHaveAttribute("src", "/bagagem-na-mao/pisa-eva-hamitaj.webp");
     expect(container.querySelector('[data-destination="parques"] img')).toHaveAttribute("src", "/bagagem-na-mao/castelo-cinderela-poppy-martinez.webp");
@@ -67,6 +67,10 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(within(container.querySelector<HTMLElement>("#cotacao")!).getByRole("button", { name: "Solicitar" })).toBeInTheDocument();
     const clubMed = within(screen.getByTestId("club-med-snow-home"));
     expect(clubMed.getByRole("link", { name: "Conheça os resorts Club Med" })).toHaveAttribute("href", "/club-med-neve");
+    fireEvent.click(within(container.querySelector<HTMLElement>("#destinos")!).getByRole("button", { name: "Créditos das fotos" }));
+    const creditDialog = screen.getByRole("dialog", { name: "Créditos das fotos" });
+    expect(within(creditDialog).getAllByRole("listitem")).toHaveLength(6);
+    fireEvent.keyDown(creditDialog, { key: "Escape" });
     const headerNav = container.querySelector<HTMLElement>("header nav")!;
     expect(Array.from(headerNav.children).map((el) => el.matches("a") ? el.textContent?.trim() : el.firstElementChild?.textContent?.trim())).toEqual(["Início", "Destaques", "Especialidades", "Locação de carro", "Seguro viagem", "Blog", "Sobre"]);
     const desktopNav = within(headerNav);
@@ -172,7 +176,7 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(within(social).getByRole("link", { name: "Instagram da agência" })).toHaveAttribute("href", "https://www.instagram.com/bagagemnamaoviagens/");
     expect(container.querySelector('a[href*="chat.whatsapp.com"]')).toBeNull();
     const newsletterPanel = within(container.querySelector<HTMLElement>("#novidades .wl-bagagem-newsletter-panel")!);
-    const groupButton = newsletterPanel.getByRole("button", { name: "Solicitar acesso ao grupo" });
+    const groupButton = newsletterPanel.getByRole("button", { name: "Entrar no grupo de oportunidades" });
     expect(newsletterPanel.queryByRole("img")).toBeNull();
     expect(container.querySelector("#novidades img")).toHaveAttribute("src", "/bagagem-na-mao/marcia-cruzeiro-disney.webp");
     expect(newsletterPanel.getByRole("heading", { name: "Oportunidades e atendimento pelo WhatsApp" })).toBeInTheDocument();
