@@ -66,6 +66,14 @@ const PRICES: Record<string, { lines: NonNullable<CircuitTour["priceLines"]>; no
     note: "Valores por pessoa em apartamento duplo standard com café da manhã. Bilhete aéreo em classe econômica; almoços e jantares não incluem bebidas. Compra somente da parte terrestre sujeita a suplemento. Confirme as taxas aplicáveis na cotação. Preços a partir de, sujeitos a alteração sem prévio aviso e disponibilidade de lugares a confirmar.",
   },
 };
+/** Approved commercial introductions (Fernando, 05/12/2026), based on the operator presentations. */
+const INTROS: Record<string, string> = {
+  "mendoza-vendimia-2027": "Imagine brindar à vida entre vinhedos aos pés da majestosa Cordilheira dos Andes e sentir a energia contagiante da Festa Nacional da Vendimia, a celebração mais emblemática da Argentina em homenagem à colheita da uva.\n\nUma escapada exclusiva para mulheres que desejam celebrar a amizade, descobrir sabores extraordinários e viver momentos inesquecíveis entre vinícolas consagradas, alta gastronomia e paisagens de tirar o fôlego.",
+  "tailandia-2027": "Uma jornada mágica pelo Sudeste Asiático unindo espiritualidade, belezas naturais deslumbrantes e experiências gastronômicas inesquecíveis. Da vibrante Bangkok aos templos sagrados do norte e às praias paradisíacas de Phuket, cada detalhe foi pensado para encantar.\n\nUma viagem sob medida para mulheres que buscam a combinação perfeita entre cultura, aventura, momentos de relaxamento e o acolhimento tailandês.",
+  "egito-nilo-2027": "Uma imersão inesquecível na terra dos faraós, dos templos milenares e do lendário Rio Nilo. Das imponentes Pirâmides de Gizé aos tesouros do Grande Museu Egípcio e a um cruzeiro cinco estrelas pelo Nilo, a história ganha vida a cada dia.\n\nUma experiência marcante ao lado de mulheres incríveis, com acompanhamento dedicado, conforto e guias locais que falam português.",
+  "tunisia-2027": "Banhada pelo Mediterrâneo e guardiã de séculos de história, a Tunísia surpreende pela riqueza de contrastes: das ruelas da Medina de Túnis e ruínas romanas monumentais à vila azul de Sidi Bou Saïd e aos oásis dourados do Saara.\n\nUma viagem autêntica pelo norte da África, pensada para quem valoriza hospitalidade calorosa, paisagens cinematográficas e descobertas fora do comum.",
+  "singapura-bali-2027": "O encontro perfeito entre o futurismo cosmopolita de Singapura e o refúgio espiritual e paradisíaco da Indonésia. Das luzes do Supertree Grove aos templos sagrados de Java e às paisagens de Bali, uma rota espetacular do início ao fim.\n\nUma viagem leve e sofisticada para celebrar a vida com compras, boa gastronomia, natureza exuberante e registros fotográficos inesquecíveis.",
+};
 const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 /** Only the two approved agencies; no global menu or sitemap rollout. */
 export const ELAS_VIAJAM_2027: CircuitTour[] = (material.roteiros as RawGroupTour[]).map(r => {
@@ -81,7 +89,7 @@ export const ELAS_VIAJAM_2027: CircuitTour[] = (material.roteiros as RawGroupTou
     duration: `${r.duracaoNumeradaPDF ?? r.duracaoInformadaNaLamina} dias / ${r.noites} noites`,
     countries: countries[r.slug] ?? [], cities: r.mapa.paradas.map(p => p.nome),
     heroImage: photos[0]?.url ?? "", heroAlt: photos[0]?.alt ?? r.titulo,
-    pdfUrl: r.fontePDF, summary: r.apresentacao ? unwrap(r.apresentacao) : "Singapura, Yogyakarta, Ubud e Nusa Dua.",
+    pdfUrl: r.fontePDF, summary: INTROS[r.slug] ?? (r.apresentacao ? unwrap(r.apresentacao) : "Singapura, Yogyakarta, Ubud e Nusa Dua."),
     currency: "BRL", fromPrice: 0, priceNote: PRICES[r.slug]?.note ?? "Valores, disponibilidade e condições vigentes sob consulta.",
     inclusions: cur?.inclusions ?? [], highlights: cur?.highlights ?? [], hotels: cur?.hotels ?? [], hotelsNote: cur?.hotelsNote, cityNights: cur?.cityNights, notes: editorial?.notes ?? cur?.notes,
     itinerary: days.map((d, i) => ({ day: d.dia, weekday: unwrap(d.cabecalhoOriginal), title: unwrap(d.tituloOriginal), description: (i === 0 && before ? before + "\n\n" : "") + unwrap(d.texto) })),

@@ -42,7 +42,7 @@ export const ELAS_VIAJAM_CURATED: Record<string, Curated> = {
     highlights: ["Cooking class na Estância Uspallata, aos pés dos Andes", "Crie seu próprio vinho na Bodega Lamadrid", "Piquenique entre vinhedos na Bodega Chandon", "Jantar com vinhos no Restaurante Chama", "Festa Nacional da Vendimia"],
     hotels: [{ city: "Mendoza", options: ["Hualta Hotel Mendoza, Curio Collection by Hilton"] }],
     excluded: commonExcluded,
-    notes: [{ title: "Opcionais", text: "Passeios opcionais sugeridos e refeições não mencionadas não estão incluídos." }],
+    notes: [{ title: "Festa Nacional da Vendimia", text: "Todos os anos, em março, Mendoza celebra a colheita das uvas com um grande espetáculo de dança, música, luzes e cores, reunindo centenas de artistas. A festa homenageia a Virgem da Carrodilla, padroeira dos vinhedos, e a tradição vitivinícola argentina." }, { title: "Opcionais", text: "Passeios opcionais sugeridos e refeições não mencionadas não estão incluídos." }],
   },
   "egito-nilo-2027": {
     cityNights: { Cairo: 6, Luxor: 1, Aswan: 1 },
