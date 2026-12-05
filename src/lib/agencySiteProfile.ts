@@ -1,4 +1,5 @@
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
 import bagagemClubMedVideo from "@/assets/whitelabel/club-med-all-inclusive-ski-vacations.mp4.asset.json";
 import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
 import exploraMonaco from "@/assets/paraiso/explora-monaco.jpg";
@@ -1392,6 +1393,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
           { label: "Parques e experiências", to: "/#ingressos-orlando" },
         ] },
         { label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" },
+        BAGAGEM_DISNEY_MENU,
         { label: "Grupo Elas Viajam", to: "/circuitos/tailandia-2027", children: [
           { label: "Tailândia", to: "/circuitos/tailandia-2027" },
           { label: "Mendoza & Vendimia", to: "/circuitos/mendoza-vendimia-2027" },

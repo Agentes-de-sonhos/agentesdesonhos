@@ -1,4 +1,5 @@
 import { canShowAgencyLuna, isLunaShip } from "@/lib/cruiseShips/lunaAgencyRelease";
+import { canShowBagagemDisney } from "@/lib/cruiseShips/disneyAgencyRelease";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -93,7 +94,8 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const [simulated, setSimulated] = useState(false);
   const agencyLuna = canShowAgencyLuna(hostname) && isLunaShip(ship.lineSlug, ship.shipSlug);
   const lunaEditorial = agencyLuna || (previewHost && isLunaShip(ship.lineSlug, ship.shipSlug));
-  const embed = previewHost || agencyLuna ? previewVideo : undefined;
+  const agencyDisney = canShowBagagemDisney(hostname, ship.lineSlug, ship.shipSlug);
+  const embed = previewHost || agencyLuna || agencyDisney ? previewVideo : undefined;
   const routeStyle = previewHost || agencyLuna ? previewRouteStyle : undefined;
   const hasNativeVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
   const hasVideo = Boolean(embed || hasNativeVideo);

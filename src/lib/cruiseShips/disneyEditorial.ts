@@ -111,7 +111,7 @@ export function adaptDisneyDraft(s: DisneyEditorialShip, agencyName: string): Cr
             e.sourceType === "folheto_disney_espelho_externo" ? "Folheto Disney em espelho externo: requer reconferência." : null].filter(Boolean).join(" "),
         };
       }),
-      summaries: s.routes.seasons.map(x => ({ title: `${x.region} · ${x.embarkation}`, duration: x.period, text: x.description, source: x.source })),
+      summaries: s.routes.seasons.map(x => ({ title: `${x.region} · ${x.embarkation} · ${x.period}`, duration: x.period, text: x.description, source: x.source })),
     },
     quote: { eyebrow: "SOLICITE SEU ORÇAMENTO", titleA: "Vamos planejar", titleB: `sua viagem no ${s.shipName}?`,
       textA: s.quote.text.split("{{agency_name}}").join(agencyName.trim() || "agência em revisão"),

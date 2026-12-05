@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { isSiteLabAdminPath } from "@/lib/sitelabModels";
 import { NOVEMBER_CAMPAIGN_PATH } from "@/lib/novemberCampaignAccess";
+import { isTechnicalPreviewHost } from "@/lib/agencyDomains";
 const CruiseShipsPreview = lazy(() => import("@/pages/whitelabel/CruiseShipsPreview"));
 const CruiseShipLovablePreview = lazy(() => import("@/pages/whitelabel/CruiseShipLovablePreview"));
 const DisneyCruiseDraftPreview = lazy(() => import("@/pages/whitelabel/DisneyCruiseDraftPreview"));
@@ -215,7 +216,7 @@ const App = () => {
     return <QueryClientProvider client={queryClient}><TooltipProvider><ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/preview/roteiros/elas-viajam/:slug?" element={<ElasViajamPreview />} /></Routes></Suspense></BrowserRouter></ErrorBoundary></TooltipProvider></QueryClientProvider>;
   }
   // Disney editorial drafts never mount real tenant, auth, billing or workspace providers.
-  if (/^\/(?:cruzeiros|preview\/navios)\/disney-cruise-line\/disney-[a-z]+\/?$/.test(window.location.pathname)) {
+  if (isTechnicalPreviewHost(window.location.hostname) && /^\/(?:cruzeiros|preview\/navios)\/disney-cruise-line\/disney-[a-z]+\/?$/.test(window.location.pathname)) {
     return <QueryClientProvider client={queryClient}><TooltipProvider><ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/cruzeiros/disney-cruise-line/:ship" element={<DisneyCruiseDraftPreview />} /><Route path="/preview/navios/disney-cruise-line/:ship" element={<DisneyCruiseDraftPreview />} /></Routes></Suspense></BrowserRouter></ErrorBoundary></TooltipProvider></QueryClientProvider>;
   }
   // Authenticated generator iframe has no workspace, tenant or billing surface.
