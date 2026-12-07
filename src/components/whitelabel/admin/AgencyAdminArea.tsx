@@ -24,6 +24,7 @@ import { titleForPath } from "@/workspace/routeTitle";
 import { AgencyCommunityGate } from "./AgencyCommunityGate";
 import { isSiteLabDemoHost } from "@/lib/sitelabModels";
 import { NewSiteRequestAlert } from "@/components/leads/NewSiteRequestAlert";
+import { MustChangePasswordDialog } from "@/components/auth/MustChangePasswordDialog";
 import { canPreviewImmFlightSearch, IMM_FLIGHT_SEARCH_PILOT_PATH } from "@/lib/flightSearchPilot";
 
 /**
@@ -282,13 +283,17 @@ function AgencyAdminEntry({
   return (
     <AgencyAdminShell hostname={hostname} basePath={mount.base}>
       {(info) => (
-        <AgencyAdminWorkspace
-          info={info}
-          entryPath={entryPath}
-          toExternalPath={toExternal}
-          tenantKey={`${window.location.hostname}${mount.base}`}
-          siteLab={hasOuterRouter}
-        />
+        <>
+          <AgencyAdminWorkspace
+            info={info}
+            entryPath={entryPath}
+            toExternalPath={toExternal}
+            tenantKey={`${window.location.hostname}${mount.base}`}
+            siteLab={hasOuterRouter}
+          />
+          {/* Senha provisória definida pelo administrador: mesma troca obrigatória do app principal. */}
+          <MustChangePasswordDialog />
+        </>
       )}
     </AgencyAdminShell>
   );

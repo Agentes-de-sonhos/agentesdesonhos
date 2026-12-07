@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MustChangePasswordDialog } from "@/components/auth/MustChangePasswordDialog";
@@ -32,5 +33,10 @@ describe("troca obrigatória da senha provisória", () => {
     auth.user = { id: "u2", email: "c@d.com", app_metadata: {} };
     render(<MustChangePasswordDialog />);
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("vale também no painel de gestão do domínio da agência", () => {
+    const panel = readFileSync("src/components/whitelabel/admin/AgencyAdminArea.tsx", "utf8");
+    expect(panel).toContain("<MustChangePasswordDialog />");
   });
 });
