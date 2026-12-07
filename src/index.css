@@ -2101,25 +2101,50 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
         .wl-arena :is(#resorts, #resorts-brasil, #diferenciais) {
           background: #fff !important; background-image: none !important;
         }
-        .wl-arena :is(#temporada-cruzeiros, #destinos, #faq) {
-          background: #000 !important; background-image: none !important; color: #fff;
-          --foreground: 0 0% 100%; --muted-foreground: 0 0% 100%; --wl-ink: 0 0% 100%;
-          --border: 0 0% 64%; --brand-primary: #fff; --brand-on-primary: #000;
+        /* Arena home only: same cruise blue as the shared Brazilian season. */
+        .wl-arena main:has(> #topo) :is(#autoridade, #temporada-cruzeiros) {
+          --wl-navy: 204 56.36% 32.35%; /* #245C81 */
+          background: #245C81 !important;
         }
-        .wl-arena :is(#destinos, #faq) :is(h2, h3, p),
-        .wl-arena #faq [data-state] { color: #fff !important; }
         .wl-arena #temporada-cruzeiros > div > div {
-          background: #000 !important; border-color: #a3a3a3;
+          background: #245C81 !important; border-color: #a3a3a3;
         }
         .wl-arena #temporada-cruzeiros :is(h2, p, li a, li span) { color: #fff !important; }
         .wl-arena #temporada-cruzeiros :is(figcaption, nav a) {
-          background: #000 !important; color: #a3a3a3 !important;
+          background: #245C81 !important; color: #fff !important;
         }
-        .wl-arena #temporada-cruzeiros a.inline-flex,
-        .wl-arena #faq button:not([data-state]) {
+        .wl-arena #temporada-cruzeiros a.inline-flex {
           background: #fff !important; color: #000 !important; border-color: #fff !important;
         }
-        .wl-arena #faq button:not([data-state]) * { color: #000 !important; }
+
+        /* Black text on the light sections, except on dark photo overlays and buttons. */
+        .wl-arena main:has(> #topo) :is(#destinos, #destaques, #faq) {
+          background: #f5f5f5 !important;
+          color: #000;
+          --foreground: 0 0% 0%;
+          --muted-foreground: 0 0% 0%;
+          --wl-ink: 0 0% 0%;
+          --border: 0 0% 87%;
+          --brand-primary: #000;
+          --brand-on-primary: #fff;
+        }
+        .wl-arena main:has(> #topo)
+          :is(#destinos, #destaques, #faq) :is(h2, h3, p):not([data-destination] *) {
+          color: #000 !important;
+        }
+        .wl-arena main:has(> #topo) #faq :is(button[data-state], textarea),
+        .wl-arena main:has(> #topo) #faq textarea::placeholder {
+          color: #000;
+        }
+        .wl-arena main:has(> #topo) .wl-social-strip a[aria-label="Instagram da agência"] {
+          background-color: #000;
+          border-color: #000;
+          color: #fff;
+        }
+        .wl-arena main:has(> #topo) .wl-social-strip a[aria-label="Instagram da agência"]:focus-visible {
+          outline: 2px solid #000;
+          outline-offset: 3px;
+        }
 
         .wl-arena header {
           background: #000 !important; --foreground: 0 0% 100%; --muted-foreground: 0 0% 80%; --background: 0 0% 0%;

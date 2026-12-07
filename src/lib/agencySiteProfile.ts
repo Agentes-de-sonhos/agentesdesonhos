@@ -1519,6 +1519,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
   arenaOfficial: {
     ...ARENA_PREVIEW_PROFILE,
     key: "arenaOfficial",
+    headerNav: ARENA_PREVIEW_PROFILE.nav,
     demo: false,
     presentation: false,
     seo: { title: "Arena Travel Group", description: "Viagens sob medida para famílias e grupos, resorts, Europa e experiências na neve com a Arena Travel Group." },
