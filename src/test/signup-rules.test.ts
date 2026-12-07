@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  MAX_CODE_ATTEMPTS, codeState, isValidCNPJ, isValidCPF, passwordError, validateSignupProfile,
+  MAX_CODE_ATTEMPTS, TRIAL_DAYS, TRIAL_PLAN, codeState, isValidCNPJ, isValidCPF, passwordError, validateSignupProfile,
 } from "../../supabase/functions/signup-email-verification/rules";
+import { AI_LIMITS, PLAN_FEATURES, type SubscriptionPlan } from "@/types/subscription";
 
 const complete = {
   name: "Maria Souza", phone: "(11) 98285-3937", cpf: "529.982.247-25",
@@ -35,6 +36,15 @@ describe("cadastro de agente", () => {
     expect(codeState({ ...valid, attempts: MAX_CODE_ATTEMPTS }, now)).toBe("locked");
     expect(codeState({ ...valid, verified_at: "2026-12-07T11:58:00Z" }, now)).toBe("missing");
     expect(codeState(null, now)).toBe("missing");
+  });
+
+  it("cadastro dá 30 dias de teste grátis com acesso completo", () => {
+    expect(TRIAL_DAYS).toBe(30);
+    const trial = PLAN_FEATURES[TRIAL_PLAN as SubscriptionPlan];
+    for (const features of Object.values(PLAN_FEATURES)) {
+      for (const feature of features) expect(trial).toContain(feature);
+    }
+    expect(AI_LIMITS[TRIAL_PLAN as SubscriptionPlan]).toBeGreaterThan(0);
   });
 
   it("senha exige 8 caracteres com letra e número", () => {

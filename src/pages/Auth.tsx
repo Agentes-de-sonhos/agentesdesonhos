@@ -504,7 +504,7 @@ export default function Auth() {
           {view === "password-signup" && (
             <div className="space-y-2">
               <CardTitle className="auth-split__title">Cadastro de Agente</CardTitle>
-              <CardDescription className="auth-split__desc">Complete seu cadastro em poucos passos</CardDescription>
+              <CardDescription className="auth-split__desc">Teste grátis por 30 dias, com acesso completo. Complete seu cadastro em poucos passos.</CardDescription>
             </div>
           )}
         </CardHeader>

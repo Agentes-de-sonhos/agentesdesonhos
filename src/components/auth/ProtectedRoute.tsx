@@ -5,6 +5,7 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { useSessionTracker } from "@/hooks/useSessionTracker";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useTeamSession } from "@/contexts/TeamSessionContext";
+import { useTrialAccessBlocked } from "@/hooks/useTrialAccessBlocked";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { LoadingScreen } from "./LoadingScreen";
@@ -18,6 +19,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { plan, loading: subLoading } = useSubscription();
   const { role, loading: roleLoading, isFornecedor, isAdmin } = useUserRole();
   const { member: teamMember, loading: teamLoading } = useTeamSession();
+  const { blocked: trialBlocked, loading: trialLoading } = useTrialAccessBlocked();
   const location = useLocation();
   const checkInterval = useRef<ReturnType<typeof setInterval>>();
   useSessionTracker();
@@ -72,7 +74,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   // show the friendly loader instead of risking a wrong redirect. After
   // `safetyElapsed`, we proceed with whatever defaults we have so the user
   // is never stuck on a blank/loading screen.
-  if ((subLoading || roleLoading || teamLoading) && !safetyElapsed) {
+  if ((subLoading || roleLoading || teamLoading || trialLoading) && !safetyElapsed) {
     return <LoadingScreen />;
   }
 
@@ -81,6 +83,11 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       "[ProtectedRoute] Safety timeout reached while waiting for",
       { subLoading, roleLoading, userId: user.id }
     );
+  }
+
+  // Teste grátis encerrado sem assinatura: só a tela de planos, até assinar.
+  if (trialBlocked && !isAdmin && !isFornecedor) {
+    return <Navigate to="/planos?teste=encerrado" replace />;
   }
 
   // Fornecedor users have a dedicated ecosystem (dashboard, profile, materials, community,

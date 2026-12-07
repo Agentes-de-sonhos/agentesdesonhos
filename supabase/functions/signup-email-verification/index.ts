@@ -5,7 +5,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
 import { checkRateLimit, getClientIP, rateLimitResponse } from "../_shared/rate-limiter.ts";
 import {
-  CODE_LENGTH, CODE_TTL_MINUTES, RESEND_COOLDOWN_SECONDS, TOKEN_TTL_MINUTES,
+  CODE_LENGTH, CODE_TTL_MINUTES, RESEND_COOLDOWN_SECONDS, TOKEN_TTL_MINUTES, TRIAL_DAYS, TRIAL_PLAN,
   codeState, isValidEmail, normalizeEmail, passwordError, validateSignupProfile,
 } from "./rules.ts";
 
@@ -210,7 +210,18 @@ Deno.serve(async (req) => {
       return json({ error: "Não foi possível salvar os dados. Tente novamente.", code: "create_failed" }, 500);
     }
 
-    return json({ success: true });
+    // Teste grátis: sem o acesso completo liberado a conta não deve existir.
+    const { data: trialEndsAt, error: trialError } = await admin.rpc("start_signup_trial", {
+      _user_id: created.user.id, _plan: TRIAL_PLAN, _days: TRIAL_DAYS,
+    });
+    if (trialError || !trialEndsAt) {
+      console.error("signup-email-verification: trial", trialError?.message ?? "not granted");
+      await admin.auth.admin.deleteUser(created.user.id);
+      await admin.from(TABLE).update({ consumed_at: null }).eq("id", row.id);
+      return json({ error: "Não foi possível liberar seu teste grátis. Tente novamente.", code: "create_failed" }, 500);
+    }
+
+    return json({ success: true, trial_days: TRIAL_DAYS, trial_ends_at: trialEndsAt });
   } catch (e) {
     console.error("signup-email-verification error:", e);
     return json({ error: "Erro ao processar o cadastro. Tente novamente." }, 500);

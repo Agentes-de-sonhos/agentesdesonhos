@@ -2,3 +2,5 @@
 - [x] Conferir as oito páginas em desktop/mobile e o remetente compartilhado em teste (77 testes); nenhum pedido fictício criado.
 - [x] Solicitar publicação após autorização para prosseguir com os seis alertas críticos existentes.
 - [ ] Conferir envio e leitura no CRM real: depende de acesso à senha atual do site e de um pedido real autorizado.
+- [x] Teste grátis de 30 dias no cadastro: acesso completo liberado e bloqueio (só tela de planos) ao fim do teste sem assinatura.
+- [ ] Conferir um cadastro real de ponta a ponta e a tela de bloqueio com uma conta de teste vencida: depende de uma caixa de e-mail real.

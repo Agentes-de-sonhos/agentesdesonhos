@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useTrialAccessBlocked } from "@/hooks/useTrialAccessBlocked";
 import { SubscriptionPlan } from "@/types/subscription";
 import { getPlanOfferState } from "@/lib/promoAccess";
 import { cn } from "@/lib/utils";
@@ -114,6 +115,7 @@ export default function Planos() {
   })();
   const currentPlan = subscriptionCtx?.plan || null;
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
+  const { blocked: trialBlocked } = useTrialAccessBlocked();
 
   const offer = getPlanOfferState({
     loading: !!authLoading || (!!user && !!subscriptionCtx?.loading),
@@ -211,6 +213,16 @@ export default function Planos() {
           </p>
         </div>
 
+
+        {trialBlocked && (
+          <div
+            role="status"
+            className="max-w-3xl mx-auto mb-8 rounded-2xl border border-primary/20 bg-primary/[0.03] p-5 text-sm text-foreground"
+          >
+            <strong>Seu teste grátis terminou.</strong> Para continuar usando a plataforma, com todos
+            os seus dados preservados, escolha um plano abaixo.
+          </div>
+        )}
 
         {offer.coveredByPromo && (
           <div

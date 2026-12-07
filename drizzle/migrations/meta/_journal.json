@@ -547,6 +547,20 @@
       "when": 1796650339113,
       "tag": "0077_signup_email_verifications",
       "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1796651894384,
+      "tag": "0078_signup_trial_30_days",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1796651960046,
+      "tag": "0079_signup_trial_block_after_expiry",
+      "breakpoints": true
     }
   ]
 }

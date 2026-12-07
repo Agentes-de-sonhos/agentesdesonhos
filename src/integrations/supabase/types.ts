@@ -14549,10 +14549,14 @@ export type Database = {
           expires_at: string | null
           id: string
           is_active: boolean
+          is_trial: boolean
           plan: Database["public"]["Enums"]["subscription_plan"]
           started_at: string
           stripe_customer_id: string | null
           stripe_subscription_id: string | null
+          trial_ends_at: string | null
+          trial_expired: boolean
+          trial_started_at: string | null
           updated_at: string
           user_id: string
         }
@@ -14564,10 +14568,14 @@ export type Database = {
           expires_at?: string | null
           id?: string
           is_active?: boolean
+          is_trial?: boolean
           plan?: Database["public"]["Enums"]["subscription_plan"]
           started_at?: string
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
+          trial_ends_at?: string | null
+          trial_expired?: boolean
+          trial_started_at?: string | null
           updated_at?: string
           user_id: string
         }
@@ -14578,10 +14586,14 @@ export type Database = {
           expires_at?: string | null
           id?: string
           is_active?: boolean
+          is_trial?: boolean
           plan?: Database["public"]["Enums"]["subscription_plan"]
           started_at?: string
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
+          trial_ends_at?: string | null
+          trial_expired?: boolean
+          trial_started_at?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -18378,6 +18390,10 @@ export type Database = {
         Returns: undefined
       }
       ensure_travel_file: { Args: { p_request_id: string }; Returns: string }
+      expire_trial_subscriptions: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       fn_calc_commission_amount: {
         Args: {
           p_sale_price: number
@@ -19178,6 +19194,14 @@ export type Database = {
       }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      start_signup_trial: {
+        Args: {
+          _days: number
+          _plan: Database["public"]["Enums"]["subscription_plan"]
+          _user_id: string
+        }
+        Returns: string
+      }
       submit_agency_site_request: {
         Args: { p_hostname: string; p_payload: Json }
         Returns: Json
@@ -19519,6 +19543,10 @@ export type Database = {
       travel_service_materialize: {
         Args: { _file_service_id?: string; _operation_service_id?: string }
         Returns: Json
+      }
+      trial_access_blocked: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
       }
       trigger_google_calendar_cron: {
         Args: Record<PropertyKey, never>

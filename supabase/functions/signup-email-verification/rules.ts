@@ -7,6 +7,10 @@ export const MAX_CODE_ATTEMPTS = 5;
 export const RESEND_COOLDOWN_SECONDS = 60;
 export const TOKEN_TTL_MINUTES = 60;
 
+// Todo cadastro feito por este fluxo começa em teste grátis com acesso completo.
+export const TRIAL_DAYS = 30;
+export const TRIAL_PLAN = "ads_essencial_gestao_equipe";
+
 export const onlyDigits = (value: unknown): string => String(value ?? "").replace(/\D/g, "");
 
 export const normalizeEmail = (value: unknown): string => String(value ?? "").trim().toLowerCase();
