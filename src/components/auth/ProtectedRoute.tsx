@@ -9,6 +9,7 @@ import { useTrialAccessBlocked } from "@/hooks/useTrialAccessBlocked";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { LoadingScreen } from "./LoadingScreen";
+import { MustChangePasswordDialog } from "./MustChangePasswordDialog";
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -160,5 +161,10 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     }
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      <MustChangePasswordDialog />
+    </>
+  );
 }

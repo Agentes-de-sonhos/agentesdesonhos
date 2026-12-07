@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { MUST_CHANGE_PASSWORD_KEY } from "../_shared/passwordChangeRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -75,6 +76,8 @@ Deno.serve(async (req) => {
       password: finalPassword,
       email_confirm: true,
       user_metadata: { name },
+      // Senha escolhida pelo administrador é provisória: troca obrigatória no primeiro acesso.
+      ...(customPassword ? { app_metadata: { [MUST_CHANGE_PASSWORD_KEY]: true } } : {}),
     });
 
     if (createError) {

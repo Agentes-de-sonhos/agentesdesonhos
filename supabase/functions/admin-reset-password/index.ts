@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { MUST_CHANGE_PASSWORD_KEY } from "../_shared/passwordChangeRules.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -66,7 +67,12 @@ Deno.serve(async (req) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      const { error: updErr } = await adminClient.auth.admin.updateUserById(user_id, { password: new_password });
+      // Senha definida pelo administrador é provisória: o usuário cria a própria no próximo acesso.
+      const { data: existing } = await adminClient.auth.admin.getUserById(user_id);
+      const { error: updErr } = await adminClient.auth.admin.updateUserById(user_id, {
+        password: new_password,
+        app_metadata: { ...(existing?.user?.app_metadata ?? {}), [MUST_CHANGE_PASSWORD_KEY]: true },
+      });
       if (updErr) {
         console.error("Set password error:", updErr);
         return new Response(JSON.stringify({ error: "Não foi possível alterar a senha." }), {
