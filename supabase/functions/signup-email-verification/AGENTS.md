@@ -1,0 +1,1 @@
+- Agent signup: account is created only by Edge Function `signup-email-verification` (send → verify → complete) after an e-mailed code; profile rules live in its `rules.ts`, shared with the app test. Why: no account without verified e-mail and complete data.
