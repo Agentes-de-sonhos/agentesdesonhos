@@ -2470,12 +2470,10 @@ export default function AgencySiteHome({
           >
           {editorial ? (
             <p className="mb-4 inline-flex max-w-full items-center gap-2 whitespace-nowrap text-[clamp(9px,2.6vw,11px)] font-bold uppercase tracking-[0.12em] wl-hero-kicker md:mb-5 md:tracking-[0.18em] text-white [&_svg]:text-white">
-              <Sparkles className="h-3.5 w-3.5 text-white" aria-hidden="true" />
                {current.kicker ?? profile.heroPresentation?.kicker ?? (location ? `Consultoria de viagens · ${location}` : "Consultoria de viagens")}
             </p>
           ) : (
             <p className="mb-4 inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-primary-foreground backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               {location ? `Consultoria de viagens · ${location}` : "Consultoria de viagens"}
             </p>
           )}
@@ -2503,7 +2501,7 @@ export default function AgencySiteHome({
           )}
           </div>
           {/* Karibu approved copy includes a subtitle on all screen sizes. */}
-          <div className={karibu || bagagemOfficial ? "block" : "hidden md:block"}>
+          <div className="hidden md:block" data-hero-subtitle>
             <p
               className={
                  editorial

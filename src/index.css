@@ -3137,3 +3137,12 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
     width: min(16rem, calc(100vw - 4rem));
   }
 }
+
+/* Primeira dobra padronizada (todos os sites white label):
+   celular 26px peso 600 sem sombra; desktop peso 400, 40–52px; subtítulo em uma linha no desktop. */
+.wl-editorial #topo#topo h1 { font-weight: 600 !important; text-shadow: none !important; filter: none !important; }
+@media (min-width: 768px) {
+  .wl-editorial #topo#topo h1 { font-weight: 400 !important; filter: drop-shadow(0 2px 12px hsl(220 12% 7% / 0.45)) !important; }
+  .wl-editorial #topo h1:not([data-innovati-cruise-headline]):not([data-shopping-cruise-headline]) { font-size: clamp(2.5rem, 4vw, 3.25rem) !important; line-height: 1.04 !important; }
+  .wl-editorial #topo [data-hero-subtitle] p { white-space: nowrap !important; max-width: none !important; overflow: visible !important; display: block !important; -webkit-line-clamp: unset !important; }
+}
