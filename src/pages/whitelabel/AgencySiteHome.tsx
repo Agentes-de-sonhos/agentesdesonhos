@@ -2452,6 +2452,7 @@ export default function AgencySiteHome({
         </div>
 
         <div
+          data-hero-copy={editorial ? "" : undefined}
           className={`relative ${container} ${
             editorial
               ? profile.heroPresentation?.actionsPlacement === "right"

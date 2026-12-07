@@ -3146,3 +3146,11 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-editorial #topo h1:not([data-innovati-cruise-headline]):not([data-shopping-cruise-headline]) { font-size: clamp(2.5rem, 4vw, 3.25rem) !important; line-height: 1.04 !important; }
   .wl-editorial #topo [data-hero-subtitle] p { white-space: nowrap !important; max-width: none !important; overflow: visible !important; display: block !important; -webkit-line-clamp: unset !important; }
 }
+
+/* Primeira dobra padronizada (referência Destinos com a Ju): mesma altura
+   do banner e mesmo respiro entre o topo da foto e o chapéu em todos os sites. */
+@media (min-width: 768px) {
+  .wl-editorial #topo { height: 500px !important; min-height: 500px !important; }
+  .wl-editorial #topo > [data-hero-copy] { padding-top: 56px !important; }
+  .wl-editorial #topo > [data-hero-copy] > div > p:first-child { margin-top: 0 !important; }
+}
