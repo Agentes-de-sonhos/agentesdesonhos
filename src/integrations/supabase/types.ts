@@ -14249,6 +14249,46 @@ export type Database = {
           },
         ]
       }
+      signup_email_verifications: {
+        Row: {
+          attempts: number
+          code_hash: string
+          consumed_at: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          token_expires_at: string | null
+          token_hash: string | null
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          code_hash: string
+          consumed_at?: string | null
+          created_at?: string
+          email: string
+          expires_at: string
+          id?: string
+          token_expires_at?: string | null
+          token_hash?: string | null
+          verified_at?: string | null
+        }
+        Update: {
+          attempts?: number
+          code_hash?: string
+          consumed_at?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          token_expires_at?: string | null
+          token_hash?: string | null
+          verified_at?: string | null
+        }
+        Relationships: []
+      }
       site_blog_categories: {
         Row: {
           agency_id: string

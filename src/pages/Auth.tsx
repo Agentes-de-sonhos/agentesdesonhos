@@ -376,9 +376,9 @@ export default function Auth() {
         <Card className="w-full border-0 bg-transparent shadow-none">
           <CardHeader className="px-0 pt-0 pb-6 text-center space-y-6">
                         <div className="space-y-2">
-              <CardTitle className="auth-split__title">Verifique seu email</CardTitle>
+              <CardTitle className="auth-split__title">Conta criada com sucesso</CardTitle>
               <CardDescription className="text-base leading-relaxed">
-                Enviamos um link de confirmação para o seu email. Clique no link para ativar sua conta.
+                Seu e-mail já está verificado. Entre com o seu e-mail e a senha que você acabou de criar.
               </CardDescription>
             </div>
           </CardHeader>
@@ -399,7 +399,7 @@ export default function Auth() {
         <Card className="w-full border-0 bg-transparent shadow-none">
           <CardHeader className="px-0 pt-0 pb-6 text-center space-y-6">
                         <div className="space-y-2">
-              <CardTitle className="auth-split__title">Verifique seu email</CardTitle>
+              <CardTitle className="auth-split__title">Conta criada com sucesso</CardTitle>
               <CardDescription className="auth-split__desc">
                 Enviamos um link de acesso para<br />
                 <span className="font-medium text-foreground">{pendingEmail}</span>

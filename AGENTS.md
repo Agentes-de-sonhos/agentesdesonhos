@@ -46,3 +46,4 @@
 - PWA manifest: platform hosts only. Why: shared static files.
 - Itinerary wizard (`ItineraryBriefingWizard`) coexists with legacy form; optional `briefing` adds engine rules only when sent. Why: test before migrating.
 - Google Calendar: one-way push to app-created calendar (`calendar.app.created`), per-event `sync_to_google`; details in `supabase/functions/google-calendar-sync/AGENTS.md`. Why: no personal events imported.
+- Agent signup: account is created only by Edge Function `signup-email-verification` (send → verify → complete) after an e-mailed code; profile rules live in its `rules.ts`, shared with the app test. Why: no account without verified e-mail and complete data.

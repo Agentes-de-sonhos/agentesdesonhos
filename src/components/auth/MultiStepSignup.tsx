@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Eye, EyeOff, Upload, ArrowLeft, ArrowRight, Check, User, Building2, MapPin, Camera } from "lucide-react";
+import { Loader2, Eye, EyeOff, Upload, ArrowLeft, ArrowRight, Check, User, Building2, MapPin, Camera, Mail, KeyRound, ShieldCheck } from "lucide-react";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,15 +16,21 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { isValidCPF, isValidCNPJ, formatCPF, formatCNPJ, formatPhone, formatCEP } from "@/lib/validators";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
-// Step 1: Login info
+// Step 1: e-mail (verified with a 6-digit code before anything else)
 const step1Schema = z.object({
-  email: z.string().trim().email({ message: "Email inválido" }),
+  email: z.string().trim().email({ message: "Email inválido" }).max(255),
+});
+
+// Step 4: password, chosen only after the data is filled in
+const step4Schema = z.object({
   password: z.string()
     .min(8, { message: "Senha deve ter no mínimo 8 caracteres" })
+    .max(72, { message: "Senha deve ter no máximo 72 caracteres" })
     .regex(/[a-zA-Z]/, { message: "Senha deve conter pelo menos 1 letra" })
     .regex(/[0-9]/, { message: "Senha deve conter pelo menos 1 número" }),
   confirmPassword: z.string(),
@@ -54,6 +61,25 @@ const step3Schema = z.object({
 type Step1Data = z.infer<typeof step1Schema>;
 type Step2Data = z.infer<typeof step2Schema>;
 type Step3Data = z.infer<typeof step3Schema>;
+type Step4Data = z.infer<typeof step4Schema>;
+
+type SignupError = { message: string; code?: string; fields?: Record<string, string>; retry_after_seconds?: number };
+
+/** Calls the signup function and returns the server's own message on failure. */
+async function callSignup<T>(body: Record<string, unknown>): Promise<{ data?: T; error?: SignupError }> {
+  const { data, error } = await supabase.functions.invoke("signup-email-verification", { body });
+  if (!error) return { data: data as T };
+  let payload: any = null;
+  if (error instanceof FunctionsHttpError) payload = await error.context.json().catch(() => null);
+  return {
+    error: {
+      message: payload?.error ?? "Não foi possível continuar. Tente novamente.",
+      code: payload?.code,
+      fields: payload?.fields,
+      retry_after_seconds: payload?.retry_after_seconds,
+    },
+  };
+}
 
 interface MultiStepSignupProps {
   onComplete: () => void;
@@ -61,10 +87,10 @@ interface MultiStepSignupProps {
 }
 
 const steps = [
-  { id: 1, title: "Acesso", icon: User },
+  { id: 1, title: "E-mail", icon: Mail },
   { id: 2, title: "Dados Pessoais", icon: User },
   { id: 3, title: "Agência", icon: Building2 },
-  { id: 4, title: "Revisão", icon: Check },
+  { id: 4, title: "Senha", icon: KeyRound },
 ];
 
 export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) {
@@ -76,7 +102,12 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   
-  const [step1Data, setStep1Data] = useState<Step1Data | null>(null);
+  const [emailStage, setEmailStage] = useState<"email" | "code" | "verified">("email");
+  const [pendingEmail, setPendingEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [verification, setVerification] = useState<{ email: string; token: string } | null>(null);
+  const [resendIn, setResendIn] = useState(0);
+  const [stepError, setStepError] = useState<SignupError | null>(null);
   const [step2Data, setStep2Data] = useState<Step2Data | null>(null);
   const [step3Data, setStep3Data] = useState<Step3Data | null>(null);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -91,12 +122,23 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
       return;
     }
     setTermsError(false);
-    handleFinalSubmit();
+    void step4Form.handleSubmit(handleFinalSubmit)();
   };
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const timer = window.setTimeout(() => setResendIn((value) => value - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [resendIn]);
 
   const step1Form = useForm<Step1Data>({
     resolver: zodResolver(step1Schema),
-    defaultValues: { email: "", password: "", confirmPassword: "" },
+    defaultValues: { email: "" },
+  });
+
+  const step4Form = useForm<Step4Data>({
+    resolver: zodResolver(step4Schema),
+    defaultValues: { password: "", confirmPassword: "" },
   });
 
   const step2Form = useForm<Step2Data>({
@@ -128,9 +170,52 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
     }
   };
 
+  const sendCode = async (email: string) => {
+    setIsLoading(true);
+    setStepError(null);
+    const { error } = await callSignup({ action: "send", email });
+    setIsLoading(false);
+    if (error && error.code !== "cooldown") {
+      setStepError(error);
+      return;
+    }
+    // On cooldown a code was already sent moments ago: let her type it.
+    setPendingEmail(email);
+    setCode("");
+    setEmailStage("code");
+    setResendIn(error?.retry_after_seconds ?? 60);
+  };
+
   const handleStep1Submit = (data: Step1Data) => {
-    setStep1Data(data);
+    const email = data.email.trim().toLowerCase();
+    if (verification?.email === email) {
+      setEmailStage("verified");
+      return;
+    }
+    void sendCode(email);
+  };
+
+  const handleVerifyCode = async (value: string) => {
+    if (value.length !== 6 || isLoading) return;
+    setIsLoading(true);
+    setStepError(null);
+    const { data, error } = await callSignup<{ token: string }>({ action: "verify", email: pendingEmail, code: value });
+    setIsLoading(false);
+    if (error || !data?.token) {
+      setCode("");
+      setStepError(error ?? { message: "Não foi possível confirmar o código." });
+      return;
+    }
+    setVerification({ email: pendingEmail, token: data.token });
+    setEmailStage("verified");
     setCurrentStep(2);
+  };
+
+  const changeEmail = () => {
+    setVerification(null);
+    setCode("");
+    setStepError(null);
+    setEmailStage("email");
   };
 
   const handleStep2Submit = (data: Step2Data) => {
@@ -157,95 +242,60 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
     return data.publicUrl;
   };
 
-  const handleFinalSubmit = async () => {
-    if (!step1Data || !step2Data || !step3Data) return;
-    
+  const handleFinalSubmit = async (passwordData: Step4Data) => {
+    if (!verification || !step2Data || !step3Data) return;
+
     setIsLoading(true);
-    
+    setStepError(null);
+
     try {
-      // 1. Create auth user
-      const { data: authData, error: authError } = await supabase.auth.signUp({
-        email: step1Data.email,
-        password: step1Data.password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/`,
-          data: {
-            name: step2Data.name,
-          },
-        },
+      // 1. The server creates the account only now, with the e-mail already verified.
+      const { error } = await callSignup({
+        action: "complete",
+        email: verification.email,
+        token: verification.token,
+        password: passwordData.password,
+        accepted_terms: true,
+        profile: { ...step2Data, ...step3Data },
       });
 
-      if (authError) {
-        if (authError.message.includes("User already registered")) {
-          toast({
-            variant: "destructive",
-            title: "Email já cadastrado",
-            description: "Este email já está em uso. Tente fazer login.",
-          });
+      if (error) {
+        if (error.code === "verification_expired") {
+          changeEmail();
+          step1Form.setValue("email", verification.email);
+          setCurrentStep(1);
+          setStepError(error);
+        } else if (error.code === "invalid_password") {
+          step4Form.setError("password", { message: error.fields?.password ?? error.message });
         } else {
-          toast({
-            variant: "destructive",
-            title: "Erro no cadastro",
-            description: authError.message,
-          });
+          setStepError(error);
         }
-        setIsLoading(false);
         return;
       }
 
-      if (!authData.user) {
-        toast({
-          variant: "destructive",
-          title: "Erro",
-          description: "Não foi possível criar a conta.",
-        });
-        setIsLoading(false);
-        return;
-      }
-
-      const userId = authData.user.id;
-
-      // 2. Upload files if provided
-      let avatarUrl: string | null = null;
-      let logoUrl: string | null = null;
-
-      if (avatarFile) {
-        avatarUrl = await uploadFile(avatarFile, "avatars", userId);
-      }
-      if (logoFile) {
-        logoUrl = await uploadFile(logoFile, "avatars", userId);
-      }
-
-      // 3. Create profile with all data
-      const { error: profileError } = await supabase.from("profiles").upsert({
-        user_id: userId,
-        name: step2Data.name,
-        phone: step2Data.phone.replace(/\D/g, ""),
-        cpf: step2Data.cpf.replace(/\D/g, ""),
-        agency_name: step3Data.agency_name,
-        cnpj: step3Data.cnpj.replace(/\D/g, ""),
-        street: step3Data.street,
-        address_number: step3Data.address_number,
-        neighborhood: step3Data.neighborhood,
-        city: step3Data.city,
-        state: step3Data.state.toUpperCase(),
-        zip_code: step3Data.zip_code.replace(/\D/g, ""),
-        avatar_url: avatarUrl,
-        agency_logo_url: logoUrl,
-        has_password: true,
-      }, { onConflict: 'user_id' });
-
-      if (profileError) {
-        console.error("Profile error:", profileError);
-        // Profile will be created by trigger, continue anyway
-      }
-
-      toast({
-        title: "Conta criada com sucesso!",
-        description: "Verifique seu email para confirmar o cadastro.",
+      // 2. Sign in right away; photo and logo need the signed-in user.
+      const { data: signIn, error: signInError } = await supabase.auth.signInWithPassword({
+        email: verification.email,
+        password: passwordData.password,
       });
 
-      onComplete();
+      if (signInError || !signIn.user) {
+        onComplete();
+        return;
+      }
+
+      const userId = signIn.user.id;
+      const avatarUrl = avatarFile ? await uploadFile(avatarFile, "avatars", userId) : null;
+      const logoUrl = logoFile ? await uploadFile(logoFile, "avatars", userId) : null;
+      if (avatarUrl || logoUrl) {
+        const { error: profileError } = await supabase.from("profiles").update({
+          ...(avatarUrl ? { avatar_url: avatarUrl } : {}),
+          ...(logoUrl ? { agency_logo_url: logoUrl } : {}),
+        }).eq("user_id", userId);
+        if (profileError) console.error("Profile image error:", profileError);
+      }
+
+      toast({ title: "Conta criada com sucesso!", description: "Seu e-mail já está verificado." });
     } catch (error) {
       console.error("Signup error:", error);
       toast({
@@ -259,6 +309,7 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
   };
 
   const goBack = () => {
+    setStepError(null);
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1);
     } else {
@@ -301,10 +352,32 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
         ))}
       </div>
 
-      {/* Step 1: Login Info */}
-      {currentStep === 1 && (
+      {stepError && (
+        <div role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
+          <p>{stepError.message}</p>
+          {stepError.fields && stepError.code === "invalid_profile" && (
+            <ul className="mt-1 list-disc pl-5">
+              {Object.values(stepError.fields).map((message) => <li key={message}>{message}</li>)}
+            </ul>
+          )}
+          {stepError.code === "already_registered" && (
+            <button type="button" onClick={onCancel} className="mt-2 font-medium underline underline-offset-2">
+              Ir para o login
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Step 1: e-mail + verification code */}
+      {currentStep === 1 && emailStage === "email" && (
         <Form {...step1Form}>
           <form onSubmit={step1Form.handleSubmit(handleStep1Submit)} className="space-y-4">
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold">Verifique o seu e-mail</h3>
+              <p className="text-sm text-muted-foreground">
+                Vamos enviar um código de 6 dígitos para confirmar que o e-mail é seu.
+              </p>
+            </div>
             <FormField
               control={step1Form.control}
               name="email"
@@ -318,58 +391,97 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
                 </FormItem>
               )}
             />
-            <FormField
-              control={step1Form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Senha</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Input
-                        type={showPassword ? "text" : "password"}
-                        placeholder="••••••••"
-                        autoComplete="new-password"
-                        {...field}
-                      />
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
-                        onClick={() => setShowPassword(!showPassword)}
-                      >
-                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                      </Button>
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={step1Form.control}
-              name="confirmPassword"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Confirmar Senha</FormLabel>
-                  <FormControl>
-                    <Input type={showPassword ? "text" : "password"} placeholder="••••••••" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
             <div className="flex gap-3 pt-4">
-              <Button type="button" variant="outline" onClick={onCancel} className="flex-1">
+              <Button type="button" variant="outline" onClick={onCancel} className="flex-1" disabled={isLoading}>
                 Cancelar
               </Button>
-              <Button type="submit" className="flex-1">
-                Próximo <ArrowRight className="ml-2 h-4 w-4" />
+              <Button type="submit" className="flex-1" disabled={isLoading}>
+                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                Enviar código
               </Button>
             </div>
           </form>
         </Form>
+      )}
+
+      {currentStep === 1 && emailStage === "code" && (
+        <form
+          className="space-y-5"
+          onSubmit={(event) => { event.preventDefault(); void handleVerifyCode(code); }}
+        >
+          <div className="space-y-1">
+            <h3 className="text-base font-semibold">Digite o código de verificação</h3>
+            <p className="text-sm text-muted-foreground">
+              Enviamos um código de 6 dígitos para <span className="font-medium text-foreground">{pendingEmail}</span>.
+              Ele vale por 10 minutos. Confira também a caixa de spam.
+            </p>
+          </div>
+          <div className="flex justify-center">
+            <InputOTP
+              maxLength={6}
+              value={code}
+              onChange={(value) => { setCode(value); setStepError(null); }}
+              onComplete={(value) => void handleVerifyCode(value)}
+              disabled={isLoading}
+              autoFocus
+              inputMode="numeric"
+              aria-label="Código de verificação"
+            >
+              <InputOTPGroup>
+                {[0, 1, 2, 3, 4, 5].map((index) => (
+                  <InputOTPSlot key={index} index={index} className="h-12 w-11 text-lg" />
+                ))}
+              </InputOTPGroup>
+            </InputOTP>
+          </div>
+          <div className="flex flex-col items-center gap-2 text-sm">
+            <button
+              type="button"
+              className="font-medium text-primary underline-offset-2 hover:underline disabled:text-muted-foreground disabled:no-underline"
+              disabled={resendIn > 0 || isLoading}
+              onClick={() => void sendCode(pendingEmail)}
+            >
+              {resendIn > 0 ? `Reenviar código em ${resendIn}s` : "Reenviar código"}
+            </button>
+            <button type="button" className="text-muted-foreground hover:text-foreground" onClick={changeEmail}>
+              Usar outro e-mail
+            </button>
+          </div>
+          <div className="flex gap-3 pt-2">
+            <Button type="button" variant="outline" onClick={changeEmail} className="flex-1" disabled={isLoading}>
+              <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
+            </Button>
+            <Button type="submit" className="flex-1" disabled={isLoading || code.length !== 6}>
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+              Confirmar código
+            </Button>
+          </div>
+        </form>
+      )}
+
+      {currentStep === 1 && emailStage === "verified" && verification && (
+        <div className="space-y-5">
+          <div className="flex items-start gap-3 rounded-lg border border-emerald-500/40 bg-emerald-50 p-4 text-sm dark:bg-emerald-950/30">
+            <ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-600" />
+            <div>
+              <p className="font-medium">E-mail verificado</p>
+              <p className="text-muted-foreground">{verification.email}</p>
+            </div>
+          </div>
+          <div className="text-center">
+            <button type="button" className="text-sm text-muted-foreground hover:text-foreground" onClick={changeEmail}>
+              Usar outro e-mail
+            </button>
+          </div>
+          <div className="flex gap-3 pt-2">
+            <Button type="button" variant="outline" onClick={onCancel} className="flex-1">
+              Cancelar
+            </Button>
+            <Button type="button" className="flex-1" onClick={() => setCurrentStep(2)}>
+              Próximo <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+        </div>
       )}
 
       {/* Step 2: Personal Data */}
@@ -624,7 +736,7 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
       )}
 
       {/* Step 4: Review */}
-      {currentStep === 4 && step1Data && step2Data && step3Data && (
+      {currentStep === 4 && verification && step2Data && step3Data && (
         <div className="space-y-6">
           <div className="flex justify-center gap-6">
             {avatarPreview && (
@@ -648,9 +760,9 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
           <div className="space-y-4">
             <div className="rounded-lg border p-4 space-y-2">
               <h4 className="font-medium flex items-center gap-2">
-                <User className="h-4 w-4" /> Dados de Acesso
+                <ShieldCheck className="h-4 w-4 text-emerald-600" /> E-mail verificado
               </h4>
-              <p className="text-sm text-muted-foreground">{step1Data.email}</p>
+              <p className="text-sm text-muted-foreground">{verification.email}</p>
             </div>
 
             <div className="rounded-lg border p-4 space-y-2">
@@ -680,6 +792,67 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
               </div>
             </div>
           </div>
+
+          <Form {...step4Form}>
+            <form
+              className="space-y-4"
+              onSubmit={(event) => { event.preventDefault(); handleFinalSubmitWithTerms(); }}
+            >
+              <div className="space-y-1">
+                <h3 className="text-base font-semibold">Crie a sua senha</h3>
+                <p className="text-sm text-muted-foreground">Mínimo de 8 caracteres, com letra e número.</p>
+              </div>
+              <FormField
+                control={step4Form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Senha</FormLabel>
+                    <div className="relative">
+                      <FormControl>
+                        <Input
+                          type={showPassword ? "text" : "password"}
+                          placeholder="••••••••"
+                          autoComplete="new-password"
+                          {...field}
+                        />
+                      </FormControl>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                        className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </Button>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={step4Form.control}
+                name="confirmPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Confirmar Senha</FormLabel>
+                    <FormControl>
+                      <Input
+                        type={showPassword ? "text" : "password"}
+                        placeholder="••••••••"
+                        autoComplete="new-password"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />
+            </form>
+          </Form>
 
           {/* Terms & Privacy checkboxes */}
           <div className="space-y-3 rounded-lg border p-4">

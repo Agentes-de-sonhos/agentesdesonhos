@@ -134,3 +134,7 @@ verify_jwt = false
 [functions.offer-destination-photos]
 # Session is validated against Supabase Auth in the handler, including modern JWTs.
 verify_jwt = false
+
+[functions.signup-email-verification]
+# Public signup: proves e-mail ownership with a code before any account exists.
+verify_jwt = false

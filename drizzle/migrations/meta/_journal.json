@@ -540,6 +540,13 @@
       "when": 1796412379351,
       "tag": "0076_destinos_ju_agenda_trips",
       "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1796650339113,
+      "tag": "0077_signup_email_verifications",
+      "breakpoints": true
     }
   ]
 }
