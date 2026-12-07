@@ -32,6 +32,13 @@ describe("blog utils", () => {
     expect(withBlogLink(nav, false)).toEqual(nav);
     expect(withBlogLink(nav, true).map((n) => n.to)).toEqual(["/", "/blog", "/area-do-cliente"]);
   });
+
+  it("oculta o Blog fixo da Bagagem sem artigo e preserva sua posição após publicar", () => {
+    const nav = [{ label: "Início", to: "/" }, { label: "Blog", to: "/blog" }, { label: "Sobre", to: "/#sobre" }];
+    expect(withBlogLink(nav, false, true).map((n) => n.to)).toEqual(["/", "/#sobre"]);
+    expect(withBlogLink(nav, true, true)).toEqual(nav);
+    expect(withBlogLink(nav, false)).toEqual(nav);
+  });
 });
 
 describe("renderizador seguro", () => {

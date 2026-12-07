@@ -606,11 +606,12 @@ export default function AgencySiteHome({
   const destinosJuFlightHome = isDestinosJuFlightHost(hostname);
   const additionalFlightAgency = !noindex ? additionalFlightAgencyForHost(hostname) : undefined;
   const showReplicaOffers = !profile.demo && !profile.presentation && hasReplicatedOffersHome(hostname);
-  const replicaOffers = usePublicOffers(hostname, showReplicaOffers);
-  const hasReplicaOffers = showReplicaOffers && (replicaOffers.data ?? []).some(
+  const replicaOffers = usePublicOffers(hostname, showReplicaOffers || bagagemOfficial);
+  const hasPublishedHomeOffers = (replicaOffers.data ?? []).some(
     (offer) => offer.status === "published" && offerInChannel(offer, "ofertas")
       && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now()),
   );
+  const hasReplicaOffers = showReplicaOffers && hasPublishedHomeOffers;
   const liveKaribuOffers = profile.key === "karibuOfficial";
   const karibuOffersQuery = usePublicOffers(hostname, liveKaribuOffers);
   const karibuOffers = (karibuOffersQuery.data ?? [])
@@ -993,19 +994,9 @@ export default function AgencySiteHome({
         }
 
       case "blog": {
+        if (bagagemOfficial && !hasRealBlog) return null;
         const real = realBlogList ? [realBlogList.featured, ...realBlogList.items].filter(Boolean).slice(0, 3) : [];
         const posts = presentationBlogPosts(hostname) ?? real.map((r) => ({ slug: r!.slug, title: r!.title, text: r!.excerpt, image: r!.cover_url ?? "" }));
-        if (!posts.length && bagagemOfficial) {
-          return (
-            <section key={key} id="blog" className="wl-soft-gradient scroll-mt-24">
-              <div className={`${container} py-14 md:py-24`}>
-                <p className="wl-kicker text-xs font-semibold uppercase text-primary">Blog</p>
-                <h2 className="mt-3 font-display text-3xl font-semibold text-foreground md:text-4xl">Ideias e dicas para a sua próxima viagem</h2>
-                <p className="mt-8 text-muted-foreground">Novos artigos em breve.</p>
-              </div>
-            </section>
-          );
-        }
         if (!posts.length && generatorPreview) return <section key={key} id="blog" className="bg-background"><div className={`${container} py-14 md:py-20`}><SectionHeading eyebrow={copyFor("blog").kicker || "BLOG"} title={copyFor("blog").title || "Ideias e dicas para a sua próxima viagem"} subtitle={copyFor("blog").subtitle} editorial={editorial} /><p className="mt-5 text-muted-foreground">Novos conteúdos serão publicados em breve.</p></div></section>;
         if (!posts?.length) return null;
         return (
@@ -1264,6 +1255,7 @@ export default function AgencySiteHome({
         return bagagemOfficial ? <ImmFlightSpotlight key={key} agency="bagagem" container={container} /> : null;
 
       case "offers":
+        if (bagagemOfficial && !hasPublishedHomeOffers) return null;
         if (bagagemOfficial || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (karibu) {
           return (

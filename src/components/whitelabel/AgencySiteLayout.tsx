@@ -91,8 +91,9 @@ export const NAV_LINKS: AgencySiteNavItem[] = [
  * por agência). Nenhum tenant atual é afetado — o default mantém o link.
  */
 /** Link "Blog" só com o módulo ativo e ao menos um artigo publicado. */
-export function withBlogLink(nav: AgencySiteNavItem[], show: boolean): AgencySiteNavItem[] {
-  if (!show || nav.some((l) => l.to === "/blog")) return nav;
+export function withBlogLink(nav: AgencySiteNavItem[], show: boolean, hideWhenEmpty = false): AgencySiteNavItem[] {
+  if (!show) return hideWhenEmpty ? nav.filter((l) => l.to !== "/blog") : nav;
+  if (nav.some((l) => l.to === "/blog")) return nav;
   const i = nav.findIndex((l) => /area-do-cliente/.test(l.to));
   const item = { label: "Blog", to: "/blog" } as AgencySiteNavItem;
   return i >= 0 ? [...nav.slice(0, i), item, ...nav.slice(i)] : [...nav, item];
@@ -179,7 +180,7 @@ export function AgencyBrandBar({
   const headerLogoUrl = headerBrand.logoUrl ?? logoUrl;
   const blogStatus = usePublicBlogStatus(navOverride || resolveSiteProfile(info.hostname).presentation ? null : info.hostname).data;
   const navProfile = resolveSiteProfile(info.hostname);
-  const headerLinks = navOverride ?? withBlogLink((navProfile.headerNav ? withLunaSpecialty(navProfile.headerNav, info.hostname) : siteNavLinks(info.hostname)), !navProfile.hideHeaderBlog && !!(blogStatus?.enabled && blogStatus?.has_posts));
+  const headerLinks = navOverride ?? withBlogLink((navProfile.headerNav ? withLunaSpecialty(navProfile.headerNav, info.hostname) : siteNavLinks(info.hostname)), !navProfile.hideHeaderBlog && !!(blogStatus?.enabled && blogStatus?.has_posts), navProfile.key === "bagagemNaMaoOfficial");
   const isHighlightsLink = (item: AgencySiteNavItem) => /^\/?#destinos$/.test(item.to) && !item.children?.length;
   const navAll = headerLinks.map((item) => isHighlightsLink(item) ? { ...item, label: AGENCY_HIGHLIGHTS_LABEL } : item);
   if (!navOverride && sectionOverrideEnabled(navProfile.sections?.destinations) && !navAll.some(isHighlightsLink)) {
@@ -407,7 +408,7 @@ export function AgencyFooter({
   const footer = profile.footer;
   const footerWhatsapp = noWhatsapp || footer?.whatsappHidden ? null : footer?.whatsapp?.replace(/\D/g, "") || wa;
   const blogStatus = usePublicBlogStatus(navOverride || resolveSiteProfile(info.hostname).presentation ? null : info.hostname).data;
-  const navAll = navOverride ?? withBlogLink(siteNavLinks(info.hostname), !!(blogStatus?.enabled && blogStatus?.has_posts));
+  const navAll = navOverride ?? withBlogLink(siteNavLinks(info.hostname), !!(blogStatus?.enabled && blogStatus?.has_posts), profile.key === "bagagemNaMaoOfficial");
 
   if (luxury) {
     const navLinks = (isMundoSeoHost(info.hostname) ? navAll.flatMap(l => [l, ...(l.children ?? []).filter(child => ["/disney", "/universal", "/resorts-brasil"].includes(child.to))]) : navAll).filter((l) => l.to !== "/" && l.to !== "/area-do-cliente");
