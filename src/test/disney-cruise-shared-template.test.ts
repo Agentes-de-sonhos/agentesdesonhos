@@ -37,7 +37,7 @@ describe("Disney shared template data", () => {
     for (const product of NORWEGIAN_LUNA.routes.products ?? []) expect(cruiseProductMap(product, NORWEGIAN_LUNA.routes.coordinates).drawLine).toBe(true);
   });
   it("uses all 43 reviewed photos in ship-specific galleries, with concept labels preserved", () => {
-    const reviewed = ships.map(withDisneyPreviewMedia);
+    const reviewed = ships.map((ship) => withDisneyPreviewMedia(ship));
     expect(reviewed.flatMap(s => s.photos)).toHaveLength(43);
     for (const s of reviewed) {
       const source = DISNEY_PREVIEW_PHOTOS.filter(p => p.ship === s.shipSlug);
