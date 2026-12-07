@@ -15,7 +15,7 @@ import { resolveConstructionVariant } from "@/lib/agencySiteStatus";
 import { canonicalRedirectHost, withSiteContacts } from "@/lib/agencySiteContacts";
 import PublicDomainRoot, { publicDomainRootLabel } from "@/components/routing/PublicDomainRoot";
 import { resolveAgencyFaviconUrl, resolveAgencyLogoUrl, resolveAgencySiteLogoOverride } from "@/lib/agencySiteBrand";
-import { resolveAgencySpinnerMark } from "@/components/whitelabel/AgencyBrandSpinner";
+import { resolveAgencyOpeningMark, resolveAgencySpinnerMark } from "@/components/whitelabel/AgencyBrandSpinner";
 
 import { AgencyStartupBoundary, agencyDocumentKind, isPlatformDocumentPath } from "@/components/public/PublicAgencyStartup";
 
@@ -170,7 +170,7 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
     return (
       <AgencyStartupBoundary key={cacheKey} cacheKey={cacheKey}
         enabled={home || !!agencyDocumentKind(browserPath)}
-        initialLogo={(home ? resolveAgencySiteLogoOverride(host) : null) ??
+        initialLogo={(home ? resolveAgencyOpeningMark(host) ?? resolveAgencySiteLogoOverride(host) : null) ??
           (data ? resolveAgencyLogoUrl(data) ?? resolveAgencySpinnerMark(host) : resolveAgencySpinnerMark(host))}>
         {data && <Suspense fallback={null}><AgencyDomainRoutes info={withSiteContacts(data)} /></Suspense>}
       </AgencyStartupBoundary>

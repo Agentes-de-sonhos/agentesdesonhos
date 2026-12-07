@@ -1,0 +1,1 @@
+- Opening-only agency artwork is resolved separately from header and favicon branding and passed to the shared startup boundary. Why: a splash image replacement must not rebrand the rest of the agency site.

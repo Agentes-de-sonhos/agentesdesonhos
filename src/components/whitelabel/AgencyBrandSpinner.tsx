@@ -20,6 +20,7 @@ import bagagemLogo from "@/assets/ads-preview/briefing-19-v1-logo.png.asset.json
 import dricaLogo from "@/assets/ads-preview/briefing-16-v1-logo.png.asset.json";
 import innovatiLogo from "@/assets/ads-preview/briefing-24-v1-logo.png.asset.json";
 import immLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
+import arenaOpeningLogo from "@/assets/whitelabel/arena-travel-opening-white.png.asset.json";
 
 const KARIBU_PREVIEW_HOST = "briefing-21-v1.preview.local";
 const KARIBU_HOSTS = new Set(["kaributurismo.com.br", "www.kaributurismo.com.br", KARIBU_PREVIEW_HOST]);
@@ -35,8 +36,8 @@ const IMM_HOSTS = ["immturismo.com.br", "www.immturismo.com.br"];
 const CEM_LIMITES_MARK =
   "https://mlwwpckahhfsixplxwif.supabase.co/storage/v1/object/public/avatars/9433421c-2252-4030-acab-135c03ab009e/1776696708130.png";
 
-/** Logo oficial da Arena (já com fundo preto). */
-const ARENA_MARK = "/arena-travel-group/logo.jpeg";
+/** Arte enviada para a abertura da Arena, preta sobre fundo branco. */
+const ARENA_MARK = arenaOpeningLogo.url;
 const ARENA_HOSTS = new Set(["arenatravelgroup.com.br", "www.arenatravelgroup.com.br"]);
 
 const SPINNER_MARK_BY_HOSTNAME: Record<string, string> = {
@@ -100,9 +101,14 @@ export function resolveAgencySpinnerMark(hostname?: string | null): string | nul
   return SPINNER_MARK_BY_HOSTNAME[resolveContextHostname(hostname)] ?? null;
 }
 
-/** Arena: carregamento só na home, com fundo preto; demais páginas sem nenhuma espera. */
-export function agencyLoaderBackdropClass(hostname?: string | null): string {
-  return ARENA_HOSTS.has(resolveContextHostname(hostname)) ? "bg-[hsl(0_0%_0%)]" : "bg-[hsl(0_0%_100%)]";
+/** Arte exclusiva de abertura, sem substituir cabeçalho ou favicon. */
+export function resolveAgencyOpeningMark(hostname?: string | null): string | null {
+  return ARENA_HOSTS.has(resolveContextHostname(hostname)) ? ARENA_MARK : null;
+}
+
+/** Tela de carregamento branca, inclusive na Arena. */
+export function agencyLoaderBackdropClass(_hostname?: string | null): string {
+  return "bg-[hsl(0_0%_100%)]";
 }
 
 export function isAgencyLoaderSuppressed(hostname?: string | null): boolean {
