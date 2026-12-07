@@ -62,9 +62,9 @@ export function isAdsEssencialMenuUser(isAdmin: boolean, plan: string | null | u
   return !isAdmin && plan === "ads_essencial";
 }
 
-// ADS Essencial + Gestão (2 ou 5 usuários): tudo menos a seção OUTRAS.
+// ADS Essencial + Gestão / Equipe: oculta OUTRAS somente no menu, sem reduzir recursos.
 export function isAdsEssencialGestaoMenuUser(isAdmin: boolean, plan: string | null | undefined): boolean {
-  return !isAdmin && plan === "ads_essencial_gestao";
+  return !isAdmin && (plan === "ads_essencial_gestao" || plan === "ads_essencial_gestao_equipe");
 }
 
 // ADS Gestão / Gestão Equipe: só GESTÃO e Agenda (sem Criar novo, Meus projetos e OUTRAS).
