@@ -12,3 +12,8 @@ html:has([data-agency-public-startup]) {
   height: 80px;
   translate: -50% -50%;
 }
+
+.agency-startup-logo-anchor--enlarged {
+  width: min(440px, 80vw);
+  height: 160px;
+}

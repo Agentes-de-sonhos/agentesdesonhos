@@ -44,11 +44,12 @@ export function useAgencyStartupContent(ready: boolean, logo?: string | null) {
   }, [controller, ready, logo]);
 }
 
-export function AgencyStartupBoundary({ children, initialLogo, cacheKey, enabled = true }: {
+export function AgencyStartupBoundary({ children, initialLogo, cacheKey, enabled = true, enlargedOpening = false }: {
   children: ReactNode;
   initialLogo?: string | null;
   cacheKey: string;
   enabled?: boolean;
+  enlargedOpening?: boolean;
 }) {
   const [resolvedLogo, setLogo] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -80,7 +81,7 @@ export function AgencyStartupBoundary({ children, initialLogo, cacheKey, enabled
         <div data-agency-public-startup role="status" aria-label="Carregando"
              className="fixed inset-0 z-[110] bg-white">
           {logo && !imageFailed && (
-            <div className="agency-startup-logo-anchor">
+            <div className={`agency-startup-logo-anchor${enlargedOpening ? " agency-startup-logo-anchor--enlarged" : ""}`}>
               <img src={logo} alt="" width={220} height={80} decoding="async" onError={() => setImageFailed(true)}
                 className="block h-full w-full object-contain animate-brand-breathe motion-reduce:animate-none" />
             </div>

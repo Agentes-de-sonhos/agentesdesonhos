@@ -170,6 +170,7 @@ export function AgencyDomainGate({ children }: { children: React.ReactNode }) {
     return (
       <AgencyStartupBoundary key={cacheKey} cacheKey={cacheKey}
         enabled={home || !!agencyDocumentKind(browserPath)}
+        enlargedOpening={home && !!resolveAgencyOpeningMark(host)}
         initialLogo={(home ? resolveAgencyOpeningMark(host) ?? resolveAgencySiteLogoOverride(host) : null) ??
           (data ? resolveAgencyLogoUrl(data) ?? resolveAgencySpinnerMark(host) : resolveAgencySpinnerMark(host))}>
         {data && <Suspense fallback={null}><AgencyDomainRoutes info={withSiteContacts(data)} /></Suspense>}
