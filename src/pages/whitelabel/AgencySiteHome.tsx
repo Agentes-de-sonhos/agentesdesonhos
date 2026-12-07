@@ -2315,7 +2315,7 @@ export default function AgencySiteHome({
   const shoppingCruiseHeadline = shoppingHero && current?.title === "Que tal explorar novos destinos pelo mar?";
   const heroControls = slides.length > 1 && (
     <div data-hero-nav-placement={shoppingHero ? "above-quote-right" : profile.key === "innovatiOfficial" ? "inline-left" : undefined}
-        className={`flex items-center gap-3 ${shoppingHero ? "mt-5 justify-end" : profile.key === "innovatiOfficial" ? "mt-6 justify-start" : profile.heroPresentation?.actionsPlacement === "right" ? "" : editorial ? "mt-6" : "mt-8"}`}>
+        className={`flex items-center gap-3 ${editorial ? "md:hidden" : ""} ${shoppingHero ? "mt-5 justify-end" : profile.key === "innovatiOfficial" ? "mt-6 justify-start" : profile.heroPresentation?.actionsPlacement === "right" ? "" : editorial ? "mt-6" : "mt-8"}`}>
       <button
         type="button"
         aria-label="Destaque anterior"
@@ -2567,7 +2567,7 @@ export default function AgencySiteHome({
                 {profile.requestCenter.title}
               </h2>
             )}
-            {showHero && profile.heroPresentation?.actionsPlacement === "right" && slides.length > 1 && (
+            {showHero && editorial && slides.length > 1 && (
               <div
                 data-hero-nav-placement="bottom-right"
                 className={`absolute bottom-full right-4 mb-5 hidden items-center gap-3 md:right-6 md:mb-6 md:flex lg:right-8 ${karibu || bagagemOfficial ? "z-20" : ""}`}
