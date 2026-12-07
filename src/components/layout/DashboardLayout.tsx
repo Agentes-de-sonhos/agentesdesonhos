@@ -11,6 +11,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
 import { SupplierDashboardLayout } from "./supplier/SupplierDashboardLayout";
 import { ContextualTutorialsButton } from "@/components/tutorials/ContextualTutorialsButton";
+import { TrialCountdownBadge } from "@/components/subscription/TrialCountdownBadge";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -77,7 +78,8 @@ export function DashboardLayout({ children, flushHorizontal = false }: Dashboard
               : "py-4 px-4 sm:py-6 sm:px-6 lg:pl-6 lg:pr-6 xl:pl-12 xl:pr-12 flex-1 pb-20 lg:pb-4 min-w-0"
           }
         >
-          <div className="flex justify-end empty:hidden mb-2">
+          <div className={`flex flex-wrap items-center justify-end gap-2 empty:hidden mb-2 ${flushHorizontal ? "px-4 sm:px-6 xl:px-12" : ""}`}>
+            <TrialCountdownBadge />
             <ContextualTutorialsButton />
           </div>
           {children}
