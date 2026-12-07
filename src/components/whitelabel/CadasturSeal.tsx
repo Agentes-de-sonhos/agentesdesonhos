@@ -99,7 +99,7 @@ export function CadasturSeal({ className, lazy, hostname }: { className: string;
       {tip && (
         <span
           role="tooltip"
-          className="wl-cadastur-tooltip pointer-events-none absolute left-1/2 top-full z-50 mt-2 w-64 -translate-x-1/2 rounded-lg border px-4 py-2.5 text-center text-sm leading-snug opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+          className="wl-cadastur-tooltip pointer-events-none absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] invisible group-hover:visible group-focus-within:visible rounded-lg border px-4 py-2.5 text-center text-sm leading-snug opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
         >
           <span className="block font-semibold">Certificado CADASTUR</span>
           {tip}
