@@ -303,8 +303,7 @@ export const MUNDO_EM_CORES_PREVIEW_PROFILE: AgencySiteProfile = {
     { label: "Início", to: "/" },
     ...(MUNDO_NOVEMBER_CAMPAIGN_PUBLIC ? [{ label: "Oportunidades de Novembro", to: MUNDO_NOVEMBER_CAMPAIGN_PATH }] : []),
     { label: "Especialidades", to: "/#campanhas", children: [
-      { label: "Disney", to: "/disney" },
-      { label: "Universal Orlando", to: "/universal" },
+      { label: "Orlando", to: "/#ingressos-orlando", children: [ { label: "Disney", to: "/disney" }, { label: "Universal", to: "/universal" }, { label: "Parques e Ingressos", to: "/#ingressos-orlando" } ] },
       { label: "Xcaret", to: "/xcaret" },
       { label: "Resorts no Brasil", to: "/resorts-brasil" },
       { label: "Cruzeiros 26 e 27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
@@ -1940,7 +1939,7 @@ const pristurBaseline = buildGoldStandardProfile("pristurBriefing22", {
     { label: "Início", to: "/" },
     { label: "Destinos", to: "/#destinos" },
     { label: "Especialidades", to: "/#assinatura", children: [
-      { label: "Parques Orlando / Disney", to: "/#ingressos-orlando" },
+      { label: "Orlando", to: "/#ingressos-orlando", children: [ { label: "Disney", to: "/disney" }, { label: "Universal", to: "/universal" }, { label: "Parques e Ingressos", to: "/#ingressos-orlando" } ] },
       { label: "Cruzeiros 26/27", to: "/#autoridade" },
       { label: "Resorts no Brasil", to: "/#resorts" },
     ] },
@@ -2193,7 +2192,7 @@ export const ARENA_PREVIEW_PROFILE: AgencySiteProfile = {
     const children = item.children?.filter(child => !["/xcaret", "/#avaliacoes"].includes(child.to));
     return [{ ...item, children: item.label === "Especialidades" ? [
       { label: "Club Med na neve", to: "/#campanhas" },
-      { label: "Parques e Ingressos", to: "/#ingressos-orlando" },
+      { label: "Orlando", to: "/#ingressos-orlando", children: [ { label: "Disney", to: "/disney" }, { label: "Universal", to: "/universal" }, { label: "Parques e Ingressos", to: "/#ingressos-orlando" } ] },
       { label: "Resorts no Brasil", to: "/#resorts" },
       { label: "Cruzeiros no Brasil 26/27", to: "/#autoridade" },
     ] : children }];

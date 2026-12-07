@@ -125,9 +125,8 @@ describe("Destinos com a Ju — perfil editorial completo e isolado", () => {
         label: "Especialidades",
         to: "/#assinatura",
         children: [
-          { label: "Universal Orlando Resort", to: "/universal" },
+          { label: "Orlando", to: "/#ingressos-orlando", children: [ { label: "Disney", to: "/disney" }, { label: "Universal", to: "/universal" }, { label: "Parques e Ingressos", to: "/#ingressos-orlando" } ] },
           { label: "Xcaret", to: "/#experiencia-xcaret" },
-          { label: "Parques e Experiências", to: "/#ingressos-orlando" },
           { label: "Resorts no Brasil", to: "/#resorts" },
           { label: "Cruzeiros 26/27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
         ],
@@ -151,8 +150,8 @@ describe("Destinos com a Ju — perfil editorial completo e isolado", () => {
   it("oferece Universal Orlando Resort como a primeira especialidade, antes de Xcaret", () => {
     const children =
       siteNavLinks(JU_HOSTS[0]).find((l) => l.label === "Especialidades")?.children ?? [];
-    expect(children[0]).toEqual({ label: "Universal Orlando Resort", to: "/universal" });
-    expect(children.findIndex((c) => c.to === "/universal")).toBeLessThan(
+    expect(children[0].children?.map((c) => c.label)).toEqual(["Disney", "Universal", "Parques e Ingressos"]);
+    expect(children.findIndex((c) => c.label === "Orlando")).toBeLessThan(
       children.findIndex((c) => c.label === "Xcaret"),
     );
     // Nenhum outro tenant recebe a especialidade nova.

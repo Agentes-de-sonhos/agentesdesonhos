@@ -225,9 +225,8 @@ export const EDITORIAL_ROSE: AgencySiteProfile = {
       label: "Especialidades",
       to: "/#assinatura",
       children: [
-        { label: "Universal Orlando Resort", to: "/universal" },
+        { label: "Orlando", to: "/#ingressos-orlando", children: [ { label: "Disney", to: "/disney" }, { label: "Universal", to: "/universal" }, { label: "Parques e Ingressos", to: "/#ingressos-orlando" } ] },
         { label: "Xcaret", to: "/#experiencia-xcaret" },
-        { label: "Parques e Experiências", to: "/#ingressos-orlando" },
         { label: "Resorts no Brasil", to: "/#resorts" },
         { label: "Cruzeiros 26/27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
       ],

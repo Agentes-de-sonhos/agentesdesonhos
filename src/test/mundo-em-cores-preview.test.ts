@@ -86,8 +86,7 @@ describe("O Mundo em Cores approved isolated presentation", () => {
     ]);
     const especialidades = links.find((l) => l.label === "Especialidades");
     expect(especialidades?.children?.map((c) => c.label)).toEqual([
-      "Disney",
-      "Universal Orlando",
+      "Orlando",
       "Xcaret",
       "Resorts no Brasil",
       "Cruzeiros 26 e 27",

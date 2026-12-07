@@ -140,7 +140,7 @@ describe("Pristur — seções escolhidas por Fernando", () => {
       "Início", "Destinos", "Especialidades", "Sobre",
     ]);
     expect(links[2].children).toEqual([
-      { label: "Parques Orlando / Disney", to: "/#ingressos-orlando" },
+      { label: "Orlando", to: "/#ingressos-orlando", children: [ { label: "Disney", to: "/disney" }, { label: "Universal", to: "/universal" }, { label: "Parques e Ingressos", to: "/#ingressos-orlando" } ] },
       { label: "Cruzeiros 26/27", to: "/#autoridade" },
       { label: "Resorts no Brasil", to: "/#resorts" },
     ]);
