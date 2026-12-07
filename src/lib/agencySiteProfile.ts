@@ -1427,10 +1427,11 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
       offers: { enabled: true, order: 0 },
       blog: { enabled: true, order: 0.25 },
       signature: { enabled: false, order: 0.5 },
+      destinations: { enabled: true, order: 1 },
       orlando: { enabled: true, order: 1.5 },
-      destinations: { enabled: true, order: 2 },
-      resorts: { enabled: true, order: 3.5 },
       modules: { enabled: true, order: 2.5 },
+      authority: { enabled: true, order: 3 },
+      resorts: { enabled: true, order: 3.5 },
       newsletter: { enabled: true, order: 100 },
     },
     copy: {

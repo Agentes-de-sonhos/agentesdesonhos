@@ -70,6 +70,7 @@ import { pinkFridayMode } from "@/lib/pinkFriday";
 
 /** Seção sintética (só O Mundo em Cores), fora do catálogo de seções. */
 const CRUISE_SEASON_TEASER_KEY = "cruiseSeasonTeaser" as AgencySectionKey;
+const BAGAGEM_FLIGHT_SEARCH_KEY = "bagagemFlightSearch" as AgencySectionKey;
 const NOVEMBER_TEASER_KEY = "novemberTeaser" as AgencySectionKey;
 const PINK_FRIDAY_TEASER_KEY = "pinkFridayTeaser" as AgencySectionKey;
 import { AgencyDmcSection } from "@/components/whitelabel/AgencyDmcSection";
@@ -602,6 +603,7 @@ export default function AgencySiteHome({
   const generatorPreview = generatorPreviewContext(hostname);
   const innovatiOfficial = profile.key === "innovatiOfficial";
   const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
+  const [bagagemFlightSearchTarget, setBagagemFlightSearchTarget] = useState<HTMLDivElement | null>(null);
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
   const destinosJuFlightHome = isDestinosJuFlightHost(hostname);
   const additionalFlightAgency = !noindex ? additionalFlightAgencyForHost(hostname) : undefined;
@@ -699,6 +701,14 @@ export default function AgencySiteHome({
         if (index >= 0) resolved.push({ key: `generator-${key}` as AgencySectionKey, label: key, enabled: true, order: index });
       }
       resolved.sort((a, b) => a.order - b.order);
+    }
+    if (bagagemOfficial) {
+      const resortsIndex = resolved.findIndex(({ key }) => key === "resorts");
+      if (resortsIndex >= 0) {
+        resolved.splice(resortsIndex + 1, 0, {
+          key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: resolved[resortsIndex].order + 0.1,
+        });
+      }
     }
     // Campanha temporária da O Mundo em Cores, preservada para futura reativação.
     if (MUNDO_NOVEMBER_CAMPAIGN_PUBLIC && profile.key === "mundoEmCoresBriefing14") {
@@ -1190,7 +1200,7 @@ export default function AgencySiteHome({
           return <AgencyOffersHomeSection key={key} hostname={info.hostname} container={container} />;
         }
         if (profile.clubMedSnowHome?.enabled) {
-          return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle={bagagemOfficial || profile.key === "bagagemNaMaoBriefing19"} />;
+          return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle={bagagemOfficial || profile.key === "bagagemNaMaoBriefing19"} desktopVideoRight={bagagemOfficial} />;
         }
         {
         if (profile.featuredExperience?.enabled) {
@@ -1252,7 +1262,10 @@ export default function AgencySiteHome({
         }
 
       case "flights":
-        return bagagemOfficial ? <ImmFlightSpotlight key={key} agency="bagagem" container={container} /> : null;
+        return bagagemOfficial ? <ImmFlightSpotlight key={key} agency="bagagem" container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
+
+      case BAGAGEM_FLIGHT_SEARCH_KEY:
+        return bagagemOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
 
       case "offers":
         if (bagagemOfficial && !hasPublishedHomeOffers) return null;
@@ -2651,8 +2664,8 @@ export default function AgencySiteHome({
         if (bagagemOfficial) {
           // Conta apenas as seções exibidas e reinicia no branco depois da faixa azul.
           const cruise = section.key === "authority";
-          const intro = section.key === "offers" || section.key === "flights" || section.key === "blog";
-          const alwaysWhite = intro || section.key === "destinations" || section.key === "resorts" || section.key === "newsletter";
+          const intro = section.key === "offers" || section.key === "flights" || section.key === "blog" || section.key === BAGAGEM_FLIGHT_SEARCH_KEY || section.key === "resorts";
+          const alwaysWhite = intro || section.key === "destinations" || section.key === "newsletter";
           const alwaysTinted = section.key === "orlando" || section.key === "modules" || section.key === "faq";
           const gradient = alwaysTinted || (!cruise && !alwaysWhite && rendered % 2 === 1);
           if (!intro) rendered = cruise ? 0 : rendered + 1;

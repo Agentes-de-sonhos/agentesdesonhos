@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronDown, CreditCard, MapPin, Plane, Search } from "lucide-react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
@@ -94,7 +95,7 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
   );
 }
 
-export default function ImmFlightSpotlight({ agency = "imm", full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" }: { agency?: FlightAgency; full?: boolean; container?: string }) {
+export default function ImmFlightSpotlight({ agency = "imm", full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", searchTarget }: { agency?: FlightAgency; full?: boolean; container?: string; searchTarget?: HTMLElement | null }) {
   const imm = agency === "imm";
   const rioDefault = agency === "bagagem";
   const defaultOrigin = rioDefault ? RIO_FLIGHT_ORIGIN : "";
@@ -113,6 +114,9 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
     requestTrigger.current = trigger;
     setRequest(row);
   }
+  // Undefined retains the inline search for unrelated sites and full results.
+  const splitSearch = rioDefault && !full && searchTarget !== undefined;
+  const SearchTitle = splitSearch ? "h2" : "h3";
   const FlightTitle = full ? "h1" : "h2";
   const technicalPreview = imm && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
       window.location.pathname.replace(/\/$/, ""),
@@ -237,17 +241,27 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
     if (!rioDefault) setOrigin("");
     else if (origin && origin !== RIO_FLIGHT_ORIGIN && !RIO_AIRPORTS.includes(origin) && !futureFlightRows(source, type, now).some(row => row.airport === origin)) setOrigin(defaultOrigin);
     setDest(""); setMonth("");
-    rail.current?.scrollTo({ left: 0, behavior: "instant" });
+    rail.current?.scrollTo?.({ left: 0, behavior: "instant" });
     setEdges({start:true,end:rows.length<2});
   }
 
+  const marketToggle = (
+    <div role="group" aria-label="Tipo de voo" className="mx-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm md:ml-auto md:mr-0">
+      {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
+        onClick={()=>selectMarket(type)}
+        className={"rounded-full px-4 py-2.5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary " + (type === market ? "!bg-primary !text-primary-foreground" : "!bg-white !text-slate-800 hover:!bg-slate-100")}>
+        {type === "nacional" ? "Nacionais" : "Internacionais"}
+      </button>)}
+    </div>
+  );
   const searchBox = (
-    <div aria-label="Busca de passagens" className="mt-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <div aria-label="Busca de passagens" className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${splitSearch ? "" : "mt-7"}`}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
-          <h3 className="text-lg font-semibold tracking-tight sm:text-xl">{rioDefault && !full ? "Encontre seu próximo voo" : "Encontre voos com bons preços"}</h3>
+          <SearchTitle id={splitSearch ? "bagagem-flight-search-title" : undefined} className="text-lg font-semibold tracking-tight sm:text-xl">{rioDefault && !full ? "Encontre seu próximo voo" : "Encontre voos com bons preços"}</SearchTitle>
         </div>
+        {splitSearch && marketToggle}
       </div>
       <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]")}>
         <FlightSearchSelect label="Origem" icon={<Plane size={15} />} allLabel="Qualquer origem" value={origin} onChange={value=>{setOrigin(value);setDest("");setMonth("");}}>
@@ -280,13 +294,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
         <FlightTitle id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</FlightTitle>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:flex-nowrap">
           <p className="min-w-0 basis-full text-sm text-slate-600 md:basis-auto md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela {agencyName}.</p>
-          <div role="group" aria-label="Tipo de voo" className="mx-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm md:ml-auto md:mr-0">
-            {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
-              onClick={()=>selectMarket(type)}
-              className={"rounded-full px-4 py-2.5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary " + (type === market ? "!bg-primary !text-primary-foreground" : "!bg-white !text-slate-800 hover:!bg-slate-100")}>
-              {type === "nacional" ? "Nacionais" : "Internacionais"}
-            </button>)}
-          </div>
+          {marketToggle}
         </div>
         {!full && rioDefault && <p className="mt-3 text-sm font-medium text-slate-700">{laterRioDepartures ? "Próximas saídas disponíveis do Rio de Janeiro" : "Saídas do Rio de Janeiro"}</p>}
         {full && searchBox}
@@ -316,7 +324,13 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
         {full && filtered.length > rows.length && <div className="mt-6 flex justify-center">
           <button type="button" className={action} onClick={()=>setShown(n=>n+24)}>Mostrar mais bloqueios</button>
         </div>}
-        {!full && searchBox}
+        {!full && !splitSearch && searchBox}
+        {splitSearch && searchTarget && createPortal(
+          <section id="encontre-seu-proximo-voo" aria-labelledby="bagagem-flight-search-title" className="scroll-mt-28 text-slate-950">
+            <div className={`${container} pb-10 md:pb-14`}>{searchBox}</div>
+          </section>,
+          searchTarget,
+        )}
       </div>
       {request && <ImmFlightRequestDialog key={request.id} row={request} agency={agency} onClose={() => setRequest(null)} returnFocus={() => requestTrigger.current?.focus()} />}
     </section>
