@@ -15,7 +15,6 @@ import { isAgencyAdminPath } from "@/lib/agencyAdmin";
 /** Ativar/desativar aqui. owner user_id → rótulo interno. */
 export const PASSWORD_PROTECTED_TENANTS: Record<string, string> = {
   "d5107f83-e137-4f3f-bcd3-9a6a0faed2b5": "Bardelli Viagens",
-  "19746f35-d222-4a3f-b9eb-9920d01ab883": "Bagagem na Mão Viagens",
   "45af6989-38fd-4446-9a58-f87cc9acea63": "Karibu Viagens e Turismo",
 };
 
