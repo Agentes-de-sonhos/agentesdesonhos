@@ -65,3 +65,13 @@ it.each(["bagagemnamao.com.br", "www.bagagemnamao.com.br"])("mostra a Coris na B
   expect(screen.getByRole("link", { name: "Solicitar uma cotação" })).toHaveAttribute("href", "#cotar-seguro");
   expect(container.querySelector(".wl-alt-gradient")).toBeNull();
 });
+
+it.each(["www.bagagemnamao.com.br", "www.immturismo.com.br", "www.shoppingviagens.com.br", "www.curtiviagens.com.br"])("usa o texto aprovado no Seguro Viagem de %s", (hostname) => {
+  render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname={hostname} preview/></MemoryRouter></HelmetProvider>);
+  expect(screen.getByText("Comparamos as coberturas e explicamos as diferenças antes de você contratar.")).toBeVisible();
+  for (const name of ["O que olhar antes de escolher seu seguro viagem", "Seu roteiro", "O que o plano cobre", "Como pedir ajuda"]) {
+    expect(screen.getByRole("heading", { name })).toBeVisible();
+  }
+  expect(screen.queryByText("Por que cotar com a agência?")).not.toBeInTheDocument();
+  expect(screen.queryByText("Compare o que importa, não só o preço")).not.toBeInTheDocument();
+});

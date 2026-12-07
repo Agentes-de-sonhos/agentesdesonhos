@@ -10,9 +10,9 @@ import { siteContainer } from "@/lib/agencySiteTheme";
 import { initialInsuranceQuote, insurancePayload, insuranceValidation, type InsuranceQuote } from "@/components/travelInsurance/insuranceModel";
 
 const benefits = [
-  { icon: Plane, title: "O plano acompanha seu roteiro", body: "Destino, duração, idade dos viajantes e atividades podem mudar as opções disponíveis. A agência parte da sua viagem, não de uma lista genérica de preços." },
-  { icon: ShieldCheck, title: "Entenda o que está incluído", body: "Compare limites para despesas médicas, hospitalares e odontológicas e, quando disponíveis, coberturas de bagagem ou cancelamento. A equipe explica diferenças, exclusões e franquias aplicáveis antes da contratação." },
-  { icon: Headphones, title: "Saiba a quem recorrer", body: "Você recebe orientação sobre a documentação da apólice e os canais de atendimento. Se precisar acionar o seguro, o atendimento é feito pela central indicada no contrato." },
+  { icon: Plane, title: "Seu roteiro", body: "Confira se o plano atende ao destino, à duração da viagem e às atividades que você pretende fazer." },
+  { icon: ShieldCheck, title: "O que o plano cobre", body: "Veja quais despesas são cobertas, quais são os limites e o que fica de fora. Confira também se há franquia." },
+  { icon: Headphones, title: "Como pedir ajuda", body: "Antes de embarcar, veja na apólice qual central contatar e como acionar a assistência." },
 ] as const;
 const faqs = [
   ["O seguro é obrigatório?", "Depende do destino, das regras de entrada e do seu roteiro. A agência considera as exigências aplicáveis ao montar a proposta."],
@@ -107,7 +107,7 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
     <SEO title="Seguro viagem no Brasil e no exterior" description="Compare condições de seguro viagem com a orientação da sua agência. Solicite uma cotação para seu roteiro." noindex={preview} />
     {preview && <p className="border-b bg-muted px-4 py-2 text-center text-sm font-medium">Prévia para revisão · Use dados fictícios. O formulário não envia dados.</p>}
     <section className="bg-card"><div className={`${siteContainer(true)} grid items-center gap-8 py-12 md:grid-cols-[1.1fr_0.9fr] md:py-20`}>
-      <div><p className={eyebrow}>Seguro viagem · Brasil e exterior</p><h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">Seguro viagem que faz sentido para o seu roteiro</h1><p className="mt-4 text-lg font-medium">A agência compara as coberturas e explica as diferenças antes de você contratar.</p><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Duas propostas com preços parecidos podem ter limites e exclusões bem diferentes. Conte como será sua viagem para receber opções que façam sentido para quem vai embarcar.</p>{curti
+      <div><p className={eyebrow}>Seguro viagem · Brasil e exterior</p><h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">Seguro viagem que faz sentido para o seu roteiro</h1><p className="mt-4 text-lg font-medium">Comparamos as coberturas e explicamos as diferenças antes de você contratar.</p><p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Conte pra gente seu destino, suas datas e quem vai viajar. Assim, podemos indicar opções que façam sentido para o seu roteiro.</p>{curti
         ? <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a className={btn} href={CURTI_GTA_QUOTE_URL} target="_blank" rel="noopener noreferrer">Cotar meu seguro viagem</a>
             <a className="font-medium text-primary underline underline-offset-4" href="#cotar-seguro">Solicitar ajuda da Curti Viagens</a>
@@ -115,7 +115,7 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
         : <a className={`${btn} mt-6`} href="#cotar-seguro">Solicitar uma cotação</a>}</div>
       <img className="mx-auto aspect-[4/3] h-auto w-full max-w-md rounded-2xl object-cover" src="/seguro-viagem/capa-seguro.webp" alt="Família observando os aviões enquanto aguarda o embarque no aeroporto" width={960} height={720} fetchPriority="high" />
     </div></section>
-    <section className={softSection}><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Por que cotar com a agência?</p><h2 className="text-3xl font-bold tracking-tight">Compare o que importa, não só o preço</h2><div className="mt-7 grid gap-4 md:grid-cols-3">{benefits.map(({icon: Icon,title,body}) => <article key={title} className="rounded-2xl border bg-card p-5"><span className="si-benefit-icon mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true"/></span><h3 className="text-lg font-bold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{body}</p></article>)}</div></div></section>
+    <section className={softSection}><div className={`${siteContainer(true)} py-12 md:py-16`}><h2 className="text-3xl font-bold tracking-tight">O que olhar antes de escolher seu seguro viagem</h2><div className="mt-7 grid gap-4 md:grid-cols-3">{benefits.map(({icon: Icon,title,body}) => <article key={title} className="rounded-2xl border bg-card p-5"><span className="si-benefit-icon mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true"/></span><h3 className="text-lg font-bold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{body}</p></article>)}</div></div></section>
     {homeFaq ? (
       <section className="bg-white" aria-labelledby="insurance-partner-title">
         <div className={`${siteContainer(true)} grid items-center gap-6 py-12 md:grid-cols-[1.1fr_0.9fr] md:py-16`}>
