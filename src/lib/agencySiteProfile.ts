@@ -1389,12 +1389,12 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
       { label: "Especialidades", to: "/#ingressos-orlando", children: [
         { label: "Orlando", to: "/#ingressos-orlando", children: [
           { label: "Disney", to: "/disney" },
+          { label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" },
           { label: "Universal", to: "/universal" },
           { label: "Parques e experiências", to: "/#ingressos-orlando" },
         ] },
-        { label: "Guiamento remoto nos parques da Disney", to: "/guiamento-remoto-disney" },
         BAGAGEM_DISNEY_MENU,
-        { label: "Grupo Elas Viajam", to: "/circuitos/tailandia-2027", children: [
+        { label: "Grupos Elas Viajam", to: "/circuitos/tailandia-2027", children: [
           { label: "Tailândia", to: "/circuitos/tailandia-2027" },
           { label: "Mendoza & Vendimia", to: "/circuitos/mendoza-vendimia-2027" },
           { label: "Egito & Nilo", to: "/circuitos/egito-nilo-2027" },
@@ -1402,7 +1402,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
           { label: "Singapura & Bali", to: "/circuitos/singapura-bali-2027" },
         ] },
         { label: "Resorts no Brasil", to: "/#resorts" },
-        { label: "Cruzeiros 26/27", to: "/#autoridade" },
+        { label: "Cruzeiros Temporada Brasileira 26/27", to: "/#autoridade" },
         { label: "Club Med", to: "/#campanhas" },
       ] },
       { label: "Locação de carro", to: CAR_RENTAL_PATH },

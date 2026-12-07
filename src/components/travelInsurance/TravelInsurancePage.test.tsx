@@ -56,10 +56,12 @@ it.each(["immturismo.com.br", "www.immturismo.com.br"])("exibe somente a Coris n
   expect(screen.getByText(/Com a Coris Seguro Viagem, a IMM ajuda/)).toBeVisible();
 });
 
-it("mostra a GTA e a marca da Bagagem, sem misturar dados de outra agência", () => {
-  const { container } = render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname="www.bagagemnamao.com.br" preview/></MemoryRouter></HelmetProvider>);
-  expect(screen.getByRole("heading", { name: "Seguro Viagem GTA" })).toBeVisible();
-  expect(screen.getByText(/a Bagagem na Mão selecionou a GTA/)).toBeVisible();
-  expect(screen.queryByText(/Shopping Viagens|Coris|Allianz|Affinity/)).not.toBeInTheDocument();
+it.each(["bagagemnamao.com.br", "www.bagagemnamao.com.br"])("mostra a Coris na Bagagem sem misturar outras agências (%s)", (hostname) => {
+  const { container } = render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname={hostname} preview/></MemoryRouter></HelmetProvider>);
+  expect(screen.getByRole("heading", { name: "Coris Seguro Viagem" })).toBeVisible();
+  expect(screen.getByRole("img", { name: "Coris Seguro Viagem" })).toHaveAttribute("src", "/seguro-viagem/coris-imm.png");
+  expect(screen.getByText(/Com a Coris Seguro Viagem, a Bagagem na Mão ajuda/)).toBeVisible();
+  expect(screen.queryByText(/\bGTA\b|Shopping Viagens|\bIMM\b|Allianz|Affinity/)).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Solicitar uma cotação" })).toHaveAttribute("href", "#cotar-seguro");
   expect(container.querySelector(".wl-alt-gradient")).toBeNull();
 });

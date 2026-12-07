@@ -98,7 +98,9 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const imm = isImmServiceLanding(hostname);
   const bagagem = isBagagemServiceLanding(hostname);
   const curti = isCurtiServiceLanding(hostname);
-  const gtaAgency = bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : "Shopping Viagens";
+  const coris = imm || bagagem;
+  const corisAgency = imm ? "IMM" : "Bagagem na Mão";
+  const gtaAgency = curti ? "Curti Viagens" : "Shopping Viagens";
   const homeFaq = shopping || imm || bagagem || curti;
   const softSection = homeFaq ? "bg-white" : "wl-alt-gradient";
   return <div className="bg-background">
@@ -118,12 +120,12 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
       <section className="bg-white" aria-labelledby="insurance-partner-title">
         <div className={`${siteContainer(true)} grid items-center gap-6 py-12 md:grid-cols-[1.1fr_0.9fr] md:py-16`}>
           <div>
-            <p className={eyebrow}>{imm ? "Seguro e assistência" : `A escolha da ${gtaAgency}`}</p>
-            <h2 id="insurance-partner-title" className="text-3xl font-bold tracking-tight">{imm ? "Coris Seguro Viagem" : "Seguro Viagem GTA"}</h2>
-            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{imm ? "Com a Coris Seguro Viagem, a IMM ajuda você a comparar coberturas e escolher um plano de acordo com seu destino e seu roteiro." : `Um imprevisto pode mudar os planos da viagem. Por isso, a ${gtaAgency} selecionou a GTA (Global Travel Assistance) para cotar a proteção do seu roteiro. Nossa equipe ajuda você a entender o que o plano cobre e como acionar a assistência se precisar.`}</p>
+            <p className={eyebrow}>{imm ? "Seguro e assistência" : `A escolha da ${bagagem ? corisAgency : gtaAgency}`}</p>
+            <h2 id="insurance-partner-title" className="text-3xl font-bold tracking-tight">{coris ? "Coris Seguro Viagem" : "Seguro Viagem GTA"}</h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{coris ? `Com a Coris Seguro Viagem, a ${corisAgency} ajuda você a comparar coberturas e escolher um plano de acordo com seu destino e seu roteiro.` : `Um imprevisto pode mudar os planos da viagem. Por isso, a ${gtaAgency} selecionou a GTA (Global Travel Assistance) para cotar a proteção do seu roteiro. Nossa equipe ajuda você a entender o que o plano cobre e como acionar a assistência se precisar.`}</p>
           </div>
           <div className="mx-auto grid min-h-24 w-full max-w-xs place-items-center rounded-xl border bg-white p-5">
-            {imm
+            {coris
               ? <img src="/seguro-viagem/coris-imm.png" alt="Coris Seguro Viagem" width={172} height={35} loading="lazy" className="h-auto max-w-full" />
               : <img src={gtaLogo.url} alt="GTA — Global Travel Assistance" loading="lazy" className="h-14 w-48 object-contain" />}
           </div>
