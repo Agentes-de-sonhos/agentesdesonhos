@@ -3305,17 +3305,8 @@ export const BLESSING_PREVIEW_PROFILE = buildGoldStandardProfile("blessingBriefi
     { title: "Blessingtravel", subtitle: "Viagens sob medida para casais, famílias com crianças e grupos de amigos.", image: "parques", enabled: true, order: 2 },
     { title: "Blessingtravel", subtitle: "Europa, Estados Unidos e Canadá, América do Sul, Brasil e cruzeiros como inspiração.", image: "litoral", enabled: true, order: 3 },
   ],
-  nav: [
-    { label: "Início", to: "/" }, { label: "Destinos", to: "/#destinos" },
-    { label: "Experiências", to: "/#assinatura", children: [
-      { label: "Resorts no Brasil", to: "/resorts-brasil" }, { label: "Club Med e neve", to: "/club-med-neve" },
-      { label: "Xcaret", to: "/xcaret" }, { label: "Orlando", to: "/ingressos-orlando" },
-      { label: "Cruzeiros", to: "/#autoridade" }, { label: "Visto americano", to: "/visto-americano" },
-      { label: "Portugal · inspiração", to: "/dmc-portugal" },
-    ] },
-    { label: "Sobre", to: "/#sobre" }, { label: "Atendimento", to: "/#atendimento" },
-    { label: "Inspirações", to: "/ofertas" }, { label: "Blog", to: "/blog" },
-  ],
+  // Rodapé segue os mesmos itens do menu padrão (sem âncoras de seções ocultas).
+  nav: STANDARD_HEADER_NAV,
   signature: {
     kicker: "O JEITO BLESSINGTRAVEL DE PLANEJAR", title: "Planejamento completo para viajar com tranquilidade",
     text: "A Blessingtravel atua em São Paulo/SP desde 2011 com consultoria completa para diferentes viagens. Viagens sob medida, cruzeiros, famílias e parques estão entre as especialidades de uma proposta que une roteiros personalizados e planejamento detalhado.",
@@ -3368,7 +3359,7 @@ export const BLESSING_PREVIEW_PROFILE = buildGoldStandardProfile("blessingBriefi
     { key: "suporte", title: "4. Suporte durante a viagem", text: "Canais e condições do suporte combinados diretamente com a agência." },
   ],
   conciergeSteps: ["Compartilhe seus planos pelos canais públicos da agência.", "Converse com a especialista sobre destinos e estilo de viagem.", "Receba um roteiro personalizado e detalhado.", "Combine o suporte durante a viagem com a agência."],
-  requestCenter: { title: "Planeje sua viagem com a Blessingtravel", support: "Conte como você imagina sua próxima viagem.", notice: "Prévia técnica: formulário demonstrativo, sem envio de dados.", submitLabel: "Revisar solicitação", titlePlacement: "above-card" },
+  requestCenter: { title: "Planeje sua próxima viagem", support: "Conte como você imagina sua próxima viagem.", notice: "Prévia técnica: formulário demonstrativo, sem envio de dados.", submitLabel: "Revisar solicitação", titlePlacement: "above-card" },
   faq: [
     { q: "Onde a Blessingtravel atua?", a: "A Blessingtravel está em São Paulo/SP." },
     { q: "Quando a agência foi fundada?", a: "A Blessingtravel foi fundada em 2011; a fundadora soma 23 anos de experiência no turismo." },

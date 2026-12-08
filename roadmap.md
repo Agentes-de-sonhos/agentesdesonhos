@@ -12,5 +12,5 @@
 
 - [x] Padronizar a Requinte Turismo: abertura, menu, seis destaques, novidades e calendário conferidos em desktop/mobile; páginas Disney, Universal, locação e Disney Magic abertas; 32 testes aprovados.
 
-- [ ] Padronizar e conferir a prévia da Blessingtravel em desktop/mobile.
+- [x] Padronizar a Blessingtravel (apresentação neutra): menu, seis destaques, novidades, calendário e rodapé conferidos em desktop/mobile.
 - [ ] Aplicar logo e cores oficiais da Blessingtravel: aguarda envio do logotipo.
