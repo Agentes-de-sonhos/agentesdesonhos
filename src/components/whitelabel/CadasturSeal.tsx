@@ -26,7 +26,7 @@ export function cadasturCertificateFor(hostname?: string | null): CadasturCertif
   if (generator) return generator.draft.navigation.cadastur && (generator.draft.institutional.cadastur || generator.draft.institutional.certificate) ? { url: generator.draft.institutional.certificate || "", agency: generator.profile.about?.title || "Agência" } : null;
   const h = hostname ?? "";
   if (isImmCadasturHostname(h)) return {
-    url: "/imm-turismo/certificado-cadastur-2026-2028.pdf",
+    url: "/imm-turismo/certificado-cadastur-2026-2028.webp",
     agency: "IMM Turismo",
     validityLabel: "04/12/2026 a 04/12/2028",
   };
@@ -197,13 +197,6 @@ export function CadasturSeal({ className, lazy, hostname }: { className: string;
                   alt={`Certificado Cadastur da ${certificate.agency}`}
                   className="max-h-[80vh] w-full rounded-lg object-contain shadow-2xl"
                 />
-              )}
-              {imm && (
-                <div className="mt-2 text-right">
-                  <a href={certificate.url} target="_blank" rel="noopener noreferrer" className="inline-block rounded-md bg-white px-3 py-2 text-sm font-medium text-black underline">
-                    Abrir o PDF em outra aba
-                  </a>
-                </div>
               )}
             </div>
           </div>,
