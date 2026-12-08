@@ -1,3 +1,4 @@
+import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
 import { MUNDO_NOVEMBER_CAMPAIGN_PATH, MUNDO_NOVEMBER_CAMPAIGN_PUBLIC } from "@/lib/mundoNovemberCampaign";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { BARDELLI_IMM_PREVIEW_HOST, BARDELLI_IMM_PREVIEW_JOB_ID, buildBardelliImmPreview } from "@/lib/bardelliImmPreview";
@@ -1289,17 +1290,42 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
   ...KARIBU_MUNDO_SOURCE_PROFILE,
   key: "karibuBriefing21",
   nav: karibuBaseline.nav,
+  // Menu do padrão compartilhado; o Blog entra sozinho após o primeiro artigo.
+  headerNav: [
+    { label: "Início", to: "/" },
+    { label: "Destaques", to: "/#destinos" },
+    { label: "Especialidades", to: "/#ingressos-orlando", children: [
+      { label: "Orlando", to: "/#ingressos-orlando", children: [
+        { label: "Disney", to: "/disney" },
+        { label: "Universal", to: "/universal" },
+        { label: "Parques e experiências", to: "/#ingressos-orlando" },
+      ] },
+      BAGAGEM_DISNEY_MENU,
+      { label: "Resorts no Brasil", to: "/#resorts" },
+      { label: "Cruzeiros Temporada Brasileira 26/27", to: "/#autoridade" },
+    ] },
+    { label: "Locação de carro", to: CAR_RENTAL_PATH },
+    { label: "Seguro viagem", to: TRAVEL_INSURANCE_PATH },
+    { label: "Blog", to: "/blog" },
+    { label: "Sobre", to: "/#sobre", children: [
+      { label: "Quem somos", to: "/#sobre" },
+      { label: "Perguntas frequentes", to: "/#faq" },
+    ] },
+  ],
   cruiseSeasonInNav: false,
   hero: karibuBaseline.hero,
   heroPresentation: karibuBaseline.heroPresentation,
   sections: {
     ...KARIBU_MUNDO_SOURCE_PROFILE.sections,
+    // Ordem do padrão compartilhado (modelo Bagagem na Mão).
+    flights: { enabled: true, order: 0.5 },
     offers: { enabled: true, order: 1 },
+    blog: { enabled: true, order: 1.5 },
     modules: false,
     destinations: { enabled: true, order: 2 },
     orlando: { enabled: true, order: 3 },
-    resorts: { enabled: true, order: 4 },
-    authority: { enabled: true, order: 5 },
+    authority: { enabled: true, order: 4 },
+    resorts: { enabled: true, order: 5 },
     about: { enabled: true, order: 6 },
     differentials: { enabled: true, order: 7 },
     concierge: { enabled: true, order: 8 },
@@ -1330,11 +1356,11 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
     newsletter: { kicker: "Fique por dentro", title: "Novidades da Karibu", subtitle: "Cadastre-se para receber novidades sobre destinos, cruzeiros e oportunidades de viagem.", cta: "Quero me cadastrar" },
     avaliacoes: { title: "Experiências de quem viaja com a Karibu" },
   },
-  footer: { ...karibuBaseline.footer, descriptionHidden: true, address: "Avenida Caetano Zamataro, 228, Ponte Grande, Guarulhos/SP", legalName: "Karibu Viagens e Turismo Ltda", cnpj: "13.687.335/0001-71" },
+  footer: { ...karibuBaseline.footer, descriptionHidden: true, whatsappLabel: "Falar por WhatsApp", phoneHidden: true, address: "Avenida Caetano Zamataro, 228, Ponte Grande, Guarulhos/SP", legalName: "Karibu Viagens e Turismo Ltda", cnpj: "13.687.335/0001-71" },
   // The source's customer reviews, social account and invitation belong to Mundo.
   testimonials: undefined,
   socialStrip: {
-    title: "Acompanhe a Karibu",
+    title: "Siga-nos nas redes",
     links: [{ network: "instagram", url: "https://www.instagram.com/karibuviagens/" }],
   },
   newsletterMedia: { src: pristurNewsletterWing.url, alt: "Asa de avião vista da janela durante o voo" },

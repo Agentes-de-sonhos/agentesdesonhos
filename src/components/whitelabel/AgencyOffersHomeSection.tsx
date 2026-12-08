@@ -2,6 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { OfferCard, usePublicOffers } from "@/pages/whitelabel/AgencyOffersPage";
 import { offerInChannel } from "@/lib/offers";
+import { resolveSiteProfile } from "@/lib/agencySiteProfile";
+import { usesSiteStandard } from "@/lib/siteStandard";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
@@ -9,9 +11,11 @@ import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 export function AgencyOffersHomeSection({ hostname, container }: { hostname: string; container: string }) {
   const { data = [], isLoading, isError } = usePublicOffers(hostname);
   const replica = hasReplicatedOffersHome(hostname);
+  // O padrão compartilhado só exibe ofertas publicadas e dentro da validade.
+  const standard = usesSiteStandard(resolveSiteProfile(hostname).key);
   const useImmStyle = isImmHostname(hostname) || replica;
   const offers = data.filter((offer) => offerInChannel(offer, "ofertas")
-    && (!replica || (offer.status === "published"
+    && (!(replica || standard) || (offer.status === "published"
       && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now())))).slice(0, 3);
   return (
     <section id="ofertas" className="wl-soft-gradient scroll-mt-24">

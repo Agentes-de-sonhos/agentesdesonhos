@@ -1,3 +1,4 @@
+import { usesSiteStandard } from "@/lib/siteStandard";
 import { useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import {
@@ -469,7 +470,7 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
                   <img src={ticketsHand.url} alt="Mão segurando ingressos de parques de Orlando" loading="lazy" className="pointer-events-none h-[250px] w-auto object-contain object-bottom md:absolute md:bottom-0 md:left-0 md:h-[290px]" />
                   <Button asChild size="lg" className={cn(
                     "wl-orlando-home-cta absolute bottom-5 rounded-xl shadow-lg md:bottom-8 md:left-auto md:right-6 md:w-auto",
-                    resolveSiteProfile(hostname).key === "bagagemNaMaoOfficial"
+                    usesSiteStandard(resolveSiteProfile(hostname).key)
                       ? "max-md:inset-x-4 max-md:h-auto max-md:min-h-12 max-md:whitespace-normal max-md:px-3 max-md:py-2 max-md:text-center max-md:leading-tight"
                       : "left-1/2 w-[calc(100%-3rem)] -translate-x-1/2 md:translate-x-0",
                   )}>

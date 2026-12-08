@@ -115,7 +115,8 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
     setRequest(row);
   }
   // Undefined retains the inline search for unrelated sites and full results.
-  const splitSearch = rioDefault && !full && searchTarget !== undefined;
+  // Busca destacada em um bloco próprio da home sempre que o site fornece o alvo.
+  const splitSearch = !full && searchTarget !== undefined;
   const SearchTitle = splitSearch ? "h2" : "h3";
   const FlightTitle = full ? "h1" : "h2";
   const technicalPreview = imm && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
@@ -259,7 +260,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
-          <SearchTitle id={splitSearch ? "bagagem-flight-search-title" : undefined} className="text-lg font-semibold tracking-tight sm:text-xl">{rioDefault && !full ? "Encontre seu próximo voo" : "Encontre voos com bons preços"}</SearchTitle>
+          <SearchTitle id={splitSearch ? "bagagem-flight-search-title" : undefined} className="text-lg font-semibold tracking-tight sm:text-xl">{(rioDefault || splitSearch) && !full ? "Encontre seu próximo voo" : "Encontre voos com bons preços"}</SearchTitle>
         </div>
         {splitSearch && marketToggle}
       </div>

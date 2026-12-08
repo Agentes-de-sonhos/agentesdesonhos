@@ -1,3 +1,4 @@
+import { usesSiteStandard } from "@/lib/siteStandard";
 import { withLunaSpecialty } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { isMundoSeoHost } from "@/lib/mundoSeo";
 import { Link } from "react-router-dom";
@@ -180,7 +181,7 @@ export function AgencyBrandBar({
   const headerLogoUrl = headerBrand.logoUrl ?? logoUrl;
   const blogStatus = usePublicBlogStatus(navOverride || resolveSiteProfile(info.hostname).presentation ? null : info.hostname).data;
   const navProfile = resolveSiteProfile(info.hostname);
-  const headerLinks = navOverride ?? withBlogLink((navProfile.headerNav ? withLunaSpecialty(navProfile.headerNav, info.hostname) : siteNavLinks(info.hostname)), !navProfile.hideHeaderBlog && !!(blogStatus?.enabled && blogStatus?.has_posts), navProfile.key === "bagagemNaMaoOfficial");
+  const headerLinks = navOverride ?? withBlogLink((navProfile.headerNav ? withLunaSpecialty(navProfile.headerNav, info.hostname) : siteNavLinks(info.hostname)), !navProfile.hideHeaderBlog && !!(blogStatus?.enabled && blogStatus?.has_posts), usesSiteStandard(navProfile.key));
   const isHighlightsLink = (item: AgencySiteNavItem) => /^\/?#destinos$/.test(item.to) && !item.children?.length;
   const navAll = headerLinks.map((item) => isHighlightsLink(item) ? { ...item, label: AGENCY_HIGHLIGHTS_LABEL } : item);
   if (!navOverride && sectionOverrideEnabled(navProfile.sections?.destinations) && !navAll.some(isHighlightsLink)) {
@@ -408,7 +409,7 @@ export function AgencyFooter({
   const footer = profile.footer;
   const footerWhatsapp = noWhatsapp || footer?.whatsappHidden ? null : footer?.whatsapp?.replace(/\D/g, "") || wa;
   const blogStatus = usePublicBlogStatus(navOverride || resolveSiteProfile(info.hostname).presentation ? null : info.hostname).data;
-  const navAll = navOverride ?? withBlogLink(siteNavLinks(info.hostname), !!(blogStatus?.enabled && blogStatus?.has_posts), profile.key === "bagagemNaMaoOfficial");
+  const navAll = navOverride ?? withBlogLink(siteNavLinks(info.hostname), !!(blogStatus?.enabled && blogStatus?.has_posts), usesSiteStandard(profile.key));
 
   if (luxury) {
     const navLinks = (isMundoSeoHost(info.hostname) ? navAll.flatMap(l => [l, ...(l.children ?? []).filter(child => ["/disney", "/universal", "/resorts-brasil"].includes(child.to))]) : navAll).filter((l) => l.to !== "/" && l.to !== "/area-do-cliente");
@@ -601,7 +602,8 @@ export function AgencyFooter({
     const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
     const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
     const plainFooterLogo = bagagemOfficial || profile.key === "shoppingOfficial" || profile.key === "innovatiOfficial" || karibu || plainFooter || profile.key === "mundoEmCoresBriefing14" || profile.key === "pristurBriefing22" || profile.key === "pristurOfficial" || profile.key === "immOfficial";
-    const footerLogoClass = bagagemOfficial
+    const siteStandard = usesSiteStandard(profile.key);
+    const footerLogoClass = siteStandard
       ? "wl-bagagem-footer-logo h-16 w-auto max-w-full object-contain"
       : profile.key === "pristurBriefing22" || profile.key === "pristurOfficial"
         ? "h-[72px] w-auto max-w-[300px] object-contain"
@@ -609,7 +611,7 @@ export function AgencyFooter({
           ? resolveAgencyHeaderBrandPreset(info.hostname).logoClassName
           : "h-12 w-auto max-w-[200px] object-contain";
     return (
-      <footer id="rodape" className={karibu ? `${footerShellClass} wl-karibu-footer` : footerShellClass}>
+      <footer id="rodape" className={karibu && !siteStandard ? `${footerShellClass} wl-karibu-footer` : footerShellClass}>
         <div className={`${siteContainer(true)} grid gap-12 py-16 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.75fr)_minmax(0,1.35fr)_minmax(0,0.75fr)] md:gap-10`}>
 
           <div>

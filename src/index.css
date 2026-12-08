@@ -2514,7 +2514,13 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --brand-primary: var(--bagagem-turquoise);
   --brand-on-primary: #fff;
   --mc: var(--bagagem-turquoise);
-  --wl-mundo-gradient: linear-gradient(180deg, #fff 40%, #effbfa 100%);
+  --std-tint: #effbfa;
+  --std-line: #bae9e7;
+  --std-deep: #19615f;
+  --std-footer-rgb: 39 199 195;
+  --std-map: #D4F4F2;
+  --std-map-hover: #99E8E3;
+  --wl-mundo-gradient: linear-gradient(180deg, #fff 40%, var(--std-tint) 100%);
 }
 
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-home-surface {
@@ -2537,7 +2543,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 .wl-editorial.wl-mundo.wl-bagagem-official #novidades .wl-newsletter-card {
   background: #fff !important;
-  border-color: #bae9e7;
+  border-color: var(--std-line);
 }
 .wl-editorial.wl-mundo.wl-bagagem-official :is(.wl-kicker, .wl-kicker svg, .wl-accent-icon, #assinatura strong) {
   color: var(--bagagem-turquoise) !important;
@@ -2570,7 +2576,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-faq-contact-inline :is(button, a), #novidades + section a, button.bg-primary, a.bg-primary
 ):is(:hover, :focus-visible),
 .bagagem-group-button:is(:hover, :focus-visible) {
-  box-shadow: inset 0 0 0 1px #19615f;
+  box-shadow: inset 0 0 0 1px var(--std-deep);
 }
 .wl-editorial.wl-mundo.wl-bagagem-official :is(
   .wl-qq-heading, .wl-qq-submit, .wl-cta-primary, .wl-resorts-btn,
@@ -2620,7 +2626,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-faq-contact-inline :is(button, a), .wl-bagagem-flight-cta, #novidades + section a,
   .bg-primary, .bg-\[var\(--brand-primary\)\], [data-agency-whatsapp]
 ):not(:is([role="tab"], .wl-qq-tab-active, .wl-qq-tab-idle, [data-region], [role="dialog"] *)):focus-visible {
-  outline: 2px solid #19615f !important;
+  outline: 2px solid var(--std-deep) !important;
   outline-offset: 3px;
 }
 
@@ -2638,15 +2644,15 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   color: #475569 !important;
 }
 .wl-editorial.wl-mundo.wl-bagagem-official #cotacao .wl-qq-tab-idle:is(:hover, :focus-visible) {
-  background-color: #effbfa !important;
-  border-color: #bae9e7 !important;
-  color: #19615f !important;
+  background-color: var(--std-tint) !important;
+  border-color: var(--std-line) !important;
+  color: var(--std-deep) !important;
 }
 .wl-editorial.wl-mundo.wl-bagagem-official #cotacao :is(.wl-qq-tab-active, .wl-qq-tab-idle) svg {
   color: currentColor !important;
 }
 .wl-editorial.wl-mundo.wl-bagagem-official #cotacao :is(.wl-qq-tab-active, .wl-qq-tab-idle):focus-visible {
-  outline-color: #19615f;
+  outline-color: var(--std-deep);
 }
 .wl-editorial.wl-mundo.wl-bagagem-official button[data-region][data-active] {
   background-color: var(--bagagem-turquoise) !important;
@@ -2665,7 +2671,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
    "Bagagem" no logotipo oficial; a base do rodapé fica entre 4% e 10%. */
 .wl-editorial.wl-mundo.wl-bagagem-official #rodape {
   background-color: #fff !important;
-  background-image: linear-gradient(180deg, rgb(39 199 195 / 4%) 0%, rgb(39 199 195 / 10%) 100%) !important;
+  background-image: linear-gradient(180deg, rgb(var(--std-footer-rgb) / 4%) 0%, rgb(var(--std-footer-rgb) / 10%) 100%) !important;
   border-top-color: #e1e4e4;
 }
 .wl-editorial.wl-mundo.wl-bagagem-official #rodape > div:last-child {
@@ -2714,6 +2720,29 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 .wl-editorial.wl-mundo.wl-bagagem-official #novidades .wl-bagagem-newsletter-panel .wl-inspiration-cta svg {
   color: currentColor !important;
+}
+
+/* Faixa da temporada: o chapéu fica branco sobre o azul em todo site do padrão. */
+.wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season .wl-kicker {
+  color: #fff !important;
+}
+/* Padrão compartilhado na Karibu: mesmas regras da Bagagem, com o azul do logotipo. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-karibu {
+  --bagagem-turquoise: #28a8e1;
+  --primary: 198.5 75.5% 52%;
+  --ring: 198.5 75.5% 52%;
+  --foreground: 0 0% 12%;
+  --muted-foreground: 0 0% 38%;
+  --border: 200 24% 88%;
+  --std-tint: #eff8fd;
+  --std-line: #b9e0f5;
+  --std-deep: #002a46;
+  --std-footer-rgb: 40 168 225;
+  --std-map: #d3ecf9;
+  --std-map-hover: #93d1f0;
+  --std-readable: #0e6e9c;
+  --std-on-accent: #fff;
+  --std-ring: 199 84% 33%;
 }
 
 /* O Mundo em Cores: ações no azul da aba "Por onde você quer começar". */

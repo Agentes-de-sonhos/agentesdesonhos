@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { usesSiteStandard } from "@/lib/siteStandard";
 import { BRAZIL_STATE_PATHS, BRAZIL_VIEWBOX } from "./brazilStatePaths";
 
 export type BrandedResortsMapPalette = "innovati" | "shopping" | "bagagem";
@@ -12,10 +13,10 @@ const PALETTES = {
     marker: "fill-[#254F87]",
   },
   bagagem: {
-    available: "fill-[#D4F4F2] [@media(hover:hover)]:group-hover:fill-[#99E8E3] group-focus-visible:fill-[#99E8E3]",
-    hover: "fill-[#99E8E3]",
+    available: "fill-[var(--std-map,#D4F4F2)] [@media(hover:hover)]:group-hover:fill-[var(--std-map-hover,#99E8E3)] group-focus-visible:fill-[var(--std-map-hover,#99E8E3)]",
+    hover: "fill-[var(--std-map-hover,#99E8E3)]",
     active: "fill-[var(--bagagem-turquoise,#27C7C3)]",
-    marker: "fill-[#19615F]",
+    marker: "fill-[var(--std-deep,#19615F)]",
   },
   shopping: {
     available: "fill-[var(--shopping-map-tint,#F1D5D6)] [@media(hover:hover)]:group-hover:fill-[var(--shopping-brand-red,#B91C24)] group-focus-visible:fill-[var(--shopping-brand-red,#B91C24)]",
@@ -26,7 +27,7 @@ const PALETTES = {
 } as const;
 
 export function resortsMapPaletteForProfile(profile: string): BrandedResortsMapPalette | undefined {
-  if (profile === "bagagemNaMaoOfficial") return "bagagem";
+  if (usesSiteStandard(profile)) return "bagagem";
   return profile === "shoppingOfficial" ? "shopping" : profile === "innovatiOfficial" ? "innovati" : undefined;
 }
 

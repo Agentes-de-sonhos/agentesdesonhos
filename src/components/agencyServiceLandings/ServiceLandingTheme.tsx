@@ -2,12 +2,14 @@ import type { CSSProperties, ReactNode } from "react";
 import { agencyPublicSiteBrandInput, type AgencyDomainInfo } from "@/lib/agencyDomains";
 import { brandThemeVars, resolveBrandPalette } from "@/lib/brandTheme";
 import { isBagagemServiceLanding, isCurtiServiceLanding, isImmServiceLanding } from "@/lib/agencyServiceLandings";
+import { resolveSiteProfile } from "@/lib/agencySiteProfile";
+import { usesSiteStandard } from "@/lib/siteStandard";
 import "./serviceLandingTheme.css";
 
 export function ServiceLandingTheme({ info, children }: { info: AgencyDomainInfo; children: ReactNode }) {
   // Bagagem: inherit the official home's tokens from the surrounding layout
   // rather than replacing them with the generic service palette.
-  if (isBagagemServiceLanding(info.hostname)) {
+  if (isBagagemServiceLanding(info.hostname) || usesSiteStandard(resolveSiteProfile(info.hostname).key)) {
     return <div className="service-landing-theme service-landing-bagagem">{children}</div>;
   }
   const input = agencyPublicSiteBrandInput(info);

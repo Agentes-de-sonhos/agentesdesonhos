@@ -162,7 +162,7 @@ export function siteThemeRootClass(hostname?: string | null): string {
         : h === "briefing-23-v1.preview.local" || h === "arenatravelgroup.com.br" || h === "www.arenatravelgroup.com.br"
         ? " wl-mundo wl-arena"
         : h === "briefing-21-v1.preview.local" || h === "kaributurismo.com.br" || h === "www.kaributurismo.com.br"
-        ? " wl-mundo wl-karibu"
+        ? " wl-mundo wl-bagagem-official wl-std-karibu"
         : h === "omundoemcores.com.br" || h === "www.omundoemcores.com.br"
         ? " wl-mundo wl-mundo-official"
         : h === "briefing-14-v1.preview.local"

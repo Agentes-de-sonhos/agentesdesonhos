@@ -1,0 +1,1 @@
+- Shared site standard (Bagagem na Mão model): opt-in per profile key in `src/lib/siteStandard.ts`; rules live under `wl-bagagem-official` plus one `wl-std-<agency>` class overriding only `--bagagem-turquoise`/`--std-*` variables; Bagagem-only content stays keyed to its own profile. Why: one layout, per-agency colors, no content leak.

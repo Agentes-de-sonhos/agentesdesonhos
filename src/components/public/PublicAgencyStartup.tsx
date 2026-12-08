@@ -17,7 +17,7 @@ export function isPlatformDocumentPath(host: string, pathname: string) {
   if (/^(?:www\.)?(?:seuorcamento|seuroteiro|carteiradigital)\.tur\.br$/.test(host)) return true;
   // Generic legacy resolver; distinguish unguessable codes from app slugs/paths.
   return /^\/[a-z0-9-]+\/[A-Za-z0-9_-]{12,}\/?$/.test(pathname)
-    && !/^\/(?:ferramentas-ia|admin|crm|dashboard|gestao|financeiro|site|meu-|minha-|configuracoes|comunidade|area-do-cliente|preview|modelos|circuitos|cadastro|formulario|pesquisa|ofertas|lp|convite|cruzeiros)\b/.test(pathname);
+    && !/^\/(?:ads-briefing-preview|ferramentas-ia|admin|crm|dashboard|gestao|financeiro|site|meu-|minha-|configuracoes|comunidade|area-do-cliente|preview|modelos|circuitos|cadastro|formulario|pesquisa|ofertas|lp|convite|cruzeiros)\b/.test(pathname);
 }
 
 interface StartupController {

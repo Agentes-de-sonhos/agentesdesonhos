@@ -1,3 +1,4 @@
+import { standardFlightAgency, usesSiteStandard } from "@/lib/siteStandard";
 import { BagagemHighlightPhotoCredits } from "@/components/whitelabel/BagagemHighlightPhotoCredits";
 import bagagemMendozaVendimia from "@/assets/elas-viajam/mendoza-vendimia-2027-0.webp.asset.json";
 import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
@@ -603,12 +604,15 @@ export default function AgencySiteHome({
   const generatorPreview = generatorPreviewContext(hostname);
   const innovatiOfficial = profile.key === "innovatiOfficial";
   const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
+  // Padrão compartilhado (modelo Bagagem na Mão) com as cores de cada agência.
+  const siteStandard = usesSiteStandard(profile.key);
+  const standardFlights = standardFlightAgency(profile.key);
   const [bagagemFlightSearchTarget, setBagagemFlightSearchTarget] = useState<HTMLDivElement | null>(null);
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
   const destinosJuFlightHome = isDestinosJuFlightHost(hostname);
   const additionalFlightAgency = !noindex ? additionalFlightAgencyForHost(hostname) : undefined;
   const showReplicaOffers = !profile.demo && !profile.presentation && hasReplicatedOffersHome(hostname);
-  const replicaOffers = usePublicOffers(hostname, showReplicaOffers || bagagemOfficial);
+  const replicaOffers = usePublicOffers(hostname, showReplicaOffers || siteStandard);
   const hasPublishedHomeOffers = (replicaOffers.data ?? []).some(
     (offer) => offer.status === "published" && offerInChannel(offer, "ofertas")
       && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now()),
@@ -681,7 +685,7 @@ export default function AgencySiteHome({
       const cur = overrides.blog;
       overrides.blog = typeof cur === "object" ? { ...cur, enabled: true } : { enabled: true };
     }
-    if (hasReplicaOffers && !bagagemOfficial) {
+    if (hasReplicaOffers && !siteStandard) {
       overrides.offers = { enabled: true, order: 0.9 };
     }
     if (destinosJuFlightHome) {
@@ -702,7 +706,7 @@ export default function AgencySiteHome({
       }
       resolved.sort((a, b) => a.order - b.order);
     }
-    if (bagagemOfficial) {
+    if (siteStandard) {
       const resortsIndex = resolved.findIndex(({ key }) => key === "resorts");
       if (resortsIndex >= 0) {
         resolved.splice(resortsIndex + 1, 0, {
@@ -722,7 +726,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, bagagemOfficial]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -1004,7 +1008,7 @@ export default function AgencySiteHome({
         }
 
       case "blog": {
-        if (bagagemOfficial && !hasRealBlog) return null;
+        if (siteStandard && !hasRealBlog) return null;
         const real = realBlogList ? [realBlogList.featured, ...realBlogList.items].filter(Boolean).slice(0, 3) : [];
         const posts = presentationBlogPosts(hostname) ?? real.map((r) => ({ slug: r!.slug, title: r!.title, text: r!.excerpt, image: r!.cover_url ?? "" }));
         if (!posts.length && generatorPreview) return <section key={key} id="blog" className="bg-background"><div className={`${container} py-14 md:py-20`}><SectionHeading eyebrow={copyFor("blog").kicker || "BLOG"} title={copyFor("blog").title || "Ideias e dicas para a sua próxima viagem"} subtitle={copyFor("blog").subtitle} editorial={editorial} /><p className="mt-5 text-muted-foreground">Novos conteúdos serão publicados em breve.</p></div></section>;
@@ -1262,14 +1266,14 @@ export default function AgencySiteHome({
         }
 
       case "flights":
-        return bagagemOfficial ? <ImmFlightSpotlight key={key} agency="bagagem" container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
+        return standardFlights ? <ImmFlightSpotlight key={key} agency={standardFlights} container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
 
       case BAGAGEM_FLIGHT_SEARCH_KEY:
-        return bagagemOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
+        return siteStandard ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
 
       case "offers":
-        if (bagagemOfficial && !hasPublishedHomeOffers) return null;
-        if (bagagemOfficial || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
+        if (siteStandard && !hasPublishedHomeOffers) return null;
+        if (siteStandard || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (karibu) {
           return (
             <section key={key} id="ofertas" className="scroll-mt-24 py-14 md:py-16">
@@ -2070,7 +2074,7 @@ export default function AgencySiteHome({
                 window.parent !== window && /^https:\/\/lovable\.dev(?:\/|$)/.test(document.referrer)) &&
               <ImmFlightSpotlight container={container} />}
             {destinosJuFlightHome && <ImmFlightSpotlight agency="ju" container={container} />}
-            {additionalFlightAgency && !bagagemOfficial && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
+            {additionalFlightAgency && !siteStandard && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
             {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
@@ -2203,7 +2207,7 @@ export default function AgencySiteHome({
               <div className={`${container} ${compactSpacing ? "pt-8 pb-14 md:pt-12 md:pb-24" : "py-14 md:py-24"}`}>
                 <div className="wl-newsletter-card wl-alt-gradient overflow-hidden rounded-2xl border border-[hsl(var(--wl-ink)_/_0.08)]">
                   <div className="grid items-stretch md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-                    <div className={`px-8 py-12 md:px-14 md:py-16 ${bagagemOfficial ? "wl-bagagem-newsletter-panel" : ""}`}>
+                    <div className={`px-8 py-12 md:px-14 md:py-16 ${siteStandard ? "wl-bagagem-newsletter-panel" : ""}`}>
                       <p className="wl-kicker inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[hsl(var(--wl-red,var(--primary)))]">
                         <Mail className="h-3.5 w-3.5" aria-hidden="true" /> {copy.kicker ?? "Novidades da agência"}
                       </p>
@@ -2431,7 +2435,7 @@ export default function AgencySiteHome({
           {profile.heroPresentation?.overlay !== "none" && (
           <div
             className={
-              bagagemOfficial
+              siteStandard
                 ? "absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent md:from-black/55 md:via-black/20"
                 : editorial
                 ? profile.heroPresentation?.overlay === "strongLeft"
@@ -2441,13 +2445,13 @@ export default function AgencySiteHome({
             }
           />
           )}
-          {editorial && !bagagemOfficial && profile.heroPresentation?.overlay !== "none" && (
+          {editorial && !siteStandard && profile.heroPresentation?.overlay !== "none" && (
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-[hsl(220_12%_7%/0.6)] via-[hsl(220_12%_7%/0.28)] to-[hsl(220_12%_7%/0.18)] md:bg-gradient-to-t md:from-[hsl(220_12%_7%/0.45)] md:via-transparent md:to-transparent"
             />
           )}
-          {bagagemOfficial && <style>{`#topo h1, #topo p { text-shadow: 0 2px 10px hsl(220 15% 8% / .65), 0 1px 3px hsl(220 15% 8% / .62); }`}</style>}
+          {siteStandard && <style>{`#topo h1, #topo p { text-shadow: 0 2px 10px hsl(220 15% 8% / .65), 0 1px 3px hsl(220 15% 8% / .62); }`}</style>}
           {profile.heroPresentation?.overlay === "none" && (
             <>
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[hsl(220_12%_7%/0.5)] via-[hsl(220_12%_7%/0.22)] to-transparent md:from-[hsl(220_12%_7%/0.42)] md:via-[hsl(220_12%_7%/0.14)]" />
@@ -2648,7 +2652,7 @@ export default function AgencySiteHome({
             </div>
           );
         }
-        if (karibu) {
+        if (karibu && !siteStandard) {
           // A faixa azul de cruzeiros interrompe a sequência; a próxima começa branca.
           const cruise = section.key === "authority";
           const gradient = !cruise && rendered % 2 === (afterCruise ? 1 : 0);
@@ -2661,7 +2665,7 @@ export default function AgencySiteHome({
             </div>
           );
         }
-        if (bagagemOfficial) {
+        if (siteStandard) {
           // Conta apenas as seções exibidas e reinicia no branco depois da faixa azul.
           const cruise = section.key === "authority";
           const intro = section.key === "offers" || section.key === "flights" || section.key === "blog" || section.key === BAGAGEM_FLIGHT_SEARCH_KEY || section.key === "resorts";

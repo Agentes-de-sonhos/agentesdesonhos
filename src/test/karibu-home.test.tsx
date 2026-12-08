@@ -73,11 +73,11 @@ describe("Karibu homepage and Orlando configuration", () => {
   it("uses the registered domain variants and preview without touching other profiles", () => {
     for (const hostname of [...officialHosts, preview]) {
       expect(resolveSiteProfile(hostname).key).toMatch(/^karibu/);
-      expect(siteThemeRootClass(hostname)).toContain("wl-karibu");
+      expect(siteThemeRootClass(hostname)).toContain("wl-std-karibu");
       expect(isUniversalLandingEnabled(hostname)).toBe(true);
     }
     for (const hostname of ["caributurismo.com.br", "omundoemcores.com.br", "immturismo.com.br", "arenatravelgroup.com.br"]) {
-      expect(siteThemeRootClass(hostname)).not.toContain("wl-karibu");
+      expect(siteThemeRootClass(hostname)).not.toContain("wl-std-karibu");
     }
     expect(MUNDO_EM_CORES_PREVIEW_PROFILE.featuredExperience?.enabled).toBe(true);
     expect(MUNDO_EM_CORES_PREVIEW_PROFILE.sections?.offers).toEqual({ enabled: false });
@@ -87,25 +87,27 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(p.hero?.map((slide) => slide.kicker)).toEqual(["CRUZEIROS", "ORLANDO · PARQUES E INGRESSOS", "DESTINOS NO BRASIL E NO EXTERIOR"]);
     expect(p.hero?.every((slide) => slide.title && slide.subtitle && slide.image)).toBe(true);
     expect(p.destinations?.map((destination) => destination.key)).toEqual(["brasil", "europa", "cruzeiros", "america-do-sul", "orlando", "eua-canada"]);
-    expect(resolveSections(p.sections).map(({key}) => key).slice(0, 6)).toEqual(["offers", "destinations", "orlando", "resorts", "authority", "about"]);
+    expect(resolveSections(p.sections).map(({key}) => key).slice(0, 8)).toEqual(["flights", "offers", "blog", "destinations", "orlando", "authority", "resorts", "about"]);
     expect(p.about?.title).toContain("2011");
     expect(p.about?.title).not.toContain("Roseli");
     expect(p.about?.images).toBeUndefined();
     expect(p.footer?.descriptionHidden).toBe(true);
     expect(p.faq).toHaveLength(7);
   });
-  it("renders offers first, no Xcaret, and resets to white after cruises", () => {
+  it("follows the shared standard order, no Xcaret, and resets to white after cruises", () => {
     const { container } = home();
-    const root = container.querySelector(".wl-karibu")!;
-    const sections = Array.from(root.querySelectorAll<HTMLElement>(".wl-karibu-surface > section, .wl-karibu-cruise > section"));
-    expect(sections.slice(0, 6).map((s) => s.id)).toEqual(["ofertas", "destinos", "ingressos-orlando", "resorts", "autoridade", "sobre"]);
-    expect(sections[0].parentElement).toHaveClass("wl-karibu-gradient");
-    expect(sections[1].parentElement).not.toHaveClass("wl-karibu-gradient");
-    expect(sections[5].parentElement).not.toHaveClass("wl-karibu-gradient");
-    expect(root.querySelector("#experiencia-xcaret")).toBeNull();
-    expect(root.querySelector("#rodape img[alt^='Logo ']")?.parentElement).not.toHaveClass("shadow");
-    expect(screen.getByText("Novas ofertas aparecem aqui conforme a Karibu as publica.")).toBeInTheDocument();
-    expect(rpc.mock.calls.some(([name]) => name === "get_public_offers")).toBe(false);
+    const ids = Array.from(container.querySelectorAll<HTMLElement>("[data-bagagem-section]")).map((el) => el.dataset.bagagemSection);
+    // Sem ofertas publicadas e sem artigos, esses dois blocos não aparecem.
+    expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "resorts", "bagagemFlightSearch", "about", "differentials", "concierge", "faq", "newsletter"]);
+    const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
+    expect(surface("destinations")).not.toHaveClass("wl-bagagem-home-tint");
+    expect(surface("orlando")).toHaveClass("wl-bagagem-home-tint");
+    expect(surface("authority")).toHaveClass("wl-bagagem-season");
+    expect(surface("about")).not.toHaveClass("wl-bagagem-home-tint");
+    expect(surface("newsletter")).not.toHaveClass("wl-bagagem-home-tint");
+    expect(container.querySelector("#experiencia-xcaret")).toBeNull();
+    expect(container.querySelector("#ofertas")).toBeNull();
+    expect(container.querySelector("#rodape img[alt^='Logo ']")?.parentElement).not.toHaveClass("shadow");
   });
   it("uses carousel controls above the quote and renders the newsletter then the approved Instagram and footer", () => {
     const { container } = home();
@@ -116,7 +118,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(screen.getByRole("heading", { name: "Orlando no ritmo de quem viaja" })).toBeInTheDocument();
     const newsletter = document.getElementById("novidades")!;
     expect(newsletter.compareDocumentPosition(document.getElementById("rodape")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const social = screen.getByRole("region", { name: "Acompanhe a Karibu" });
+    const social = screen.getByRole("region", { name: "Siga-nos nas redes" });
     expect(social).toHaveClass("bg-background");
     expect(newsletter.compareDocumentPosition(social) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(social.compareDocumentPosition(document.getElementById("rodape")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -136,6 +138,7 @@ describe("Karibu homepage and Orlando configuration", () => {
       { slug: "pausada", title: "Oferta pausada", status: "paused" },
     ] : [], error: null }));
     home(officialHosts[0]);
+    await waitFor(() => expect(document.getElementById("ofertas")).not.toBeNull());
     const offerSection = document.getElementById("ofertas")!;
     await waitFor(() => expect(within(offerSection).getByRole("link", { name: /Oferta da Karibu/ })).toHaveAttribute("href", "/ofertas/publica"));
     expect(rpc).toHaveBeenCalledWith("get_public_offers", { p_hostname: officialHosts[0] });

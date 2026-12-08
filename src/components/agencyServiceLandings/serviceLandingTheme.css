@@ -70,11 +70,12 @@
 /* Bagagem na Mão: only these two pages inherit the official home's style. */
 .service-landing-bagagem {
   --service-accent: var(--bagagem-turquoise, #27c7c3);
-  --service-readable: #16635f;
-  --service-on-accent: #103536;
-  --service-tint: #effbfa;
-  --service-border: #bae9e7;
-  --ring: 176 54% 28%;
+  /* Sites do padrão compartilhado trocam só estas variáveis pelas cores da agência. */
+  --service-readable: var(--std-readable, #16635f);
+  --service-on-accent: var(--std-on-accent, #103536);
+  --service-tint: var(--std-tint, #effbfa);
+  --service-border: var(--std-line, #bae9e7);
+  --ring: var(--std-ring, 176 54% 28%);
   font-family: 'Manrope', 'Inter', system-ui, sans-serif;
 }
 
