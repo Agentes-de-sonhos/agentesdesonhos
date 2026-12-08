@@ -72,6 +72,7 @@ import { pinkFridayMode } from "@/lib/pinkFriday";
 /** Seção sintética (só O Mundo em Cores), fora do catálogo de seções. */
 const CRUISE_SEASON_TEASER_KEY = "cruiseSeasonTeaser" as AgencySectionKey;
 const BAGAGEM_FLIGHT_SEARCH_KEY = "bagagemFlightSearch" as AgencySectionKey;
+const MUNDO_CLUB_MED_KEY = "mundoClubMed" as AgencySectionKey;
 const NOVEMBER_TEASER_KEY = "novemberTeaser" as AgencySectionKey;
 const PINK_FRIDAY_TEASER_KEY = "pinkFridayTeaser" as AgencySectionKey;
 import { AgencyDmcSection } from "@/components/whitelabel/AgencyDmcSection";
@@ -612,6 +613,7 @@ export default function AgencySiteHome({
   /** Agências que aderiram ao padrão, exceto a própria referência (Bagagem). */
   const standardTenant = siteStandard && profile.key !== "bagagemNaMaoOfficial";
   const destinosJuFlightHome = isDestinosJuFlightHost(hostname);
+  const mundoOfficial = isMundoSeoHost(hostname);
   const additionalFlightAgency = !noindex ? additionalFlightAgencyForHost(hostname) : undefined;
   const showReplicaOffers = !profile.demo && !profile.presentation && hasReplicatedOffersHome(hostname);
   const replicaOffers = usePublicOffers(hostname, showReplicaOffers || siteStandard);
@@ -708,6 +710,16 @@ export default function AgencySiteHome({
       }
       resolved.sort((a, b) => a.order - b.order);
     }
+    if (mundoOfficial) {
+      const highlightsIndex = resolved.findIndex(({ key }) => key === "destinations");
+      if (highlightsIndex >= 0) resolved.splice(highlightsIndex, 0, {
+        key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: 1.9,
+      });
+      const seasonIndex = resolved.findIndex(({ key }) => key === "authority");
+      if (seasonIndex >= 0) resolved.splice(seasonIndex + 1, 0, {
+        key: MUNDO_CLUB_MED_KEY, label: "Club Med", enabled: true, order: 4.75,
+      });
+    }
     if (siteStandard) {
       const resortsIndex = resolved.findIndex(({ key }) => key === "resorts");
       if (resortsIndex >= 0) {
@@ -728,7 +740,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, mundoOfficial]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -1205,7 +1217,7 @@ export default function AgencySiteHome({
         if (profile.key === "immOfficial") {
           return <AgencyOffersHomeSection key={key} hostname={info.hostname} container={container} />;
         }
-        if (profile.clubMedSnowHome?.enabled) {
+        if (!mundoOfficial && profile.clubMedSnowHome?.enabled) {
           return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle={bagagemOfficial || profile.key === "bagagemNaMaoBriefing19"} desktopVideoRight={bagagemOfficial} />;
         }
         {
@@ -1267,11 +1279,18 @@ export default function AgencySiteHome({
         );
         }
 
-      case "flights":
-        return standardFlights ? <ImmFlightSpotlight key={key} agency={standardFlights} container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
+      case "flights": {
+        const flightAgency = standardFlights ?? (mundoOfficial ? additionalFlightAgency : undefined);
+        return flightAgency ? <ImmFlightSpotlight key={key} agency={flightAgency} container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
+      }
+
+      case MUNDO_CLUB_MED_KEY:
+        return mundoOfficial && profile.clubMedSnowHome?.enabled
+          ? <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} desktopVideoRight />
+          : null;
 
       case BAGAGEM_FLIGHT_SEARCH_KEY:
-        return siteStandard ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
+        return siteStandard || mundoOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
 
       case "offers":
         if (siteStandard && !hasPublishedHomeOffers) return null;
@@ -2076,7 +2095,7 @@ export default function AgencySiteHome({
                 window.parent !== window && /^https:\/\/lovable\.dev(?:\/|$)/.test(document.referrer)) &&
               <ImmFlightSpotlight container={container} />}
             {destinosJuFlightHome && <ImmFlightSpotlight agency="ju" container={container} />}
-            {additionalFlightAgency && !siteStandard && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
+            {additionalFlightAgency && !siteStandard && !mundoOfficial && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
             {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria

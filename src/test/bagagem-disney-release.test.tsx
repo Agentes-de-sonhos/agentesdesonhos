@@ -22,7 +22,7 @@ describe("Bagagem Disney release", () => {
     }
   });
   it("keeps other agencies and global catalogs unchanged", () => {
-    for (const host of ["omundoemcores.com.br", "www.destinoscomaju.com.br", "bagagemnamao.com.br.evil.test"])
+    for (const host of ["www.destinoscomaju.com.br", "bagagemnamao.com.br.evil.test", "omundoemcores.com.br.evil.test"])
       expect(canShowBagagemDisney(host, "disney-cruise-line", "disney-magic")).toBe(false);
     expect([...ALL_CRUISE_SHIPS, ...INTERNATIONAL_CRUISE_SHIPS].filter(x => x.lineSlug === "disney-cruise-line")).toEqual([]);
   });

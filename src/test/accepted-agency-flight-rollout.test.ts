@@ -5,6 +5,7 @@ import {
 import catalog from "@/data/imm/rca-current-public.json";
 
 const launch = [
+  ["mundo", "omundoemcores.com.br", "O Mundo em Cores"],
   ["bagagem", "bagagemnamao.com.br", "Bagagem na Mão"],
   ["curti", "curtiviagens.com.br", "Curti Viagens"],
   ["innovati", "innovati.tur.br", "Innovati Travel"],
@@ -25,7 +26,7 @@ describe("approved RCA agency flight rollout", () => {
       }
     }
     for (const host of ["www.immturismo.com.br", "destinoscomaju.com.br", "www.shoppingviagens.com.br",
-      "omundoemcores.com.br", "preview.curtiviagens.com.br", "innovati.tur.br.example", "localhost"]) {
+      "preview.omundoemcores.com.br", "preview.curtiviagens.com.br", "innovati.tur.br.example", "localhost"]) {
       expect(additionalFlightAgencyForHost(host)).toBeUndefined();
     }
   });

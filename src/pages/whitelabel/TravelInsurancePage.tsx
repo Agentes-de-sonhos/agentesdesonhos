@@ -1,7 +1,7 @@
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
 import gtaLogo from "@/assets/curti-gta-logo.png.asset.json";
-import { CURTI_GTA_QUOTE_URL, isBagagemServiceLanding, isCurtiServiceLanding, isImmServiceLanding, isShoppingServiceLanding } from "@/lib/agencyServiceLandings";
+import { CURTI_GTA_QUOTE_URL, isBagagemServiceLanding, isCurtiServiceLanding, isImmServiceLanding, isMundoServiceLanding, isShoppingServiceLanding } from "@/lib/agencyServiceLandings";
 import { SEO } from "@/components/seo/SEO";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CircleCheck, Headphones, Plane, ShieldCheck } from "lucide-react";
@@ -98,10 +98,11 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const imm = isImmServiceLanding(hostname);
   const bagagem = isBagagemServiceLanding(hostname);
   const curti = isCurtiServiceLanding(hostname);
-  const coris = imm || bagagem;
+  const mundo = isMundoServiceLanding(hostname);
+  const coris = imm || bagagem || mundo;
   const corisAgency = imm ? "IMM" : "Bagagem na Mão";
   const gtaAgency = curti ? "Curti Viagens" : "Shopping Viagens";
-  const homeFaq = shopping || imm || bagagem || curti;
+  const homeFaq = shopping || imm || bagagem || curti || mundo;
   const softSection = homeFaq ? "bg-white" : "wl-alt-gradient";
   return <div className="bg-background">
     <SEO title="Seguro viagem no Brasil e no exterior" description="Compare condições de seguro viagem com a orientação da sua agência. Solicite uma cotação para seu roteiro." noindex={preview} />
@@ -120,9 +121,9 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
       <section className="bg-white" aria-labelledby="insurance-partner-title">
         <div className={`${siteContainer(true)} grid items-center gap-6 py-12 md:grid-cols-[1.1fr_0.9fr] md:py-16`}>
           <div>
-            <p className={eyebrow}>{imm ? "Seguro e assistência" : `A escolha da ${bagagem ? corisAgency : gtaAgency}`}</p>
+            <p className={eyebrow}>{imm || mundo ? "Seguro e assistência" : `A escolha da ${bagagem ? corisAgency : gtaAgency}`}</p>
             <h2 id="insurance-partner-title" className="text-3xl font-bold tracking-tight">{coris ? "Coris Seguro Viagem" : "Seguro Viagem GTA"}</h2>
-            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{coris ? `Com a Coris Seguro Viagem, a ${corisAgency} ajuda você a comparar coberturas e escolher um plano de acordo com seu destino e seu roteiro.` : `Um imprevisto pode mudar os planos da viagem. Por isso, a ${gtaAgency} selecionou a GTA (Global Travel Assistance) para cotar a proteção do seu roteiro. Nossa equipe ajuda você a entender o que o plano cobre e como acionar a assistência se precisar.`}</p>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{coris ? (mundo ? "Com a Coris Seguro Viagem, ajudamos você a comparar coberturas e escolher um plano de acordo com o seu destino e roteiro." : `Com a Coris Seguro Viagem, a ${corisAgency} ajuda você a comparar coberturas e escolher um plano de acordo com seu destino e seu roteiro.`) : `Um imprevisto pode mudar os planos da viagem. Por isso, a ${gtaAgency} selecionou a GTA (Global Travel Assistance) para cotar a proteção do seu roteiro. Nossa equipe ajuda você a entender o que o plano cobre e como acionar a assistência se precisar.`}</p>
           </div>
           <div className="mx-auto grid min-h-24 w-full max-w-xs place-items-center rounded-xl border bg-white p-5">
             {coris
@@ -135,7 +136,7 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
     <section className="bg-card"><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Marcas de referência</p><h2 className="text-3xl font-bold tracking-tight">Opções de seguro e assistência</h2><p className="mt-2 text-muted-foreground">Exemplos do mercado. As marcas não indicam parceria comercial nem disponibilidade para todos os roteiros.</p><ul className="mt-6 grid max-w-lg grid-cols-2 gap-3" aria-label="Exemplos de marcas">{[["Allianz Travel","allianz.png"],["Affinity Seguro Viagem","affinity.png"]].map(([name,file])=><li key={name} className="grid min-h-20 place-items-center rounded-xl border bg-white p-3"><img src={`/seguro-viagem/${file}`} alt={name} loading="lazy" className="h-10 w-32 object-contain"/></li>)}</ul></div></section>
     )}
     <section id="cotar-seguro" className={`${softSection} scroll-mt-24`}><div className={`${siteContainer(true)} grid gap-7 py-12 md:grid-cols-[0.85fr_1.15fr] md:py-16`}><div><p className={eyebrow}>Cotação em três etapas</p><h2 className="text-3xl font-bold tracking-tight">Conte como será a viagem</h2><p className="mt-3 leading-relaxed text-muted-foreground">Destino, datas e idades ajudam a equipe a selecionar as opções. Solicitar a proposta não gera cobrança nem contrata uma apólice.</p>{preview && <p className="mt-4 font-semibold">Use dados fictícios para testar.</p>}</div>{preview ? <InsuranceForm preview/> : <LiveInsuranceForm hostname={hostname}/>}</div></section>
-    {homeFaq ? <ShoppingServiceFaq agencyName={imm ? "IMM Viagens e Turismo" : bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : undefined} hostname={hostname} info={info} questions={faqs} topic="seguro viagem" preview={preview} /> :
+    {homeFaq ? <ShoppingServiceFaq agencyName={imm ? "IMM Viagens e Turismo" : bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : mundo ? "O Mundo em Cores" : undefined} hostname={hostname} info={info} questions={faqs} topic="seguro viagem" preview={preview} /> :
     <section className="bg-card"><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Perguntas frequentes</p><h2 className="mb-6 text-3xl font-bold tracking-tight">Antes de pedir sua cotação</h2>{faqs.map(([q,a])=><details key={q} className="mb-3 rounded-xl border bg-background p-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 leading-relaxed text-muted-foreground">{a}</p></details>)}</div></section>}
   </div>;
 }
