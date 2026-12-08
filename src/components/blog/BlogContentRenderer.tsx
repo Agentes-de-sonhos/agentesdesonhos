@@ -41,7 +41,8 @@ function renderNode(n: TiptapNode, key: number): ReactNode {
     case "hardBreak":
       return <br key={key} />;
     case "paragraph":
-      return <p key={key}>{children(n)}</p>;
+      // Parágrafo vazio (Enter a mais no editor) vira uma linha em branco, como no editor.
+      return <p key={key}>{n.content?.length ? children(n) : <br />}</p>;
     case "heading":
       return Number(n.attrs?.level) === 3 ? <h3 key={key}>{children(n)}</h3> : <h2 key={key}>{children(n)}</h2>;
     case "bulletList":

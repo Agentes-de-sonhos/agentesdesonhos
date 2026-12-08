@@ -66,4 +66,14 @@ describe("renderizador seguro", () => {
     expect(container.querySelector("a")).toBeNull();
     expect(container.querySelector("iframe")?.getAttribute("src")).toContain("youtube-nocookie.com/embed/dQw4w9WgXcQ");
   });
+
+  it("mantém as linhas em branco deixadas com Enter", () => {
+    const text = (t: string) => ({ type: "paragraph", content: [{ type: "text", text: t }] });
+    const { container } = render(
+      <BlogContentRenderer doc={{ type: "doc", content: [text("a"), { type: "paragraph" }, { type: "paragraph", content: [] }, text("b")] }} />,
+    );
+    const ps = Array.from(container.querySelectorAll("p"));
+    expect(ps).toHaveLength(4);
+    expect(ps.map((p) => p.querySelectorAll("br").length)).toEqual([0, 1, 1, 0]);
+  });
 });
