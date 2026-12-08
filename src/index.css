@@ -2744,6 +2744,28 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --std-on-accent: #fff;
   --std-ring: 199 84% 33%;
 }
+/* Padrão compartilhado na Bardelli: mesmas regras, com o vermelho do logotipo. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli {
+  --bagagem-turquoise: #D71920;
+  --mc: #D71920;
+  --primary: 358 78% 47%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 358 78% 47%;
+  --wl-navy: 0 0% 9%;
+  --foreground: 0 0% 12%;
+  --muted-foreground: 0 0% 38%;
+  --border: 0 0% 90%;
+  --wl-mundo-gradient: linear-gradient(180deg, #FFFFFF 0%, #FFF5F5 100%);
+  --std-tint: #fff5f5;
+  --std-line: #f5c2c4;
+  --std-deep: #1a1a1a;
+  --std-footer-rgb: 215 25 32;
+  --std-map: #f9dcdd;
+  --std-map-hover: #f0a3a6;
+  --std-readable: #b3141a;
+  --std-on-accent: #fff;
+  --std-ring: 358 78% 40%;
+}
 
 /* O Mundo em Cores: ações no azul da aba "Por onde você quer começar". */
 .wl-editorial.wl-mundo.wl-mundo-official {

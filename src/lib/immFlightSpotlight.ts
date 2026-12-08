@@ -14,6 +14,7 @@ const NEW_FLIGHT_AGENCIES = {
   bagagem: { name: "Bagagem na Mão", hosts: ["bagagemnamao.com.br", "www.bagagemnamao.com.br"] },
   pristur: { name: "Pristur", hosts: ["pristur.com.br", "www.pristur.com.br"] },
   karibu: { name: "Karibu Viagens", hosts: ["kaributurismo.com.br", "www.kaributurismo.com.br"] },
+  bardelli: { name: "Bardelli Viagens", hosts: ["bardelliviagens.com.br", "www.bardelliviagens.com.br"] },
 } as const;
 
 export type AdditionalFlightAgency = keyof typeof NEW_FLIGHT_AGENCIES;

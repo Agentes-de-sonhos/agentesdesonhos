@@ -1,4 +1,4 @@
-import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
+import { STANDARD_HEADER_NAV, STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { MUNDO_NOVEMBER_CAMPAIGN_PATH, MUNDO_NOVEMBER_CAMPAIGN_PUBLIC } from "@/lib/mundoNovemberCampaign";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { BARDELLI_IMM_PREVIEW_HOST, BARDELLI_IMM_PREVIEW_JOB_ID, buildBardelliImmPreview } from "@/lib/bardelliImmPreview";
@@ -1291,47 +1291,14 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
   key: "karibuBriefing21",
   nav: karibuBaseline.nav,
   // Menu do padrão compartilhado; o Blog entra sozinho após o primeiro artigo.
-  headerNav: [
-    { label: "Início", to: "/" },
-    { label: "Destaques", to: "/#destinos" },
-    { label: "Especialidades", to: "/#ingressos-orlando", children: [
-      { label: "Orlando", to: "/#ingressos-orlando", children: [
-        { label: "Disney", to: "/disney" },
-        { label: "Universal", to: "/universal" },
-        { label: "Parques e experiências", to: "/#ingressos-orlando" },
-      ] },
-      BAGAGEM_DISNEY_MENU,
-      { label: "Resorts no Brasil", to: "/#resorts" },
-      { label: "Cruzeiros Temporada Brasileira 26/27", to: "/#autoridade" },
-    ] },
-    { label: "Locação de carro", to: CAR_RENTAL_PATH },
-    { label: "Seguro viagem", to: TRAVEL_INSURANCE_PATH },
-    { label: "Blog", to: "/blog" },
-    { label: "Sobre", to: "/#sobre", children: [
-      { label: "Quem somos", to: "/#sobre" },
-      { label: "Perguntas frequentes", to: "/#faq" },
-    ] },
-  ],
+  headerNav: STANDARD_HEADER_NAV,
   cruiseSeasonInNav: false,
   hero: karibuBaseline.hero,
   heroPresentation: karibuBaseline.heroPresentation,
   sections: {
     ...KARIBU_MUNDO_SOURCE_PROFILE.sections,
     // Ordem do padrão compartilhado (modelo Bagagem na Mão).
-    flights: { enabled: true, order: 0.5 },
-    offers: { enabled: true, order: 1 },
-    blog: { enabled: true, order: 1.5 },
-    modules: false,
-    destinations: { enabled: true, order: 2 },
-    orlando: { enabled: true, order: 3 },
-    authority: { enabled: true, order: 4 },
-    resorts: { enabled: true, order: 5 },
-    about: { enabled: true, order: 6 },
-    differentials: { enabled: true, order: 7 },
-    concierge: { enabled: true, order: 8 },
-    faq: { enabled: true, order: 9 },
-    avaliacoes: false,
-    newsletter: { enabled: true, order: 99 },
+    ...STANDARD_SECTIONS,
   },
   signature: karibuBaseline.signature,
   modules: karibuBaseline.modules,
@@ -2550,7 +2517,8 @@ ADS_PREVIEW_FIXTURES[SHOPPING_PREVIEW_JOB_ID] = {
 export const BARDELLI_MUNDO_PREVIEW_HOST = "bardelli-mundo.preview.local";
 export const BARDELLI_MUNDO_PREVIEW_JOB_ID = "bardelli-mundo-v1";
 const bardelliMundoSource: AgencySiteProfile = JSON.parse(JSON.stringify(MUNDO_EM_CORES_PREVIEW_PROFILE));
-export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
+/** Estrutura anterior, mantida como base da prévia editorial (IMM). */
+const bardelliMundoLegacy: AgencySiteProfile = {
   ...bardelliMundoSource, key: "bardelliMundoPreview",
   nav: bardelliMundoSource.nav?.filter(item => item.to !== "/oportunidades-novembro"),
   heroPresentation: { ...bardelliMundoSource.heroPresentation, kicker: "BARDELLI VIAGENS · VIAGENS PERSONALIZADAS" },
@@ -2612,6 +2580,24 @@ export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
   testimonials: undefined, inspirationDialog: undefined,
   seo: { title: "Prévia para revisão — Bardelli Viagens", description: "Nova prévia da Bardelli Viagens com a estrutura do Mundo em Cores." },
 };
+/** Bardelli no padrão compartilhado (modelo Bagagem na Mão), com as cores do logotipo. */
+export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
+  ...bardelliMundoLegacy,
+  headerNav: STANDARD_HEADER_NAV,
+  cruiseSeasonInNav: false,
+  sections: { ...bardelliMundoLegacy.sections, ...STANDARD_SECTIONS },
+  destinationsFixedOrder: true,
+  featuredExperience: undefined,
+  // Sem fotos pessoais nem marca de outra agência: só imagens de destino.
+  hero: bardelliMundoLegacy.hero?.map((slide, index) => ({
+    ...slide, focalPoint: undefined,
+    image: (["caribeMexico", "heroVarenna", "heroSantoriniShip"] as const)[index] ?? slide.image,
+  })),
+  destinations: bardelliMundoLegacy.destinations?.map(item => item.key === "brasil" ? { ...item, image: "fernandoNoronha" as const } : item),
+  about: bardelliMundoLegacy.about ? { ...bardelliMundoLegacy.about, media: "hidden", images: undefined, mural: undefined } : undefined,
+  footer: { ...bardelliMundoLegacy.footer, descriptionHidden: true, whatsappLabel: "Falar por WhatsApp", phoneHidden: true },
+  socialStrip: { title: "Siga-nos nas redes", links: [{ network: "instagram", url: "https://www.instagram.com/bardelliviagens/" }] },
+};
 ADS_PREVIEW_FIXTURES[BARDELLI_MUNDO_PREVIEW_JOB_ID] = {
   jobId: BARDELLI_MUNDO_PREVIEW_JOB_ID,
   info: { ...BARDELLI_PRESENTATION_INFO, hostname: BARDELLI_MUNDO_PREVIEW_HOST },
@@ -2622,7 +2608,7 @@ ADS_PREVIEW_FIXTURES[BARDELLI_MUNDO_PREVIEW_JOB_ID] = {
     resorts: { title: "Explore os resorts do Brasil com a Bardelli Viagens" }, orlandoTickets: true, editorial: true },
 };
 
-export const BARDELLI_IMM_PREVIEW_PROFILE = buildBardelliImmPreview(BARDELLI_MUNDO_PREVIEW_PROFILE);
+export const BARDELLI_IMM_PREVIEW_PROFILE = buildBardelliImmPreview(bardelliMundoLegacy);
 ADS_PREVIEW_FIXTURES[BARDELLI_IMM_PREVIEW_JOB_ID] = {
   jobId: BARDELLI_IMM_PREVIEW_JOB_ID,
   info: {

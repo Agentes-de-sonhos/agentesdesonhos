@@ -20,6 +20,7 @@ import bagagemLogo from "@/assets/ads-preview/briefing-19-v1-logo.png.asset.json
 import dricaLogo from "@/assets/ads-preview/briefing-16-v1-logo.png.asset.json";
 import innovatiLogo from "@/assets/ads-preview/briefing-24-v1-logo.png.asset.json";
 import immLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
+import bardelliLogo from "@/assets/ads-preview/briefing-18-v1-logo.jpg.asset.json";
 import arenaOpeningLogo from "@/assets/whitelabel/arena-travel-opening-white.png.asset.json";
 
 const KARIBU_PREVIEW_HOST = "briefing-21-v1.preview.local";
@@ -27,6 +28,7 @@ const KARIBU_HOSTS = new Set(["kaributurismo.com.br", "www.kaributurismo.com.br"
 const KARIBU_MARK = "/karibu-logo.png";
 const KARIBU_PREVIEW_PATH = "/ads-briefing-preview/briefing-21-v1";
 
+const BARDELLI_HOSTS = new Set(["bardelliviagens.com.br", "www.bardelliviagens.com.br", "bardelli-mundo.preview.local"]);
 const BAGAGEM_HOSTS = new Set(["bagagemnamao.com.br", "www.bagagemnamao.com.br"]);
 const DRICA_HOSTS = new Set(["dricaviagens.com.br", "www.dricaviagens.com.br"]);
 const INNOVATI_HOSTS = new Set(["innovati.tur.br", "www.innovati.tur.br"]);
@@ -62,6 +64,7 @@ const SPINNER_MARK_BY_HOSTNAME: Record<string, string> = {
   "arenatravelgroup.com.br": ARENA_MARK,
   "www.arenatravelgroup.com.br": ARENA_MARK,
   ...Object.fromEntries([...KARIBU_HOSTS].map((h) => [h, KARIBU_MARK])),
+  ...Object.fromEntries([...BARDELLI_HOSTS].map((h) => [h, bardelliLogo.url])),
   ...Object.fromEntries([...BAGAGEM_HOSTS].map((h) => [h, bagagemLogo.url])),
   ...Object.fromEntries([...INNOVATI_HOSTS].map((h) => [h, innovatiLogo.url])),
   ...Object.fromEntries([...DRICA_HOSTS].map((h) => [h, dricaLogo.url])),
@@ -84,6 +87,7 @@ const BREATHE_HOSTNAMES = new Set([
   "omundoemcores.com.br", "www.omundoemcores.com.br", "briefing-14-v1.preview.local",
   ...HOME_AND_PUBLIC_ONLY,
   ...KARIBU_HOSTS,
+  ...BARDELLI_HOSTS,
   ...BAGAGEM_HOSTS,
   ...INNOVATI_HOSTS,
   ...DRICA_HOSTS,

@@ -5,6 +5,7 @@ export const BAGAGEM_DISNEY_SHIPS = ["magic", "wonder", "dream", "fantasy", "wis
 const DISNEY_SHIP_HOSTS = [
   "bagagemnamao.com.br", "www.bagagemnamao.com.br", "briefing-19-v1.preview.local",
   "kaributurismo.com.br", "www.kaributurismo.com.br", "briefing-21-v1.preview.local",
+  "bardelliviagens.com.br", "www.bardelliviagens.com.br", "bardelli-mundo.preview.local",
 ];
 
 export function canShowBagagemDisney(hostname: string, line?: string, slug?: string) {

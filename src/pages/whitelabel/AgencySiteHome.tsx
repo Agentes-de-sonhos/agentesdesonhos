@@ -609,6 +609,8 @@ export default function AgencySiteHome({
   const standardFlights = standardFlightAgency(profile.key);
   const [bagagemFlightSearchTarget, setBagagemFlightSearchTarget] = useState<HTMLDivElement | null>(null);
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
+  /** Agências que aderiram ao padrão, exceto a própria referência (Bagagem). */
+  const standardTenant = siteStandard && profile.key !== "bagagemNaMaoOfficial";
   const destinosJuFlightHome = isDestinosJuFlightHost(hostname);
   const additionalFlightAgency = !noindex ? additionalFlightAgencyForHost(hostname) : undefined;
   const showReplicaOffers = !profile.demo && !profile.presentation && hasReplicatedOffersHome(hostname);
@@ -1081,7 +1083,7 @@ export default function AgencySiteHome({
         return (
           <Fragment key={key}>
           <section id="autoridade" className="scroll-mt-32 md:scroll-mt-36 bg-[hsl(var(--wl-navy))] text-background">
-            {seasonEnabled ? <CruiseSeasonAuthorityBlock container={container} brandedKicker={karibu || innovatiOfficial} /> : (
+            {seasonEnabled ? <CruiseSeasonAuthorityBlock container={container} brandedKicker={standardTenant || innovatiOfficial} /> : (
             <div className={`${container} grid items-center gap-x-10 py-14 md:grid-cols-[0.9fr_1.1fr] md:gap-x-16 md:py-24`}>
               <div className="order-2 mt-8 md:order-none md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
               {authority.videos?.length ? (
@@ -1117,7 +1119,7 @@ export default function AgencySiteHome({
             </div>
             )}
             {authority.companies?.items.length ? (
-              <div data-testid={seasonEnabled ? "cruise-season-companies" : undefined} className={`${container} ${seasonEnabled ? ((profile.key === "pristurBriefing22" || profile.key === "pristurOfficial") ? "pt-6 pb-14 md:pt-10 md:pb-20" : karibu ? "pt-6 pb-5 md:pt-10 md:pb-[1.875rem]" : "pt-6 pb-8 md:pt-10 md:pb-12") : "pb-16 md:pb-24"}`}>
+              <div data-testid={seasonEnabled ? "cruise-season-companies" : undefined} className={`${container} ${seasonEnabled ? ((profile.key === "pristurBriefing22" || profile.key === "pristurOfficial") ? "pt-6 pb-14 md:pt-10 md:pb-20" : standardTenant ? "pt-6 pb-5 md:pt-10 md:pb-[1.875rem]" : "pt-6 pb-8 md:pt-10 md:pb-12") : "pb-16 md:pb-24"}`}>
                 {seasonEnabled ? (
                   <p className="text-center text-lg font-semibold text-background/90 md:text-xl">Na {name}, você encontra as principais companhias marítimas. Planeje seu próximo cruzeiro.</p>
                 ) : (
@@ -2515,7 +2517,7 @@ export default function AgencySiteHome({
             <p
               className={
                  editorial
-                   ? `${AGENCY_HERO_SUBTITLE_CLASS} ${karibu ? "max-md:line-clamp-none" : ""}`
+                   ? `${AGENCY_HERO_SUBTITLE_CLASS} ${standardTenant ? "max-md:line-clamp-none" : ""}`
                    : "mt-3 line-clamp-2 w-full max-w-5xl break-words text-pretty text-[14px] leading-snug text-primary-foreground/85 md:mt-4 md:line-clamp-none md:text-lg"
               }
             >
@@ -2531,7 +2533,7 @@ export default function AgencySiteHome({
             data-hero-actions-placement={profile.heroPresentation?.actionsPlacement ?? "inline"}
             className={
               profile.heroPresentation?.actionsPlacement === "right"
-                ? (karibu || bagagemOfficial ? "relative z-[1] mt-5 flex justify-end md:hidden" : "mt-6 flex md:hidden")
+                ? (standardTenant || bagagemOfficial ? "relative z-[1] mt-5 flex justify-end md:hidden" : "mt-6 flex md:hidden")
                 : undefined
             }
           >
@@ -2580,7 +2582,7 @@ export default function AgencySiteHome({
             {showHero && editorial && slides.length > 1 && (
               <div
                 data-hero-nav-placement="bottom-right"
-                className={`absolute bottom-full right-4 mb-5 hidden items-center gap-3 md:right-6 md:mb-6 md:flex lg:right-8 ${karibu || bagagemOfficial ? "z-20" : ""}`}
+                className={`absolute bottom-full right-4 mb-5 hidden items-center gap-3 md:right-6 md:mb-6 md:flex lg:right-8 ${standardTenant || bagagemOfficial ? "z-20" : ""}`}
               >
                 <button type="button" aria-label="Destaque anterior" onClick={() => setSlide((s) => (s - 1 + slides.length) % slides.length)} className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&_svg]:text-white">
                   <ChevronLeft className="h-4 w-4" />

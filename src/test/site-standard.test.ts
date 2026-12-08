@@ -3,9 +3,12 @@ import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { usesSiteStandard, standardFlightAgency } from "@/lib/siteStandard";
 import { canShowBagagemDisney, BAGAGEM_DISNEY_SHIPS } from "@/lib/cruiseShips/disneyAgencyRelease";
 
-const hosts = ["briefing-21-v1.preview.local", "kaributurismo.com.br"];
+const hosts: [string, string][] = [
+  ["briefing-21-v1.preview.local", "karibu"], ["kaributurismo.com.br", "karibu"],
+  ["bardelli-mundo.preview.local", "bardelli"], ["bardelliviagens.com.br", "bardelli"],
+];
 
-describe.each(hosts)("padrão compartilhado na Karibu (%s)", (host) => {
+describe.each(hosts)("padrão compartilhado (%s)", (host, flights) => {
   const profile = resolveSiteProfile(host);
   const nav = profile.headerNav ?? [];
   const specialties = nav.find((item) => item.label === "Especialidades")?.children ?? [];
@@ -30,14 +33,27 @@ describe.each(hosts)("padrão compartilhado na Karibu (%s)", (host) => {
 
   it("tem seis destaques e os bloqueios aéreos da própria agência", () => {
     expect(profile.destinations?.filter((item) => item.enabled !== false)).toHaveLength(6);
-    expect(standardFlightAgency(profile.key)).toBe("karibu");
+    expect(standardFlightAgency(profile.key)).toBe(flights);
     expect(profile.footer?.whatsappLabel).toBe("Falar por WhatsApp");
     expect(profile.footer?.phoneHidden).toBe(true);
   });
 });
 
+it("a prévia editorial da Bardelli mantém o menu anterior", () => {
+  expect(JSON.stringify(resolveSiteProfile("bardelli-imm.preview.local").nav)).not.toMatch(/Disney Cruise Line/);
+});
+
 it("outras agências ficam fora do padrão até adesão explícita", () => {
-  for (const host of ["curtiviagens.com.br", "omundoemcores.com.br", "briefing-30-v1.preview.local"]) {
+  for (const host of ["curtiviagens.com.br", "omundoemcores.com.br", "briefing-30-v1.preview.local", "bardelli-imm.preview.local", "bardelli-presentation.preview.local"]) {
     expect(usesSiteStandard(resolveSiteProfile(host).key)).toBe(false);
+  }
+});
+
+it("a Bardelli não exibe fotos pessoais nem a marca de outra agência", () => {
+  for (const host of ["bardelli-mundo.preview.local", "bardelliviagens.com.br"]) {
+    const profile = resolveSiteProfile(host);
+    expect(JSON.stringify([profile.hero, profile.destinations])).not.toMatch(/Vanessa|heroMundo/i);
+    expect(profile.about?.images).toBeUndefined();
+    expect(profile.about?.mural).toBeUndefined();
   }
 });
