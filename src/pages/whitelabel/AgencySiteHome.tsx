@@ -33,7 +33,7 @@ import { offerInChannel } from "@/lib/offers";
 import { OrlandoTicketsSection } from "@/components/orlando/OrlandoTicketsSection";
 import { safeWhatsappGroupUrl } from "@/lib/agencyInspirationLead";
 import { SocialStrip } from "@/components/whitelabel/SocialStrip";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Plane, BedDouble, Car, Bus, Ticket, ShieldCheck, Ship, Compass,
@@ -2422,11 +2422,11 @@ export default function AgencySiteHome({
         }
         style={editorial ? {
           // Reserve space for the rising quote panel and its heading without clipping hero controls.
-          ...(mundoSignpostHero ? { "--mundo-quote-overlap": topOverlap } as CSSProperties : {}),
           paddingBottom: profile.key === "innovatiOfficial"
             ? (showRequests ? Math.round(quoteHalf) : 0) + 56
             : `calc(${topOverlap} + ${shoppingHero ? "2rem" : "1.5rem"})`,
         } : undefined}
+        data-mundo-panoramic-hero={mundoSignpostHero || undefined}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         aria-roledescription="carrossel"
@@ -2434,19 +2434,15 @@ export default function AgencySiteHome({
       >
         <div className="absolute inset-0">
           {mundoSignpostHero ? (
-            <div className="absolute inset-0 bg-gradient-to-b from-[#255792] via-[#2c7196] to-[#163c4f]">
-              {/* Keep the sign in the safe area above the quote card, at the original aspect ratio. */}
-              <img src={current.image} alt="" aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover object-left [mask-image:linear-gradient(to_right,black_49%,transparent_68%)]" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_30%)] md:w-[78%] md:[mask-image:linear-gradient(to_right,transparent,black_55%)]">
-                <img src={current.image} alt="Placas: Viagens, Artes, Novidades, Criando Memórias." data-mundo-signpost-photo
-                  className="absolute -top-[2%] right-0 w-auto max-w-none"
-                  style={{
-                    height: "calc((100% - var(--mundo-quote-overlap)) * 1.13)",
-                    maskImage: "linear-gradient(to bottom, black 75%, transparent 94%)",
-                  }} />
-              </div>
-            </div>
+            <picture data-mundo-signpost-photo className="absolute inset-0 block">
+              <source media="(min-width: 768px)" srcSet="/images/mundo-em-cores/placas-panoramico.webp" />
+              <img
+                src="/images/mundo-em-cores/placas-celular.webp"
+                alt="Placas: Viagens, Artes, Novidades, Criando Memórias."
+                className="h-full w-full object-cover object-[right_top] md:object-[68%_bottom] min-[2300px]:object-[50%_69%] min-[3000px]:object-[50%_59%]"
+                fetchPriority="high"
+              />
+            </picture>
           ) : current.image && HERO_VIDEO_BY_IMAGE[current.image] ? (
             <video
               key={HERO_VIDEO_BY_IMAGE[current.image]}
@@ -2468,6 +2464,11 @@ export default function AgencySiteHome({
           ) : (
             <div className="h-full w-full bg-gradient-to-br from-primary/90 via-primary to-primary/70" />
           )}
+          {mundoSignpostHero && <style>{`
+            @media (min-width: 3000px) {
+              #topo[data-mundo-panoramic-hero] { min-height: 19vw; }
+            }
+          `}</style>}
           {profile.heroPresentation?.overlay !== "none" && (
           <div
             className={
@@ -2616,7 +2617,7 @@ export default function AgencySiteHome({
             {showHero && editorial && slides.length > 1 && (
               <div
                 data-hero-nav-placement="bottom-right"
-                className={`absolute bottom-full right-4 mb-5 hidden items-center gap-3 md:right-6 md:mb-6 md:flex lg:right-8 ${standardTenant || bagagemOfficial ? "z-20" : ""}`}
+                className={`absolute bottom-full mb-5 hidden items-center gap-3 md:mb-6 md:flex ${mundoSignpostHero ? "left-1/2 -translate-x-1/2" : "right-4 md:right-6 lg:right-8"} ${standardTenant || bagagemOfficial ? "z-20" : ""}`}
               >
                 <button type="button" aria-label="Destaque anterior" onClick={() => setSlide((s) => (s - 1 + slides.length) % slides.length)} className="grid h-10 w-10 place-items-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [&_svg]:text-white">
                   <ChevronLeft className="h-4 w-4" />

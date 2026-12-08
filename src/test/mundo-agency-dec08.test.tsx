@@ -42,11 +42,12 @@ describe("O Mundo em Cores: rodada de 8 de dezembro", () => {
     expect(screen.getByTestId("club-med-snow-home")).toHaveAttribute("id", "campanhas");
   });
 
-  it("usa a imagem original das cinco placas na área livre acima da cotação, só no primeiro slide", () => {
+  it("usa uma única foto das cinco placas por dispositivo, só no primeiro slide", () => {
     const { container } = page(<AgencySiteLayout info={info}><AgencySiteHome info={info} /></AgencySiteLayout>);
     const photo = screen.getByAltText("Placas: Viagens, Artes, Novidades, Criando Memórias.");
-    expect(photo).toHaveAttribute("src", expect.stringContaining("mundo-hero-placas.png"));
-    expect(container.querySelector("#topo")?.getAttribute("style")).toContain("--mundo-quote-overlap");
+    expect(photo).toHaveAttribute("src", expect.stringContaining("placas-celular.webp"));
+    expect(photo.closest("picture")?.querySelector("source")).toHaveAttribute("srcset", expect.stringContaining("placas-panoramico.webp"));
+    expect(container.querySelectorAll("#topo img")).toHaveLength(1);
     fireEvent.click(screen.getAllByRole("button", { name: "Ir para o destaque 2" })[0]);
     expect(screen.queryByAltText("Placas: Viagens, Artes, Novidades, Criando Memórias.")).not.toBeInTheDocument();
   });
