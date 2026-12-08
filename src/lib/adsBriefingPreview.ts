@@ -2589,6 +2589,7 @@ export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
   destinationsFixedOrder: true,
   featuredExperience: undefined,
   // Sem fotos pessoais nem marca de outra agência: só imagens de destino.
+  newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
   hero: bardelliMundoLegacy.hero?.map((slide, index) => ({
     ...slide, focalPoint: undefined,
     image: (["caribeMexico", "heroVarenna", "heroSantoriniShip"] as const)[index] ?? slide.image,

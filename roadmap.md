@@ -4,3 +4,5 @@
 - [ ] Conferir envio e leitura no CRM real: depende de acesso à senha atual do site e de um pedido real autorizado.
 - [x] Teste grátis de 30 dias no cadastro: acesso completo liberado e bloqueio (só tela de planos) ao fim do teste sem assinatura.
 - [ ] Conferir um cadastro real de ponta a ponta e a tela de bloqueio com uma conta de teste vencida: depende de uma caixa de e-mail real.
+- [x] Ajustar as cores dos calendários do padrão e conferir Bardelli e Karibu no computador e celular.
+- [x] Recuperar o painel e a foto de novidades da Bardelli e conferir sua legibilidade.

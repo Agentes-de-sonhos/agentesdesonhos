@@ -3230,3 +3230,29 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-editorial #topo > [data-hero-copy] { padding-top: 56px !important; }
   .wl-editorial #topo > [data-hero-copy] > div > p:first-child { margin-top: 0 !important; }
 }
+
+/* Standard agency calendars, including body portals: primary edges and a light
+   tint of the same color in the range. Older custom tenant calendars stay unchanged. */
+.wl-editorial.wl-bagagem-official .rdp {
+  --agency-calendar-edge: var(--bagagem-turquoise, var(--brand-primary, hsl(var(--primary))));
+  --agency-calendar-fill: color-mix(in srgb, var(--agency-calendar-edge) 14%, white);
+}
+.wl-editorial.wl-bagagem-official .rdp td:has([aria-selected="true"]):not(:has(.day-outside)) {
+  background-color: var(--agency-calendar-fill) !important;
+}
+.wl-editorial.wl-bagagem-official .rdp .rdp-button[aria-selected="true"]:not(.day-range-middle):not(.day-outside) {
+  background-color: var(--agency-calendar-edge) !important;
+  color: var(--brand-on-primary, hsl(var(--primary-foreground))) !important;
+}
+.wl-editorial.wl-bagagem-official .rdp .rdp-button.day-range-middle[aria-selected="true"] {
+  background-color: var(--agency-calendar-fill) !important;
+  color: #202020 !important;
+}
+.wl-editorial.wl-bagagem-official .rdp .rdp-button:not([aria-selected="true"]):not([disabled]):hover {
+  background-color: var(--agency-calendar-fill) !important;
+  color: #202020 !important;
+}
+.wl-editorial.wl-bagagem-official .rdp .rdp-button.bg-accent:not([aria-selected="true"]) {
+  background-color: var(--agency-calendar-fill) !important;
+  color: #202020 !important;
+}
