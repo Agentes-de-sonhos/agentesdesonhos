@@ -3167,6 +3167,11 @@ export const JE_VIAGENS_PREVIEW_INFO: AgencyDomainInfo = {
 };
 export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBriefing30", {
   textualWordmark: true, navDensity: "compact", cruiseSeasonInNav: false,
+  headerNav: STANDARD_HEADER_NAV,
+  sections: { ...STANDARD_SECTIONS, signature: false, highlights: false, credentials: false, team: false, dmc: false },
+  destinationsFixedOrder: true,
+  featuredExperience: undefined,
+  newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
   heroPresentation: { kicker: "SANTO ANDRÉ · SP · DESDE 2017", overlay: "strongLeft", titleWeight: "regular", cta: { label: "Planejar minha viagem", service: "pacotes" } },
   hero: [
     { title: "JE VIAGENS", subtitle: "Atendimento personalizado para viagens nacionais e internacionais, com experiências escolhidas para o seu momento.", image: "heroVarenna", enabled: true, order: 1 },
@@ -3203,6 +3208,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     { key: "praias", title: "Praias e paisagens", label: "Lazer", text: "Tempo para descansar e descobrir novos cenários no ritmo de quem viaja.", image: "litoral", service: "pacotes", enabled: true, order: 3 },
     { key: "resorts", title: "Resorts no Brasil", label: "Descanso", text: "Explore o catálogo compartilhado de resorts como inspiração para suas próximas férias.", image: "resort", service: "hospedagem", href: "/resorts-brasil", ctaLabel: "Ver resorts", enabled: true, order: 4 },
     { key: "orlando", title: "Parques e experiências", label: "Inspiração em Orlando", text: "Possibilidades do catálogo para viagens de lazer; condições a confirmar com a agência.", image: "parques", service: "ingressos", href: "/ingressos-orlando", enabled: true, order: 5 },
+    { key: "caribe", title: "Caribe", label: "Sol e mar", text: "Praias de águas claras e paisagens tropicais para inspirar sua próxima viagem.", image: "caribeMexico", service: "pacotes", enabled: true, order: 6 },
   ],
   highlights: [
     { title: "Viagens de lazer", text: "Experiências que conversam com seus interesses e com o tempo que deseja dedicar à viagem.", service: "pacotes", cta: "Planejar momentos de lazer" },
@@ -3253,12 +3259,15 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     concierge: { kicker: "ATENDIMENTO", title: "Dos seus planos ao roteiro personalizado", subtitle: "Proposta de apresentação do atendimento; condições a combinar pelo site jeviagens.tur.br." },
     avaliacoes: { kicker: "EXEMPLO DE APRESENTAÇÃO", title: "Experiências de quem viaja", subtitle: "Avaliações ilustrativas de demonstração, não são depoimentos reais nem avaliações do Google." },
     faq: { kicker: "DÚVIDAS FREQUENTES", title: "Conheça a JE VIAGENS" },
-    newsletter: { title: "Inspirações da JE VIAGENS", subtitle: "Formulário demonstrativo, sem inscrição ou envio nesta prévia técnica." },
+    newsletter: { cta: "Quero saber mais", title: "Inspirações da JE VIAGENS", subtitle: "Formulário demonstrativo, sem inscrição ou envio nesta prévia técnica." },
   },
-  footer: { description: "JE VIAGENS · Santo André/SP · desde 2017. Atendimento personalizado e experiências de viagem. Contato público: jeviagens.tur.br.", phoneHidden: true, whatsappHidden: true, showLocation: true, legalLinksDisabled: true },
+  footer: { descriptionHidden: true, whatsappLabel: "Falar por WhatsApp", description: "JE VIAGENS · Santo André/SP · desde 2017. Atendimento personalizado e experiências de viagem. Contato público: jeviagens.tur.br.", phoneHidden: true, whatsappHidden: true, showLocation: true, legalLinksDisabled: true },
   seo: { title: "Prévia — JE VIAGENS", description: "Prévia técnica isolada da JE VIAGENS, em Santo André/SP, fundada em 2017. Sem envios, vínculo de domínio ou publicação." },
 }, "JE VIAGENS");
-if (JE_VIAGENS_PREVIEW_PROFILE.dmc) JE_VIAGENS_PREVIEW_PROFILE.dmc.cta = "Explorar Portugal";
+JE_VIAGENS_PREVIEW_PROFILE.nav = STANDARD_HEADER_NAV;
+delete JE_VIAGENS_PREVIEW_PROFILE.dmc;
+delete JE_VIAGENS_PREVIEW_PROFILE.credentials;
+delete JE_VIAGENS_PREVIEW_PROFILE.team;
 ADS_PREVIEW_FIXTURES[JE_VIAGENS_PREVIEW_JOB_ID] = {
   jobId: JE_VIAGENS_PREVIEW_JOB_ID, info: JE_VIAGENS_PREVIEW_INFO, profile: JE_VIAGENS_PREVIEW_PROFILE,
   realAgency: true, strictBackendBlock: true,

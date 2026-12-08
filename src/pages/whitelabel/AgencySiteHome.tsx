@@ -1078,7 +1078,7 @@ export default function AgencySiteHome({
         const curtiSeasonEnabled = true;
         // Destinos com a Ju: set juSeasonEnabled to false to restore the original cruise authority block (kept intact in the profile).
         const juSeasonEnabled = true;
-        const seasonEnabled = profile.key === "dricaOfficial"
+        const seasonEnabled = siteStandard || profile.key === "dricaOfficial"
           || (juSeasonEnabled && profile.key === "editorialRose") || (curtiSeasonEnabled && (profile.key === "curtiViagensOfficial" || profile.key === "curtiViagensBriefing20")) || profile.key === "mundoEmCoresBriefing14" || (profile.key === "karibuBriefing21" || profile.key === "karibuOfficial") || (profile.key === "arenaBriefing23" || profile.key === "arenaOfficial") || (profile.key === "bardelliMundoPreview" || profile.key === "bardelliMundoOfficial") || (profile.key === "bagagemNaMaoBriefing19" || profile.key === "bagagemNaMaoOfficial") || (profile.key === "innovatiBriefing24" || profile.key === "innovatiOfficial") || (profile.key === "shoppingBriefing25" || profile.key === "shoppingOfficial" || profile.key === "bardelliImmPreview" || profile.key === "immOfficial") || profile.key === "pristurBriefing22" || profile.key === "pristurOfficial";
         return (
           <Fragment key={key}>
@@ -2396,7 +2396,7 @@ export default function AgencySiteHome({
           editorial
             ? profile.key === "innovatiOfficial" || shoppingHero
               ? "relative min-h-[330px] overflow-hidden md:min-h-[500px]"
-              : (profile.key === "mundoEmCoresBriefing14" || (profile.key === "karibuBriefing21" || profile.key === "karibuOfficial") || (profile.key === "arenaBriefing23" || profile.key === "arenaOfficial") || (profile.key === "bardelliMundoPreview" || profile.key === "bardelliMundoOfficial") || (profile.key === "bagagemNaMaoBriefing19" || profile.key === "bagagemNaMaoOfficial") || profile.key === "innovatiBriefing24" || (profile.key === "shoppingBriefing25" || profile.key === "immOfficial") || profile.key === "pristurBriefing22" || profile.key === "pristurOfficial")
+              : (siteStandard || profile.key === "mundoEmCoresBriefing14" || (profile.key === "karibuBriefing21" || profile.key === "karibuOfficial") || (profile.key === "arenaBriefing23" || profile.key === "arenaOfficial") || (profile.key === "bardelliMundoPreview" || profile.key === "bardelliMundoOfficial") || (profile.key === "bagagemNaMaoBriefing19" || profile.key === "bagagemNaMaoOfficial") || profile.key === "innovatiBriefing24" || (profile.key === "shoppingBriefing25" || profile.key === "immOfficial") || profile.key === "pristurBriefing22" || profile.key === "pristurOfficial")
               ? "relative overflow-hidden pb-14 md:min-h-[500px] md:pb-16 lg:h-[500px]"
               : "relative overflow-hidden pb-14 md:min-h-[500px] md:pb-16"
             : "relative overflow-hidden pb-32 md:pb-40"

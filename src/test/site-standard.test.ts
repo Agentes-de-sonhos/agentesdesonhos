@@ -1,3 +1,5 @@
+import { canSubmitFlightForAgency } from "@/lib/immFlightSpotlight";
+import { isUniversalLandingEnabled } from "@/lib/universalLandingAccess";
 import { describe, expect, it } from "vitest";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { usesSiteStandard, standardFlightAgency } from "@/lib/siteStandard";
@@ -5,6 +7,7 @@ import { canShowBagagemDisney, BAGAGEM_DISNEY_SHIPS } from "@/lib/cruiseShips/di
 
 const hosts: [string, string][] = [
   ["briefing-21-v1.preview.local", "karibu"], ["kaributurismo.com.br", "karibu"],
+  ["briefing-30-v1.preview.local", "je"],
   ["bardelli-mundo.preview.local", "bardelli"], ["bardelliviagens.com.br", "bardelli"],
 ];
 
@@ -44,7 +47,7 @@ it("a prévia editorial da Bardelli mantém o menu anterior", () => {
 });
 
 it("outras agências ficam fora do padrão até adesão explícita", () => {
-  for (const host of ["curtiviagens.com.br", "omundoemcores.com.br", "briefing-30-v1.preview.local", "bardelli-imm.preview.local", "bardelli-presentation.preview.local"]) {
+  for (const host of ["curtiviagens.com.br", "omundoemcores.com.br", "bardelli-imm.preview.local", "bardelli-presentation.preview.local"]) {
     expect(usesSiteStandard(resolveSiteProfile(host).key)).toBe(false);
   }
 });
@@ -56,4 +59,15 @@ it("a Bardelli não exibe fotos pessoais nem a marca de outra agência", () => {
     expect(profile.about?.images).toBeUndefined();
     expect(profile.about?.mural).toBeUndefined();
   }
+});
+
+it("a JE permite navegação técnica sem liberar envios nem domínios oficiais", () => {
+  expect(isUniversalLandingEnabled("briefing-30-v1.preview.local")).toBe(true);
+  expect(canSubmitFlightForAgency("je", "briefing-30-v1.preview.local", false)).toBe(false);
+  expect(usesSiteStandard(resolveSiteProfile("jeviagens.tur.br").key)).toBe(false);
+  const profile = resolveSiteProfile("briefing-30-v1.preview.local");
+  for (const key of ["signature", "highlights", "credentials", "team", "dmc"] as const) {
+    expect(profile.sections?.[key]).toBe(false);
+  }
+  expect(profile.newsletterMedia).toBeDefined();
 });

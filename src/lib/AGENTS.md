@@ -1,2 +1,4 @@
 - Shared site standard (Bagagem na Mão model): opt-in per profile key in `src/lib/siteStandard.ts`; rules live under `wl-bagagem-official` plus one `wl-std-<agency>` class overriding only `--bagagem-turquoise`/`--std-*` variables; Bagagem-only content stays keyed to its own profile. Why: one layout, per-agency colors, no content leak.
 - Standard agency calendars (`wl-bagagem-official`, including portals) use the agency primary on edges and its white-mixed tint in range middles. Why: a dark tertiary must not set range contrast, and older custom tenant calendars stay unchanged.
+
+- New standard preview agencies opt in through their synthetic profile and exact preview hosts only; flight labels can exist without live submission hosts. Why: presentation approval must not activate a tenant or send requests.

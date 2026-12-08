@@ -6,3 +6,6 @@
 - [ ] Conferir um cadastro real de ponta a ponta e a tela de bloqueio com uma conta de teste vencida: depende de uma caixa de e-mail real.
 - [x] Ajustar as cores dos calendários do padrão e conferir Bardelli e Karibu no computador e celular.
 - [x] Recuperar o painel e a foto de novidades da Bardelli e conferir sua legibilidade.
+
+- [x] Padronizar a prévia da JE Viagens e conferir menu, seis destaques, novidades e calendário em desktop/mobile.
+- [ ] Abertura com o logo oficial da JE Viagens: aguarda envio do logotipo.

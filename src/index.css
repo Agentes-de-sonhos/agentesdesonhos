@@ -2767,6 +2767,35 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --std-ring: 358 78% 40%;
 }
 
+/* JE Viagens: adesão só da prévia, identidade azul autorizada. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je {
+  --bagagem-turquoise: #164f76;
+  --mc: #164f76;
+  --primary: 204.375 68.57% 27.45%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 204.375 68.57% 27.45%;
+  --foreground: 0 0% 12%;
+  --muted-foreground: 0 0% 38%;
+  --border: 204 24% 88%;
+  --wl-mundo-gradient: linear-gradient(180deg, #fff 0%, #eef6fa 100%);
+  --std-tint: #eef6fa;
+  --std-line: #b8d8e8;
+  --std-deep: #103a57;
+  --std-footer-rgb: 22 79 118;
+  --std-map: #d4e7f1;
+  --std-map-hover: #9dc7dd;
+  --std-readable: #164f76;
+  --std-on-accent: #fff;
+  --std-ring: 204.375 68.57% 27.45%;
+}
+
+.wl-std-je :is(h1, h2, h3) { font-family: Manrope, sans-serif; }
+.wl-std-je #topo h1 { font-weight: 400; }
+@media (max-width: 767px) {
+  .wl-std-je #topo h1 { font-size: 26px; font-weight: 600; text-shadow: none !important; }
+  .wl-std-je #topo h1 + p { display: none; }
+}
+
 /* O Mundo em Cores: ações no azul da aba "Por onde você quer começar". */
 .wl-editorial.wl-mundo.wl-mundo-official {
   --mundo-action: hsl(var(--primary));
