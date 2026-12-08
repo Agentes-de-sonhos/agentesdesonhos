@@ -3,7 +3,7 @@ export const TRAVEL_INSURANCE_PATH = "/seguro-viagem";
 export const CURTI_GTA_QUOTE_URL = "https://seguro.gtawlabel.com.br/CURTIVIAGENS";
 
 // Model ready to reuse, but public activation must be explicit for each agency.
-const enabledServiceLandingHosts = new Set(["shoppingviagens.com.br", "immturismo.com.br", "bagagemnamao.com.br", "curtiviagens.com.br", "kaributurismo.com.br", "bardelliviagens.com.br"]);
+const enabledServiceLandingHosts = new Set(["shoppingviagens.com.br", "immturismo.com.br", "bagagemnamao.com.br", "curtiviagens.com.br", "kaributurismo.com.br", "bardelliviagens.com.br", "omundoemcores.com.br"]);
 
 const normalizedHost = (value: string) => value.trim().toLowerCase().replace(/\.$/, "").replace(/^www\./, "");
 
@@ -17,6 +17,10 @@ export function isImmServiceLanding(host: string) {
 
 export function isBagagemServiceLanding(host: string) {
   return normalizedHost(host) === "bagagemnamao.com.br";
+}
+
+export function isMundoServiceLanding(host: string) {
+  return normalizedHost(host) === "omundoemcores.com.br";
 }
 
 export function isCurtiServiceLanding(host: string) {

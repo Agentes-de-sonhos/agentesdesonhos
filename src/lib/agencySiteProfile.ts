@@ -1343,6 +1343,14 @@ const PROFILE_BY_HOSTNAME: Record<string, AgencySiteProfileKey> = {
   "www.bardelliviagens.com.br": "bardelliMundoOfficial",
 };
 
+const ELAS_VIAJAM_SPECIALTY: AgencySiteNavItem = { label: "Grupos Elas Viajam", to: "/circuitos/tailandia-2027", children: [
+          { label: "Tailândia", to: "/circuitos/tailandia-2027" },
+          { label: "Mendoza & Vendimia", to: "/circuitos/mendoza-vendimia-2027" },
+          { label: "Egito & Nilo", to: "/circuitos/egito-nilo-2027" },
+          { label: "Tunísia", to: "/circuitos/tunisia-2027" },
+          { label: "Singapura & Bali", to: "/circuitos/singapura-bali-2027" },
+        ] };
+
 const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
   classic: CLASSIC,
   editorialDmc: EDITORIAL_DMC,
@@ -1394,13 +1402,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
           { label: "Parques e experiências", to: "/#ingressos-orlando" },
         ] },
         BAGAGEM_DISNEY_MENU,
-        { label: "Grupos Elas Viajam", to: "/circuitos/tailandia-2027", children: [
-          { label: "Tailândia", to: "/circuitos/tailandia-2027" },
-          { label: "Mendoza & Vendimia", to: "/circuitos/mendoza-vendimia-2027" },
-          { label: "Egito & Nilo", to: "/circuitos/egito-nilo-2027" },
-          { label: "Tunísia", to: "/circuitos/tunisia-2027" },
-          { label: "Singapura & Bali", to: "/circuitos/singapura-bali-2027" },
-        ] },
+        ELAS_VIAJAM_SPECIALTY,
         { label: "Resorts no Brasil", to: "/#resorts" },
         { label: "Cruzeiros Temporada Brasileira 26/27", to: "/#autoridade" },
         { label: "Club Med", to: "/#campanhas" },
@@ -1753,7 +1755,45 @@ export function resolveProfileKey(hostname?: string | null): AgencySiteProfileKe
   return generatorPreviewContext(hostname)?.profile.key ?? PROFILE_BY_HOSTNAME[normalizeHost(hostname)] ?? "classic";
 }
 
+// Aplique somente nos domínios publicados. O perfil-base de briefing é
+// reutilizado em outras agências e não deve carregar este menu nem a vitrine.
+const MUNDO_EM_CORES_OFFICIAL_PROFILE: AgencySiteProfile = {
+  ...MUNDO_EM_CORES_PREVIEW_PROFILE,
+  navDensity: "compact",
+  hideHeaderBlog: true,
+  nav: [
+    { label: "Início", to: "/" },
+    { label: "Destaques", to: "/#destinos" },
+    { label: "Especialidades", to: "/#ingressos-orlando", children: [
+      { label: "Orlando", to: "/#ingressos-orlando", children: [
+        { label: "Disney", to: "/disney" },
+        { label: "Universal", to: "/universal" },
+        { label: "Parques e experiências", to: "/#ingressos-orlando" },
+      ] },
+      { ...BAGAGEM_DISNEY_MENU, label: "Cruzeiros Disney" },
+      { label: "Temporada Brasileira de Cruzeiros 26/27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
+      { label: "Resorts no Brasil", to: "/resorts-brasil" },
+      { label: "Club Med", to: "/club-med-neve" },
+      ELAS_VIAJAM_SPECIALTY,
+      { label: "Especialista Xcaret", to: "/xcaret" },
+      // Norwegian Cruise Line / Navio Luna é acrescentado por withLunaSpecialty.
+    ] },
+    { label: "Locação de Carro", to: CAR_RENTAL_PATH },
+    { label: "Seguro Viagem", to: TRAVEL_INSURANCE_PATH },
+    ...MUNDO_EM_CORES_PREVIEW_PROFILE.nav!.filter(item => item.label === "Sobre"),
+  ],
+  sections: {
+    ...MUNDO_EM_CORES_PREVIEW_PROFILE.sections,
+    destinations: { enabled: true, order: 2 },
+    modules: { enabled: true, order: 2.5 },
+    flights: { enabled: true, order: 4.25 },
+  },
+  clubMedSnowHome: { enabled: true, videoUrl: bagagemClubMedVideo.url },
+};
+
 /** Perfil editorial completo do hostname (default: `classic`, sem overrides). */
 export function resolveSiteProfile(hostname?: string | null): AgencySiteProfile {
+  const host = normalizeHost(hostname);
+  if (host === "omundoemcores.com.br" || host === "www.omundoemcores.com.br") return MUNDO_EM_CORES_OFFICIAL_PROFILE;
   return generatorPreviewContext(hostname)?.profile ?? PROFILES[resolveProfileKey(hostname)];
 }

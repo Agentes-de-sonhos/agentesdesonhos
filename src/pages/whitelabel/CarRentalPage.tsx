@@ -1,5 +1,5 @@
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
-import { isBagagemServiceLanding, isCurtiServiceLanding, isImmServiceLanding, isShoppingServiceLanding } from "@/lib/agencyServiceLandings";
+import { isBagagemServiceLanding, isCurtiServiceLanding, isImmServiceLanding, isMundoServiceLanding, isShoppingServiceLanding } from "@/lib/agencyServiceLandings";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
 import { SEO } from "@/components/seo/SEO";
 import CarRentalContent, { carRentalQuestions } from "@/components/carRental/CarRentalContent";
@@ -15,6 +15,7 @@ export default function CarRentalPage({ hostname, preview, info }: { hostname: s
   const imm = isImmServiceLanding(hostname);
   const bagagem = isBagagemServiceLanding(hostname);
   const curti = isCurtiServiceLanding(hostname);
-  const homeFaq = imm || bagagem || curti || isShoppingServiceLanding(hostname);
-  return <><SEO title="Locação de carro no Brasil e no exterior" description="Solicite uma cotação de aluguel de carro para o seu roteiro, com orientação para comparar as condições da locação." noindex={preview} />{preview ? <CarRentalContent preview hideFaq={homeFaq} /> : <LiveCarRental hostname={hostname} hideFaq={homeFaq} />}{homeFaq && <ShoppingServiceFaq agencyName={imm ? "IMM Viagens e Turismo" : bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : undefined} hostname={hostname} info={info} questions={carRentalQuestions} topic="locação de carro" preview={preview} />}</>;
+  const mundo = isMundoServiceLanding(hostname);
+  const homeFaq = imm || bagagem || curti || mundo || isShoppingServiceLanding(hostname);
+  return <><SEO title="Locação de carro no Brasil e no exterior" description="Solicite uma cotação de aluguel de carro para o seu roteiro, com orientação para comparar as condições da locação." noindex={preview} />{preview ? <CarRentalContent preview hideFaq={homeFaq} /> : <LiveCarRental hostname={hostname} hideFaq={homeFaq} />}{homeFaq && <ShoppingServiceFaq agencyName={imm ? "IMM Viagens e Turismo" : bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : mundo ? "O Mundo em Cores" : undefined} hostname={hostname} info={info} questions={carRentalQuestions} topic="locação de carro" preview={preview} />}</>;
 }

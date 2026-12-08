@@ -33,7 +33,7 @@ import { offerInChannel } from "@/lib/offers";
 import { OrlandoTicketsSection } from "@/components/orlando/OrlandoTicketsSection";
 import { safeWhatsappGroupUrl } from "@/lib/agencyInspirationLead";
 import { SocialStrip } from "@/components/whitelabel/SocialStrip";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Plane, BedDouble, Car, Bus, Ticket, ShieldCheck, Ship, Compass,
@@ -72,6 +72,7 @@ import { pinkFridayMode } from "@/lib/pinkFriday";
 /** Seção sintética (só O Mundo em Cores), fora do catálogo de seções. */
 const CRUISE_SEASON_TEASER_KEY = "cruiseSeasonTeaser" as AgencySectionKey;
 const BAGAGEM_FLIGHT_SEARCH_KEY = "bagagemFlightSearch" as AgencySectionKey;
+const MUNDO_CLUB_MED_KEY = "mundoClubMed" as AgencySectionKey;
 const NOVEMBER_TEASER_KEY = "novemberTeaser" as AgencySectionKey;
 const PINK_FRIDAY_TEASER_KEY = "pinkFridayTeaser" as AgencySectionKey;
 import { AgencyDmcSection } from "@/components/whitelabel/AgencyDmcSection";
@@ -612,6 +613,7 @@ export default function AgencySiteHome({
   /** Agências que aderiram ao padrão, exceto a própria referência (Bagagem). */
   const standardTenant = siteStandard && profile.key !== "bagagemNaMaoOfficial";
   const destinosJuFlightHome = isDestinosJuFlightHost(hostname);
+  const mundoOfficial = isMundoSeoHost(hostname);
   const additionalFlightAgency = !noindex ? additionalFlightAgencyForHost(hostname) : undefined;
   const showReplicaOffers = !profile.demo && !profile.presentation && hasReplicatedOffersHome(hostname);
   const replicaOffers = usePublicOffers(hostname, showReplicaOffers || siteStandard);
@@ -708,6 +710,16 @@ export default function AgencySiteHome({
       }
       resolved.sort((a, b) => a.order - b.order);
     }
+    if (mundoOfficial) {
+      const highlightsIndex = resolved.findIndex(({ key }) => key === "destinations");
+      if (highlightsIndex >= 0) resolved.splice(highlightsIndex, 0, {
+        key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: 1.9,
+      });
+      const seasonIndex = resolved.findIndex(({ key }) => key === "authority");
+      if (seasonIndex >= 0) resolved.splice(seasonIndex + 1, 0, {
+        key: MUNDO_CLUB_MED_KEY, label: "Club Med", enabled: true, order: 4.75,
+      });
+    }
     if (siteStandard) {
       const resortsIndex = resolved.findIndex(({ key }) => key === "resorts");
       if (resortsIndex >= 0) {
@@ -728,7 +740,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, mundoOfficial]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -838,6 +850,7 @@ export default function AgencySiteHome({
   }, [paused, slides.length]);
 
   const current = slides[slide];
+  const mundoSignpostHero = mundoOfficial && current?.image === DESTINATION_IMAGES.heroMundoPlacasFoto;
   const innovatiCruiseHeadline = innovatiOfficial && current?.title === "Seu próximo destino pode começar no mar";
   // Keep the Belvedere roof in frame on wide screens while revealing the gardens below.
   const immViennaHero = profile.key === "immOfficial" && current?.image === DESTINATION_IMAGES.immViennaNight;
@@ -856,8 +869,7 @@ export default function AgencySiteHome({
     amandaRight: "object-[74%_24%] sm:object-[72%_24%] md:object-[72%_24%]",
     // O Mundo em Cores slide 3: rostos das quatro no topo — ancora no alto.
     mundoGrupoFaces: "object-[80%_28%] md:object-[center_28%]",
-    // O Mundo em Cores slide 1: no celular o recorte horizontal ancora à direita
-    // para as placas permanecerem no quadro; no desktop elas já cabem inteiras.
+    // Preserva o enquadramento anterior nas prévias que não são do site oficial.
     mundoPlacas: "object-[right_center] md:object-center",
   }[current.focalPoint ?? ""] ?? "object-center";
   const waHref = wa
@@ -1205,7 +1217,7 @@ export default function AgencySiteHome({
         if (profile.key === "immOfficial") {
           return <AgencyOffersHomeSection key={key} hostname={info.hostname} container={container} />;
         }
-        if (profile.clubMedSnowHome?.enabled) {
+        if (!mundoOfficial && profile.clubMedSnowHome?.enabled) {
           return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle={bagagemOfficial || profile.key === "bagagemNaMaoBriefing19"} desktopVideoRight={bagagemOfficial} />;
         }
         {
@@ -1267,11 +1279,18 @@ export default function AgencySiteHome({
         );
         }
 
-      case "flights":
-        return standardFlights ? <ImmFlightSpotlight key={key} agency={standardFlights} container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
+      case "flights": {
+        const flightAgency = standardFlights ?? (mundoOfficial ? additionalFlightAgency : undefined);
+        return flightAgency ? <ImmFlightSpotlight key={key} agency={flightAgency} container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
+      }
+
+      case MUNDO_CLUB_MED_KEY:
+        return mundoOfficial && profile.clubMedSnowHome?.enabled
+          ? <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} desktopVideoRight />
+          : null;
 
       case BAGAGEM_FLIGHT_SEARCH_KEY:
-        return siteStandard ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
+        return siteStandard || mundoOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
 
       case "offers":
         if (siteStandard && !hasPublishedHomeOffers) return null;
@@ -2076,7 +2095,7 @@ export default function AgencySiteHome({
                 window.parent !== window && /^https:\/\/lovable\.dev(?:\/|$)/.test(document.referrer)) &&
               <ImmFlightSpotlight container={container} />}
             {destinosJuFlightHome && <ImmFlightSpotlight agency="ju" container={container} />}
-            {additionalFlightAgency && !siteStandard && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
+            {additionalFlightAgency && !siteStandard && !mundoOfficial && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
             {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
@@ -2403,6 +2422,7 @@ export default function AgencySiteHome({
         }
         style={editorial ? {
           // Reserve space for the rising quote panel and its heading without clipping hero controls.
+          ...(mundoSignpostHero ? { "--mundo-quote-overlap": topOverlap } as CSSProperties : {}),
           paddingBottom: profile.key === "innovatiOfficial"
             ? (showRequests ? Math.round(quoteHalf) : 0) + 56
             : `calc(${topOverlap} + ${shoppingHero ? "2rem" : "1.5rem"})`,
@@ -2413,7 +2433,21 @@ export default function AgencySiteHome({
         aria-label="Destaques da agência"
       >
         <div className="absolute inset-0">
-          {current.image && HERO_VIDEO_BY_IMAGE[current.image] ? (
+          {mundoSignpostHero ? (
+            <div className="absolute inset-0 bg-gradient-to-b from-[#255792] via-[#2c7196] to-[#163c4f]">
+              {/* Keep the sign in the safe area above the quote card, at the original aspect ratio. */}
+              <img src={current.image} alt="" aria-hidden="true"
+                className="absolute inset-0 h-full w-full object-cover object-left [mask-image:linear-gradient(to_right,black_49%,transparent_68%)]" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_30%)] md:w-[78%] md:[mask-image:linear-gradient(to_right,transparent,black_55%)]">
+                <img src={current.image} alt="Placas: Viagens, Artes, Novidades, Criando Memórias." data-mundo-signpost-photo
+                  className="absolute -top-[2%] right-0 w-auto max-w-none"
+                  style={{
+                    height: "calc((100% - var(--mundo-quote-overlap)) * 1.13)",
+                    maskImage: "linear-gradient(to bottom, black 75%, transparent 94%)",
+                  }} />
+              </div>
+            </div>
+          ) : current.image && HERO_VIDEO_BY_IMAGE[current.image] ? (
             <video
               key={HERO_VIDEO_BY_IMAGE[current.image]}
               src={HERO_VIDEO_BY_IMAGE[current.image]}
@@ -2478,7 +2512,7 @@ export default function AgencySiteHome({
                 : editorial && profile.heroPresentation?.actionsPlacement !== "right"
                 ? AGENCY_HERO_COPY_CLASS
                 : "w-full"
-            }`}
+            } ${mundoSignpostHero ? "max-w-[62%] md:max-w-[65%]" : ""}`}
           >
           {editorial ? (
             <p className="mb-4 inline-flex max-w-full items-center gap-2 whitespace-nowrap text-[clamp(9px,2.6vw,11px)] font-bold uppercase tracking-[0.12em] wl-hero-kicker md:mb-5 md:tracking-[0.18em] text-white [&_svg]:text-white">

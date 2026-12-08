@@ -9,6 +9,7 @@ const LOVABLE_EDITOR_RUNNER = /^(?:[a-z0-9-]+\.)+lovableproject(?:-dev)?\.com$/;
 const IMM_OFFICIAL_HOSTS = ["immturismo.com.br", "www.immturismo.com.br"];
 const JU_OFFICIAL_HOSTS = ["destinoscomaju.com.br", "www.destinoscomaju.com.br"];
 const NEW_FLIGHT_AGENCIES = {
+  mundo: { name: "O Mundo em Cores", hosts: ["omundoemcores.com.br", "www.omundoemcores.com.br"] },
   blessing: { name: "Blessingtravel", hosts: [] },
   requinte: { name: "Requinte Turismo", hosts: [] },
   je: { name: "JE VIAGENS", hosts: [] },

@@ -76,25 +76,25 @@ describe("O Mundo em Cores approved isolated presentation", () => {
     expect(profile.socialStrip?.links[0].network).toBe("instagram");
   });
 
-  it("menu na ordem pedida: Especialidades guarda Cruzeiros 26 e 27, depois Destinos e Sobre", () => {
+  it("mantém as páginas e a ordem da versão anterior na prévia de briefing", () => {
+    const links = resolveSiteProfile("briefing-14-v1.preview.local").nav ?? [];
+    expect(links.map(l => l.label)).toEqual(["Início", "Especialidades", "Destinos", "Sobre"]);
+    expect(links[1].children?.map(c => c.label)).toEqual(["Orlando", "Xcaret", "Resorts no Brasil", "Cruzeiros 26 e 27"]);
+  });
+
+  it("exibe o menu aprovado no domínio oficial, mantendo o Navio Luna por último", () => {
     const links = siteNavLinks("www.omundoemcores.com.br");
-    expect(links.map((l) => l.label)).toEqual([
-      "Início",
-      "Especialidades",
-      "Destinos",
-      "Sobre",
+    expect(links.map(l => l.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de Carro", "Seguro Viagem", "Sobre"]);
+    const specialties = links[2].children!;
+    expect(specialties.map(c => c.label)).toEqual([
+      "Orlando", "Cruzeiros Disney", "Temporada Brasileira de Cruzeiros 26/27", "Resorts no Brasil",
+      "Club Med", "Grupos Elas Viajam", "Especialista Xcaret", "Norwegian Cruise Line",
     ]);
-    const especialidades = links.find((l) => l.label === "Especialidades");
-    expect(especialidades?.children?.map((c) => c.label)).toEqual([
-      "Orlando",
-      "Xcaret",
-      "Resorts no Brasil",
-      "Cruzeiros 26 e 27",
-    ]);
-    expect(especialidades?.children?.at(-1)?.to).toBe("/cruzeiros/temporada-brasileira-2026-2027");
-    // O link da temporada não volta duplicado no topo do menu.
+    expect(specialties[1].children).toHaveLength(8);
+    expect(specialties[5].children).toHaveLength(5);
+    expect(specialties[7].children?.[0]).toEqual({ label: "Navio Luna", to: "/cruzeiros/ncl/norwegian-luna" });
     const seasonPath = "/cruzeiros/temporada-brasileira-2026-2027";
-    expect(links.filter((l) => l.to === seasonPath)).toHaveLength(0);
+    expect(links.filter(l => l.to === seasonPath)).toHaveLength(0);
     expect(JSON.stringify(links).split(seasonPath).length - 1).toBe(1);
   });
 });
