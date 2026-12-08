@@ -135,7 +135,9 @@ export function siteThemeRootClass(hostname?: string | null): string {
     // O Mundo em Cores: acabamento claro próprio, só no host da prévia.
     const h = normalizeHost(hostname);
     const extra =
-      h === "briefing-30-v1.preview.local"
+      h === "briefing-31-v1.preview.local"
+        ? " wl-mundo wl-bagagem-official wl-std-blessing"
+        : h === "briefing-30-v1.preview.local"
         ? " wl-mundo wl-bagagem-official wl-std-je"
         : h === "dricaviagens.com.br" || h === "www.dricaviagens.com.br"
         ? " wl-drica wl-drica-official"

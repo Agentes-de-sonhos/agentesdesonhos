@@ -3296,6 +3296,9 @@ export const BLESSING_PREVIEW_INFO: AgencyDomainInfo = {
 const BLESSING_CONTACTS = "WhatsApp 11 5565-5560, e-mail samantha@blessingtravel.com.br, Instagram @agenciablessingtravel e site www.blessingtravel.com.br";
 export const BLESSING_PREVIEW_PROFILE = buildGoldStandardProfile("blessingBriefing31", {
   textualWordmark: true, navDensity: "compact", cruiseSeasonInNav: false,
+  headerNav: STANDARD_HEADER_NAV,
+  sections: { ...STANDARD_SECTIONS, signature: false, highlights: false, credentials: false, team: false, dmc: false },
+  newsletterMedia: { src: pristurNewsletterWing.url, alt: "Asa de avião vista da janela durante o voo" },
   heroPresentation: { kicker: "SÃO PAULO · SP · DESDE 2011", overlay: "strongLeft", titleWeight: "regular", cta: { label: "Planejar minha viagem", service: "pacotes" } },
   hero: [
     { title: "Blessingtravel", subtitle: "Consultoria completa para diferentes viagens, com planejamento para você viajar com tranquilidade.", image: "heroVarenna", enabled: true, order: 1 },
@@ -3332,6 +3335,7 @@ export const BLESSING_PREVIEW_PROFILE = buildGoldStandardProfile("blessingBriefi
     { key: "america-sul", title: "América do Sul", label: "Inspiração", text: "Paisagens sul-americanas como ideia de roteiro, sem oferta presumida.", image: "europa", service: "pacotes", enabled: true, order: 3 },
     { key: "brasil", title: "Brasil", label: "Ex.: resorts no Nordeste", text: "Explore o catálogo compartilhado de resorts como inspiração.", image: "resort", service: "hospedagem", href: "/resorts-brasil", ctaLabel: "Ver resorts", enabled: true, order: 4 },
     { key: "cruzeiros", title: "Cruzeiros", label: "Ex.: Caribe", text: "Roteiros marítimos como inspiração; condições a confirmar com a agência.", image: "litoral", service: "cruzeiros", enabled: true, order: 5 },
+    { key: "casais", title: "Viagens a dois", label: "Sob medida", text: "Destinos e experiências para aproveitar juntos, com planejamento adaptado ao casal.", image: "europa", service: "pacotes", enabled: true, order: 6 },
   ],
   highlights: [
     { title: "Viagens sob medida", text: "Roteiros personalizados para o seu momento.", service: "pacotes", cta: "Pensar meu roteiro" },
@@ -3339,7 +3343,7 @@ export const BLESSING_PREVIEW_PROFILE = buildGoldStandardProfile("blessingBriefi
     { title: "Cruzeiros", text: "Inspirações a bordo para casais, famílias e grupos.", service: "cruzeiros", cta: "Conversar sobre cruzeiros" },
   ],
   about: {
-    kicker: "NOSSA HISTÓRIA", title: "Blessingtravel, desde 2011", image: "heroVarenna",
+    kicker: "QUEM CUIDA DA SUA VIAGEM", title: "Blessingtravel, desde 2011", image: "heroVarenna",
     text: "A Blessingtravel nasceu da paixão de sua fundadora pelo universo das viagens. Fundada em 2011 em São Paulo/SP, a agência oferece consultoria completa para diferentes viagens, com planejamento pensado para que cada cliente viaje com tranquilidade.\n\nSão 23 anos de experiência no turismo, com consultoria especializada, experiências personalizadas e cuidado em cada detalhe. Viagens sob medida, cruzeiros, famílias e parques estão entre as especialidades, para casais, famílias com crianças e grupos de amigos.\n\nO suporte durante a viagem faz parte do atendimento: em um dos casos compartilhados pela agência, uma cliente recebeu suporte remoto no aeroporto de Roma para localizar a área de embarque. Os canais públicos informados são " + BLESSING_CONTACTS + ".",
     badge: { value: "Desde 2011", label: "Blessingtravel" }, showLocation: true,
     facts: ["São Paulo/SP", "Fundada em 2011", "23 anos de experiência no turismo"],
@@ -3379,12 +3383,13 @@ export const BLESSING_PREVIEW_PROFILE = buildGoldStandardProfile("blessingBriefi
     destinations: { kicker: "DESTINOS", title: "Inspirações pelo Brasil e pelo mundo", subtitle: "Imagens do acervo compartilhado como inspiração, sem oferta ou disponibilidade presumidas." },
     highlights: { kicker: "MOMENTOS DE VIAGEM", title: "Experiências que combinam com você", subtitle: "Para casais, famílias com crianças e grupos de amigos." },
     differentials: { kicker: "POR QUE VIAJAR CONOSCO", title: "O cuidado da Blessingtravel", subtitle: "Especialista, roteiros personalizados, suporte e planejamento detalhado." },
-    concierge: { kicker: "ATENDIMENTO", title: "Da conversa ao embarque", subtitle: "Proposta de apresentação do atendimento; condições a combinar com a agência." },
+    concierge: { kicker: "COMO FUNCIONA", title: "Da conversa ao embarque", subtitle: "Proposta de apresentação do atendimento; condições a combinar com a agência." },
     avaliacoes: { kicker: "EXEMPLO DE APRESENTAÇÃO", title: "Experiências de quem viaja", subtitle: "Avaliações ilustrativas de demonstração, não são depoimentos reais nem avaliações do Google." },
-    faq: { kicker: "DÚVIDAS FREQUENTES", title: "Conheça a Blessingtravel" },
-    newsletter: { title: "Inspirações da Blessingtravel", subtitle: "Formulário demonstrativo, sem inscrição ou envio nesta prévia técnica." },
+    faq: { kicker: "ANTES DE SOLICITAR", title: "Conheça a Blessingtravel" },
+    newsletter: { kicker: "NOVIDADES DA BLESSINGTRAVEL", cta: "Quero receber novidades", title: "Inspirações da Blessingtravel", subtitle: "Formulário demonstrativo, sem inscrição ou envio nesta prévia técnica." },
   },
-  footer: { description: "Blessingtravel Viagens e Turismo Ltda · São Paulo/SP · desde 2011. Consultoria completa para diferentes viagens.", phoneHidden: true, whatsappHidden: true, showLocation: true, legalLinksDisabled: true },
+  footer: { description: "Blessingtravel Viagens e Turismo Ltda · São Paulo/SP · desde 2011. Consultoria completa para diferentes viagens.", phoneHidden: true, whatsappLabel: "Falar por WhatsApp", whatsapp: "(11) 5565-5560", email: "samantha@blessingtravel.com.br", showLocation: true, legalLinksDisabled: true },
+  socialStrip: { title: "Acompanhe a Blessingtravel", links: [{ network: "instagram", url: "https://www.instagram.com/agenciablessingtravel/" }] },
   seo: { title: "Prévia — Blessingtravel", description: "Prévia técnica isolada da Blessingtravel, em São Paulo/SP, fundada em 2011. Sem envios, vínculo de domínio ou publicação." },
 }, "Blessingtravel");
 if (BLESSING_PREVIEW_PROFILE.dmc) BLESSING_PREVIEW_PROFILE.dmc.cta = "Explorar Portugal";

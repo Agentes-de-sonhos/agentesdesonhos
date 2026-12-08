@@ -11,3 +11,6 @@
 - [x] Aplicar e conferir o logo oficial da JE na abertura pulsante, cabeçalho e favicon da prévia em desktop/mobile (39 testes aprovados).
 
 - [x] Padronizar a Requinte Turismo: abertura, menu, seis destaques, novidades e calendário conferidos em desktop/mobile; páginas Disney, Universal, locação e Disney Magic abertas; 32 testes aprovados.
+
+- [ ] Padronizar e conferir a prévia da Blessingtravel em desktop/mobile.
+- [ ] Aplicar logo e cores oficiais da Blessingtravel: aguarda envio do logotipo.

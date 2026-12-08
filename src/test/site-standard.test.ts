@@ -9,6 +9,7 @@ const hosts: [string, string][] = [
   ["briefing-21-v1.preview.local", "karibu"], ["kaributurismo.com.br", "karibu"],
   ["briefing-30-v1.preview.local", "je"],
   ["briefing-26-v1.preview.local", "requinte"],
+  ["briefing-31-v1.preview.local", "blessing"],
   ["bardelli-mundo.preview.local", "bardelli"], ["bardelliviagens.com.br", "bardelli"],
 ];
 
@@ -79,4 +80,15 @@ it("a Requinte mantém a prévia isolada sem liberar domínio nem envios", () =>
   expect(isUniversalLandingEnabled("briefing-26-v1.preview.local")).toBe(true);
   expect(resolveSiteProfile("briefing-26-v1.preview.local").newsletterMedia).toBeDefined();
   expect(resolveSiteProfile("briefing-26-v1.preview.local").authority).toBeDefined();
+});
+
+it("a Blessing mantém identidade neutra, seção de cruzeiros e envios bloqueados", () => {
+  const profile = resolveSiteProfile("briefing-31-v1.preview.local");
+  expect(profile.textualWordmark).toBe(true);
+  expect(profile.authority).toBeDefined();
+  expect(profile.newsletterMedia).toBeDefined();
+  expect(canSubmitFlightForAgency("blessing", "briefing-31-v1.preview.local", false)).toBe(false);
+  expect(canSubmitFlightForAgency("blessing", "blessingtravel.com.br", false)).toBe(false);
+  expect(isUniversalLandingEnabled("briefing-31-v1.preview.local")).toBe(true);
+  expect(usesSiteStandard(resolveSiteProfile("blessingtravel.com.br").key)).toBe(false);
 });

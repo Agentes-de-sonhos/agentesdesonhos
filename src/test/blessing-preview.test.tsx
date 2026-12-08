@@ -5,7 +5,6 @@ import { BLESSING_PREVIEW_JOB_ID, BLESSING_PREVIEW_PATH, BLESSING_PREVIEW_INFO a
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteTheme, siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { resolveAgencyFaviconUrl, resolveAgencyLogoUrl } from "@/lib/agencySiteBrand";
-import { GOLD_STANDARD_SECTION_ORDER } from "@/lib/goldStandardSiteTemplate";
 import { resolveSections } from "@/lib/agencySiteConfig";
 import { deriveTertiaryColor } from "@/lib/brandTheme";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
@@ -49,7 +48,7 @@ describe("Blessingtravel — briefing-31-v1", () => {
     expect(info.tertiary_color).toBe("#F6F6F8");
     expect(deriveTertiaryColor).toBeTypeOf("function");
     expect(resolveSiteTheme(info.hostname)).toBe("siteBaseEditorial");
-    expect(siteThemeRootClass(info.hostname)).toBe(siteThemeRootClass("sitelab.local"));
+    expect(siteThemeRootClass(info.hostname)).toContain("wl-std-blessing");
   });
   it("never resolves an unconfirmed logo or another agency favicon", () => {
     expect(info.logo_url).toBeNull();
@@ -69,20 +68,20 @@ describe("Blessingtravel — briefing-31-v1", () => {
     expect(profile.footer?.address).toBeUndefined();
     expect(profile.footer?.cnpj).toBeUndefined();
     expect(profile.footer?.legalName).toBeUndefined();
-    expect(profile.footer?.email).toBeUndefined();
+    expect(profile.footer?.email).toBe("samantha@blessingtravel.com.br");
     expect(profile.footer?.instagram).toBeUndefined();
-    expect(profile.footer?.whatsapp).toBeUndefined();
+    expect(profile.footer?.whatsapp).toBe("(11) 5565-5560");
     expect(profile.about?.ownerName).toBeUndefined();
     expect(profile.about?.credential).toBeUndefined();
-    expect(profile.socialStrip).toBeUndefined();
+    expect(profile.socialStrip?.links[0].url).toBe("https://www.instagram.com/agenciablessingtravel/");
     expect(profile.testimonials).toBeUndefined();
     expect(profile.seo?.canonical).toBeUndefined();
   });
   it("retains the complete gold-standard inventory and shared product continuities", () => {
-    expect(resolveSections(profile.sections).map(s => s.key)).toEqual(GOLD_STANDARD_SECTION_ORDER);
+    expect(resolveSections(profile.sections).map(s => s.key)).toEqual(["flights", "offers", "blog", "destinations", "orlando", "authority", "resorts", "about", "differentials", "concierge", "faq", "newsletter"]);
     expect(resolveAdsPreviewFixture(BLESSING_PREVIEW_JOB_ID)?.pages).toMatchObject({ xcaret: expect.any(Object), resorts: expect.any(Object), orlandoTickets: true, visa: true, dmc: true, editorial: true });
     expect(profile.modules).toHaveLength(6);
-    expect(profile.destinations).toHaveLength(5);
+    expect(profile.destinations).toHaveLength(6);
     expect(profile.differentials).toHaveLength(4);
     expect(profile.conciergePoints).toHaveLength(4);
   });

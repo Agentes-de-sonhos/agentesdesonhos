@@ -3314,3 +3314,31 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-std-requinte #topo h1 { font-size: 26px; font-weight: 600; text-shadow: none !important; }
   .wl-std-requinte #topo h1 + p { display: none; }
 }
+
+/* Blessing: apresentação neutra enquanto logo e paleta oficial aguardam envio. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-blessing {
+  --bagagem-turquoise: #0f1729;
+  --mc: #0f1729;
+  --primary: 221.54 46.43% 10.98%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 221.54 46.43% 10.98%;
+  --foreground: 0 0% 12%;
+  --muted-foreground: 0 0% 38%;
+  --border: 222 16% 88%;
+  --wl-mundo-gradient: linear-gradient(180deg, #fff 0%, #f6f6f8 100%);
+  --std-tint: #f6f6f8;
+  --std-line: #d3d7df;
+  --std-deep: #0f1729;
+  --std-footer-rgb: 15 23 41;
+  --std-map: #e0e3e9;
+  --std-map-hover: #bac1cf;
+  --std-readable: #0f1729;
+  --std-on-accent: #fff;
+  --std-ring: 221.54 46.43% 10.98%;
+}
+.wl-std-blessing :is(h1, h2, h3) { font-family: Manrope, sans-serif; }
+.wl-std-blessing #topo h1 { font-weight: 400; }
+@media (max-width: 767px) {
+  .wl-std-blessing #topo h1 { font-size: 26px; font-weight: 600; text-shadow: none !important; }
+  .wl-std-blessing #topo h1 + p { display: none; }
+}
