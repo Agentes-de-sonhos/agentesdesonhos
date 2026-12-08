@@ -70,7 +70,7 @@ import { AGENCY_HIGHLIGHTS_LABEL, sectionOverrideEnabled } from "@/lib/agencySit
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 import { useAgencyBrowserTitle } from "@/hooks/useAgencyBrowserTitle";
 import { AgencyAssistLauncher } from "@/components/whitelabel/AgencyAssistLauncher";
-import { CadasturSeal, cadasturCertificateFor } from "@/components/whitelabel/CadasturSeal";
+import { CadasturSeal, cadasturCertificateFor, isImmCadasturHostname } from "@/components/whitelabel/CadasturSeal";
 
 /** Selo Cadastur: somente agências com certificado cadastrado no componente compartilhado. */
 const showCadastur = (hostname?: string | null) => cadasturCertificateFor(hostname) !== null;
@@ -189,7 +189,7 @@ export function AgencyBrandBar({
   }
 
   const karibuHeader = ["karibuBriefing21", "karibuOfficial"].includes(resolveSiteProfile(info.hostname).key);
-  const showMobileCadastur = karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial" || navProfile.key === "bagagemNaMaoOfficial";
+  const showMobileCadastur = isImmCadasturHostname(info.hostname) || karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial" || navProfile.key === "bagagemNaMaoOfficial";
 
   if (editorial) {
     const mainLinks = navAll.filter((l) => l.to !== "/area-do-cliente");

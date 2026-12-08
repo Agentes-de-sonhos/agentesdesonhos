@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import cadasturSeal from "@/assets/whitelabel/selo-cadastur.png.asset.json";
@@ -17,11 +17,19 @@ interface CadasturCertificate {
   validityLabel?: string;
 }
 
+export const isImmCadasturHostname = (hostname?: string | null) =>
+  hostname === "immturismo.com.br" || hostname === "www.immturismo.com.br";
+
 /** Certificado por agência autorizada (hostname). */
 export function cadasturCertificateFor(hostname?: string | null): CadasturCertificate | null {
   const generator = generatorPreviewContext(hostname);
   if (generator) return generator.draft.navigation.cadastur && (generator.draft.institutional.cadastur || generator.draft.institutional.certificate) ? { url: generator.draft.institutional.certificate || "", agency: generator.profile.about?.title || "Agência" } : null;
   const h = hostname ?? "";
+  if (isImmCadasturHostname(h)) return {
+    url: "/imm-turismo/certificado-cadastur-2026-2028.pdf",
+    agency: "IMM Turismo",
+    validityLabel: "04/12/2026 a 04/12/2028",
+  };
   if (h === "bagagemnamao.com.br" || h === "www.bagagemnamao.com.br") return {
     url: "/bagagem-na-mao/certificado-cadastur.webp",
     agency: "Bagagem na Mão Viagens",
@@ -63,6 +71,37 @@ export function cadasturCertificateFor(hostname?: string | null): CadasturCertif
 /** Selo Cadastur clicável que abre o certificado em pop-up (fundo preto 75%). */
 export function CadasturSeal({ className, lazy, hostname }: { className: string; lazy?: boolean; hostname?: string | null }) {
   const [open, setOpen] = useState(false);
+  const imm = isImmCadasturHostname(hostname);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const tooltipId = useId();
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [tipPosition, setTipPosition] = useState<{ left: number; top: number; width: number; above: boolean } | null>(null);
+  const showImmTip = imm && !open && (hovered || focused);
+
+  useLayoutEffect(() => {
+    if (!showImmTip) return;
+    const position = () => {
+      const rect = trigger.current?.getBoundingClientRect();
+      if (!rect) return;
+      const viewport = document.documentElement.clientWidth;
+      const width = Math.min(256, Math.max(0, viewport - 24));
+      const left = Math.max(12, Math.min(rect.left + (rect.width - width) / 2, viewport - width - 12));
+      const above = rect.bottom + 100 > window.innerHeight;
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight || width === 0) {
+        setTipPosition(null);
+      } else {
+        setTipPosition({ left, width, top: above ? rect.top - 8 : rect.bottom + 8, above });
+      }
+    };
+    position();
+    window.addEventListener("resize", position);
+    window.addEventListener("scroll", position, true);
+    return () => {
+      window.removeEventListener("resize", position);
+      window.removeEventListener("scroll", position, true);
+    };
+  }, [showImmTip]);
   const certificate: CadasturCertificate = cadasturCertificateFor(hostname) ?? { url: certLimites.url, agency: "100 Limites" };
 
   useEffect(() => {
@@ -81,7 +120,9 @@ export function CadasturSeal({ className, lazy, hostname }: { className: string;
     return <img src={cadasturSeal.url} alt="Somos certificados Cadastur" loading={lazy ? "lazy" : undefined} className={`shrink-0 ${className}`} />;
   }
 
-  const tip = `${certificate.agency}, uma Agência de Viagens licenciada pelo Ministério do Turismo`;
+  const tip = imm
+    ? "IMM Turismo, agência cadastrada no Ministério do Turismo"
+    : `${certificate.agency}, uma Agência de Viagens licenciada pelo Ministério do Turismo`;
   const sealAlt = certificate.validityLabel ? "Certificado Cadastur" : "Somos certificados Cadastur";
 
   return (
@@ -89,14 +130,20 @@ export function CadasturSeal({ className, lazy, hostname }: { className: string;
       <span className="group relative inline-flex shrink-0">
       <button
         type="button"
+        ref={imm ? trigger : undefined}
+        onMouseEnter={imm ? () => setHovered(true) : undefined}
+        onMouseLeave={imm ? () => setHovered(false) : undefined}
+        onFocus={imm ? () => setFocused(true) : undefined}
+        onBlur={imm ? () => setFocused(false) : undefined}
         onClick={() => setOpen(true)}
         aria-label="Ver certificado Cadastur"
+        aria-describedby={showImmTip && tipPosition ? tooltipId : undefined}
         data-preview-local="true"
         className="shrink-0 cursor-pointer rounded transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <img src={cadasturSeal.url} alt={sealAlt} loading={lazy ? "lazy" : undefined} className={className} />
       </button>
-      {tip && (
+      {!imm && tip && (
         <span
           role="tooltip"
           className="wl-cadastur-tooltip pointer-events-none absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] invisible group-hover:visible group-focus-within:visible rounded-lg border px-4 py-2.5 text-center text-sm leading-snug opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -106,6 +153,19 @@ export function CadasturSeal({ className, lazy, hostname }: { className: string;
         </span>
       )}
       </span>
+      {/* A posição é limitada à área visível, sem alargar o rodapé ou a página. */}
+      {showImmTip && tipPosition && createPortal(
+        <span
+          id={tooltipId}
+          role="tooltip"
+          className="wl-cadastur-tooltip pointer-events-none fixed z-[90] break-words rounded-lg border border-gray-200 px-4 py-2.5 text-center text-sm leading-snug shadow-lg"
+          style={{ left: tipPosition.left, top: tipPosition.top, width: tipPosition.width, transform: tipPosition.above ? "translateY(-100%)" : undefined }}
+        >
+          <span className="block font-semibold">Certificado CADASTUR</span>
+          {tip}
+        </span>,
+        document.body,
+      )}
       {open &&
         createPortal(
           <div
@@ -137,6 +197,13 @@ export function CadasturSeal({ className, lazy, hostname }: { className: string;
                   alt={`Certificado Cadastur da ${certificate.agency}`}
                   className="max-h-[80vh] w-full rounded-lg object-contain shadow-2xl"
                 />
+              )}
+              {imm && (
+                <div className="mt-2 text-right">
+                  <a href={certificate.url} target="_blank" rel="noopener noreferrer" className="inline-block rounded-md bg-white px-3 py-2 text-sm font-medium text-black underline">
+                    Abrir o PDF em outra aba
+                  </a>
+                </div>
               )}
             </div>
           </div>,
