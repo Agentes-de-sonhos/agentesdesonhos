@@ -7,7 +7,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Loader2, Mail } from "lucide-react";
+import { Loader2, Mail, Sparkles } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
 import { CLIENT_STATUS_LABELS, type ClientStatus } from "@/types/crm";
 
 const ORDER: ClientStatus[] = ["fidelizado", "cliente_ativo", "em_negociacao", "lead"];
@@ -18,6 +19,8 @@ interface Preview {
   own_domain: boolean;
   has_site: boolean;
   previous: { statuses: string[]; sent: number; created_at: string }[];
+  excerpt: string;
+  image_url: string | null;
 }
 
 async function call(body: Record<string, unknown>) {
@@ -36,13 +39,16 @@ export function BlogNewsletterDialog({ postId, title, open, onOpenChange }: { po
   const [preview, setPreview] = useState<Preview | null>(null);
   const [selected, setSelected] = useState<ClientStatus[]>(["fidelizado", "cliente_ativo"]);
   const [subject, setSubject] = useState("");
+  const [teaser, setTeaser] = useState("");
   const [busy, setBusy] = useState(false);
+  const [writing, setWriting] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setPreview(null);
     setSubject(`Novo no blog: ${title}`.slice(0, 150));
-    call({ mode: "preview", post_id: postId }).then(setPreview).catch((e) => { toast.error(e.message); onOpenChange(false); });
+    setTeaser("");
+    call({ mode: "preview", post_id: postId }).then((p: Preview) => { setPreview(p); setTeaser(p.excerpt ?? ""); }).catch((e) => { toast.error(e.message); onOpenChange(false); });
   }, [open, postId, title, onOpenChange]);
 
   const total = preview ? selected.reduce((n, s) => n + (preview.counts[s] ?? 0), 0) : 0;
@@ -51,7 +57,7 @@ export function BlogNewsletterDialog({ postId, title, open, onOpenChange }: { po
   const send = async () => {
     setBusy(true);
     try {
-      const r = await call({ mode: "send", post_id: postId, statuses: selected, subject });
+      const r = await call({ mode: "send", post_id: postId, statuses: selected, subject, teaser });
       toast.success(`E-mail enviado para ${r.sent} cliente(s).`);
       onOpenChange(false);
     } catch (e) {
@@ -61,12 +67,25 @@ export function BlogNewsletterDialog({ postId, title, open, onOpenChange }: { po
     }
   };
 
+  const writeWithAi = async () => {
+    setWriting(true);
+    try {
+      const r = await call({ mode: "compose", post_id: postId });
+      setSubject(r.subject);
+      setTeaser(r.teaser);
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setWriting(false);
+    }
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Enviar artigo aos clientes</DialogTitle>
-          <DialogDescription>Os clientes recebem um e-mail com o título, o resumo e o botão para ler o artigo no site.</DialogDescription>
+          <DialogDescription>Os clientes recebem um e-mail com a imagem principal, o título, a chamada e o botão para ler o artigo no site.</DialogDescription>
         </DialogHeader>
         {!preview ? (
           <div className="flex justify-center py-8"><Loader2 className="h-5 w-5 animate-spin" /></div>
@@ -82,9 +101,24 @@ export function BlogNewsletterDialog({ postId, title, open, onOpenChange }: { po
                 </label>
               ))}
             </div>
+            {preview.image_url ? (
+              <img src={preview.image_url} alt="Imagem principal do artigo" className="aspect-[16/9] w-full rounded-lg object-cover" />
+            ) : (
+              <p className="text-xs text-muted-foreground">Este artigo não tem capa nem imagens: o e-mail sai sem foto.</p>
+            )}
             <div className="space-y-2">
-              <Label htmlFor="nl-subject">Assunto</Label>
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor="nl-subject">Assunto</Label>
+                <Button type="button" variant="outline" size="sm" onClick={writeWithAi} disabled={writing || busy}>
+                  {writing ? <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" /> : <Sparkles className="mr-2 h-3.5 w-3.5" />}
+                  Escrever com IA
+                </Button>
+              </div>
               <Input id="nl-subject" value={subject} maxLength={150} onChange={(e) => setSubject(e.target.value)} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="nl-teaser">Chamada do e-mail</Label>
+              <Textarea id="nl-teaser" rows={4} value={teaser} maxLength={400} onChange={(e) => setTeaser(e.target.value)} placeholder="Texto curto que desperta a vontade de ler o artigo" />
             </div>
             <p className="text-xs text-muted-foreground">
               Remetente: <strong>{preview.sender}</strong>
@@ -101,7 +135,7 @@ export function BlogNewsletterDialog({ postId, title, open, onOpenChange }: { po
         )}
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
-          <Button onClick={send} disabled={!preview || busy || total === 0 || !preview.has_site || !subject.trim()}>
+          <Button onClick={send} disabled={!preview || busy || writing || total === 0 || !preview.has_site || !subject.trim()}>
             {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Mail className="mr-2 h-4 w-4" />}
             Enviar para {total} cliente(s)
           </Button>

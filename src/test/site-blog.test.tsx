@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { BlogContentRenderer } from "@/components/blog/BlogContentRenderer";
 import { parseYouTubeId, safeHref, slugify, suggestExcerpt, zonedWallTimeToUtc, isValidSlug } from "@/lib/blog/blogUtils";
+import { mainImagePath } from "../../supabase/functions/blog-newsletter/content";
 import { withBlogLink } from "@/components/whitelabel/AgencySiteLayout";
 
 describe("blog utils", () => {
@@ -22,6 +23,12 @@ describe("blog utils", () => {
   it("converte horário de São Paulo para UTC", () => {
     expect(zonedWallTimeToUtc("2026-10-10", "09:00", "America/Sao_Paulo").toISOString()).toBe("2026-10-10T12:00:00.000Z");
     expect(zonedWallTimeToUtc("2026-10-10", "09:00", "Europe/Lisbon").toISOString()).toBe("2026-10-10T08:00:00.000Z");
+  });
+  it("e-mail usa a capa; sem capa, a primeira imagem do texto; nunca arquivo de outro artigo", () => {
+    const content = { type: "doc", content: [{ type: "paragraph" }, { type: "blogImage", attrs: { path: "ag/post/primeira.jpg" } }, { type: "blogImage", attrs: { path: "ag/post/segunda.jpg" } }] };
+    expect(mainImagePath({ cover_path: "ag/post/capa.jpg", content }, "ag", "post")).toBe("ag/post/capa.jpg");
+    expect(mainImagePath({ cover_path: null, content }, "ag", "post")).toBe("ag/post/primeira.jpg");
+    expect(mainImagePath({ cover_path: "outra/post/capa.jpg", content: { type: "doc", content: [] } }, "ag", "post")).toBeNull();
   });
   it("sugere resumo a partir do texto", () => {
     const doc = { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "palavra ".repeat(60) }] }] };

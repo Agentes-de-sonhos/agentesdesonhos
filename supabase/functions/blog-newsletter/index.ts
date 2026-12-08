@@ -1,5 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { articleText, cleanTeaser, mainImagePath } from "./content.ts";
+import { composeTeaser } from "./teaser.ts";
 
 /**
  * Envia um artigo publicado do blog por e-mail para clientes do CRM da agência,
@@ -63,7 +65,7 @@ Deno.serve(async (req) => {
     if (!user) return json({ error: "Não autorizado" }, 401);
 
     const body = await req.json().catch(() => ({}));
-    const mode = body?.mode === "send" ? "send" : "preview";
+    const mode = body?.mode === "send" ? "send" : body?.mode === "compose" ? "compose" : "preview";
     const postId = String(body?.post_id ?? "");
     if (!/^[0-9a-f-]{36}$/.test(postId)) return json({ error: "Artigo inválido" }, 400);
 
@@ -74,6 +76,24 @@ Deno.serve(async (req) => {
     if (post.status !== "published" || !post.published) return json({ error: "Publique o artigo antes de enviar." }, 400);
 
     const agencyId = post.agency_id as string;
+    const pub = post.published as { title?: string; excerpt?: string; cover_path?: unknown; cover_alt?: string; content?: unknown };
+    const title = String(pub.title ?? "Novo artigo no blog");
+
+    // Chamada escrita pela IA: o agente revisa e edita antes de enviar.
+    if (mode === "compose") {
+      const { data: canUse } = await userClient.rpc("check_ai_usage", { _user_id: user.id });
+      if (canUse !== true) return json({ error: "Seu limite de uso de IA deste mês foi atingido." }, 429);
+      const text = articleText(pub.content);
+      if (text.length < 80) return json({ error: "O artigo ainda tem pouco texto para a IA criar a chamada." }, 400);
+      const result = await composeTeaser(title, text);
+      if (!result) return json({ error: "A IA não conseguiu criar a chamada agora. Tente de novo." }, 502);
+      return json(result);
+    }
+
+    // Imagem principal (capa ou primeira imagem do texto), só do próprio artigo.
+    const imagePath = mainImagePath(pub, agencyId, postId);
+    const signImage = async (seconds: number) =>
+      imagePath ? (await admin.storage.from("site-blog-media").createSignedUrl(imagePath, seconds)).data?.signedUrl ?? null : null;
     const [{ data: prof }, { data: dom }, { data: clients }, { data: sends }] = await Promise.all([
       admin.from("profiles").select("agency_name, name").eq("user_id", agencyId).maybeSingle(),
       admin.from("agency_public_domains").select("hostname, is_primary").eq("user_id", agencyId).eq("is_active", true).order("is_primary", { ascending: false }).limit(1),
@@ -98,7 +118,7 @@ Deno.serve(async (req) => {
     const counts = Object.fromEntries(STATUSES.map((s) => [s, valid.filter((c) => (c.status ?? "lead") === s).length]));
 
     if (mode === "preview") {
-      return json({ counts, sender: `${agencyName} <${fromEmail}>`, own_domain: !!domain, has_site: !!host, previous: sends ?? [] });
+      return json({ counts, sender: `${agencyName} <${fromEmail}>`, own_domain: !!domain, has_site: !!host, previous: sends ?? [], excerpt: String(pub.excerpt ?? ""), image_url: await signImage(3600) });
     }
 
     const statuses = Array.isArray(body?.statuses) ? body.statuses.filter((s: string) => (STATUSES as readonly string[]).includes(s)) : [];
@@ -111,8 +131,10 @@ Deno.serve(async (req) => {
 
     const { data: owner } = await admin.auth.admin.getUserById(agencyId);
     const replyTo = owner?.user?.email ?? undefined;
-    const pub = post.published as { title?: string; excerpt?: string };
-    const title = String(pub.title ?? "Novo artigo no blog");
+    const teaser = cleanTeaser(body?.teaser) || String(pub.excerpt ?? "");
+    // O e-mail fica na caixa do cliente: o endereço da imagem vale por um ano.
+    const imageUrl = await signImage(60 * 60 * 24 * 365);
+    const imageAlt = String(pub.cover_alt || title);
     const subject = String(body?.subject ?? "").trim().slice(0, 150) || `Novo no blog: ${title}`;
     const link = `https://${host}/blog/${post.slug}`;
     const fnUrl = `${url}/functions/v1/blog-newsletter`;
@@ -120,14 +142,16 @@ Deno.serve(async (req) => {
     const emails = await Promise.all(targets.map(async (c) => {
       const first = String(c.name ?? "").trim().split(/\s+/)[0] ?? "";
       const unsub = `${fnUrl}?c=${c.id}&t=${await sign(c.id)}`;
-      const html = `<div style="background:#f5f5f4;padding:24px 12px;font-family:Arial,sans-serif;color:#1c1917"><div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:32px">
+      const html = `<div style="background:#f5f5f4;padding:24px 12px;font-family:Arial,sans-serif;color:#1c1917"><div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden">
+${imageUrl ? `<a href="${link}"><img src="${esc(imageUrl)}" alt="${esc(imageAlt)}" width="560" style="display:block;width:100%;height:auto;border:0" /></a>` : ""}
+<div style="padding:32px">
 <p style="margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#78716c">Novidade no blog · ${esc(agencyName)}</p>
 <p style="margin:0 0 16px">Olá${first ? `, ${esc(first)}` : ""}!</p>
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.3">${esc(title)}</h1>
-${pub.excerpt ? `<p style="margin:0 0 24px;line-height:1.6;color:#44403c">${esc(String(pub.excerpt))}</p>` : ""}
+${teaser ? `<p style="margin:0 0 24px;line-height:1.6;color:#44403c">${esc(teaser)}</p>` : ""}
 <a href="${link}" style="display:inline-block;background:#1c1917;color:#fff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:600">Ler artigo completo</a>
 <p style="margin:32px 0 0;font-size:12px;color:#a8a29e">Você recebe este e-mail por ser cliente de ${esc(agencyName)}. <a href="${unsub}" style="color:#a8a29e">Não quero mais receber</a>.</p>
-</div></div>`;
+</div></div></div>`;
       return { from: `${agencyName} <${fromEmail}>`, to: [c.email], subject, html, reply_to: replyTo, headers: { "List-Unsubscribe": `<${unsub}>` } };
     }));
 
