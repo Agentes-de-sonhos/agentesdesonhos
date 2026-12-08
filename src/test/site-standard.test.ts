@@ -8,6 +8,7 @@ import { canShowBagagemDisney, BAGAGEM_DISNEY_SHIPS } from "@/lib/cruiseShips/di
 const hosts: [string, string][] = [
   ["briefing-21-v1.preview.local", "karibu"], ["kaributurismo.com.br", "karibu"],
   ["briefing-30-v1.preview.local", "je"],
+  ["briefing-26-v1.preview.local", "requinte"],
   ["bardelli-mundo.preview.local", "bardelli"], ["bardelliviagens.com.br", "bardelli"],
 ];
 
@@ -70,4 +71,12 @@ it("a JE permite navegação técnica sem liberar envios nem domínios oficiais"
     expect(profile.sections?.[key]).toBe(false);
   }
   expect(profile.newsletterMedia).toBeDefined();
+});
+
+it("a Requinte mantém a prévia isolada sem liberar domínio nem envios", () => {
+  expect(usesSiteStandard(resolveSiteProfile("requinteturismo.com.br").key)).toBe(false);
+  expect(canSubmitFlightForAgency("requinte", "briefing-26-v1.preview.local", false)).toBe(false);
+  expect(isUniversalLandingEnabled("briefing-26-v1.preview.local")).toBe(true);
+  expect(resolveSiteProfile("briefing-26-v1.preview.local").newsletterMedia).toBeDefined();
+  expect(resolveSiteProfile("briefing-26-v1.preview.local").authority).toBeDefined();
 });

@@ -54,7 +54,7 @@ export default function AdsBriefingPreview() {
     : isTechnicalPreviewHost(window.location.hostname);
   const [notice, setNotice] = useState(false);
   const [introDone, setIntroDone] = useState(false);
-  const brandedIntroHome = allowed && ["briefing-22-v1.preview.local", "briefing-30-v1.preview.local"].includes(fixture?.info.hostname ?? "") && subPath === "";
+  const brandedIntroHome = allowed && ["briefing-22-v1.preview.local", "briefing-30-v1.preview.local", "briefing-26-v1.preview.local"].includes(fixture?.info.hostname ?? "") && subPath === "";
   useEffect(() => {
     if (!brandedIntroHome || introDone) return;
     const timer = window.setTimeout(() => setIntroDone(true), 1800);

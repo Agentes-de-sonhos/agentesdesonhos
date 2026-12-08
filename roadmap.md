@@ -9,3 +9,5 @@
 
 - [x] Padronizar a prévia da JE Viagens e conferir menu, seis destaques, novidades e calendário em desktop/mobile.
 - [x] Aplicar e conferir o logo oficial da JE na abertura pulsante, cabeçalho e favicon da prévia em desktop/mobile (39 testes aprovados).
+
+- [x] Padronizar a Requinte Turismo: abertura, menu, seis destaques, novidades e calendário conferidos em desktop/mobile; páginas Disney, Universal, locação e Disney Magic abertas; 32 testes aprovados.

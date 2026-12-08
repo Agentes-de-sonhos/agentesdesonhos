@@ -15,6 +15,7 @@ const STANDARD_FLIGHT_AGENCY: Record<string, FlightAgency> = {
   bardelliMundoPreview: "bardelli",
   bardelliMundoOfficial: "bardelli",
   jeViagensBriefing30: "je",
+  requinteBriefing26: "requinte",
 };
 
 /** Menu aprovado do padrão; o Blog só aparece depois do primeiro artigo publicado. */

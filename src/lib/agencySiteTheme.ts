@@ -146,7 +146,7 @@ export function siteThemeRootClass(hostname?: string | null): string {
         : h === "immturismo.com.br" || h === "www.immturismo.com.br" || h === "imm-passagens-v1.preview.local"
         ? " wl-mundo wl-shopping-mundo wl-imm"
         : h === "briefing-26-v1.preview.local"
-        ? " wl-requinte"
+        ? " wl-mundo wl-bagagem-official wl-std-requinte"
         : h === "shoppingviagens.com.br" || h === "www.shoppingviagens.com.br"
         ? " wl-mundo wl-shopping-mundo wl-shopping-official"
         : h === "briefing-25-v1.preview.local"

@@ -44,6 +44,7 @@ const ARENA_MARK = arenaOpeningLogo.url;
 const ARENA_HOSTS = new Set(["arenatravelgroup.com.br", "www.arenatravelgroup.com.br"]);
 
 const SPINNER_MARK_BY_HOSTNAME: Record<string, string> = {
+  "briefing-26-v1.preview.local": "/requinte-turismo/logo.png",
   "briefing-30-v1.preview.local": jeLogo.url,
   "briefing-22-v1.preview.local": pristurLogo.url,
   "pristur.com.br": pristurLogo.url,
@@ -84,6 +85,7 @@ const HOME_AND_PUBLIC_ONLY = new Set([
 
 /** Logotipos horizontais com "respiração" suave (igual aos links públicos), sem giro. */
 const BREATHE_HOSTNAMES = new Set([
+  "briefing-26-v1.preview.local",
   "briefing-30-v1.preview.local",
   "briefing-22-v1.preview.local",
   "paraisoviagens.com", "www.paraisoviagens.com",

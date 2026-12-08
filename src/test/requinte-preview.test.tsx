@@ -50,8 +50,8 @@ describe("Prévia Requinte Turismo", () => {
     </MemoryRouter></QueryClientProvider></HelmetProvider>);
     expect(screen.getByRole("heading", { name: "Da savana à Cidade do Cabo" })).toBeVisible();
     expect(view.container.querySelector("header img")).toHaveAttribute("src", "/requinte-turismo/logo.png");
-    expect(view.container.querySelector(".wl-requinte #destinos")?.parentElement).toHaveClass("wl-alt-gradient");
-    expect(view.container.querySelector(".wl-requinte #novidades")?.parentElement).not.toHaveClass("wl-alt-gradient");
+    expect(view.container.querySelector(".wl-std-requinte #destinos")?.parentElement).toHaveClass("wl-bagagem-home-surface");
+    expect(view.container.querySelector(".wl-std-requinte #novidades")?.parentElement).not.toHaveClass("wl-alt-gradient");
     const faq = view.container.querySelector<HTMLElement>("#faq")!;
     const box = within(faq).getByRole("textbox", { name: "Sua dúvida" });
     const contact = within(faq).getByRole("region", { name: "Ainda tem alguma dúvida?" });

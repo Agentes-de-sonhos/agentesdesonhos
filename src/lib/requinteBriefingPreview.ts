@@ -1,3 +1,4 @@
+import { STANDARD_HEADER_NAV, STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { deriveTertiaryColor } from "@/lib/brandTheme";
 import { buildGoldStandardProfile } from "@/lib/goldStandardSiteTemplate";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
@@ -20,22 +21,12 @@ export const REQUINTE_PREVIEW_INFO: AgencyDomainInfo = {
 export const REQUINTE_PREVIEW_PROFILE = buildGoldStandardProfile("requinteBriefing26", {
   textualWordmark: false, presentation: true, demo: false,
   alternateSurfaces: true, compactSectionSpacing: true, destinationsFixedOrder: true,
-  visaHome: false, cruiseSeasonInNav: false,
-  featuredExperience: undefined, dmc: undefined, authority: undefined, credentials: undefined,
+  visaHome: false, cruiseSeasonInNav: false, navDensity: "compact",
+  headerNav: STANDARD_HEADER_NAV,
+  newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
+  featuredExperience: undefined, dmc: undefined, credentials: undefined,
   team: undefined, testimonials: undefined,
-  sections: {
-    signature: { enabled: true, order: 1 },
-    destinations: { enabled: true, order: 2 },
-    orlando: { enabled: true, order: 3 },
-    resorts: { enabled: true, order: 4 },
-    about: { enabled: true, order: 5 },
-    differentials: { enabled: true, order: 6 },
-    concierge: { enabled: true, order: 7 },
-    faq: { enabled: true, order: 8 },
-    newsletter: { enabled: true, order: 9 },
-    modules: false, highlights: false, authority: false, offers: false, dmc: false,
-    avaliacoes: false, testimonials: false, credentials: false, team: false, blog: false,
-  },
+  sections: { ...STANDARD_SECTIONS, signature: false, highlights: false, credentials: false, team: false, dmc: false },
   heroImage: "requinteSafari",
   heroPresentation: { overlay: "strongLeft", titleWeight: "regular" },
   hero: [
@@ -106,7 +97,7 @@ export const REQUINTE_PREVIEW_PROFILE = buildGoldStandardProfile("requinteBriefi
     newsletter: { kicker: "NOVIDADES DA REQUINTE", title: "Inspirações para sua próxima viagem", subtitle: "Receba ideias de roteiros e novidades da Requinte Turismo.", cta: "Quero receber novidades" },
   },
   footer: { description: "Consultoria de viagens sob medida desde 1996.", address: "Santana de Parnaíba/SP", showLocation: true,
-    whatsapp: "(11) 94004-4359", email: "fernanda@requinteturismo.com.br", legalLinksDisabled: true },
+    whatsapp: "(11) 94004-4359", email: "fernanda@requinteturismo.com.br", whatsappLabel: "Falar por WhatsApp", phoneHidden: true, legalLinksDisabled: true },
   socialStrip: { title: "Acompanhe a Requinte", links: [{ network: "instagram", url: "https://www.instagram.com/requinteturismo/" }] },
   seo: { title: "Prévia — Requinte Turismo", description: "Consultoria de viagens sob medida da Requinte Turismo. Prévia para revisão." },
 }, "Requinte Turismo");
