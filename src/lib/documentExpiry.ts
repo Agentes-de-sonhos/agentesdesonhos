@@ -15,7 +15,12 @@ export const VISA_TYPES = [
   "Outro visto",
 ] as const;
 
-export type DocumentStatusKey = "vencido" | "critico" | "atencao" | "oportunidade" | "em_dia";
+export type DocumentStatusKey = "vencido" | "critico" | "atencao" | "oportunidade" | "preventivo" | "em_dia";
+
+export type DocumentKind = "passaporte" | "visto";
+
+/** Passaporte entra no radar com 8 meses de antecedência (muitos países exigem 6 meses de validade). */
+export const PASSPORT_EARLY_WARNING_DAYS = 240;
 
 export interface DocumentStatus {
   key: DocumentStatusKey;
@@ -29,6 +34,7 @@ export const DOCUMENT_STATUS: Record<DocumentStatusKey, DocumentStatus> = {
   critico: { key: "critico", label: "Crítico (até 30 dias)", className: "bg-destructive/15 text-destructive" },
   atencao: { key: "atencao", label: "Atenção (até 3 meses)", className: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
   oportunidade: { key: "oportunidade", label: "Renovar (até 6 meses)", className: "bg-yellow-400/15 text-yellow-700 dark:text-yellow-400" },
+  preventivo: { key: "preventivo", label: "Planejar renovação (até 8 meses)", className: "bg-sky-500/15 text-sky-700 dark:text-sky-400" },
   em_dia: { key: "em_dia", label: "Em dia", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
 };
 
@@ -54,13 +60,17 @@ export function daysUntil(dateValue: string | null | undefined): number | null {
   return Math.round(diff / 86_400_000);
 }
 
-export function documentStatus(dateValue: string | null | undefined): DocumentStatus | null {
+export function documentStatus(
+  dateValue: string | null | undefined,
+  kind?: DocumentKind,
+): DocumentStatus | null {
   const days = daysUntil(dateValue);
   if (days === null) return null;
   if (days < 0) return DOCUMENT_STATUS.vencido;
   if (days <= 30) return DOCUMENT_STATUS.critico;
   if (days <= 90) return DOCUMENT_STATUS.atencao;
   if (days <= 180) return DOCUMENT_STATUS.oportunidade;
+  if (kind === "passaporte" && days <= PASSPORT_EARLY_WARNING_DAYS) return DOCUMENT_STATUS.preventivo;
   return DOCUMENT_STATUS.em_dia;
 }
 
@@ -95,7 +105,9 @@ export function whatsappLink(phone: string | null | undefined, message: string):
   return `https://wa.me/${withCountry}?text=${encodeURIComponent(message)}`;
 }
 
-/** Janelas de aviso recomendadas: 6 meses e 3 meses antes do vencimento. */
+/** Janelas de aviso recomendadas: 6 meses e 3 meses antes do vencimento (passaporte também com 8 meses). */
+const PASSPORT_EARLY_WINDOW = { days: PASSPORT_EARLY_WARNING_DAYS, label: "8 meses" } as const;
+
 export const REMINDER_WINDOWS = [
   { days: 180, label: "6 meses" },
   { days: 90, label: "3 meses" },
@@ -108,10 +120,11 @@ function toIsoDate(d: Date): string {
 }
 
 /** Datas em que o aviso deve aparecer na agenda para um vencimento. */
-export function reminderDates(dateValue: string): { date: string; label: string }[] {
+export function reminderDates(dateValue: string, kind?: DocumentKind): { date: string; label: string }[] {
   const target = parseLocalDate(dateValue);
   if (!target) return [];
-  return REMINDER_WINDOWS.map((w) => {
+  const windows = kind === "passaporte" ? [PASSPORT_EARLY_WINDOW, ...REMINDER_WINDOWS] : REMINDER_WINDOWS;
+  return windows.map((w) => {
     const d = new Date(target.getFullYear(), target.getMonth(), target.getDate() - w.days);
     return { date: toIsoDate(d), label: w.label };
   });

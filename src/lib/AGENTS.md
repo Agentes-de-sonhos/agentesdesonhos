@@ -2,3 +2,5 @@
 - Standard agency calendars (`wl-bagagem-official`, including portals) use the agency primary on edges and its white-mixed tint in range middles. Why: a dark tertiary must not set range contrast, and older custom tenant calendars stay unchanged.
 
 - New standard preview agencies opt in through their synthetic profile and exact preview hosts only; flight labels can exist without live submission hosts. Why: presentation approval must not activate a tenant or send requests.
+- Weekly summary popup: window rules live in `weeklySummary.ts`, the per-user/week view marker in table `weekly_summary_views`, and the modal is mounted in both `DashboardLayout` and `AgencyAdminArea`. Why: once per week across devices, in the main app and on agency domains.
+- Agenda event time rules (end only with start, end after start) live in `agendaTime.ts`; document expiry tiers take the document kind so passport-only windows stay out of visas. Why: one rule for form, display and reminders.

@@ -3331,6 +3331,7 @@ export type Database = {
           internal_notes: string | null
           last_interaction_at: string | null
           name: string
+          nationality: string | null
           notes: string | null
           phone: string | null
           phone_normalized: string | null
@@ -3357,6 +3358,7 @@ export type Database = {
           internal_notes?: string | null
           last_interaction_at?: string | null
           name: string
+          nationality?: string | null
           notes?: string | null
           phone?: string | null
           phone_normalized?: never
@@ -3382,6 +3384,7 @@ export type Database = {
           internal_notes?: string | null
           last_interaction_at?: string | null
           name?: string
+          nationality?: string | null
           notes?: string | null
           phone?: string | null
           phone_normalized?: never
@@ -17494,6 +17497,25 @@ export type Database = {
           name?: string
           order_index?: number
           updated_at?: string
+        }
+        Relationships: []
+      }
+      weekly_summary_views: {
+        Row: {
+          user_id: string
+          viewed_at: string
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          user_id: string
+          viewed_at?: string
+          week_start: string
+        }
+        Update: {
+          user_id?: string
+          viewed_at?: string
+          week_start?: string
         }
         Relationships: []
       }

@@ -61,6 +61,8 @@ export interface CalendarEvent {
   event_type: string;
   event_date: string;
   event_time: string | null;
+  /** Horário de término (HH:MM[:SS]); só existe quando há horário de início. */
+  end_time?: string | null;
   color: string;
   isPreset: boolean;
   isHidden?: boolean;

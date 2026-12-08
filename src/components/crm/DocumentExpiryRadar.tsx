@@ -21,6 +21,7 @@ const FILTERS: { key: DocumentStatusKey | "todos"; label: string }[] = [
   { key: "critico", label: "Até 30 dias" },
   { key: "atencao", label: "Até 3 meses" },
   { key: "oportunidade", label: "Até 6 meses" },
+  { key: "preventivo", label: "Passaporte até 8 meses" },
   { key: "em_dia", label: "Em dia" },
 ];
 
@@ -33,7 +34,7 @@ export function DocumentExpiryRadar({ search: externalSearch }: { search?: strin
   const rows = useMemo(() => {
     const term = search.trim().toLowerCase();
     return data.filter((item) => {
-      const status = documentStatus(item.data_vencimento);
+      const status = documentStatus(item.data_vencimento, item.kind);
       if (!status) return false;
       if (filter !== "todos" && status.key !== filter) return false;
       if (!term) return true;
@@ -48,7 +49,7 @@ export function DocumentExpiryRadar({ search: externalSearch }: { search?: strin
   const counts = useMemo(() => {
     const acc: Record<string, number> = {};
     for (const item of data) {
-      const status = documentStatus(item.data_vencimento);
+      const status = documentStatus(item.data_vencimento, item.kind);
       if (status) acc[status.key] = (acc[status.key] ?? 0) + 1;
     }
     return acc;
@@ -102,7 +103,7 @@ export function DocumentExpiryRadar({ search: externalSearch }: { search?: strin
       ) : (
         <div className="space-y-2">
           {rows.map((item) => {
-            const status = documentStatus(item.data_vencimento) ?? DOCUMENT_STATUS.em_dia;
+            const status = documentStatus(item.data_vencimento, item.kind) ?? DOCUMENT_STATUS.em_dia;
             const days = daysUntil(item.data_vencimento) ?? 0;
             const link = whatsappLink(
               item.clientPhone,

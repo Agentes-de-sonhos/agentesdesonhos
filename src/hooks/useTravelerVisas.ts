@@ -140,9 +140,12 @@ interface VisaRow extends Omit<TravelerVisa, "user_id"> {
 }
 
 /** Radar de validades: consolida passaportes e vistos com data de vencimento. */
-export function useDocumentExpiryRadar() {
+export function useDocumentExpiryRadar(options: { enabled?: boolean } = {}) {
+  const { user } = useAuth();
   return useQuery({
-    queryKey: ["document-expiry-radar"],
+    enabled: !!user?.id && (options.enabled ?? true),
+    // A chave leva o usuário: o cache não pode servir documentos de outra conta após trocar de login.
+    queryKey: ["document-expiry-radar", user?.id],
     queryFn: async (): Promise<ExpiringDocument[]> => {
       const [travelersRes, visasRes] = await Promise.all([
         supabase

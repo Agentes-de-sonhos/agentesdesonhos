@@ -46,6 +46,7 @@ const clientSchema = z.object({
   travel_preferences: z.string().optional(),
   internal_notes: z.string().optional(),
   referred_by: z.string().optional(),
+  nationality: z.string().optional(),
 });
 
 type ClientFormData = z.infer<typeof clientSchema>;
@@ -59,7 +60,7 @@ export function ClientsManager() {
 
   const form = useForm<ClientFormData>({
     resolver: zodResolver(clientSchema),
-    defaultValues: { name: "", email: "", phone: "", city: "", notes: "", status: "lead", travel_preferences: "", internal_notes: "", referred_by: "" },
+    defaultValues: { name: "", email: "", phone: "", city: "", notes: "", status: "lead", travel_preferences: "", internal_notes: "", referred_by: "", nationality: "" },
   });
 
   const filteredClients = clients.filter(
@@ -82,10 +83,11 @@ export function ClientsManager() {
         travel_preferences: client.travel_preferences || "",
         internal_notes: client.internal_notes || "",
         referred_by: client.referred_by || "",
+        nationality: client.nationality || "",
       });
     } else {
       setEditingClient(null);
-      form.reset({ name: "", email: "", phone: "", city: "", notes: "", status: "lead", travel_preferences: "", internal_notes: "", referred_by: "" });
+      form.reset({ name: "", email: "", phone: "", city: "", notes: "", status: "lead", travel_preferences: "", internal_notes: "", referred_by: "", nationality: "" });
     }
     setIsDialogOpen(true);
   };
@@ -101,6 +103,7 @@ export function ClientsManager() {
       travel_preferences: data.travel_preferences || null,
       internal_notes: data.internal_notes || null,
       referred_by: data.referred_by?.trim() || null,
+      nationality: data.nationality?.trim() || null,
     };
     if (editingClient) {
       await updateClient({ id: editingClient.id, ...payload });
@@ -164,6 +167,19 @@ export function ClientsManager() {
                       <FormLabel>Indicado por</FormLabel>
                       <FormControl>
                         <Input placeholder="Ex.: Primo da Roberta" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="nationality"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Nacionalidade</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Ex.: Brasileira" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

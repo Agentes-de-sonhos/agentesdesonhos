@@ -106,6 +106,7 @@ export default function Agenda({ portalHostname }: { portalHostname?: string } =
     event_type: string;
     event_date: string;
     event_time: string | null;
+    end_time?: string | null;
     color: string | null;
   }) => {
     createEvent(eventData);

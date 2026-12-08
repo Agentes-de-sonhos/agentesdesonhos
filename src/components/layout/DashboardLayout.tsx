@@ -4,6 +4,7 @@ import { MobileBottomNav } from "./MobileBottomNav";
 import { Footer } from "./Footer";
 import { GlobalPopupModal } from "@/components/popup/GlobalPopupModal";
 import { MonthlyPopupModal } from "@/components/popup/MonthlyPopupModal";
+import { WeeklySummaryModal } from "@/components/popup/WeeklySummaryModal";
 import { ChatFloatingButton } from "@/components/community-chat/ChatFloatingButton";
 import { SessionTimeoutModal } from "@/components/session/SessionTimeoutModal";
 import { isActiveImpersonatingUser } from "@/lib/impersonation";
@@ -61,6 +62,9 @@ export function DashboardLayout({ children, flushHorizontal = false }: Dashboard
       
       {/* Monthly Popup (inspirational + events) */}
       <MonthlyPopupModal />
+
+      {/* Resumo semanal: aniversariantes e documentos a vencer */}
+      <WeeklySummaryModal />
 
       
       {/* Community Chat Floating Button (Premium only) */}

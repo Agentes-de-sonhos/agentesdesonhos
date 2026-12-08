@@ -124,6 +124,7 @@ const clientSchema = z.object({
   travel_preferences: z.string().optional(),
   internal_notes: z.string().optional(),
   referred_by: z.string().optional(),
+  nationality: z.string().optional(),
   birthday_day: z.string().optional(),
   birthday_month: z.string().optional(),
   birthday_year: z.string().optional(),
@@ -209,6 +210,7 @@ export function OpportunityCard({
       travel_preferences: opportunity.client?.travel_preferences || "",
       internal_notes: opportunity.client?.internal_notes || "",
       referred_by: opportunity.client?.referred_by || "",
+      nationality: opportunity.client?.nationality || "",
       birthday_day: opportunity.client?.birthday_day?.toString() || "",
       birthday_month: opportunity.client?.birthday_month?.toString() || "",
       birthday_year: opportunity.client?.birthday_year?.toString() || "",
@@ -333,6 +335,7 @@ export function OpportunityCard({
         travel_preferences: opportunity.client.travel_preferences || "",
         internal_notes: opportunity.client.internal_notes || "",
         referred_by: opportunity.client.referred_by || "",
+        nationality: opportunity.client.nationality || "",
         birthday_day: opportunity.client.birthday_day?.toString() || "",
         birthday_month: opportunity.client.birthday_month?.toString() || "",
         birthday_year: opportunity.client.birthday_year?.toString() || "",
@@ -357,6 +360,7 @@ export function OpportunityCard({
       travel_preferences: data.travel_preferences || null,
       internal_notes: data.internal_notes || null,
       referred_by: data.referred_by?.trim() || null,
+      nationality: data.nationality?.trim() || null,
       birthday_day: bDay,
       birthday_month: bMonth,
       birthday_year: bYear,
@@ -839,6 +843,19 @@ export function OpportunityCard({
                     <FormLabel>Indicado por</FormLabel>
                     <FormControl>
                       <Input placeholder="Ex.: Primo da Roberta" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={clientForm.control}
+                name="nationality"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Nacionalidade</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Ex.: Brasileira" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

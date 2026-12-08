@@ -31,6 +31,7 @@ import { Trash2, EyeOff, Loader2, Plus, Star, CalendarPlus, CheckCircle2, Extern
 import { CreateCustomTypeDialog } from "./CreateCustomTypeDialog";
 import { Switch } from "@/components/ui/switch";
 import { useNavigate } from "react-router-dom";
+import { eventTimeRangeError } from "@/lib/agendaTime";
 
 interface EventModalProps {
   open: boolean;
@@ -44,6 +45,7 @@ interface EventModalProps {
     event_type: string;
     event_date: string;
     event_time: string | null;
+    end_time?: string | null;
     color: string | null;
     location_city?: string | null;
     location_address?: string | null;
@@ -72,7 +74,8 @@ function generateGoogleCalendarUrl(event: CalendarEvent): string {
   let dates: string;
   if (event.event_time) {
     const time = event.event_time.replace(/:/g, "").slice(0, 4) + "00";
-    dates = `${dateStr}T${time}/${dateStr}T${time}`;
+    const end = event.end_time ? event.end_time.replace(/:/g, "").slice(0, 4) + "00" : time;
+    dates = `${dateStr}T${time}/${dateStr}T${end}`;
   } else {
     // All-day event
     dates = `${dateStr}/${dateStr}`;
@@ -105,6 +108,7 @@ export function EventModal({
   const [description, setDescription] = useState("");
   const [eventType, setEventType] = useState<string>("compromisso");
   const [eventTime, setEventTime] = useState("");
+  const [endTime, setEndTime] = useState("");
   const [customColor, setCustomColor] = useState("");
   const [locationCity, setLocationCity] = useState("");
   const [locationAddress, setLocationAddress] = useState("");
@@ -122,7 +126,8 @@ export function EventModal({
       setTitle(event.title);
       setDescription(event.description || "");
       setEventType(event.event_type);
-      setEventTime(event.event_time || "");
+      setEventTime(event.event_time?.slice(0, 5) || "");
+      setEndTime(event.event_time ? event.end_time?.slice(0, 5) || "" : "");
       setCustomColor(event.color || "");
       setLocationCity(event.location_city || "");
       setLocationAddress(event.location_address || "");
@@ -133,6 +138,7 @@ export function EventModal({
       setDescription("");
       setEventType("compromisso");
       setEventTime("");
+      setEndTime("");
       setCustomColor("");
       setLocationCity("");
       setLocationAddress("");
@@ -141,8 +147,10 @@ export function EventModal({
     }
   }, [event, open]);
 
+  const timeError = eventTimeRangeError(eventTime, endTime);
+
   const handleSave = () => {
-    if (!title.trim() || !selectedDate) return;
+    if (!title.trim() || !selectedDate || timeError) return;
 
     let color = customColor;
     if (!color) {
@@ -160,6 +168,7 @@ export function EventModal({
       event_type: eventType,
       event_date: selectedDate,
       event_time: eventTime || null,
+      end_time: eventTime ? endTime || null : null,
       color,
       location_city: locationCity.trim() || null,
       location_address: locationAddress.trim() || null,
@@ -391,13 +400,32 @@ export function EventModal({
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="eventTime">Horário (opcional)</Label>
-                <Input
-                  id="eventTime"
-                  type="time"
-                  value={eventTime}
-                  onChange={(e) => setEventTime(e.target.value)}
-                />
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="eventTime">Início (opcional)</Label>
+                    <Input
+                      id="eventTime"
+                      type="time"
+                      value={eventTime}
+                      onChange={(e) => {
+                        setEventTime(e.target.value);
+                        if (!e.target.value) setEndTime("");
+                      }}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="eventEndTime">Término (opcional)</Label>
+                    <Input
+                      id="eventEndTime"
+                      type="time"
+                      value={endTime}
+                      disabled={!eventTime}
+                      aria-invalid={!!timeError}
+                      onChange={(e) => setEndTime(e.target.value)}
+                    />
+                  </div>
+                </div>
+                {timeError && <p className="text-xs text-destructive">{timeError}</p>}
               </div>
 
               {eventType === "trade" && (
@@ -488,7 +516,7 @@ export function EventModal({
                   <Button variant="outline" onClick={() => onOpenChange(false)}>
                     Cancelar
                   </Button>
-                  <Button onClick={handleSave} disabled={!title.trim() || isLoading}>
+                  <Button onClick={handleSave} disabled={!title.trim() || !!timeError || isLoading}>
                     {isLoading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
                     {isEditing ? "Salvar" : "Criar"}
                   </Button>

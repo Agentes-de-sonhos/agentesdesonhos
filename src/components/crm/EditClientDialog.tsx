@@ -43,6 +43,7 @@ const clientSchema = z.object({
   status: z.enum(["lead", "em_negociacao", "cliente_ativo", "fidelizado"]).optional(),
   travel_preferences: z.string().optional(),
   internal_notes: z.string().optional(),
+  nationality: z.string().optional(),
   birthday_day: z.string().optional(),
   birthday_month: z.string().optional(),
   birthday_year: z.string().optional(),
@@ -72,6 +73,7 @@ export function EditClientDialog({ clientId, open, onOpenChange }: Props) {
       status: "lead",
       travel_preferences: "",
       internal_notes: "",
+      nationality: "",
       birthday_day: "",
       birthday_month: "",
       birthday_year: "",
@@ -89,6 +91,7 @@ export function EditClientDialog({ clientId, open, onOpenChange }: Props) {
         status: (client.status as any) || "lead",
         travel_preferences: client.travel_preferences || "",
         internal_notes: client.internal_notes || "",
+        nationality: client.nationality || "",
         birthday_day: client.birthday_day?.toString() || "",
         birthday_month: client.birthday_month?.toString() || "",
         birthday_year: client.birthday_year?.toString() || "",
@@ -112,6 +115,7 @@ export function EditClientDialog({ clientId, open, onOpenChange }: Props) {
       status: data.status || "lead",
       travel_preferences: data.travel_preferences || null,
       internal_notes: data.internal_notes || null,
+      nationality: data.nationality?.trim() || null,
       birthday_day: bDay,
       birthday_month: bMonth,
       birthday_year: bYear,
@@ -238,6 +242,13 @@ export function EditClientDialog({ clientId, open, onOpenChange }: Props) {
                 )} />
               </div>
             </div>
+            <FormField control={form.control} name="nationality" render={({ field }) => (
+              <FormItem>
+                <FormLabel>Nacionalidade</FormLabel>
+                <FormControl><Input placeholder="Ex.: Brasileira" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )} />
             <FormField control={form.control} name="travel_preferences" render={({ field }) => (
               <FormItem>
                 <FormLabel>Preferências de Viagem</FormLabel>

@@ -1,5 +1,6 @@
 import { CalendarEvent } from "@/types/agenda";
 import { cn } from "@/lib/utils";
+import { formatEventTimeRange } from "@/lib/agendaTime";
 
 interface EventTagProps {
   event: CalendarEvent;
@@ -26,7 +27,7 @@ export function EventTag({ event, onClick, compact = false, isHighlighted = fals
       title={event.title}
     >
       {event.event_time && !compact && (
-        <span className="opacity-80 mr-1">{event.event_time.slice(0, 5)}</span>
+        <span className="opacity-80 mr-1">{formatEventTimeRange(event.event_time, event.end_time)}</span>
       )}
       {event.title}
       {isHighlighted && " ⭐"}

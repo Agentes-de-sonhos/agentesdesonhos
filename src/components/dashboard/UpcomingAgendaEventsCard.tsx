@@ -1,3 +1,4 @@
+import { formatEventTimeRange } from "@/lib/agendaTime";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -155,7 +156,7 @@ export function UpcomingAgendaEventsCard() {
                       <Clock className="h-3 w-3 shrink-0" />
                       <span className="truncate">
                         {format(eventDate, "EEEE, d 'de' MMM", { locale: ptBR })}
-                        {event.event_time && ` às ${event.event_time.slice(0, 5)}`}
+                        {event.event_time && ` às ${formatEventTimeRange(event.event_time, event.end_time)}`}
                       </span>
                     </p>
                   </div>

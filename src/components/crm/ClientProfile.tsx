@@ -14,6 +14,7 @@ import {
   TrendingUp,
   Heart,
   Cake,
+  Globe2,
   Trash2,
   Pencil,
   FileText,
@@ -510,6 +511,12 @@ function ClientDataTab({ client }: { client: Client }) {
             <div className="flex items-center gap-3">
               <MapPin className="h-4 w-4 text-muted-foreground" />
               <span>{client.city}</span>
+            </div>
+          )}
+          {client.nationality && (
+            <div className="flex items-center gap-3">
+              <Globe2 className="h-4 w-4 text-muted-foreground" />
+              <span>Nacionalidade: {client.nationality}</span>
             </div>
           )}
           {client.birthday_day && client.birthday_month && (

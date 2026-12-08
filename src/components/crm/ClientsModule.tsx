@@ -154,6 +154,7 @@ const clientSchema = z.object({
   travel_preferences: z.string().optional(),
   internal_notes: z.string().optional(),
   referred_by: z.string().optional(),
+  nationality: z.string().optional(),
   birthday_day: z.string().optional(),
   birthday_month: z.string().optional(),
   birthday_year: z.string().optional(),
@@ -252,6 +253,7 @@ export function ClientsModule() {
       travel_preferences: "",
       internal_notes: "",
       referred_by: "",
+      nationality: "",
       birthday_day: "",
       birthday_month: "",
       birthday_year: "",
@@ -273,6 +275,7 @@ export function ClientsModule() {
         travel_preferences: client.travel_preferences || "",
         internal_notes: client.internal_notes || "",
         referred_by: client.referred_by || "",
+        nationality: client.nationality || "",
         birthday_day: client.birthday_day?.toString() || "",
         birthday_month: client.birthday_month?.toString() || "",
         birthday_year: client.birthday_year?.toString() || "",
@@ -305,6 +308,7 @@ export function ClientsModule() {
         travel_preferences: "",
         internal_notes: "",
         referred_by: "",
+        nationality: "",
         birthday_day: "",
         birthday_month: "",
         birthday_year: "",
@@ -354,6 +358,7 @@ export function ClientsModule() {
       travel_preferences: data.travel_preferences || null,
       internal_notes: data.internal_notes || null,
       referred_by: data.referred_by?.trim() || null,
+      nationality: data.nationality?.trim() || null,
       birthday_day: bDay,
       birthday_month: bMonth,
       birthday_year: bYear,
@@ -522,6 +527,19 @@ export function ClientsModule() {
                       <FormLabel>Indicado por</FormLabel>
                       <FormControl>
                         <Input placeholder="Ex.: Primo da Roberta" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="nationality"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Nacionalidade</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Ex.: Brasileira" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

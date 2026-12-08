@@ -25,6 +25,7 @@ import { AgencyCommunityGate } from "./AgencyCommunityGate";
 import { isSiteLabDemoHost } from "@/lib/sitelabModels";
 import { NewSiteRequestAlert } from "@/components/leads/NewSiteRequestAlert";
 import { MustChangePasswordDialog } from "@/components/auth/MustChangePasswordDialog";
+import { WeeklySummaryModal } from "@/components/popup/WeeklySummaryModal";
 import { canPreviewImmFlightSearch, IMM_FLIGHT_SEARCH_PILOT_PATH } from "@/lib/flightSearchPilot";
 
 /**
@@ -293,6 +294,8 @@ function AgencyAdminEntry({
           />
           {/* Senha provisória definida pelo administrador: mesma troca obrigatória do app principal. */}
           <MustChangePasswordDialog />
+          {/* Resumo semanal também no painel do domínio da agência. */}
+          <WeeklySummaryModal />
         </>
       )}
     </AgencyAdminShell>

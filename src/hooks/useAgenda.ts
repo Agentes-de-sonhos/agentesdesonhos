@@ -311,6 +311,7 @@ export function useAgenda(year?: number, portalHostname?: string) {
       event_type: string;
       event_date: string;
       event_time: string | null;
+      end_time?: string | null;
       color: string | null;
       client_id?: string | null;
       opportunity_id?: string | null;
@@ -329,6 +330,7 @@ export function useAgenda(year?: number, portalHostname?: string) {
           event_type: event.event_type,
           event_date: event.event_date,
           event_time: event.event_time,
+          end_time: event.event_time ? event.end_time || null : null,
           color: event.color,
           // Agenda individual: grava sempre no próprio usuário.
           user_id: user.id,
@@ -372,6 +374,7 @@ export function useAgenda(year?: number, portalHostname?: string) {
       event_type: string;
       event_date: string;
       event_time: string | null;
+      end_time: string | null;
       color: string | null;
       sync_to_google: boolean;
     }>) => {
@@ -581,6 +584,7 @@ export function useAgenda(year?: number, portalHostname?: string) {
       event_type: event.event_type,
       event_date: event.event_date,
       event_time: event.event_time,
+      end_time: (event as any).end_time ?? null,
       color: event.color || eventTypeColors[event.event_type] || '#6b7280',
       isPreset: false,
       client_id: event.client_id,
@@ -633,7 +637,7 @@ export function useAgenda(year?: number, portalHostname?: string) {
     }),
     // Vencimentos de documentos: avisos projetados 6 e 3 meses antes
     ...expiringDocuments.flatMap((doc): CalendarEvent[] =>
-      reminderDates(doc.data_vencimento)
+      reminderDates(doc.data_vencimento, doc.kind)
         .filter((r) => r.date.startsWith(String(currentYear)))
         .map((r) => ({
           id: `docexp_${doc.id}_${r.label}`,
