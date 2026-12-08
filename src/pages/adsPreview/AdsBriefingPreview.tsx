@@ -54,12 +54,12 @@ export default function AdsBriefingPreview() {
     : isTechnicalPreviewHost(window.location.hostname);
   const [notice, setNotice] = useState(false);
   const [introDone, setIntroDone] = useState(false);
-  const pristurHome = allowed && fixture?.info.hostname === "briefing-22-v1.preview.local" && subPath === "";
+  const brandedIntroHome = allowed && ["briefing-22-v1.preview.local", "briefing-30-v1.preview.local"].includes(fixture?.info.hostname ?? "") && subPath === "";
   useEffect(() => {
-    if (!pristurHome || introDone) return;
+    if (!brandedIntroHome || introDone) return;
     const timer = window.setTimeout(() => setIntroDone(true), 1800);
     return () => window.clearTimeout(timer);
-  }, [pristurHome, introDone]);
+  }, [brandedIntroHome, introDone]);
   useAgencyFavicon(allowed && fixture ? resolveAgencyFaviconUrl(fixture.info) : null);
 
   useEffect(() => {
@@ -225,7 +225,7 @@ export default function AdsBriefingPreview() {
 
   return (
     <div className="min-h-screen bg-background" data-ads-preview={fixture.jobId}>
-      {pristurHome && !introDone && (
+      {brandedIntroHome && !introDone && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-card">
           <AgencyBrandSpinner hostname={fixture.info.hostname} size="lg" />
         </div>

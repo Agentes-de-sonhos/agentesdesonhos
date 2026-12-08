@@ -1,3 +1,4 @@
+import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import { STANDARD_HEADER_NAV, STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { MUNDO_NOVEMBER_CAMPAIGN_PATH, MUNDO_NOVEMBER_CAMPAIGN_PUBLIC } from "@/lib/mundoNovemberCampaign";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
@@ -3150,8 +3151,7 @@ ADS_PREVIEW_FIXTURES["briefing-29-v1"] = {
   pages: { resorts: { title: "Inspirações em resorts no Brasil" }, orlandoTickets: true, visa: true, xcaret: { slots: GENERIC_XCARET_SLOTS }, dmc: true, editorial: true },
 };
 
-/** Briefing 30: local presentation only. Account/domain matching stays external;
- * no confirmed logo asset, so the shared textual wordmark renderer is mandatory. */
+/** Briefing 30: local presentation with supplied official logo; no public domain binding. */
 export const JE_VIAGENS_PREVIEW_JOB_ID = "briefing-30-v1";
 export const JE_VIAGENS_PREVIEW_HOST = "briefing-30-v1.preview.local";
 export const JE_VIAGENS_PREVIEW_PATH = `/ads-briefing-preview/${JE_VIAGENS_PREVIEW_JOB_ID}`;
@@ -3159,14 +3159,14 @@ export const JE_VIAGENS_PREVIEW_INFO: AgencyDomainInfo = {
   user_id: "00000000-0000-0000-0000-00000000ad30",
   agency_slug: "", public_slug: null, hostname: JE_VIAGENS_PREVIEW_HOST, is_primary: false,
   agency_name: "JE VIAGENS", owner_name: "JE VIAGENS",
-  logo_url: null, cover_image_url: null,
+  logo_url: jeLogo.url, cover_image_url: null,
   primary_color: "#164f76", secondary_color: "#39b7d4",
   tertiary_color: deriveTertiaryColor("#164f76"), secondary_auto: false, tertiary_auto: false,
   on_secondary_color: null, phone: null, city: "Santo André", state: "SP",
   bio: null, cnpj: null, whatsapp_group_url: null,
 };
 export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBriefing30", {
-  textualWordmark: true, navDensity: "compact", cruiseSeasonInNav: false,
+  textualWordmark: false, navDensity: "compact", cruiseSeasonInNav: false,
   headerNav: STANDARD_HEADER_NAV,
   sections: { ...STANDARD_SECTIONS, signature: false, highlights: false, credentials: false, team: false, dmc: false },
   destinationsFixedOrder: true,
@@ -3271,7 +3271,7 @@ delete JE_VIAGENS_PREVIEW_PROFILE.team;
 ADS_PREVIEW_FIXTURES[JE_VIAGENS_PREVIEW_JOB_ID] = {
   jobId: JE_VIAGENS_PREVIEW_JOB_ID, info: JE_VIAGENS_PREVIEW_INFO, profile: JE_VIAGENS_PREVIEW_PROFILE,
   realAgency: true, strictBackendBlock: true,
-  notice: "JE VIAGENS · prévia técnica · logotipo e vínculo de domínio pendentes · experiências ilustrativas · contatos e envios bloqueados",
+  notice: "JE VIAGENS · prévia técnica · vínculo de domínio pendente · experiências ilustrativas · contatos e envios bloqueados",
   documentTitle: "Prévia — JE VIAGENS",
   pages: { resorts: { title: "Inspirações em resorts no Brasil" }, orlandoTickets: true, visa: true, xcaret: { slots: GENERIC_XCARET_SLOTS }, dmc: true, editorial: true },
 };

@@ -8,4 +8,4 @@
 - [x] Recuperar o painel e a foto de novidades da Bardelli e conferir sua legibilidade.
 
 - [x] Padronizar a prévia da JE Viagens e conferir menu, seis destaques, novidades e calendário em desktop/mobile.
-- [ ] Abertura com o logo oficial da JE Viagens: aguarda envio do logotipo.
+- [x] Aplicar e conferir o logo oficial da JE na abertura pulsante, cabeçalho e favicon da prévia em desktop/mobile (39 testes aprovados).

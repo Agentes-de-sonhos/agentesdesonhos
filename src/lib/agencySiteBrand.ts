@@ -31,9 +31,11 @@ import dricaFavicon from "@/assets/whitelabel/favicon-drica-viagens-2.png.asset.
 import bardelliFavicon from "@/assets/whitelabel/favicon-bardelli-viagens.png.asset.json";
 import immLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
 import pristurLogo from "@/assets/whitelabel/logo-pristur.png.asset.json";
+import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import arenaLogo from "@/assets/ads-preview/briefing-23-v1-logo.jpeg.asset.json";
 
 const LOGO_BY_HOSTNAME: Record<string, string> = {
+  "briefing-30-v1.preview.local": jeLogo.url,
   "briefing-22-v1.preview.local": pristurLogo.url,
   "pristur.com.br": pristurLogo.url,
   "www.pristur.com.br": pristurLogo.url,
@@ -77,6 +79,7 @@ const LOGO_BY_HOSTNAME: Record<string, string> = {
 };
 
 const FAVICON_BY_HOSTNAME: Record<string, string> = {
+  "briefing-30-v1.preview.local": "/je-viagens/favicon.png",
   "shoppingviagens.com.br": "/shopping-viagens/favicon.svg",
   "www.shoppingviagens.com.br": "/shopping-viagens/favicon.svg",
   "briefing-29-v1.preview.local": "/rb-tour/favicon.png",
@@ -121,6 +124,7 @@ const FAVICON_BY_HOSTNAME: Record<string, string> = {
  * Quando true, a apresentação NÃO repete o nome ao lado do logotipo.
  */
 const LOGO_WITH_WORDMARK_HOSTS = new Set([
+  "briefing-30-v1.preview.local",
   "innovati.tur.br",
   "www.innovati.tur.br",
   "briefing-29-v1.preview.local",
@@ -222,6 +226,11 @@ const SHOPPING_HEADER_BRAND_PRESET: AgencyHeaderBrandPreset = {
 };
 
 const HEADER_BRAND_BY_HOSTNAME: Record<string, AgencyHeaderBrandPreset> = {
+  "briefing-30-v1.preview.local": {
+    logoOnly: true,
+    headerClassName: "h-24 md:h-[112px]",
+    logoClassName: "h-20 w-auto max-w-[180px] object-contain md:h-24 md:max-w-[220px]",
+  },
   "shoppingviagens.com.br": SHOPPING_HEADER_BRAND_PRESET,
   "www.shoppingviagens.com.br": SHOPPING_HEADER_BRAND_PRESET,
   "briefing-26-v1.preview.local": {

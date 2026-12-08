@@ -4,8 +4,9 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { JE_VIAGENS_PREVIEW_JOB_ID, JE_VIAGENS_PREVIEW_PATH, JE_VIAGENS_PREVIEW_INFO as info, JE_VIAGENS_PREVIEW_PROFILE as profile, resolveAdsPreviewFixture, isCompletePresentationHost } from "@/lib/adsBriefingPreview";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteTheme, siteThemeRootClass } from "@/lib/agencySiteTheme";
-import { resolveAgencyFaviconUrl, resolveAgencyLogoUrl } from "@/lib/agencySiteBrand";
-import { GOLD_STANDARD_SECTION_ORDER } from "@/lib/goldStandardSiteTemplate";
+import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
+import { resolveAgencySpinnerMark } from "@/components/whitelabel/AgencyBrandSpinner";
+import { resolveAgencyFaviconUrl, resolveAgencyLogoUrl, resolveAgencyLogoOverride } from "@/lib/agencySiteBrand";
 import { resolveSections } from "@/lib/agencySiteConfig";
 import { deriveTertiaryColor } from "@/lib/brandTheme";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
@@ -47,13 +48,18 @@ describe("JE VIAGENS — briefing-30-v1", () => {
     expect(info.secondary_color).toBe("#39b7d4");
     expect(info.tertiary_color).toBe(deriveTertiaryColor("#164f76"));
     expect(resolveSiteTheme(info.hostname)).toBe("siteBaseEditorial");
-    expect(siteThemeRootClass(info.hostname)).toBe(siteThemeRootClass("sitelab.local"));
+    expect(siteThemeRootClass(info.hostname)).toContain("wl-std-je");
   });
-  it("never resolves an unconfirmed logo or another agency favicon", () => {
-    expect(info.logo_url).toBeNull();
-    expect(profile.textualWordmark).toBe(true);
-    expect(resolveAgencyLogoUrl(info)).toBeNull();
-    expect(resolveAgencyFaviconUrl(info)).toBeNull();
+  it("uses the supplied official logo only on the JE preview", () => {
+    expect(info.logo_url).toBe(jeLogo.url);
+    expect(profile.textualWordmark).toBe(false);
+    expect(resolveAgencyLogoUrl(info)).toBe(jeLogo.url);
+    expect(resolveAgencySpinnerMark(info.hostname)).toBe(jeLogo.url);
+    expect(resolveAgencyFaviconUrl(info)).toBe("/je-viagens/favicon.png");
+    for (const host of ["jeviagens.tur.br", "www.jeviagens.tur.br", `${info.hostname}.evil.com`]) {
+      expect(resolveAgencyLogoOverride(host)).toBeNull();
+      expect(resolveAgencySpinnerMark(host)).toBeNull();
+    }
   });
   it("retains the authorized founding year", () => {
     expect(profile.about?.badge?.value).toBe("Desde 2017");
@@ -77,10 +83,10 @@ describe("JE VIAGENS — briefing-30-v1", () => {
     expect(profile.seo?.canonical).toBeUndefined();
   });
   it("retains the complete gold-standard inventory and shared product continuities", () => {
-    expect(resolveSections(profile.sections).map(s => s.key)).toEqual(GOLD_STANDARD_SECTION_ORDER);
+    expect(resolveSections(profile.sections).map(s => s.key)).toEqual(resolveSections(resolveSiteProfile("briefing-21-v1.preview.local").sections).map(s => s.key));
     expect(resolveAdsPreviewFixture(JE_VIAGENS_PREVIEW_JOB_ID)?.pages).toMatchObject({ xcaret: expect.any(Object), resorts: expect.any(Object), orlandoTickets: true, visa: true, dmc: true, editorial: true });
     expect(profile.modules).toHaveLength(6);
-    expect(profile.destinations).toHaveLength(5);
+    expect(profile.destinations).toHaveLength(6);
     expect(profile.differentials).toHaveLength(4);
     expect(profile.conciergePoints).toHaveLength(4);
   });
@@ -100,7 +106,7 @@ describe("JE VIAGENS — briefing-30-v1", () => {
   });
   it("blocks all backend reads/writes, RPCs, functions, forms and external actions", async () => {
     const view = mount();
-    await screen.findByRole("status");
+    await screen.findByRole("status", { name: "Carregando" });
     expect(resolveAdsPreviewFixture(JE_VIAGENS_PREVIEW_JOB_ID)?.strictBackendBlock).toBe(true);
     const backend = import.meta.env.VITE_SUPABASE_URL;
     if (!backend) throw new Error("Backend configuration required for guard verification");

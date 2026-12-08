@@ -166,6 +166,10 @@
           var q = new URLSearchParams(location.search).get("__agency_host");
           if (q) h = q.toLowerCase();
           var b = map[h.replace(/^www\./, "")];
+          // JE branding is restricted to its exact technical presentation path.
+          if (/^(localhost|127\.0\.0\.1|id-preview--[a-z0-9-]+\.lovable\.app|[a-z0-9-]+\.lovableproject\.com)$/.test(location.hostname.toLowerCase()) && /^\/ads-briefing-preview\/briefing-30-v1(?:\/|$)/.test(location.pathname)) {
+            b = { t: "JE VIAGENS", i: "/je-viagens/favicon.png" };
+          }
           if (!b) return;
           // The fallback title must already exist: assigning document.title
           // before its markup was parsed created a second <title> element.
@@ -174,6 +178,7 @@
           for (var k = 0; k < links.length; k++) links[k].parentNode.removeChild(links[k]);
           var l = document.createElement("link");
           l.rel = "icon"; l.href = b.i;
+          if (/\.png$/.test(b.i)) l.type = "image/png";
           document.head.appendChild(l);
         } catch (e) {}
       })();
