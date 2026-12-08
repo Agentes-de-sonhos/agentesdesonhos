@@ -2723,7 +2723,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 
 /* Faixa da temporada: o chapéu fica branco sobre o azul em todo site do padrão. */
-.wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season .wl-kicker {
+.wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-season #autoridade .wl-kicker {
   color: #fff !important;
 }
 /* Padrão compartilhado na Karibu: mesmas regras da Bagagem, com o azul do logotipo. */
