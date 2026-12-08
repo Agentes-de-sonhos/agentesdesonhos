@@ -33,7 +33,7 @@ function page(body: React.ReactNode) {
 describe("O Mundo em Cores: rodada de 8 de dezembro", () => {
   it("mantém as dez seções aprovadas na ordem, sem duplicar o buscador", () => {
     const { container } = page(<AgencySiteLayout info={info}><AgencySiteHome info={info} /></AgencySiteLayout>);
-    const ids = ["ofertas", "encontre-seu-proximo-voo", "destinos", "experiencia-xcaret", "ingressos-orlando", "resorts", "passagens-aereas", "autoridade", "campanhas", "sobre"];
+    const ids = ["ofertas", "destinos", "experiencia-xcaret", "ingressos-orlando", "resorts", "passagens-aereas", "encontre-seu-proximo-voo", "autoridade", "campanhas", "sobre"];
     expect([...container.querySelectorAll(ids.map(id => "#" + id).join(","))].map(el => el.id)).toEqual(ids);
     expect(screen.getAllByRole("heading", { name: "Encontre seu próximo voo" })).toHaveLength(1);
     const search = within(container.querySelector<HTMLElement>("#encontre-seu-proximo-voo")!);

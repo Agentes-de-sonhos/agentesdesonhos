@@ -711,16 +711,17 @@ export default function AgencySiteHome({
       resolved.sort((a, b) => a.order - b.order);
     }
     if (mundoOfficial) {
-      const highlightsIndex = resolved.findIndex(({ key }) => key === "destinations");
-      if (highlightsIndex >= 0) resolved.splice(highlightsIndex, 0, {
-        key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: 1.9,
-      });
+      const flightsIndex = resolved.findIndex(({ key }) => key === "flights");
       const seasonIndex = resolved.findIndex(({ key }) => key === "authority");
       if (seasonIndex >= 0) resolved.splice(seasonIndex + 1, 0, {
         key: MUNDO_CLUB_MED_KEY, label: "Club Med", enabled: true, order: 4.75,
       });
+      const searchIndex = flightsIndex >= 0 ? flightsIndex + 1 : seasonIndex;
+      if (searchIndex >= 0) resolved.splice(searchIndex, 0, {
+        key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: 4.5,
+      });
     }
-    if (siteStandard) {
+    if (siteStandard && !mundoOfficial) {
       const resortsIndex = resolved.findIndex(({ key }) => key === "resorts");
       if (resortsIndex >= 0) {
         resolved.splice(resortsIndex + 1, 0, {
