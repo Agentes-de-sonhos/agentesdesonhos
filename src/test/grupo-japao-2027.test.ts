@@ -47,6 +47,6 @@ describe("Grupo Japão 2027", () => {
   it("has no invented dates or day-by-day", () => {
     expect(japan.itinerary).toEqual([]);
     expect(japan.departures).toEqual([]);
-    expect(japan.pdfUrl).toBeUndefined();
+    expect(japan.pdfUrl).toMatch(/^\/__l5e\/assets-v1\/[^/]+\/grupo-japao-outubro-2027\.pdf$/);
   });
 });

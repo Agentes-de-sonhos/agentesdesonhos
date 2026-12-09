@@ -1,4 +1,5 @@
 import cover from "@/assets/grupo-japao/grupo-japao-2027-0.webp.asset.json";
+import brochure from "@/assets/grupo-japao/grupo-japao-outubro-2027.pdf.asset.json";
 import type { CircuitTour } from "./types";
 import type { GroupMapCoordinate } from "./groupContent";
 
@@ -17,6 +18,7 @@ const line = (a: string, b: string) => ({ geometry: { type: "LineString", coordi
 export const GRUPO_JAPAO_2027: CircuitTour = {
   slug: "grupo-japao-2027", profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial"], enhancedPresentation: true,
   badge: "Grupo · Outubro 2027", title: "Grupo Japão 2027",
+  pdfUrl: brochure.url,
   duration: "14 noites", countries: ["Japão", "Emirados Árabes Unidos"],
   cities: ["Dubai", "Tóquio", "Monte Fuji", "Kyoto", "Nara", "Osaka"],
   cityNights: { Dubai: 3, Tóquio: 5, Kyoto: 3, Osaka: 3 },

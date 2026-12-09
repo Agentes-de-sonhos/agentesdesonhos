@@ -14,3 +14,5 @@
 
 - [x] Padronizar a Blessingtravel (apresentação neutra): menu, seis destaques, novidades, calendário e rodapé conferidos em desktop/mobile.
 - [ ] Aplicar logo e cores oficiais da Blessingtravel: aguarda envio do logotipo.
+
+- [x] Incluir e conferir download da lâmina original no Grupo Japão 2027 (PDF com 5 páginas).
