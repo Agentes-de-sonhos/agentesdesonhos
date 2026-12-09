@@ -3430,3 +3430,23 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #rodape {
   background-image: linear-gradient(180deg, rgb(var(--std-footer-rgb) / 2%) 0%, rgb(var(--std-footer-rgb) / 5%) 100%) !important;
 }
+
+/* Bardelli, terceiro slide: prioriza o navio no espaço acima do solicitador. */
+.wl-std-bardelli #topo img[src$="/hero-santorini-navio.webp"] {
+  object-position: 50% 100%;
+}
+@media (max-width: 1023px) {
+  .wl-std-bardelli #topo:has(img[src$="/hero-santorini-navio.webp"]) > .absolute {
+    background-color: #07516b;
+  }
+  .wl-std-bardelli #topo img[src$="/hero-santorini-navio.webp"] {
+    height: clamp(235px, 64vw, 300px);
+    object-position: 68% 100%;
+    mask-image: linear-gradient(to bottom, #000 0 91%, transparent 100%);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wl-std-bardelli #topo img[src$="/hero-santorini-navio.webp"] {
+    height: 350px;
+  }
+}
