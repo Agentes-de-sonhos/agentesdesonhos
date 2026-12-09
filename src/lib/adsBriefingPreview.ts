@@ -14,6 +14,7 @@ import { EDITORIAL_ROSE } from "@/lib/agencyReferenceProfiles";
 import { IMM_FLIGHT_HOME_PREVIEW_HOST, IMM_FLIGHT_HOME_PREVIEW_ID } from "@/lib/immFlightSpotlight";
 import immFlightPreviewLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
 import bardelliLogo from "@/assets/whitelabel/logo-bardelli-viagens.png.asset.json";
+import bardelliBelemPhoto from "@/assets/whitelabel/100-limites/destino-portugal-torre-belem.jpg.asset.json";
 import bardelliNewsletterPhoto from "@/assets/whitelabel/hero-praia.jpg";
 import dricaNewsletterLondon from "@/assets/presentation/drica/london-newsletter.jpg";
 import pristurNewsletterWing from "@/assets/whitelabel/mundo-newsletter-wing.jpg.asset.json";
@@ -2610,8 +2611,8 @@ export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
   sections: { ...bardelliMundoLegacy.sections, ...STANDARD_SECTIONS },
   destinationsFixedOrder: true,
   featuredExperience: undefined,
-  // Sem fotos pessoais nem marca de outra agência: só imagens de destino.
-  newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
+  // Imagem de destino do acervo compartilhado, sem marca ou retrato de outra agência.
+  newsletterMedia: { src: bardelliBelemPhoto.url, alt: "Torre de Belém às margens do rio Tejo, em Lisboa" },
   hero: bardelliMundoLegacy.hero?.map((slide, index) => ({
     ...slide, focalPoint: undefined,
     image: (["caribeMexico", "heroVarenna", "heroSantoriniShip"] as const)[index] ?? slide.image,

@@ -3387,3 +3387,16 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   padding-top: 0;
   padding-bottom: var(--bardelli-season-help-gap);
 }
+
+/* Bardelli: a foto ocupa a maior parte da faixa no desktop, sem cobrir o texto. */
+@media (min-width: 768px) {
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-newsletter-card > div:has(> .wl-bagagem-newsletter-panel) {
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  }
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel {
+    padding-inline-end: clamp(1rem, 2.5vw, 2rem);
+  }
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel + div::after {
+    width: clamp(2.5rem, 5vw, 4rem);
+  }
+}
