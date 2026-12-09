@@ -2436,6 +2436,7 @@ export default function AgencySiteHome({
         } : undefined}
         data-mundo-panoramic-hero={mundoSignpostHero || undefined}
         data-mundo-europe-hero={mundoEuropeHero || undefined}
+        data-mundo-hero={mundoOfficial || undefined}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         aria-roledescription="carrossel"
@@ -2457,10 +2458,21 @@ export default function AgencySiteHome({
               <img
                 src="/images/mundo-em-cores/europa-kotor-panoramico.webp"
                 alt="Panorama da baía de Kotor, em Montenegro, com as casas entre a montanha e a orla."
+                data-mundo-europe-photo
                 className="h-full w-full object-cover object-[62%_66%]"
               />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#071d30]/65 via-[#071d30]/25 to-transparent" />
+              <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-[#071d30]/65 via-[#071d30]/25 to-transparent md:block" />
               <style>{`
+                @media (max-width: 767.98px) {
+                  #topo[data-mundo-europe-hero] { background-color: #1d5673; }
+                  #topo [data-mundo-europe-photo] {
+                    position: absolute;
+                    inset: 0 0 auto;
+                    height: 66%;
+                    object-position: 60% center;
+                    mask-image: linear-gradient(to bottom, #000 83%, transparent);
+                  }
+                }
                 @media (min-width: 1024px) {
                   #topo[data-mundo-europe-hero] { min-height: clamp(500px, 25vw, 960px); }
                 }
@@ -2487,6 +2499,20 @@ export default function AgencySiteHome({
           ) : (
             <div className="h-full w-full bg-gradient-to-br from-primary/90 via-primary to-primary/70" />
           )}
+          {mundoOfficial && <style>{`
+            @media (max-width: 767.98px) {
+              #topo[data-mundo-hero] h1 {
+                display: block;
+                overflow: visible;
+                text-overflow: clip;
+                -webkit-line-clamp: unset;
+                text-wrap: balance;
+              }
+              #topo[data-mundo-panoramic-hero] h1 {
+                font-size: clamp(1.25rem, 5.7vw, 1.625rem);
+              }
+            }
+          `}</style>}
           {mundoSignpostHero && <style>{`
             /* Anchor the five signs, not the center of the photograph, on desktop. */
             @media (min-width: 1024px) {
