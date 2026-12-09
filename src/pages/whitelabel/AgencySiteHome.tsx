@@ -2466,7 +2466,19 @@ export default function AgencySiteHome({
             <div className="h-full w-full bg-gradient-to-br from-primary/90 via-primary to-primary/70" />
           )}
           {mundoSignpostHero && <style>{`
-            @media (min-width: 3000px) {
+            /* Anchor the five signs, not the center of the photograph, on desktop. */
+            @media (min-width: 1024px) {
+              [data-mundo-signpost-photo] img {
+                position: absolute;
+                left: 74.5%;
+                top: min(42%, calc(100% - 158px - clamp(94px, 5.8vw, 260px)));
+                width: max(112%, clamp(1840px, 147vw, 1940px));
+                max-width: none;
+                height: auto;
+                transform: translate(-76.7%, -51.4%);
+              }
+            }
+            @media (min-width: 2640px) {
               #topo[data-mundo-panoramic-hero] { min-height: 19vw; }
             }
           `}</style>}
