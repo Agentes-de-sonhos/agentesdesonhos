@@ -174,7 +174,8 @@ import mundoHeroDesenhadaVideo from "@/assets/whitelabel/mundo-hero-desenhada.mp
 import mundoHeroPlacasFoto from "@/assets/whitelabel/mundo-hero-placas.png.asset.json";
 import heroSantoriniShip from "@/assets/whitelabel/destinos-com-a-ju/hero-santorini-navio.webp.asset.json";
 import mundoGreciaVanessa from "@/assets/whitelabel/mundo-grecia-vanessa.jpg.asset.json";
-import mundoNclDestaque from "@/assets/whitelabel/mundo-ncl-destaque.webp.asset.json";
+import { LUNA_OFFICIAL_SHIP_VIEW } from "@/lib/cruiseShips/norwegianLunaPreviewMedia";
+import { OFFICIAL_SNOW_PHOTOS } from "@/lib/clubMedSnow/photos";
 import curtiHolambra from "@/assets/whitelabel/curti/holambra.png.asset.json";
 import essyaMural from "@/assets/whitelabel/essya-mural-destinos-topo.jpg.asset.json";
 import heroAirportTraveler from "@/assets/whitelabel/destinos-com-a-ju/hero-viajante-aeroporto.webp.asset.json";
@@ -274,7 +275,9 @@ const DESTINATION_IMAGES: Record<string, string> = {
   // Só O Mundo em Cores usa (card Grécia em Boa Companhia).
   mundoGreciaVanessa: mundoGreciaVanessa.url,
   // Só O Mundo em Cores usa (card Cruzeiros com a NCL).
-  mundoNclDestaque: mundoNclDestaque.url,
+  mundoNclDestaque: LUNA_OFFICIAL_SHIP_VIEW,
+  // Vista da varanda sobre as montanhas (seleção editorial do acervo oficial).
+  mundoClubMedNeve: OFFICIAL_SNOW_PHOTOS["val-thorens-sensations"][3].url,
   heroMundoDesenhadaVideo: mundoHeroDesenhadaVideo.url,
   // Só O Mundo em Cores usa (slide 1, foto das placas tropicais).
   heroMundoPlacasFoto: mundoHeroPlacasFoto.url,
@@ -1457,6 +1460,9 @@ export default function AgencySiteHome({
                   })}
                 </div>
                 {bagagemOfficial && <BagagemHighlightPhotoCredits images={DESTINATION_IMAGES} />}
+                {profile.key === "mundoEmCoresBriefing14" && (
+                  <p className="mt-3 text-right text-[11px] text-muted-foreground">Fotos do navio e da neve: Norwegian Cruise Line e Club Med.</p>
+                )}
                 {profile.destinationCredits?.length ? (
                   <p data-testid="destination-credits" className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
                     Fotos:{" "}
@@ -2675,7 +2681,7 @@ export default function AgencySiteHome({
 
       {/* Apresentação comercial: o laboratório não mostra mapa do catálogo nem
           etiquetas internas entre seções (só o conteúdo das próprias seções). */}
-      {(() => { let rendered = 0; let afterCruise = false; return sections.map((section, index) => {
+      {(() => { let rendered = 0; let afterCruise = false; let previousRenderedKey: AgencySectionKey | undefined; return sections.map((section, index) => {
         if (generatorPreview) {
           const key = String(section.key).replace("generator-", "");
           let previewNode = renderSection(section.key);
@@ -2689,6 +2695,12 @@ export default function AgencySiteHome({
         }
         const node = renderSection(section.key);
         if (!node) return null;
+        const mundoDivider = mundoOfficial && (
+          (previousRenderedKey === "modules" && section.key === "orlando") ||
+          (previousRenderedKey === "resorts" && section.key === "flights") ||
+          (previousRenderedKey === MUNDO_CLUB_MED_KEY && section.key === "about")
+        );
+        previousRenderedKey = section.key;
         let tagged = node;
         if (profile.key === "luxuryCurated") {
           // FAQ and credentials override the alternating rhythm. The newsletter
@@ -2753,7 +2765,8 @@ export default function AgencySiteHome({
           rendered += 1;
           if (startGradient && section.key === "orlando") rendered += 1;
           tagged = (
-            <div key={`${section.key}-surface`} className={`wl-alt-surface ${profile.presentation && section.key === "authority" ? "wl-presentation-dark" : ""} ${gradient ? "wl-alt-gradient" : "bg-card"}`}>
+            <div key={`${section.key}-surface`} className={`wl-alt-surface ${profile.presentation && section.key === "authority" ? "wl-presentation-dark" : ""} ${gradient ? "wl-alt-gradient" : "bg-card"}`}
+              data-mundo-section-divider={mundoDivider ? section.key : undefined}>
               {node}
             </div>
           );

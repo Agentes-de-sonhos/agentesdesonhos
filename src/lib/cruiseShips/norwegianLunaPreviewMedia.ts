@@ -3,8 +3,9 @@ import type { CruiseShipContent } from "./types";
 // Technical review and O Mundo em Cores only. Fernando confirmed publication authorization on 2026-12-03.
 // Source: NCL newsroom (luna-*), official NCL Luna ship and staterooms pages (cabine-*).
 // This confirmation is scoped to this release, not other sites.
+export const LUNA_OFFICIAL_SHIP_VIEW = "https://content.presspage.com/uploads/2627/0d9bddb6-629e-4c1f-968e-0dd1296bbdd7/800_ncl_luna_seatrial_56.jpeg";
 const MEDIA = [
-  ["luna-03", "Vista lateral do Norwegian Luna em mar aberto", "Navio", "https://content.presspage.com/uploads/2627/0d9bddb6-629e-4c1f-968e-0dd1296bbdd7/800_ncl_luna_seatrial_56.jpeg"],
+  ["luna-03", "Vista lateral do Norwegian Luna em mar aberto", "Navio", LUNA_OFFICIAL_SHIP_VIEW],
   ["luna-02", "Norwegian Luna no porto de Miami", "Navio", "https://content.presspage.com/uploads/2627/707ee5b7-6515-4c31-b1a3-f09a51b7c02e/800_ncl_luna_aerial_miami_0728.jpg"],
   ["luna-04", "Casco do Norwegian Luna em navegação", "Navio", "https://content.presspage.com/uploads/2627/6f01f719-98f7-429b-a379-a043e490c0a1/800_ncl_luna_seatrial_33.jpeg"],
   ["luna-05", "Aqua Slidecoaster no deck superior", "Lazer", "https://content.presspage.com/uploads/2627/63c4900d-b0eb-4106-a164-5fb680065223/800_aquaslidecoaster-norwegianluna-2.jpg"],

@@ -42,6 +42,29 @@ describe("O Mundo em Cores: rodada de 8 de dezembro", () => {
     expect(screen.getByTestId("club-med-snow-home")).toHaveAttribute("id", "campanhas");
   });
 
+  it("abre as três páginas dos Destaques com as fotos correspondentes", () => {
+    const { container } = page(<AgencySiteLayout info={info}><AgencySiteHome info={info} /></AgencySiteLayout>);
+    const cases = [
+      ["cruzeiros", "/cruzeiros/ncl/norwegian-luna", "Norwegian Luna", "ncl_luna_seatrial_56.jpeg"],
+      ["club-med", "/club-med-neve", "Club Med na Neve", "89290-tvs3jdgg6p"],
+      ["resorts-nacionais", "/resorts-brasil/iberostar-praia-do-forte", "Iberostar Selection Praia do Forte", "iberostar-praia-do-forte.avif"],
+    ];
+    for (const [key, href, title, image] of cases) {
+      const card = container.querySelector<HTMLElement>('#destinos [data-destination="' + key + '"]')!;
+      expect(card.tagName).toBe("A");
+      expect(card).toHaveAttribute("href", href);
+      expect(within(card).getByRole("heading", { name: title })).toBeInTheDocument();
+      expect(within(card).getByRole("img")).toHaveAttribute("src", expect.stringContaining(image));
+    }
+  });
+
+  it("separa somente as três transições solicitadas", () => {
+    const { container } = page(<AgencySiteLayout info={info}><AgencySiteHome info={info} /></AgencySiteLayout>);
+    const dividers = [...container.querySelectorAll("[data-mundo-section-divider]")];
+    expect(dividers.map(el => el.getAttribute("data-mundo-section-divider"))).toEqual(["orlando", "flights", "about"]);
+    expect(dividers.map(el => el.previousElementSibling?.querySelector("section")?.id)).toEqual(["experiencia-xcaret", "resorts", "campanhas"]);
+  });
+
   it("usa uma única foto das cinco placas por dispositivo, só no primeiro slide", () => {
     const { container } = page(<AgencySiteLayout info={info}><AgencySiteHome info={info} /></AgencySiteLayout>);
     const photo = screen.getByAltText("Placas: Viagens, Artes, Novidades, Criando Memórias.");

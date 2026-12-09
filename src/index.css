@@ -1522,8 +1522,8 @@ body[data-booking-selection-bar] {
   background-image: linear-gradient(180deg, #FFFFFF 50%, #EDF5FA 100%) !important;
   background-color: hsl(var(--wl-white)) !important;
   color: hsl(var(--foreground)) !important;
-  border-top: 1px solid hsl(var(--border));
 }
+.wl-mundo :is(#rodape, [data-mundo-section-divider]) { border-top: 1px solid hsl(var(--border)); }
 .wl-mundo #rodape > div:last-child { background: transparent !important; }
 .wl-mundo .wl-steps-card {
   background: hsl(var(--wl-white)) !important;
