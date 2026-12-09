@@ -14,6 +14,7 @@ import { EDITORIAL_ROSE } from "@/lib/agencyReferenceProfiles";
 import { IMM_FLIGHT_HOME_PREVIEW_HOST, IMM_FLIGHT_HOME_PREVIEW_ID } from "@/lib/immFlightSpotlight";
 import immFlightPreviewLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
 import bardelliLogo from "@/assets/whitelabel/logo-bardelli-viagens.png.asset.json";
+import bardelliBelemPhoto from "@/assets/whitelabel/100-limites/destino-portugal-torre-belem.jpg.asset.json";
 import bardelliNewsletterPhoto from "@/assets/whitelabel/hero-praia.jpg";
 import dricaNewsletterLondon from "@/assets/presentation/drica/london-newsletter.jpg";
 import pristurNewsletterWing from "@/assets/whitelabel/mundo-newsletter-wing.jpg.asset.json";
@@ -2582,20 +2583,64 @@ const bardelliMundoLegacy: AgencySiteProfile = {
   seo: { title: "Prévia para revisão — Bardelli Viagens", description: "Nova prévia da Bardelli Viagens com a estrutura do Mundo em Cores." },
 };
 /** Bardelli no padrão compartilhado (modelo Bagagem na Mão), com as cores do logotipo. */
+const BARDELLI_SPECIALTIES_NAV = STANDARD_HEADER_NAV.map(item => item.label === "Especialidades" ? {
+  ...item,
+  children: [
+    item.children![0],
+    { label: "Cruzeiros", to: "/cruzeiros/disney-cruise-line/disney-magic", children: [
+      item.children![1],
+      { label: "Temporada Brasileira 2026/2027", to: "/cruzeiros/temporada-brasileira-2026-2027" },
+    ] },
+    { label: "Resorts no Brasil", to: "/resorts-brasil" },
+    { label: "Club Med na Neve", to: "/club-med-neve" },
+    { label: "Grupos Elas Viajam 2027", to: "/circuitos/tailandia-2027", children: [
+      { label: "Tailândia", to: "/circuitos/tailandia-2027" },
+      { label: "Mendoza & Vendimia", to: "/circuitos/mendoza-vendimia-2027" },
+      { label: "Egito & Nilo", to: "/circuitos/egito-nilo-2027" },
+      { label: "Tunísia", to: "/circuitos/tunisia-2027" },
+      { label: "Singapura & Bali", to: "/circuitos/singapura-bali-2027" },
+    ] },
+    { label: "Grupo Japão 2027", to: "/circuitos/grupo-japao-2027" },
+  ],
+} : item);
 export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
   ...bardelliMundoLegacy,
-  headerNav: STANDARD_HEADER_NAV,
+  nav: BARDELLI_SPECIALTIES_NAV,
+  headerNav: BARDELLI_SPECIALTIES_NAV,
   cruiseSeasonInNav: false,
-  sections: { ...bardelliMundoLegacy.sections, ...STANDARD_SECTIONS },
+  sections: { ...bardelliMundoLegacy.sections, ...STANDARD_SECTIONS, offers: { enabled: true, order: 0.25 } },
   destinationsFixedOrder: true,
   featuredExperience: undefined,
-  // Sem fotos pessoais nem marca de outra agência: só imagens de destino.
-  newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
+  copy: {
+    ...bardelliMundoLegacy.copy,
+    newsletter: {
+      kicker: "NOVIDADES DA BARDELLI VIAGENS",
+      title: "Entre no Grupo VIP da Bardelli",
+      subtitle: "As novidades e oportunidades de viagem são compartilhadas no nosso grupo de WhatsApp. Clique abaixo, preencha seus dados e confirme para abrir o convite.",
+      cta: "Entrar no grupo de WhatsApp",
+    },
+  },
+  inspirationDialog: {
+    groupUrl: "https://chat.whatsapp.com/GRgSvkMU4U15P2By8iThWJ?mode=gi_t",
+    title: "Grupo VIP da Bardelli Viagens",
+    description: "Informe seu nome, WhatsApp e e-mail. Ao confirmar, você abre o convite no WhatsApp para entrar no grupo e acompanhar as novidades.",
+    submitLabel: "Confirmar e entrar no grupo",
+    notice: "Ao confirmar, você autoriza a Bardelli Viagens a registrar seu cadastro e entrar em contato sobre o grupo.",
+  },
+  // Imagem de destino do acervo compartilhado, sem marca ou retrato de outra agência.
+  newsletterMedia: { src: bardelliBelemPhoto.url, alt: "Torre de Belém às margens do rio Tejo, em Lisboa" },
   hero: bardelliMundoLegacy.hero?.map((slide, index) => ({
     ...slide, focalPoint: undefined,
     image: (["caribeMexico", "heroVarenna", "heroSantoriniShip"] as const)[index] ?? slide.image,
   })),
-  destinations: bardelliMundoLegacy.destinations?.map(item => item.key === "brasil" ? { ...item, image: "fernandoNoronha" as const } : item),
+  destinations: bardelliMundoLegacy.destinations?.map((item) => {
+    if (item.key === "brasil") return { ...item, image: "bardelliNannaiMuroAlto" as const, label: "Resorts no Brasil", title: "NANNAI Muro Alto", text: "Bangalôs, piscinas e gastronomia à beira-mar em Pernambuco.", href: "/resorts-brasil/nannai", ctaLabel: "Conhecer o resort", service: "hospedagem" };
+    if (item.key === "orlando") return { ...item, title: "Disney", text: "Conheça os parques Walt Disney World e planeje sua visita a Orlando.", href: "/disney", ctaLabel: "Explorar Disney", service: "ingressos" };
+    if (item.key === "cruzeiros") return { ...item, image: "bardelliDisneyDestiny" as const, title: "Disney Destiny", text: "Conheça o navio da Disney Cruise Line, suas cabines, experiências e roteiros.", href: "/cruzeiros/disney-cruise-line/disney-destiny", ctaLabel: "Conhecer o navio", service: "cruzeiros" };
+    if (item.key === "resorts-internacionais") return { ...item, title: "Club Med na Neve", text: "Explore as opções de hospedagem e experiências nas montanhas.", href: "/club-med-neve", ctaLabel: "Ver opções" };
+    if (item.key === "resorts-nacionais") return { ...item, image: "iberostarPraiaDoForte" as const, title: "Iberostar Praia do Forte", text: "Conheça o all-inclusive à beira-mar na Praia do Forte, na Bahia.", href: "/resorts-brasil/iberostar-praia-do-forte", ctaLabel: "Conhecer o resort", service: "hospedagem" };
+    return item;
+  }),
   about: bardelliMundoLegacy.about ? { ...bardelliMundoLegacy.about, media: "hidden", images: undefined, mural: undefined } : undefined,
   footer: { ...bardelliMundoLegacy.footer, descriptionHidden: true, whatsappLabel: "Falar por WhatsApp", phoneHidden: true },
   socialStrip: { title: "Siga-nos nas redes", links: [{ network: "instagram", url: "https://www.instagram.com/bardelliviagens/" }] },

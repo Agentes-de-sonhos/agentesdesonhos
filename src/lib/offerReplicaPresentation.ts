@@ -7,6 +7,8 @@ const REPLICA_HOSTS = new Set([
   "innovati.tur.br",
   "omundoemcores.com.br",
   "destinoscomaju.com.br",
+  "bardelliviagens.com.br",
+  "bardelli-mundo.preview.local",
 ]);
 
 export function hasReplicatedOffersHome(hostname: string): boolean {

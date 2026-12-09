@@ -2538,6 +2538,10 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-home-surface:has(> :is(#faq, #diferenciais)) {
   background: var(--wl-mundo-gradient) !important;
 }
+/* Bardelli: diferenciais em branco puro, sem o degradê compartilhado. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-home-surface[data-bagagem-section="differentials"] {
+  background: #fff !important;
+}
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-home-surface:not(.wl-bagagem-season) > section {
   background: transparent !important;
 }
@@ -3341,4 +3345,62 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 @media (max-width: 767px) {
   .wl-std-blessing #topo h1 { font-size: 26px; font-weight: 600; text-shadow: none !important; }
   .wl-std-blessing #topo h1 + p { display: none; }
+}
+
+/* Bardelli: white controls and balanced space below the cruise-line logos. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade {
+  --bardelli-season-blue: #245C81; /* Same blue as the season section. */
+  --bardelli-season-help-gap: 2.375rem;
+}
+@media (min-width: 768px) {
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade {
+    --bardelli-season-help-gap: 3.125rem;
+  }
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #autoridade p:has(+ #cruise-home-title) > span[aria-hidden="true"] {
+  background-color: #fff;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade :is(
+  .csi-ship-footer > a.csi-all,
+  .csi-gallery-footer > a.csi-all,
+  [data-testid="cruise-season-help"] a
+) {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  color: var(--bardelli-season-blue) !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade :is(
+  .csi-ship-footer > a.csi-all,
+  .csi-gallery-footer > a.csi-all,
+  [data-testid="cruise-season-help"] a
+) :where(svg, span) {
+  color: inherit !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade :is(
+  .csi-ship-footer > a.csi-all,
+  .csi-gallery-footer > a.csi-all,
+  [data-testid="cruise-season-help"] a
+):focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 3px;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade > [data-testid="cruise-season-companies"] {
+  padding-bottom: var(--bardelli-season-help-gap);
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
+  padding-top: 0;
+  padding-bottom: var(--bardelli-season-help-gap);
+}
+
+/* Bardelli: a foto ocupa a maior parte da faixa no desktop, sem cobrir o texto. */
+@media (min-width: 768px) {
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-newsletter-card > div:has(> .wl-bagagem-newsletter-panel) {
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  }
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel {
+    padding-inline-end: clamp(1rem, 2.5vw, 2rem);
+  }
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel + div::after {
+    width: clamp(2.5rem, 5vw, 4rem);
+  }
 }

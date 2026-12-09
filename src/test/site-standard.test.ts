@@ -21,19 +21,21 @@ describe.each(hosts)("padrão compartilhado (%s)", (host, flights) => {
   it("segue o menu aprovado, com Blog oculto até o primeiro artigo", () => {
     expect(usesSiteStandard(profile.key)).toBe(true);
     expect(nav.map((item) => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de carro", "Seguro viagem", "Blog", "Sobre"]);
-    expect(specialties.map((item) => item.label)).toEqual(["Orlando", "Disney Cruise Line", "Resorts no Brasil", "Cruzeiros Temporada Brasileira 26/27"]);
+    expect(specialties.map((item) => item.label)).toEqual(flights === "bardelli"
+      ? ["Orlando", "Cruzeiros", "Resorts no Brasil", "Club Med na Neve", "Grupos Elas Viajam 2027", "Grupo Japão 2027"]
+      : ["Orlando", "Disney Cruise Line", "Resorts no Brasil", "Cruzeiros Temporada Brasileira 26/27"]);
     expect(specialties[0].children?.map((item) => item.label)).toEqual(["Disney", "Universal", "Parques e experiências"]);
     expect(nav.at(-1)?.children?.map((item) => item.label)).toEqual(["Quem somos", "Perguntas frequentes"]);
   });
 
   it("lista os oito navios Disney e libera as páginas deles", () => {
-    const ships = specialties[1].children ?? [];
+    const ships = (flights === "bardelli" ? specialties[1].children?.[0].children : specialties[1].children) ?? [];
     expect(ships).toHaveLength(8);
     for (const name of BAGAGEM_DISNEY_SHIPS) expect(canShowBagagemDisney(host, "disney-cruise-line", `disney-${name}`)).toBe(true);
   });
 
   it("não herda itens exclusivos da Bagagem na Mão", () => {
-    expect(JSON.stringify(nav)).not.toMatch(/Guiamento|Elas Viajam|Club Med|Japão/);
+    expect(JSON.stringify(nav)).not.toMatch(flights === "bardelli" ? /Guiamento|Xcaret|Norwegian|Luna/ : /Guiamento|Elas Viajam|Club Med|Japão/);
   });
 
   it("tem seis destaques e os bloqueios aéreos da própria agência", () => {

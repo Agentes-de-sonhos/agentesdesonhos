@@ -150,6 +150,8 @@ import destinoCruzeiroWish from "@/assets/whitelabel/destinos-com-a-ju/destino-c
 import destinoNordesteResort from "@/assets/whitelabel/destinos-com-a-ju/destino-nordeste-resort.jpg.asset.json";
 import { AgencyPhotoMural } from "@/components/whitelabel/AgencyPhotoMural";
 import mscSeaviewExterior from "@/assets/cruise-season/msc-seaview-exterior.jpg";
+import bardelliDisneyDestiny from "@/assets/disney-cruise-drafts/disney-destiny-destiny-candidato-1.jpg.asset.json";
+import bardelliNannaiMuroAlto from "@/assets/hotel-nannai/p0.jpg";
 import iberostarPraiaDoForte from "@/assets/ads-preview/iberostar-praia-do-forte.avif.asset.json";
 import arenaIberostarLicensed from "@/assets/ads-preview/arena/iberostar-bahia.webp.asset.json";
 import arenaRafaelMickey from "@/assets/arena-rafael-mickey-orlando.jpg.asset.json";
@@ -264,6 +266,8 @@ const DESTINATION_IMAGES: Record<string, string> = {
   cruzeiroDisneyWish: destinoCruzeiroWish.url,
   nordesteResort: destinoNordesteResort.url,
   iberostarPraiaDoForte: iberostarPraiaDoForte.url,
+  bardelliDisneyDestiny: bardelliDisneyDestiny.url,
+  bardelliNannaiMuroAlto,
   heroVarenna: heroVarenna.url,
   heroSantoriniShip: heroSantoriniShip.url,
   heroMundoGrupoVideo: mundoHeroGrupoVideo.url,
@@ -1298,7 +1302,7 @@ export default function AgencySiteHome({
         return siteStandard || mundoOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
 
       case "offers":
-        if (siteStandard && !hasPublishedHomeOffers) return null;
+        if (siteStandard && standardFlights !== "bardelli" && !hasPublishedHomeOffers) return null;
         if (siteStandard || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (karibu) {
           return (
