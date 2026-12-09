@@ -16,3 +16,5 @@
 - [ ] Aplicar logo e cores oficiais da Blessingtravel: aguarda envio do logotipo.
 
 - [x] Incluir e conferir download da lâmina original no Grupo Japão 2027 (PDF com 5 páginas).
+
+- [x] Aplicar Especialidades e liberar os seis roteiros na Bardelli; menu desktop/mobile e páginas conferidos, 73 testes aprovados; sem publicação.

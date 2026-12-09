@@ -1350,7 +1350,7 @@ const ELAS_VIAJAM_SPECIALTY: AgencySiteNavItem = { label: "Grupos Elas Viajam 20
           { label: "Tunísia", to: "/circuitos/tunisia-2027" },
           { label: "Singapura & Bali", to: "/circuitos/singapura-bali-2027" },
         ] };
-// Somente O Mundo em Cores e Bagagem na Mão: a página só abre nesses domínios.
+// Item compartilhado pelas agências aprovadas; acesso da página é validado por perfil.
 const GRUPO_JAPAO_SPECIALTY: AgencySiteNavItem = { label: "Grupo Japão 2027", to: "/circuitos/grupo-japao-2027" };
 
 const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {

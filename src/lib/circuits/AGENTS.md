@@ -5,3 +5,4 @@
 - USD-sourced group tours use `priceUsd` (literal flyer dollars, BRL = daily `fx-rate` × (1 + markup) via `usdToBrl`) and `departureOnRequest` when no dated departure exists; both are opt-in; operator brochures require explicit owner approval and use the shared `pdfUrl` download with a CDN pointer. Why: live reais and approved material without invented dates or legacy changes.
 
 - Group maps use the coarse world layer by default; a single-country zoom opts into a detailed Natural Earth 1:10m coastline via `map.detailGeography` (registry in `GroupCircuitMap.tsx`). Why: recognizable shape without changing existing maps.
+- Bardelli's standard preview and official profiles opt into the shared Elas Viajam and Japan tours; its specialties navigation is local to its profile, without Xcaret or NCL. Why: reuse approved content without changing other agency menus or global catalogs.

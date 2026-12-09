@@ -8,16 +8,17 @@ import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { siteNavLinks } from "@/components/whitelabel/AgencySiteLayout";
 
 describe("Grupo Japão 2027", () => {
-  it("opens only on O Mundo em Cores and Bagagem na Mão", () => {
-    for (const host of ["www.omundoemcores.com.br", "bagagemnamao.com.br"]) expect(findCircuit(japan.slug, host)).toBe(japan);
+  it("opens only on the approved agencies, including Bardelli", () => {
+    for (const host of ["www.omundoemcores.com.br", "bagagemnamao.com.br", "bardelliviagens.com.br", "www.bardelliviagens.com.br", "bardelli-mundo.preview.local"]) expect(findCircuit(japan.slug, host)).toBe(japan);
     for (const host of ["www.curtiviagens.com.br", "immturismo.com.br"]) expect(findCircuit(japan.slug, host)).toBeUndefined();
     expect(CIRCUITS).not.toContain(japan);
   });
-  it("appears under Especialidades only on the two agency menus", () => {
+  it("appears under Especialidades only on approved agency menus", () => {
     const item = { label: "Grupo Japão 2027", to: "/circuitos/grupo-japao-2027" };
     const specialties = (nav: { label: string; children?: unknown[] }[] = []) => nav.find(i => i.label === "Especialidades")?.children ?? [];
     expect(specialties(siteNavLinks("www.omundoemcores.com.br"))).toContainEqual(item);
     expect(specialties(resolveSiteProfile("bagagemnamao.com.br").headerNav)).toContainEqual(item);
+    expect(specialties(resolveSiteProfile("bardelliviagens.com.br").headerNav)).toContainEqual(item);
     for (const host of ["www.curtiviagens.com.br", "immturismo.com.br", "www.shoppingviagens.com.br"]) {
       const profile = resolveSiteProfile(host);
       expect(JSON.stringify([siteNavLinks(host), profile.headerNav ?? []])).not.toContain("grupo-japao-2027");

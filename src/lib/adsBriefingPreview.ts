@@ -2582,9 +2582,30 @@ const bardelliMundoLegacy: AgencySiteProfile = {
   seo: { title: "Prévia para revisão — Bardelli Viagens", description: "Nova prévia da Bardelli Viagens com a estrutura do Mundo em Cores." },
 };
 /** Bardelli no padrão compartilhado (modelo Bagagem na Mão), com as cores do logotipo. */
+const BARDELLI_SPECIALTIES_NAV = STANDARD_HEADER_NAV.map(item => item.label === "Especialidades" ? {
+  ...item,
+  children: [
+    item.children![0],
+    { label: "Cruzeiros", to: "/cruzeiros/disney-cruise-line/disney-magic", children: [
+      item.children![1],
+      { label: "Temporada Brasileira 2026/2027", to: "/cruzeiros/temporada-brasileira-2026-2027" },
+    ] },
+    { label: "Resorts no Brasil", to: "/resorts-brasil" },
+    { label: "Club Med na Neve", to: "/club-med-neve" },
+    { label: "Grupos Elas Viajam 2027", to: "/circuitos/tailandia-2027", children: [
+      { label: "Tailândia", to: "/circuitos/tailandia-2027" },
+      { label: "Mendoza & Vendimia", to: "/circuitos/mendoza-vendimia-2027" },
+      { label: "Egito & Nilo", to: "/circuitos/egito-nilo-2027" },
+      { label: "Tunísia", to: "/circuitos/tunisia-2027" },
+      { label: "Singapura & Bali", to: "/circuitos/singapura-bali-2027" },
+    ] },
+    { label: "Grupo Japão 2027", to: "/circuitos/grupo-japao-2027" },
+  ],
+} : item);
 export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
   ...bardelliMundoLegacy,
-  headerNav: STANDARD_HEADER_NAV,
+  nav: BARDELLI_SPECIALTIES_NAV,
+  headerNav: BARDELLI_SPECIALTIES_NAV,
   cruiseSeasonInNav: false,
   sections: { ...bardelliMundoLegacy.sections, ...STANDARD_SECTIONS },
   destinationsFixedOrder: true,

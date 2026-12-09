@@ -16,7 +16,7 @@ const at = (name: string): GroupMapCoordinate => { const s = STOPS.find(x => x.n
 const line = (a: string, b: string) => ({ geometry: { type: "LineString", coordinates: [at(a), at(b)] }, properties: { de: a, para: b } });
 
 export const GRUPO_JAPAO_2027: CircuitTour = {
-  slug: "grupo-japao-2027", profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial"], enhancedPresentation: true,
+  slug: "grupo-japao-2027", profiles: ["mundoEmCoresBriefing14", "bagagemNaMaoOfficial", "bardelliMundoPreview", "bardelliMundoOfficial"], enhancedPresentation: true,
   badge: "Grupo · Outubro 2027", title: "Grupo Japão 2027",
   pdfUrl: brochure.url,
   duration: "14 noites", countries: ["Japão", "Emirados Árabes Unidos"],
