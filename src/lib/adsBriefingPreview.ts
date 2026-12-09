@@ -2611,6 +2611,22 @@ export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
   sections: { ...bardelliMundoLegacy.sections, ...STANDARD_SECTIONS, offers: { enabled: true, order: 0.25 } },
   destinationsFixedOrder: true,
   featuredExperience: undefined,
+  copy: {
+    ...bardelliMundoLegacy.copy,
+    newsletter: {
+      kicker: "NOVIDADES DA BARDELLI VIAGENS",
+      title: "Entre no Grupo VIP da Bardelli",
+      subtitle: "As novidades e oportunidades de viagem são compartilhadas no nosso grupo de WhatsApp. Clique abaixo, preencha seus dados e confirme para abrir o convite.",
+      cta: "Entrar no grupo de WhatsApp",
+    },
+  },
+  inspirationDialog: {
+    groupUrl: "https://chat.whatsapp.com/GRgSvkMU4U15P2By8iThWJ?mode=gi_t",
+    title: "Grupo VIP da Bardelli Viagens",
+    description: "Informe seu nome, WhatsApp e e-mail. Ao confirmar, você abre o convite no WhatsApp para entrar no grupo e acompanhar as novidades.",
+    submitLabel: "Confirmar e entrar no grupo",
+    notice: "Ao confirmar, você autoriza a Bardelli Viagens a registrar seu cadastro e entrar em contato sobre o grupo.",
+  },
   // Imagem de destino do acervo compartilhado, sem marca ou retrato de outra agência.
   newsletterMedia: { src: bardelliBelemPhoto.url, alt: "Torre de Belém às margens do rio Tejo, em Lisboa" },
   hero: bardelliMundoLegacy.hero?.map((slide, index) => ({
