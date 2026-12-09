@@ -3425,3 +3425,8 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades {
   --bagagem-turquoise: #000;
 }
+
+/* Bardelli: reduz pela metade só a intensidade do fundo do rodapé. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #rodape {
+  background-image: linear-gradient(180deg, rgb(var(--std-footer-rgb) / 2%) 0%, rgb(var(--std-footer-rgb) / 5%) 100%) !important;
+}
