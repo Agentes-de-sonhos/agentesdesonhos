@@ -3342,3 +3342,48 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-std-blessing #topo h1 { font-size: 26px; font-weight: 600; text-shadow: none !important; }
   .wl-std-blessing #topo h1 + p { display: none; }
 }
+
+/* Bardelli: white controls and balanced space below the cruise-line logos. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade {
+  --bardelli-season-blue: #245C81; /* Same blue as the season section. */
+  --bardelli-season-help-gap: 2.375rem;
+}
+@media (min-width: 768px) {
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade {
+    --bardelli-season-help-gap: 3.125rem;
+  }
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #autoridade p:has(+ #cruise-home-title) > span[aria-hidden="true"] {
+  background-color: #fff;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade :is(
+  .csi-ship-footer > a.csi-all,
+  .csi-gallery-footer > a.csi-all,
+  [data-testid="cruise-season-help"] a
+) {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  color: var(--bardelli-season-blue) !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade :is(
+  .csi-ship-footer > a.csi-all,
+  .csi-gallery-footer > a.csi-all,
+  [data-testid="cruise-season-help"] a
+) :where(svg, span) {
+  color: inherit !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade :is(
+  .csi-ship-footer > a.csi-all,
+  .csi-gallery-footer > a.csi-all,
+  [data-testid="cruise-season-help"] a
+):focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 3px;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade > [data-testid="cruise-season-companies"] {
+  padding-bottom: var(--bardelli-season-help-gap);
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
+  padding-top: 0;
+  padding-bottom: var(--bardelli-season-help-gap);
+}
