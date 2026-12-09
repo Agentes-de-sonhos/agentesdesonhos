@@ -138,7 +138,7 @@ function AgencyDesktopFlyout({ item }: { item: AgencySiteNavItem }) {
         onClick={() => setOpen((value) => !value)}
         className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left text-[15px] text-foreground/75 transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
       >
-        {item.label}<ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span className={item.label === "Grupos Elas Viajam 2027" ? "whitespace-nowrap" : undefined}>{item.label}</span><ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
       </button>
       <div id={id} hidden={!open} className="absolute left-full top-0 z-[60] min-w-max pl-2">
         <div className="rounded-xl border border-border/60 bg-background shadow-lg">

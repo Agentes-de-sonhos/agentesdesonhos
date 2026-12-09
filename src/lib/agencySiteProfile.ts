@@ -1410,7 +1410,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         ELAS_VIAJAM_SPECIALTY,
         GRUPO_JAPAO_SPECIALTY,
         { label: "Resorts no Brasil", to: "/#resorts" },
-        { label: "Club Med", to: "/#campanhas" },
+        { label: "Club Med na Neve", to: "/#campanhas" },
       ] },
       { label: "Locação de carro", to: CAR_RENTAL_PATH },
       { label: "Seguro viagem", to: TRAVEL_INSURANCE_PATH },
@@ -1781,7 +1781,7 @@ const MUNDO_EM_CORES_OFFICIAL_PROFILE: AgencySiteProfile = {
         // Norwegian Cruise Line / Navio Luna entra aqui por withLunaSpecialty.
       ] },
       { label: "Resorts no Brasil", to: "/resorts-brasil" },
-      { label: "Club Med", to: "/club-med-neve" },
+      { label: "Club Med na Neve", to: "/club-med-neve" },
       ELAS_VIAJAM_SPECIALTY,
       GRUPO_JAPAO_SPECIALTY,
       { label: "Especialista Xcaret", to: "/xcaret" },

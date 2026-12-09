@@ -14,7 +14,7 @@ describe("Bagagem na Mão no domínio oficial", () => {
     const specialties = profile.headerNav?.find(item => item.label === "Especialidades")?.children;
     const orlando = specialties?.find(item => item.label === "Orlando");
     expect(orlando?.children?.map(item => item.label)).toEqual(["Disney", "Guiamento remoto nos parques da Disney", "Universal", "Parques e experiências"]);
-    expect(specialties?.map(item => item.label)).toEqual(["Orlando", "Cruzeiros", "Grupos Elas Viajam 2027", "Grupo Japão 2027", "Resorts no Brasil", "Club Med"]);
+    expect(specialties?.map(item => item.label)).toEqual(["Orlando", "Cruzeiros", "Grupos Elas Viajam 2027", "Grupo Japão 2027", "Resorts no Brasil", "Club Med na Neve"]);
     const cruises = specialties?.find(item => item.label === "Cruzeiros")?.children;
     expect(cruises?.map(item => item.label)).toEqual(["Disney Cruise Line", "Temporada Brasileira 2026/2027"]);
     expect(cruises?.[0].children).toHaveLength(8);
