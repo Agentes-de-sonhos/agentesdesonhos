@@ -15,6 +15,19 @@ describe.each(["bardelliviagens.com.br", "www.bardelliviagens.com.br", "bardelli
     expect(profile.nav).toEqual(profile.headerNav);
     expect(JSON.stringify(specialties)).not.toMatch(/Xcaret|Norwegian|Luna/i);
   });
+  it("keeps the six homepage cards in order and links highlights to their pages", () => {
+    const cards = resolveSiteProfile(host).destinations!;
+    expect(cards.map(card => [card.title, card.href])).toEqual([
+      ["Europa no seu ritmo", undefined],
+      ["NANNAI Muro Alto", "/resorts-brasil/nannai"],
+      ["Disney", "/disney"],
+      ["Disney Destiny", "/cruzeiros/disney-cruise-line/disney-destiny"],
+      ["Club Med na Neve", "/club-med-neve"],
+      ["Iberostar Praia do Forte", "/resorts-brasil/iberostar-praia-do-forte"],
+    ]);
+    expect(cards[4]).toMatchObject({ label: "Resorts internacionais", ctaLabel: "Ver opções" });
+    expect(cards.filter(card => card.label === "Resorts no Brasil")).toHaveLength(2);
+  });
   it("opens every shared group tour without copying or modifying its source content", () => {
     for (const tour of ELAS_VIAJAM_2027) expect(findCircuit(tour.slug, host)).toBe(tour);
     expect(findCircuit("grupo-japao-2027", host)?.pdfUrl).toBeTruthy();

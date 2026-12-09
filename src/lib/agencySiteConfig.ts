@@ -117,6 +117,7 @@ export type AgencyImageSlot =
   | "dricaLondon" | "capitaisItalia" | "dricaJapan" | "dricaPrague"
   | "litoral" | "resort" | "cruzeiro" | "europa" | "europaCastelo" | "parques"
   | "immMachuPicchu" | "immViennaNight" | "immLesteEuropeu" | "immCruise" | "immDisneyCastle"
+  | "bardelliDisneyDestiny" | "bardelliNannaiMuroAlto"
   | "bagagemDisneyCruise" | "bagagemCanada" | "bagagemIberostarWaves" | "bagagemPisa" | "bagagemPisaHero" | "bagagemCasteloCinderela" | "bagagemMendozaVendimia"
   | "caribeMexico" | "curtiCaribe" | "curtiBrasil" | "curtiCruzeiros" | "curtiNovaYork" | "orlandoMagicKingdom" | "portugalBelem" | "fernandoNoronha" | "cancun" | "mendoza" | "cruzeiroDisneyWish" | "nordesteResort" | "iberostarPraiaDoForte"
   | "heroVarenna" | "heroSantoriniShip" | "heroMundoGrupoVideo" | "heroMundoEuropaVideo" | "heroMundoEuropaFoto" | "heroMundoGrupoFoto" | "mundoGreciaVanessa" | "mundoNclDestaque" | "mundoClubMedNeve" | "heroMundoDesenhadaVideo" | "heroMundoPlacasFoto" | "heroAirportTraveler" | "heroJuMagicKingdom" | "curtiHolambra" | "essyaMural"

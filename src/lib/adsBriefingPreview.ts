@@ -2617,7 +2617,14 @@ export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
     ...slide, focalPoint: undefined,
     image: (["caribeMexico", "heroVarenna", "heroSantoriniShip"] as const)[index] ?? slide.image,
   })),
-  destinations: bardelliMundoLegacy.destinations?.map(item => item.key === "brasil" ? { ...item, image: "fernandoNoronha" as const } : item),
+  destinations: bardelliMundoLegacy.destinations?.map((item) => {
+    if (item.key === "brasil") return { ...item, image: "bardelliNannaiMuroAlto" as const, label: "Resorts no Brasil", title: "NANNAI Muro Alto", text: "Bangalôs, piscinas e gastronomia à beira-mar em Pernambuco.", href: "/resorts-brasil/nannai", ctaLabel: "Conhecer o resort", service: "hospedagem" };
+    if (item.key === "orlando") return { ...item, title: "Disney", text: "Conheça os parques Walt Disney World e planeje sua visita a Orlando.", href: "/disney", ctaLabel: "Explorar Disney", service: "ingressos" };
+    if (item.key === "cruzeiros") return { ...item, image: "bardelliDisneyDestiny" as const, title: "Disney Destiny", text: "Conheça o navio da Disney Cruise Line, suas cabines, experiências e roteiros.", href: "/cruzeiros/disney-cruise-line/disney-destiny", ctaLabel: "Conhecer o navio", service: "cruzeiros" };
+    if (item.key === "resorts-internacionais") return { ...item, title: "Club Med na Neve", text: "Explore as opções de hospedagem e experiências nas montanhas.", href: "/club-med-neve", ctaLabel: "Ver opções" };
+    if (item.key === "resorts-nacionais") return { ...item, image: "iberostarPraiaDoForte" as const, title: "Iberostar Praia do Forte", text: "Conheça o all-inclusive à beira-mar na Praia do Forte, na Bahia.", href: "/resorts-brasil/iberostar-praia-do-forte", ctaLabel: "Conhecer o resort", service: "hospedagem" };
+    return item;
+  }),
   about: bardelliMundoLegacy.about ? { ...bardelliMundoLegacy.about, media: "hidden", images: undefined, mural: undefined } : undefined,
   footer: { ...bardelliMundoLegacy.footer, descriptionHidden: true, whatsappLabel: "Falar por WhatsApp", phoneHidden: true },
   socialStrip: { title: "Siga-nos nas redes", links: [{ network: "instagram", url: "https://www.instagram.com/bardelliviagens/" }] },
