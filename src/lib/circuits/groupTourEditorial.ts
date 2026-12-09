@@ -12,6 +12,11 @@ export function groupInvestment(line: NonNullable<CircuitTour["priceLines"]>[num
   return { baseTotal, usdTotal, effectiveRate, total, installment: total === undefined ? undefined : Math.round(total / line.installments * 100) / 100 };
 }
 
+/** USD source amount to BRL: daily rate plus markup, applied once; undefined without a valid rate. */
+export function usdToBrl(usd: number, markup: number, rate?: number) {
+  return isValidRate(rate) ? Math.round(usd * rate * (1 + markup) * 100) / 100 : undefined;
+}
+
 /** Only upper-case words are normalized; preserve mixed-case names and flight codes. */
 export function readableGroupTitle(text: string) {
   return text.replace(/\s+/g, " ").trim().replace(/[\p{L}]+/gu, word => {

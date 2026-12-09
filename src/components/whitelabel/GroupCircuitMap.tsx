@@ -13,7 +13,7 @@ const world = JSON.parse(worldRaw) as { features: Feature[] };
 const PT: Record<string, string> = {
   Thailand: "Tailândia", Myanmar: "Mianmar", Laos: "Laos", Cambodia: "Camboja", Vietnam: "Vietnã", Malaysia: "Malásia", Indonesia: "Indonésia", Singapore: "Singapura",
   Argentina: "Argentina", Chile: "Chile", Egypt: "Egito", Sudan: "Sudão", Libya: "Líbia", "Saudi Arabia": "Arábia Saudita", Israel: "Israel", Jordan: "Jordânia",
-  Tunisia: "Tunísia", Algeria: "Argélia", Italy: "Itália", China: "China", India: "Índia",
+  Tunisia: "Tunísia", Algeria: "Argélia", Italy: "Itália", China: "China", India: "Índia", Japan: "Japão", "South Korea": "Coreia do Sul",
 };
 const brand = "var(--brand-primary, hsl(var(--primary)))";
 

@@ -8,6 +8,7 @@ const ENDPOINTS: Record<string, [string, string]> = {
   "egito-nilo-2027": ["Cairo", "Cairo"],
   "tunisia-2027": ["Tunis", "Tunis"],
   "singapura-bali-2027": ["Singapura", "Nusa Dua"],
+  "grupo-japao-2027": ["Tóquio", "Osaka"],
 };
 
 export function groupMapStops(circuit: CircuitTour) {

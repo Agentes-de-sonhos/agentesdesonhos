@@ -5,6 +5,7 @@ import { CAPITAIS_DA_ITALIA } from "./capitaisDaItalia";
 import { LESTE_EUROPEU_PREMIUM_2026 } from "./lesteEuropeuPremium2026";
 import { LESTE_EUROPEU_PREMIUM_2027 } from "./lesteEuropeuPremium2027";
 import { ELAS_VIAJAM_2027 } from "./elasViajam2027";
+import { GRUPO_JAPAO_2027 } from "./grupoJapao2027";
 
 export type { CircuitTour } from "./types";
 
@@ -12,7 +13,7 @@ export type { CircuitTour } from "./types";
 export const CIRCUITS: CircuitTour[] = [LESTE_EUROPEU_PREMIUM_2026, CAPITAIS_DA_ITALIA, ITALIA_EM_TREM, LESTE_EUROPEU_PREMIUM_2027];
 
 export function findCircuit(slug: string | undefined, hostname?: string | null): CircuitTour | undefined {
-  const c = [...CIRCUITS, ...ELAS_VIAJAM_2027].find((x) => x.slug === slug);
+  const c = [...CIRCUITS, ...ELAS_VIAJAM_2027, GRUPO_JAPAO_2027].find((x) => x.slug === slug);
   if (!c?.profiles) return c;
   const key = resolveSiteProfile(hostname ?? "").key as string;
   return c.profiles.includes(key) ? c : undefined;

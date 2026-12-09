@@ -4,7 +4,7 @@ import { fxRateUrl, isValidRate } from "@/lib/fxConversion";
 import { circuitNights, circuitMoney, convertCircuitPrice, circuitDepartureDate, tourismRate, upcomingDepartures } from "@/lib/circuits/presentation";
 import { CircuitQuoteDialog } from "@/components/whitelabel/CircuitQuoteDialog";
 import { CircuitTimeline } from "@/components/whitelabel/CircuitTimeline";
-import { GroupInvestments, GroupFlights } from "@/components/whitelabel/GroupTourDetails";
+import { GroupInvestments, GroupFlights, UsdGroupInvestments } from "@/components/whitelabel/GroupTourDetails";
 import { groupInvestment } from "@/lib/circuits/groupTourEditorial";
 import { ItaliaEmTremRouteMap } from "@/components/whitelabel/ItaliaEmTremRouteMap";
 import { CircuitRouteMap } from "@/components/whitelabel/CircuitRouteMap";
@@ -62,7 +62,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
     },
     staleTime: 60 * 60 * 1000, refetchInterval: 60 * 60 * 1000, refetchOnWindowFocus: false, retry: 1,
   });
-  const converted = enhanced && !c.priceFx && !fxError ? convertCircuitPrice(c.fromPrice, tourismRate(fx?.rate)) : undefined;
+  const converted = enhanced && !c.priceFx && !c.priceUsd && !fxError ? convertCircuitPrice(c.fromPrice, tourismRate(fx?.rate)) : undefined;
   const upcoming = upcomingDepartures(c.departures);
   const monthsRef = useRef<HTMLDivElement>(null);
   const [monthEdges, setMonthEdges] = useState({ start: true, end: false });
@@ -124,8 +124,8 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <p className={`mt-6 text-lg leading-8 text-muted-foreground${group ? " whitespace-pre-line" : ""}`}>{c.summary}</p>
         </div>
         <aside className="h-fit rounded-2xl border border-border bg-card p-6 shadow-sm md:sticky md:top-24">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.priceOnRequest || c.priceLines?.length ? "Investimento" : "A partir de"}{c.priceFx && <span className="ml-3 font-normal normal-case italic tracking-normal">Preços a partir de:</span>}</p>
-          {c.priceFx ? <GroupInvestments circuit={c} rate={groupRate} date={fx?.date} /> : c.priceLines?.length ? <div className="mt-2 space-y-4">{c.priceLines.map(l => <div key={l.label}><p className="text-sm font-medium text-foreground">{l.label}</p><p className="text-3xl font-semibold text-primary"><span className="whitespace-nowrap">{l.installments}x de</span> <span className="whitespace-nowrap">{circuitMoney(l.amount, "BRL")}</span></p><p className="text-xs text-muted-foreground">{l.note}</p></div>)}</div> : <p className="mt-1 text-4xl font-semibold text-primary">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.priceOnRequest || c.priceLines?.length || c.priceUsd ? "Investimento" : "A partir de"}{(c.priceFx || c.priceUsd) && <span className="ml-3 font-normal normal-case italic tracking-normal">Preços a partir de:</span>}</p>
+          {c.priceUsd ? <UsdGroupInvestments circuit={c} rate={groupRate} date={fx?.date} /> : c.priceFx ? <GroupInvestments circuit={c} rate={groupRate} date={fx?.date} /> : c.priceLines?.length ? <div className="mt-2 space-y-4">{c.priceLines.map(l => <div key={l.label}><p className="text-sm font-medium text-foreground">{l.label}</p><p className="text-3xl font-semibold text-primary"><span className="whitespace-nowrap">{l.installments}x de</span> <span className="whitespace-nowrap">{circuitMoney(l.amount, "BRL")}</span></p><p className="text-xs text-muted-foreground">{l.note}</p></div>)}</div> : <p className="mt-1 text-4xl font-semibold text-primary">
             {installmentPrice ? <><span className="whitespace-nowrap">{installments}x de</span>{" "}<span className="whitespace-nowrap">{installmentPrice}</span></> : price}
           </p>}
           {downPaymentCents > 0 && installmentPrice && <p className="mt-2 text-sm text-foreground">+ entrada de {circuitMoney(downPaymentCents / 100, "BRL")} ({downPaymentPercent}%)</p>}
@@ -223,14 +223,19 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
 
       
       {/* Saídas */}
-      <section id="saidas-garantidas" className={`${c.allSectionsWhite && resolveSiteProfile(info.hostname).key === "bagagemNaMaoOfficial" ? "circuit-bagagem-boarding-tint" : group ? "bg-card" : "wl-alt-gradient"} scroll-mt-24`}><div className={`${wrap} ${sp}`}>
-        <p className={eyebrow}>{enhanced ? "Escolha sua data de embarque" : "Calendário"}</p>
+      <section id="saidas-garantidas" className={`${c.allSectionsWhite && resolveSiteProfile(info.hostname).key === "bagagemNaMaoOfficial" ? "circuit-bagagem-boarding-tint" : group && c.allSectionsWhite ? "bg-card" : "wl-alt-gradient"} scroll-mt-24`}><div className={`${wrap} ${sp}`}>
+        <p className={eyebrow}>{c.departureOnRequest ? "Embarque" : enhanced ? "Escolha sua data de embarque" : "Calendário"}</p>
         <h2 className={h2}>{c.departuresTitle ?? (enhanced ? "Saídas garantidas aos domingos" : "Saídas garantidas")}</h2>
-        {enhanced && <p className={`mt-3 text-base leading-7 text-muted-foreground${rail ? "" : " max-w-2xl"}`}>
+        {enhanced && !c.departureOnRequest && <p className={`mt-3 text-base leading-7 text-muted-foreground${rail ? "" : " max-w-2xl"}`}>
           {rail ? <>Peça seu orçamento à <span className="whitespace-nowrap">Curti Viagens.</span></> : <>{c.departurePrompt ?? "Clique no domingo desejado para verificar a disponibilidade e solicitar seu orçamento"} com a {info.agency_name ?? "agência"}.</>}
         </p>}
         {enhanced && brGuide.length > 0 && <p className="mt-3 inline-flex items-center gap-4 rounded-2xl border border-primary/30 bg-card px-4 py-2 text-sm"><span aria-hidden="true" className="relative h-5 w-5 shrink-0 rounded bg-[#009C3B] ring-2 ring-primary ring-offset-2"><GuideCornerFlag /></span><span> <strong className="font-semibold text-primary">Datas destacadas</strong> têm guia acompanhante brasileiro exclusivo. As demais contam com guia em espanhol.</span></p>}
-        {enhanced ? (
+        {c.departureOnRequest ? (
+          <div className="mt-6 max-w-sm rounded-lg border border-border bg-card p-5">
+            <p className="flex items-center gap-2 font-semibold"><CalendarDays className="h-4 w-4 text-primary" />{c.departureOnRequest}</p>
+            <Button size="lg" className="circuit-price-quote mt-4 w-full" onClick={() => setDeparture({ date: c.departureOnRequest!, label: c.departureOnRequest! })}><MessageCircle className="mr-2 h-4 w-4" />Solicitar orçamento</Button>
+          </div>
+        ) : enhanced ? (
           <div className={`relative mt-6${group ? " max-w-sm" : ""}`}>
             {!monthEdges.start && <Button type="button" variant="outline" size="icon" aria-label="Meses anteriores" onClick={() => scrollMonths(-1)} className="circuit-calendar-arrow absolute -left-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full border-border bg-background text-primary shadow-md hover:bg-background hover:text-primary sm:-left-5"><ChevronLeft className="h-5 w-5" /></Button>}
             {!monthEdges.end && <Button type="button" variant="outline" size="icon" aria-label="Próximos meses" onClick={() => scrollMonths(1)} className="circuit-calendar-arrow absolute -right-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 rounded-full border-border bg-background text-primary shadow-md hover:bg-background hover:text-primary sm:-right-5"><ChevronRight className="h-5 w-5" /></Button>}

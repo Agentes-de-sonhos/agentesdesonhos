@@ -1,6 +1,6 @@
 import { ArrowRight, Coffee, Plane, Utensils } from "lucide-react";
 import type { CircuitDay, CircuitTour } from "@/lib/circuits/types";
-import { groupDayPresentation, groupFlights, groupInvestment } from "@/lib/circuits/groupTourEditorial";
+import { groupDayPresentation, groupFlights, groupInvestment, usdToBrl } from "@/lib/circuits/groupTourEditorial";
 import { circuitMoney } from "@/lib/circuits/presentation";
 
 export function GroupInvestments({ circuit, rate, date }: { circuit: CircuitTour; rate?: number; date?: string }) {
@@ -19,6 +19,24 @@ export function GroupInvestments({ circuit, rate, date }: { circuit: CircuitTour
     })}
     <div className="text-xs leading-5 text-muted-foreground">
       {rate ? <><p>Câmbio{date ? ` de ${date.split("-").reverse().join("/")}` : " disponível"}: US$ 1 = {circuitMoney(rate * (1 + config.markup), "BRL")}</p></> : <p>Cotação em reais indisponível no momento. Valor em dólar exibido até a atualização.</p>}
+    </div>
+  </div>;
+}
+
+export function UsdGroupInvestments({ circuit, rate, date }: { circuit: CircuitTour; rate?: number; date?: string }) {
+  const config = circuit.priceUsd;
+  if (!config) return null;
+  const money = (usd: number) => { const brl = usdToBrl(usd, config.markup, rate); return circuitMoney(brl ?? usd, brl === undefined ? "USD" : "BRL"); };
+  return <div className="mt-3 space-y-5">
+    {config.lines.map(line => <div key={line.label} className="border-b border-border pb-4">
+      <p className="text-sm font-semibold">{line.label} <span className="font-normal text-muted-foreground">· {line.note}</span></p>
+      <p className="mt-1 text-3xl font-semibold leading-tight text-primary"><span className="whitespace-nowrap">{money(line.cashUsd)}</span> <span className="text-sm font-semibold text-foreground">à vista</span></p>
+      <p className="mt-2 text-sm font-semibold">{config.financedLabel}: <span className="whitespace-nowrap">{money(line.financedUsd)}</span></p>
+      {rate && <p className="mt-1 text-xs text-muted-foreground">Valor em dólar: {circuitMoney(line.cashUsd, "USD")} à vista · {circuitMoney(line.financedUsd, "USD")} parcelado</p>}
+    </div>)}
+    {config.boardingFeeUsd != null && <p className="text-sm font-semibold">+ Taxa de embarque: <span className="whitespace-nowrap">{money(config.boardingFeeUsd)}</span>{rate && <span className="font-normal text-muted-foreground"> ({circuitMoney(config.boardingFeeUsd, "USD")})</span>}</p>}
+    <div className="text-xs leading-5 text-muted-foreground">
+      {rate ? <p>Câmbio{date ? ` de ${date.split("-").reverse().join("/")}` : " disponível"}: US$ 1 = {circuitMoney(rate * (1 + config.markup), "BRL")}</p> : <p>Cotação em reais indisponível no momento. Valor em dólar exibido até a atualização.</p>}
     </div>
   </div>;
 }
