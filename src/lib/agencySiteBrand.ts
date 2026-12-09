@@ -209,6 +209,7 @@ const DRICA_HEADER_BRAND_PRESET: AgencyHeaderBrandPreset = {
  * other tenant or the footer/public documents.
  */
 const SHOPPING_SITE_LOGO = "/shopping-viagens/logo-transparente.webp";
+const BARDELLI_SITE_LOGO = "/bardelli-viagens/logo-transparente.png";
 
 export function resolveAgencySiteLogoOverride(hostname?: string | null): string | null {
   const host = normalizeBrandHost(hostname);
@@ -216,6 +217,10 @@ export function resolveAgencySiteLogoOverride(hostname?: string | null): string 
 }
 
 export function resolveAgencySiteLogoUrl(info: AgencyDomainInfo): string | null {
+  const host = normalizeBrandHost(info.hostname);
+  if (host === "bardelliviagens.com.br" || host === "www.bardelliviagens.com.br" || host === "bardelli-mundo.preview.local") {
+    return BARDELLI_SITE_LOGO;
+  }
   return resolveAgencySiteLogoOverride(info.hostname) ?? resolveAgencyLogoUrl(info);
 }
 
