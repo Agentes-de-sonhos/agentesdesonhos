@@ -1298,7 +1298,7 @@ export default function AgencySiteHome({
         return siteStandard || mundoOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
 
       case "offers":
-        if (siteStandard && !hasPublishedHomeOffers) return null;
+        if (siteStandard && standardFlights !== "bardelli" && !hasPublishedHomeOffers) return null;
         if (siteStandard || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (karibu) {
           return (

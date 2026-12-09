@@ -2608,7 +2608,7 @@ export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
   nav: BARDELLI_SPECIALTIES_NAV,
   headerNav: BARDELLI_SPECIALTIES_NAV,
   cruiseSeasonInNav: false,
-  sections: { ...bardelliMundoLegacy.sections, ...STANDARD_SECTIONS },
+  sections: { ...bardelliMundoLegacy.sections, ...STANDARD_SECTIONS, offers: { enabled: true, order: 0.25 } },
   destinationsFixedOrder: true,
   featuredExperience: undefined,
   // Imagem de destino do acervo compartilhado, sem marca ou retrato de outra agência.

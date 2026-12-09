@@ -2538,6 +2538,10 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-home-surface:has(> :is(#faq, #diferenciais)) {
   background: var(--wl-mundo-gradient) !important;
 }
+/* Bardelli: diferenciais em branco puro, sem o degradê compartilhado. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-home-surface[data-bagagem-section="differentials"] {
+  background: #fff !important;
+}
 .wl-editorial.wl-mundo.wl-bagagem-official .wl-bagagem-home-surface:not(.wl-bagagem-season) > section {
   background: transparent !important;
 }
