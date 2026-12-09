@@ -3409,3 +3409,14 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 :is(header, #rodape) img[src="/bardelli-viagens/logo-transparente.png"] {
   scale: 1.2;
 }
+
+/* Bardelli: a divisória padrão tem a mesma borda superior do rodapé (1 px, cinza claro). */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-home-surface[data-bagagem-section="destinations"] {
+  border-top: 1px solid #e1e4e4;
+}
+
+/* Fundo branco puro, inclusive nas seções que herdam o degradê do modelo. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-home-surface:is([data-bagagem-section="orlando"], [data-bagagem-section="differentials"]),
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-home-surface > :is(#ingressos-orlando, #diferenciais) {
+  background: #fff !important;
+}
