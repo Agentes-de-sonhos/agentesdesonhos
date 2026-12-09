@@ -18,3 +18,6 @@
 - [x] Incluir e conferir download da lâmina original no Grupo Japão 2027 (PDF com 5 páginas).
 
 - [x] Aplicar Especialidades e liberar os seis roteiros na Bardelli; menu desktop/mobile e páginas conferidos, 73 testes aprovados; sem publicação.
+
+- [x] Ativar aviso para Fernando nos novos cadastros concluídos de 30 dias grátis, com dados e horário de Brasília; 26 testes aprovados e envio protegido.
+- [ ] Confirmar recebimento do aviso na caixa de Fernando: aguarda o próximo cadastro real de 30 dias grátis.

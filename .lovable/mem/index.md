@@ -20,3 +20,5 @@
 - [Atendimento com Horário Programado](mem://features/whitelabel/agency-assist-hours) — Botão flutuante WhatsApp direto em expediente e recado fora dele
 - [Módulo Ofertas](mem://features/offers-module) — Piloto Destinos com a Ju, sync por campo, /ofertas sem WhatsApp, preço nunca R$0
 - [Roteiros — edição pós-criação](mem://features/roteiros/edicao-pos-criacao) — Remarcação segura de datas, nomes dos viajantes e importação por arquivo ou orçamento
+
+- [Aviso de cadastro de 30 dias grátis](mem://auth/trial-signup-notification) — E-mail para Fernando com horário de Brasília e dados do agente e da agência

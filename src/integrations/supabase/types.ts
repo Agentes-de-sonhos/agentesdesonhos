@@ -16702,6 +16702,61 @@ export type Database = {
           },
         ]
       }
+      trial_signup_email_queue: {
+        Row: {
+          agency_name: string
+          attempts: number
+          city: string
+          email: string
+          full_name: string
+          last_error: string | null
+          locked_at: string | null
+          next_attempt_at: string
+          phone: string
+          provider_id: string | null
+          registered_at: string
+          sent_at: string | null
+          state: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          agency_name: string
+          attempts?: number
+          city: string
+          email: string
+          full_name: string
+          last_error?: string | null
+          locked_at?: string | null
+          next_attempt_at?: string
+          phone: string
+          provider_id?: string | null
+          registered_at: string
+          sent_at?: string | null
+          state: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          agency_name?: string
+          attempts?: number
+          city?: string
+          email?: string
+          full_name?: string
+          last_error?: string | null
+          locked_at?: string | null
+          next_attempt_at?: string
+          phone?: string
+          provider_id?: string | null
+          registered_at?: string
+          sent_at?: string | null
+          state?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       trip_edit_history: {
         Row: {
           created_at: string
@@ -18219,6 +18274,19 @@ export type Database = {
           user_name: string
         }[]
       }
+      claim_trial_signup_emails: {
+        Args: { p_limit?: number }
+        Returns: {
+          agency_name: string
+          city: string
+          email: string
+          full_name: string
+          phone: string
+          registered_at: string
+          state: string
+          user_id: string
+        }[]
+      }
       cleanup_google_oauth_states: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -18275,6 +18343,10 @@ export type Database = {
       }
       complete_support_ticket_email: {
         Args: { p_error?: string; p_provider_id: string; p_ticket_id: string }
+        Returns: undefined
+      }
+      complete_trial_signup_email: {
+        Args: { p_error?: string; p_provider_id: string; p_user_id: string }
         Returns: undefined
       }
       compute_operation_customer_payment_status: {

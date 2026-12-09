@@ -7,9 +7,11 @@ import { drainConversationalQueue } from "./conversational.ts";
 import { drainAgencyRequestQueue } from "./agencyRequests.ts";
 import { drainAdsBriefingEmails } from "../_shared/adsBriefingSend.ts";
 import { drainSupportTicketEmails } from "../_shared/supportTicketEmail.ts";
+import { drainTrialSignupEmails } from "../_shared/trialSignupEmail.ts";
+import { corsHeaders as sdkCorsHeaders } from "npm:@supabase/supabase-js@2/cors";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
+  ...sdkCorsHeaders,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-secret",
 };
 
@@ -130,7 +132,14 @@ Deno.serve(async (req) => {
     console.error("[lead-emails] support-ticket-drain-error");
   }
 
-  return new Response(JSON.stringify({ claimed: rows.length, sent, failed, conversational, agencyRequests, adsBriefing, supportTickets }), {
+  let trialSignups: unknown = null;
+  try {
+    trialSignups = await drainTrialSignupEmails(supabase, resendKey);
+  } catch {
+    console.error("[lead-emails] trial-signup-drain-error");
+  }
+
+  return new Response(JSON.stringify({ claimed: rows.length, sent, failed, conversational, agencyRequests, adsBriefing, supportTickets, trialSignups }), {
     status: 200,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });

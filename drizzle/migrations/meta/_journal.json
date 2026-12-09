@@ -568,6 +568,13 @@
       "when": 1796767923582,
       "tag": "0080_client_nationality_weekly_summary",
       "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1796856589093,
+      "tag": "0081_trial_signup_owner_email",
+      "breakpoints": true
     }
   ]
 }
