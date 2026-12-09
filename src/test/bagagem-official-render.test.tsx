@@ -89,7 +89,12 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(desktopNav.getByRole("link", { name: "Parques e experiências" })).toHaveAttribute("href", "/#ingressos-orlando");
     expect(desktopNav.getByRole("link", { name: "Disney" })).toHaveAttribute("href", "/disney");
     expect(desktopNav.getByRole("link", { name: "Universal" })).toHaveAttribute("href", "/universal");
-    expect(desktopNav.getByRole("link", { name: "Cruzeiros Temporada Brasileira 26/27" })).toHaveAttribute("href", "/#autoridade");
+    const cruisesFlyout = desktopNav.getByRole("button", { name: "Cruzeiros" });
+    fireEvent.click(cruisesFlyout);
+    expect(desktopNav.getByRole("link", { name: "Temporada Brasileira 2026/2027" })).toHaveAttribute("href", "/#autoridade");
+    const disneyFlyout = desktopNav.getByRole("button", { name: "Disney Cruise Line" });
+    fireEvent.click(disneyFlyout);
+    expect(desktopNav.getAllByRole("link", { name: /^Disney (Magic|Wonder|Dream|Fantasy|Wish|Treasure|Destiny|Adventure)$/ })).toHaveLength(8);
     expect(desktopNav.getByRole("link", { name: "Perguntas frequentes" })).toHaveAttribute("href", "/#faq");
     expect(desktopNav.queryByRole("link", { name: "Dúvidas" })).toBeNull();
     fireEvent.keyDown(orlandoFlyout, { key: "Escape" });

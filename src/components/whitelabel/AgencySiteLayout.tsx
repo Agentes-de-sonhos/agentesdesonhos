@@ -102,7 +102,8 @@ export function withBlogLink(nav: AgencySiteNavItem[], show: boolean, hideWhenEm
 
 export function withCruiseSeasonLink(nav: AgencySiteNavItem[], show = true): AgencySiteNavItem[] {
   const path = "/cruzeiros/temporada-brasileira-2026-2027";
-  if (!show || nav.some(item => item.to === path || item.children?.some(child => child.to === path))) return nav;
+  const containsPath = (items: AgencySiteNavItem[]): boolean => items.some(item => item.to === path || containsPath(item.children ?? []));
+  if (!show || containsPath(nav)) return nav;
   const i = nav.findIndex(item => /ofertas|sobre|atendimento|area-do-cliente/.test(item.to));
   const link = {label: "Cruzeiros 26/27", to: path};
   return i >= 0 ? [...nav.slice(0,i), link, ...nav.slice(i)] : [...nav,link];
@@ -124,7 +125,7 @@ function AgencyDesktopFlyout({ item }: { item: AgencySiteNavItem }) {
   return (
     <div className="relative"
       onPointerEnter={(event) => { if (event.pointerType === "mouse") setOpen(true); }}
-      onPointerLeave={(event) => { if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) setOpen(false); }}
+      onPointerLeave={(event) => { if (event.pointerType === "mouse" && !event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false); }}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || !open) return;
@@ -141,7 +142,9 @@ function AgencyDesktopFlyout({ item }: { item: AgencySiteNavItem }) {
       </button>
       <div id={id} hidden={!open} className="absolute left-full top-0 z-[60] min-w-max pl-2">
         <div className="rounded-xl border border-border/60 bg-background shadow-lg">
-          {item.children?.map((child) => (
+          {item.children?.map((child) => child.children?.length ? (
+            <AgencyDesktopFlyout key={child.to} item={child} />
+          ) : (
             <a key={child.to} href={agencySiteHref(child.to)}
               className="block whitespace-nowrap px-4 py-3 text-[15px] text-foreground/75 hover:bg-muted/60 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">{child.label}</a>
           ))}

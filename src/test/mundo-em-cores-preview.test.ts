@@ -82,17 +82,19 @@ describe("O Mundo em Cores approved isolated presentation", () => {
     expect(links[1].children?.map(c => c.label)).toEqual(["Orlando", "Xcaret", "Resorts no Brasil", "Cruzeiros 26 e 27"]);
   });
 
-  it("exibe o menu aprovado no domínio oficial, mantendo o Navio Luna por último", () => {
+  it("agrupa os cruzeiros e mantém o Grupo Japão depois de Grupos Elas Viajam", () => {
     const links = siteNavLinks("www.omundoemcores.com.br");
     expect(links.map(l => l.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de Carro", "Seguro Viagem", "Sobre"]);
     const specialties = links[2].children!;
     expect(specialties.map(c => c.label)).toEqual([
-      "Orlando", "Cruzeiros Disney", "Temporada Brasileira de Cruzeiros 26/27", "Resorts no Brasil",
-      "Club Med", "Grupos Elas Viajam", "Grupo Japão 2027", "Especialista Xcaret", "Norwegian Cruise Line",
+      "Orlando", "Cruzeiros", "Resorts no Brasil", "Club Med",
+      "Grupos Elas Viajam", "Grupo Japão 2027", "Especialista Xcaret",
     ]);
-    expect(specialties[1].children).toHaveLength(8);
-    expect(specialties[5].children).toHaveLength(5);
-    expect(specialties[8].children?.[0]).toEqual({ label: "Navio Luna", to: "/cruzeiros/ncl/norwegian-luna" });
+    const cruises = specialties[1].children!;
+    expect(cruises.map(c => c.label)).toEqual(["Disney Cruise Line", "Temporada Brasileira 2026/2027", "Norwegian Cruise Line"]);
+    expect(cruises[0].children).toHaveLength(8);
+    expect(cruises[2].children).toEqual([{ label: "Navio Luna", to: "/cruzeiros/ncl/norwegian-luna" }]);
+    expect(specialties[4].children).toHaveLength(5);
     const seasonPath = "/cruzeiros/temporada-brasileira-2026-2027";
     expect(links.filter(l => l.to === seasonPath)).toHaveLength(0);
     expect(JSON.stringify(links).split(seasonPath).length - 1).toBe(1);
