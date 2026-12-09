@@ -1,3 +1,4 @@
+import { isMundoMagicPilot } from "@/lib/cruiseShips/mundoMagicEditorial";
 import { canShowAgencyLuna, isLunaShip } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { canShowBagagemDisney } from "@/lib/cruiseShips/disneyAgencyRelease";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -96,25 +97,27 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const agencyLuna = canShowAgencyLuna(hostname) && isLunaShip(ship.lineSlug, ship.shipSlug);
   const lunaEditorial = agencyLuna || (previewHost && isLunaShip(ship.lineSlug, ship.shipSlug));
   const agencyDisney = canShowBagagemDisney(hostname, ship.lineSlug, ship.shipSlug);
+  const magicPilot = isMundoMagicPilot(hostname, ship.lineSlug, ship.shipSlug);
+  const editorialLayout = lunaEditorial || magicPilot;
   const shipStats = agencyDisney
     ? [...ship.about.stats, ...(ship.tech.facts ?? []).filter(fact => !ship.about.stats.some(stat => stat.label === fact.label))]
     : ship.about.stats;
   const statsColumns = agencyDisney && shipStats.length > 6 ? 4 : Math.min(shipStats.length, 6);
   const embed = previewHost || agencyLuna || agencyDisney ? previewVideo : undefined;
-  const routeStyle = previewHost || agencyLuna ? previewRouteStyle : undefined;
+  const routeStyle = magicPilot ? { waterColor: "#DDEFF9", compactSummaries: true } : previewHost || agencyLuna ? previewRouteStyle : undefined;
   const hasNativeVideo = Boolean(ship.hero.video && ship.assets[ship.hero.video]);
   const hasVideo = Boolean(embed || hasNativeVideo);
 
-  // Hide the Luna dock near the form so the fixed illustration cannot cover its fields.
+  // Hide the floating quote button when the form itself is already visible.
   useEffect(() => {
     const quote = quoteRef.current;
-    if (!lunaEditorial || !quote || typeof IntersectionObserver === "undefined") return;
+    if (!editorialLayout || !quote || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(([entry]) => setQuoteInView(entry.isIntersecting), {
       rootMargin: "0px 0px -100px 0px",
     });
     observer.observe(quote);
     return () => observer.disconnect();
-  }, [lunaEditorial]);
+  }, [editorialLayout]);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -207,8 +210,8 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
       fetch(ship.routes.geography).then((r) => r.json()).then((data) => {
         if (cancelled) return;
         L.geoJSON(data, { style: { color: "#bdbdbd", weight: 1, fillColor: "#fafafa", fillOpacity: 1 }, interactive: false }).addTo(map).bringToBack();
-      }).catch(() => setMapStatus("Não foi possível carregar a base geográfica."));
-    }).catch(() => setMapStatus("Não foi possível carregar a base geográfica."));
+      }).catch(() => { if (!cancelled) setMapStatus("Não foi possível carregar a base geográfica."); });
+    }).catch(() => { if (!cancelled) setMapStatus("Não foi possível carregar a base geográfica."); });
     return () => { cancelled = true; mapRef.current?.remove(); mapRef.current = null; };
   }, [ship]);
 
@@ -331,7 +334,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   if (!exp) return null;
 
   return (
-    <div className={lunaEditorial ? "csp csp-luna-editorial" : "csp"} ref={rootRef} data-disney-ship={ship.lineSlug === "disney-cruise-line" ? "true" : undefined} data-testid="cruise-ship-page">
+    <div className={`csp${editorialLayout ? " csp-luna-editorial" : ""}${magicPilot ? " csp-magic-pilot" : ""}`} ref={rootRef} data-disney-ship={ship.lineSlug === "disney-cruise-line" ? "true" : undefined} data-testid="cruise-ship-page">
       <main>
         <div className="intro">
           <div className="eyebrow">{ship.eyebrow}</div>
@@ -362,7 +365,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           <div className="stats" style={{ "--stats-count": statsColumns } as CSSProperties}>{shipStats.map((s) => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}</div>
           {!lunaEditorial && !agencyDisney && <div className="tech-entry"><div><strong>{ship.about.techTitle}</strong><p>{ship.about.techText}</p></div><button className="button" aria-haspopup="dialog" onClick={() => openDialog(techRef.current)}>{ship.about.techButton}</button></div>}
           {agencyLuna && !photos.length && <p className="note"><a href="https://www.ncl.com/cruise-ships/norwegian-luna" target="_blank" rel="noopener noreferrer">Veja as fotos e o vídeo oficiais no site da Norwegian Cruise Line ↗</a></p>}
-          {!lunaEditorial && <div className="why">{ship.about.why.map((w, i) => <div key={w.title}><span className="number">{String(i + 1).padStart(2, "0")}</span><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>}
+          {!editorialLayout && <div className="why">{ship.about.why.map((w, i) => <div key={w.title}><span className="number">{String(i + 1).padStart(2, "0")}</span><h3>{w.title}</h3><p>{w.text}</p></div>)}</div>}
         </section>
 
         <section id="csp-experiencia">
@@ -371,9 +374,9 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           <div className="tabs" role="tablist" aria-label="Experiências">
             {ship.experiences.tabs.map((t) => <button key={t.key} role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}>{t.label}</button>)}
           </div>
-          <div className="experience-panel" role="tabpanel">
+          <div className={`experience-panel${magicPilot && !img(exp.image) ? " experience-panel-text-only" : ""}`} role="tabpanel">
             {img(exp.image) && <div className="experience-media"><img src={img(exp.image)} alt={exp.title} /><MediaCredit ship={ship} plainDisneyCredit={agencyDisney} /></div>}
-            <div className="panel-copy"><div className="eyebrow">{ship.shipName.toUpperCase()}</div><h3>{exp.title}</h3><p>{exp.text}</p><ul>{exp.items.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div className="panel-copy"><div className="eyebrow">{ship.shipName.toUpperCase()}</div><h3>{exp.title}</h3><p>{exp.text}</p>{exp.items.length > 0 && <ul>{exp.items.map(x => { const i = x.indexOf(" | "); return <li key={x}>{magicPilot && i > 0 ? <><strong>{x.slice(0, i)}</strong>{": "}{x.slice(i + 3)}</> : x}</li>; })}</ul>}{magicPilot && exp.key === "shows" && hasVideo && <button className="button" type="button" onClick={() => show(-1)}>Ver os bastidores do musical</button>}</div>
           </div>
           <div className="included" aria-labelledby="includedTitle">
             <h3 id="includedTitle" className="included-title">{ship.included.title}</h3>
@@ -383,17 +386,17 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
 
         <section id="csp-cabines">
           <div className="section-head"><div><div className="eyebrow">{ship.cabins.eyebrow}</div><h2>{ship.cabins.titleA}<em>{ship.cabins.titleB}</em></h2></div><p>{ship.cabins.text}</p></div>
-          {lunaEditorial && ship.cabins.items.length > 2 && <p className="csp-luna-swipe-hint">Deslize para ver as outras cabines <span aria-hidden="true">→</span></p>}
+          {editorialLayout && ship.cabins.items.length > 2 && <p className="csp-luna-swipe-hint">Deslize para ver as outras cabines <span aria-hidden="true">→</span></p>}
           <div
-            className={`cabin-grid${lunaEditorial ? " csp-luna-cabin-rail" : ""}`}
-            role={lunaEditorial ? "region" : undefined}
-            aria-label={lunaEditorial ? "Cabines do Norwegian Luna" : undefined}
-            tabIndex={lunaEditorial ? 0 : undefined}
+            className={`cabin-grid${editorialLayout ? " csp-luna-cabin-rail" : ""}`}
+            role={editorialLayout ? "region" : undefined}
+            aria-label={editorialLayout ? `Cabines do ${ship.shipName}` : undefined}
+            tabIndex={editorialLayout ? 0 : undefined}
           >
             {ship.cabins.items.map((c) => (
               <article className="cabin" key={c.name}>
                 <div className="cabin-visual">{c.image ? <img loading="lazy" src={img(c.image)} alt={`${c.imageIsRender ? "Representação artística" : "Imagem ilustrativa"} da categoria ${c.name}`} /> : <div className="csp-cabin-no-photo"><span>{c.name}</span><small>Consulte a configuração da categoria</small></div>}</div>
-                <div className="cabin-copy"><h3>{c.name}</h3>{c.imageIsRender && <small className="csp-cabin-render">Representação artística oficial</small>}<p>{c.lead}{lunaEditorial && c.detail ? ` ${c.detail}` : ""}</p>{!lunaEditorial && <details><summary>Conhecer a categoria +</summary><p>{c.detail}</p></details>}<button onClick={() => chooseCabin(c.name)}>Tenho interesse ↗</button></div>
+                <div className="cabin-copy"><h3>{c.name}</h3>{c.imageIsRender && <small className="csp-cabin-render">Representação artística oficial</small>}<p>{c.lead}{editorialLayout && c.detail ? ` ${c.detail}` : ""}</p>{!editorialLayout && <details><summary>Conhecer a categoria +</summary><p>{c.detail}</p></details>}<button onClick={() => chooseCabin(c.name)}>Tenho interesse ↗</button></div>
               </article>
             ))}
           </div>
@@ -403,28 +406,28 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         <section id="csp-roteiros">
           <div className="section-head route-section-head"><div><div className="eyebrow">{ship.routes.eyebrow}</div><h2>{ship.routes.titleA}<em>{ship.routes.titleB}</em></h2></div><p>{ship.routes.text}</p></div>
           {draft?.routes ? draft.routes(id => { setRouteChoice(id); setRouteVariant(null); setRouteDate(""); rootRef.current?.querySelector("#csp-orcamento")?.scrollIntoView?.({ behavior: "smooth" }); }) : products.length > 0 ? <div data-testid="product-routes">
-            {lunaEditorial && <p className="csp-luna-swipe-hint">Deslize para ver as outras temporadas <span aria-hidden="true">→</span></p>}
+            {editorialLayout && <p className="csp-luna-swipe-hint">Deslize para ver as outras temporadas <span aria-hidden="true">→</span></p>}
             <div
-              className={`csp-route-summaries${routeStyle?.compactSummaries ? " csp-route-summaries-compact" : ""}${lunaEditorial ? " csp-luna-season-rail" : ""}`}
-              role={lunaEditorial ? "region" : undefined}
-              aria-label={lunaEditorial ? "Temporadas do Norwegian Luna" : undefined}
-              tabIndex={lunaEditorial ? 0 : undefined}
+              className={`csp-route-summaries${routeStyle?.compactSummaries ? " csp-route-summaries-compact" : ""}${editorialLayout ? " csp-luna-season-rail" : ""}`}
+              role={editorialLayout ? "region" : undefined}
+              aria-label={editorialLayout ? `Temporadas do ${ship.shipName}` : undefined}
+              tabIndex={editorialLayout ? 0 : undefined}
             >
-              {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{route.title}</h3><p>{route.text}</p>{!agencyDisney && !routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
+              {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration.toUpperCase()} · RESUMO DA TEMPORADA</div><h3>{magicPilot ? route.title.split(" · ").slice(0, 2).join(" · ") : route.title}</h3><p>{route.text}</p>{!agencyDisney && !routeStyle?.compactSummaries && <a className="textlink" href={route.source} target="_blank" rel="noopener noreferrer">Fonte oficial ↗</a>}</article>)}
             </div>
             {!routeStyle?.compactSummaries && <p className="note">{agencyDisney ? "Consulte a agência para confirmar itinerários, datas, preços e disponibilidade." : draft ? "Exemplos de partidas publicados pela companhia, sem garantia de disponibilidade. O dia a dia e o traçado aparecem somente quando a sequência completa está conferida." : "Resumos de temporada vêm dos comunicados oficiais. Abaixo, itinerários com a ordem dos dias conferida na ficha oficial; datas de saída, preços e disponibilidade são consultados pela agência."}</p>}
-            {lunaEditorial ? <>
+            {editorialLayout ? <>
               <p className="luna-route-guide" id="csp-luna-embarkation">Escolha de onde quer embarcar para ver os roteiros.</p>
               <div className="route-tabs luna-port-options" role="group" aria-labelledby="csp-luna-embarkation">
                 {productRegions.map((r, i) => {
                   const [destination, city] = r.split(" · ");
                   const selected = productRegion === r;
                   return <Fragment key={r}>
-                    {i > 0 && <span className="luna-port-or" aria-hidden="true">ou</span>}
+                    {i > 0 && !magicPilot && <span className="luna-port-or" aria-hidden="true">ou</span>}
                     <button type="button" aria-pressed={selected} className={selected ? "active" : undefined} onClick={() => setProductRegion(r)}>
                       <span className="luna-port-city">{city || destination}</span>
-                      {city && <span className="luna-port-destination">{destination}</span>}
-                      <small>{products.filter(p => p.region === r).length} itinerários oficiais</small>
+                      {magicPilot ? <span className="luna-port-destination">{({ Galveston: "Caribe Ocidental", Vancouver: "Alasca", "San Diego": "Riviera Mexicana e Canal do Panamá" } as Record<string, string>)[r] ?? "Porto de embarque"}</span> : city && <span className="luna-port-destination">{destination}</span>}
+                      <small>{magicPilot ? "Ver exemplos de itinerários" : `${products.filter(p => p.region === r).length} itinerários oficiais`}</small>
                     </button>
                   </Fragment>;
                 })}
@@ -446,7 +449,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
                   <h3>{product.title}</h3>
                   {product.unorderedPorts ? <><p className="note">Destinos identificados, sem ordem ou dias confirmados. Não representa um itinerário completo.</p><ul className="day-list">{product.unorderedPorts.map(p => <li key={p}><b>{p}</b></li>)}</ul></> : <ol className="day-list">{product.days.map(d => <li key={d.day} className={d.port === "Navegação" ? "sea-day" : undefined}><span>Dia {d.day}</span><b>{d.port}</b></li>)}</ol>}
                   {product.note && <p className="note">{product.note}</p>}
-                  {!lunaEditorial && <>
+                  {!editorialLayout && <>
                     <p className="note">{(agencyDisney || product.unorderedPorts) ? "Consulte a agência para confirmar o itinerário completo." : "Ordem dos dias conforme a ficha oficial."} Escalas podem mudar por decisão da companhia; não há garantia de vagas.</p>
                     {!agencyDisney && <a className="textlink" href={product.source} target="_blank" rel="noopener noreferrer">Ficha oficial do itinerário ↗</a>}
                   </>}
@@ -497,7 +500,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             </div>
           </div>
           </> : <div className="csp-route-summaries">
-            {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration}</div><h3>{route.title}</h3><p>{route.text}</p><a className="button" href="#csp-orcamento" onClick={e => { setRouteChoice(`seasonal:${route.title}`); scrollTo("csp-orcamento")(e); }}>Consultar saídas</a></article>)}
+            {ship.routes.summaries?.map((route) => <article key={route.title}><div className="eyebrow">{route.duration}</div><h3>{magicPilot ? route.title.split(" · ").slice(0, 2).join(" · ") : route.title}</h3><p>{route.text}</p><a className="button" href="#csp-orcamento" onClick={e => { setRouteChoice(`seasonal:${route.title}`); scrollTo("csp-orcamento")(e); }}>Consultar saídas</a></article>)}
             <p className="note">{ship.routes.summaries?.length ? "As escalas apresentadas são alternativas da temporada; não representam uma sequência única. Consulte datas e itinerário completo com a agência." : "Consulte a agência para conhecer os roteiros disponíveis."}</p>
           </div>}
         </section>
@@ -506,7 +509,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
           <div className="quote-copy">
             <div className="eyebrow">{ship.quote.eyebrow}</div>
             <h2>{ship.quote.titleA}<br /><em>{ship.quote.titleB}</em></h2>
-            <p>{ship.quote.textA}{lunaEditorial ? " " : <br />}{ship.quote.textB}</p>
+            <p>{ship.quote.textA}{editorialLayout ? " " : <br />}{ship.quote.textB}</p>
             <div className={agencyLuna ? "luna-quote-brand" : undefined}>
               <div className="quote-ship">{ship.shipName}<br /><small>{ship.lineName}</small></div>
               {agencyLuna && (
@@ -630,7 +633,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         {ship.lineSlug === "ncl" && ship.sources?.length ? <aside className="tech-notes" aria-label="Fontes oficiais"><strong>Fontes oficiais consultadas</strong><ul>{ship.sources.map(src => <li key={src.url}><a href={src.url} target="_blank" rel="noopener noreferrer">{src.label} ↗</a></li>)}</ul></aside> : null}
       </dialog>}
 
-      <div className="mobile-quote-dock" hidden={lunaEditorial && quoteInView}>
+      <div className="mobile-quote-dock" hidden={editorialLayout && quoteInView}>
         {agencyLuna && <img
           className="luna-mobile-mascot"
           src="/images/norwegian-luna/mascote-o-mundo-em-cores.webp"

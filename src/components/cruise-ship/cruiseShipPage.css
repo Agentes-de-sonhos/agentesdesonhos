@@ -619,3 +619,18 @@
 }
 
 .csp.csp.csp .csp-cabin-render { display: block; color: #565656; margin: 0 0 6px; font-size: .75rem; }
+
+/* Disney Magic pilot on the O Mundo em Cores host only. */
+.csp.csp.csp.csp-magic-pilot .experience-panel-text-only {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+.csp.csp.csp.csp-magic-pilot .experience-panel-text-only .panel-copy { max-width: 78ch; }
+.csp.csp.csp.csp-magic-pilot #csp-experiencia .tabs { flex-wrap: wrap; }
+.csp.csp.csp.csp-magic-pilot .panel-copy li strong { color: var(--navy); }
+.csp.csp.csp.csp-magic-pilot .luna-port-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 640px) {
+  .csp.csp.csp.csp-magic-pilot .luna-port-options { grid-template-columns: minmax(0, 1fr); }
+}

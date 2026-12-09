@@ -1,0 +1,62 @@
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { MemoryRouter, Routes, Route } from "react-router-dom";
+import { BAGAGEM_NA_MAO_PREVIEW_INFO } from "@/lib/adsBriefingPreview";
+import { isMundoMagicPilot } from "@/lib/cruiseShips/mundoMagicEditorial";
+import CruiseShipRoutePage from "@/pages/whitelabel/CruiseShipRoutePage";
+
+vi.mock("@/hooks/useAgencySiteRequest", () => ({
+  useAgencySiteRequest: () => ({ state: "idle", error: null, submit: vi.fn(), reset: vi.fn() }),
+}));
+
+function mount(host = "www.omundoemcores.com.br", ship = "disney-magic") {
+  return render(<MemoryRouter initialEntries={[`/cruzeiros/disney-cruise-line/${ship}`]}>
+    <Routes><Route path="/cruzeiros/:line/:ship" element={<CruiseShipRoutePage info={{ ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: host, agency_name: "O Mundo em Cores" }} />} /></Routes>
+  </MemoryRouter>);
+}
+
+describe("Piloto editorial do Disney Magic", () => {
+  it("restringe o piloto aos dois domínios oficiais e somente ao Magic", () => {
+    expect(isMundoMagicPilot("omundoemcores.com.br", "disney-cruise-line", "disney-magic")).toBe(true);
+    for (const hostname of ["bagagemnamao.com.br", "omundoemcores.com.br.example.com", "briefing-31-v1.preview.local"]) {
+      expect(isMundoMagicPilot(hostname, "disney-cruise-line", "disney-magic")).toBe(false);
+    }
+    for (const [host, ship] of [["www.omundoemcores.com.br", "disney-wonder"], ["bagagemnamao.com.br", "disney-magic"]]) {
+      const instance = mount(host, ship);
+      expect(screen.getByTestId("cruise-ship-page")).not.toHaveClass("csp-magic-pilot");
+      expect(screen.getAllByText("Conhecer a categoria +")).toHaveLength(4);
+      instance.unmount();
+    }
+  });
+
+  it("enriquece as cinco abas e usa texto em largura inteira sem imagem", () => {
+    mount();
+    for (const [label, detail] of [
+      ["Ao ar livre", "AquaDunk"], ["Família", "De 3 a 10 anos"], ["Gastronomia", "Rapunzel’s Royal Table"],
+      ["Entretenimento", "Tangled: The Musical"], ["Adultos e bem-estar", "Quiet Cove Pool"],
+    ]) {
+      fireEvent.click(screen.getByRole("tab", { name: label }));
+      const tab = within(document.querySelector(".experience-panel")!);
+      expect(tab.getByText(detail)).toBeInTheDocument();
+    }
+    fireEvent.click(screen.getByRole("tab", { name: "Entretenimento" }));
+    expect(document.querySelector(".experience-panel")).toHaveClass("experience-panel-text-only");
+    fireEvent.click(screen.getByRole("tab", { name: "Gastronomia" }));
+    expect(document.querySelector(".experience-panel img")).toHaveAttribute("src", "/images/disney-magic/rapunzels-royal-table.webp");
+    expect(screen.getByRole("heading", { name: "Documentação" })).toBeInTheDocument();
+  });
+
+  it("simplifica as cabines e mantém destinos sem inventar a ordem de escalas", () => {
+    mount();
+    expect(screen.queryByText("Conhecer a categoria +")).not.toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Cabines do Disney Magic" })).getAllByRole("img")).toHaveLength(4);
+    expect(screen.getByRole("region", { name: "Temporadas do Disney Magic" })).toBeInTheDocument();
+    const embarkation = screen.getByRole("group", { name: "Escolha de onde quer embarcar para ver os roteiros." });
+    expect(within(embarkation).getAllByRole("button")).toHaveLength(3);
+    fireEvent.click(within(embarkation).getByRole("button", { name: /Vancouver/ }));
+    expect(screen.getByText("Escalas sem ordem confirmada · sem traçado")).toBeInTheDocument();
+    expect(screen.getByTestId("route-details")).toHaveTextContent("Destinos identificados, sem ordem ou dias confirmados");
+    fireEvent.click(screen.getByRole("button", { name: "Quero orçamento deste roteiro" }));
+    expect(within(screen.getByRole("form", { name: "Solicitar orçamento" })).getByLabelText(/Roteiro/)).not.toHaveValue("");
+  });
+});
