@@ -29,6 +29,19 @@ describe("Piloto editorial do Disney Magic", () => {
     }
   });
 
+  it("mostra apenas o ano de inauguração do Magic em ambos os sites", () => {
+    for (const host of ["www.omundoemcores.com.br", "bagagemnamao.com.br"]) {
+      const magic = mount(host, "disney-magic");
+      expect(screen.getByText("Inauguração")).toBeInTheDocument();
+      expect(screen.getByText("1998", { exact: true })).toBeInTheDocument();
+      expect(screen.queryByText("30/07/1998")).not.toBeInTheDocument();
+      magic.unmount();
+    }
+    mount("www.omundoemcores.com.br", "disney-wonder");
+    expect(screen.getByText("Estreia")).toBeInTheDocument();
+    expect(screen.queryByText("Inauguração")).not.toBeInTheDocument();
+  });
+
   it("enriquece as cinco abas e usa texto em largura inteira sem imagem", () => {
     mount();
     for (const [label, detail] of [

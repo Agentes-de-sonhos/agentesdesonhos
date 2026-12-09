@@ -63,7 +63,9 @@ export function adaptDisneyDraft(s: DisneyEditorialShip, agencyName: string): Cr
   const techFacts = [
     ...(facts.class ? [{ label: "Classe", value: facts.class }] : []),
     ...(announced ? [{ label: "Estreia anunciada", value: facts.scheduledDebut ? facts.scheduledDebut.split("-").reverse().join("/") : "A confirmar" }] : [
-      ...(facts.debut ? [{ label: "Estreia", value: facts.debut.split("-").reverse().join("/") }] : []),
+      ...(facts.debut ? [s.shipSlug === "disney-magic"
+        ? { label: "Inauguração", value: facts.debut.slice(0, 4) }
+        : { label: "Estreia", value: facts.debut.split("-").reverse().join("/") }] : []),
       ...(facts.lengthMeters ? [{ label: "Comprimento", value: `${nf(facts.lengthMeters)} m` }] : []),
       ...(facts.grossTonnage ? [{ label: "Arqueação bruta", value: `${nf(facts.grossTonnage)} GT` }] : []),
       ...(facts.maxGuests ? [{ label: "Hóspedes (capacidade máxima)", value: nf(facts.maxGuests) }] : []),
