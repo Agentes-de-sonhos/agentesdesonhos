@@ -60,3 +60,38 @@ describe("Piloto editorial do Disney Magic", () => {
     expect(within(screen.getByRole("form", { name: "Solicitar orçamento" })).getByLabelText(/Roteiro/)).not.toHaveValue("");
   });
 });
+
+import DisneyCruiseDraftPreview from "@/pages/whitelabel/DisneyCruiseDraftPreview";
+
+function mountReview(query = "", ship = "disney-magic") {
+  return render(<MemoryRouter initialEntries={[`/cruzeiros/disney-cruise-line/${ship}${query}`]}>
+    <Routes><Route path="/cruzeiros/disney-cruise-line/:ship" element={<DisneyCruiseDraftPreview />} /></Routes>
+  </MemoryRouter>);
+}
+
+describe("Prévia técnica aberta pelo editor do Lovable", () => {
+  it("usa o piloto pela URL contextual e simula a cotação sem disparos", () => {
+    mountReview("?__agency_host=www.omundoemcores.com.br");
+    expect(screen.getByText("Disney Magic · prévia de O Mundo em Cores")).toBeInTheDocument();
+    expect(screen.getByTestId("cruise-ship-page")).toHaveClass("csp-magic-pilot");
+    expect(screen.getByText("Do mergulho ao cinema no convés")).toBeInTheDocument();
+    expect(screen.getByText("Apresentação: nenhum dado será enviado.")).toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Cabines do Disney Magic" })).getAllByRole("img")).toHaveLength(4);
+    expect(screen.getAllByText("© Disney.", {exact: false}).every(credit => !credit.closest("a"))).toBe(true);
+    const form = within(screen.getByRole("form", { name: "Solicitar orçamento" }));
+    fireEvent.change(form.getByLabelText("Nome completo"), { target: { value: "Pessoa Teste" } });
+    fireEvent.change(form.getByLabelText("WhatsApp com DDD"), { target: { value: "11999999999" } });
+    fireEvent.click(form.getByRole("checkbox", { name: /Concordo/ }));
+    fireEvent.submit(screen.getByRole("form", { name: "Solicitar orçamento" }));
+    expect(screen.getByText("Simulação concluída.")).toBeInTheDocument();
+  });
+
+  it("não altera a prévia genérica, outros navios ou outra agência", () => {
+    for (const [q, ship] of [["", "disney-magic"], ["?__agency_host=www.bagagemnamao.com.br", "disney-magic"], ["?__agency_host=www.omundoemcores.com.br", "disney-wonder"]]) {
+      const instance = mountReview(q, ship);
+      expect(screen.getByText("Disney Cruise Line · revisão privada")).toBeInTheDocument();
+      expect(screen.getByTestId("cruise-ship-page")).not.toHaveClass("csp-magic-pilot");
+      instance.unmount();
+    }
+  });
+});

@@ -46,6 +46,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   previewRouteStyle?: { waterColor: string; compactSummaries: boolean };
   /** Optional review-only slots. Never permit simulated submission on a real tenant. */
   draftPreview?: {
+    mundoMagicEditorial?: boolean;
     gallery?: ReactNode;
     routes?: (select: (id: string) => void) => ReactNode;
     routeOptions: { id: string; label: string }[];
@@ -96,8 +97,9 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
   const [simulated, setSimulated] = useState(false);
   const agencyLuna = canShowAgencyLuna(hostname) && isLunaShip(ship.lineSlug, ship.shipSlug);
   const lunaEditorial = agencyLuna || (previewHost && isLunaShip(ship.lineSlug, ship.shipSlug));
-  const agencyDisney = canShowBagagemDisney(hostname, ship.lineSlug, ship.shipSlug);
-  const magicPilot = isMundoMagicPilot(hostname, ship.lineSlug, ship.shipSlug);
+  const magicDraft = draft?.mundoMagicEditorial === true && ship.lineSlug === "disney-cruise-line" && ship.shipSlug === "disney-magic";
+  const magicPilot = magicDraft || isMundoMagicPilot(hostname, ship.lineSlug, ship.shipSlug);
+  const agencyDisney = magicDraft || canShowBagagemDisney(hostname, ship.lineSlug, ship.shipSlug);
   const editorialLayout = lunaEditorial || magicPilot;
   const shipStats = agencyDisney
     ? [...ship.about.stats, ...(ship.tech.facts ?? []).filter(fact => !ship.about.stats.some(stat => stat.label === fact.label))]
