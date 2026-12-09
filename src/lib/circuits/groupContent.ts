@@ -19,6 +19,7 @@ export interface GroupCircuitContent {
   beforeDeparture?: string;
   pendingItinerary?: string;
   regions?: { titulo: string; itens: string[] }[];
-  map: GroupCircuitMap;
+  /** Absent for single-city groups: no route to draw. */
+  map?: GroupCircuitMap;
   photos: GroupCircuitPhoto[];
 }

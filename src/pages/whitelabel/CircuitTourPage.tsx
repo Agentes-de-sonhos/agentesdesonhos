@@ -114,7 +114,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
           <div className="flex flex-wrap gap-2">
             {[
               { i: Clock, t: c.duration },
-              { i: MapPin, t: rail ? `${c.cities.length} cidades-base` : `${c.cities.length} cidades` },
+              { i: MapPin, t: rail ? `${c.cities.length} cidades-base` : c.cities.length === 1 ? "1 cidade" : `${c.cities.length} cidades` },
               { i: Compass, t: c.countries.join(", ") },
               ...(c.code ? [{ i: Star, t: `Cód. ${c.code}` }] : []),
             ].map(({ i: I, t }) => (
@@ -199,7 +199,7 @@ export function CircuitTourView({ info, circuit: c }: { info: AgencyDomainInfo; 
               <Button variant="outline" size="sm" onClick={() => setOpen([])}>Recolher todos</Button>
             </div>}
           </div>
-          {group ? <GroupCircuitMapView map={group.map} circuit={c} /> : rail ? <ItaliaEmTremRouteMap circuit={c} /> : <CircuitRouteMap circuit={c} />}
+          {group ? (group.map ? <GroupCircuitMapView map={group.map} circuit={c} /> : null) : rail ? <ItaliaEmTremRouteMap circuit={c} /> : <CircuitRouteMap circuit={c} />}
                     {group?.pendingItinerary && <p className="mt-8 leading-7 text-muted-foreground">{group.pendingItinerary}</p>}
           {group?.regions?.map(region => <div key={region.titulo} className="mt-8"><h3 className="text-xl font-semibold">{region.titulo}</h3><ul className="mt-4 space-y-3">{region.itens.map((item, i) => <li key={i} className="leading-7 text-muted-foreground">{item}</li>)}</ul></div>)}
           {enhanced ? <CircuitTimeline days={c.itinerary} breakfastCup={rail} groupEditorial={!!c.priceFx} /> : <Accordion type="multiple" value={open} onValueChange={setOpen} className="mt-6 space-y-3">

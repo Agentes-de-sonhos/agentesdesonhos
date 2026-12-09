@@ -13,7 +13,7 @@ const ENDPOINTS: Record<string, [string, string]> = {
 
 export function groupMapStops(circuit: CircuitTour) {
   const [start, end] = ENDPOINTS[circuit.slug] ?? [];
-  return (circuit.groupContent?.map.paradas ?? []).map(stop => ({
+  return (circuit.groupContent?.map?.paradas ?? []).map(stop => ({
     ...stop, nights: circuitNights(circuit, stop.nome),
     start: stop.nome === start, end: stop.nome === end,
   }));

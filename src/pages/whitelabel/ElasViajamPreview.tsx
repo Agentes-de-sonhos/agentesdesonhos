@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { CircuitTourView } from "./CircuitTourPage";
 import { ELAS_VIAJAM_2027 } from "@/lib/circuits/elasViajam2027";
 import { GRUPO_JAPAO_2027 } from "@/lib/circuits/grupoJapao2027";
+import { ORLANDO_MAGICA_GROUPS } from "@/lib/circuits/orlandoMagica";
 
-const TOURS = [...ELAS_VIAJAM_2027, GRUPO_JAPAO_2027];
+const TOURS = [...ELAS_VIAJAM_2027, GRUPO_JAPAO_2027, ...ORLANDO_MAGICA_GROUPS];
 import { isTechnicalPreviewHost, type AgencyDomainInfo } from "@/lib/agencyDomains";
 
 const info: AgencyDomainInfo = {
