@@ -3404,3 +3404,8 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
     width: clamp(2.5rem, 5vw, 4rem);
   }
 }
+
+/* bardelli-header-footer-logo: amplia o PNG sem deslocar o menu ou o rodapé. */
+:is(header, #rodape) img[src="/bardelli-viagens/logo-transparente.png"] {
+  scale: 1.2;
+}
