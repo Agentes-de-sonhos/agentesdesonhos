@@ -3420,3 +3420,8 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-home-surface > :is(#ingressos-orlando, #diferenciais) {
   background: #fff !important;
 }
+
+/* Bardelli Novidades: conserva a transição existente para a foto em preto. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades {
+  --bagagem-turquoise: #000;
+}
