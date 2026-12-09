@@ -87,7 +87,7 @@ describe("O Mundo em Cores approved isolated presentation", () => {
     expect(links.map(l => l.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de Carro", "Seguro Viagem", "Sobre"]);
     const specialties = links[2].children!;
     expect(specialties.map(c => c.label)).toEqual([
-      "Orlando", "Cruzeiros", "Resorts no Brasil", "Club Med",
+      "Orlando", "Cruzeiros", "Resorts no Brasil", "Club Med na Neve",
       "Grupos Elas Viajam 2027", "Grupo Japão 2027", "Especialista Xcaret",
     ]);
     const cruises = specialties[1].children!;
