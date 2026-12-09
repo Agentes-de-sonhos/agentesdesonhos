@@ -1,8 +1,4 @@
-import { isMundoSeoHost } from "@/lib/mundoSeo";
 import type { CruiseShipContent } from "./types";
-
-export const isMundoMagicPilot = (hostname: string, line?: string, slug?: string) =>
-  isMundoSeoHost(hostname) && line === "disney-cruise-line" && slug === "disney-magic";
 
 // Referências editoriais: disneycruise.disney.go.com/en-in/ships/magic/ e
 // disneycruise.disney.go.com/en-gb/why-cruise-disney/whats-included-in-cruise/imaginative-youth-clubs/
@@ -39,11 +35,12 @@ const experiences: Record<string, { title: string; text: string; items: string[]
   },
   shows: {
     title: "De Enrolados ao palco do Walt Disney Theatre",
+    image: "disney-buena-vista-theatre",
     text: "O teatro é parte da experiência de viagem, não só um programa para preencher o fim do dia. Confira a programação a bordo: os espetáculos e eventos variam conforme a saída.",
     items: [
       "Tangled: The Musical | leva a história de Rapunzel ao palco com números musicais, cenários e personagens do filme.",
       "Disney Dreams: An Enchanted Classic | reúne personagens e músicas de diferentes histórias Disney no espetáculo sobre uma menina que aprende a acreditar nos próprios sonhos.",
-      "Além do teatro | procure as sessões de cinema e as festas de convés na programação da sua viagem.",
+      "Buena Vista Theatre | o cinema do navio exibe filmes Disney. Confira também as festas de convés na programação da sua viagem.",
     ],
   },
   wellness: {
@@ -57,7 +54,7 @@ const experiences: Record<string, { title: string; text: string; items: string[]
   },
 };
 
-export function withMundoMagicEditorial(ship: CruiseShipContent, agencyName: string): CruiseShipContent {
+export function withMagicEditorialCopy(ship: CruiseShipContent, agencyName: string): CruiseShipContent {
   return {
     ...ship,
     tagline: "Do jantar no reino de Rapunzel aos musicais no teatro, descubra um cruzeiro Disney com diversão em família e tempo para relaxar.",

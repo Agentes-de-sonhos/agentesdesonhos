@@ -15,8 +15,8 @@
 @media(max-width:640px){
  .dcl-draft-header>div{display:grid;grid-template-columns:1fr;gap:12px}
  .dcl-draft-header label{min-width:0}
- .dcl-draft .csp.csp.csp:not(.csp-magic-pilot) .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
- .dcl-draft .csp.csp.csp:not(.csp-magic-pilot) .stats div{min-width:0}
- .dcl-draft .csp.csp.csp:not(.csp-magic-pilot) .stats b{font-size:23px;overflow-wrap:anywhere}
- .dcl-draft .csp.csp.csp:not(.csp-magic-pilot) .stats span{display:block;overflow-wrap:anywhere}
+ .dcl-draft .csp.csp.csp:not(.csp-disney-editorial) .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .dcl-draft .csp.csp.csp:not(.csp-disney-editorial) .stats div{min-width:0}
+ .dcl-draft .csp.csp.csp:not(.csp-disney-editorial) .stats b{font-size:23px;overflow-wrap:anywhere}
+ .dcl-draft .csp.csp.csp:not(.csp-disney-editorial) .stats span{display:block;overflow-wrap:anywhere}
 }

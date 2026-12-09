@@ -12,10 +12,13 @@ const DISNEY_SHIP_HOSTS = [
   "bardelliviagens.com.br", "www.bardelliviagens.com.br", "bardelli-mundo.preview.local",
 ];
 
+export function isReleasedDisneyShip(line?: string, slug?: string) {
+  return line === "disney-cruise-line" && BAGAGEM_DISNEY_SHIPS.some(name => slug === `disney-${name}`);
+}
+
 export function canShowBagagemDisney(hostname: string, line?: string, slug?: string) {
   return DISNEY_SHIP_HOSTS.includes(hostname)
-    && line === "disney-cruise-line"
-    && BAGAGEM_DISNEY_SHIPS.some(name => slug === `disney-${name}`);
+    && isReleasedDisneyShip(line, slug);
 }
 
 export const BAGAGEM_DISNEY_MENU = {

@@ -63,9 +63,7 @@ export function adaptDisneyDraft(s: DisneyEditorialShip, agencyName: string): Cr
   const techFacts = [
     ...(facts.class ? [{ label: "Classe", value: facts.class }] : []),
     ...(announced ? [{ label: "Estreia anunciada", value: facts.scheduledDebut ? facts.scheduledDebut.split("-").reverse().join("/") : "A confirmar" }] : [
-      ...(facts.debut ? [s.shipSlug === "disney-magic"
-        ? { label: "Inauguração", value: facts.debut.slice(0, 4) }
-        : { label: "Estreia", value: facts.debut.split("-").reverse().join("/") }] : []),
+      ...(facts.debut ? [{ label: "Inauguração", value: facts.debut.slice(0, 4) }] : []),
       ...(facts.lengthMeters ? [{ label: "Comprimento", value: `${nf(facts.lengthMeters)} m` }] : []),
       ...(facts.grossTonnage ? [{ label: "Arqueação bruta", value: `${nf(facts.grossTonnage)} GT` }] : []),
       ...(facts.maxGuests ? [{ label: "Hóspedes (capacidade máxima)", value: nf(facts.maxGuests) }] : []),
@@ -88,10 +86,10 @@ export function adaptDisneyDraft(s: DisneyEditorialShip, agencyName: string): Cr
     experiences: { eyebrow: "EXPERIÊNCIAS A BORDO", titleA: "Dias de descoberta, ", titleB: "noites de magia", tabs: [
       tab("outdoor", "Ao ar livre", s.experiences.outdoor), tab("family", "Família", s.experiences.family),
       { key: "dining", label: "Gastronomia", image: "", title: "Sabores e histórias à mesa", text: dining.seatingNote,
-        items: [...dining.main.map(x => `${x.title}: ${x.text}`), ...dining.casual.map(x => `${x.title}: ${x.text}`), ...dining.paid.map(x => `${x.title} (à parte): ${x.text}`)] },
+        items: [...dining.main.map(x => `${x.title} | ${x.text}`), ...dining.casual.map(x => `${x.title} | ${x.text}`), ...dining.paid.map(x => `${x.title} (à parte) | ${x.text}`)] },
       tab("wellness", "Adultos e bem-estar", s.experiences.wellness),
       { key: "shows", label: "Entretenimento", image: "", title: s.experiences.entertainment[0].title,
-        text: s.experiences.entertainment[0].text, items: s.experiences.entertainment.slice(1).map(x => `${x.title}: ${x.text}`) },
+        text: s.experiences.entertainment[0].text, items: s.experiences.entertainment.slice(1).map(x => `${x.title} | ${x.text}`) },
     ] },
     included: { title: "Antes de reservar", items: [
       { title: "Inclusões usuais", text: s.included.usual.join(". ") },

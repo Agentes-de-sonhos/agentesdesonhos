@@ -1,4 +1,4 @@
-import { isMundoMagicPilot, withMundoMagicEditorial } from "@/lib/cruiseShips/mundoMagicEditorial";
+import { disneyPreviewAgencyName, withDisneyFleetEditorial } from "@/lib/cruiseShips/disneyFleetEditorial";
 import { withLunaPreviewMedia } from "@/lib/cruiseShips/norwegianLunaPreviewMedia";
 import { canShowAgencyLuna, isLunaShip } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { useEffect } from "react";
@@ -15,9 +15,9 @@ export default function CruiseShipRoutePage({ info }: { info: AgencyDomainInfo }
   const { line, ship: shipSlug } = useParams();
   const isLuna = isLunaShip(line, shipSlug);
   const disney = canShowBagagemDisney(info.hostname, line, shipSlug) ? findDisneyDraft(shipSlug) : null;
-  const ship = disney ? withDisneyPreviewMedia(adaptDisneyDraft(disney, info.agency_name ?? "Bagagem na Mão"), true)
+  const agencyName = info.agency_name?.trim() || disneyPreviewAgencyName(info.hostname);
+  const ship = disney ? withDisneyFleetEditorial(withDisneyPreviewMedia(adaptDisneyDraft(disney, agencyName), true), agencyName)
     : isLuna && !canShowAgencyLuna(info.hostname) ? null : findCruiseShip(line, shipSlug);
-  const magicPilot = isMundoMagicPilot(info.hostname, line, shipSlug);
   useEffect(() => {
     if (ship) document.title = `${ship.shipName} · ${info.agency_name ?? "Cruzeiros"}`;
     window.scrollTo(0, 0);
@@ -32,5 +32,5 @@ export default function CruiseShipRoutePage({ info }: { info: AgencyDomainInfo }
       </div>
     );
   }
-  return <CruiseShipPage key={`${ship.lineSlug}/${ship.shipSlug}`} ship={isLuna ? withLunaPreviewMedia(ship) : magicPilot ? withMundoMagicEditorial(ship, info.agency_name ?? "O Mundo em Cores") : ship} hostname={info.hostname} previewVideo={disney ? DISNEY_PREVIEW_VIDEOS[ship.shipSlug] : isLuna ? { id: "8twugKELuEY", title: "Vídeo oficial NCL: First Look at Norwegian Luna" } : undefined} previewRouteStyle={isLuna ? { waterColor: "#DDEFF9", compactSummaries: true } : undefined} />;
+  return <CruiseShipPage key={`${ship.lineSlug}/${ship.shipSlug}`} ship={isLuna ? withLunaPreviewMedia(ship) : ship} hostname={info.hostname} previewVideo={disney ? DISNEY_PREVIEW_VIDEOS[ship.shipSlug] : isLuna ? { id: "8twugKELuEY", title: "Vídeo oficial NCL: First Look at Norwegian Luna" } : undefined} previewRouteStyle={isLuna ? { waterColor: "#DDEFF9", compactSummaries: true } : undefined} />;
 }

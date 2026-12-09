@@ -54,7 +54,7 @@ export interface CruiseShipContent {
   };
   experiences: {
     eyebrow: string; titleA: string; titleB: string;
-    tabs: { key: string; label: string; image: string; title: string; text: string; items: string[] }[];
+    tabs: { key: string; label: string; image: string; imageAlt?: string; title: string; text: string; items: string[] }[];
   };
   included: { title: string; items: { title: string; text: string }[] };
   cabins: {
