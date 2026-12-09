@@ -82,13 +82,13 @@ describe("O Mundo em Cores approved isolated presentation", () => {
     expect(links[1].children?.map(c => c.label)).toEqual(["Orlando", "Xcaret", "Resorts no Brasil", "Cruzeiros 26 e 27"]);
   });
 
-  it("agrupa os cruzeiros e mantém o Grupo Japão depois de Grupos Elas Viajam", () => {
+  it("agrupa os cruzeiros e mantém o Grupo Japão depois de Grupos Elas Viajam 2027", () => {
     const links = siteNavLinks("www.omundoemcores.com.br");
     expect(links.map(l => l.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de Carro", "Seguro Viagem", "Sobre"]);
     const specialties = links[2].children!;
     expect(specialties.map(c => c.label)).toEqual([
       "Orlando", "Cruzeiros", "Resorts no Brasil", "Club Med",
-      "Grupos Elas Viajam", "Grupo Japão 2027", "Especialista Xcaret",
+      "Grupos Elas Viajam 2027", "Grupo Japão 2027", "Especialista Xcaret",
     ]);
     const cruises = specialties[1].children!;
     expect(cruises.map(c => c.label)).toEqual(["Disney Cruise Line", "Temporada Brasileira 2026/2027", "Norwegian Cruise Line"]);

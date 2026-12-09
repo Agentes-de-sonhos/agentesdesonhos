@@ -1343,7 +1343,7 @@ const PROFILE_BY_HOSTNAME: Record<string, AgencySiteProfileKey> = {
   "www.bardelliviagens.com.br": "bardelliMundoOfficial",
 };
 
-const ELAS_VIAJAM_SPECIALTY: AgencySiteNavItem = { label: "Grupos Elas Viajam", to: "/circuitos/tailandia-2027", children: [
+const ELAS_VIAJAM_SPECIALTY: AgencySiteNavItem = { label: "Grupos Elas Viajam 2027", to: "/circuitos/tailandia-2027", children: [
           { label: "Tailândia", to: "/circuitos/tailandia-2027" },
           { label: "Mendoza & Vendimia", to: "/circuitos/mendoza-vendimia-2027" },
           { label: "Egito & Nilo", to: "/circuitos/egito-nilo-2027" },
