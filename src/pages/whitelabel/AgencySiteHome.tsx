@@ -855,6 +855,7 @@ export default function AgencySiteHome({
 
   const current = slides[slide];
   const mundoSignpostHero = mundoOfficial && current?.image === DESTINATION_IMAGES.heroMundoPlacasFoto;
+  const mundoEuropeHero = mundoOfficial && current?.image === DESTINATION_IMAGES.heroMundoEuropaFoto;
   const innovatiCruiseHeadline = innovatiOfficial && current?.title === "Seu próximo destino pode começar no mar";
   // Keep the Belvedere roof in frame on wide screens while revealing the gardens below.
   const immViennaHero = profile.key === "immOfficial" && current?.image === DESTINATION_IMAGES.immViennaNight;
@@ -2434,6 +2435,7 @@ export default function AgencySiteHome({
             : `calc(${topOverlap} + ${shoppingHero ? "2rem" : "1.5rem"})`,
         } : undefined}
         data-mundo-panoramic-hero={mundoSignpostHero || undefined}
+        data-mundo-europe-hero={mundoEuropeHero || undefined}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         aria-roledescription="carrossel"
@@ -2450,6 +2452,20 @@ export default function AgencySiteHome({
                 fetchPriority="high"
               />
             </picture>
+          ) : mundoEuropeHero ? (
+            <>
+              <img
+                src="/images/mundo-em-cores/europa-kotor-panoramico.webp"
+                alt="Panorama da baía de Kotor, em Montenegro, com as casas entre a montanha e a orla."
+                className="h-full w-full object-cover object-[62%_66%]"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#071d30]/65 via-[#071d30]/25 to-transparent" />
+              <style>{`
+                @media (min-width: 1024px) {
+                  #topo[data-mundo-europe-hero] { min-height: clamp(500px, 25vw, 960px); }
+                }
+              `}</style>
+            </>
           ) : current.image && HERO_VIDEO_BY_IMAGE[current.image] ? (
             <video
               key={HERO_VIDEO_BY_IMAGE[current.image]}

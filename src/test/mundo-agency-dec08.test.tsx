@@ -73,6 +73,10 @@ describe("O Mundo em Cores: rodada de 8 de dezembro", () => {
     expect(container.querySelectorAll("#topo img")).toHaveLength(1);
     fireEvent.click(screen.getAllByRole("button", { name: "Ir para o destaque 2" })[0]);
     expect(screen.queryByAltText("Placas: Viagens, Artes, Novidades, Criando Memórias.")).not.toBeInTheDocument();
+    expect(screen.getByAltText(/Panorama da baía de Kotor/)).toHaveAttribute("src", "/images/mundo-em-cores/europa-kotor-panoramico.webp");
+    expect(container.querySelector("#topo")).toHaveAttribute("data-mundo-europe-hero", "true");
+    fireEvent.click(screen.getAllByRole("button", { name: "Ir para o destaque 3" })[0]);
+    expect(container.querySelector("#topo")).not.toHaveAttribute("data-mundo-europe-hero");
   });
 
   it("libera as oito páginas Disney, sem liberar em domínios vizinhos", () => {
