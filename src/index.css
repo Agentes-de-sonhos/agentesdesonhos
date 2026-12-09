@@ -3411,7 +3411,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 }
 
 /* Bardelli: a divisória padrão tem a mesma borda superior do rodapé (1 px, cinza claro). */
-.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-home-surface[data-bagagem-section="destinations"] {
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli .wl-bagagem-home-surface:is([data-bagagem-section="destinations"], [data-bagagem-section="orlando"]) {
   border-top: 1px solid #e1e4e4;
 }
 
@@ -3449,4 +3449,15 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   .wl-std-bardelli #topo img[src$="/hero-santorini-navio.webp"] {
     height: 350px;
   }
+}
+
+/* O pop-up usa um portal fora do cabeçalho e do tema do site. */
+.wl-bardelli-vip-dialog {
+  --brand-primary: #d71920;
+  --brand-secondary: #d71920;
+  --brand-secondary-hover: #b3141a;
+  --brand-on-secondary: #fff;
+  --brand-tertiary: #fff5f5;
+  --brand-border: #f5c2c4;
+  --ring: 358 78% 40%;
 }
