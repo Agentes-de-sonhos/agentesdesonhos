@@ -117,7 +117,9 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   // Undefined retains the inline search for unrelated sites and full results.
   // Busca destacada em um bloco próprio da home sempre que o site fornece o alvo.
   const splitSearch = !full && searchTarget !== undefined;
+  const bardelliSearchPilot = splitSearch && agency === "bardelli";
   const SearchTitle = splitSearch ? "h2" : "h3";
+  const SearchHeadingIcon = bardelliSearchPilot ? Plane : Search;
   const FlightTitle = full ? "h1" : "h2";
   const technicalPreview = imm && [IMM_FLIGHT_HOME_PREVIEW_PATH, IMM_FLIGHT_RESULTS_PREVIEW_PATH].includes(
       window.location.pathname.replace(/\/$/, ""),
@@ -259,7 +261,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
     <div aria-label="Busca de passagens" className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${splitSearch ? "" : "mt-7"}`}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Search size={19} aria-hidden /></span>
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><SearchHeadingIcon size={19} aria-hidden /></span>
           <SearchTitle id={splitSearch ? "bagagem-flight-search-title" : undefined} className="text-lg font-semibold tracking-tight sm:text-xl">{(rioDefault || splitSearch) && !full ? "Encontre seu próximo voo" : "Encontre voos com bons preços"}</SearchTitle>
         </div>
         {splitSearch && marketToggle}
@@ -327,8 +329,8 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
         </div>}
         {!full && !splitSearch && searchBox}
         {splitSearch && searchTarget && createPortal(
-          <section id="encontre-seu-proximo-voo" aria-labelledby="bagagem-flight-search-title" className="scroll-mt-28 text-slate-950">
-            <div className={`${container} pb-10 md:pb-14`}>{searchBox}</div>
+          <section id="encontre-seu-proximo-voo" aria-labelledby="bagagem-flight-search-title" className={`scroll-mt-28 text-slate-950${bardelliSearchPilot ? " bg-primary/[0.06]" : ""}`}>
+            <div className={`${container} ${bardelliSearchPilot ? "py-7 md:py-10" : "pb-10 md:pb-14"}`}>{searchBox}</div>
           </section>,
           searchTarget,
         )}
