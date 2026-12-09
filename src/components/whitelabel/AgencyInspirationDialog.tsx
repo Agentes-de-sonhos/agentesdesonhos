@@ -22,6 +22,7 @@ import {
   type InspirationLeadForm,
 } from "@/lib/agencyInspirationLead";
 import { isSiteLabDemoHost } from "@/lib/sitelabModels";
+import { normalizeBrandHost } from "@/lib/agencySiteBrand";
 
 /**
  * Captador de leads padrão da seção "Receba inspirações" (template compartilhado).
@@ -69,6 +70,7 @@ export function AgencyInspirationDialog({
   const safeUrl = chooseChannel ? null : safeWhatsappGroupUrl(groupUrl);
   // Site Lab: tenant sintético, sem endpoint real, sem dados e sem redirecionamento.
   const isDemo = isSiteLabDemoHost(hostname);
+  const bardelliVip = !!safeUrl && ["bardelliviagens.com.br", "www.bardelliviagens.com.br", "bardelli-mundo.preview.local"].includes(normalizeBrandHost(hostname));
 
   useEffect(() => {
     if (!open) return;
@@ -141,7 +143,7 @@ export function AgencyInspirationDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md border-[var(--brand-border)] sm:max-w-lg">
+      <DialogContent className={`max-w-md border-[var(--brand-border)] sm:max-w-lg${bardelliVip ? " wl-bardelli-vip-dialog" : ""}`}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-[var(--brand-primary)]">
             <Mail className="h-5 w-5" aria-hidden="true" />
