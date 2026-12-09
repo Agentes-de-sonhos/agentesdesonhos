@@ -1350,6 +1350,8 @@ const ELAS_VIAJAM_SPECIALTY: AgencySiteNavItem = { label: "Grupos Elas Viajam", 
           { label: "Tunísia", to: "/circuitos/tunisia-2027" },
           { label: "Singapura & Bali", to: "/circuitos/singapura-bali-2027" },
         ] };
+// Somente O Mundo em Cores e Bagagem na Mão: a página só abre nesses domínios.
+const GRUPO_JAPAO_SPECIALTY: AgencySiteNavItem = { label: "Grupo Japão 2027", to: "/circuitos/grupo-japao-2027" };
 
 const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
   classic: CLASSIC,
@@ -1403,6 +1405,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
         ] },
         BAGAGEM_DISNEY_MENU,
         ELAS_VIAJAM_SPECIALTY,
+        GRUPO_JAPAO_SPECIALTY,
         { label: "Resorts no Brasil", to: "/#resorts" },
         { label: "Cruzeiros Temporada Brasileira 26/27", to: "/#autoridade" },
         { label: "Club Med", to: "/#campanhas" },
@@ -1775,6 +1778,7 @@ const MUNDO_EM_CORES_OFFICIAL_PROFILE: AgencySiteProfile = {
       { label: "Resorts no Brasil", to: "/resorts-brasil" },
       { label: "Club Med", to: "/club-med-neve" },
       ELAS_VIAJAM_SPECIALTY,
+      GRUPO_JAPAO_SPECIALTY,
       { label: "Especialista Xcaret", to: "/xcaret" },
       // Norwegian Cruise Line / Navio Luna é acrescentado por withLunaSpecialty.
     ] },

@@ -33,7 +33,7 @@ describe.each(hosts)("padrão compartilhado (%s)", (host, flights) => {
   });
 
   it("não herda itens exclusivos da Bagagem na Mão", () => {
-    expect(JSON.stringify(nav)).not.toMatch(/Guiamento|Elas Viajam|Club Med/);
+    expect(JSON.stringify(nav)).not.toMatch(/Guiamento|Elas Viajam|Club Med|Japão/);
   });
 
   it("tem seis destaques e os bloqueios aéreos da própria agência", () => {

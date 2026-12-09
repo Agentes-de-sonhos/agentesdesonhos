@@ -88,11 +88,11 @@ describe("O Mundo em Cores approved isolated presentation", () => {
     const specialties = links[2].children!;
     expect(specialties.map(c => c.label)).toEqual([
       "Orlando", "Cruzeiros Disney", "Temporada Brasileira de Cruzeiros 26/27", "Resorts no Brasil",
-      "Club Med", "Grupos Elas Viajam", "Especialista Xcaret", "Norwegian Cruise Line",
+      "Club Med", "Grupos Elas Viajam", "Grupo Japão 2027", "Especialista Xcaret", "Norwegian Cruise Line",
     ]);
     expect(specialties[1].children).toHaveLength(8);
     expect(specialties[5].children).toHaveLength(5);
-    expect(specialties[7].children?.[0]).toEqual({ label: "Navio Luna", to: "/cruzeiros/ncl/norwegian-luna" });
+    expect(specialties[8].children?.[0]).toEqual({ label: "Navio Luna", to: "/cruzeiros/ncl/norwegian-luna" });
     const seasonPath = "/cruzeiros/temporada-brasileira-2026-2027";
     expect(links.filter(l => l.to === seasonPath)).toHaveLength(0);
     expect(JSON.stringify(links).split(seasonPath).length - 1).toBe(1);
