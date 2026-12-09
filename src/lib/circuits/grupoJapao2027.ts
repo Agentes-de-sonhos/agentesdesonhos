@@ -31,7 +31,7 @@ export const GRUPO_JAPAO_2027: CircuitTour = {
       { label: "Single", note: "Por pessoa em apartamento individual", cashUsd: 10658, financedUsd: 11324 },
     ],
   },
-  priceNote: "Valores por pessoa, com aéreo. Parcelamento do material: entrada + 6x no boleto + 12x no cartão, informado para fechamentos em novembro/2026. Confirme a condição vigente na cotação. Valores sujeitos a alteração sem prévio aviso e disponibilidade sujeita à confirmação.",
+  priceNote: "Valores por pessoa, com aéreo. Parcelamento: entrada + 6x no boleto + 12x no cartão, informado para fechamentos em novembro/2026. Confirme a condição vigente na cotação. Valores sujeitos a alteração sem prévio aviso e disponibilidade sujeita à confirmação.",
   inclusions: [
     { icon: "tours", title: "Ingressos das atrações", text: "Tokyo Skytree: Tembo Deck (350 m), teamLab Planets: Standard Pass, cerimônia do chá com kimono, Kinkaku-ji, Kiyomizu-dera, Todai-ji e Vila Iyashi no Sato Nenba." },
     { icon: "hotel", title: "14 noites em hotéis 4 estrelas", text: "3 noites em Dubai e 11 noites no Japão: 5 em Tóquio, 3 em Kyoto e 3 em Osaka." },
