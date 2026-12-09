@@ -27,6 +27,11 @@ describe("Grupo Japão 2027", () => {
     expect(japan.cities.map(c => circuitNights(japan, c))).toEqual([3, 5, 0, 3, 0, 3]);
     expect(groupMapStops(japan).filter(s => s.start || s.end).map(s => s.nome)).toEqual(["Tóquio", "Osaka"]);
   });
+  it("draws one continuous route in the order of the stops", () => {
+    const map = japan.groupContent!.map;
+    expect(map.geojson.features.map(f => f.properties.de + ">" + f.properties.para)).toEqual(["Tóquio>Monte Fuji", "Monte Fuji>Kyoto", "Kyoto>Nara", "Nara>Osaka"]);
+    expect(map.detailGeography).toBe("japan");
+  });
   it("has no invented dates or day-by-day", () => {
     expect(japan.itinerary).toEqual([]);
     expect(japan.departures).toEqual([]);

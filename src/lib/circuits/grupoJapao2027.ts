@@ -102,7 +102,8 @@ export const GRUPO_JAPAO_2027: CircuitTour = {
     ],
     map: {
       paradas: STOPS.map((s, i) => ({ ordem: i + 1, ...s })),
-      geojson: { features: [line("Tóquio", "Monte Fuji"), line("Tóquio", "Kyoto"), line("Kyoto", "Nara"), line("Kyoto", "Osaka")] },
+      geojson: { features: [line("Tóquio", "Monte Fuji"), line("Monte Fuji", "Kyoto"), line("Kyoto", "Nara"), line("Nara", "Osaka")] },
+      detailGeography: "japan",
       nota: "Trecho no Japão, com ligações esquemáticas. A parada em Dubai (1 noite na ida e 2 na volta) não aparece no mapa.",
     },
     photos: [{

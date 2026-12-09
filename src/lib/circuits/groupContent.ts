@@ -4,6 +4,8 @@ export interface GroupCircuitMap {
   paradas: { ordem: number; nome: string; latitude: number; longitude: number; dias?: number[] }[];
   geojson: { features: { geometry: { type: string; coordinates: GroupMapCoordinate | GroupMapCoordinate[] }; properties: Record<string, unknown> }[] };
   nota: string;
+  /** Opt-in detailed coastline for single-country zooms; absent = world layer. */
+  detailGeography?: "japan";
 }
 export interface GroupCircuitPhoto {
   url: string; alt: string; autor: string; fonte: string; licenca: string; linkLicenca: string; transformacao: string;

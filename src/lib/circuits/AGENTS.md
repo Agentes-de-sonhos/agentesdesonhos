@@ -3,3 +3,5 @@
 - Technical group-tour previews mount before tenant/auth providers with a synthetic hostname and disabled submissions. Why: review must not create agency requests.- Elas Viajam cards, highlights, hotels and nights per city live in `elasViajamCurated.ts` as summaries of the operator PDF only; PDF hard wraps are unwrapped at load. Why: IMM-style presentation without invented facts.
 
 - USD-sourced group tours use `priceUsd` (literal flyer dollars, BRL = daily `fx-rate` × (1 + markup) via `usdToBrl`) and `departureOnRequest` when no dated departure exists; both are opt-in and never link another agency's flyer. Why: live reais without inventing dates or altering legacy circuits.
+
+- Group maps use the coarse world layer by default; a single-country zoom opts into a detailed Natural Earth 1:10m coastline via `map.detailGeography` (registry in `GroupCircuitMap.tsx`). Why: recognizable shape without changing existing maps.

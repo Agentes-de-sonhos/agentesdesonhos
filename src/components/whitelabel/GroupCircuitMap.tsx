@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Maximize2, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import worldRaw from "../../../public/maps/cruise-world.geojson?raw";
+import japanRaw from "../../../public/maps/circuit-japan.geojson?raw";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { groupMapStops } from "@/lib/circuits/groupMapPresentation";
@@ -10,6 +11,8 @@ import type { GroupCircuitMap, GroupMapCoordinate } from "@/lib/circuits/groupCo
 
 type Feature = { properties: { NAME?: string }; geometry: { type: string; coordinates: GroupMapCoordinate[][] | GroupMapCoordinate[][][] } };
 const world = JSON.parse(worldRaw) as { features: Feature[] };
+/** Opt-in detailed coastlines: the world layer is too coarse for a single-country zoom. */
+const DETAIL: Record<string, { name: string; features: Feature[] }> = { japan: { name: "Japan", features: (JSON.parse(japanRaw) as { features: Feature[] }).features } };
 const PT: Record<string, string> = {
   Thailand: "Tailândia", Myanmar: "Mianmar", Laos: "Laos", Cambodia: "Camboja", Vietnam: "Vietnã", Malaysia: "Malásia", Indonesia: "Indonésia", Singapore: "Singapura",
   Argentina: "Argentina", Chile: "Chile", Egypt: "Egito", Sudan: "Sudão", Libya: "Líbia", "Saudi Arabia": "Arábia Saudita", Israel: "Israel", Jordan: "Jordânia",
@@ -43,11 +46,13 @@ function MapDrawing({ map, circuit, large }: { map: GroupCircuitMap; circuit: Ci
     placed.push(box);
     return { ...p, x: ox, y: oy, lx: right ? box.x : box.x + w, ly: box.y + 17, right, sub };
   });
-  const countries = world.features.map((f, i) => {
+  const detail = map.detailGeography ? DETAIL[map.detailGeography] : undefined;
+  const features = detail ? [...world.features.filter(f => f.properties.NAME !== detail.name), ...detail.features] : world.features;
+  const countries = features.map((f, i) => {
     const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates as GroupMapCoordinate[][]] : f.geometry.coordinates as GroupMapCoordinate[][][];
     const main = polys.reduce((a, b) => (b[0].length > a[0].length ? b : a));
     const ring = main[0].map(project);
-    const anchors: Record<string, GroupMapCoordinate> = { Argentina: [-68, -33.3], Indonesia: [111, -6.3], Malaysia: [102, 3.5] };
+    const anchors: Record<string, GroupMapCoordinate> = { Argentina: [-68, -33.3], Indonesia: [111, -6.3], Malaysia: [102, 3.5], Japan: [137.6, 36.35] };
     const [lx, ly] = f.properties.NAME && anchors[f.properties.NAME] ? project(anchors[f.properties.NAME]) : [ring.reduce((a, p) => a + p[0], 0) / ring.length, ring.reduce((a, p) => a + p[1], 0) / ring.length];
     return { i, d: polys.map(poly => poly.map(r => path(r) + "Z").join(" ")).join(" "), name: f.properties.NAME ? PT[f.properties.NAME] ?? "" : "", lx, ly };
   });
