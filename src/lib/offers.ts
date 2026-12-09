@@ -1,3 +1,4 @@
+import { parseDestinationParts } from "./destination-parts";
 import type { OfferDestinationPhoto } from "./offerDestinationPhotos";
 
 /**
@@ -87,7 +88,75 @@ export const OFFER_STATUS_LABELS: Record<OfferStatus, string> = {
   ended: "Encerrada",
 };
 
-export const OFFER_CATEGORIES = ["Pacotes", "Cruzeiros", "Resorts", "Hospedagem", "Aéreo", "Ingressos", "Experiências"];
+export const OFFER_CATEGORIES = ["Pacotes", "Pacote nacional", "Pacote internacional", "Cruzeiros", "Resorts", "Hospedagem", "Aéreo", "Ingressos", "Experiências"];
+
+const NATIONAL_PACKAGE = "Pacote nacional";
+const INTERNATIONAL_PACKAGE = "Pacote internacional";
+const BRAZIL_STATES = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO";
+const BRAZIL_LOCALITIES = new Set([
+  "brasil", "brazil", "nordeste", "sudeste", "centro oeste",
+  "rio de janeiro", "sao paulo", "brasilia", "belo horizonte", "vitoria",
+  "florianopolis", "balneario camboriu", "curitiba", "foz do iguacu",
+  "porto alegre", "gramado", "canela", "bonito", "caldas novas", "manaus",
+  "belem", "palmas", "joao pessoa", "maceio", "maragogi", "recife", "fernando de noronha",
+  "porto de galinhas", "natal", "pipa", "fortaleza", "aquiraz", "jericoacoara",
+  "salvador", "praia do forte", "porto seguro", "trancoso", "arraial d ajuda",
+  "ilheus", "itacare", "lencois maranhenses", "sao luis", "teresina", "aracaju",
+]);
+const FOREIGN_LOCALITIES = new Set([
+  "angola", "argentina", "aruba", "australia", "alemanha", "austria", "bahamas", "belgica",
+  "bermudas", "bolivia", "canada", "chile", "china", "colombia", "coreia do sul",
+  "costa rica", "croacia", "cuba", "egito", "emirados arabes unidos", "equador",
+  "espanha", "estados unidos", "eua", "franca", "grecia", "holanda", "india", "indonesia",
+  "inglaterra", "irlanda", "islandia", "italia", "jamaica", "japao", "maldivas", "marrocos",
+  "mexico", "noruega", "nova zelandia", "panama", "paraguai", "peru", "portugal",
+  "reino unido", "republica dominicana", "singapura", "suecia", "suica", "tailandia",
+  "tunisia", "turquia", "uruguai", "vietna", "africa do sul",
+  "europa", "caribe", "barcelona", "madri", "madrid", "lisboa", "porto portugal",
+  "paris", "londres", "mendoza", "buenos aires", "bariloche", "ushuaia", "valle nevado",
+  "orlando", "miami", "nova york", "new york", "las vegas", "cancun", "punta cana",
+  "machu picchu", "tokyo", "toquio", "kyoto", "osaka", "dubai", "xcaret",
+]);
+
+function normalizePackageLocation(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+    .replace(/['’.-]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Classify only from explicit category or destination. Neither currency, title,
+ * pickup location nor photo metadata proves the scope of a package.
+ */
+export function publicOfferCoverBadge({ category, destination }: Pick<PublicOffer, "category" | "destination">): string | null {
+  const label = category?.trim();
+  if (!label) return null;
+  const normalized = normalizePackageLocation(label);
+  if (/^pacotes? naciona(?:l|is)$/.test(normalized)) return NATIONAL_PACKAGE;
+  if (/^pacotes? internaciona(?:l|is)$/.test(normalized)) return INTERNATIONAL_PACKAGE;
+  if (!/^pacotes?$/.test(normalized)) return label;
+
+  const parts = parseDestinationParts(destination?.replace(/\(([^)]+)\)/g, ", $1"));
+  const qualifiers = new Set(BRAZIL_STATES.split(" "));
+  const hasBrazilianCity = parts.some(part => BRAZIL_LOCALITIES.has(normalizePackageLocation(part)));
+  const scopes = parts.map(part => {
+    const place = normalizePackageLocation(part);
+    if (FOREIGN_LOCALITIES.has(place)) return "international";
+    if (BRAZIL_LOCALITIES.has(place)) return "national";
+    if (hasBrazilianCity && qualifiers.has(part)) return "national";
+    // Accept compact Brazilian qualifiers like “Recife-PE” or “Natal RN”.
+    const qualified = /^(.+?)[\s-]+([A-Z]{2})$/.exec(part);
+    if (qualified && qualifiers.has(qualified[2]) && BRAZIL_LOCALITIES.has(normalizePackageLocation(qualified[1]))) return "national";
+    return null;
+  });
+  // Um destino estrangeiro confirmado torna o pacote internacional, mesmo
+  // se também houver trechos domésticos. Brasil explícito pode qualificar um
+  // destino fora da lista, mas não pode sobrescrever um sinal contraditório.
+  const explicitlyBrazil = parts.some(part => /^(brasil|brazil)$/.test(normalizePackageLocation(part)));
+  if (scopes.includes("international")) return explicitlyBrazil ? null : INTERNATIONAL_PACKAGE;
+  if (explicitlyBrazil && !/[+;|/]|\s+e\s+/i.test(destination ?? "")) return NATIONAL_PACKAGE;
+  if (!scopes.length || scopes.includes(null)) return null;
+  return NATIONAL_PACKAGE;
+}
 
 export const OFFER_CONSENT_VERSION = "oferta-v1";
 

@@ -23,6 +23,7 @@ import {
   formatOfferPeriod,
   formatOfferDeparture,
   publicOfferSchedule,
+  publicOfferCoverBadge,
   isProvenPromotion,
   monthLabel,
   offerFilterOptions,
@@ -186,13 +187,14 @@ function OfferCardHeadline({ title, nights }: { title: string | null; nights: nu
   );
 }
 
-export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false, largeServiceIcons = false, hidePackageBadge = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean; hidePackageBadge?: boolean }) {
+export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredit = false, fixedDeparture = false, largeServiceIcons = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; subtleCoverCredit?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean }) {
   const cardScroll = useOfferCardScroll(href);
   const period = publicOfferSchedule(offer.description).label ??
     (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
   const photos = offerDestinationPhotos(offer.destination_photos);
   const coverUrl = offer.cover_url || photos[0]?.url;
   const coverPhoto = photos.find(photo => photo.url === coverUrl);
+  const categoryBadge = publicOfferCoverBadge(offer);
   return (
     <article className="relative flex min-w-0 flex-col">
     <Link
@@ -204,7 +206,7 @@ export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredi
         {coverUrl && (
           <img src={coverUrl} alt={coverPhoto?.alt || offer.title || ""} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         )}
-        {offer.category && !(hidePackageBadge && /^pacotes?$/i.test(offer.category.trim())) && <Badge className="absolute left-3 top-3">{offer.category}</Badge>}
+        {categoryBadge && <Badge className="absolute left-3 top-3">{categoryBadge}</Badge>}
         {isProvenPromotion(offer) && <Badge variant="secondary" className="absolute right-3 top-3">Promoção</Badge>}
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-4">
