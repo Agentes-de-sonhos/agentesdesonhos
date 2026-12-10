@@ -156,7 +156,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
   const handleDelete = async () => { if (deleteId) { await deleteIncome(deleteId); setDeleteId(null); } };
   const isSaving = isCreating || isUpdating;
 
-  const COLS = "md:grid-cols-[minmax(0,1.7fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1.1fr)_2.25rem]";
+  const COLS = "md:grid-cols-[minmax(0,2fr)_minmax(0,0.65fr)_minmax(0,1.1fr)_minmax(0,1.05fr)_2.25rem]";
   const cellLabel = "md:hidden text-[11px] font-medium uppercase tracking-wide text-muted-foreground";
   const shortDate = (value: string) => format(parseLocalDate(value), "dd/MM/yyyy", { locale: ptBR });
   const RECEIPT_STYLE: Record<ReceiptKey, { icon: typeof Clock; className: string }> = {
@@ -214,31 +214,35 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
               <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{formatCurrency(Number(entry.amount))}</p>
             </div>
 
-            <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
               <div className="min-w-0">
                 <p className={cellLabel}>Recebimento</p>
+                <div className="flex items-center gap-1">
                 <p className={cn("flex items-center gap-1.5 text-sm font-medium", RECEIPT_STYLE[receipt.key]?.className)}><ReceiptIcon className="h-4 w-4 shrink-0" />{RECEIPT_LABELS[receipt.key] || receipt.key}</p>
+                {canOpen && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label={`Editar recebimento de ${serviceName}`}
+                  onClick={stop(() => { if (auto) setDetailView({ id: entry.id, focus: 'receipt' }); else openEdit(entry); })}>
+                  <Pencil className="h-4 w-4 text-muted-foreground" />
+                </Button>}
+                </div>
                 {receipt.date && <p className="text-xs text-muted-foreground mt-0.5">{receipt.dateLabel} {shortDate(receipt.date)}</p>}
                 {receipt.balance !== null && <p className="text-xs text-muted-foreground mt-0.5">Saldo pendente: <span className="font-medium text-foreground">{formatCurrency(receipt.balance)}</span></p>}
               </div>
-              {canOpen && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label={`Editar recebimento de ${serviceName}`}
-                onClick={stop(() => { if (auto) setDetailView({ id: entry.id, focus: 'receipt' }); else openEdit(entry); })}>
-                <Pencil className="h-4 w-4 text-muted-foreground" />
-              </Button>}
             </div>
 
-            <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
               <div className="min-w-0">
                 <p className={cellLabel}>Nota fiscal</p>
                 {invoiceStatus && InvoiceIcon ? <>
+                  <div className="flex items-center gap-1">
                   <p className={cn("flex items-center gap-1.5 text-sm font-medium", INVOICE_STYLE[invoiceStatus]?.className)}><InvoiceIcon className="h-4 w-4 shrink-0" />{INVOICE_LABELS[invoiceStatus] || invoiceStatus}</p>
+                  <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label={`Editar nota fiscal de ${serviceName}`}
+                    onClick={stop(() => setDetailView({ id: entry.id, focus: 'invoice' }))}>
+                    <Pencil className="h-4 w-4 text-muted-foreground" />
+                  </Button>
+                  </div>
                   {entry.product.requires_invoice && entry.product.invoice_number && <p className="text-xs text-muted-foreground mt-0.5">Nº {entry.product.invoice_number}</p>}
                 </> : <p className="text-sm text-muted-foreground">Não se aplica</p>}
               </div>
-              {invoiceStatus && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label={`Editar nota fiscal de ${serviceName}`}
-                onClick={stop(() => setDetailView({ id: entry.id, focus: 'invoice' }))}>
-                <Pencil className="h-4 w-4 text-muted-foreground" />
-              </Button>}
             </div>
 
             <div className="flex md:justify-end">
