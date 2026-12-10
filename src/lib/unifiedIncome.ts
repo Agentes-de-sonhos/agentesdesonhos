@@ -1,4 +1,4 @@
-import { getIncomeStatus } from '@/lib/financialMonthSummary';
+import { getIncomeStatus, getIncomeRemainingAmount, isIncomeOverdue } from '@/lib/financialMonthSummary';
 import { isInMonth } from '@/utils/monthFilter';
 
 export const INVOICE_LABELS: Record<string, string> = {
@@ -89,7 +89,30 @@ export function manualIncomeValues(form: { sale_id: string | null; amount: numbe
 }
 export function invoiceEditorValues(product: any, status: string, number: string, issued: string, sent: string) {
   // Status shortcut supplies dates; explicit editor fields must honor clearing.
-  invoiceValues(product, status, localToday());
+  if (!product || !INVOICE_LABELS[status]) throw new Error('Este serviço não permite atualizar a nota fiscal.');
+  // A service that never asked for an invoice shows as "Dispensada"; picking any
+  // other status is the explicit choice that starts requiring the invoice.
+  const enable = !product.requires_invoice;
+  if (enable && status === 'dispensada') throw new Error('Este serviço não exige nota fiscal. Escolha outro status para passar a controlar a nota.');
   if (issued && sent && sent < issued) throw new Error('A data de envio não pode ser anterior à emissão.');
-  return { invoice_status: status, invoice_number: number.trim() || null, invoice_issued_date: issued || null, invoice_sent_date: sent || null };
+  return { ...(enable ? { requires_invoice: true } : {}), invoice_status: status, invoice_number: number.trim() || null, invoice_issued_date: issued || null, invoice_sent_date: sent || null };
+}
+// List columns: a service without invoice requirement is shown as "Dispensada";
+// manual entries have no invoice at all (null).
+export function invoiceDisplayStatus(e: UnifiedIncome): string | null {
+  if (!e.product) return null;
+  return requiresInvoice(e) ? (e.product.invoice_status || 'a_emitir') : 'dispensada';
+}
+export type ReceiptKey = 'received' | 'pending' | 'partial' | 'overdue' | 'cancelled';
+export const RECEIPT_LABELS: Record<ReceiptKey, string> = { received: 'Recebido', pending: 'A receber', partial: 'Parcial', overdue: 'Atrasado', cancelled: 'Cancelado' };
+// Received entries show when the money arrived; everything else shows the
+// expected date. The pending balance appears only after a partial receipt.
+export function receiptDisplay(e: UnifiedIncome, today: string) {
+  const status = getIncomeStatus(e);
+  const remaining = getIncomeRemainingAmount(e);
+  const key: ReceiptKey = status === 'cancelled' ? 'cancelled' : isIncomeOverdue(e, today) ? 'overdue' : (status as ReceiptKey);
+  const settled = status === 'received';
+  const date = status === 'cancelled' ? null : settled ? (e.received_date || e.entry_date) : (e.expected_date || (e.source === 'auto' ? null : e.entry_date));
+  return { key, dateLabel: settled ? 'Recebido em' : 'Previsto para', date: date ? String(date).slice(0, 10) : null,
+    balance: status === 'partial' && remaining > 0 ? remaining : null };
 }

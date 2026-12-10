@@ -1,3 +1,4 @@
+import { removeServiceImage } from "@/lib/serviceImages";
 import { AgencyLibraryPicker, LibraryThumb } from "@/components/image-library/AgencyLibraryPicker";
 import { SubscriptionGuard } from "@/components/subscription/SubscriptionGuard";
 import { useState, useEffect, useRef } from "react";
@@ -782,13 +783,10 @@ function TripWalletContent() {
   };
 
   const handleRemoveServiceImage = async (serviceId: string) => {
-    try {
-      await supabase.from("trip_services").update({ image_url: null, image_urls: [] }).eq("id", serviceId);
-      queryClient.invalidateQueries({ queryKey: ["trip", id] });
-      toast({ title: "Imagens removidas" });
-    } catch (err: any) {
-      toast({ title: "Erro ao remover imagens", description: err.message, variant: "destructive" });
-    }
+    const { error } = await supabase.from("trip_services").update({ image_url: null, image_urls: [] }).eq("id", serviceId);
+    queryClient.invalidateQueries({ queryKey: ["trip", id] });
+    if (error) toast({ title: "Erro ao remover imagens", description: "As imagens foram mantidas. Tente novamente.", variant: "destructive" });
+    else toast({ title: "Imagens removidas" });
   };
 
   const handleAddServiceImageUrls = async (serviceId: string, urls: string[]) => {
@@ -805,16 +803,18 @@ function TripWalletContent() {
     }
   };
 
-  const handleRemoveServiceImageAt = async (serviceId: string, index: number) => {
-    try {
-      const service = trip?.services?.find(s => s.id === serviceId);
-      const current = service?.image_urls || [];
-      const next = current.filter((_, i) => i !== index);
-      await supabase.from("trip_services").update({ image_urls: next }).eq("id", serviceId);
-      queryClient.invalidateQueries({ queryKey: ["trip", id] });
-    } catch (err: any) {
-      toast({ title: "Erro ao remover foto", description: err.message, variant: "destructive" });
-    }
+  // Remove a foto na hora (lista + capa legada) e só depois confirma no banco;
+  // em caso de falha, recarrega o estado real e avisa.
+  const handleRemoveServiceImageUrl = async (serviceId: string, url: string) => {
+    const service = trip?.services?.find(s => s.id === serviceId);
+    if (!service) return;
+    const values = removeServiceImage(service.image_url, service.image_urls, url);
+    queryClient.setQueryData(["trip", id], (old: any) => old?.services
+      ? { ...old, services: old.services.map((s: any) => s.id === serviceId ? { ...s, ...values } : s) }
+      : old);
+    const { error } = await supabase.from("trip_services").update(values).eq("id", serviceId);
+    queryClient.invalidateQueries({ queryKey: ["trip", id] });
+    if (error) toast({ title: "Erro ao remover foto", description: "A foto foi mantida. Tente novamente.", variant: "destructive" });
   };
 
   const handleEditPlaceIdChange = async (serviceId: string, newPlaceId: string | null) => {
@@ -1224,11 +1224,7 @@ function TripWalletContent() {
                             headingLabel="Fotos do Google"
                             autoShow
                             onPhotosSelected={(urls) => handleAddServiceImageUrls(editingService.id, urls)}
-                            onPhotoRemoved={async (url) => {
-                              const current = editingService.image_urls || [];
-                              const idx = current.indexOf(url);
-                              if (idx >= 0) await handleRemoveServiceImageAt(editingService.id, idx);
-                            }}
+                            onPhotoRemoved={(url) => handleRemoveServiceImageUrl(editingService.id, url)}
                           />
                         ) : null
                       }
@@ -1242,7 +1238,7 @@ function TripWalletContent() {
                             return (
                               <div className="flex gap-2 overflow-x-auto pb-1">
                                 {gallery.map((url, i) => (
-                                  <div key={i} className="relative shrink-0">
+                                  <div key={url} className="relative shrink-0">
                                     <ResolvedServiceThumb
                                       imageRef={url}
                                       placeId={editPlaceId ?? resolveServicePlaceId(editingService)}
@@ -1251,17 +1247,13 @@ function TripWalletContent() {
                                     />
                                     <button
                                       type="button"
-                                      onClick={() => {
-                                        if (editingService.image_urls && editingService.image_urls.length > 0) {
-                                          handleRemoveServiceImageAt(editingService.id, i);
-                                        } else {
-                                          handleRemoveServiceImage(editingService.id);
-                                        }
-                                      }}
-                                      className="absolute top-1 right-1 h-6 w-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-90 hover:opacity-100"
+                                      onClick={() => handleRemoveServiceImageUrl(editingService.id, url)}
+                                      className="absolute top-0 right-0 h-10 w-10 flex items-center justify-center group/remove"
                                       aria-label="Remover foto"
                                     >
-                                      <X className="h-3 w-3" />
+                                      <span className="h-7 w-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center shadow-sm opacity-95 group-hover/remove:opacity-100 group-hover/remove:scale-105 transition">
+                                        <X className="h-4 w-4" />
+                                      </span>
                                     </button>
                                   </div>
                                 ))}

@@ -220,3 +220,12 @@ export function resolveServicePlaceId(service: any): string | null {
     null
   );
 }
+
+// Trip services keep photos in a list (`image_urls`) plus a legacy single cover
+// (`image_url`). The editor shows the list and falls back to the cover, so a
+// removal must update both or the removed photo comes back.
+export function removeServiceImage(imageUrl: string | null | undefined, imageUrls: string[] | null | undefined, url: string) {
+  const next = (imageUrls || []).filter(u => u !== url);
+  const cover = next.length === 0 ? null : !imageUrl || imageUrl === url ? next[0] : imageUrl;
+  return { image_url: cover, image_urls: next };
+}

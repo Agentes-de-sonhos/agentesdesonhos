@@ -1,9 +1,8 @@
-import { useState } from "react";
+import { useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { usePermissions } from "@/hooks/usePermissions";
-import { useIncomeActions } from "@/hooks/useIncomeActions";
-import { IncomeDetailsDialog } from "./IncomeDetailsDialog";
-import { buildUnifiedIncome, incomeInMonth, matchesIncome, pendingInvoice, requiresInvoice, INVOICE_LABELS, invoiceValues, localToday, manualIncomeValues } from "@/lib/unifiedIncome";
+import { IncomeDetailsDialog, type IncomeDialogFocus } from "./IncomeDetailsDialog";
+import { buildUnifiedIncome, incomeInMonth, matchesIncome, pendingInvoice, INVOICE_LABELS, localToday, manualIncomeValues, invoiceDisplayStatus, receiptDisplay, RECEIPT_LABELS, type ReceiptKey } from "@/lib/unifiedIncome";
 import { format } from "date-fns";
 import { parseLocalDate } from "@/lib/dateParsing";
 import { useFinancialExport } from "@/hooks/useFinancialExport";
@@ -13,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { exportFinancialData, prepareEntradasExport, prepareCommissionsExport } from "@/utils/financialExport";
 import { ptBR } from "date-fns/locale";
-import { Plus, Trash2, CheckCircle2, Clock, AlertTriangle, Loader2, Pencil, MoreHorizontal, Download, ArrowUpCircle } from "lucide-react";
+import { Plus, Trash2, CheckCircle2, Clock, AlertTriangle, Loader2, Pencil, MoreHorizontal, Download, ArrowUpCircle, FileClock, FileText, MinusCircle, Ban, CircleDashed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,7 +32,6 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useFinancial } from "@/hooks/useFinancial";
 import { PAYMENT_METHODS } from "@/types/financial";
-import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -54,8 +52,8 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
   const canManage = can('financial.income.manage');
   const canViewProduct = can('financial.commissions.view');
   const canManageProduct = can('financial.commissions.manage');
-  const mutation = useIncomeActions();
-  const [detailId, setDetailId] = useState<string | null>(null);
+  const [detailView, setDetailView] = useState<{ id: string; focus: IncomeDialogFocus } | null>(null);
+  const setDetailId = (id: string | null) => setDetailView(id ? { id, focus: 'all' } : null);
   const allIncomeEntries = buildUnifiedIncome(storedEntries, saleProducts, sales);
   const allMonths = params.get('meses') === 'todos';
   const incomeEntries = (!viewMonth || !viewYear || allMonths) ? allIncomeEntries : allIncomeEntries.filter(e => incomeInMonth(e, viewMonth, viewYear));
@@ -64,7 +62,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
   const entryTab = params.get('entrada') || 'todas';
   const setFilter = (key: string, value: string) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); return next; }, { replace: true });
   const filteredEntries = incomeEntries.filter(e => matchesIncome(e, search, invoiceFilter));
-  const detail = allIncomeEntries.find(e => e.id === detailId);
+  const detail = allIncomeEntries.find(e => e.id === detailView?.id);
   const [exportKind, setExportKind] = useState<"Entradas" | "Comissões">("Entradas");
   const { showExport, setShowExport, agencyName } = useFinancialExport("Entradas");
   const handleExportEntradas = async (period: { start: Date; end: Date }, fmt: ExportFormat) => {
@@ -144,27 +142,6 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
     queryClient.invalidateQueries({ queryKey: ["sales"] });
   };
 
-  // Entradas automáticas: a comissão é a fonte de verdade; atualizamos sale_products
-  // e o banco sincroniza a entrada. Entradas manuais seguem atualizadas direto.
-  const markAsReceived = async (entry: any) => {
-    const auto = isAutoIncomeEntry(entry);
-    const { error } = auto
-      ? await supabase
-          .from("sale_products")
-          .update({ received_amount: Number(entry.amount), received_date: today } as any)
-          .eq("id", entry.sale_product_id)
-      : await supabase
-          .from("income_entries")
-          .update({ status: "received", entry_date: today, received_amount: Number(entry.amount), received_date: today } as any)
-          .eq("id", entry.id);
-    if (error) {
-      toast({ title: "Erro", description: error.message, variant: "destructive" });
-    } else {
-      invalidateFinancial();
-      toast({ title: "✅ Entrada recebida!", description: "Valor marcado como recebido." });
-    }
-  };
-
   const requestDelete = (entry: any) => {
     if (isAutoIncomeEntry(entry)) {
       toast({
@@ -179,84 +156,100 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
   const handleDelete = async () => { if (deleteId) { await deleteIncome(deleteId); setDeleteId(null); } };
   const isSaving = isCreating || isUpdating;
 
-  const getStatusBadge = (entry: any) => {
-    const status = getIncomeStatus(entry);
-    if (status === "cancelled") {
-      return <Badge className="bg-muted text-muted-foreground border-border gap-1">Cancelada</Badge>;
-    }
-    if (isIncomeOverdue(entry, today)) {
-      return <Badge className="bg-destructive/10 text-destructive border-destructive/20 gap-1"><AlertTriangle className="h-3 w-3" />Atrasada</Badge>;
-    }
-    if (status === "partial") {
-      return <Badge className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 gap-1"><Clock className="h-3 w-3" />Parcial</Badge>;
-    }
-    if (status === "pending") {
-      return <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 gap-1"><Clock className="h-3 w-3" />A receber</Badge>;
-    }
-    return <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 gap-1"><CheckCircle2 className="h-3 w-3" />Recebida</Badge>;
+  const COLS = "md:grid-cols-[minmax(0,1.7fr)_minmax(0,0.8fr)_minmax(0,1.2fr)_minmax(0,1.1fr)_2.25rem]";
+  const cellLabel = "md:hidden text-[11px] font-medium uppercase tracking-wide text-muted-foreground";
+  const shortDate = (value: string) => format(parseLocalDate(value), "dd/MM/yyyy", { locale: ptBR });
+  const RECEIPT_STYLE: Record<ReceiptKey, { icon: typeof Clock; className: string }> = {
+    received: { icon: CheckCircle2, className: "text-emerald-600 dark:text-emerald-400" },
+    pending: { icon: Clock, className: "text-amber-600 dark:text-amber-400" },
+    partial: { icon: CircleDashed, className: "text-blue-600 dark:text-blue-400" },
+    overdue: { icon: AlertTriangle, className: "text-destructive" },
+    cancelled: { icon: Ban, className: "text-muted-foreground" },
   };
+  const INVOICE_STYLE: Record<string, { icon: typeof Clock; className: string }> = {
+    a_emitir: { icon: FileClock, className: "text-amber-600 dark:text-amber-400" },
+    emitida: { icon: FileText, className: "text-blue-600 dark:text-blue-400" },
+    enviada: { icon: CheckCircle2, className: "text-emerald-600 dark:text-emerald-400" },
+    dispensada: { icon: MinusCircle, className: "text-muted-foreground" },
+  };
+  const stop = (action: () => void) => (event: ReactMouseEvent) => { event.stopPropagation(); action(); };
 
-  const renderEntryList = (entries: typeof incomeEntries, showMarkButton = false) => (
+  // Clicar na linha abre a ficha completa; recebimento e nota fiscal só mudam pelo lápis de cada coluna.
+  const renderEntryList = (entries: typeof incomeEntries) => (
     <div className="space-y-2">
       {entries.length === 0 ? (
         <div className="border rounded-lg p-8 text-center text-muted-foreground">Nenhuma entrada encontrada</div>
-      ) : (
-        entries.map((entry) => {
-          const status = getIncomeStatus(entry);
-          const remaining = getIncomeRemainingAmount(entry);
-          const receivedAmount = getIncomeReceivedAmount(entry);
+      ) : (<>
+        <div className={cn("hidden md:grid gap-4 px-4 pb-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground", COLS)}>
+          <span>Cliente e serviço</span><span>Comissão</span><span>Recebimento</span><span>Nota fiscal</span><span className="sr-only">Ações</span>
+        </div>
+        {entries.map((entry) => {
           const auto = isAutoIncomeEntry(entry);
+          const title = entry.sale?.client_name || entry.notes || "Entrada manual";
+          const receipt = receiptDisplay(entry, today);
+          const ReceiptIcon = RECEIPT_STYLE[receipt.key]?.icon || Clock;
+          const invoiceStatus = canViewProduct ? invoiceDisplayStatus(entry) : null;
+          const InvoiceIcon = invoiceStatus ? INVOICE_STYLE[invoiceStatus]?.icon || FileText : null;
+          const canOpen = auto ? !!entry.product && canViewProduct : canManage;
+          const open = () => { if (auto) setDetailView({ id: entry.id, focus: 'all' }); else openEdit(entry); };
+          const serviceName = entry.product ? entry.product.description || entry.product.service_label || entry.product.product_type : title;
           return (
-          <div key={entry.id} className="border rounded-xl p-4 flex flex-wrap items-center justify-between gap-4" data-testid={`income-${entry.id}`}>
-            <div className="flex-1 min-w-0">
+          <div key={entry.id} data-testid={`income-${entry.id}`} onClick={canOpen ? open : undefined}
+            className={cn("grid gap-3 md:gap-4 md:items-center rounded-xl border bg-card p-4 transition-colors", COLS, canOpen && "cursor-pointer hover:bg-muted/40")}>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-medium">{entry.sale?.client_name || entry.notes || "Entrada manual"}</span>
-                {getStatusBadge(entry)}
-                {auto && (
-                  <Badge variant="outline" className="text-xs gap-1 border-primary/30 text-primary">⚡ Automática</Badge>
-                )}
+                {canOpen
+                  ? <button type="button" className="font-medium text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded" aria-label={`Abrir detalhes de ${serviceName}`} onClick={stop(open)}>{title}</button>
+                  : <span className="font-medium">{title}</span>}
+                {!auto && <Badge variant="outline" className="text-xs">Manual</Badge>}
               </div>
-              {entry.product && <p className="text-sm text-muted-foreground mt-1">{entry.product.description || entry.product.service_label || entry.product.product_type} · {entry.product.supplier_name || 'Fornecedor não informado'}</p>}
-              <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2 flex-wrap">
-                <span>{format(parseLocalDate(entry.entry_date), "dd/MM/yyyy", { locale: ptBR })}</span>
-                {(entry as any).expected_date && remaining > 0 && (
-                  <><span>•</span><span>Previsto: {format(new Date((entry as any).expected_date + "T12:00:00"), "dd/MM/yyyy", { locale: ptBR })}</span></>
-                )}
-                {status === "partial" && (
-                  <><span>•</span><span>Recebido: {formatCurrency(receivedAmount)} • Saldo: {formatCurrency(remaining)}</span></>
-                )}
-                <span>•</span>
-                <span>{PAYMENT_METHODS[entry.payment_method] || entry.payment_method}</span>
-                {entry.sale?.destination && (<><span>•</span><span>{entry.sale.destination}</span></>)}
-              </div>
+              {entry.product && <p className="text-sm text-muted-foreground mt-1 break-words">{serviceName} · {entry.product.supplier_name || 'Fornecedor não informado'}</p>}
+              <p className="text-sm text-muted-foreground mt-1">
+                {PAYMENT_METHODS[entry.payment_method] || entry.payment_method}{entry.sale?.destination ? ` • ${entry.sale.destination}` : ''}
+              </p>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{formatCurrency(Number(entry.amount))}</span>
-              {requiresInvoice(entry) && canViewProduct && <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" size="sm" disabled={!canManageProduct || mutation.isPending} aria-label={`Status da nota de ${entry.product.description || entry.product.product_type}`}>{INVOICE_LABELS[entry.product.invoice_status || 'a_emitir']}</Button></DropdownMenuTrigger><DropdownMenuContent align="end">
-                {Object.entries(INVOICE_LABELS).map(([key,label]) => <DropdownMenuItem key={key} onClick={() => mutation.mutate({ id: entry.product.id, values: invoiceValues(entry.product, key, localToday()) })}>{label}</DropdownMenuItem>)}
-              </DropdownMenuContent></DropdownMenu>}
-              {auto && entry.product && canViewProduct && <Button size="sm" variant="outline" onClick={() => setDetailId(entry.id)}>Detalhes</Button>}
-              {requiresInvoice(entry) && canViewProduct && <Button size="sm" variant="ghost" onClick={() => setDetailId(entry.id)}>Nota fiscal</Button>}
-              {showMarkButton && canManage && !auto && remaining > 0 && status !== "cancelled" && (
-                <Button variant="outline" size="sm" className="text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/10" onClick={() => markAsReceived(entry)}>
-                  <CheckCircle2 className="h-4 w-4 mr-1" /> Recebido
-                </Button>
-              )}
-              {!auto && canManage && (
-                <>
-                  <Button variant="ghost" size="icon" aria-label="Editar entrada" onClick={() => openEdit(entry)}>
-                    <Pencil className="h-4 w-4 text-muted-foreground" />
-                  </Button>
-                  <Button variant="ghost" size="icon" aria-label="Excluir entrada" onClick={() => requestDelete(entry)}>
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
-                </>
-              )}
+
+            <div>
+              <p className={cellLabel}>Comissão</p>
+              <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{formatCurrency(Number(entry.amount))}</p>
+            </div>
+
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className={cellLabel}>Recebimento</p>
+                <p className={cn("flex items-center gap-1.5 text-sm font-medium", RECEIPT_STYLE[receipt.key]?.className)}><ReceiptIcon className="h-4 w-4 shrink-0" />{RECEIPT_LABELS[receipt.key] || receipt.key}</p>
+                {receipt.date && <p className="text-xs text-muted-foreground mt-0.5">{receipt.dateLabel} {shortDate(receipt.date)}</p>}
+                {receipt.balance !== null && <p className="text-xs text-muted-foreground mt-0.5">Saldo pendente: <span className="font-medium text-foreground">{formatCurrency(receipt.balance)}</span></p>}
+              </div>
+              {canOpen && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label={`Editar recebimento de ${serviceName}`}
+                onClick={stop(() => { if (auto) setDetailView({ id: entry.id, focus: 'receipt' }); else openEdit(entry); })}>
+                <Pencil className="h-4 w-4 text-muted-foreground" />
+              </Button>}
+            </div>
+
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className={cellLabel}>Nota fiscal</p>
+                {invoiceStatus && InvoiceIcon ? <>
+                  <p className={cn("flex items-center gap-1.5 text-sm font-medium", INVOICE_STYLE[invoiceStatus]?.className)}><InvoiceIcon className="h-4 w-4 shrink-0" />{INVOICE_LABELS[invoiceStatus] || invoiceStatus}</p>
+                  {entry.product.requires_invoice && entry.product.invoice_number && <p className="text-xs text-muted-foreground mt-0.5">Nº {entry.product.invoice_number}</p>}
+                </> : <p className="text-sm text-muted-foreground">Não se aplica</p>}
+              </div>
+              {invoiceStatus && <Button variant="ghost" size="icon" className="h-8 w-8 shrink-0" aria-label={`Editar nota fiscal de ${serviceName}`}
+                onClick={stop(() => setDetailView({ id: entry.id, focus: 'invoice' }))}>
+                <Pencil className="h-4 w-4 text-muted-foreground" />
+              </Button>}
+            </div>
+
+            <div className="flex md:justify-end">
+              {!auto && canManage && <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Excluir entrada" onClick={stop(() => requestDelete(entry))}>
+                <Trash2 className="h-4 w-4 text-destructive" />
+              </Button>}
             </div>
           </div>
           );
-        })
-      )}
+        })}
+      </>)}
     </div>
   );
 
@@ -325,14 +318,14 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
             </DropdownMenu>
           </div>
         </div>
-        <TabsContent value="todas">{renderEntryList(filteredEntries, true)}</TabsContent>
-        <TabsContent value="pendentes">{renderEntryList(pending, true)}</TabsContent>
+        <TabsContent value="todas">{renderEntryList(filteredEntries)}</TabsContent>
+        <TabsContent value="pendentes">{renderEntryList(pending)}</TabsContent>
         <TabsContent value="recebidas">{renderEntryList(received)}</TabsContent>
-        <TabsContent value="atrasadas">{renderEntryList(overdue, true)}</TabsContent>
+        <TabsContent value="atrasadas">{renderEntryList(overdue)}</TabsContent>
       </Tabs>
       </>)}
 
-      {detail?.product && canViewProduct && <IncomeDetailsDialog key={detail.id} entry={detail} canManage={canManageProduct} onClose={() => setDetailId(null)} />}
+      {detail?.product && canViewProduct && <IncomeDetailsDialog key={`${detail.id}:${detailView?.focus}`} entry={detail} focus={detailView?.focus} canManage={canManageProduct} onClose={() => setDetailView(null)} />}
       <ExportModal open={showExport} onOpenChange={setShowExport} tabName={exportKind} onExport={handleExportEntradas} />
 
       <Dialog open={isDialogOpen} onOpenChange={(open) => { setIsDialogOpen(open); if (!open) resetForm(); }}>

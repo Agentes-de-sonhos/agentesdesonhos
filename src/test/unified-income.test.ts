@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildUnifiedIncome, pendingInvoice, matchesIncome, receiptValues, invoiceValues, normalizeFinancialTab, incomeInMonth, manualIncomeValues, invoiceEditorValues } from '@/lib/unifiedIncome';
+import { buildUnifiedIncome, pendingInvoice, matchesIncome, receiptValues, invoiceValues, normalizeFinancialTab, incomeInMonth, manualIncomeValues, invoiceEditorValues, invoiceDisplayStatus, receiptDisplay } from '@/lib/unifiedIncome';
 const product = { id: 'p', sale_id: 's', user_id: 'u', commission_type: 'percentage', commission_value: 12, sale_price: 1000, non_commissionable_taxes: 100, requires_invoice: true, invoice_status: 'a_emitir', expected_date: '2027-05-10', received_amount: 0 };
 const sale = { id: 's', sale_date: '2027-05-01', client_name: 'Eduardo', destination: 'Praia do Forte' };
 const entries = () => buildUnifiedIncome([], [product], [sale]);
@@ -95,5 +95,27 @@ describe('Edição explícita de entrada recebida', () => {
     const original = { id: 'm', user_id: 'u', sale_id: null, amount: 48, entry_date: '2027-05-12', payment_method: 'pix', status: 'received', received_amount: 48, received_date: '2027-05-12' };
     const form = { sale_id: null, amount: 48, entry_date: '2027-05-13', payment_method: 'pix', notes: 'Aporte', status: 'received', expected_date: '' };
     expect(manualIncomeValues(form, original).received_date).toBe('2027-05-13');
+  });
+  it('serviço que não exige nota aparece como dispensada; entrada manual não tem nota', () => {
+    const e = { ...entries()[0], product: { ...product, requires_invoice: false, invoice_status: null } };
+    expect(invoiceDisplayStatus(e)).toBe('dispensada');
+    expect(invoiceDisplayStatus(entries()[0])).toBe('a_emitir');
+    expect(invoiceDisplayStatus({ ...e, product: undefined })).toBeNull();
+  });
+  it('editar a nota de serviço dispensado só passa a exigir nota quando outro status é escolhido', () => {
+    const free = { ...product, requires_invoice: false };
+    expect(() => invoiceEditorValues(free, 'dispensada', '', '', '')).toThrow();
+    expect(invoiceEditorValues(free, 'enviada', '12', '2027-05-01', '2027-05-02')).toMatchObject({ requires_invoice: true, invoice_status: 'enviada' });
+    expect(invoiceEditorValues(product, 'emitida', '12', '2027-05-01', '')).not.toHaveProperty('requires_invoice');
+  });
+  it('recebimento mostra data prevista enquanto não recebido e data do recebimento depois', () => {
+    const e = entries()[0];
+    expect(receiptDisplay(e, '2027-05-01')).toMatchObject({ key: 'pending', dateLabel: 'Previsto para', date: '2027-05-10', balance: null });
+    expect(receiptDisplay(e, '2027-05-20').key).toBe('overdue');
+    expect(receiptDisplay({ ...e, status: 'received', received_amount: 108, received_date: '2027-05-12' }, '2027-05-20')).toMatchObject({ key: 'received', dateLabel: 'Recebido em', date: '2027-05-12', balance: null });
+  });
+  it('saldo pendente só aparece quando houve recebimento parcial', () => {
+    const e = { ...entries()[0], status: 'partial', received_amount: 40 };
+    expect(receiptDisplay(e, '2027-05-01').balance).toBe(68);
   });
 });

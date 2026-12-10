@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { useIncomeActions } from '@/hooks/useIncomeActions';
-import { UnifiedIncome, localToday, INVOICE_LABELS, receiptValues, invoiceEditorValues } from '@/lib/unifiedIncome';
+import { UnifiedIncome, localToday, INVOICE_LABELS, receiptValues, invoiceEditorValues, invoiceDisplayStatus } from '@/lib/unifiedIncome';
 import { getIncomeStatus, getIncomeRemainingAmount } from '@/lib/financialMonthSummary';
 import { PRODUCT_TYPES } from '@/types/financial';
 import { toast } from 'sonner';
@@ -16,30 +16,35 @@ import { toast } from 'sonner';
 const money = (v: number) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const dateLabel = (v?: string) => v ? v.slice(0, 10).split('-').reverse().join('/') : 'Não informada';
 const RULES: Record<string, string> = { after_sale: 'Após a venda', after_travel: 'Após a viagem', after_invoice_issued: 'Após emissão da nota', after_invoice_sent: 'Após envio da nota', manual: 'Data manual' };
-export function IncomeDetailsDialog({ entry, onClose, canManage }: { entry: UnifiedIncome; onClose: () => void; canManage: boolean }) {
+export type IncomeDialogFocus = 'all' | 'receipt' | 'invoice';
+const TITLES: Record<IncomeDialogFocus, string> = { all: 'Detalhes da entrada', receipt: 'Recebimento da comissão', invoice: 'Nota fiscal' };
+export function IncomeDetailsDialog({ entry, onClose, canManage, focus = 'all' }: { entry: UnifiedIncome; onClose: () => void; canManage: boolean; focus?: IncomeDialogFocus }) {
   const p = entry.product;
   const mutation = useIncomeActions();
-  const [mode, setMode] = useState<'add' | 'edit' | null>(null);
-  const [amount, setAmount] = useState(getIncomeRemainingAmount(entry));
+  // The receipt-only window opens straight on the action that applies.
+  const [mode, setMode] = useState<'add' | 'edit' | null>(() => focus !== 'receipt' || !canManage || getIncomeStatus(entry) === 'cancelled' || entry.amount <= 0 ? null
+    : getIncomeRemainingAmount(entry) > 0 ? 'add' : 'edit');
+  const [amount, setAmount] = useState(getIncomeRemainingAmount(entry) > 0 ? getIncomeRemainingAmount(entry) : Number(entry.received_amount || 0));
   const [date, setDate] = useState(entry.received_date || localToday());
   const [cancel, setCancel] = useState(false);
-  const [invoice, setInvoice] = useState({ status: p.invoice_status || 'a_emitir', number: p.invoice_number || '', issued: p.invoice_issued_date || '', sent: p.invoice_sent_date || '' });
+  const [invoice, setInvoice] = useState({ status: invoiceDisplayStatus(entry), number: p.invoice_number || '', issued: p.invoice_issued_date || '', sent: p.invoice_sent_date || '' });
   const [notes, setNotes] = useState(p.internal_notes || '');
-  useEffect(() => { setInvoice({ status: p.invoice_status || 'a_emitir', number: p.invoice_number || '', issued: p.invoice_issued_date || '', sent: p.invoice_sent_date || '' }); }, [p.invoice_status, p.invoice_number, p.invoice_issued_date, p.invoice_sent_date]);
+  useEffect(() => { setInvoice({ status: invoiceDisplayStatus(entry), number: p.invoice_number || '', issued: p.invoice_issued_date || '', sent: p.invoice_sent_date || '' }); }, [p.invoice_status, p.requires_invoice, p.invoice_number, p.invoice_issued_date, p.invoice_sent_date]);
   const saveReceipt = (action: 'add' | 'edit' | 'date' | 'cancel') => {
     try { mutation.mutate({ id: p.id, values: receiptValues(entry, amount, date, action) }, { onSuccess: () => { setMode(null); setCancel(false); } }); }
     catch (e) { toast.error((e as Error).message); }
   };
   const saveInvoice = () => {
-    try { mutation.mutate({ id: p.id, values: invoiceEditorValues(p, invoice.status, invoice.number, invoice.issued, invoice.sent) }); }
+    try { mutation.mutate({ id: p.id, values: invoiceEditorValues(p, invoice.status, invoice.number, invoice.issued, invoice.sent) }, { onSuccess: () => { if (focus === 'invoice') onClose(); } }); }
     catch (e) { toast.error((e as Error).message); }
   };
   const disabled = !canManage || mutation.isPending;
+  const untracked = !p.requires_invoice && invoice.status === 'dispensada';
   return <>
     <Dialog open onOpenChange={v => !v && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl">
-        <DialogHeader><DialogTitle>Detalhes da entrada</DialogTitle><DialogDescription>{entry.sale?.client_name || 'Venda'} · {p.service_label || PRODUCT_TYPES[p.product_type] || p.product_type}</DialogDescription></DialogHeader>
-        <section className="rounded-xl border p-4 space-y-3">
+      <DialogContent className={`${focus === 'all' ? 'max-w-2xl' : 'max-w-lg'} max-h-[90dvh] overflow-y-auto rounded-2xl`}>
+        <DialogHeader><DialogTitle>{TITLES[focus]}</DialogTitle><DialogDescription>{entry.sale?.client_name || 'Venda'} · {p.service_label || PRODUCT_TYPES[p.product_type] || p.product_type}</DialogDescription></DialogHeader>
+        {focus === 'all' && <section className="rounded-xl border p-4 space-y-3">
           <h3 className="font-semibold">Venda e comissão</h3>
           <dl className="grid grid-cols-2 gap-3 text-sm">
             <div><dt className="text-muted-foreground">Destino</dt><dd>{entry.sale?.destination || 'Não informado'}</dd></div>
@@ -54,8 +59,8 @@ export function IncomeDetailsDialog({ entry, onClose, canManage }: { entry: Unif
           <Label htmlFor="income-notes">Observações da comissão</Label>
           <Textarea id="income-notes" value={notes} onChange={e => setNotes(e.target.value)} disabled={!canManage} />
           {canManage && <Button size="sm" variant="outline" disabled={disabled} onClick={() => mutation.mutate({ id: p.id, values: { internal_notes: notes || null } })}>Salvar observações</Button>}
-        </section>
-        <section className="rounded-xl border p-4 space-y-3">
+        </section>}
+        {focus !== 'invoice' && <section className="rounded-xl border p-4 space-y-3">
           <div className="flex justify-between gap-2 items-center"><h3 className="font-semibold">Recebimento</h3>
             {canManage && <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" size="sm" disabled={disabled}>Ações de recebimento</Button></DropdownMenuTrigger><DropdownMenuContent align="end">
               {getIncomeStatus(entry) !== 'cancelled' && entry.amount > 0 && <>
@@ -83,16 +88,17 @@ export function IncomeDetailsDialog({ entry, onClose, canManage }: { entry: Unif
             {Number(entry.received_amount) > 0 && <Button variant="outline" disabled={disabled} onClick={() => saveReceipt('date')}>Salvar só a data</Button>}
             <Button variant="ghost" onClick={() => setMode(null)}>Voltar</Button></div>
           </div>}
-        </section>
-        {p.requires_invoice && <section className="rounded-xl border p-4 space-y-3" aria-label="Nota fiscal">
+        </section>}
+        {focus !== 'receipt' && <section className="rounded-xl border p-4 space-y-3" aria-label="Nota fiscal">
           <h3 className="font-semibold">Nota fiscal</h3>
           <div className="grid grid-cols-2 gap-3"><div><Label htmlFor="invoice-status">Status da nota fiscal</Label><Select value={invoice.status} onValueChange={v => setInvoice({ ...invoice, status: v })} disabled={!canManage}><SelectTrigger id="invoice-status"><SelectValue /></SelectTrigger><SelectContent>{Object.entries(INVOICE_LABELS).map(([k,v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent></Select></div>
           <div><Label htmlFor="invoice-number">Número da nota</Label><Input id="invoice-number" value={invoice.number} onChange={e => setInvoice({ ...invoice, number: e.target.value })} disabled={!canManage} /></div>
           <div><Label htmlFor="invoice-issued">Data de emissão</Label><Input id="invoice-issued" type="date" value={invoice.issued} onChange={e => setInvoice({ ...invoice, issued: e.target.value })} disabled={!canManage} /></div>
           <div><Label htmlFor="invoice-sent">Data de envio</Label><Input id="invoice-sent" type="date" value={invoice.sent} onChange={e => setInvoice({ ...invoice, sent: e.target.value })} disabled={!canManage} /></div></div>
-          {canManage && <Button disabled={disabled} onClick={saveInvoice}>Salvar nota fiscal</Button>}
+          {untracked && <p className="text-xs text-muted-foreground">Este serviço não exige nota fiscal, por isso aparece como dispensada. Para controlar uma nota, escolha outro status.</p>}
+          {canManage && <Button disabled={disabled || untracked} onClick={saveInvoice}>Salvar nota fiscal</Button>}
         </section>}
-        <Button variant="outline" onClick={onClose}>Fechar detalhes</Button>
+        <Button variant="outline" onClick={onClose}>{focus === 'all' ? 'Fechar detalhes' : 'Fechar'}</Button>
       </DialogContent>
     </Dialog>
     <AlertDialog open={cancel} onOpenChange={setCancel}><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Cancelar recebimento?</AlertDialogTitle><AlertDialogDescription>O valor recebido será zerado e a data removida. A venda e a nota fiscal serão preservadas.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Voltar</AlertDialogCancel><AlertDialogAction disabled={disabled} onClick={e => { e.preventDefault(); saveReceipt('cancel'); }}>Confirmar cancelamento</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
