@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
-import { OfferPhotoCredit, PHOTO_CREDIT_OVERLAY_CLASS, PHOTO_CREDIT_HOME_CLASS } from "@/components/offers/OfferPhotoGallery";
+import { isCommonsPhoto, OfferPhotoCreditsDialog, OfferPhotoCredit, PHOTO_CREDIT_OVERLAY_CLASS, PHOTO_CREDIT_HOME_CLASS } from "@/components/offers/OfferPhotoGallery";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
 import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
@@ -242,7 +242,8 @@ export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredi
         </div>
       </div>
     </Link>
-    {coverPhoto && (creditOnPhoto ? (
+    {coverPhoto && isCommonsPhoto(coverPhoto) && <OfferPhotoCreditsDialog photos={photos.filter(isCommonsPhoto)} />}
+    {coverPhoto && !isCommonsPhoto(coverPhoto) && (creditOnPhoto ? (
       <div className="pointer-events-none absolute inset-x-px top-px flex aspect-[4/3] items-end p-2" data-testid="offer-card-credit-overlay">
         <OfferPhotoCredit photo={coverPhoto} className={subtleCoverCredit ? PHOTO_CREDIT_HOME_CLASS : PHOTO_CREDIT_OVERLAY_CLASS} />
       </div>
