@@ -36,34 +36,6 @@ describe("preços IMM com texto real", () => {
   });
 });
 
-describe("crédito sobre a foto (IMM)", () => {
-  it("mostra o crédito sobre a foto ativa, sem lista duplicada, e acompanha a navegação", () => {
-    render(<OfferPhotoGallery coverUrl={photo(1).url} photos={[photo(1), photo(2)]} creditOnPhoto />);
-    const overlay = screen.getByTestId("offer-photo-credit-overlay");
-    expect(within(overlay).getByRole("link", { name: "Autor 1" }).getAttribute("href")).toBe("https://www.pexels.com/@autor1");
-    expect(within(overlay).getByRole("link", { name: "Pexels" })).toBeTruthy();
-    expect(screen.queryByText("Créditos das imagens")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Próxima foto" }));
-    expect(within(screen.getByTestId("offer-photo-credit-overlay")).getByRole("link", { name: "Autor 2" })).toBeTruthy();
-  });
-  it("outros sites mantêm o crédito abaixo; sem crédito não há sobreposição", () => {
-    render(<OfferPhotoGallery coverUrl={photo(1).url} photos={[photo(1)]} />);
-    expect(screen.queryByTestId("offer-photo-credit-overlay")).toBeNull();
-    expect(screen.getByText("Crédito da imagem")).toBeTruthy();
-  });
-  it("no card, o crédito fica fora do link do card", () => {
-    render(<MemoryRouter><OfferCard offer={base({ title: "Santiago", price_from: 4960, cover_url: photo(1).url, destination_photos: [photo(1)] } as Partial<PublicOffer>)} href="/ofertas/x" creditOnPhoto /></MemoryRouter>);
-    const overlay = screen.getByTestId("offer-card-credit-overlay");
-    const cardLink = screen.getByRole("link", { name: /Santiago/ });
-    expect(cardLink.contains(overlay)).toBe(false);
-    expect(within(overlay).getAllByRole("link")).toHaveLength(2);
-  });
-  it("card sem foto creditada não mostra sobreposição", () => {
-    render(<MemoryRouter><OfferCard offer={base({ title: "Sem crédito", price_from: 100, cover_url: "https://x.test/a.jpg" })} href="/x" creditOnPhoto /></MemoryRouter>);
-    expect(screen.queryByTestId("offer-card-credit-overlay")).toBeNull();
-  });
-});
-
 describe("valor à vista com desconto (IMM)", () => {
   const cases = [
     [4960, "A partir de 10x R$ 496. 3% de desconto para pagamento à vista. Taxas de embarque não incluídas.", /10× de R\$\s*496,00/, /^Valor à vista: R\$\s*4\.811,20$/],
@@ -93,34 +65,6 @@ describe("valor à vista com desconto (IMM)", () => {
   });
 });
 
-describe("hierarquia visual de fotos da IMM", () => {
-  it("mantém crédito em uma linha junto ao contador e a legenda dentro da imagem", () => {
-    const name = "Nome longo do fotógrafo para testar a linha única";
-    const featured = { ...photo(1), author: name, alt: "City skyline in Santiago" };
-    render(<OfferPhotoGallery destination="Santiago" photos={[featured, photo(2)]} creditOnPhoto />);
-    const overlay = screen.getByTestId("offer-photo-credit-overlay");
-    const counter = screen.getByText(/1 de 2/);
-    expect(overlay.nextElementSibling).toBe(counter);
-    expect(overlay.className).toContain("overflow-x-auto");
-    const link = within(overlay).getByRole("link", { name });
-    expect(link.parentElement?.className).toContain("whitespace-nowrap");
-    expect(screen.getByText(/Santiago/, { selector: "p" }).className).toContain("bg-primary");
-    fireEvent.keyDown(link, { key: "ArrowRight" });
-    expect(screen.getByText(/1 de 2/)).toBe(counter);
-  });
-  it("mostra o crédito da foto única sem contador", () => {
-    render(<OfferPhotoGallery photos={[photo(1)]} creditOnPhoto />);
-    expect(screen.getByTestId("offer-photo-credit-overlay").nextElementSibling).toBeNull();
-  });
-  it("suaviza só a variante de capa da home", () => {
-    const offer = base({ title: "Santiago", destination_photos: [photo(1)] });
-    const view = render(<MemoryRouter><OfferCard offer={offer} href="/x" creditOnPhoto subtleCoverCredit /></MemoryRouter>);
-    expect(screen.getByRole("link", { name: "Autor 1" }).parentElement?.className).toContain("bg-black/[0.55]");
-    view.rerender(<MemoryRouter><OfferCard offer={offer} href="/x" creditOnPhoto /></MemoryRouter>);
-    expect(screen.getByRole("link", { name: "Autor 1" }).parentElement?.className).toContain("bg-slate-950/70");
-  });
-});
-
 it("usa ícones de 21px nos cinco serviços da home sem perder a quebra responsiva", () => {
   const offer = base({ title: "Santiago", included_services: ["Aéreo", "Hospedagem", "Traslado", "Passeio", "Seguro"].map(type => ({ type })) });
   const { container } = render(<MemoryRouter><OfferCard offer={offer} href="/ofertas/x" largeServiceIcons /></MemoryRouter>);
@@ -144,7 +88,7 @@ describe("créditos do Wikimedia Commons", () => {
       ? <MemoryRouter><OfferCard href="/ofertas/x" offer={base({ destination_photos: photos })} creditOnPhoto /></MemoryRouter>
       : <OfferPhotoGallery photos={photos} creditOnPhoto />);
     expect(screen.queryByText(/Fotógrafo 1/)).toBeNull();
-    const trigger = screen.getByRole("button", { name: "Créditos das fotos" });
+    const trigger = screen.getByRole("button", { name: "Crédito da foto" });
     expect(trigger.closest("a")).toBeNull();
     fireEvent.click(trigger);
     const dialog = within(screen.getByRole("dialog", { name: "Créditos das fotos" }));

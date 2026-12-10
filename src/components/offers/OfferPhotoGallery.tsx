@@ -10,15 +10,9 @@ type Props = {
   destination?: string | null;
   photos?: readonly OfferDestinationPhoto[] | null;
   grayscale?: boolean;
-  /** Opt-in (IMM): credit over the active photo instead of the list below. */
+  /** Exibe a legenda sobre a imagem no layout IMM. */
   creditOnPhoto?: boolean;
 };
-
-export const PHOTO_CREDIT_OVERLAY_CLASS =
-  "pointer-events-auto block max-w-[calc(100%-1rem)] rounded-md bg-slate-950/70 px-2 py-1 text-[11px] leading-snug text-white backdrop-blur-sm [&_a]:inline-block [&_a]:py-0.5 [&_a]:text-white [&_a:focus-visible]:rounded-sm [&_a:focus-visible]:outline [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-white";
-
-export const PHOTO_CREDIT_HOME_CLASS =
-  PHOTO_CREDIT_OVERLAY_CLASS.replace("bg-slate-950/70", "bg-black/[0.55]");
 
 type Slide = { url: string; alt: string; credit?: OfferDestinationPhoto };
 
@@ -42,6 +36,7 @@ export function OfferPhotoCredit({ photo, className }: { photo: OfferDestination
       <span className={className}>
         Foto de {authorLink ? <a href={authorLink} target="_blank" rel="noreferrer" className="underline underline-offset-2">{author}</a> : author}
         {" no "}<a href={source || home} target="_blank" rel="noreferrer" className="underline underline-offset-2">{name}</a>
+        {terms && <> · <a href={terms} target="_blank" rel="noreferrer" className="underline">{license}</a></>}
       </span>
     );
   }
@@ -55,26 +50,22 @@ export function OfferPhotoCredit({ photo, className }: { photo: OfferDestination
   );
 }
 
-export function isCommonsPhoto(photo: OfferDestinationPhoto) {
-  return !photo.source || photo.source === "commons";
-}
-
-export function OfferPhotoCreditsDialog({ photos }: { photos: OfferDestinationPhoto[] }) {
-  if (!photos.length) return null;
+export function OfferPhotoCreditsDialog({ photos, current }: { photos: OfferDestinationPhoto[]; current: OfferDestinationPhoto }) {
+  const ordered = [current, ...photos.filter(photo => photo.url !== current.url)];
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button type="button" variant="ghost" size="sm" className="w-fit gap-2">
-          <Camera className="size-4" aria-hidden /> Créditos das fotos
+        <Button type="button" variant="ghost" size="sm" className="pointer-events-auto h-8 gap-1 rounded-md bg-black/70 px-2 text-xs text-white hover:bg-black/90 hover:text-white">
+          <Camera className="size-4" aria-hidden /> Crédito da foto
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[85dvh] max-w-xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Créditos das fotos</DialogTitle>
-          <DialogDescription>Autoria, fonte e licença das fotos da oferta no Wikimedia Commons.</DialogDescription>
+          <DialogDescription>Autoria, fonte e licença das fotos desta oferta. A foto selecionada aparece primeiro.</DialogDescription>
         </DialogHeader>
         <ul className="divide-y">
-          {photos.map(photo => (
+          {ordered.map(photo => (
             <li key={photo.url} className="flex items-start gap-3 py-3">
               <img src={photo.url} alt="" loading="lazy" className="aspect-[4/3] w-16 shrink-0 rounded-lg object-cover sm:w-24" />
               <div className="min-w-0 break-words">
@@ -103,9 +94,7 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
   if (slides.length === 0) return null;
   const slide = slides[active];
   const count = slides.length;
-  const commonsPhotos = slides.flatMap(({ credit }) => credit && isCommonsPhoto(credit) ? [credit] : []);
-  const inlineCreditCount = slides.filter(({ credit }) => credit && !isCommonsPhoto(credit)).length;
-  const inlineCredit = slide.credit && !isCommonsPhoto(slide.credit) ? slide.credit : undefined;
+  const credits = slides.flatMap(({ credit }) => credit ? [credit] : []);
   const caption = slide.credit ? offerPhotoCaption(slide.credit) : null;
   const titleOnPhoto = creditOnPhoto && caption !== "Paisagem do destino" ? caption : null;
   const counter = count > 1 && (
@@ -123,11 +112,16 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
       <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted md:aspect-[16/8] md:rounded-3xl"
         onKeyDown={count > 1 ? (event) => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-          if (event.target instanceof Element && event.target.closest("[data-credit-scroll]")) return;
+          if (!event.currentTarget.contains(event.target as Node)) return;
           event.preventDefault();
           move(event.key === "ArrowLeft" ? -1 : 1);
         } : undefined}>
         <img src={slide.url} alt={slide.alt} className={`h-full w-full object-cover ${grayscale ? "grayscale" : ""}`} />
+        {slide.credit && (
+          <div className="absolute right-2 top-2">
+            <OfferPhotoCreditsDialog photos={credits} current={slide.credit} />
+          </div>
+        )}
         {count > 1 && <>
           <Button type="button" size="icon" variant="secondary" onClick={() => move(-1)} aria-label="Foto anterior" className={`absolute inset-y-0 left-2 my-auto size-10 rounded-full md:left-4 ${clearTheme}`}>
             <ChevronLeft className="size-5" aria-hidden="true" />
@@ -137,7 +131,7 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
           </Button>
         </>}
         {!creditOnPhoto && counter && <div className="absolute bottom-2.5 right-2.5 md:bottom-4 md:right-4">{counter}</div>}
-        {creditOnPhoto && (titleOnPhoto || inlineCredit || counter) && (
+        {creditOnPhoto && (titleOnPhoto || counter) && (
           <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 flex flex-col items-start gap-1.5 md:inset-x-4 md:bottom-4 md:flex-row md:items-end md:justify-between md:gap-4">
             {titleOnPhoto && (
               <p className="max-w-full rounded-md bg-primary px-2.5 py-1 text-sm font-bold leading-tight text-primary-foreground shadow-sm md:max-w-[45%] md:text-lg">
@@ -145,12 +139,6 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
               </p>
             )}
             <div className="ml-auto flex min-w-0 max-w-full items-center justify-end gap-1.5 md:gap-2">
-              {inlineCredit && (
-                <div data-testid="offer-photo-credit-overlay" data-credit-scroll role="group" aria-label="Crédito da foto" tabIndex={0}
-                  className="pointer-events-auto min-w-0 overflow-x-auto overscroll-x-contain rounded-md bg-slate-950/70 text-white backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-                  <OfferPhotoCredit photo={inlineCredit} className="block w-max whitespace-nowrap px-2 py-1 text-[11px] leading-snug [&_a]:inline-block [&_a]:py-0.5 [&_a]:focus-visible:outline [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-white" />
-                </div>
-              )}
               {counter}
             </div>
           </div>
@@ -169,23 +157,6 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
             </li>
           ))}
         </ul>
-      )}
-      <OfferPhotoCreditsDialog photos={commonsPhotos} />
-      {inlineCreditCount > 0 && !creditOnPhoto && (
-        <details className="px-0.5 text-xs text-muted-foreground">
-          <summary className="w-fit cursor-pointer underline-offset-2 hover:underline">{inlineCreditCount === 1 ? "Crédito da imagem" : "Créditos das imagens"}</summary>
-          <ul className="mt-1.5 space-y-1.5">
-            {slides.flatMap((photo, index) => {
-              if (!photo.credit || isCommonsPhoto(photo.credit)) return [];
-              return [
-                <li key={photo.url}>
-                  {count > 1 && <span>Foto {index + 1}: </span>}
-                  <OfferPhotoCredit photo={photo.credit} />
-                </li>,
-              ];
-            })}
-          </ul>
-        </details>
       )}
     </section>
   );

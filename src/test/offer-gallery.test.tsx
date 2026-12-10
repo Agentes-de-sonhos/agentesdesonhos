@@ -23,14 +23,14 @@ describe("galeria pública de ofertas", () => {
     render(<OfferPhotoGallery coverUrl={cc(1).url} photos={[cc(1)]} />);
     expect(screen.getAllByRole("img")).toHaveLength(1);
     expect(screen.getByRole("img").getAttribute("alt")).toBe(cc(1).alt);
-    expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.getByText("Crédito da imagem")).toBeTruthy();
+    expect(screen.queryByRole("button", {name: "Próxima foto"})).toBeNull();
+    expect(screen.getByRole("button", {name: "Crédito da foto"})).toBeTruthy();
   });
 
   it("inicia na capa escolhida, navega e não repete fotos com a mesma URL", () => {
     render(<OfferPhotoGallery coverUrl={cc(2).url} photos={[cc(1), cc(2), cc(1)]} />);
     expect(screen.getByRole("img").getAttribute("alt")).toBe(cc(2).alt);
-    expect(screen.getAllByRole("button")).toHaveLength(4);
+    expect(screen.getAllByRole("button")).toHaveLength(5);
     fireEvent.click(screen.getByRole("button", { name: "Próxima foto" }));
     expect(screen.getByRole("img").getAttribute("alt")).toBe(cc(1).alt);
     fireEvent.click(screen.getByRole("button", { name: "Foto anterior" }));
@@ -115,6 +115,7 @@ describe("fotos Unsplash/Pexels nas ofertas", () => {
 
   it("credita autor e Unsplash com links na galeria pública e mantém fotos do Commons", () => {
     render(<OfferPhotoGallery coverUrl={un.url} photos={[un, cc(1)]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Crédito da foto" }));
     expect(screen.getByRole("link", { name: "Ana" }).getAttribute("href")).toContain("utm_medium=referral");
     expect(screen.getByRole("link", { name: "Unsplash" })).toBeTruthy();
     expect(screen.getByText(/Autor 1 · Wikimedia Commons/)).toBeTruthy();
