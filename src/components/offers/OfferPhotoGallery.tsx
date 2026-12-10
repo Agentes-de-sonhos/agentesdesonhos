@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { MAX_OFFER_DESTINATION_PHOTOS, offerDestinationPhotos, offerPhotoCaption, photoSourceName, type OfferDestinationPhoto } from "@/lib/offerDestinationPhotos";
 
@@ -54,6 +55,40 @@ export function OfferPhotoCredit({ photo, className }: { photo: OfferDestination
   );
 }
 
+export function isCommonsPhoto(photo: OfferDestinationPhoto) {
+  return !photo.source || photo.source === "commons";
+}
+
+export function OfferPhotoCreditsDialog({ photos }: { photos: OfferDestinationPhoto[] }) {
+  if (!photos.length) return null;
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button type="button" variant="ghost" size="sm" className="w-fit gap-2">
+          <Camera className="size-4" aria-hidden /> Créditos das fotos
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-h-[85dvh] max-w-xl overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Créditos das fotos</DialogTitle>
+          <DialogDescription>Autoria, fonte e licença das fotos da oferta no Wikimedia Commons.</DialogDescription>
+        </DialogHeader>
+        <ul className="divide-y">
+          {photos.map(photo => (
+            <li key={photo.url} className="flex items-start gap-3 py-3">
+              <img src={photo.url} alt="" loading="lazy" className="aspect-[4/3] w-16 shrink-0 rounded-lg object-cover sm:w-24" />
+              <div className="min-w-0 break-words">
+                <p className="font-semibold">{photo.alt}</p>
+                <OfferPhotoCredit photo={photo} className="text-xs text-muted-foreground" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export function OfferPhotoGallery({ coverUrl, title, destination, photos, grayscale, creditOnPhoto }: Props) {
   const cover = coverUrl?.trim();
   const fallbackAlt = [title, destination].filter(Boolean).join(" — ") || "Foto da oferta";
@@ -68,7 +103,9 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
   if (slides.length === 0) return null;
   const slide = slides[active];
   const count = slides.length;
-  const credited = slides.filter((p) => p.credit).length;
+  const commonsPhotos = slides.flatMap(({ credit }) => credit && isCommonsPhoto(credit) ? [credit] : []);
+  const inlineCreditCount = slides.filter(({ credit }) => credit && !isCommonsPhoto(credit)).length;
+  const inlineCredit = slide.credit && !isCommonsPhoto(slide.credit) ? slide.credit : undefined;
   const caption = slide.credit ? offerPhotoCaption(slide.credit) : null;
   const titleOnPhoto = creditOnPhoto && caption !== "Paisagem do destino" ? caption : null;
   const counter = count > 1 && (
@@ -100,7 +137,7 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
           </Button>
         </>}
         {!creditOnPhoto && counter && <div className="absolute bottom-2.5 right-2.5 md:bottom-4 md:right-4">{counter}</div>}
-        {creditOnPhoto && (titleOnPhoto || slide.credit || counter) && (
+        {creditOnPhoto && (titleOnPhoto || inlineCredit || counter) && (
           <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 flex flex-col items-start gap-1.5 md:inset-x-4 md:bottom-4 md:flex-row md:items-end md:justify-between md:gap-4">
             {titleOnPhoto && (
               <p className="max-w-full rounded-md bg-primary px-2.5 py-1 text-sm font-bold leading-tight text-primary-foreground shadow-sm md:max-w-[45%] md:text-lg">
@@ -108,10 +145,10 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
               </p>
             )}
             <div className="ml-auto flex min-w-0 max-w-full items-center justify-end gap-1.5 md:gap-2">
-              {slide.credit && (
+              {inlineCredit && (
                 <div data-testid="offer-photo-credit-overlay" data-credit-scroll role="group" aria-label="Crédito da foto" tabIndex={0}
                   className="pointer-events-auto min-w-0 overflow-x-auto overscroll-x-contain rounded-md bg-slate-950/70 text-white backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-                  <OfferPhotoCredit photo={slide.credit} className="block w-max whitespace-nowrap px-2 py-1 text-[11px] leading-snug [&_a]:inline-block [&_a]:py-0.5 [&_a]:focus-visible:outline [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-white" />
+                  <OfferPhotoCredit photo={inlineCredit} className="block w-max whitespace-nowrap px-2 py-1 text-[11px] leading-snug [&_a]:inline-block [&_a]:py-0.5 [&_a]:focus-visible:outline [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-white" />
                 </div>
               )}
               {counter}
@@ -133,12 +170,13 @@ export function OfferPhotoGallery({ coverUrl, title, destination, photos, graysc
           ))}
         </ul>
       )}
-      {credited > 0 && !creditOnPhoto && (
+      <OfferPhotoCreditsDialog photos={commonsPhotos} />
+      {inlineCreditCount > 0 && !creditOnPhoto && (
         <details className="px-0.5 text-xs text-muted-foreground">
-          <summary className="w-fit cursor-pointer underline-offset-2 hover:underline">{credited === 1 ? "Crédito da imagem" : "Créditos das imagens"}</summary>
+          <summary className="w-fit cursor-pointer underline-offset-2 hover:underline">{inlineCreditCount === 1 ? "Crédito da imagem" : "Créditos das imagens"}</summary>
           <ul className="mt-1.5 space-y-1.5">
             {slides.flatMap((photo, index) => {
-              if (!photo.credit) return [];
+              if (!photo.credit || isCommonsPhoto(photo.credit)) return [];
               return [
                 <li key={photo.url}>
                   {count > 1 && <span>Foto {index + 1}: </span>}
