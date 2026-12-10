@@ -107,7 +107,7 @@ function TripCoverHero({
       ) : (
         <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--wallet-brand)/0.25)] via-[hsl(var(--wallet-brand)/0.15)] to-[hsl(var(--wallet-brand)/0.35)]" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent/10" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.58)_20%,rgba(0,0,0,0.18)_45%,transparent_70%)]" />
       <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 text-white">
         <h1 className="text-[1.75rem] sm:text-4xl font-bold tracking-tight drop-shadow-md leading-tight">
           {title}
