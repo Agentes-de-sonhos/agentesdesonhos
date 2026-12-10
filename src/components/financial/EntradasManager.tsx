@@ -289,30 +289,26 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
         <Card className={cn(totalOverdue > 0 && "ring-1 ring-destructive/30")}><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-destructive" />Atrasadas</CardTitle></CardHeader><CardContent><div className={cn("text-xl font-bold", totalOverdue > 0 ? "text-destructive" : "text-muted-foreground")}>{formatCurrency(totalOverdue)}</div><p className="text-xs text-muted-foreground">{overdue.length} entrada{overdue.length !== 1 ? "s" : ""}</p></CardContent></Card>
         <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Pendentes de nota fiscal</CardTitle></CardHeader><CardContent><div className="text-xl font-bold">{incomeEntries.filter(pendingInvoice).length}</div><Button size="sm" variant="link" onClick={() => { setFilter('nf', 'pending'); }}>Ver pendências</Button></CardContent></Card>
       </div>
-      <div className="flex flex-wrap gap-2">
-        <Input className="w-full sm:max-w-xs" aria-label="Buscar entradas" placeholder="Cliente, fornecedor ou descrição" value={search} onChange={e => setFilter('busca', e.target.value)} />
-        <Select value={invoiceFilter} onValueChange={v => setFilter('nf', v)}><SelectTrigger className="w-52" aria-label="Filtrar notas fiscais"><SelectValue /></SelectTrigger><SelectContent>
-          <SelectItem value="all">Todas as entradas</SelectItem><SelectItem value="required">Serviços com nota fiscal</SelectItem><SelectItem value="pending">Pendentes de NF</SelectItem>
-          {Object.entries(INVOICE_LABELS).map(([key,label]) => <SelectItem key={key} value={key}>{label}</SelectItem>)}
-        </SelectContent></Select>
-        <Button variant={invoiceFilter === 'pending' ? 'default' : 'outline'} aria-pressed={invoiceFilter === 'pending'} onClick={() => setFilter('nf', invoiceFilter === 'pending' ? 'all' : 'pending')}>Pendentes de NF</Button>
-        <Button variant={allMonths ? 'default' : 'outline'} aria-pressed={allMonths} onClick={() => setFilter('meses', allMonths ? '' : 'todos')}>Todos os meses</Button>
-      </div>
-      <Tabs value={entryTab} onValueChange={v => setFilter('entrada', v)} className="space-y-4">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <h3 className="text-lg font-semibold">Entradas</h3>
-            <TabsList>
-              <TabsTrigger value="todas">Todas</TabsTrigger>
-              <TabsTrigger value="pendentes" className="gap-1">
-                A Receber
-                {pending.length > 0 && <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs">{pending.length}</Badge>}
-              </TabsTrigger>
-              <TabsTrigger value="recebidas">Recebidas</TabsTrigger>
-              <TabsTrigger value="atrasadas">Atrasadas</TabsTrigger>
-            </TabsList>
-          </div>
-          <div className="flex items-center gap-2">
+      <Tabs value={entryTab} onValueChange={v => setFilter('entrada', v)} className="space-y-3">
+        <h3 className="text-lg font-semibold">Entradas</h3>
+        <div role="group" aria-label="Filtros e ações de entradas" className="flex flex-wrap items-center gap-2">
+          <TabsList aria-label="Status do recebimento" className="grid h-auto w-full grid-cols-2 min-[420px]:grid-cols-4 sm:inline-flex sm:h-10 sm:w-auto sm:shrink-0">
+            <TabsTrigger value="todas">Todas</TabsTrigger>
+            <TabsTrigger value="pendentes" className="gap-1">
+              A Receber
+              {pending.length > 0 && <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs">{pending.length}</Badge>}
+            </TabsTrigger>
+            <TabsTrigger value="recebidas">Recebidas</TabsTrigger>
+            <TabsTrigger value="atrasadas">Atrasadas</TabsTrigger>
+          </TabsList>
+          <Input className="w-full min-w-0 sm:w-auto sm:min-w-48 sm:flex-[1_1_13rem]" aria-label="Buscar entradas" placeholder="Cliente, fornecedor ou descrição" value={search} onChange={e => setFilter('busca', e.target.value)} />
+          <Select value={invoiceFilter} onValueChange={v => setFilter('nf', v)}><SelectTrigger className="w-full sm:w-52" aria-label="Filtrar notas fiscais"><SelectValue /></SelectTrigger><SelectContent className="min-w-[12rem]">
+            <SelectItem value="all">Todas as notas fiscais</SelectItem><SelectItem value="required">Serviços com nota fiscal</SelectItem><SelectItem value="pending">Pendentes de NF</SelectItem>
+            {Object.entries(INVOICE_LABELS).map(([key,label]) => <SelectItem key={key} value={key}>{label}</SelectItem>)}
+          </SelectContent></Select>
+          <Button variant={invoiceFilter === 'pending' ? 'default' : 'outline'} aria-pressed={invoiceFilter === 'pending'} onClick={() => setFilter('nf', invoiceFilter === 'pending' ? 'all' : 'pending')}>Pendentes de NF</Button>
+          <Button variant={allMonths ? 'default' : 'outline'} aria-pressed={allMonths} onClick={() => setFilter('meses', allMonths ? '' : 'todos')}>Todos os meses</Button>
+          <div className="ml-auto flex shrink-0 items-center gap-1">
             <Button disabled={!canManage} onClick={() => { resetForm(); setIsDialogOpen(true); }}>
               <Plus className="h-4 w-4 mr-2" /> Nova Entrada
             </Button>
