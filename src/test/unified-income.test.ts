@@ -89,3 +89,11 @@ describe('Preservação de edições', () => {
     expect(invoiceEditorValues({ ...product, invoice_issued_date: '2027-05-01', invoice_sent_date: '2027-05-02' }, 'enviada', 'NF-1', '', '')).toEqual({ invoice_status: 'enviada', invoice_number: 'NF-1', invoice_issued_date: null, invoice_sent_date: null });
   });
 });
+
+describe('Edição explícita de entrada recebida', () => {
+  it('alterar a data de uma entrada recebida atualiza sua competência', () => {
+    const original = { id: 'm', user_id: 'u', sale_id: null, amount: 48, entry_date: '2027-05-12', payment_method: 'pix', status: 'received', received_amount: 48, received_date: '2027-05-12' };
+    const form = { sale_id: null, amount: 48, entry_date: '2027-05-13', payment_method: 'pix', notes: 'Aporte', status: 'received', expected_date: '' };
+    expect(manualIncomeValues(form, original).received_date).toBe('2027-05-13');
+  });
+});

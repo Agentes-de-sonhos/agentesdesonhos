@@ -29,6 +29,6 @@
 - [x] Criar venda e seis produtos financeiros (R$ 16.450,00; comissões R$ 1.904,00) e conferir vínculos, funil, operação, orçamento, roteiro e carteira nas telas.
 
 ## Entradas unificadas
-- [ ] Unificar entradas, ficha de comissão/recebimento/NF e filtros sem perda de registros.
-- [ ] Criar transição de 60 dias para contas antigas e confirmação persistente, preservando links antigos.
-- [ ] Conferir regras, telas desktop/mobile, revisão e salvar a atualização sem publicar.
+- [x] Unificar entradas, ficha de comissão/recebimento/NF e filtros sem perda de registros.
+- [x] Criar transição de 60 dias para contas antigas e confirmação persistente, preservando links antigos.
+- [x] Conferir regras (77 testes), telas desktop/mobile, dados reais do Iberostar e ações em simulação; corrigir os dois pontos da revisão e salvar sem publicar.

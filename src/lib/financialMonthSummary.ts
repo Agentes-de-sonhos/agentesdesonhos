@@ -7,7 +7,7 @@
  * exatamente estas regras — nenhum recálculo paralelo.
  *
  * Entradas automáticas (`source = 'auto'`, vinculadas por `sale_product_id`)
- * são mantidas pelo banco a partir das comissões (tela de Comissões é a fonte
+ * são mantidas pelo banco a partir das comissões (sale_products é a fonte
  * de verdade). Elas podem estar pendentes, parcialmente recebidas, recebidas ou
  * canceladas. Entradas manuais e registros legados continuam funcionando.
  */
@@ -66,7 +66,7 @@ export function isIncomeOverdue(entry: any, today: string): boolean {
 }
 
 
-/** Entrada automática mantida pela tela de Comissões. */
+/** Entrada automática mantida pelos gatilhos de sale_products. */
 export function isAutoIncomeEntry(entry: any): boolean {
   return entry?.source === "auto" && !!entry?.sale_product_id;
 }

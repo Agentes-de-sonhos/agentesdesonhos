@@ -244,10 +244,10 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
               )}
               {!auto && canManage && (
                 <>
-                  <Button variant="ghost" size="icon" onClick={() => openEdit(entry)}>
+                  <Button variant="ghost" size="icon" aria-label="Editar entrada" onClick={() => openEdit(entry)}>
                     <Pencil className="h-4 w-4 text-muted-foreground" />
                   </Button>
-                  <Button variant="ghost" size="icon" onClick={() => requestDelete(entry)}>
+                  <Button variant="ghost" size="icon" aria-label="Excluir entrada" onClick={() => requestDelete(entry)}>
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </>
@@ -387,8 +387,8 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Descrição / Observações</Label>
-              <Textarea value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} placeholder="De onde vem esse dinheiro?" />
+              <Label htmlFor="manual-notes">Descrição / Observações</Label>
+              <Textarea id="manual-notes" value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} placeholder="De onde vem esse dinheiro?" />
             </div>
           </div>
           <DialogFooter>

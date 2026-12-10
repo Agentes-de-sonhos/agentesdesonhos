@@ -85,7 +85,7 @@ export function manualIncomeValues(form: { sale_id: string | null; amount: numbe
     notes: form.notes || undefined, status: form.status,
     expected_date: form.status === 'pending' ? form.expected_date || form.entry_date : sameState ? original.expected_date : null,
     received_amount: sameState && !(form.status === 'received' && form.amount !== Number(original.amount)) ? original.received_amount : form.status === 'received' ? form.amount : 0,
-    received_date: sameState ? original.received_date : form.status === 'received' ? form.entry_date : null };
+    received_date: sameState && !(form.status === 'received' && form.entry_date !== original.entry_date) ? original.received_date : form.status === 'received' ? form.entry_date : null };
 }
 export function invoiceEditorValues(product: any, status: string, number: string, issued: string, sent: string) {
   // Status shortcut supplies dates; explicit editor fields must honor clearing.
