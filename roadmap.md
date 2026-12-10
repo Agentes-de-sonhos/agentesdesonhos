@@ -21,3 +21,4 @@
 
 - [x] Ativar aviso para Fernando nos novos cadastros concluídos de 30 dias grátis, com dados e horário de Brasília; 26 testes aprovados e envio protegido.
 - [ ] Confirmar recebimento do aviso na caixa de Fernando: aguarda o próximo cadastro real de 30 dias grátis.
+- [x] Incluir seletor de acomodações nos seis grupos de Orlando; todas as opções conferidas no computador e celular, 26 testes aprovados.

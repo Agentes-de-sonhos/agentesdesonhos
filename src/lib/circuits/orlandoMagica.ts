@@ -75,7 +75,7 @@ function build(e: Edition): CircuitTour {
       ? `Uma viagem internacional sem os pais, com uma turma que vira melhores amigos. Em ${period.toLowerCase()}, o grupo teen vive ${days} dias em Orlando, com ${parks.length} parques${july ? "" : ", jogo da NBA ao vivo"} e ${july ? "3 festas" : "2 festas"} só da turma.\n\nSeu filho viaja acompanhado do início ao fim, com guia bilíngue desde o aeroporto de embarque no Brasil, e você recebe notícias durante toda a viagem. Aéreo, 2 hotéis, ${meals} refeições, chip de internet e kit viagem já estão incluídos.`
       : `É só fazer as malas e embarcar: sozinho, em casal, com os pais ou com toda a família. Em ${period.toLowerCase()}, o grupo vive ${days} dias em Orlando, com ${parks.length} parques e jogo da NBA ao vivo.\n\nA viagem tem guia bilíngue com o grupo desde o Brasil, early check-in garantido e ronda médica todos os dias em Orlando. Aéreo, 2 hotéis, ${meals} refeições e kit viagem já estão incluídos.`,
     currency: "USD", fromPrice: from,
-    priceUsd: { markup: 0.035, boardingFeeUsd: 140, financedLabel: `Parcelado em até ${e.installments}x`, lines },
+    priceUsd: { markup: 0.035, boardingFeeUsd: 140, financedLabel: `Parcelado em até ${e.installments}x`, accommodationSelector: true, lines },
     priceNote: `Valores por pessoa, com aéreo.${e.child ? " Infantil (0 a 3 anos) sob consulta." : ""} Parcelamento: ${e.payment}, informado para fechamentos em agosto/2026. Confirme a condição vigente na cotação. Valores sujeitos a alteração sem prévio aviso e disponibilidade sujeita à confirmação.`,
     inclusions: [
       { icon: "tours", title: `${parks.length} parques`, text: `${parks.join(", ")}.` },

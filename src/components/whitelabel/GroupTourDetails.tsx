@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { ArrowRight, Coffee, Plane, Utensils } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { CircuitDay, CircuitTour } from "@/lib/circuits/types";
 import { groupDayPresentation, groupFlights, groupInvestment, usdToBrl } from "@/lib/circuits/groupTourEditorial";
 import { circuitMoney } from "@/lib/circuits/presentation";
@@ -26,14 +28,36 @@ export function GroupInvestments({ circuit, rate, date }: { circuit: CircuitTour
 export function UsdGroupInvestments({ circuit, rate, date }: { circuit: CircuitTour; rate?: number; date?: string }) {
   const config = circuit.priceUsd;
   if (!config) return null;
+  return <UsdInvestmentOptions key={circuit.slug} config={config} rate={rate} date={date} />;
+}
+
+function UsdInvestmentOptions({ config, rate, date }: { config: NonNullable<CircuitTour["priceUsd"]>; rate?: number; date?: string }) {
+  // Operator order starts with the cheapest adult room, not the cheaper child fare.
+  const [selected, setSelected] = useState(config.lines[0]?.label ?? "");
+  const selectable = config.accommodationSelector && config.lines.length > 1;
+  const selectedLine = config.lines.find(line => line.label === selected) ?? config.lines[0];
+  const lines = selectable ? (selectedLine ? [selectedLine] : []) : config.lines;
   const money = (usd: number) => { const brl = usdToBrl(usd, config.markup, rate); return circuitMoney(brl ?? usd, brl === undefined ? "USD" : "BRL"); };
   return <div className="mt-3 space-y-5">
-    {config.lines.map(line => <div key={line.label} className="border-b border-border pb-4">
+    {selectable && <div className="space-y-2">
+      <p className="text-xs font-medium text-muted-foreground">Escolha sua acomodação</p>
+      <Select value={selectedLine?.label} onValueChange={setSelected}>
+        <SelectTrigger aria-label="Escolha sua acomodação" className="h-12 rounded-xl border-primary/25 bg-primary/5 px-4 text-left font-semibold shadow-sm transition-colors hover:border-primary/50 focus:ring-primary/30 [&>span]:line-clamp-none [&>span]:min-w-0 [&>span]:whitespace-normal [&>svg]:shrink-0">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent className="rounded-xl border-border bg-card text-foreground shadow-xl">
+          {config.lines.map(line => <SelectItem key={line.label} value={line.label} className="cursor-pointer rounded-lg py-3 pr-4 font-medium focus:bg-muted focus:text-foreground">{line.label}</SelectItem>)}
+        </SelectContent>
+      </Select>
+    </div>}
+    <div aria-live={selectable ? "polite" : undefined} aria-atomic={selectable ? true : undefined} className="space-y-5">
+    {lines.map(line => <div key={line.label} className="border-b border-border pb-4">
       <p className="text-sm font-semibold">{line.label} <span className="font-normal text-muted-foreground">· {line.note}</span></p>
       <p className="mt-1 text-3xl font-semibold leading-tight text-primary"><span className="whitespace-nowrap">{money(line.cashUsd)}</span> <span className="text-sm font-semibold text-foreground">à vista</span></p>
       <p className="mt-2 text-sm font-semibold">{config.financedLabel}: <span className="whitespace-nowrap">{money(line.financedUsd)}</span></p>
       {rate && <p className="mt-1 text-xs text-muted-foreground">Valor em dólar: {circuitMoney(line.cashUsd, "USD")} à vista · {circuitMoney(line.financedUsd, "USD")} parcelado</p>}
     </div>)}
+    </div>
     {config.boardingFeeUsd != null && <p className="text-sm font-semibold">+ Taxa de embarque: <span className="whitespace-nowrap">{money(config.boardingFeeUsd)}</span>{rate && <span className="font-normal text-muted-foreground"> ({circuitMoney(config.boardingFeeUsd, "USD")})</span>}</p>}
     <div className="text-xs leading-5 text-muted-foreground">
       {rate ? <p>Câmbio{date ? ` de ${date.split("-").reverse().join("/")}` : " disponível"}: US$ 1 = {circuitMoney(rate * (1 + config.markup), "BRL")}</p> : <p>Cotação em reais indisponível no momento. Valor em dólar exibido até a atualização.</p>}

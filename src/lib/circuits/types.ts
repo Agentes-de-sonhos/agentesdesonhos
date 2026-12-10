@@ -22,7 +22,7 @@ export interface CircuitTour {
   /** Opt-in: derive USD reference from the supplied BRL flyer, never alter legacy prices. */
   priceFx?: { currency: "USD"; baseRate: number; baseDate: string; markup: number };
   /** Opt-in: literal USD flyer amounts, shown in BRL with the daily rate plus markup. */
-  priceUsd?: { markup: number; boardingFeeUsd?: number; financedLabel: string; lines: { label: string; note: string; cashUsd: number; financedUsd: number }[] };
+  priceUsd?: { markup: number; boardingFeeUsd?: number; financedLabel: string; accommodationSelector?: boolean; lines: { label: string; note: string; cashUsd: number; financedUsd: number }[] };
   /** Opt-in: no dated departure yet; label of the expected period used in the quote request. */
   departureOnRequest?: string;
   /** Opt-in: every section of the page sits on a plain white background. */
