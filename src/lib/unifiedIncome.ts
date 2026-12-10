@@ -61,6 +61,19 @@ export function receiptValues(e: UnifiedIncome, amount: number, date: string, mo
   if (!Number.isFinite(amount) || amount <= 0 || total > Number(e.amount) + 0.001) throw new Error('Informe um valor válido, até o total da comissão.');
   return { received_amount: Math.round(total * 100) / 100, received_date: date };
 }
+// A blank new payment on a partial entry is a date-only correction. Do not
+// send the accumulated amount on that path: it is not being edited.
+export function receiptFormValues(entry: UnifiedIncome, rawAmount: string, date: string, editingTotal: boolean) {
+  const received = Number(entry.received_amount || 0);
+  const value = Number(rawAmount);
+  const dateOnly = received > 0 && (getIncomeStatus(entry) === 'cancelled'
+    || (!editingTotal && !rawAmount.trim()) || (editingTotal && value === received));
+  if (dateOnly) {
+    if (!date) throw new Error('Informe a data do recebimento.');
+    return date === entry.received_date?.slice(0, 10) ? null : { received_date: date };
+  }
+  return receiptValues(entry, value, date, editingTotal ? 'edit' : 'add');
+}
 export function invoiceValues(product: any, status: string, today: string) {
   if (!product?.requires_invoice || !INVOICE_LABELS[status]) throw new Error('Este serviço não permite atualizar a nota fiscal.');
   return { invoice_status: status,

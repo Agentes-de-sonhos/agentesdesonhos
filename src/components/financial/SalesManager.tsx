@@ -48,6 +48,7 @@ import { mergeDirectRecord, shouldDropDirectRecord, directRecordAfterUpdate, dir
 import { useSellers } from "@/hooks/useSellers";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { usePermissions } from "@/hooks/usePermissions";
 import type { Sale, SaleFormData, SaleProductFormData, ProductType } from "@/types/financial";
 import { PRODUCT_TYPES } from "@/types/financial";
 import { isInMonth } from "@/utils/monthFilter";
@@ -74,6 +75,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   const { closedOpportunities } = useClosedOpportunities();
   const { sellers } = useSellers();
   const { user } = useAuth();
+  const { can } = usePermissions();
   const queryClient = useQueryClient();
   const { data: termsData } = useAgencySupplierTerms();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -110,6 +112,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   // reserva): abre a venda exata. A lista carregada é limitada e pode estar
   // velha, então quando o ID não está nela buscamos direto no servidor.
   const saleParam = searchParams.get("sale");
+  const serviceParam = searchParams.get("service");
   useRecordDeepLink<Sale>({
     param: saleParam,
     listReady: !salesLoading && !salesFetching,
@@ -130,12 +133,24 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
         queryClient.invalidateQueries({ queryKey: ["sales"] });
       }
       setExpandedSales((prev) => new Set(prev).add(sale.id));
+      if (serviceParam) {
+        const product = can('financial.commissions.manage')
+          ? saleProducts.find(p => p.id === serviceParam && p.sale_id === sale.id)
+          : undefined;
+        if (product) openEditProduct(product);
+        else toast.error('Não foi possível editar o serviço desta venda.');
+      }
       if (sale.sale_date) {
         const d = parseLocalDate(sale.sale_date);
         if (d) onMonthChange?.(d.getMonth() + 1, d.getFullYear());
       }
     },
-    onClear: () => setSearchParams({ tab: "vendas" }, { replace: true }),
+    onClear: () => setSearchParams(prev => {
+      const next = new URLSearchParams(prev);
+      next.delete('sale');
+      next.delete('service');
+      return next;
+    }, { replace: true }),
     messages: {
       transient: "Não conseguimos abrir esta venda agora.",
       exhausted: "Não conseguimos abrir esta venda depois de várias tentativas. Tente novamente mais tarde.",
@@ -266,7 +281,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
       supplier_name: (product as any).supplier_name || "",
       operator_id: (product as any).operator_id || null,
       payment_rule: (product as any).payment_rule || "after_sale",
-      payment_days: (product as any).payment_days || 30,
+      payment_days: (product as any).payment_days ?? 30,
       expected_date: (product as any).expected_date || "",
       requires_invoice: (product as any).requires_invoice || false,
       invoice_status: (product as any).invoice_status || "a_emitir",

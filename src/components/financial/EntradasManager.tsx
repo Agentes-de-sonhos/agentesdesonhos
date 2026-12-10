@@ -63,6 +63,15 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
   const setFilter = (key: string, value: string) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); return next; }, { replace: true });
   const filteredEntries = incomeEntries.filter(e => matchesIncome(e, search, invoiceFilter));
   const detail = allIncomeEntries.find(e => e.id === detailView?.id);
+  const editDetailSale = detail?.product?.sale_id && canManageProduct ? () => {
+    const next = new URLSearchParams(params);
+    next.set('tab', 'vendas');
+    next.set('sale', detail.product.sale_id);
+    next.set('service', detail.product.id);
+    next.delete('action');
+    setDetailView(null);
+    setParams(next);
+  } : undefined;
   const [exportKind, setExportKind] = useState<"Entradas" | "Comissões">("Entradas");
   const { showExport, setShowExport, agencyName } = useFinancialExport("Entradas");
   const handleExportEntradas = async (period: { start: Date; end: Date }, fmt: ExportFormat) => {
@@ -329,7 +338,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
       </Tabs>
       </>)}
 
-      {detail?.product && canViewProduct && <IncomeDetailsDialog key={`${detail.id}:${detailView?.focus}`} entry={detail} focus={detailView?.focus} canManage={canManageProduct} onClose={() => setDetailView(null)} />}
+      {detail?.product && canViewProduct && <IncomeDetailsDialog key={`${detail.id}:${detailView?.focus}`} entry={detail} focus={detailView?.focus} canManage={canManageProduct} onEditSale={editDetailSale} onClose={() => setDetailView(null)} />}
       <ExportModal open={showExport} onOpenChange={setShowExport} tabName={exportKind} onExport={handleExportEntradas} />
 
       <Dialog open={isDialogOpen} onOpenChange={(open) => { setIsDialogOpen(open); if (!open) resetForm(); }}>
