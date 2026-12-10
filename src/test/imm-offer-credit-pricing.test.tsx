@@ -130,3 +130,28 @@ it("usa ícones de 21px nos cinco serviços da home sem perder a quebra responsi
   expect(icons).toHaveLength(5);
   expect(icons.every(icon => icon.classList.contains("size-[21px]") && icon.parentElement?.classList.contains("size-8"))).toBe(true);
 });
+
+describe("créditos do Wikimedia Commons", () => {
+  const commons = (id: number): OfferDestinationPhoto => ({
+    id: String(id), alt: `Vista ${id}`, author: `Fotógrafo ${id}`, license: "CC BY 4.0",
+    url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/vista-${id}.jpg`,
+    sourceUrl: `https://commons.wikimedia.org/wiki/File:Vista-${id}.jpg`,
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+  });
+  it.each(["card", "galeria"])("abre uma janela com os créditos das duas fotos no %s", surface => {
+    const photos = [commons(1), { ...commons(2), source: "commons" as const }];
+    render(surface === "card"
+      ? <MemoryRouter><OfferCard href="/ofertas/x" offer={base({ destination_photos: photos })} creditOnPhoto /></MemoryRouter>
+      : <OfferPhotoGallery photos={photos} creditOnPhoto />);
+    expect(screen.queryByText(/Fotógrafo 1/)).toBeNull();
+    const trigger = screen.getByRole("button", { name: "Créditos das fotos" });
+    expect(trigger.closest("a")).toBeNull();
+    fireEvent.click(trigger);
+    const dialog = within(screen.getByRole("dialog", { name: "Créditos das fotos" }));
+    for (const photo of photos) {
+      const row = within(dialog.getByText(photo.alt).closest("li")!);
+      expect(row.getByRole("link", { name: /Wikimedia Commons/ }).getAttribute("href")).toBe(photo.sourceUrl);
+      expect(row.getByRole("link", { name: photo.license }).getAttribute("href")).toBe(photo.licenseUrl);
+    }
+  });
+});
