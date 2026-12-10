@@ -27,7 +27,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
+  Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter,
 } from "@/components/ui/dialog";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
@@ -54,6 +54,9 @@ import { PRODUCT_TYPES } from "@/types/financial";
 import { isInMonth } from "@/utils/monthFilter";
 import { saleFinancialGap, SALE_GAP_MESSAGE } from "@/lib/saleFinancialStatus";
 import { toast } from "sonner";
+
+const PRODUCT_STEPS = ["Dados do produto", "Comissão", "Recebimento", "Nota fiscal"] as const;
+const isInvoicePaymentRule = (rule: string) => rule === "after_invoice_issued" || rule === "after_invoice_sent";
 
 export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: { viewMonth?: number; viewYear?: number; onMonthChange?: (month: number, year: number) => void; toolbarEl?: HTMLElement | null } = {}) {
   const { sales: allSales, saleProducts, isLoading: salesLoading, isFetching: salesFetching, createSale, updateSale, deleteSale, createSaleProduct, updateSaleProduct, deleteSaleProduct, isCreating, isUpdating } = useFinancial();
@@ -89,6 +92,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   const [deleteProductId, setDeleteProductId] = useState<string | null>(null);
   const [editingSaleId, setEditingSaleId] = useState<string | null>(null);
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
+  const [productStep, setProductStep] = useState(0);
   const defaultProductForm: SaleProductFormData = {
     product_type: "aereo", description: "", sale_price: 0,
     cost_price: 0, non_commissionable_taxes: 0, commission_type: "percentage", commission_value: 0,
@@ -185,6 +189,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   };
 
   const resetProductForm = () => {
+    setProductStep(0);
     setProductFormData({ ...defaultProductForm });
     setEditingProductId(null);
   };
@@ -244,17 +249,41 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   };
 
   const handleProductSubmit = async () => {
-    if (!selectedSaleId && !editingProductId) return;
+    if ((!selectedSaleId && !editingProductId) || isSaving) return;
+    if (editingProductId && productFormData.sale_price <= 0) {
+      setProductStep(0);
+      toast.error("Informe o preço de venda do produto.");
+      return;
+    }
+    if (editingProductId && productFormData.requires_invoice
+      && productFormData.invoice_issued_date && productFormData.invoice_sent_date
+      && productFormData.invoice_sent_date < productFormData.invoice_issued_date) {
+      toast.error("A data de envio da nota não pode ser anterior à emissão.");
+      return;
+    }
     let payload: SaleProductFormData;
     try {
       payload = finalizeProductCommission(productFormData as any) as SaleProductFormData;
     } catch {
-      return; // mensagem de validação já exibida nos campos de comissão
+      if (editingProductId) setProductStep(1);
+      return; // mensagem de validação exibida na etapa de comissão
     }
-    if (editingProductId) {
-      await updateSaleProduct({ id: editingProductId, ...payload });
-    } else {
-      await createSaleProduct({ saleId: selectedSaleId!, ...payload });
+    if (editingProductId && !payload.requires_invoice) {
+      // Hidden invoice fields are not saved over fiscal history when a note is waived.
+      delete payload.invoice_number;
+      delete payload.invoice_issued_date;
+      delete payload.invoice_sent_date;
+      payload.invoice_status = "dispensada";
+      if (switchWaivedPaymentToManual) payload.payment_rule = "manual";
+    }
+    try {
+      if (editingProductId) {
+        await updateSaleProduct({ id: editingProductId, ...payload });
+      } else {
+        await createSaleProduct({ saleId: selectedSaleId!, ...payload });
+      }
+    } catch {
+      return; // A mutação já informa o erro; mantenha o formulário e os dados.
     }
     setIsProductDialogOpen(false);
     resetProductForm();
@@ -267,6 +296,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   };
 
   const openEditProduct = (product: typeof saleProducts[0]) => {
+    setProductStep(0);
     setEditingProductId(product.id);
     setProductFormData({
       product_type: product.product_type, description: product.description || "",
@@ -325,6 +355,13 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
     Number(productFormData.sale_price) || 0, Number(productFormData.non_commissionable_taxes) || 0,
   );
 
+  const originalProduct = (editingProductId ? saleProducts.find(p => p.id === editingProductId) : undefined) as
+    | (typeof saleProducts[number] & { requires_invoice?: boolean | null; payment_rule?: string | null })
+    | undefined;
+  const switchWaivedPaymentToManual = !!originalProduct && !productFormData.requires_invoice
+    && isInvoicePaymentRule(productFormData.payment_rule)
+    && (originalProduct.requires_invoice || productFormData.payment_rule !== originalProduct.payment_rule);
+
   // Auto-calculate expected_date based on payment_rule
   const currentSaleForProduct = useMemo(() => {
     if (editingProductId) {
@@ -335,7 +372,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   }, [editingProductId, selectedSaleId, sales, saleProducts]);
 
   useEffect(() => {
-    if (productFormData.payment_rule === "manual") return;
+    if (productFormData.payment_rule === "manual" || switchWaivedPaymentToManual) return;
 
     let baseDate: string | null = null;
     const rule = productFormData.payment_rule;
@@ -361,6 +398,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
     }
   }, [
     productFormData.payment_rule,
+    switchWaivedPaymentToManual,
     productFormData.payment_days,
     productFormData.invoice_issued_date,
     productFormData.invoice_sent_date,
@@ -386,6 +424,69 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
     const { columns, rows, totals } = prepareSalesExport(sales, period);
     await exportFinancialData({ tabLabel: "Vendas", columns, rows, period, agencyName, totals }, fmt);
   };
+
+  const productReceiptFields = <>
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div className="space-y-2">
+        <Label htmlFor="sale-payment-rule">Regra de recebimento</Label>
+        <Select value={productFormData.payment_rule} onValueChange={(v) => setProductFormData({ ...productFormData, payment_rule: v })}>
+          <SelectTrigger id="sale-payment-rule"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="after_sale">Após a venda</SelectItem>
+            <SelectItem value="after_travel">Após a viagem</SelectItem>
+            <SelectItem value="after_invoice_issued">Após emissão da NF</SelectItem>
+            <SelectItem value="after_invoice_sent">Após envio da NF</SelectItem>
+            <SelectItem value="manual">Data manual</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="space-y-2">
+        <Label htmlFor="sale-payment-days">Prazo em dias</Label>
+        <Input id="sale-payment-days" type="number" value={productFormData.payment_days} onChange={(e) => setProductFormData({ ...productFormData, payment_days: Number(e.target.value) })} placeholder="30" />
+      </div>
+    </div>
+    <div className="space-y-2">
+      <Label htmlFor="sale-expected-date">Data prevista de recebimento</Label>
+      <Input id="sale-expected-date" type="date" value={productFormData.expected_date || ""} onChange={(e) => setProductFormData({ ...productFormData, expected_date: e.target.value })} />
+      <p className="text-xs text-muted-foreground">Calculada automaticamente ou informe manualmente</p>
+    </div>
+  </>;
+
+  const productInvoiceFields = (
+    <div className="space-y-4 rounded-lg border border-dashed border-border bg-muted/30 p-4">
+      <div className="flex items-center gap-2 text-sm font-medium">
+        <FileText className="h-4 w-4" /> Dados da Nota Fiscal
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="sale-invoice-status">Status da Nota</Label>
+          <Select value={productFormData.invoice_status || "a_emitir"} onValueChange={(v) => setProductFormData({ ...productFormData, invoice_status: v })}>
+            <SelectTrigger id="sale-invoice-status"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="a_emitir">A emitir</SelectItem>
+              <SelectItem value="emitida">Emitida</SelectItem>
+              <SelectItem value="enviada">Enviada</SelectItem>
+              {productFormData.invoice_status === "dispensada" && <SelectItem value="dispensada">Dispensada</SelectItem>}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="sale-invoice-number">Número da Nota</Label>
+          <Input id="sale-invoice-number" value={productFormData.invoice_number || ""} onChange={(e) => setProductFormData({ ...productFormData, invoice_number: e.target.value })} placeholder="Nº da NF" />
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="sale-invoice-issued">Data de Emissão</Label>
+          <Input id="sale-invoice-issued" type="date" value={productFormData.invoice_issued_date || ""} onChange={(e) => setProductFormData({ ...productFormData, invoice_issued_date: e.target.value })} />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="sale-invoice-sent">Data de Envio</Label>
+          <Input id="sale-invoice-sent" type="date" value={productFormData.invoice_sent_date || ""} onChange={(e) => setProductFormData({ ...productFormData, invoice_sent_date: e.target.value })} />
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="space-y-4">
@@ -617,76 +718,111 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
 
       {/* Product Dialog (Create/Edit) */}
       <Dialog open={isProductDialogOpen} onOpenChange={(open) => { setIsProductDialogOpen(open); if (!open) resetProductForm(); }}>
-        <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-2xl max-h-[90dvh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editingProductId ? "Editar Produto" : "Adicionar Produto"}</DialogTitle>
+            {editingProductId && <DialogDescription>Revise o serviço e salve na última etapa.</DialogDescription>}
           </DialogHeader>
 
-          <div className="space-y-5">
-            {/* Section 1: Basic */}
-            {renderSectionHeader(1, "Dados do Produto", "Tipo e descrição")}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label>Serviço</Label>
-                <ServiceSelect
-                  value={productFormData.service_key}
-                  onChange={(o) => patchProduct({ service_key: o.key, service_label: o.label, product_type: o.baseCategory })}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>Descrição</Label>
-                <Input value={productFormData.description || ""} onChange={(e) => setProductFormData({ ...productFormData, description: e.target.value })} placeholder="Ex: Hotel XYZ, 5 noites" />
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label>Fornecedor</Label>
-                <SupplierSelector
-                  value={{
-                    operator_id: productFormData.operator_id ?? null,
-                    supplier_name: productFormData.supplier_name || "",
-                  }}
-                  onChange={(v) => {
-                    setProductFormData((prev) => {
-                      const next: SaleProductFormData = {
-                        ...prev,
-                        supplier_name: v.supplier_name,
-                        operator_id: v.operator_id,
-                      };
-                      // Auto-fill from agency_supplier_terms only when creating a new product
-                      // and the supplier actually changed to a structured one.
-                      const changedOperator = v.operator_id && v.operator_id !== prev.operator_id;
-                      if (!editingProductId && changedOperator) {
-                        const t = termsData?.byOperator.get(v.operator_id!);
-                        if (t) {
-                          // Comissão vem da regra fornecedor+serviço (useCommissionSuggestion).
-                          if (t.payment_rule && t.payment_rule !== 'manual') {
-                            next.payment_rule = t.payment_rule as any;
-                          }
-                          if (t.payment_days != null) {
-                            next.payment_days = Number(t.payment_days);
-                          }
-                          next.requires_invoice = !!t.requires_invoice;
-                        }
-                      }
-                      return next;
-                    });
-                  }}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>Preço de Venda *</Label>
-                <Input type="number" value={productFormData.sale_price} onChange={(e) => setProductFormData({ ...productFormData, sale_price: Number(e.target.value) })} placeholder="0,00" />
-              </div>
-            </div>
+          {editingProductId && <nav aria-label="Etapas da edição do produto">
+            <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {PRODUCT_STEPS.map((label, index) => <li key={label} className="min-w-0">
+                <button type="button" aria-current={index === productStep ? "step" : undefined} disabled={isSaving}
+                  onClick={() => setProductStep(index)}
+                  className={`flex h-full w-full items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-medium transition-colors sm:rounded-full ${index === productStep ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted/60"}`}>
+                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-semibold ${index === productStep ? "bg-primary text-primary-foreground" : "bg-muted"}`}>{index + 1}</span>
+                  <span>{label}</span>
+                </button>
+              </li>)}
+            </ol>
+          </nav>}
 
-            {/* Section 2: Commission */}
-            {renderSectionHeader(2, "Comissão", "Quanto você recebe")}
-            <SaleCommissionFields data={productFormData} onPatch={patchProduct} />
+          <div className="space-y-5">
+            <section hidden={!!editingProductId && productStep !== 0} className="space-y-4">
+              {renderSectionHeader(1, "Dados do produto", "Tipo, descrição e valor da venda")}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label>Serviço</Label>
+                  <ServiceSelect
+                    value={productFormData.service_key}
+                    onChange={(o) => patchProduct({ service_key: o.key, service_label: o.label, product_type: o.baseCategory })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="sale-product-description">Descrição</Label>
+                  <Input id="sale-product-description" value={productFormData.description || ""} onChange={(e) => setProductFormData({ ...productFormData, description: e.target.value })} placeholder="Ex: Hotel XYZ, 5 noites" />
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <Label>Fornecedor</Label>
+                  <SupplierSelector
+                    value={{
+                      operator_id: productFormData.operator_id ?? null,
+                      supplier_name: productFormData.supplier_name || "",
+                    }}
+                    onChange={(v) => {
+                      setProductFormData((prev) => {
+                        const next: SaleProductFormData = {
+                          ...prev,
+                          supplier_name: v.supplier_name,
+                          operator_id: v.operator_id,
+                        };
+                        // Auto-fill from agency_supplier_terms only when creating a new product
+                        // and the supplier actually changed to a structured one.
+                        const changedOperator = v.operator_id && v.operator_id !== prev.operator_id;
+                        if (!editingProductId && changedOperator) {
+                          const t = termsData?.byOperator.get(v.operator_id!);
+                          if (t) {
+                            // Comissão vem da regra fornecedor+serviço (useCommissionSuggestion).
+                            if (t.payment_rule && t.payment_rule !== 'manual') {
+                              next.payment_rule = t.payment_rule as any;
+                            }
+                            if (t.payment_days != null) {
+                              next.payment_days = Number(t.payment_days);
+                            }
+                            next.requires_invoice = !!t.requires_invoice;
+                          }
+                        }
+                        return next;
+                      });
+                    }}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="sale-product-price">Preço de Venda *</Label>
+                  <Input id="sale-product-price" type="number" value={productFormData.sale_price} onChange={(e) => setProductFormData({ ...productFormData, sale_price: Number(e.target.value) })} placeholder="0,00" />
+                </div>
+              </div>
+            </section>
+
+            <section hidden={!!editingProductId && productStep !== 1} className="space-y-4">
+              {renderSectionHeader(2, "Comissão", "Quanto você recebe")}
+              <SaleCommissionFields data={productFormData} onPatch={patchProduct} />
+            </section>
             {commissionConfirmDialog}
 
-            {/* Section 3: Advanced (collapsible) */}
-            <Collapsible>
+            {editingProductId ? <>
+              <section hidden={productStep !== 2} className="space-y-4">
+                {renderSectionHeader(3, "Recebimento", "Regra, prazo e previsão de pagamento")}
+                {productReceiptFields}
+              </section>
+              <section hidden={productStep !== 3} className="space-y-4">
+                {renderSectionHeader(4, "Nota fiscal", "Acompanhe a emissão e o envio")}
+                <div className="flex items-center gap-2">
+                  <Checkbox id="sale-invoice-waived" checked={!productFormData.requires_invoice}
+                    onCheckedChange={checked => patchProduct({
+                      requires_invoice: checked !== true,
+                      ...(checked !== true && productFormData.invoice_status === "dispensada" ? { invoice_status: "a_emitir" } : {}),
+                    })} />
+                  <Label htmlFor="sale-invoice-waived" className="cursor-pointer">Não exige nota fiscal</Label>
+                </div>
+                {productFormData.requires_invoice ? productInvoiceFields : <p className="text-sm text-muted-foreground">
+                  A nota aparecerá como dispensada em Entradas, sem pendência de emissão. Dados fiscais já salvos serão preservados.
+                  {switchWaivedPaymentToManual && " Como a regra de recebimento depende da nota, ela passará para Data manual, mantendo a previsão atual."}
+                </p>}
+              </section>
+            </> : <Collapsible>
               <CollapsibleTrigger asChild>
                 <Button variant="ghost" size="sm" className="text-xs text-muted-foreground gap-1 w-full justify-start">
                   <ChevronRight className="h-3 w-3 transition-transform [[data-state=open]_&]:rotate-90" />
@@ -694,31 +830,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent className="space-y-4 pt-3">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label>Regra de recebimento</Label>
-                    <Select value={productFormData.payment_rule} onValueChange={(v) => setProductFormData({ ...productFormData, payment_rule: v })}>
-                      <SelectTrigger><SelectValue /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="after_sale">Após a venda</SelectItem>
-                        <SelectItem value="after_travel">Após a viagem</SelectItem>
-                        <SelectItem value="after_invoice_issued">Após emissão da NF</SelectItem>
-                        <SelectItem value="after_invoice_sent">Após envio da NF</SelectItem>
-                        <SelectItem value="manual">Data manual</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Prazo em dias</Label>
-                    <Input type="number" value={productFormData.payment_days} onChange={(e) => setProductFormData({ ...productFormData, payment_days: Number(e.target.value) })} placeholder="30" />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <Label>Data prevista de recebimento</Label>
-                  <Input type="date" value={productFormData.expected_date || ""} onChange={(e) => setProductFormData({ ...productFormData, expected_date: e.target.value })} />
-                  <p className="text-xs text-muted-foreground">Calculada automaticamente ou informe manualmente</p>
-                </div>
-
+                {productReceiptFields}
                 <div className="flex items-center space-x-2 pt-2">
                   <Checkbox
                     id="requires_invoice"
@@ -727,52 +839,28 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
                   />
                   <Label htmlFor="requires_invoice" className="text-sm font-medium cursor-pointer">Exige nota fiscal?</Label>
                 </div>
-
-                {productFormData.requires_invoice && (
-                  <div className="space-y-4 rounded-lg border border-dashed border-border bg-muted/30 p-4">
-                    <div className="flex items-center gap-2 text-sm font-medium">
-                      <FileText className="h-4 w-4" /> Dados da Nota Fiscal
-                    </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label>Status da Nota</Label>
-                        <Select value={productFormData.invoice_status || "a_emitir"} onValueChange={(v) => setProductFormData({ ...productFormData, invoice_status: v })}>
-                          <SelectTrigger><SelectValue /></SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="a_emitir">A emitir</SelectItem>
-                            <SelectItem value="emitida">Emitida</SelectItem>
-                            <SelectItem value="enviada">Enviada</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      <div className="space-y-2">
-                        <Label>Número da Nota</Label>
-                        <Input value={productFormData.invoice_number || ""} onChange={(e) => setProductFormData({ ...productFormData, invoice_number: e.target.value })} placeholder="Nº da NF" />
-                      </div>
-                    </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label>Data de Emissão</Label>
-                        <Input type="date" value={productFormData.invoice_issued_date || ""} onChange={(e) => setProductFormData({ ...productFormData, invoice_issued_date: e.target.value })} />
-                      </div>
-                      <div className="space-y-2">
-                        <Label>Data de Envio</Label>
-                        <Input type="date" value={productFormData.invoice_sent_date || ""} onChange={(e) => setProductFormData({ ...productFormData, invoice_sent_date: e.target.value })} />
-                      </div>
-                    </div>
-                  </div>
-                )}
+                {productFormData.requires_invoice && productInvoiceFields}
               </CollapsibleContent>
-            </Collapsible>
+            </Collapsible>}
           </div>
 
-          <DialogFooter className="pt-2 border-t">
+          {editingProductId ? <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3" aria-label="Navegação da edição">
+            <Button type="button" variant="outline" disabled={isSaving} onClick={() => {
+              if (productStep > 0) setProductStep(step => step - 1);
+              else { setIsProductDialogOpen(false); resetProductForm(); }
+            }}>{productStep > 0 ? "Voltar" : "Cancelar"}</Button>
+            <span className="text-xs text-muted-foreground">Etapa {productStep + 1} de {PRODUCT_STEPS.length}</span>
+            {productStep < PRODUCT_STEPS.length - 1
+              ? <Button type="button" disabled={isSaving} onClick={() => setProductStep(step => step + 1)}>Próxima etapa</Button>
+              : <Button type="button" onClick={handleProductSubmit} disabled={isSaving}>
+                  {isSaving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}Salvar
+                </Button>}
+          </div> : <DialogFooter className="pt-2 border-t">
             <Button variant="outline" onClick={() => { setIsProductDialogOpen(false); resetProductForm(); }}>Cancelar</Button>
             <Button onClick={handleProductSubmit} disabled={isSaving || productFormData.sale_price <= 0 || !!productCommissionError}>
-              {isSaving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-              {editingProductId ? "Salvar" : "Adicionar"}
+              {isSaving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}Adicionar
             </Button>
-          </DialogFooter>
+          </DialogFooter>}
         </DialogContent>
       </Dialog>
 
