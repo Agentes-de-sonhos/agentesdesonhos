@@ -1,0 +1,1 @@
+- Expanded service photos use a nested Radix dialog with its default body portal and viewport-sized contain layout. Why: transformed, clipped or zoomed wallet overlays must not crop photos or capture gallery controls.

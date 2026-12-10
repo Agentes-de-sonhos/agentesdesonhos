@@ -1,6 +1,7 @@
 import { translateQuote } from "@/i18n/publicMaterials/quote";
 import { DEFAULT_PUBLIC_LOCALE } from "@/i18n/publicMaterials/locale";
 import { useState, useCallback, useEffect } from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, X, Image, ImageOff, Loader2 } from "lucide-react";
 import { useServiceImages } from "@/hooks/useServiceImages";
@@ -90,22 +91,6 @@ export function ServiceImageCarousel({ images, alt, disableExpand = false, place
 
   const lightboxPrev = () => setLightboxIndex((prev) => (prev - 1 + srcs.length) % srcs.length);
   const lightboxNext = () => setLightboxIndex((prev) => (prev + 1) % srcs.length);
-
-  // Keyboard navigation for lightbox
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") lightboxPrev();
-      if (e.key === "ArrowRight") lightboxNext();
-    };
-    document.addEventListener("keydown", handler);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", handler);
-      document.body.style.overflow = "";
-    };
-  }, [lightboxOpen, srcs.length]);
 
   if ((images || []).filter(Boolean).length === 0) return null;
 
@@ -235,10 +220,22 @@ function Lightbox({
 }) {
   const t = translateQuote(locale);
   return (
-    <div
-      className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-md flex items-center justify-center"
-      onClick={onClose}
-    >
+    <DialogPrimitive.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className="fixed inset-0 z-[9998] bg-black/90 backdrop-blur-md" />
+        <DialogPrimitive.Content
+          aria-describedby={undefined}
+          className="fixed inset-0 z-[9999] flex h-[100dvh] w-full items-center justify-center outline-none"
+          onClick={onClose}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              event.stopPropagation();
+              if (event.key === "ArrowLeft") onPrev(); else onNext();
+            }
+          }}
+        >
+          <DialogPrimitive.Title className="sr-only">{t("viewPhotos")}</DialogPrimitive.Title>
       {/* Close button */}
       <button
         onClick={onClose}
@@ -263,7 +260,7 @@ function Lightbox({
       <img
         src={images[index]}
         alt={t("imageCounterAlt", { n: index + 1 })}
-        className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl"
+        className="h-[calc(100dvh-8rem)] w-[calc(100%-2rem)] min-h-0 object-contain sm:w-[calc(100%-10rem)]"
         onClick={(e) => e.stopPropagation()}
       />
 
@@ -284,6 +281,8 @@ function Lightbox({
           {index + 1} / {images.length}
         </div>
       )}
-    </div>
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
   );
 }

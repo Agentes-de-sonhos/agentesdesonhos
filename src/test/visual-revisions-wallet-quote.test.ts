@@ -22,7 +22,7 @@ describe("Orientações do orçamento", () => {
 describe("Atribuição das fotos", () => {
   it("linha centralizada, largura total e com padding seguro", () => {
     expect(carousel).toContain("w-full min-w-0 px-3 py-1 text-center");
-    expect(carousel).toContain("Fotos: Google Maps");
+    expect(carousel).toContain('t("photosGoogle")');
   });
 });
 
