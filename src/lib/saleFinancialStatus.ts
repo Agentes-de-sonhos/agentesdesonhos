@@ -15,8 +15,8 @@ export function saleFinancialGap(productCount: number, totalCommission: number):
 }
 
 export const SALE_GAP_MESSAGE: Record<Exclude<SaleFinancialGap, null>, string> = {
-  no_products: "Venda sem serviços cadastrados: ela não aparece em Entradas nem em Comissões.",
-  zero_commission: "Comissão total zero: os serviços aparecem em Comissões, mas não geram Entrada automática.",
+  no_products: "Venda sem serviços cadastrados: ela não gera entradas de comissão.",
+  zero_commission: "Comissão total zero: os serviços aparecem em Entradas para consulta e nota fiscal, sem valor a receber.",
 };
 
 /**

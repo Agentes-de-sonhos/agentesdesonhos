@@ -45,7 +45,7 @@ describe("regressões", () => {
   });
   it("aviso de comissão zero é informativo e não pede comissão positiva", async () => {
     const { SALE_GAP_MESSAGE } = await import("@/lib/saleFinancialStatus");
-    expect(SALE_GAP_MESSAGE.zero_commission).toMatch(/aparecem em Comissões/);
+    expect(SALE_GAP_MESSAGE.zero_commission).toMatch(/aparecem em Entradas/);
     expect(SALE_GAP_MESSAGE.zero_commission).not.toMatch(/informe|adicione/i);
     expect(SALE_GAP_MESSAGE.no_products).not.toMatch(/informe|adicione/i);
   });

@@ -1,4 +1,9 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { usePermissions } from "@/hooks/usePermissions";
+import { useIncomeActions } from "@/hooks/useIncomeActions";
+import { IncomeDetailsDialog } from "./IncomeDetailsDialog";
+import { buildUnifiedIncome, incomeInMonth, matchesIncome, pendingInvoice, requiresInvoice, INVOICE_LABELS, invoiceValues, localToday, manualIncomeValues } from "@/lib/unifiedIncome";
 import { format } from "date-fns";
 import { parseLocalDate } from "@/lib/dateParsing";
 import { useFinancialExport } from "@/hooks/useFinancialExport";
@@ -6,7 +11,7 @@ import { ExportModal, type ExportFormat } from "@/components/financial/ExportMod
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { exportFinancialData, prepareEntradasExport } from "@/utils/financialExport";
+import { exportFinancialData, prepareEntradasExport, prepareCommissionsExport } from "@/utils/financialExport";
 import { ptBR } from "date-fns/locale";
 import { Plus, Trash2, CheckCircle2, Clock, AlertTriangle, Loader2, Pencil, MoreHorizontal, Download, ArrowUpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,29 +37,40 @@ import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { isInMonth } from "@/utils/monthFilter";
 import {
+  computeMonthIncomeSummary,
   getIncomeStatus,
   getIncomeReceivedAmount,
   getIncomeRemainingAmount,
-  getIncomeReceivedDate,
   isIncomeOverdue,
   isAutoIncomeEntry,
 } from "@/lib/financialMonthSummary";
 
 
 export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; viewYear?: number } = {}) {
-  const { incomeEntries: allIncomeEntries, sales, createIncome, updateIncome, deleteIncome, isCreating, isUpdating } = useFinancial();
-  const incomeEntries = (!viewMonth || !viewYear)
-    ? allIncomeEntries
-    : allIncomeEntries.filter(e =>
-        isInMonth(e.entry_date, viewMonth, viewYear) ||
-        isInMonth((e as any).expected_date, viewMonth, viewYear)
-      );
+  const { incomeEntries: storedEntries, saleProducts, sales, createIncome, updateIncome, deleteIncome, isCreating, isUpdating, financialError } = useFinancial();
+  const [params, setParams] = useSearchParams();
+  const { can } = usePermissions();
+  const canManage = can('financial.income.manage');
+  const canViewProduct = can('financial.commissions.view');
+  const canManageProduct = can('financial.commissions.manage');
+  const mutation = useIncomeActions();
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const allIncomeEntries = buildUnifiedIncome(storedEntries, saleProducts, sales);
+  const allMonths = params.get('meses') === 'todos';
+  const incomeEntries = (!viewMonth || !viewYear || allMonths) ? allIncomeEntries : allIncomeEntries.filter(e => incomeInMonth(e, viewMonth, viewYear));
+  const invoiceFilter = params.get('nf') || 'all';
+  const search = params.get('busca') || '';
+  const entryTab = params.get('entrada') || 'todas';
+  const setFilter = (key: string, value: string) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); return next; }, { replace: true });
+  const filteredEntries = incomeEntries.filter(e => matchesIncome(e, search, invoiceFilter));
+  const detail = allIncomeEntries.find(e => e.id === detailId);
+  const [exportKind, setExportKind] = useState<"Entradas" | "Comissões">("Entradas");
   const { showExport, setShowExport, agencyName } = useFinancialExport("Entradas");
   const handleExportEntradas = async (period: { start: Date; end: Date }, fmt: ExportFormat) => {
-    const { columns, rows, totals } = prepareEntradasExport(incomeEntries, sales, period);
-    await exportFinancialData({ tabLabel: "Entradas", columns, rows, period, agencyName, totals }, fmt);
+    const commissions = filteredEntries.filter(e => e.product).map(e => ({ ...e.product, commission_amount: e.amount, client_name: e.sale?.client_name || '—', destination: e.sale?.destination || '', sale_date: e.sale?.sale_date || '', status: e.product.commission_status }));
+    const { columns, rows, totals } = exportKind === 'Comissões' ? prepareCommissionsExport(commissions, period) : prepareEntradasExport(filteredEntries as any, sales, period);
+    await exportFinancialData({ tabLabel: exportKind, columns, rows, period, agencyName, totals }, fmt);
   };
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -74,29 +90,22 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
   const formatCurrency = (value: number) =>
     new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 
-  const today = new Date().toISOString().split("T")[0];
-  const monthStart = new Date();
-  monthStart.setDate(1);
-  const monthStartStr = monthStart.toISOString().split("T")[0];
+  const today = localToday();
 
-  const received = incomeEntries.filter(e => {
+  const received = filteredEntries.filter(e => {
     const s = getIncomeStatus(e);
     return s === "received" || s === "partial";
   });
-  const pending = incomeEntries.filter(e => {
+  const pending = filteredEntries.filter(e => {
     const s = getIncomeStatus(e);
     return (s === "pending" || s === "partial") && getIncomeRemainingAmount(e) > 0;
   });
-  const overdue = incomeEntries.filter(e => isIncomeOverdue(e, today));
+  const overdue = filteredEntries.filter(e => isIncomeOverdue(e, today));
 
-  const totalReceived = incomeEntries
-    .filter(e => {
-      const d = getIncomeReceivedDate(e);
-      return !!d && d >= monthStartStr;
-    })
-    .reduce((sum, e) => sum + getIncomeReceivedAmount(e), 0);
-  const totalPending = pending.reduce((sum, e) => sum + getIncomeRemainingAmount(e), 0);
-  const totalOverdue = overdue.reduce((sum, e) => sum + getIncomeRemainingAmount(e), 0);
+  const summary = computeMonthIncomeSummary(allIncomeEntries, viewMonth || new Date().getMonth() + 1, viewYear || new Date().getFullYear(), today);
+  const totalReceived = allMonths ? allIncomeEntries.reduce((sum, e) => sum + getIncomeReceivedAmount(e), 0) : summary.received;
+  const totalPending = allMonths ? allIncomeEntries.reduce((sum, e) => sum + getIncomeRemainingAmount(e), 0) : summary.pending;
+  const totalOverdue = allIncomeEntries.filter(e => isIncomeOverdue(e, today)).reduce((sum, e) => sum + getIncomeRemainingAmount(e), 0);
 
 
   const resetForm = () => {
@@ -105,13 +114,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
   };
 
   const openEdit = (entry: typeof incomeEntries[0]) => {
-    if (isAutoIncomeEntry(entry)) {
-      toast({
-        title: "Entrada automática",
-        description: "Esta entrada é controlada pela aba Comissões. Registre ou ajuste o recebimento por lá.",
-      });
-      return;
-    }
+    if (isAutoIncomeEntry(entry)) { setDetailId(entry.id); return; }
     setEditingId(entry.id);
     setFormData({
       sale_id: entry.sale_id || null,
@@ -119,33 +122,26 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
       entry_date: entry.entry_date,
       payment_method: entry.payment_method,
       notes: entry.notes || "",
-      status: getIncomeStatus(entry) === "pending" ? "pending" : "received",
+      status: getIncomeStatus(entry),
       expected_date: (entry as any).expected_date || "",
     });
     setIsDialogOpen(true);
   };
 
   const handleSubmit = async () => {
-    const payload = {
-      sale_id: formData.sale_id || null,
-      amount: formData.amount,
-      entry_date: formData.entry_date,
-      payment_method: formData.payment_method,
-      notes: formData.notes || undefined,
-    };
-    if (editingId) {
-      await updateIncome({ id: editingId, ...payload });
-    } else {
-      await createIncome(payload);
-    }
-    setIsDialogOpen(false);
-    resetForm();
+    try {
+      const payload = manualIncomeValues(formData, storedEntries.find(e => e.id === editingId) as any);
+      if (editingId) await updateIncome({ id: editingId, ...payload });
+      else await createIncome(payload);
+      setIsDialogOpen(false); resetForm();
+    } catch (error) { toast({ title: "Não foi possível salvar a entrada", description: (error as Error).message, variant: "destructive" }); }
   };
 
   const invalidateFinancial = () => {
     queryClient.invalidateQueries({ queryKey: ["income_entries"] });
     queryClient.invalidateQueries({ queryKey: ["commissions-receivable"] });
     queryClient.invalidateQueries({ queryKey: ["sale_products"] });
+    queryClient.invalidateQueries({ queryKey: ["sales"] });
   };
 
   // Entradas automáticas: a comissão é a fonte de verdade; atualizamos sale_products
@@ -173,7 +169,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
     if (isAutoIncomeEntry(entry)) {
       toast({
         title: "Entrada automática",
-        description: "Para remover, exclua ou cancele a comissão correspondente na aba Comissões.",
+        description: "Abra os detalhes para ajustar o recebimento; a venda e seus serviços são preservados.",
       });
       return;
     }
@@ -211,7 +207,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
           const receivedAmount = getIncomeReceivedAmount(entry);
           const auto = isAutoIncomeEntry(entry);
           return (
-          <div key={entry.id} className="border rounded-lg p-4 flex items-center justify-between gap-4">
+          <div key={entry.id} className="border rounded-xl p-4 flex flex-wrap items-center justify-between gap-4" data-testid={`income-${entry.id}`}>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-medium">{entry.sale?.client_name || entry.notes || "Entrada manual"}</span>
@@ -220,6 +216,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
                   <Badge variant="outline" className="text-xs gap-1 border-primary/30 text-primary">⚡ Automática</Badge>
                 )}
               </div>
+              {entry.product && <p className="text-sm text-muted-foreground mt-1">{entry.product.description || entry.product.service_label || entry.product.product_type} · {entry.product.supplier_name || 'Fornecedor não informado'}</p>}
               <div className="text-sm text-muted-foreground mt-1 flex items-center gap-2 flex-wrap">
                 <span>{format(parseLocalDate(entry.entry_date), "dd/MM/yyyy", { locale: ptBR })}</span>
                 {(entry as any).expected_date && remaining > 0 && (
@@ -235,12 +232,17 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{formatCurrency(Number(entry.amount))}</span>
-              {showMarkButton && remaining > 0 && status !== "cancelled" && (
+              {requiresInvoice(entry) && canViewProduct && <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" size="sm" disabled={!canManageProduct || mutation.isPending} aria-label={`Status da nota de ${entry.product.description || entry.product.product_type}`}>{INVOICE_LABELS[entry.product.invoice_status || 'a_emitir']}</Button></DropdownMenuTrigger><DropdownMenuContent align="end">
+                {Object.entries(INVOICE_LABELS).map(([key,label]) => <DropdownMenuItem key={key} onClick={() => mutation.mutate({ id: entry.product.id, values: invoiceValues(entry.product, key, localToday()) })}>{label}</DropdownMenuItem>)}
+              </DropdownMenuContent></DropdownMenu>}
+              {auto && entry.product && canViewProduct && <Button size="sm" variant="outline" onClick={() => setDetailId(entry.id)}>Detalhes</Button>}
+              {requiresInvoice(entry) && canViewProduct && <Button size="sm" variant="ghost" onClick={() => setDetailId(entry.id)}>Nota fiscal</Button>}
+              {showMarkButton && canManage && !auto && remaining > 0 && status !== "cancelled" && (
                 <Button variant="outline" size="sm" className="text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/10" onClick={() => markAsReceived(entry)}>
                   <CheckCircle2 className="h-4 w-4 mr-1" /> Recebido
                 </Button>
               )}
-              {!auto && (
+              {!auto && canManage && (
                 <>
                   <Button variant="ghost" size="icon" onClick={() => openEdit(entry)}>
                     <Pencil className="h-4 w-4 text-muted-foreground" />
@@ -261,7 +263,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
 
   return (
     <div className="space-y-4">
-      {allIncomeEntries.length === 0 ? (
+      {financialError ? <div role="alert" className="rounded-xl border p-6">Não foi possível carregar as entradas. <Button variant="outline" onClick={() => invalidateFinancial()}>Tentar novamente</Button></div> : allIncomeEntries.length === 0 ? (
         <div className="border border-dashed rounded-lg p-10 text-center space-y-3">
           <ArrowUpCircle className="h-8 w-8 mx-auto text-muted-foreground/60" />
           <div className="space-y-1">
@@ -270,20 +272,29 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
               Registre entradas para acompanhar os valores recebidos pela agência.
             </p>
           </div>
-          <Button onClick={() => { resetForm(); setIsDialogOpen(true); }} size="sm">
+          <Button disabled={!canManage} onClick={() => { resetForm(); setIsDialogOpen(true); }} size="sm">
             <Plus className="h-4 w-4 mr-2" /> Nova Entrada
           </Button>
         </div>
       ) : (<>
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" />Já no bolso</CardTitle></CardHeader><CardContent><div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{formatCurrency(totalReceived)}</div><p className="text-xs text-muted-foreground">este mês</p></CardContent></Card>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" />Já no bolso</CardTitle></CardHeader><CardContent><div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{formatCurrency(totalReceived)}</div><p className="text-xs text-muted-foreground">{allMonths ? "todos os meses" : "no mês selecionado"}</p></CardContent></Card>
         <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><Clock className="h-4 w-4 text-amber-500" />A caminho</CardTitle></CardHeader><CardContent><div className="text-xl font-bold text-amber-600 dark:text-amber-400">{formatCurrency(totalPending)}</div><p className="text-xs text-muted-foreground">{pending.length} pendente{pending.length !== 1 ? "s" : ""}</p></CardContent></Card>
         <Card className={cn(totalOverdue > 0 && "ring-1 ring-destructive/30")}><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-destructive" />Atrasadas</CardTitle></CardHeader><CardContent><div className={cn("text-xl font-bold", totalOverdue > 0 ? "text-destructive" : "text-muted-foreground")}>{formatCurrency(totalOverdue)}</div><p className="text-xs text-muted-foreground">{overdue.length} entrada{overdue.length !== 1 ? "s" : ""}</p></CardContent></Card>
+        <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Pendentes de nota fiscal</CardTitle></CardHeader><CardContent><div className="text-xl font-bold">{incomeEntries.filter(pendingInvoice).length}</div><Button size="sm" variant="link" onClick={() => { setFilter('nf', 'pending'); }}>Ver pendências</Button></CardContent></Card>
       </div>
-
-      <Tabs defaultValue="todas" className="space-y-4">
+      <div className="flex flex-wrap gap-2">
+        <Input className="w-full sm:max-w-xs" aria-label="Buscar entradas" placeholder="Cliente, fornecedor ou descrição" value={search} onChange={e => setFilter('busca', e.target.value)} />
+        <Select value={invoiceFilter} onValueChange={v => setFilter('nf', v)}><SelectTrigger className="w-52" aria-label="Filtrar notas fiscais"><SelectValue /></SelectTrigger><SelectContent>
+          <SelectItem value="all">Todas as entradas</SelectItem><SelectItem value="required">Serviços com nota fiscal</SelectItem><SelectItem value="pending">Pendentes de NF</SelectItem>
+          {Object.entries(INVOICE_LABELS).map(([key,label]) => <SelectItem key={key} value={key}>{label}</SelectItem>)}
+        </SelectContent></Select>
+        <Button variant={invoiceFilter === 'pending' ? 'default' : 'outline'} aria-pressed={invoiceFilter === 'pending'} onClick={() => setFilter('nf', invoiceFilter === 'pending' ? 'all' : 'pending')}>Pendentes de NF</Button>
+        <Button variant={allMonths ? 'default' : 'outline'} aria-pressed={allMonths} onClick={() => setFilter('meses', allMonths ? '' : 'todos')}>Todos os meses</Button>
+      </div>
+      <Tabs value={entryTab} onValueChange={v => setFilter('entrada', v)} className="space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h3 className="text-lg font-semibold">Entradas</h3>
             <TabsList>
               <TabsTrigger value="todas">Todas</TabsTrigger>
@@ -292,33 +303,37 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
                 {pending.length > 0 && <Badge variant="secondary" className="ml-1 h-5 px-1.5 text-xs">{pending.length}</Badge>}
               </TabsTrigger>
               <TabsTrigger value="recebidas">Recebidas</TabsTrigger>
+              <TabsTrigger value="atrasadas">Atrasadas</TabsTrigger>
             </TabsList>
           </div>
           <div className="flex items-center gap-2">
-            <Button onClick={() => { resetForm(); setIsDialogOpen(true); }}>
+            <Button disabled={!canManage} onClick={() => { resetForm(); setIsDialogOpen(true); }}>
               <Plus className="h-4 w-4 mr-2" /> Nova Entrada
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Mais ações">
+                <Button variant="ghost" size="icon" aria-label="Mais ações de entradas">
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setShowExport(true)}>
-                  <Download className="h-4 w-4 mr-2" /> Exportar
+                <DropdownMenuItem onClick={() => { setExportKind("Entradas"); setShowExport(true); }}>
+                  <Download className="h-4 w-4 mr-2" /> Exportar entradas
                 </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => { setExportKind("Comissões"); setShowExport(true); }}>Exportar detalhes de comissões</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
         </div>
-        <TabsContent value="todas">{renderEntryList(incomeEntries, true)}</TabsContent>
+        <TabsContent value="todas">{renderEntryList(filteredEntries, true)}</TabsContent>
         <TabsContent value="pendentes">{renderEntryList(pending, true)}</TabsContent>
         <TabsContent value="recebidas">{renderEntryList(received)}</TabsContent>
+        <TabsContent value="atrasadas">{renderEntryList(overdue, true)}</TabsContent>
       </Tabs>
       </>)}
 
-      <ExportModal open={showExport} onOpenChange={setShowExport} tabName="Entradas" onExport={handleExportEntradas} />
+      {detail?.product && canViewProduct && <IncomeDetailsDialog key={detail.id} entry={detail} canManage={canManageProduct} onClose={() => setDetailId(null)} />}
+      <ExportModal open={showExport} onOpenChange={setShowExport} tabName={exportKind} onExport={handleExportEntradas} />
 
       <Dialog open={isDialogOpen} onOpenChange={(open) => { setIsDialogOpen(open); if (!open) resetForm(); }}>
         <DialogContent>
@@ -333,6 +348,8 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
                 <SelectContent>
                   <SelectItem value="received">💰 Já recebi</SelectItem>
                   <SelectItem value="pending">⏳ Vou receber</SelectItem>
+                  {formData.status === 'partial' && <SelectItem value="partial" disabled>Recebimento parcial (mantido)</SelectItem>}
+                  {formData.status === 'cancelled' && <SelectItem value="cancelled" disabled>Cancelada (mantida)</SelectItem>}
                 </SelectContent>
               </Select>
             </div>
@@ -376,7 +393,7 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => { setIsDialogOpen(false); resetForm(); }}>Cancelar</Button>
-            <Button onClick={handleSubmit} disabled={isSaving || formData.amount <= 0}>
+            <Button onClick={handleSubmit} disabled={!canManage || isSaving || formData.amount <= 0}>
               {isSaving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
               {editingId ? "Salvar" : "Criar"}
             </Button>

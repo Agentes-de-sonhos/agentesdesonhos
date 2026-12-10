@@ -19,12 +19,12 @@ import { SmartDashboard } from "@/components/financial/SmartDashboard";
 import { SmartExpenseManager } from "@/components/financial/SmartExpenseManager";
 import { SalesManager } from "@/components/financial/SalesManager";
 import { EntradasManager } from "@/components/financial/EntradasManager";
-import { CommissionsCenter } from "@/components/financial/commissions/CommissionsCenter";
+import { useFinancialTransition } from "@/hooks/useFinancialTransition";
+import { normalizeFinancialTab } from "@/lib/unifiedIncome";
 import { SellersManager } from "@/components/financial/SellersManager";
 import { SellersCommissionReport } from "@/components/financial/SellersCommissionReport";
 import { InvoicesManager } from "@/components/financial/invoices/InvoicesManager";
 import { SuppliersManager } from "@/components/financial/SuppliersManager";
-import { FiscalNotesTab } from "@/components/financial/commissions/FiscalNotesTab";
 import { ReceiptsCenter } from "@/components/financial/receipts/ReceiptsCenter";
 import { ContractsCenter } from "@/components/financial/contracts/ContractsCenter";
 import { useFinancial } from "@/hooks/useFinancial";
@@ -100,7 +100,13 @@ export default function Financeiro() {
   const { isLoading } = useFinancial();
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
-  const activeTab = ALL_TABS.includes(tabParam as any) ? tabParam! : "dashboard";
+  const normalizedParams = normalizeFinancialTab(searchParams);
+  const normalizedTab = normalizedParams.get('tab');
+  const activeTab = ALL_TABS.includes(normalizedTab as any) ? normalizedTab! : "dashboard";
+  const transition = useFinancialTransition();
+  useEffect(() => { if (normalizedParams.toString() !== searchParams.toString()) {
+    setSearchParams(prev => { const next = normalizeFinancialTab(prev); if (prev.get('tab') === 'notas-fiscais') next.set('meses', 'todos'); return next; }, { replace: true });
+  } }, [tabParam, setSearchParams]);
   const { user } = useAuth();
   const isTeam = useIsTeamMember();
   const { can } = usePermissions();
@@ -137,7 +143,12 @@ export default function Financeiro() {
   const periodLabel = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
 
   const handleTabChange = (value: string) => {
-    setSearchParams({ tab: value }, { replace: true });
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev);
+      next.set('tab', value); next.delete('entrada'); next.delete('nf'); next.delete('origem');
+      if (value === 'notas-fiscais') next.set('meses', 'todos');
+      return normalizeFinancialTab(next);
+    }, { replace: true });
   };
 
   const showPeriodSelector = true;
@@ -164,8 +175,8 @@ export default function Financeiro() {
       <div className="space-y-4 animate-fade-in relative">
         <PermissionGate permission="financial.access">
         <TooltipProvider delayDuration={80}>
-        <div className="flex flex-nowrap items-center gap-3">
-          <div className="flex min-w-0 shrink items-center gap-2.5">
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-3">
+          <div className="flex w-full xl:w-auto min-w-0 shrink items-center gap-2.5">
             <DollarSign className="h-8 w-8 shrink-0 text-primary" />
             <div className="min-w-0">
               <h1 className="truncate text-2xl font-bold leading-tight">Gestão Financeira</h1>
@@ -209,15 +220,15 @@ export default function Financeiro() {
           )}
 
           <div
-            className="flex shrink-0 flex-nowrap items-center gap-2"
+            className="flex min-w-0 max-w-full overflow-x-auto shrink-0 flex-nowrap items-center gap-2 py-1"
             role="tablist"
             aria-label="Seções da Gestão Financeira"
           >
-            {[...MAIN_TABS, ...MORE_TABS.filter(t => t.key === activeTab)].map(tab => {
+            {[...MAIN_TABS.filter(t => transition.legacy || !["comissoes", "notas-fiscais"].includes(t.key)), ...MORE_TABS.filter(t => t.key === activeTab)].map(tab => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.key;
               return (
-                <Tip key={tab.key} label={tab.label}>
+                <Tip key={tab.key} label={["comissoes", "notas-fiscais"].includes(tab.key) ? `${tab.label} → Entradas` : tab.label}>
                   <button
                     role="tab"
                     aria-selected={isActive}
@@ -227,7 +238,7 @@ export default function Financeiro() {
                     style={tabStyle(tab.key, isActive)}
                   >
                     <Icon className="h-5 w-5 shrink-0 2xl:h-[18px] 2xl:w-[18px]" />
-                    <span className="hidden 2xl:inline">{tab.label}</span>
+                    <span className="hidden 2xl:inline">{tab.label}{["comissoes", "notas-fiscais"].includes(tab.key) && <small className="ml-1 opacity-80">→ Entradas</small>}</span>
                   </button>
                 </Tip>
               );
@@ -288,6 +299,10 @@ export default function Financeiro() {
         </div>
         </TooltipProvider>
 
+        {activeTab === 'entradas' && transition.showNotice && <div role="status" className="rounded-xl border border-primary/20 bg-primary/5 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div><p className="font-semibold">Comissões e notas fiscais agora estão em Entradas</p><p className="text-sm text-muted-foreground">Seus registros continuam aqui. Abra “Detalhes” para cuidar da comissão e do recebimento, ou “Nota fiscal” para atualizar a nota.</p></div>
+          <Button variant="outline" size="sm" disabled={transition.dismissing} onClick={transition.dismiss}>Entendi</Button>
+        </div>}
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -302,9 +317,7 @@ export default function Financeiro() {
               {activeTab === "despesas" && <SmartExpenseManager viewMonth={viewMonth} viewYear={viewYear} />}
               {activeTab === "faturas" && <InvoicesManager viewMonth={viewMonth} viewYear={viewYear} />}
               {activeTab === "vendas" && <SalesManager toolbarEl={toolbarEl} viewMonth={viewMonth} viewYear={viewYear} onMonthChange={(m, y) => { setViewMonth(m); setViewYear(y); }} />}
-              {activeTab === "comissoes" && <CommissionsCenter viewMonth={viewMonth} viewYear={viewYear} />}
               {activeTab === "recibos" && <ReceiptsCenter viewMonth={viewMonth} viewYear={viewYear} />}
-              {activeTab === "notas-fiscais" && <FiscalNotesTab />}
               {activeTab === "contratos" && <ContractsCenter />}
               {activeTab === "fornecedores" && <SuppliersManager />}
               {activeTab === "vendedores" && (

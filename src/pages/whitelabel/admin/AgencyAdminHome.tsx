@@ -812,7 +812,7 @@ export default function AgencyAdminHome({ info }: { info: AgencyAdminPortalInfo 
                 {pendingInvoices > 0 && (
                   <button
                     type="button"
-                    onClick={() => openTab(`${nav.financeiro}?tab=comissoes`, "Comissões")}
+                    onClick={() => openTab(`${nav.financeiro}?tab=entradas`, "Entradas")}
                     className="mt-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium"
                     style={{ backgroundColor: "var(--wl-tint)", color: "var(--wl-accent)" }}
                   >

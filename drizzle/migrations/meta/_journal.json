@@ -575,6 +575,20 @@
       "when": 1796856589093,
       "tag": "0081_trial_signup_owner_email",
       "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1796933945886,
+      "tag": "0082_financial_income_transition",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1796933976155,
+      "tag": "0083_financial_transition_policy_performance",
+      "breakpoints": true
     }
   ]
 }

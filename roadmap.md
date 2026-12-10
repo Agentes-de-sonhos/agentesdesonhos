@@ -27,3 +27,8 @@
 - [x] Criar cliente principal e quatro atendimentos fictícios no funil.
 - [x] Criar orçamento, solicitação, roteiro (6 dias/18 atividades), carteira e operação Iberostar; seis fichas sem campos vazios e vouchers fictícios.
 - [x] Criar venda e seis produtos financeiros (R$ 16.450,00; comissões R$ 1.904,00) e conferir vínculos, funil, operação, orçamento, roteiro e carteira nas telas.
+
+## Entradas unificadas
+- [ ] Unificar entradas, ficha de comissão/recebimento/NF e filtros sem perda de registros.
+- [ ] Criar transição de 60 dias para contas antigas e confirmação persistente, preservando links antigos.
+- [ ] Conferir regras, telas desktop/mobile, revisão e salvar a atualização sem publicar.

@@ -32,7 +32,7 @@ export function useFinancial() {
   const financialEnabled = !!user && can('financial.access');
 
   // Fetch sales with products
-  const { data: sales = [], isLoading: salesLoading, isFetching: salesFetching } = useQuery({
+  const { data: sales = [], isLoading: salesLoading, isFetching: salesFetching, error: salesError } = useQuery({
     queryKey: ["sales", user?.id],
     queryFn: async () => {
       if (!user) return [];
@@ -50,13 +50,13 @@ export function useFinancial() {
   });
 
   // Fetch sale products
-  const { data: saleProducts = [], isLoading: productsLoading } = useQuery({
+  const { data: saleProducts = [], isLoading: productsLoading, error: productsError } = useQuery({
     queryKey: ["sale_products", user?.id],
     queryFn: async () => {
       if (!user) return [];
       const { data, error } = await supabase
         .from("sale_products")
-        .select("*")
+        .select("*, sale:sales!sale_products_sale_id_fkey(client_name, destination, sale_date)")
         .eq("user_id", user.id)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -102,7 +102,7 @@ export function useFinancial() {
   });
 
   // Fetch income entries (legacy)
-  const { data: incomeEntries = [], isLoading: incomeLoading } = useQuery({
+  const { data: incomeEntries = [], isLoading: incomeLoading, error: incomeError } = useQuery({
     queryKey: ["income_entries", user?.id],
     queryFn: async () => {
       if (!user) return [];
@@ -632,6 +632,7 @@ export function useFinancial() {
     createSupplierPayment: createSupplierPaymentMutation.mutateAsync,
     deleteSupplierPayment: deleteSupplierPaymentMutation.mutateAsync,
     createIncome: createIncomeMutation.mutateAsync,
+    financialError: incomeError || productsError || salesError,
     updateIncome: updateIncomeMutation.mutateAsync,
     deleteIncome: deleteIncomeMutation.mutateAsync,
     createExpense: createExpenseMutation.mutateAsync,

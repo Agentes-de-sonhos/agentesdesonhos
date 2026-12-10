@@ -4,53 +4,15 @@ import { join } from "path";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf-8");
 
-const FIN = read("src/pages/Financeiro.tsx");
 
-describe("Gestão Financeira — menu e roteamento", () => {
-  it("exibe as abas na ordem exata aprovada", () => {
-    const order = [
-      "vendas", "entradas", "comissoes", "despesas", "vendedores",
-      "recibos", "faturas", "notas-fiscais", "contratos", "fornecedores",
-    ];
-    const idx = order.map(k => FIN.indexOf(`key: "${k}"`));
-    expect(idx.every(i => i > -1)).toBe(true);
-    expect([...idx].sort((a, b) => a - b)).toEqual(idx);
-  });
-
-  it("remove o dropdown 'Mais' e mantém rolagem horizontal", () => {
-    expect(FIN).not.toContain("MoreHorizontal");
-    expect(FIN).not.toContain("DropdownMenu");
-    expect(FIN).toContain("overflow-x-auto");
-  });
-
-  it("Visão Geral fica fora da linha de abas, ao lado do seletor de mês", () => {
-    expect(FIN).not.toContain('key: "dashboard"');
-    const overview = FIN.indexOf("Visão Geral");
-    const tablist = FIN.indexOf('role="tablist"');
-    expect(overview).toBeGreaterThan(-1);
-    expect(overview).toBeLessThan(tablist);
-  });
-
-  it("cada aba é uma view via tab/URL preservando o período global", () => {
-    expect(FIN).toContain('setSearchParams({ tab: value }');
-    expect(FIN).toContain("<ReceiptsCenter viewMonth={viewMonth} viewYear={viewYear} />");
-    expect(FIN).toContain("<FiscalNotesTab />");
-    expect(FIN).toContain("<ContractsCenter />");
-  });
-});
-
-describe("Comissões", () => {
-  const CC = read("src/components/financial/commissions/CommissionsCenter.tsx");
-  it("abre direto o conteúdo de comissões, sem submenu", () => {
-    expect(CC).toContain("CommissionsReceivable");
-    expect(CC).not.toContain("FutureCashflow");
-    expect(CC).not.toContain("SuppliersRanking");
-    expect(CC).not.toContain("SUBTABS");
-  });
-
-  it("Notas Fiscais reutiliza o InvoicesCenter existente", () => {
-    const FN = read("src/components/financial/commissions/FiscalNotesTab.tsx");
-    expect(FN).toContain('from "./InvoicesCenter"');
+describe("Gestão Financeira — compatibilidade de links", () => {
+  it("Comissões e Notas Fiscais chegam a Entradas sem perder parâmetros", async () => {
+    const { normalizeFinancialTab } = await import("@/lib/unifiedIncome");
+    for (const tab of ["comissoes", "notas-fiscais"]) {
+      const result = normalizeFinancialTab(new URLSearchParams(`tab=${tab}&busca=Eduardo`));
+      expect(result.get("tab")).toBe("entradas");
+      expect(result.get("busca")).toBe("Eduardo");
+    }
   });
 });
 

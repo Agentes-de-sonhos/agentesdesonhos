@@ -52,6 +52,7 @@ import { useGamificationLite } from "@/hooks/useGamificationLite";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/hooks/useAuth";
+import { useFinancialTransition } from "@/hooks/useFinancialTransition";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useSubscription } from "@/hooks/useSubscription";
 import { isSectionHiddenForUser, isItemHiddenForUser } from "@/lib/sidebarVisibility";
@@ -263,6 +264,7 @@ export function MobileSidebar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { signOut } = useAuth();
+  const transition = useFinancialTransition();
   const { isAdmin } = useUserRole();
   const { hasFeature, plan, isPromotor } = useSubscription();
   const { trackSectionVisit } = useGamificationLite();
@@ -273,8 +275,9 @@ export function MobileSidebar() {
 
   // Same order as desktop
   const allSections: MenuSection[] = useMemo(
-    () => [conhecimentoSection, guiasSection, recursosVendasSection, criarSection, clientesSection, reservasSection, financeiroSection, marketingSection],
-    []
+    () => [conhecimentoSection, guiasSection, recursosVendasSection, criarSection, clientesSection, reservasSection,
+      { ...financeiroSection, items: financeiroSection.items.filter(i => i.key !== 'comissoes' || transition.legacy) }, marketingSection],
+    [transition.legacy]
   );
 
   const standaloneItems: MenuItem[] = useMemo(

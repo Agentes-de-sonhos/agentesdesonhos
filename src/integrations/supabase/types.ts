@@ -5780,6 +5780,41 @@ export type Database = {
         }
         Relationships: []
       }
+      financial_transition_settings: {
+        Row: {
+          id: boolean
+          released_at: string
+          transition_days: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          released_at?: string
+          transition_days?: number
+        }
+        Update: {
+          id?: boolean
+          released_at?: string
+          transition_days?: number
+        }
+        Relationships: []
+      }
+      financial_transition_views: {
+        Row: {
+          dismissed_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          dismissed_at?: string
+          user_id: string
+        }
+        Update: {
+          dismissed_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       flight_blocks: {
         Row: {
           airline: string
@@ -18487,6 +18522,10 @@ export type Database = {
       expire_trial_subscriptions: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      financial_transition_state: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       fn_calc_commission_amount: {
         Args: {
