@@ -11,6 +11,7 @@ import { UnifiedIncome, localToday, INVOICE_LABELS, receiptValues, receiptFormVa
 import { getIncomeStatus, getIncomeRemainingAmount } from '@/lib/financialMonthSummary';
 import { PRODUCT_TYPES } from '@/types/financial';
 import { toast } from 'sonner';
+import { Check, Pencil, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const money = (v: number) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -78,10 +79,7 @@ export function IncomeDetailsDialog({ entry, onClose, canManage, focus = 'all', 
           </ol>
         </nav>
         {step === 0 && <section className="rounded-xl border p-4 space-y-3 sm:min-h-[21rem]">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-semibold">Venda e comissão</h3>
-            {canManage && onEditSale && <Button size="sm" variant="outline" disabled={disabled} onClick={onEditSale}>Editar venda e comissão</Button>}
-          </div>
+          <h3 className="font-semibold">Venda e comissão</h3>
           <dl className="grid grid-cols-2 gap-3 text-sm">
             <div><dt className="text-muted-foreground">Destino</dt><dd>{entry.sale?.destination || 'Não informado'}</dd></div>
             <div><dt className="text-muted-foreground">Fornecedor</dt><dd>{p.supplier_name || 'Não informado'}</dd></div>
@@ -94,7 +92,14 @@ export function IncomeDetailsDialog({ entry, onClose, canManage, focus = 'all', 
           <p className="text-xs text-muted-foreground">Pagamento: {RULES[p.payment_rule] || 'Data manual'}{p.payment_days > 0 ? ` · ${p.payment_days} dias` : ''}</p>
           <Label htmlFor="income-notes">Observações da comissão</Label>
           <Textarea id="income-notes" value={notes} onChange={e => setNotes(e.target.value)} disabled={!canManage} />
-          {canManage && <Button size="sm" disabled={disabled} onClick={() => mutation.mutate({ id: p.id, values: { internal_notes: notes || null } })}>Salvar observações</Button>}
+          {canManage && <div className="grid justify-items-center gap-2 pt-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center">
+            <Button type="button" size="sm" className="sm:col-start-2" disabled={disabled} onClick={() => mutation.mutate({ id: p.id, values: { internal_notes: notes || null } })}>
+              <Check aria-hidden="true" />Salvar observações
+            </Button>
+            {onEditSale && <Button type="button" size="sm" variant="outline" className="h-auto min-h-9 max-w-full whitespace-normal py-1.5 text-center sm:col-start-3 sm:justify-self-end sm:px-2" disabled={disabled} onClick={onEditSale}>
+              <Pencil aria-hidden="true" />Editar venda e comissão
+            </Button>}
+          </div>}
         </section>}
         {step === 1 && <section className="rounded-xl border p-4 space-y-3" aria-label="Recebimento">
           <h3 className="font-semibold">Recebimento</h3>
@@ -117,10 +122,16 @@ export function IncomeDetailsDialog({ entry, onClose, canManage, focus = 'all', 
             {received > 0 && remaining > 0 && status !== 'cancelled' && <p className="text-xs text-muted-foreground">
               {editingTotal ? 'Este valor substitui o total registrado.' : 'Preencha o valor só para registrar um novo pagamento. Em branco, você pode corrigir apenas a data já registrada.'}
             </p>}
-            <div className="flex justify-center"><Button type="submit" disabled={disabled || !receiptDirty}>{received > 0 ? 'Salvar recebimento' : 'Registrar recebimento'}</Button></div>
-            {received > 0 && <div className="flex flex-wrap justify-center gap-x-3">
-              {remaining > 0 && status !== 'cancelled' && <Button type="button" variant="link" size="sm" disabled={disabled} onClick={() => setCorrectTotal(v => !v)}>{editingTotal ? 'Registrar novo valor' : 'Corrigir valor já recebido'}</Button>}
-              <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => setCancel(true)}>Cancelar recebimento</Button>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              {received > 0 && <Button type="button" variant="outline" disabled={disabled} onClick={() => setCancel(true)}>
+                <X aria-hidden="true" />Cancelar recebimento
+              </Button>}
+              <Button type="submit" disabled={disabled || !receiptDirty}>
+                <Check aria-hidden="true" />{received > 0 ? 'Salvar recebimento' : 'Registrar recebimento'}
+              </Button>
+            </div>
+            {received > 0 && remaining > 0 && status !== 'cancelled' && <div className="flex justify-center">
+              <Button type="button" variant="link" size="sm" disabled={disabled} onClick={() => setCorrectTotal(v => !v)}>{editingTotal ? 'Registrar novo valor' : 'Corrigir valor já recebido'}</Button>
             </div>}
           </form>}
         </section>}
