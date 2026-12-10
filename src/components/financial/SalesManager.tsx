@@ -5,7 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import { format, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useQueryClient } from "@tanstack/react-query";
-import { Plus, Trash2, MapPin, User, Download, Loader2, ChevronDown, ChevronRight, Package, Pencil, FileText, FileSignature, Users, ShoppingBag, MoreHorizontal } from "lucide-react";
+import { Plus, Trash2, MapPin, User, Download, Loader2, ChevronDown, ChevronRight, Package, Pencil, FileText, FileSignature, Users, ShoppingBag, MoreHorizontal, Search } from "lucide-react";
 import { SaleContractDialog } from "@/components/financial/contracts/SaleContractDialog";
 import { useFinancialExport } from "@/hooks/useFinancialExport";
 import { ExportModal, type ExportFormat } from "@/components/financial/ExportModal";
@@ -52,6 +52,8 @@ import { usePermissions } from "@/hooks/usePermissions";
 import type { Sale, SaleFormData, SaleProductFormData, ProductType } from "@/types/financial";
 import { PRODUCT_TYPES } from "@/types/financial";
 import { isInMonth } from "@/utils/monthFilter";
+import { SalesOverviewCards } from "./SalesOverviewCards";
+import { saleMatchesClient, saleProductCommission, summarizeSalesPeriod } from "@/lib/salesPeriodMetrics";
 import { saleFinancialGap, SALE_GAP_MESSAGE } from "@/lib/saleFinancialStatus";
 import { toast } from "sonner";
 
@@ -75,6 +77,9 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   useEffect(() => {
     if (shouldDropDirectRecord(directSale, allSales)) setDirectSale(null);
   }, [directSale, allSales]);
+  const [clientSearch, setClientSearch] = useState("");
+  const visibleSales = useMemo(() => sales.filter(sale => saleMatchesClient(sale.client_name, clientSearch)), [sales, clientSearch]);
+  const salesMetrics = useMemo(() => summarizeSalesPeriod(allSales, saleProducts, viewMonth, viewYear), [allSales, saleProducts, viewMonth, viewYear]);
   const { closedOpportunities } = useClosedOpportunities();
   const { sellers } = useSellers();
   const { user } = useAuth();
@@ -167,26 +172,16 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
   const formatCurrency = (value: number) =>
     new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
 
-  const toggleSaleExpanded = (saleId: string) => {
-    const newExpanded = new Set(expandedSales);
-    if (newExpanded.has(saleId)) newExpanded.delete(saleId);
-    else newExpanded.add(saleId);
-    setExpandedSales(newExpanded);
+  const setSaleExpanded = (saleId: string, open: boolean) => {
+    setExpandedSales(previous => {
+      const next = new Set(previous);
+      if (open) next.add(saleId);
+      else next.delete(saleId);
+      return next;
+    });
   };
 
   const getProductsForSale = (saleId: string) => saleProducts.filter(p => p.sale_id === saleId);
-
-  const calculateProductCommission = (product: typeof saleProducts[0]) => {
-    const prodTaxes = Number((product as any).non_commissionable_taxes) || 0;
-    const base = Number(product.sale_price) - prodTaxes;
-    if (product.commission_type === 'percentage') return base * Number(product.commission_value) / 100;
-    return Number(product.commission_value);
-  };
-
-  const calculateSaleTotalCommission = (saleId: string) => {
-    const products = getProductsForSale(saleId);
-    return products.reduce((sum, p) => sum + calculateProductCommission(p), 0);
-  };
 
   const resetProductForm = () => {
     setProductStep(0);
@@ -518,12 +513,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
           </div>
         );
         if (toolbarEl) return createPortal(actions, toolbarEl);
-        return (
-          <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold">Vendas</h3>
-            {actions}
-          </div>
-        );
+        return <div className="flex justify-end">{actions}</div>;
       })()}
       <ExportModal open={showExport} onOpenChange={setShowExport} tabName="Vendas" onExport={handleExportSales} />
 
@@ -533,16 +523,19 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
         onCreated={(id) => setExpandedSales((prev) => new Set(prev).add(id))}
       />
 
-      {allSales.length > 0 && availableOpportunities.length > 0 && (
-        <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
-          <p className="text-sm text-muted-foreground mb-2">
-            <Download className="h-4 w-4 inline mr-1" />
-            {availableOpportunities.length} oportunidade(s) fechada(s) disponível(is) para importar
-          </p>
-        </div>
-      )}
+      <section aria-label="Indicadores de vendas"><SalesOverviewCards {...salesMetrics} /></section>
 
-      <div className="space-y-2">
+      <section className="space-y-3" aria-labelledby="finance-sales-heading">
+        <div>
+          <h3 id="finance-sales-heading" className="text-lg font-semibold">Vendas</h3>
+          <p className="text-sm text-muted-foreground">Clique em uma venda para ver ou adicionar serviços.</p>
+        </div>
+        <div className="relative w-full sm:max-w-sm">
+          <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input type="search" className="pl-9" aria-label="Buscar pelo nome do cliente" placeholder="Buscar pelo nome do cliente"
+            value={clientSearch} onChange={event => setClientSearch(event.target.value)} />
+        </div>
+        <div className="space-y-2">
         {sales.length === 0 ? (
           <div className="border border-dashed rounded-lg p-10 text-center space-y-3">
             <ShoppingBag className="h-8 w-8 mx-auto text-muted-foreground/60" />
@@ -562,92 +555,82 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
               <Plus className="h-4 w-4 mr-2" /> Nova Venda
             </Button>
           </div>
+        ) : visibleSales.length === 0 ? (
+          <div className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground" role="status">
+            Nenhuma venda encontrada para esse nome no período.
+          </div>
         ) : (<>
-          {sales.map((sale) => {
+          {visibleSales.map((sale) => {
             const products = getProductsForSale(sale.id);
             const isExpanded = expandedSales.has(sale.id);
-            const totalCommission = calculateSaleTotalCommission(sale.id);
+            const totalCommission = products.reduce((sum, product) => sum + saleProductCommission(product), 0);
+            const gap = saleFinancialGap(products.length, totalCommission);
 
             return (
-              <Collapsible key={sale.id} open={isExpanded} onOpenChange={() => toggleSaleExpanded(sale.id)}>
+              <Collapsible key={sale.id} open={isExpanded} onOpenChange={open => setSaleExpanded(sale.id, open)}>
                 <div className="border rounded-xl overflow-hidden bg-card shadow-sm hover:shadow-md transition-shadow">
-                  <CollapsibleTrigger asChild>
-                    <div className="flex items-center justify-between p-4 hover:bg-muted/50 cursor-pointer">
-                      <div className="flex items-center gap-4">
-                        {isExpanded ? <ChevronDown className="h-4 w-4 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 text-muted-foreground" />}
-                        <div>
-                          <div className="flex items-center gap-2">
+                  <div className="flex items-stretch transition-colors hover:bg-muted/40">
+                    <CollapsibleTrigger asChild>
+                      <button type="button" aria-label={`${isExpanded ? "Recolher serviços de" : "Ver serviços de"} ${sale.client_name}`}
+                        className="flex min-w-0 flex-1 cursor-pointer flex-wrap items-center gap-x-6 gap-y-2 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-4">
+                        <span className="min-w-0 flex-[1_1_15rem]">
+                          <span className="flex items-center gap-2">
                             <span
                               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-primary-foreground"
                               style={{ backgroundImage: "linear-gradient(135deg, hsl(var(--fin-vendas)), hsl(var(--fin-comissoes)))" }}
                             >
                               {(sale.client_name || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase()}
                             </span>
-                            <span className="font-semibold text-foreground">{sale.client_name}</span>
-                          </div>
-                          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <span className="min-w-0 break-words font-semibold text-foreground">{sale.client_name}</span>
+                          </span>
+                          <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
                             <MapPin className="h-3 w-3" /> {sale.destination}
-                            <span className="mx-2">•</span>
+                            <span aria-hidden="true">•</span>
                             {format(parseLocalDate(sale.sale_date), "dd/MM/yyyy", { locale: ptBR })}
                             {(sale as any).seller_id && (() => {
                               const seller = sellers.find(s => s.id === (sale as any).seller_id);
-                              return seller ? <><span className="mx-2">•</span><Users className="h-3 w-3" />{seller.name}</> : null;
+                              return seller ? <><span aria-hidden="true">•</span><Users className="h-3 w-3" />{seller.name}</> : null;
                             })()}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-4">
-                        <div className="text-right">
-                          <div className="font-medium">{formatCurrency(Number(sale.sale_amount))}</div>
-                          {products.length > 0 && (
-                            <div className="text-sm text-primary">Comissão: {formatCurrency(totalCommission)}</div>
-                          )}
-                          {(() => {
-                            const gap = saleFinancialGap(products.length, totalCommission);
-                            return gap ? (
-                              <div className="mt-1 max-w-[260px] text-xs text-muted-foreground" data-testid="sale-financial-gap">
-                                {SALE_GAP_MESSAGE[gap]}
-                              </div>
-                            ) : null;
-                          })()}
-                        </div>
-                        <div className="flex items-center gap-1 flex-wrap justify-end">
-                          <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">{products.length} produto(s)</span>
-                          <Button
-                            variant={products.length === 0 ? "default" : "outline"}
-                            size="sm"
-                            className="h-8 text-xs"
-                            onClick={(e) => { e.stopPropagation(); openAddProduct(sale.id); }}
-                          >
-                            <Plus className="h-3 w-3 mr-1" /> Produto
-                          </Button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-8 text-xs"
-                            title="Revisar e gerar contrato desta venda"
-                            onClick={(e) => { e.stopPropagation(); setContractSale(sale); }}
-                          >
-                            <FileSignature className="h-3 w-3 mr-1" /> Contrato
-                          </Button>
-                          <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); openEditSale(sale); }}>
-                            <Pencil className="h-4 w-4 text-muted-foreground" />
-                          </Button>
-                          <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); setDeleteId(sale.id); }}>
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
-                        </div>
-                      </div>
+                          </span>
+                        </span>
+                        <span className="min-w-0">
+                          <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                            <span className="whitespace-nowrap font-semibold tabular-nums">{formatCurrency(Number(sale.sale_amount))}</span>
+                            {products.length > 0 && <span className="whitespace-nowrap text-primary">Comissão: {formatCurrency(totalCommission)}</span>}
+                            <span data-testid={products.length === 0 ? "sale-financial-gap" : undefined} className="rounded bg-muted px-2 py-1 text-xs text-muted-foreground">
+                              {products.length === 0 ? "Nenhum produto cadastrado" : `${products.length} ${products.length === 1 ? "produto" : "produtos"}`}
+                            </span>
+                            <span className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-primary">
+                              {isExpanded ? "Recolher" : "Ver serviços"}
+                              <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                            </span>
+                          </span>
+                          {gap && products.length > 0 && <span className="mt-1 block text-xs text-muted-foreground" data-testid="sale-financial-gap">{SALE_GAP_MESSAGE[gap]}</span>}
+                        </span>
+                      </button>
+                    </CollapsibleTrigger>
+                    <div className="flex shrink-0 items-center gap-0.5 pr-2 sm:pr-3">
+                      <Button type="button" variant="ghost" size="icon" className="h-8 w-8" aria-label={`Editar venda de ${sale.client_name}`} onClick={() => openEditSale(sale)}>
+                        <Pencil className="h-4 w-4 text-muted-foreground" />
+                      </Button>
+                      <Button type="button" variant="ghost" size="icon" className="h-8 w-8" aria-label={`Excluir venda de ${sale.client_name}`} onClick={() => setDeleteId(sale.id)}>
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
                     </div>
-                  </CollapsibleTrigger>
-                  
+                  </div>
+
                   <CollapsibleContent>
                     <div className="border-t bg-muted/30 p-4">
-                      <div className="flex items-center justify-between mb-3">
-                        <h4 className="text-sm font-medium flex items-center gap-2"><Package className="h-4 w-4" /> Produtos da Venda</h4>
-                        <Button variant="outline" size="sm" onClick={() => openAddProduct(sale.id)}>
-                          <Plus className="h-3 w-3 mr-1" /> Adicionar Produto
-                        </Button>
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="flex items-center gap-2 text-sm font-medium"><Package className="h-4 w-4" /> Serviços da venda</h4>
+                        <div className="flex flex-wrap gap-2">
+                          <Button variant={products.length === 0 ? "default" : "outline"} size="sm" onClick={() => openAddProduct(sale.id)}>
+                            <Plus className="h-3 w-3 mr-1" /> {products.length === 0 ? "Adicionar primeiro produto" : "Adicionar produto"}
+                          </Button>
+                          <Button variant="outline" size="sm" onClick={() => setContractSale(sale)}>
+                            <FileSignature className="h-3 w-3 mr-1" /> Contrato
+                          </Button>
+                        </div>
                       </div>
                       
                       {products.length === 0 ? (
@@ -666,7 +649,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
                           </TableHeader>
                           <TableBody>
                             {products.map((product) => {
-                              const commission = calculateProductCommission(product);
+                              const commission = saleProductCommission(product);
                               return (
                                 <TableRow key={product.id}>
                                   <TableCell className="font-medium">{(product as any).service_label || PRODUCT_TYPES[product.product_type]}</TableCell>
@@ -700,7 +683,8 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
             );
           })}
         </>)}
-      </div>
+        </div>
+      </section>
 
       {/* Sale Dialog (Create/Edit) — isolated component with local state */}
       {isDialogOpen && (

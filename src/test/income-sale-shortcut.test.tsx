@@ -9,6 +9,7 @@ const { sales, saleProducts, updateSaleProduct } = vi.hoisted(() => {
   const sales = [
     { id: 'sale-one', client_name: 'Cliente Teste', destination: 'Praia do Forte', sale_date: '2026-12-03', sale_amount: 320 },
     { id: 'sale-two', client_name: 'Outro Teste', destination: 'Rio', sale_date: '2026-12-04', sale_amount: 100 },
+    { id: 'sale-empty', client_name: 'Venda sem produto', destination: 'Recife', sale_date: '2026-12-05', sale_amount: 0 },
   ];
   const saleProducts = [
     { id: 'service-one', sale_id: 'sale-one', product_type: 'transfer', description: 'Traslado teste', sale_price: 320, commission_type: 'percentage', commission_value: 15, requires_invoice: true, invoice_number: 'NF-TESTE', invoice_status: 'emitida', invoice_issued_date: '2026-12-05', payment_rule: 'after_invoice_issued', payment_days: 7, expected_date: '2026-12-12', sale: sales[0] },
@@ -107,5 +108,46 @@ describe('Edição de produto em Vendas', () => {
     expect(dialog.getByLabelText('Número da Nota')).toBeVisible();
     fireEvent.click(checkbox);
     expect(dialog.queryByLabelText('Número da Nota')).not.toBeInTheDocument();
+  });
+});
+
+describe('Lista de Vendas', () => {
+  it('searches customer names without accents and leaves the monthly indicators intact', () => {
+    setup('/financeiro?tab=vendas');
+    const overview = within(screen.getByRole('region', { name: 'Indicadores de vendas' }));
+    const search = screen.getByRole('searchbox', { name: 'Buscar pelo nome do cliente' });
+    const before = overview.getByText(/420,00/).textContent;
+    expect(within(screen.getByRole('region', { name: 'Vendas' })).getByRole('heading', { name: 'Vendas' })).toBeVisible();
+    expect(screen.getByText('Clique em uma venda para ver ou adicionar serviços.')).toBeVisible();
+    fireEvent.change(search, { target: { value: 'CLÍENTE teste' } });
+    expect(screen.getByRole('button', { name: 'Ver serviços de Cliente Teste' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Ver serviços de Outro Teste' })).not.toBeInTheDocument();
+    expect(overview.getByText(/420,00/).textContent).toBe(before);
+    fireEvent.change(search, { target: { value: 'Sem correspondência' } });
+    expect(screen.getByRole('status')).toHaveTextContent('Nenhuma venda encontrada');
+  });
+  it('opens when clicking the client name and keeps product/contract actions inside', () => {
+    setup('/financeiro?tab=vendas');
+    const disclosure = screen.getByRole('button', { name: 'Ver serviços de Cliente Teste' });
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Contrato' })).not.toBeInTheDocument();
+    fireEvent.click(within(disclosure).getByText('Cliente Teste'));
+    expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Recolher serviços de Cliente Teste' })).toBe(disclosure);
+    expect(screen.getByRole('button', { name: 'Adicionar produto' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Contrato' })).toBeVisible();
+    fireEvent.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir venda de Cliente Teste' }));
+    expect(screen.getByRole('alertdialog')).toBeVisible();
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+  });
+  it('explains an empty sale and reveals the primary add action when opened', () => {
+    setup('/financeiro?tab=vendas');
+    const disclosure = screen.getByRole('button', { name: 'Ver serviços de Venda sem produto' });
+    expect(within(disclosure).getByText('Nenhum produto cadastrado')).toBeVisible();
+    fireEvent.click(disclosure);
+    fireEvent.click(screen.getByRole('button', { name: 'Adicionar primeiro produto' }));
+    expect(screen.getByRole('dialog', { name: 'Adicionar Produto' })).toBeVisible();
   });
 });

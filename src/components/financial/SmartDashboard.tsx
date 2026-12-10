@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 import {
   Wallet, AlertTriangle, PiggyBank,
-  DollarSign, ArrowDownCircle, ArrowUpCircle,
-  ShoppingBag, Clock, ExternalLink, MoreHorizontal, Download,
+  Clock, ExternalLink, MoreHorizontal, Download,
 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { useFinancialExport } from "@/hooks/useFinancialExport";
@@ -15,6 +14,8 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useFinancial } from "@/hooks/useFinancial";
+import { SalesOverviewCards } from "./SalesOverviewCards";
+import { summarizeSalesPeriod } from "@/lib/salesPeriodMetrics";
 import { cn } from "@/lib/utils";
 import {
   computeMonthIncomeSummary,
@@ -60,19 +61,7 @@ export function SmartDashboard({ viewMonth, viewYear }: SmartDashboardProps) {
     ? `${viewYear + 1}-01-01`
     : `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-01`;
 
-  // Helpers
-  const calcProductCommission = (p: any) => {
-    const taxes = Number(p.non_commissionable_taxes) || 0;
-    const base = Number(p.sale_price) - taxes;
-    return p.commission_type === "percentage"
-      ? base * Number(p.commission_value) / 100
-      : Number(p.commission_value);
-  };
-
-  // Filtered data for the selected period
-  const periodSales = useMemo(() => sales.filter(s => s.sale_date >= periodStart && s.sale_date < periodEnd), [sales, periodStart, periodEnd]);
-  const periodSaleIds = useMemo(() => new Set(periodSales.map(s => s.id)), [periodSales]);
-  const periodProducts = useMemo(() => saleProducts.filter(p => periodSaleIds.has(p.sale_id)), [saleProducts, periodSaleIds]);
+  const salesMetrics = useMemo(() => summarizeSalesPeriod(sales, saleProducts, viewMonth, viewYear), [sales, saleProducts, viewMonth, viewYear]);
   const periodExpenses = useMemo(() => {
     // periodEnd é exclusivo (primeiro dia do mês seguinte). projectExpensesInRange
     // espera uma data final inclusiva, então passamos o último dia do mês corrente.
@@ -82,8 +71,6 @@ export function SmartDashboard({ viewMonth, viewYear }: SmartDashboardProps) {
   }, [expenseEntries, periodStart, viewMonth, viewYear]);
 
   // KPIs
-  const totalSold = periodSales.reduce((s, sale) => s + Number(sale.sale_amount), 0);
-  const totalCommission = periodProducts.reduce((s, p) => s + calcProductCommission(p), 0);
   const totalExpenses = periodExpenses.reduce((s, e) => s + Number(e.amount), 0);
 
   // Income statuses (mesmas regras do resumo financeiro do painel white label)
@@ -99,11 +86,7 @@ export function SmartDashboard({ viewMonth, viewYear }: SmartDashboardProps) {
 
 
   // Profit
-  const currentProfit = totalCommission - totalExpenses;
-
-  // Operational
-  const ticketMedio = periodSales.length > 0 ? totalSold / periodSales.length : 0;
-  const marginAvg = totalSold > 0 ? (totalCommission / totalSold) * 100 : 0;
+  const currentProfit = salesMetrics.totalCommission - totalExpenses;
 
   // Alerts
   const salesWithoutProducts = sales.filter(s => !saleProducts.some(p => p.sale_id === s.id));
@@ -192,55 +175,7 @@ export function SmartDashboard({ viewMonth, viewYear }: SmartDashboardProps) {
       {/* ===== VENDAS DO MÊS ===== */}
       <div>
         <h3 className="text-sm font-semibold text-muted-foreground mb-3">Vendas do mês</h3>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-                <ShoppingBag className="h-3.5 w-3.5" /> Vendas
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-xl font-bold">{periodSales.length}</div>
-              <p className="text-xs text-muted-foreground">no período</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-                <DollarSign className="h-3.5 w-3.5" /> Total vendido
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-xl font-bold">{fmt(totalSold)}</div>
-              <p className="text-xs text-muted-foreground">valor bruto</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-                <ArrowUpCircle className="h-3.5 w-3.5" /> Ticket médio
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-xl font-bold">{fmt(ticketMedio)}</div>
-              <p className="text-xs text-muted-foreground">por venda</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
-                <ArrowDownCircle className="h-3.5 w-3.5" /> Comissão média
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-xl font-bold">{totalSold > 0 ? `${marginAvg.toFixed(1)}%` : "—"}</div>
-              <p className="text-xs text-muted-foreground">média do período</p>
-            </CardContent>
-          </Card>
-        </div>
+        <SalesOverviewCards {...salesMetrics} />
       </div>
 
       {/* ===== PENDÊNCIAS ===== */}
