@@ -3392,16 +3392,43 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   padding-bottom: var(--bardelli-season-help-gap);
 }
 
-/* Bardelli: a foto ocupa a maior parte da faixa no desktop, sem cobrir o texto. */
-@media (min-width: 768px) {
-  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-newsletter-card > div:has(> .wl-bagagem-newsletter-panel) {
-    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
-  }
+/* Bardelli: a foto cobre todo o Grupo VIP; o texto fica sobre um degradê contínuo. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-newsletter-card > div:has(> .wl-bagagem-newsletter-panel) {
+  position: relative;
+  isolation: isolate;
+  display: block;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 34rem;
+  background-color: transparent;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel + div {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel + div img {
+  object-position: center;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel + div::after {
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: linear-gradient(90deg, rgb(0 0 0 / .79) 0%, rgb(0 0 0 / .73) 36%, rgb(0 0 0 / .30) 64%, transparent 100%);
+}
+@media (max-width: 767px) {
   .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel {
-    padding-inline-end: clamp(1rem, 2.5vw, 2rem);
+    padding: 2.5rem clamp(1.25rem, 6vw, 2rem) 4.25rem;
+  }
+  .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel + div img {
+    object-position: 48% center;
   }
   .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-bardelli #novidades .wl-bagagem-newsletter-panel + div::after {
-    width: clamp(2.5rem, 5vw, 4rem);
+    background: linear-gradient(180deg, rgb(0 0 0 / .72) 0%, rgb(0 0 0 / .69) 64%, rgb(0 0 0 / .24) 100%);
   }
 }
 
