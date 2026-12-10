@@ -194,16 +194,17 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
   const [category, setCategory] = useState(ALL);
   const [destination, setDestination] = useState(ALL);
   const [month, setMonth] = useState(ALL);
-  const options = useMemo(() => offerFilterOptions(offers), [offers]);
-  const visible = useMemo(
-    () =>
-      filterPublicOffers(offers, {
-        category: category === ALL ? null : category,
-        destination: destination === ALL ? null : destination,
-        month: month === ALL ? null : month,
-      }),
-    [offers, category, destination, month],
-  );
+  const { options, visible } = useMemo(() => {
+    const filters = {
+      category: category === ALL ? null : category,
+      destination: destination === ALL ? null : destination,
+      month: month === ALL ? null : month,
+    };
+    return {
+      options: offerFilterOptions(offers, filters),
+      visible: filterPublicOffers(offers, filters),
+    };
+  }, [offers, category, destination, month]);
 
   const legacy = (
     <Suspense fallback={null}>
