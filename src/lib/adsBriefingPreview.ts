@@ -14,7 +14,6 @@ import { EDITORIAL_ROSE } from "@/lib/agencyReferenceProfiles";
 import { IMM_FLIGHT_HOME_PREVIEW_HOST, IMM_FLIGHT_HOME_PREVIEW_ID } from "@/lib/immFlightSpotlight";
 import immFlightPreviewLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
 import bardelliLogo from "@/assets/whitelabel/logo-bardelli-viagens.png.asset.json";
-import bardelliBelemPhoto from "@/assets/whitelabel/100-limites/destino-portugal-torre-belem.jpg.asset.json";
 import bardelliNewsletterPhoto from "@/assets/whitelabel/hero-praia.jpg";
 import dricaNewsletterLondon from "@/assets/presentation/drica/london-newsletter.jpg";
 import pristurNewsletterWing from "@/assets/whitelabel/mundo-newsletter-wing.jpg.asset.json";
@@ -2627,8 +2626,8 @@ export const BARDELLI_MUNDO_PREVIEW_PROFILE: AgencySiteProfile = {
     submitLabel: "Confirmar e entrar no grupo",
     notice: "Ao confirmar, você autoriza a Bardelli Viagens a registrar seu cadastro e entrar em contato sobre o grupo.",
   },
-  // Imagem de destino do acervo compartilhado, sem marca ou retrato de outra agência.
-  newsletterMedia: { src: bardelliBelemPhoto.url, alt: "Torre de Belém às margens do rio Tejo, em Lisboa" },
+  // Foto enviada para a seção do grupo de WhatsApp da Bardelli.
+  newsletterMedia: { src: "/bardelli-viagens/grupo-whatsapp-asa-entardecer.png", alt: "Asa de avião vista pela janela ao pôr do sol" },
   hero: bardelliMundoLegacy.hero?.map((slide, index) => ({
     ...slide, focalPoint: undefined,
     image: (["caribeMexico", "heroVarenna", "heroSantoriniShip"] as const)[index] ?? slide.image,
