@@ -411,22 +411,14 @@ export interface OfferFilters {
 }
 
 /** Opções dos filtros vêm só das ofertas ativas recebidas (dinâmicas). */
-export function offerFilterOptions(offers: PublicOffer[]) {
-  const categories = new Set<string>();
-  const destinations = new Set<string>();
-  const months = new Set<string>();
-  for (const o of offers) {
-    if (o.category) categories.add(o.category);
-    if (o.destination?.trim()) destinations.add(o.destination.trim());
-    const mk = monthKey(o.travel_start);
-    if (mk) months.add(mk);
-  }
-  const sort = (a: string, b: string) => a.localeCompare(b, "pt-BR");
-  return {
-    categories: [...categories].sort(sort),
-    destinations: [...destinations].sort(sort),
-    months: [...months].sort(),
-  };
+export function offerFilterOptions(offers: PublicOffer[], { category, destination, month }: OfferFilters = {}) {
+  // Cada lista respeita os outros dois filtros e permite trocar a própria seleção.
+  const categories = filterPublicOffers(offers, { destination, month }).map(o => o.category);
+  const destinations = filterPublicOffers(offers, { category, month }).map(o => o.destination?.trim());
+  const months = filterPublicOffers(offers, { category, destination }).map(o => monthKey(o.travel_start));
+  const distinct = (values: (string | null | undefined)[]) =>
+    [...new Set(values.filter((v): v is string => !!v))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  return { categories: distinct(categories), destinations: distinct(destinations), months: distinct(months) };
 }
 
 export function filterPublicOffers(offers: PublicOffer[], f: OfferFilters): PublicOffer[] {

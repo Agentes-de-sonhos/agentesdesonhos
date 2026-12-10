@@ -1,6 +1,6 @@
 import { useOfferCardScroll } from "@/components/offers/useOfferScroll";
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
@@ -259,19 +259,29 @@ export function OfferCard({ offer, href, creditOnPhoto = false, subtleCoverCredi
 export default function AgencyOffersPage({ info, basePath = "" }: { info: AgencyDomainInfo; basePath?: string }) {
   const { data: allOffers = [], isLoading } = usePublicOffers(info.hostname);
   const offers = useMemo(() => allOffers.filter((o) => offerInChannel(o, "ofertas")), [allOffers]);
-  const [category, setCategory] = useState(ALL);
-  const [destination, setDestination] = useState(ALL);
-  const [month, setMonth] = useState(ALL);
-  const options = useMemo(() => offerFilterOptions(offers), [offers]);
-  const visible = useMemo(
-    () =>
-      filterPublicOffers(offers, {
-        category: category === ALL ? null : category,
-        destination: destination === ALL ? null : destination,
-        month: month === ALL ? null : month,
-      }),
-    [offers, category, destination, month],
-  );
+  const [search, setSearch] = useSearchParams();
+  const category = search.get("categoria") || ALL;
+  const destination = search.get("destino") || ALL;
+  const month = search.get("mes") || ALL;
+
+  function changeFilter(key: "categoria" | "destino" | "mes", value: string) {
+    const next = new URLSearchParams(search);
+    if (value === ALL) next.delete(key);
+    else next.set(key, value);
+    setSearch(next, { preventScrollReset: true });
+  }
+
+  const { options, visible } = useMemo(() => {
+    const filters = {
+      category: category === ALL ? null : category,
+      destination: destination === ALL ? null : destination,
+      month: month === ALL ? null : month,
+    };
+    return {
+      options: offerFilterOptions(offers, filters),
+      visible: filterPublicOffers(offers, filters),
+    };
+  }, [offers, category, destination, month]);
 
   const legacy = (secondary = false) => (
     <Suspense fallback={null}>
@@ -309,9 +319,9 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
         <p className="mt-2 max-w-2xl text-muted-foreground">Oportunidades de viagem selecionadas pela nossa equipe.</p>
 
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
-          <FilterSelect label="Categoria" value={category} onChange={setCategory} items={options.categories.map((c) => [c, c])} />
-          <FilterSelect label="Destino" value={destination} onChange={setDestination} items={options.destinations.map((d) => [d, d])} />
-          <FilterSelect label="Mês da viagem" value={month} onChange={setMonth} items={options.months.map((m) => [m, monthLabel(m)])} />
+          <FilterSelect label="Categoria" value={category} onChange={value => changeFilter("categoria", value)} items={options.categories.map((c) => [c, c])} />
+          <FilterSelect label="Destino" value={destination} onChange={value => changeFilter("destino", value)} items={options.destinations.map((d) => [d, d])} />
+          <FilterSelect label="Mês da viagem" value={month} onChange={value => changeFilter("mes", value)} items={options.months.map((m) => [m, monthLabel(m)])} />
         </div>
 
         {visible.length === 0 ? (
