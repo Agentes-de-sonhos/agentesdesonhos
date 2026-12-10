@@ -270,18 +270,18 @@ export function InlineFlightPhotoCredit({ image }: { image: string }) {
   </p>;
 }
 
-export function ImmFlightPhotoCredits({ images }: { images: string[] }) {
+export function ImmFlightPhotoCredits({ images, onPhoto = false }: { images: string[]; onPhoto?: boolean }) {
   const photos = [...new Map(images.map(image => [photoKey(image), image])).entries()]
     .filter(([key]) => Object.prototype.hasOwnProperty.call(credits, key));
   if (!photos.length) return null;
 
   const creditLink = "inline-flex items-center gap-1 rounded-sm font-medium text-slate-700 underline decoration-slate-300 underline-offset-2 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
   return (
-    <div className="mt-1 flex justify-end">
+    <div className={onPhoto ? "absolute bottom-2 right-2 z-20" : "mt-1 flex justify-end"}>
       <Dialog>
         <DialogTrigger asChild>
-          <button type="button" className="inline-flex min-h-8 items-center gap-1.5 rounded-sm px-0.5 text-xs text-slate-600 underline underline-offset-2 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <Camera size={14} aria-hidden /> Créditos das fotos
+          <button type="button" className={onPhoto ? "inline-flex min-h-8 items-center gap-1 rounded-md bg-black/70 px-2 text-xs text-white hover:bg-black/90 focus-visible:ring-2 focus-visible:ring-white" : "inline-flex min-h-8 items-center gap-1.5 rounded-sm px-0.5 text-xs text-slate-600 underline underline-offset-2 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"}>
+            <Camera size={14} aria-hidden /> {onPhoto ? "Crédito da foto" : "Créditos das fotos"}
           </button>
         </DialogTrigger>
         <DialogContent

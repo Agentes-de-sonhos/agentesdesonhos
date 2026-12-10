@@ -61,6 +61,7 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
   const content = <>
     <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-slate-50">
       {row.image ? <img src={row.image} alt="" width={400} height={220} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" /> : <div aria-hidden className="grid h-full place-items-center bg-primary/10 text-primary"><Plane size={32} /></div>}
+      {row.image && <ImmFlightPhotoCredits images={[row.image]} onPhoto />}
     </div>
     <div className={"flex flex-1 flex-col " + (full ? "p-5" : "p-4")}>
       <h3 className="text-lg font-semibold leading-snug text-slate-950">{row.destination}</h3>
