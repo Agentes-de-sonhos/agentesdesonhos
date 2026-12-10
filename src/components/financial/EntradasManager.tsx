@@ -1,4 +1,4 @@
-import { useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { usePermissions } from "@/hooks/usePermissions";
 import { IncomeDetailsDialog, type IncomeDialogFocus } from "./IncomeDetailsDialog";
@@ -45,7 +45,7 @@ import {
 } from "@/lib/financialMonthSummary";
 
 
-export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; viewYear?: number } = {}) {
+export function EntradasManager({ viewMonth, viewYear, periodSelector }: { viewMonth?: number; viewYear?: number; periodSelector?: ReactNode } = {}) {
   const { incomeEntries: storedEntries, saleProducts, sales, createIncome, updateIncome, deleteIncome, isCreating, isUpdating, financialError } = useFinancial();
   const [params, setParams] = useSearchParams();
   const { can } = usePermissions();
@@ -269,6 +269,18 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
 
   return (
     <div className="space-y-4">
+      {!financialError && allIncomeEntries.length > 0 && (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" />Já no bolso</CardTitle></CardHeader><CardContent><div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{formatCurrency(totalReceived)}</div><p className="text-xs text-muted-foreground">{allMonths ? "todos os meses" : "no mês selecionado"}</p></CardContent></Card>
+          <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><Clock className="h-4 w-4 text-amber-500" />A caminho</CardTitle></CardHeader><CardContent><div className="text-xl font-bold text-amber-600 dark:text-amber-400">{formatCurrency(totalPending)}</div><p className="text-xs text-muted-foreground">{pending.length} pendente{pending.length !== 1 ? "s" : ""}</p></CardContent></Card>
+          <Card className={cn(totalOverdue > 0 && "ring-1 ring-destructive/30")}><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-destructive" />Atrasadas</CardTitle></CardHeader><CardContent><div className={cn("text-xl font-bold", totalOverdue > 0 ? "text-destructive" : "text-muted-foreground")}>{formatCurrency(totalOverdue)}</div><p className="text-xs text-muted-foreground">{overdue.length} entrada{overdue.length !== 1 ? "s" : ""}</p></CardContent></Card>
+          <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Pendentes de nota fiscal</CardTitle></CardHeader><CardContent><div className="text-xl font-bold">{incomeEntries.filter(pendingInvoice).length}</div><Button size="sm" variant="link" onClick={() => { setFilter('nf', 'pending'); }}>Ver pendências</Button></CardContent></Card>
+        </div>
+      )}
+      <div className="flex flex-nowrap items-center gap-3">
+        <h3 className="text-xl font-semibold leading-tight sm:text-2xl">Entradas</h3>
+        {periodSelector}
+      </div>
       {financialError ? <div role="alert" className="rounded-xl border p-6">Não foi possível carregar as entradas. <Button variant="outline" onClick={() => invalidateFinancial()}>Tentar novamente</Button></div> : allIncomeEntries.length === 0 ? (
         <div className="border border-dashed rounded-lg p-10 text-center space-y-3">
           <ArrowUpCircle className="h-8 w-8 mx-auto text-muted-foreground/60" />
@@ -283,16 +295,9 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
           </Button>
         </div>
       ) : (<>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-500" />Já no bolso</CardTitle></CardHeader><CardContent><div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{formatCurrency(totalReceived)}</div><p className="text-xs text-muted-foreground">{allMonths ? "todos os meses" : "no mês selecionado"}</p></CardContent></Card>
-        <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><Clock className="h-4 w-4 text-amber-500" />A caminho</CardTitle></CardHeader><CardContent><div className="text-xl font-bold text-amber-600 dark:text-amber-400">{formatCurrency(totalPending)}</div><p className="text-xs text-muted-foreground">{pending.length} pendente{pending.length !== 1 ? "s" : ""}</p></CardContent></Card>
-        <Card className={cn(totalOverdue > 0 && "ring-1 ring-destructive/30")}><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-destructive" />Atrasadas</CardTitle></CardHeader><CardContent><div className={cn("text-xl font-bold", totalOverdue > 0 ? "text-destructive" : "text-muted-foreground")}>{formatCurrency(totalOverdue)}</div><p className="text-xs text-muted-foreground">{overdue.length} entrada{overdue.length !== 1 ? "s" : ""}</p></CardContent></Card>
-        <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Pendentes de nota fiscal</CardTitle></CardHeader><CardContent><div className="text-xl font-bold">{incomeEntries.filter(pendingInvoice).length}</div><Button size="sm" variant="link" onClick={() => { setFilter('nf', 'pending'); }}>Ver pendências</Button></CardContent></Card>
-      </div>
       <Tabs value={entryTab} onValueChange={v => setFilter('entrada', v)} className="space-y-3">
-        <h3 className="text-lg font-semibold">Entradas</h3>
-        <div role="group" aria-label="Filtros e ações de entradas" className="flex flex-wrap items-center gap-2">
-          <TabsList aria-label="Status do recebimento" className="grid h-auto w-full grid-cols-2 min-[420px]:grid-cols-4 sm:inline-flex sm:h-10 sm:w-auto sm:shrink-0">
+        <div role="group" aria-label="Filtros e ações de entradas" className="flex min-w-0 max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto overscroll-x-contain p-0.5">
+          <TabsList aria-label="Status do recebimento" className="inline-flex h-9 shrink-0 [&>button]:px-2">
             <TabsTrigger value="todas">Todas</TabsTrigger>
             <TabsTrigger value="pendentes" className="gap-1">
               A Receber
@@ -301,20 +306,20 @@ export function EntradasManager({ viewMonth, viewYear }: { viewMonth?: number; v
             <TabsTrigger value="recebidas">Recebidas</TabsTrigger>
             <TabsTrigger value="atrasadas">Atrasadas</TabsTrigger>
           </TabsList>
-          <Input className="w-full min-w-0 sm:w-auto sm:min-w-48 sm:flex-[1_1_13rem]" aria-label="Buscar entradas" placeholder="Cliente, fornecedor ou descrição" value={search} onChange={e => setFilter('busca', e.target.value)} />
-          <Select value={invoiceFilter} onValueChange={v => setFilter('nf', v)}><SelectTrigger className="w-full sm:w-52" aria-label="Filtrar notas fiscais"><SelectValue /></SelectTrigger><SelectContent className="min-w-[12rem]">
+          <Input className="h-9 w-48 shrink-0 lg:w-52 xl:w-56" aria-label="Buscar entradas" placeholder="Cliente, fornecedor ou descrição" value={search} onChange={e => setFilter('busca', e.target.value)} />
+          <Select value={invoiceFilter} onValueChange={v => setFilter('nf', v)}><SelectTrigger className="h-9 w-44 shrink-0 px-2.5" aria-label="Filtrar notas fiscais"><SelectValue /></SelectTrigger><SelectContent className="min-w-[12rem]">
             <SelectItem value="all">Todas as notas fiscais</SelectItem><SelectItem value="required">Serviços com nota fiscal</SelectItem><SelectItem value="pending">Pendentes de NF</SelectItem>
             {Object.entries(INVOICE_LABELS).map(([key,label]) => <SelectItem key={key} value={key}>{label}</SelectItem>)}
           </SelectContent></Select>
-          <Button variant={invoiceFilter === 'pending' ? 'default' : 'outline'} aria-pressed={invoiceFilter === 'pending'} onClick={() => setFilter('nf', invoiceFilter === 'pending' ? 'all' : 'pending')}>Pendentes de NF</Button>
-          <Button variant={allMonths ? 'default' : 'outline'} aria-pressed={allMonths} onClick={() => setFilter('meses', allMonths ? '' : 'todos')}>Todos os meses</Button>
-          <div className="ml-auto flex shrink-0 items-center gap-1">
-            <Button disabled={!canManage} onClick={() => { resetForm(); setIsDialogOpen(true); }}>
-              <Plus className="h-4 w-4 mr-2" /> Nova Entrada
+          <Button size="sm" className="shrink-0" variant={invoiceFilter === 'pending' ? 'default' : 'outline'} aria-pressed={invoiceFilter === 'pending'} onClick={() => setFilter('nf', invoiceFilter === 'pending' ? 'all' : 'pending')}>Pendentes de NF</Button>
+          <Button size="sm" className="shrink-0" variant={allMonths ? 'default' : 'outline'} aria-pressed={allMonths} onClick={() => setFilter('meses', allMonths ? '' : 'todos')}>Todos os meses</Button>
+          <div className="ml-auto flex shrink-0 items-center gap-0.5">
+            <Button size="sm" disabled={!canManage} onClick={() => { resetForm(); setIsDialogOpen(true); }}>
+              <Plus className="h-4 w-4" /> Nova Entrada
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Mais ações de entradas">
+                <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="Mais ações de entradas">
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>

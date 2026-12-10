@@ -151,7 +151,7 @@ export default function Financeiro() {
     }, { replace: true });
   };
 
-  const showPeriodSelector = true;
+  const monthBesideEntries = activeTab === "entradas";
   const [showMore, setShowMore] = useState(false);
   const [toolbarEl, setToolbarEl] = useState<HTMLDivElement | null>(null);
   const periodShort = `${MONTH_NAMES[viewMonth].slice(0, 3)}/${String(viewYear).slice(-2)}`;
@@ -170,12 +170,52 @@ export default function Financeiro() {
   const tabClass = (_isActive: boolean) =>
     "flex h-10 min-w-10 items-center justify-center gap-2 px-2.5 2xl:px-4 rounded-xl text-sm font-semibold transition-all whitespace-nowrap hover:-translate-y-0.5 hover:shadow-md";
 
+  const periodSelector = (
+    <div className="flex shrink-0 items-center gap-2" role="group" aria-label="Selecionar mês">
+      <div className="flex h-10 items-center gap-0.5 rounded-xl border bg-background p-1 shadow-sm">
+        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary" onClick={goToPrevMonth} aria-label="Mês anterior">
+          <ChevronLeft className="h-4 w-4" />
+        </Button>
+        <div className="whitespace-nowrap px-2 text-center text-sm font-bold text-primary">
+          <span className="hidden 2xl:inline">{periodLabel}</span>
+          <span className="2xl:hidden">{periodShort}</span>
+        </div>
+        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary" onClick={goToNextMonth} aria-label="Próximo mês">
+          <ChevronRight className="h-4 w-4" />
+        </Button>
+      </div>
+      {!isCurrentMonth && (
+        <Tip label="Voltar para o mês atual">
+          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={goToCurrentMonth} aria-label="Hoje">
+            <Calendar className="h-4 w-4" />
+          </Button>
+        </Tip>
+      )}
+    </div>
+  );
+
+  const overviewButton = (
+      <Tip label="Visão Geral">
+        <button
+          className={tabClass(activeTab === "dashboard")}
+          style={tabStyle("dashboard", activeTab === "dashboard")}
+          onClick={() => handleTabChange("dashboard")}
+          role={monthBesideEntries ? "tab" : undefined}
+          aria-selected={monthBesideEntries ? activeTab === "dashboard" : undefined}
+          aria-label="Visão Geral"
+        >
+          <LayoutDashboard className="h-5 w-5 2xl:h-[18px] 2xl:w-[18px]" />
+          <span className="hidden 2xl:inline">Visão Geral</span>
+        </button>
+      </Tip>
+  );
+
   return (
     <DashboardLayout>
       <div className="space-y-4 animate-fade-in relative">
         <PermissionGate permission="financial.access">
         <TooltipProvider delayDuration={80}>
-        <div className="flex flex-wrap xl:flex-nowrap items-center gap-3">
+        <div className={cn("flex gap-3", monthBesideEntries ? "flex-col items-start" : "flex-wrap items-center xl:flex-nowrap")}>
           <div className="flex w-full xl:w-auto min-w-0 shrink items-center gap-2.5">
             <DollarSign className="h-8 w-8 shrink-0 text-primary" />
             <div className="min-w-0">
@@ -184,46 +224,18 @@ export default function Financeiro() {
             </div>
           </div>
 
-          {showPeriodSelector && (
-            <div className="flex shrink-0 items-center gap-2">
-              <div className="flex h-10 items-center gap-0.5 rounded-xl border bg-background p-1 shadow-sm">
-              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary" onClick={goToPrevMonth} aria-label="Mês anterior">
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-              <div className="whitespace-nowrap px-2 text-center text-sm font-bold text-primary">
-                <span className="hidden 2xl:inline">{periodLabel}</span>
-                <span className="2xl:hidden">{periodShort}</span>
-              </div>
-              <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary" onClick={goToNextMonth} aria-label="Próximo mês">
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-              </div>
-              {!isCurrentMonth && (
-                <Tip label="Voltar para o mês atual">
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={goToCurrentMonth} aria-label="Hoje">
-                    <Calendar className="h-4 w-4" />
-                  </Button>
-                </Tip>
-              )}
-              <Tip label="Visão Geral">
-                <button
-                  className={tabClass(activeTab === "dashboard")}
-                  style={tabStyle("dashboard", activeTab === "dashboard")}
-                  onClick={() => handleTabChange("dashboard")}
-                  aria-label="Visão Geral"
-                >
-                  <LayoutDashboard className="h-5 w-5 2xl:h-[18px] 2xl:w-[18px]" />
-                  <span className="hidden 2xl:inline">Visão Geral</span>
-                </button>
-              </Tip>
-            </div>
-          )}
+          {!monthBesideEntries && <div className="flex shrink-0 items-center gap-2">
+            {periodSelector}
+            {overviewButton}
+          </div>}
+
 
           <div
             className="flex min-w-0 max-w-full overflow-x-auto shrink-0 flex-nowrap items-center gap-2 py-1"
             role="tablist"
             aria-label="Seções da Gestão Financeira"
           >
+            {monthBesideEntries && overviewButton}
             {[...MAIN_TABS.filter(t => transition.legacy || !["comissoes", "notas-fiscais"].includes(t.key)), ...MORE_TABS.filter(t => t.key === activeTab)].map(tab => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.key;
@@ -247,7 +259,7 @@ export default function Financeiro() {
               <Tip label="Mais seções">
                 <DropdownMenuTrigger asChild>
                   <button
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                     aria-label="Mais seções"
                   >
                     <ChevronRight className={cn("h-5 w-5 transition-transform", showMore && "rotate-90")} />
@@ -273,7 +285,7 @@ export default function Financeiro() {
             </DropdownMenu>
           </div>
 
-          <div ref={setToolbarEl} className="ml-auto flex shrink-0 flex-nowrap items-center gap-1.5">
+          <div ref={setToolbarEl} className={cn("ml-auto flex shrink-0 flex-nowrap items-center gap-1.5", monthBesideEntries && "hidden")}>
             {activeTab === "dashboard" && (
               <div className="flex items-center gap-1.5">
                 <Tip label="Nova Venda">
@@ -313,7 +325,7 @@ export default function Financeiro() {
               {activeTab === "dashboard" && (
                 <SmartDashboard viewMonth={viewMonth} viewYear={viewYear} />
               )}
-              {activeTab === "entradas" && <EntradasManager viewMonth={viewMonth} viewYear={viewYear} />}
+              {activeTab === "entradas" && <EntradasManager viewMonth={viewMonth} viewYear={viewYear} periodSelector={<TooltipProvider delayDuration={80}>{periodSelector}</TooltipProvider>} />}
               {activeTab === "despesas" && <SmartExpenseManager viewMonth={viewMonth} viewYear={viewYear} />}
               {activeTab === "faturas" && <InvoicesManager viewMonth={viewMonth} viewYear={viewYear} />}
               {activeTab === "vendas" && <SalesManager toolbarEl={toolbarEl} viewMonth={viewMonth} viewYear={viewYear} onMonthChange={(m, y) => { setViewMonth(m); setViewYear(y); }} />}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useSearchParams } from 'react-router-dom';
@@ -150,4 +151,24 @@ describe('Lista de Vendas', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Adicionar primeiro produto' }));
     expect(screen.getByRole('dialog', { name: 'Adicionar Produto' })).toBeVisible();
   });
+});
+
+it('keeps the period control beside Entradas and the filters and actions in one toolbar', () => {
+  function PeriodView() {
+    const [changed, setChanged] = useState(false);
+    return <EntradasManager viewMonth={changed ? 1 : 12} viewYear={changed ? 2027 : 2026}
+      periodSelector={<button onClick={() => setChanged(true)}>Próximo mês</button>} />;
+  }
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><PeriodView /></MemoryRouter></QueryClientProvider>);
+  const heading = screen.getByRole('heading', { name: 'Entradas' });
+  const nextMonth = within(heading.parentElement!).getByRole('button', { name: 'Próximo mês' });
+  const toolbar = screen.getByRole('group', { name: 'Filtros e ações de entradas' });
+  expect(toolbar).toHaveClass('flex-nowrap');
+  expect(within(toolbar).getByRole('textbox', { name: 'Buscar entradas' })).toBeVisible();
+  expect(within(toolbar).getByRole('button', { name: 'Nova Entrada' })).toBeVisible();
+  expect(within(toolbar).getByRole('button', { name: 'Mais ações de entradas' })).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Abrir detalhes de Traslado teste' })).toBeInTheDocument();
+  fireEvent.click(nextMonth);
+  expect(screen.queryByRole('button', { name: 'Abrir detalhes de Traslado teste' })).not.toBeInTheDocument();
+  expect(screen.getByText('Nenhuma entrada encontrada')).toBeVisible();
 });
