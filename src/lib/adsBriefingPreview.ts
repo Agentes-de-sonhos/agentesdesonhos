@@ -1355,7 +1355,7 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
     title: "Siga-nos nas redes",
     links: [{ network: "instagram", url: "https://www.instagram.com/karibuviagens/" }],
   },
-  newsletterMedia: { src: pristurNewsletterWing.url, alt: "Asa de avião vista da janela durante o voo" },
+  newsletterMedia: { src: "/karibu/novidades-asa-aviao.webp", alt: "Asa de avião ao pôr do sol vista da janela" },
   inspirationDialog: {
     title: "Receba as novidades da Karibu",
     description: "Preencha seu contato para receber dicas e oportunidades de viagem da Karibu.",

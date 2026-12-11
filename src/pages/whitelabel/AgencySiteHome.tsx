@@ -2252,6 +2252,33 @@ export default function AgencySiteHome({
         const shoppingSignup = profile.key === "shoppingOfficial";
         const directGroup = shoppingSignup ? null : safeWhatsappGroupUrl(profile.newsletterDirectGroupUrl);
         const luxuryMedia = profile.key === "luxuryCurated" ? profile.newsletterMedia : undefined;
+        if (karibu && profile.newsletterMedia) {
+          const media = profile.newsletterMedia;
+          return (
+            <Fragment key={key}>
+              <section id="novidades" className="bg-white">
+                <div className={`${container} ${compactSpacing ? "pt-8 pb-14 md:pt-12 md:pb-24" : "py-14 md:py-24"}`}>
+                  <div className="grid min-w-0 overflow-hidden rounded-2xl border border-border/60 bg-white lg:items-center" data-karibu-newsletter-art>
+                    <div className="min-w-0 bg-white p-6 sm:p-8 lg:z-10 lg:col-start-1 lg:row-start-1 lg:ml-9 lg:my-6 lg:w-[min(42%,27rem)] lg:rounded-2xl lg:shadow-lg">
+                      <p className="wl-kicker inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" /> {copy.kicker ?? "Novidades da agência"}
+                      </p>
+                      <h2 className="mt-3 text-pretty text-3xl font-semibold leading-tight text-foreground md:text-[clamp(2rem,3vw,2.6rem)]">
+                        {copy.title ?? "Receba novidades e oportunidades"}
+                      </h2>
+                      <p className="mt-4 text-pretty text-[15px] leading-relaxed text-muted-foreground">{copy.subtitle}</p>
+                      <Button size="lg" className="wl-inspiration-cta mt-6 min-h-12 w-full rounded-xl bg-primary px-6 text-primary-foreground hover:bg-primary/90 sm:w-auto" onClick={() => setInspirationOpen(true)}>
+                        {copy.cta ?? "Quero me cadastrar"} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </div>
+                    <img src={media.src} alt={media.alt} loading="lazy" decoding="async" width={1398} height={569} className="block h-auto w-full object-contain lg:col-start-1 lg:row-start-1" />
+                  </div>
+                </div>
+              </section>
+              {profile.socialStrip && <SocialStrip strip={profile.socialStrip} />}
+            </Fragment>
+          );
+        }
         if (editorial && profile.newsletterMedia && !luxuryMedia) {
           const media = profile.newsletterMedia;
           return (
