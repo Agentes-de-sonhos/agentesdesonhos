@@ -1,13 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { format, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft, ArrowRight, Calendar as CalendarIcon, Check, ChevronRight,
   Download, FileText, Loader2, MapPin, Package, Pencil, Plus, Receipt, Search, Wallet,
-  Trash2, User as UserIcon, Users, Wand2,
+  Trash2, User as UserIcon, Users, Wand2, Sparkles,
 } from "lucide-react";
 
+import { SaleAiImportDialog } from "./import/SaleAiImportDialog";
+import { saleDraftPayload, type ImportedSaleDraft } from "@/lib/saleAiImport";
+import { saveSaleAiProduct } from "@/lib/saveSaleAiProduct";
+import { usePermissions } from "@/hooks/usePermissions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -50,6 +54,8 @@ import { PRODUCT_TYPES } from "@/types/financial";
 
 // ------------- types -------------
 
+type SaleOrigin = "manual" | "crm" | "ai";
+
 type WizardStep = "origin" | "locate" | "sources" | "confirm" | "client" | "destination" | "date" | "products" | "review";
 const MANUAL_STEPS: WizardStep[] = ["origin", "client", "destination", "date", "products", "review"];
 const CRM_STEPS: WizardStep[] = ["origin", "locate", "sources", "confirm", "review"];
@@ -82,6 +88,7 @@ type DraftProduct = SaleProductFormData & {
   source_kind?: string;
   source_service_id?: string | null;
   source_provenance?: Record<string, unknown>;
+  _fromAi?: boolean;
 };
 
 const defaultProduct = (): DraftProduct => ({
@@ -197,9 +204,17 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
   const { data: serviceRules } = useSupplierServiceRules();
   const [step, setStep] = useState<WizardStep>("origin");
   const [submitting, setSubmitting] = useState(false);
+  const { can } = usePermissions();
+  const canImportAi = can("financial.access") && can("sales.create") && can("ai.use");
+  const [aiSource, setAiSource] = useState<"origin" | "products" | null>(null);
+  const persistedSale = useRef<string | null>(null);
+  const requestedSaleId = useRef<string | null>(null);
+  const savedProducts = useRef(new Set<string>());
+  const persistedProductIds = useRef(new Map<string, string>());
+  const isSubmitting = useRef(false);
 
   // step 1
-  const [origin, setOrigin] = useState<"manual" | "crm">("manual");
+  const [origin, setOrigin] = useState<SaleOrigin>("manual");
   // multi-source import state
   const [searchTerm, setSearchTerm] = useState("");
   const [candidate, setCandidate] = useState<OperationCandidate | null>(null);
@@ -227,6 +242,12 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
     if (open) {
       setStep("origin");
       setOrigin("manual");
+      setAiSource(null);
+      persistedSale.current = null;
+      requestedSaleId.current = null;
+      savedProducts.current.clear();
+      persistedProductIds.current.clear();
+      isSubmitting.current = false;
       setClient(null);
       setDestination("");
       setSaleDate(new Date().toISOString().split("T")[0]);
@@ -345,7 +366,7 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
 
   const canAdvance = (): boolean => {
     switch (step) {
-      case "origin": return origin === "manual" || origin === "crm";
+      case "origin": return origin !== "ai" || canImportAi;
       case "locate": return !!candidate;
       // Carteira e Orçamento são opcionais: basta o bundle ter resolvido.
       case "sources": return !bundleLoading;
@@ -360,6 +381,7 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
   };
 
   const next = () => {
+    if (step === "origin" && origin === "ai") { setAiSource("origin"); return; }
     const i = stepOrder.indexOf(step);
     if (i < stepOrder.length - 1) setStep(stepOrder[i + 1]);
   };
@@ -387,6 +409,17 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
     setEditingProduct(null);
   };
 
+  const receiveAiDrafts = (items: ImportedSaleDraft[], suggestedDestination?: string) => {
+    setProducts(prev => [...prev, ...items.map(d => ({ ...saleDraftPayload(d), _tempId: d._tempId, _fromAi: true }))]);
+    if (aiSource === "origin") {
+      if (suggestedDestination) setDestination(d => d || suggestedDestination);
+      setStep("client");
+    }
+  };
+  const closeOrContinue = (value: boolean) => {
+    if (!isSubmitting.current && !aiSource) onOpenChange(value);
+  };
+
   // ---------- final submit ----------
 
   const syncSellerExpense = async (saleId: string, amount: number) => {
@@ -410,16 +443,20 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
   };
 
   const handleCreate = async () => {
-    if (!client) return;
+    if (!client || isSubmitting.current) return;
     const missing = products.find(productCommissionMissing);
     if (missing) {
       toast({ title: "Comissão a definir", description: `Defina a comissão de "${missing.description || missing.service_label || "produto"}" antes de concluir.`, variant: "destructive" });
       return;
     }
+    isSubmitting.current = true;
     setSubmitting(true);
     try {
+      const isAiSale = products.some(p => p._fromAi) || !!requestedSaleId.current;
+      if (isAiSale && !requestedSaleId.current) requestedSaleId.current = crypto.randomUUID();
       const isImport = origin === "crm" && !!candidate;
-      const sale: any = await createSale({
+      const payload = {
+        ...(isAiSale ? { id: requestedSaleId.current } : {}),
         client_name: client.name,
         destination,
         sale_amount: totals.sale,
@@ -448,20 +485,38 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
               },
             }
           : {}),
-      } as any);
-      if (!sale?.id) throw new Error("Falha ao criar venda");
+      };
+      let saleId = persistedSale.current;
+      if (!saleId) {
+        try {
+          saleId = (await createSale(payload as any))?.id ?? null;
+        } catch (error) {
+          if (!isAiSale || !requestedSaleId.current) throw error;
+          const prior = await supabase.from("sales").select("id").eq("id", requestedSaleId.current).maybeSingle();
+          if (prior.error || !prior.data) throw error;
+          saleId = prior.data.id;
+        }
+        if (isAiSale) persistedSale.current = saleId;
+      }
+      if (!saleId) throw new Error("Falha ao criar venda");
 
       for (const p of products) {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { _tempId, ...rest } = p;
-        const payload = finalizeProductCommission(rest as any);
-        await createSaleProduct({ saleId: sale.id, ...payload } as any);
+        const { _tempId, _fromAi, ...data } = p;
+        if (isAiSale) {
+          if (savedProducts.current.has(_tempId)) continue;
+          const productId = persistedProductIds.current.get(_tempId) || (_fromAi ? _tempId : crypto.randomUUID());
+          persistedProductIds.current.set(_tempId, productId);
+          await saveSaleAiProduct(createSaleProduct, saleId, productId, data);
+          savedProducts.current.add(_tempId);
+        } else {
+          const productPayload = finalizeProductCommission(data as any);
+          await createSaleProduct({ saleId, ...productPayload } as any);
+        }
       }
 
-      await syncSellerExpense(sale.id, totals.sale);
-
+      await syncSellerExpense(saleId, totals.sale);
       toast({ title: "Venda criada", description: "A venda foi cadastrada com sucesso." });
-      onCreated?.(sale.id);
+      onCreated?.(saleId);
       onOpenChange(false);
     } catch (e: any) {
       const duplicated = e?.code === "23505" || /duplicate key|import_fingerprint/i.test(e?.message || "");
@@ -469,17 +524,20 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
         title: duplicated ? "Operação já importada" : "Erro ao criar venda",
         description: duplicated
           ? "Já existe uma venda criada a partir destas mesmas fontes."
-          : e?.message || "Tente novamente",
+          : persistedSale.current
+            ? "A venda já foi criada. Tente continuar para salvar os serviços restantes, sem criar outra venda."
+            : e?.message || "Tente novamente",
         variant: "destructive",
       });
     } finally {
+      isSubmitting.current = false;
       setSubmitting(false);
     }
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+    <Dialog open={open} onOpenChange={closeOrContinue}>
+      <DialogContent className="max-h-[90dvh] w-[calc(100%_-_1.5rem)] overflow-y-auto rounded-2xl sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Wand2 className="h-5 w-5 text-primary" />
@@ -506,7 +564,7 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
 
         <div className="py-2 min-h-[280px]">
           {step === "origin" && (
-            <StepOrigin value={origin} onChange={setOrigin} />
+            <StepOrigin value={origin} onChange={setOrigin} canImportAi={canImportAi} />
           )}
           {step === "locate" && (
             <StepLocateOperation
@@ -565,6 +623,7 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
               products={products}
               totals={totals}
               onAdd={openAddProduct}
+              onImportAi={canImportAi ? () => setAiSource("products") : undefined}
               onEdit={openEditProduct}
               onRemove={removeProduct}
             />
@@ -584,16 +643,16 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
               sellerCommission={sellerCommission}
               setSellerCommission={setSellerCommission}
               importSourceLabel={origin === "crm" ? importSourceLabel : undefined}
-              onAddProduct={openAddProduct}
-              onEditProduct={openEditProduct}
-              onRemoveProduct={removeProduct}
+              onAddProduct={persistedSale.current ? undefined : openAddProduct}
+              onEditProduct={persistedSale.current ? undefined : openEditProduct}
+              onRemoveProduct={persistedSale.current ? undefined : removeProduct}
             />
           )}
         </div>
 
         <DialogFooter className="border-t pt-3">
           <div className="flex w-full items-center justify-between gap-2">
-            <Button variant="ghost" onClick={back} disabled={stepIndex === 0 || submitting}>
+            <Button variant="ghost" onClick={back} disabled={stepIndex === 0 || submitting || !!persistedSale.current}>
               <ArrowLeft className="h-4 w-4 mr-1" /> Voltar
             </Button>
             {step !== "review" ? (
@@ -603,7 +662,7 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
             ) : (
               <Button onClick={handleCreate} disabled={submitting || products.length === 0 || !client}>
                 {submitting ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Check className="h-4 w-4 mr-2" />}
-                Criar venda
+                {persistedSale.current ? "Continuar salvamento" : "Criar venda"}
               </Button>
             )}
           </div>
@@ -614,8 +673,10 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
             initial={editingProduct}
             onCancel={() => setEditingProduct(null)}
             onSave={saveProduct}
+            onImportAi={canImportAi ? () => setAiSource("products") : undefined}
           />
         )}
+        {aiSource && <SaleAiImportDialog mode="create" onClose={() => setAiSource(null)} onConfirm={receiveAiDrafts} />}
       </DialogContent>
     </Dialog>
   );
@@ -623,47 +684,27 @@ export function NewSaleWizard({ open, onOpenChange, onCreated }: NewSaleWizardPr
 
 // ------------- step components -------------
 
-function StepOrigin({ value, onChange }: { value: "manual" | "crm"; onChange: (v: "manual" | "crm") => void }) {
-  return (
-    <div className="space-y-4">
-      <div>
-        <h3 className="text-base font-semibold">Como você deseja criar esta venda?</h3>
-        <p className="text-sm text-muted-foreground">Escolha por onde começar.</p>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <button
-          type="button"
-          onClick={() => onChange("manual")}
-          className={cn(
-            "flex flex-col items-start gap-2 rounded-lg border-2 p-4 text-left transition-colors",
-            value === "manual" ? "border-primary bg-primary/5" : "border-muted hover:border-muted-foreground/30",
-          )}
-        >
-          <div className="flex items-center gap-2 font-medium">
-            <UserIcon className="h-4 w-4 text-primary" /> Criar nova venda manualmente
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Selecione um cliente e cadastre os serviços vendidos passo a passo.
-          </p>
-        </button>
-        <button
-          type="button"
-          onClick={() => onChange("crm")}
-          className={cn(
-            "flex flex-col items-start gap-2 rounded-lg border-2 p-4 text-left transition-colors",
-            value === "crm" ? "border-primary bg-primary/5" : "border-muted hover:border-muted-foreground/30",
-          )}
-        >
-          <div className="flex items-center gap-2 font-medium">
-            <Download className="h-4 w-4 text-primary" /> Importar de uma operação
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Buscar no CRM, Carteira Digital e Orçamentos e importar os serviços já cadastrados.
-          </p>
-        </button>
-      </div>
+function StepOrigin({ value, onChange, canImportAi }: { value: SaleOrigin; onChange: (v: SaleOrigin) => void; canImportAi: boolean }) {
+  const options = [
+    { key: "manual" as const, title: "Criar manualmente", icon: UserIcon, description: "Selecione o cliente e cadastre os serviços passo a passo." },
+    { key: "crm" as const, title: "Importar", icon: Download, description: "Busque no CRM, na Carteira Digital e em Orçamentos para importar os serviços já cadastrados." },
+    ...(canImportAi ? [{ key: "ai" as const, title: "Importar com IA", icon: Sparkles, description: "Cole um texto ou envie até cinco arquivos. Revise os serviços antes de salvar." }] : []),
+  ];
+  return <div className="space-y-4">
+    <div>
+      <h3 className="text-base font-semibold">Como você deseja criar esta venda?</h3>
+      <p className="text-sm text-muted-foreground">Escolha por onde começar.</p>
     </div>
-  );
+    <div className={cn("grid gap-3", canImportAi ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+      {options.map(({ key, title, icon: Icon, description }) => <button key={key} type="button" aria-pressed={value === key} onClick={() => onChange(key)}
+        className={cn("flex flex-col items-start gap-2 rounded-xl border-2 p-3.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:p-4",
+          value === key ? "border-primary bg-primary/5" : "border-muted hover:border-primary/35")}>
+        <span className="inline-flex rounded-lg bg-primary/10 p-2 text-primary"><Icon className="h-4 w-4" /></span>
+        <span className="font-semibold leading-tight">{title}</span>
+        <span className="text-xs leading-relaxed text-muted-foreground">{description}</span>
+      </button>)}
+    </div>
+  </div>;
 }
 
 function StepClient({
@@ -825,11 +866,12 @@ function StepDate({
 }
 
 function StepProducts({
-  products, totals, onAdd, onEdit, onRemove,
+  products, totals, onAdd, onEdit, onRemove, onImportAi,
 }: {
   products: DraftProduct[];
   totals: { sale: number; taxes: number; base: number; commission: number };
   onAdd: () => void;
+  onImportAi?: () => void;
   onEdit: (p: DraftProduct) => void;
   onRemove: (id: string) => void;
 }) {
@@ -838,6 +880,9 @@ function StepProducts({
       <div>
         <h3 className="text-base font-semibold">Quais produtos ou serviços foram vendidos?</h3>
         <p className="text-sm text-muted-foreground">Adicione cada serviço da venda.</p>
+        {onImportAi && <Button type="button" className="mt-2" size="sm" variant="outline" onClick={onImportAi}>
+          <Sparkles className="h-4 w-4" /> Importar com IA
+        </Button>}
       </div>
 
       {products.length === 0 ? (
@@ -1074,11 +1119,12 @@ const PRODUCT_STEP_ORDER: ProductStep[] = [
 ];
 
 function ProductWizard({
-  initial, onCancel, onSave,
+  initial, onCancel, onSave, onImportAi,
 }: {
   initial: DraftProduct;
   onCancel: () => void;
   onSave: (p: DraftProduct) => void;
+  onImportAi?: () => void;
 }) {
   const { data: termsData } = useAgencySupplierTerms();
   const [data, setData] = useState<DraftProduct>(initial);
@@ -1147,6 +1193,9 @@ function ProductWizard({
             <Package className="h-5 w-5 text-primary" />
             Adicionar produto
           </DialogTitle>
+          {onImportAi && <Button type="button" size="sm" variant="outline" className="mt-1 self-start" onClick={onImportAi}>
+            <Sparkles className="h-4 w-4" /> Importar com IA
+          </Button>}
           {commissionConfirmDialog}
           <Progress value={progress} className="h-1.5 mt-2" />
         </DialogHeader>

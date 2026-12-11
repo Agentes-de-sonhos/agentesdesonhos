@@ -6,7 +6,7 @@ import { useSearchParams } from "react-router-dom";
 import { format, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useQueryClient } from "@tanstack/react-query";
-import { Plus, Trash2, MapPin, User, Download, Loader2, ChevronDown, ChevronRight, Package, Pencil, FileText, FileSignature, Users, ShoppingBag, MoreHorizontal, Search } from "lucide-react";
+import { Plus, Trash2, MapPin, User, Download, Loader2, ChevronDown, ChevronRight, Package, Pencil, FileText, FileSignature, Users, ShoppingBag, MoreHorizontal, Search, Sparkles } from "lucide-react";
 import { SaleContractDialog } from "@/components/financial/contracts/SaleContractDialog";
 import { useFinancialExport } from "@/hooks/useFinancialExport";
 import { ExportModal, type ExportFormat } from "@/components/financial/ExportModal";
@@ -19,6 +19,9 @@ import { useAgencySupplierTerms } from "@/hooks/useAgencySupplierTerms";
 import { ServiceSelect } from "@/components/financial/commission/ServiceSelect";
 import { SaleCommissionFields, useCommissionSuggestion } from "@/components/financial/commission/SaleCommissionFields";
 import { finalizeProductCommission, kindFromStored, legacyServiceKey, validateSaleCommission } from "@/lib/supplierCommissionRules";
+import { SaleAiImportDialog } from "./import/SaleAiImportDialog";
+import { saleDraftPayload, type ImportedSaleDraft } from "@/lib/saleAiImport";
+import { saveSaleAiProduct } from "@/lib/saveSaleAiProduct";
 import { NewSaleWizard } from "@/components/financial/NewSaleWizard";
 import { SaleFormDialog } from "@/components/financial/SaleFormDialog";
 import { parseLocalDate } from "@/lib/dateParsing";
@@ -92,6 +95,9 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
   const [isWizardOpen, setIsWizardOpen] = useState(false);
   const [isProductDialogOpen, setIsProductDialogOpen] = useState(false);
   const [selectedSaleId, setSelectedSaleId] = useState<string | null>(null);
+  const [aiSaleId, setAiSaleId] = useState<string | null>(null);
+  const aiSavedProducts = useRef(new Set<string>());
+  const canImportAi = can("financial.access") && can("sales.edit") && can("ai.use");
   const [expandedSales, setExpandedSales] = useState<Set<string>>(new Set());
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [contractSale, setContractSale] = useState<Sale | null>(null);
@@ -322,6 +328,21 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
     resetProductForm();
     setSelectedSaleId(saleId);
     setIsProductDialogOpen(true);
+  };
+
+  const importProductsToSale = async (items: ImportedSaleDraft[]) => {
+    if (!aiSaleId || !canImportAi) throw new Error("Você não pode importar para esta venda.");
+    // Keep successful IDs on a partial failure, so retrying saves only what is missing.
+    for (const item of items) {
+      if (aiSavedProducts.current.has(item._tempId)) continue;
+      try {
+        await saveSaleAiProduct(createSaleProduct, aiSaleId, item._tempId, saleDraftPayload(item));
+        aiSavedProducts.current.add(item._tempId);
+      } catch {
+        const saved = items.filter(d => aiSavedProducts.current.has(d._tempId)).length;
+        throw new Error(saved ? `${saved} de ${items.length} serviço(s) já foram salvos. Tente novamente para salvar os restantes sem duplicar.` : "Nenhum serviço deste lote foi salvo. Confira a conexão e tente novamente.");
+      }
+    }
   };
 
   const handleDelete = async () => {
@@ -702,6 +723,10 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
         <DialogContent className="sm:max-w-2xl max-h-[90dvh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editingProductId ? "Editar Produto" : "Adicionar Produto"}</DialogTitle>
+            {!editingProductId && selectedSaleId && canImportAi && <Button type="button" size="sm" variant="outline" className="self-start"
+              onClick={() => { aiSavedProducts.current.clear(); setAiSaleId(selectedSaleId); }}>
+              <Sparkles className="h-4 w-4" /> Importar com IA
+            </Button>}
             {editingProductId && <DialogDescription>Revise o serviço e salve na última etapa.</DialogDescription>}
           </DialogHeader>
 
@@ -844,6 +869,9 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
           </DialogFooter>}
         </DialogContent>
       </Dialog>
+
+      {aiSaleId && <SaleAiImportDialog mode="edit" onClose={() => setAiSaleId(null)} onConfirm={importProductsToSale} />}
+
 
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <AlertDialogContent>

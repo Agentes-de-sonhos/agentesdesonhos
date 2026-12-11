@@ -15,10 +15,11 @@ interface Props {
   /** Chaves que não podem ser escolhidas (ex.: já usadas em outra linha da tabela). */
   disabledKeys?: string[];
   placeholder?: string;
+  allowCreate?: boolean;
 }
 
 /** Seleção de serviço do catálogo da agência, com criação inline sem fechar o formulário. */
-export function ServiceSelect({ value, onChange, disabledKeys = [], placeholder = "Selecione o serviço" }: Props) {
+export function ServiceSelect({ value, onChange, disabledKeys = [], placeholder = "Selecione o serviço", allowCreate = true }: Props) {
   const { catalog } = useServiceCatalog();
   const create = useCreateServiceType();
   const [open, setOpen] = useState(false);
@@ -61,7 +62,7 @@ export function ServiceSelect({ value, onChange, disabledKeys = [], placeholder 
           )}
         </SelectContent>
       </Select>
-      <Popover open={open} onOpenChange={setOpen}>
+      {allowCreate && <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button type="button" variant="outline" size="icon" aria-label="Criar novo serviço" title="Criar novo serviço">
             <Plus className="h-4 w-4" />
@@ -87,7 +88,7 @@ export function ServiceSelect({ value, onChange, disabledKeys = [], placeholder 
             {dup ? "Usar existente" : create.isPending ? "Criando..." : "Criar serviço"}
           </Button>
         </PopoverContent>
-      </Popover>
+      </Popover>}
     </div>
   );
 }
