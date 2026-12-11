@@ -6,17 +6,17 @@ import type { TripFlightSegment } from "@/types/trip";
 type Segment = Partial<TripFlightSegment>;
 const tSegment = createTranslator({
   "pt-BR": {
-    segment: "Trecho {n}", departure: "Saída", arrival: "Chegada",
+    segment: "Trecho {n} · conexão", departure: "Saída", arrival: "Chegada",
     dateMissing: "Data não informada", oneDay: "+1 dia", days: "+{n} dias",
     connection: "Conexão em {place}",
   },
   "it-IT": {
-    segment: "Tratta {n}", departure: "Partenza", arrival: "Arrivo",
+    segment: "Tratta {n} · coincidenza", departure: "Partenza", arrival: "Arrivo",
     dateMissing: "Data non indicata", oneDay: "+1 giorno", days: "+{n} giorni",
     connection: "Coincidenza a {place}",
   },
   "en-US": {
-    segment: "Leg {n}", departure: "Departure", arrival: "Arrival",
+    segment: "Leg {n} · connection", departure: "Departure", arrival: "Arrival",
     dateMissing: "Date not provided", oneDay: "+1 day", days: "+{n} days",
     connection: "Connection in {place}",
   },
@@ -50,11 +50,11 @@ function layoverMinutes(previous: Segment, current: Segment) {
 }
 
 export function CurtiFlightConnection({ previous, current, locale }: { previous?: Segment; current: Segment; locale: PublicLocale }) {
-  if (!previous) return null;
+  if (!previous || current.segment_type !== "conexao") return null;
   const airport = previous.destination_airport?.trim().toUpperCase();
   if (!airport || airport !== current.origin_airport?.trim().toUpperCase()) return null;
   const minutes = layoverMinutes(previous, current);
-  if (minutes === null ? current.segment_type !== "conexao" : minutes <= 0 || minutes > 36 * 60 || (current.segment_type !== "conexao" && current.segment_type !== "volta")) return null;
+  if (minutes !== null && (minutes <= 0 || minutes > 36 * 60)) return null;
   const place = current.origin_city || previous.destination_city || airport;
   const duration = minutes !== null && (minutes >= 60 ? `${Math.floor(minutes / 60)}h${minutes % 60 ? ` ${minutes % 60}min` : ""}` : `${minutes}min`);
   return <div data-testid="curti-flight-connection" className="flex items-center justify-center gap-2 rounded-xl bg-primary/5 px-3 py-2 text-center text-xs font-medium text-foreground/90">
@@ -69,8 +69,8 @@ function airportLabel(code?: string, city?: string) {
     : city || "—";
 }
 
-export function CurtiFlightSegment({ segment: seg, index, label, fallbackAirline, locale }: {
-  segment: Segment; index: number; label: string; fallbackAirline?: string; locale: PublicLocale;
+export function CurtiFlightSegment({ segment: seg, connectionLeg, label, fallbackAirline, locale }: {
+  segment: Segment; connectionLeg?: number; label: string; fallbackAirline?: string; locale: PublicLocale;
 }) {
   const t = tSegment(locale);
   const airline = seg.airline || fallbackAirline;
@@ -81,8 +81,9 @@ export function CurtiFlightSegment({ segment: seg, index, label, fallbackAirline
 
   return <>
     <div className="mb-3 flex min-h-9 items-center justify-between gap-2 border-b border-border pb-3 sm:mb-4 sm:pb-4">
-      <span className="shrink-0 rounded-md bg-primary/10 px-2 py-1 text-xs font-bold uppercase text-primary">
-        {seg.segment_type === "conexao" ? t("segment", { n: index + 1 }) : label}
+      <span className="min-w-0 rounded-md bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
+        <span className="uppercase">{label}</span>
+        {connectionLeg && <span className="block text-[0.6875rem] font-medium">{t("segment", { n: connectionLeg })}</span>}
       </span>
       {(airline || seg.flight_number) && <div className="flex min-w-0 items-center justify-end gap-1.5 text-right text-xs font-semibold sm:gap-2 sm:text-sm">
         <AirlineLogo airline={airline} flightNumber={seg.flight_number} size={30} className="rounded-none border-0 bg-transparent" />

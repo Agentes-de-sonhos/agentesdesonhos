@@ -119,7 +119,7 @@ export function renderFlightPdf(service: TripService, ctx: PdfServiceContext): {
     + codeBox([[t("fldLocalizador"), data.locator_code]]);
 
   const segHtml = segments.map((seg) => {
-    const kind = seg.segment_type === "volta" ? t("segVolta") : seg.segment_type === "conexao" ? t("segConexao") : t("fldIda");
+    const kind = seg.segment_type === "volta" ? t("segVolta") : seg.segment_type === "interno" ? t("segInterno") : seg.segment_type === "conexao" ? t("segConexao") : t("fldIda");
     const airline = [seg.airline || data.main_airline || data.airline, seg.flight_number].filter(Boolean).join(" · ");
     const end = (code?: string, name?: string, city?: string, time?: string, align = "left") =>
       `<div class="seg-end" style="text-align:${align};"><p class="seg-time">${esc(time || "—")}</p><p class="seg-code">${esc(code || "")}</p><p class="muted seg-city">${esc(city || publicAirportText({ code, customName: name, city }) || "")}</p></div>`;

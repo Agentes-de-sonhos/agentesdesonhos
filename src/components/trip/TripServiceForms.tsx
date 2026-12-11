@@ -45,7 +45,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import type { TripServiceType } from "@/types/trip";
+import type { TripFlightSegment, TripServiceType } from "@/types/trip";
 import { Badge } from "@/components/ui/badge";
 import { useCallback, useRef } from "react";
 import { resolveAirlineDisplay } from "@/lib/airlines";
@@ -176,7 +176,7 @@ const flightSchema = z.object({
 interface FlightSegmentInput {
   origin_airport: string; origin_city: string; destination_airport: string; destination_city: string;
   flight_date: string; arrival_date?: string; departure_time: string; arrival_time: string; flight_number: string;
-  airline: string; terminal: string; gate: string; segment_type: 'ida' | 'conexao' | 'volta';
+  airline: string; terminal: string; gate: string; segment_type: TripFlightSegment['segment_type'];
 }
 
 interface FlightPassengerInput {
@@ -366,17 +366,13 @@ function FlightForm({ onSubmit, onCancel, isLoading, defaultValues, isEditing, i
       }
 
       // Subsequent import: append imported segments to existing ones
-      const appended = incoming.map((s) => {
+      const appended = incoming.map((s, idx) => {
         const next = mapImportToSegment(s);
-        next.segment_type = 'volta';
+        next.segment_type = idx === 0 ? 'volta' : 'conexao';
         return next;
       });
-      const combined = [...current, ...appended];
-      // Re-label: first = ida, last = volta, middle = conexao
-      combined.forEach((m, idx) => {
-        m.segment_type = idx === 0 ? 'ida' : idx === combined.length - 1 ? 'volta' : 'conexao';
-      });
-      return combined;
+      // Keep types that were already chosen in the editor.
+      return [...current, ...appended];
     });
 
     // Update main fields from first/last segment of incoming data
@@ -632,6 +628,7 @@ function FlightForm({ onSubmit, onCancel, isLoading, defaultValues, isEditing, i
                   <SelectContent>
                     <SelectItem value="ida">Ida</SelectItem>
                     <SelectItem value="conexao">Conexão</SelectItem>
+                    <SelectItem value="interno">Voo interno</SelectItem>
                     <SelectItem value="volta">Volta</SelectItem>
                   </SelectContent>
                 </Select>

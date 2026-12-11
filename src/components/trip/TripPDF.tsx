@@ -146,7 +146,7 @@ function getServiceDetails(service: TripService, locale: PublicLocale = "pt-BR")
       if (data.segments?.length > 0) {
         details.push(t("detailsTrechosSeparator"));
         data.segments.forEach((seg: any, i: number) => {
-          const segType = seg.segment_type === 'ida' ? t("fldIda") : seg.segment_type === 'conexao' ? t("segConexao") : t("segVolta");
+          const segType = seg.segment_type === 'ida' ? t("fldIda") : seg.segment_type === 'interno' ? t("segInterno") : seg.segment_type === 'conexao' ? t("segConexao") : t("segVolta");
           details.push(`${segType}: ${publicAirportText({ code: seg.origin_airport, customName: seg.origin_airport_name, city: seg.origin_city })} → ${publicAirportText({ code: seg.destination_airport, customName: seg.destination_airport_name, city: seg.destination_city })} • ${seg.flight_date ? formatDate(seg.flight_date, locale) : ''} ${seg.departure_time || ''} → ${seg.arrival_time || ''} • ${seg.airline || ''} ${seg.flight_number || ''}`);
         });
       } else {

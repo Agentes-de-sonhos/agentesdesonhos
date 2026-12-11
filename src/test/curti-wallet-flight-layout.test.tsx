@@ -46,13 +46,28 @@ describe("layout compacto de passagens", () => {
     expect(outbound.getByText("LATAM · 1234")).toBeVisible();
     expect(outbound.getByText("LATAM · 1234").parentElement?.querySelector("img")).toBeInTheDocument();
     expect(screen.getByTestId("curti-flight-connection")).toHaveTextContent("Conexão em Cidade de Conexão · 2h 10min");
-    expect(connection.getByText("Trecho 2")).toBeVisible();
+    expect(connection.getByText("Trecho 2 · conexão")).toBeVisible();
     expect(connection.getByTestId("curti-flight-arrival-date")).not.toHaveTextContent("+1 dia");
     expect(screen.getByText("TESTXX")).toBeVisible();
   });
 
+  it("separa ida, conexão, voo interno e volta sem deduzir conexão só pelo aeroporto", () => {
+    render(<PublicFlightCard layout="curti" access={access} service={{
+      id: "mixed-flight", service_type: "flight", service_data: { segments: [
+        first, second,
+        { ...second, segment_type: "interno", origin_airport: "CCC", destination_airport: "DDD", departure_time: "16:00" },
+        { ...second, segment_type: "volta", origin_airport: "DDD", destination_airport: "AAA", departure_time: "18:00" },
+      ] },
+    } as unknown as TripService} />);
+    expect(within(screen.getByRole("region", { name: "Voo 2" })).getByText("Ida")).toBeVisible();
+    expect(within(screen.getByRole("region", { name: "Voo 3" })).getByText("Voo interno")).toBeVisible();
+    expect(within(screen.getByRole("region", { name: "Voo 4" })).getByText("Volta")).toBeVisible();
+    expect(screen.getAllByTestId("curti-flight-connection")).toHaveLength(1);
+    expect(screen.getByRole("heading", { name: "Origem ⇄ Destino" })).toBeInTheDocument();
+  });
+
   it("não presume data por comparação de relógios em fusos distintos", () => {
-    render(<CurtiFlightSegment segment={{...first, arrival_date: undefined}} index={0} locale="pt-BR" label="Ida" />);
+    render(<CurtiFlightSegment segment={{...first, arrival_date: undefined}} locale="pt-BR" label="Ida" />);
     expect(screen.getByTestId("curti-flight-arrival-date")).toHaveTextContent("Data não informada");
     expect(screen.queryByText("+1 dia")).toBeNull();
   });

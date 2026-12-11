@@ -64,7 +64,7 @@ function mapFlight(d: FlightData): { type: TripServiceType; data: TripServiceDat
       airline: d.airline || "",
       terminal: "",
       gate: "",
-      segment_type: "conexao",
+      segment_type: "interno",
     });
   });
   ret.forEach((leg, i) => {
@@ -82,7 +82,7 @@ function mapFlight(d: FlightData): { type: TripServiceType; data: TripServiceDat
       airline: d.airline || "",
       terminal: "",
       gate: "",
-      segment_type: "volta",
+      segment_type: i === 0 ? "volta" : "conexao",
     });
   });
 

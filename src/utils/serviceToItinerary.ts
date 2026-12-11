@@ -28,7 +28,7 @@ function extractFlightActivities(service: TripService): ServiceActivity[] {
   if (data.segments && data.segments.length > 0) {
     for (const seg of data.segments) {
       if (!seg.flight_date) continue;
-      const segLabel = seg.segment_type === 'ida' ? 'Ida' : seg.segment_type === 'volta' ? 'Volta' : 'Conexão';
+      const segLabel = seg.segment_type === 'ida' ? 'Ida' : seg.segment_type === 'volta' ? 'Volta' : seg.segment_type === 'interno' ? 'Voo interno' : 'Conexão';
       activities.push({
         title: `✈️ Voo ${seg.origin_city || seg.origin_airport} → ${seg.destination_city || seg.destination_airport}`,
         description: `${segLabel} • ${seg.airline || data.main_airline || ''} ${seg.flight_number || ''}\nSaída: ${seg.departure_time || '—'} | Chegada: ${seg.arrival_time || '—'}`.trim(),

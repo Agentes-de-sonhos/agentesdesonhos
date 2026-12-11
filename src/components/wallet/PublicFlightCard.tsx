@@ -41,6 +41,18 @@ export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "
   const [boardingOpen, setBoardingOpen] = useState(false);
   const route = publicFlightRoute(data);
   const segments = publicFlightSegments(data);
+  // Each explicitly selected non-connection type starts its own group.
+  let group: Partial<TripFlightSegment>["segment_type"];
+  let leg = 0;
+  const labels = segments.map((segment) => {
+    if (segment.segment_type !== "conexao") {
+      group = segment.segment_type;
+      leg = 1;
+      return { label: t(group === "volta" ? "segVolta" : group === "interno" ? "segInterno" : "fldIda") };
+    }
+    leg += 1;
+    return { label: t(group === "ida" ? "fldIda" : group === "volta" ? "segVolta" : group === "interno" ? "segInterno" : "segConexao"), connectionLeg: group ? leg : undefined };
+  });
   const date = (value?: string) => value ? formatPublicShortDate(value, locale) || value : "";
   const dates = Array.from(new Set(segments.map((s) => date(s.flight_date)).filter(Boolean)));
   const images = service.image_urls?.length ? service.image_urls : service.image_url ? [service.image_url] : [];
@@ -77,9 +89,9 @@ export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "
       {segments.map((seg, i) => <Fragment key={i}>
         {layout === "curti" && <CurtiFlightConnection previous={segments[i - 1]} current={seg} locale={locale} />}
         <section className="rounded-2xl border border-border bg-card p-4 sm:p-5" aria-label={`${t("fldVoo")} ${i + 1}`}>
-        {layout === "curti" ? <CurtiFlightSegment segment={seg} index={i} label={seg.segment_type === "volta" ? t("segVolta") : t("fldIda")} fallbackAirline={data.main_airline || data.airline} locale={locale} /> : <>
+        {layout === "curti" ? <CurtiFlightSegment segment={seg} label={labels[i].label} connectionLeg={labels[i].connectionLeg} fallbackAirline={data.main_airline || data.airline} locale={locale} /> : <>
         {(() => {
-          const label = <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase text-primary">{seg.segment_type === "volta" ? t("segVolta") : seg.segment_type === "conexao" ? t("segConexao") : t("fldIda")}{seg.flight_date ? ` · ${date(seg.flight_date)}` : ""}</span>;
+          const label = <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase text-primary">{seg.segment_type === "conexao" ? t("segConexao") : labels[i].label}{seg.flight_date ? ` · ${date(seg.flight_date)}` : ""}</span>;
           const airline = <span className="inline-flex items-center gap-2 text-sm font-semibold"><AirlineLogo airline={seg.airline || data.main_airline || data.airline} flightNumber={seg.flight_number} />{seg.airline || data.main_airline || data.airline}{seg.flight_number ? ` · ${seg.flight_number}` : ""}</span>;
           const arrivalDate = resolveArrivalDate(seg);
           const nextDay = !!arrivalDate && arrivalDate !== seg.flight_date;

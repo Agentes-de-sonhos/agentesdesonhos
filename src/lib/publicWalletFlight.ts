@@ -5,7 +5,8 @@ export function publicFlightRoute(data: Partial<TripFlightData>) {
   const first = segments[0];
   const returnIndex = segments.findIndex((s) => s.segment_type === "volta");
   const outbound = returnIndex > 0 ? segments.slice(0, returnIndex) : segments;
-  let end = outbound[outbound.length - 1];
+  const internalIndex = outbound.findIndex((s) => s.segment_type === "interno");
+  let end = outbound[internalIndex > 0 ? internalIndex - 1 : outbound.length - 1];
   // Legacy/imported round trips can contain a final return without a type.
   if (data.trip_type === "ida_volta" && first && end?.destination_airport === first.origin_airport && outbound.length > 1) {
     end = outbound[outbound.length - 2];

@@ -73,7 +73,7 @@ export interface TripFlightSegment {
   airline: string;
   terminal: string;
   gate: string;
-  segment_type: 'ida' | 'conexao' | 'volta';
+  segment_type: 'ida' | 'conexao' | 'interno' | 'volta';
 }
 
 export interface TripFlightPassenger {
