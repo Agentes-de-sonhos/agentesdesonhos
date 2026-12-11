@@ -9,7 +9,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { UpgradeDialog } from "@/components/subscription/UpgradeDialog";
 import { ComingSoonDialog } from "@/components/subscription/ComingSoonDialog";
 import { AppSidebarAccount } from "./AppSidebarAccount";
-import { SidebarFlyout } from "./SidebarFlyout";
+import { SidebarFlyout, SIDEBAR_FLYOUT_ITEM_CLASS } from "./SidebarFlyout";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
 import { useGamificationLite } from "@/hooks/useGamificationLite";
@@ -19,7 +19,7 @@ import { usePermissions } from "@/hooks/usePermissions";
 import { useAgencyEntitlements } from "@/hooks/useAgencyEntitlements";
 import { canAccessRoute } from "@/lib/routePermissions";
 import { useOwnsAgencySite } from "@/hooks/useOwnsAgencySite";
-import { isMenuUpToReservasAgency, isAdsEssencialGestaoMenuUser, isAdsEssencialMenuUser, isAdsGestaoMenuUser, isItemHiddenForUser, isTrial15MenuUser } from "@/lib/sidebarVisibility";
+import { hideOtherToolsForAccount, isMenuUpToReservasAgency, isAdsEssencialGestaoMenuUser, isAdsEssencialMenuUser, isAdsGestaoMenuUser, isItemHiddenForUser, isTrial15MenuUser } from "@/lib/sidebarVisibility";
 import { SIDEBAR_ROW_CLASS, SIDEBAR_ROW_GAP_CLASS } from "@/lib/sidebarAnchor";
 import {
   APP_AGENDA_ITEM,
@@ -66,7 +66,7 @@ export function AppSidebar() {
   const isStartPlan = !isPromotor && plan === "start";
   const isAdsEssencial = isAdsEssencialMenuUser(isAdmin, plan);
   const isAdsGestao = isAdsGestaoMenuUser(isAdmin, plan);
-  const hideOthersSection = isUpToReservas || isAdsEssencial || isAdsGestao || isAdsEssencialGestaoMenuUser(isAdmin, plan) || isTrial15MenuUser(isAdmin, plan, user?.created_at);
+  const hideOthersSection = hideOtherToolsForAccount(user?.id, isTeamMember) || isUpToReservas || isAdsEssencial || isAdsGestao || isAdsEssencialGestaoMenuUser(isAdmin, plan) || isTrial15MenuUser(isAdmin, plan, user?.created_at);
 
   const clearTimers = useCallback(() => {
     if (collapseTimerRef.current) clearTimeout(collapseTimerRef.current);
@@ -230,7 +230,7 @@ export function AppSidebar() {
           open={flyoutOpen === group.key} onOpenChange={(open) => handleFlyoutChange(group.key, open)}>
           {group.items.map((item) => (
             <DropdownMenuItem key={item.key} asChild
-              className="min-h-9 gap-3 rounded-md px-3 text-sm font-medium text-sidebar-foreground focus:bg-sidebar-accent focus:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+              className={SIDEBAR_FLYOUT_ITEM_CLASS}>
               <Link to={isLocked(item) ? "#" : item.url} data-workspace-title={item.title}
                 aria-current={isItemActive(item) ? "page" : undefined}
                 onClick={(event) => handleItemClick(item, event)}>

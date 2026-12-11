@@ -2,7 +2,7 @@ import { useState } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SidebarFlyout } from "@/components/layout/SidebarFlyout";
+import { SidebarFlyout, SIDEBAR_FLYOUT_ITEM_CLASS } from "@/components/layout/SidebarFlyout";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { APP_CREATE_GROUP, APP_PROJECTS_GROUP } from "@/lib/appSidebarMenu";
 
@@ -25,7 +25,7 @@ function Harness() {
     {[APP_CREATE_GROUP, APP_PROJECTS_GROUP].map((group) => (
       <SidebarFlyout key={group.key} group={group} active={false} open={open === group.key}
         onOpenChange={(next) => setOpen(next ? group.key : null)}>
-        {group.items.map((item) => <DropdownMenuItem key={item.key} onSelect={() => setSelected(item.url)}>{item.title}</DropdownMenuItem>)}
+        {group.items.map((item) => <DropdownMenuItem key={item.key} className={SIDEBAR_FLYOUT_ITEM_CLASS} onSelect={() => setSelected(item.url)}>{item.title}</DropdownMenuItem>)}
       </SidebarFlyout>
     ))}
     <output aria-label="Destino">{selected}</output>
@@ -67,7 +67,10 @@ describe("submenus laterais", () => {
     const user = userEvent.setup();
     render(<Harness />);
     fireEvent.pointerDown(screen.getByRole("button", { name: item.groupTitle }), { pointerType: "touch", button: 0, ctrlKey: false });
-    await user.click(await screen.findByRole("menuitem", { name: item.title }));
+    const row = await screen.findByRole("menuitem", { name: item.title });
+    expect(row).toHaveClass("w-full", "cursor-pointer", "hover:bg-sidebar-accent", "data-[highlighted]:bg-sidebar-accent");
+    expect(row).not.toHaveClass("cursor-default");
+    await user.click(row);
     expect(screen.getByLabelText("Destino").textContent).toBe(item.url);
     expect(screen.queryByRole("menu")).toBeNull();
   });

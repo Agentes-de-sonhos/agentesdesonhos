@@ -81,3 +81,11 @@ const AGENCIES_MENU_UP_TO_RESERVAS = new Set<string>([
 export function isMenuUpToReservasAgency(isAdmin: boolean, agencyId: string | null | undefined): boolean {
   return !isAdmin && !!agencyId && AGENCIES_MENU_UP_TO_RESERVAS.has(agencyId);
 }
+
+
+// Preferência visual individual: não usa a agência, não altera permissões nem rotas.
+const ACCOUNTS_HIDE_OTHER_TOOLS = new Set(["ccda2a18-9383-4aa8-b9fb-84381482b572"]);
+
+export function hideOtherToolsForAccount(userId: string | null | undefined, isTeamMember: boolean): boolean {
+  return !isTeamMember && !!userId && ACCOUNTS_HIDE_OTHER_TOOLS.has(userId);
+}

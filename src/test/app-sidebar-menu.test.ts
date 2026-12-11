@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { hideOtherToolsForAccount } from "@/lib/sidebarVisibility";
 import {
   APP_AGENDA_ITEM,
   APP_CREATE_GROUP,
@@ -60,6 +61,18 @@ describe("menu lateral Agentes de Sonhos", () => {
       "Personalizador de Lâminas",
       "Central de Requisitos",
     ]);
+  });
+
+  it("hides the optional tools only for the specified signed-in account, in both menus", () => {
+    const owner = "ccda2a18-9383-4aa8-b9fb-84381482b572";
+    expect(hideOtherToolsForAccount(owner, false)).toBe(true);
+    expect(hideOtherToolsForAccount(owner, true)).toBe(false);
+    expect(hideOtherToolsForAccount("another-account", false)).toBe(false);
+    expect(hideOtherToolsForAccount(undefined, false)).toBe(false);
+    for (const source of [desktop, mobile]) {
+      expect(source).toContain("const hideOthersSection = hideOtherToolsForAccount(user?.id, isTeamMember) ||");
+      expect(source).toMatch(/!hideOthersSection && [\s\S]*?OUTRAS FERRAMENTAS[\s\S]*?renderGroup\(moreGroup\)/);
+    }
   });
 
   it("preserva rotas, abas de projetos e metadados de permissão/plano", () => {

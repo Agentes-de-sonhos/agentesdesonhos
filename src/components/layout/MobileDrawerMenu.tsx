@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { UpgradeDialog } from "@/components/subscription/UpgradeDialog";
 import { ComingSoonDialog } from "@/components/subscription/ComingSoonDialog";
 import { AppSidebarAccount } from "./AppSidebarAccount";
-import { SidebarFlyout } from "./SidebarFlyout";
+import { SidebarFlyout, SIDEBAR_FLYOUT_ITEM_CLASS } from "./SidebarFlyout";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { SIDEBAR_ROW_CLASS } from "@/lib/sidebarAnchor";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,7 +17,7 @@ import { usePermissions } from "@/hooks/usePermissions";
 import { useGamificationLite } from "@/hooks/useGamificationLite";
 import { useOpenInternalWindow } from "@/workspace/useOpenInternalWindow";
 import { canAccessRoute } from "@/lib/routePermissions";
-import { isMenuUpToReservasAgency, isAdsEssencialGestaoMenuUser, isAdsEssencialMenuUser, isAdsGestaoMenuUser, isItemHiddenForUser, isTrial15MenuUser } from "@/lib/sidebarVisibility";
+import { hideOtherToolsForAccount, isMenuUpToReservasAgency, isAdsEssencialGestaoMenuUser, isAdsEssencialMenuUser, isAdsGestaoMenuUser, isItemHiddenForUser, isTrial15MenuUser } from "@/lib/sidebarVisibility";
 import {
   APP_AGENDA_ITEM,
   APP_CREATE_GROUP,
@@ -60,7 +60,7 @@ export function MobileDrawerMenu({ open, onClose }: { open: boolean; onClose: ()
   const isStartPlan = !isPromotor && plan === "start";
   const isAdsEssencial = isAdsEssencialMenuUser(isAdmin, plan);
   const isAdsGestao = isAdsGestaoMenuUser(isAdmin, plan);
-  const hideOthersSection = isUpToReservas || isAdsEssencial || isAdsGestao || isAdsEssencialGestaoMenuUser(isAdmin, plan) || isTrial15MenuUser(isAdmin, plan, user?.created_at);
+  const hideOthersSection = hideOtherToolsForAccount(user?.id, isTeamMember) || isUpToReservas || isAdsEssencial || isAdsGestao || isAdsEssencialGestaoMenuUser(isAdmin, plan) || isTrial15MenuUser(isAdmin, plan, user?.created_at);
 
   const isPermitted = useCallback((item: AppSidebarItem) => {
     if (isItemHiddenForUser(item.key, isAdmin, plan)) return false;
@@ -118,7 +118,7 @@ export function MobileDrawerMenu({ open, onClose }: { open: boolean; onClose: ()
           open={flyoutOpen === group.key} onOpenChange={(next) => setFlyoutOpen(next ? group.key : null)}>
           {group.items.map((item) => (
             <DropdownMenuItem key={item.key} onSelect={() => activate(item)}
-              className={cn("min-h-9 gap-3 rounded-md px-3 text-sm font-medium text-sidebar-foreground focus:bg-sidebar-accent focus:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", locked(item) && "opacity-60")}>
+              className={cn(SIDEBAR_FLYOUT_ITEM_CLASS, locked(item) && "opacity-60")}>
               <span className="relative shrink-0"><item.icon className="h-5 w-5 text-primary" />
                 {locked(item) && <Lock className="absolute -right-1 -top-1 h-2.5 w-2.5 text-warning" />}
               </span><span>{item.title}</span>

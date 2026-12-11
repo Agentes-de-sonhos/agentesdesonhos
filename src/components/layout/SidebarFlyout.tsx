@@ -6,6 +6,10 @@ import { cn } from "@/lib/utils";
 import { SIDEBAR_ROW_CLASS } from "@/lib/sidebarAnchor";
 import type { AppSidebarGroup } from "@/lib/appSidebarMenu";
 
+/** Same full-width pointer and highlight for keyboard, mouse and trackpad menus. */
+export const SIDEBAR_FLYOUT_ITEM_CLASS =
+  "w-full min-h-9 cursor-pointer gap-3 rounded-md px-3 text-sm font-medium text-sidebar-foreground transition-none hover:bg-sidebar-accent focus:bg-sidebar-accent data-[highlighted]:bg-sidebar-accent focus:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
+
 /** Portalled navigation keeps sidebar rows stable; Radix owns keyboard/focus handling. */
 export function SidebarFlyout({ group, collapsed = false, active, open, onOpenChange, children, side = "right" }: {
   group: AppSidebarGroup;
