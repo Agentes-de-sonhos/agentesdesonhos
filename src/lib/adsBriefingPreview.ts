@@ -1228,8 +1228,26 @@ const karibuBaseline = buildGoldStandardProfile("karibuBriefing21", {
   ],
   about: {
     kicker: "QUEM CUIDA DA SUA VIAGEM",
-    title: "Uma jornada no turismo desde 2011",
-    text: "A Karibu nasceu em Guarulhos (SP) e organiza cruzeiros e viagens pelo Brasil e pelo exterior. O atendimento é feito diretamente pela proprietária: ela ouve o que você procura, ajuda a comparar as opções e cuida dos detalhes da reserva.\n\nO acompanhamento não termina no embarque. Se houver um imprevisto, o fornecedor presta o suporte direto e a Karibu ajuda a acompanhar a solução. Depois do retorno, o contato continua.",
+    title: "Cerca de 30 anos de experiência, histórias e conexões",
+    // Depoimento de Roseli Monteiro da Silva, aprovado pelo Fernando (11/12/2026). "Desde 2011" é a data da agência, não da carreira.
+    text: [
+      "Minha história no turismo começou há cerca de 30 anos. Iniciei minha trajetória trabalhando com passagens rodoviárias e, posteriormente, com passagens aéreas. Foi no dia a dia, atendendo clientes e descobrindo o universo das viagens, que encontrei minha vocação.",
+      "Com o incentivo de um cliente muito querido, tomei a decisão de empreender e construir minha própria agência. Assim nasceu a Karibu Viagens. Ao longo dos anos, enfrentei desafios, vivi transformações e acumulei experiências que fortaleceram ainda mais meu compromisso com cada viajante.",
+      "Acredito que o que realmente importa é conhecer meus clientes, compreender seus desejos e cuidar de cada detalhe. Hoje, tenho o privilégio de atender clientes que me acompanham há muitos anos e que, por confiarem no meu trabalho, também me recomendam aos seus amigos e familiares.",
+      "Seja para descobrir o Brasil, explorar a Europa, conhecer destinos como Dubai e Turquia ou viver experiências a bordo de um cruzeiro, estou aqui para ajudar você a transformar seus planos em realidade.",
+    ].join("\n\n"),
+    facts: [
+      "Cerca de 30 anos de experiência no turismo",
+      "Atendimento personalizado",
+      "Viagens nacionais, internacionais e cruzeiros",
+      "Confiança e relacionamento duradouro",
+    ],
+    meaning: {
+      kicker: "O significado de Karibu",
+      title: "Mais do que um nome, uma forma de receber.",
+      text: "O nome da agência nasceu de uma viagem da minha irmã à África. Lá, ela ouviu a expressão Karibu, do idioma suaíli, que significa ‘seja bem-vindo’. Essa palavra representa exatamente a maneira como desejo receber cada cliente: com carinho, atenção, respeito e dedicação.",
+      closing: "Karibu Viagens — Seja bem-vindo às suas próximas histórias.",
+    },
     badge: { value: "Desde 2011", label: "Karibu Viagens" },
     media: "hidden",
     showLocation: true,

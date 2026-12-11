@@ -14,7 +14,7 @@ import { AirlineLogo } from "@/components/shared/AirlineLogo";
 import { tWallet } from "@/i18n/publicMaterials/wallet";
 import { tPublicFlight } from "@/i18n/publicMaterials/flights";
 import { formatPublicShortDate, type PublicLocale } from "@/i18n/publicMaterials/locale";
-import type { TripService, TripFlightData } from "@/types/trip";
+import type { TripService, TripFlightData, TripFlightSegment } from "@/types/trip";
 import { toast } from "sonner";
 
 function Section({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {

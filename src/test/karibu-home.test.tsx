@@ -88,7 +88,17 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(p.hero?.every((slide) => slide.title && slide.subtitle && slide.image)).toBe(true);
     expect(p.destinations?.map((destination) => destination.key)).toEqual(["brasil", "europa", "cruzeiros", "america-do-sul", "orlando", "eua-canada"]);
     expect(resolveSections(p.sections).map(({key}) => key).slice(0, 8)).toEqual(["flights", "offers", "blog", "destinations", "orlando", "authority", "resorts", "about"]);
-    expect(p.about?.title).toContain("2011");
+    expect(p.about?.title).toBe("Cerca de 30 anos de experiência, histórias e conexões");
+    expect(p.about?.badge?.value).toBe("Desde 2011");
+    expect(p.about?.text?.split("\n\n")).toHaveLength(4);
+    expect(p.about?.text).toContain("Minha história no turismo começou há cerca de 30 anos.");
+    expect(p.about?.facts).toEqual(["Cerca de 30 anos de experiência no turismo", "Atendimento personalizado", "Viagens nacionais, internacionais e cruzeiros", "Confiança e relacionamento duradouro"]);
+    expect(p.about?.meaning?.title).toBe("Mais do que um nome, uma forma de receber.");
+    expect(p.about?.meaning?.closing).toBe("Karibu Viagens — Seja bem-vindo às suas próximas histórias.");
+    for (const hostname of officialHosts) expect(resolveSiteProfile(hostname).about).toEqual(p.about);
+    for (const hostname of ["omundoemcores.com.br", "bagagemnamao.com.br", "bardelliviagens.com.br", "destinoscomaju.com.br", "curtiviagens.com.br", "100limites.tur.br"]) {
+      expect(resolveSiteProfile(hostname).about?.meaning).toBeUndefined();
+    }
     expect(p.about?.title).not.toContain("Roseli");
     expect(p.about?.images).toBeUndefined();
     expect(p.footer?.descriptionHidden).toBe(true);

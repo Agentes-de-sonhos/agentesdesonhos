@@ -326,6 +326,8 @@ export interface AgencySiteProfile {
     badge?: { value: string; label?: string };
     /** Fatos institucionais confirmados, apresentados separadamente. */
     facts?: string[];
+    /** Opt-in: bloco editorial sobre a origem do nome da agência, logo abaixo dos fatos; ausente não renderiza nada. */
+    meaning?: { kicker: string; title: string; text: string; closing?: string };
     /** Linha de fechamento do texto institucional (ex.: "Consultoria exclusiva · Experiências sob medida"). */
     tagline?: string;
     /** Personal travel repertoire, informational only; absent renders no strip. */

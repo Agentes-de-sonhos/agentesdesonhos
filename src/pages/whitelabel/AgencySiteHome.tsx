@@ -1609,6 +1609,16 @@ export default function AgencySiteHome({
                       ))}
                     </ul>
                   )}
+                  {aboutCopy?.meaning && (
+                    <aside aria-labelledby="sobre-significado" className="wl-about-meaning mt-10 rounded-2xl border border-foreground/10 bg-muted/40 p-6 md:p-8">
+                      <p className="wl-kicker text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--brand-primary)]">{aboutCopy.meaning.kicker}</p>
+                      <h3 id="sobre-significado" className="mt-3 text-xl font-semibold leading-snug text-foreground md:text-2xl">{aboutCopy.meaning.title}</h3>
+                      <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground md:text-base">{aboutCopy.meaning.text}</p>
+                      {aboutCopy.meaning.closing && (
+                        <p className="notranslate mt-5 border-t border-foreground/10 pt-5 text-sm font-semibold tracking-[0.02em] text-foreground md:text-base" translate="no">{aboutCopy.meaning.closing}</p>
+                      )}
+                    </aside>
+                  )}
                   {aboutCopy?.credential && (
                     <div className="mt-8 flex items-center gap-5">
                       <img src={aboutCopy.credential.src} alt={aboutCopy.credential.alt} loading="lazy" className="h-16 w-auto shrink-0 object-contain md:h-20" />
