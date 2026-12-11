@@ -4,7 +4,7 @@ import {
   Loader2, DollarSign, LayoutDashboard, ArrowDownCircle,
   ShoppingBag, ArrowUpCircle, Receipt, Users,
   ChevronLeft, ChevronRight, Calendar, FileText, Truck,
-  ReceiptText, FileSpreadsheet, FileSignature, Plus, MoreHorizontal, Download,
+  ReceiptText, FileSpreadsheet, FileSignature,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -36,7 +36,7 @@ function Tip({ label, children }: { label: string; children: React.ReactNode }) 
   return (
     <Tooltip>
       <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side="bottom" className="2xl:hidden font-medium">{label}</TooltipContent>
+      <TooltipContent side="bottom" className="font-medium">{label}</TooltipContent>
     </Tooltip>
   );
 }
@@ -46,7 +46,7 @@ const MONTH_NAMES = [
   "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
 ];
 
-/** Abas superiores (ordem exata). "Visão Geral" fica ao lado do seletor de mês. */
+/** Abas superiores (ordem exata). */
 const ALL_TABS_DEF = [
   { key: "vendas", label: "Vendas", icon: ShoppingBag },
   { key: "entradas", label: "Entradas", icon: ArrowUpCircle },
@@ -140,7 +140,7 @@ export default function Financeiro() {
     setViewYear(now.getFullYear());
   };
 
-  const periodLabel = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+  const periodLabel = `${MONTH_NAMES[viewMonth]} de ${viewYear}`;
 
   const handleTabChange = (value: string) => {
     setSearchParams(prev => {
@@ -151,9 +151,7 @@ export default function Financeiro() {
     }, { replace: true });
   };
 
-  const monthBesideEntries = activeTab === "entradas";
   const [showMore, setShowMore] = useState(false);
-  const [toolbarEl, setToolbarEl] = useState<HTMLDivElement | null>(null);
   const periodShort = `${MONTH_NAMES[viewMonth].slice(0, 3)}/${String(viewYear).slice(-2)}`;
 
   const TAB_COLOR: Record<string, string> = {
@@ -168,19 +166,16 @@ export default function Financeiro() {
       : { backgroundColor: `hsl(${v} / 0.1)`, color: `hsl(${v})` };
   };
   const tabClass = (_isActive: boolean) =>
-    "flex h-10 min-w-10 items-center justify-center gap-2 px-2.5 2xl:px-4 rounded-xl text-sm font-semibold transition-all whitespace-nowrap hover:-translate-y-0.5 hover:shadow-md";
+    "flex h-9 min-w-9 items-center justify-center gap-2 shrink-0 px-2 sm:h-10 sm:min-w-10 sm:px-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap hover:-translate-y-0.5 hover:shadow-md";
 
   const periodSelector = (
     <div className="flex shrink-0 items-center gap-2" role="group" aria-label="Selecionar mês">
-      <div className="flex h-10 items-center gap-0.5 rounded-xl border bg-background p-1 shadow-sm">
-        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary" onClick={goToPrevMonth} aria-label="Mês anterior">
+      <div className="flex h-10 items-center gap-0.5 rounded-xl border bg-background p-0.5 shadow-sm sm:p-1">
+        <Button variant="ghost" size="icon" className="h-8 w-7 rounded-lg hover:bg-primary/10 sm:w-8 hover:text-primary" onClick={goToPrevMonth} aria-label="Mês anterior">
           <ChevronLeft className="h-4 w-4" />
         </Button>
-        <div className="whitespace-nowrap px-2 text-center text-sm font-bold text-primary">
-          <span className="hidden 2xl:inline">{periodLabel}</span>
-          <span className="2xl:hidden">{periodShort}</span>
-        </div>
-        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg hover:bg-primary/10 hover:text-primary" onClick={goToNextMonth} aria-label="Próximo mês">
+        <span className="whitespace-nowrap px-1 text-center text-sm font-bold text-primary sm:px-2" title={periodLabel} aria-label={periodLabel} aria-live="polite">{periodShort}</span>
+        <Button variant="ghost" size="icon" className="h-8 w-7 rounded-lg hover:bg-primary/10 sm:w-8 hover:text-primary" onClick={goToNextMonth} aria-label="Próximo mês">
           <ChevronRight className="h-4 w-4" />
         </Button>
       </div>
@@ -194,18 +189,19 @@ export default function Financeiro() {
     </div>
   );
 
+  const sectionPeriod = <TooltipProvider delayDuration={80}>{periodSelector}</TooltipProvider>;
+
   const overviewButton = (
       <Tip label="Visão Geral">
         <button
           className={tabClass(activeTab === "dashboard")}
           style={tabStyle("dashboard", activeTab === "dashboard")}
           onClick={() => handleTabChange("dashboard")}
-          role={monthBesideEntries ? "tab" : undefined}
-          aria-selected={monthBesideEntries ? activeTab === "dashboard" : undefined}
+          role="tab"
+          aria-selected={activeTab === "dashboard"}
           aria-label="Visão Geral"
         >
           <LayoutDashboard className="h-5 w-5 2xl:h-[18px] 2xl:w-[18px]" />
-          <span className="hidden 2xl:inline">Visão Geral</span>
         </button>
       </Tip>
   );
@@ -215,8 +211,8 @@ export default function Financeiro() {
       <div className="space-y-4 animate-fade-in relative">
         <PermissionGate permission="financial.access">
         <TooltipProvider delayDuration={80}>
-        <div className={cn("flex gap-3", monthBesideEntries ? "flex-col items-start" : "flex-wrap items-center xl:flex-nowrap")}>
-          <div className="flex w-full xl:w-auto min-w-0 shrink items-center gap-2.5">
+        <div className="flex min-w-0 flex-wrap items-start gap-3 md:flex-nowrap md:items-center">
+          <div className="flex w-full min-w-0 items-center gap-2.5 md:w-auto">
             <DollarSign className="h-8 w-8 shrink-0 text-primary" />
             <div className="min-w-0">
               <h1 className="truncate text-2xl font-bold leading-tight">Gestão Financeira</h1>
@@ -224,89 +220,59 @@ export default function Financeiro() {
             </div>
           </div>
 
-          {!monthBesideEntries && <div className="flex shrink-0 items-center gap-2">
-            {periodSelector}
-            {overviewButton}
-          </div>}
-
-
-          <div
-            className="flex min-w-0 max-w-full overflow-x-auto shrink-0 flex-nowrap items-center gap-2 py-1"
-            role="tablist"
-            aria-label="Seções da Gestão Financeira"
-          >
-            {monthBesideEntries && overviewButton}
-            {[...MAIN_TABS.filter(t => transition.legacy || !["comissoes", "notas-fiscais"].includes(t.key)), ...MORE_TABS.filter(t => t.key === activeTab)].map(tab => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.key;
-              return (
-                <Tip key={tab.key} label={["comissoes", "notas-fiscais"].includes(tab.key) ? `${tab.label} → Entradas` : tab.label}>
-                  <button
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={tab.label}
-                    onClick={() => handleTabChange(tab.key)}
-                    className={tabClass(isActive)}
-                    style={tabStyle(tab.key, isActive)}
-                  >
-                    <Icon className="h-5 w-5 shrink-0 2xl:h-[18px] 2xl:w-[18px]" />
-                    <span className="hidden 2xl:inline">{tab.label}{["comissoes", "notas-fiscais"].includes(tab.key) && <small className="ml-1 opacity-80">→ Entradas</small>}</span>
-                  </button>
-                </Tip>
-              );
-            })}
-            <DropdownMenu open={showMore} onOpenChange={setShowMore}>
-              <Tip label="Mais seções">
-                <DropdownMenuTrigger asChild>
-                  <button
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-                    aria-label="Mais seções"
-                  >
-                    <ChevronRight className={cn("h-5 w-5 transition-transform", showMore && "rotate-90")} />
-                  </button>
-                </DropdownMenuTrigger>
-              </Tip>
-              <DropdownMenuContent align="end" className="w-52 p-1.5">
-                {MORE_TABS.map(tab => {
-                  const Icon = tab.icon;
-                  const isActive = activeTab === tab.key;
-                  return (
-                    <DropdownMenuItem
-                      key={tab.key}
+          <div className="ml-auto min-w-0 max-w-full overflow-x-auto py-1">
+            <div className="ml-auto flex w-max items-center gap-1 sm:gap-2"
+              role="tablist"
+              aria-label="Seções da Gestão Financeira"
+            >
+              {overviewButton}
+              {[...MAIN_TABS.filter(t => transition.legacy || !["comissoes", "notas-fiscais"].includes(t.key)), ...MORE_TABS.filter(t => t.key === activeTab)].map(tab => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.key;
+                return (
+                  <Tip key={tab.key} label={["comissoes", "notas-fiscais"].includes(tab.key) ? `${tab.label} → Entradas` : tab.label}>
+                    <button
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={tab.label}
                       onClick={() => handleTabChange(tab.key)}
-                      className={cn("gap-2.5 rounded-lg py-2 font-medium", isActive && "bg-primary/10 text-primary")}
+                      className={tabClass(isActive)}
+                      style={tabStyle(tab.key, isActive)}
                     >
-                      <Icon className="h-[18px] w-[18px]" />
-                      {tab.label}
-                    </DropdownMenuItem>
-                  );
-                })}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-
-          <div ref={setToolbarEl} className={cn("ml-auto flex shrink-0 flex-nowrap items-center gap-1.5", monthBesideEntries && "hidden")}>
-            {activeTab === "dashboard" && (
-              <div className="flex items-center gap-1.5">
-                <Tip label="Nova Venda">
-                  <Button className="h-10 min-w-10 gap-2 rounded-xl px-2.5 font-semibold shadow-md transition-all hover:-translate-y-0.5 2xl:px-4" onClick={() => setSearchParams({ tab: "vendas", action: "new" }, { replace: true })} aria-label="Nova Venda">
-                    <Plus className="h-5 w-5" /> <span className="hidden 2xl:inline">Nova Venda</span>
-                  </Button>
-                </Tip>
-                <DropdownMenu>
+                      <Icon className="h-5 w-5 shrink-0 2xl:h-[18px] 2xl:w-[18px]" />
+                    </button>
+                  </Tip>
+                );
+              })}
+              <DropdownMenu open={showMore} onOpenChange={setShowMore}>
+                <Tip label="Mais seções">
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl" aria-label="Mais ações">
-                      <MoreHorizontal className="h-4 w-4" />
-                    </Button>
+                    <button
+                      className="flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10 rounded-xl border border-primary/40 bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                      aria-label="Mais seções"
+                    >
+                      <ChevronRight className={cn("h-5 w-5 transition-transform", showMore && "rotate-90")} />
+                    </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem onClick={() => handleTabChange("vendas")}>
-                      <Download className="h-4 w-4 mr-2" /> Exportar vendas
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            )}
+                </Tip>
+                <DropdownMenuContent align="end" className="w-52 p-1.5">
+                  {MORE_TABS.map(tab => {
+                    const Icon = tab.icon;
+                    const isActive = activeTab === tab.key;
+                    return (
+                      <DropdownMenuItem
+                        key={tab.key}
+                        onClick={() => handleTabChange(tab.key)}
+                        className={cn("gap-2.5 rounded-lg py-2 font-medium", isActive && "bg-primary/10 text-primary")}
+                      >
+                        <Icon className="h-[18px] w-[18px]" />
+                        {tab.label}
+                      </DropdownMenuItem>
+                    );
+                  })}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
           </div>
         </div>
         </TooltipProvider>
@@ -321,20 +287,20 @@ export default function Financeiro() {
           </div>
         ) : (
           <div className="space-y-4">
-            <div>
+            <div className="space-y-4">
               {activeTab === "dashboard" && (
-                <SmartDashboard viewMonth={viewMonth} viewYear={viewYear} />
+                <SmartDashboard viewMonth={viewMonth} viewYear={viewYear} periodSelector={sectionPeriod} />
               )}
-              {activeTab === "entradas" && <EntradasManager viewMonth={viewMonth} viewYear={viewYear} periodSelector={<TooltipProvider delayDuration={80}>{periodSelector}</TooltipProvider>} />}
-              {activeTab === "despesas" && <SmartExpenseManager viewMonth={viewMonth} viewYear={viewYear} />}
-              {activeTab === "faturas" && <InvoicesManager viewMonth={viewMonth} viewYear={viewYear} />}
-              {activeTab === "vendas" && <SalesManager toolbarEl={toolbarEl} viewMonth={viewMonth} viewYear={viewYear} onMonthChange={(m, y) => { setViewMonth(m); setViewYear(y); }} />}
-              {activeTab === "recibos" && <ReceiptsCenter viewMonth={viewMonth} viewYear={viewYear} />}
+              {activeTab === "entradas" && <EntradasManager viewMonth={viewMonth} viewYear={viewYear} periodSelector={sectionPeriod} />}
+              {activeTab === "despesas" && <SmartExpenseManager viewMonth={viewMonth} viewYear={viewYear} periodSelector={sectionPeriod} />}
+              {activeTab === "faturas" && <InvoicesManager viewMonth={viewMonth} viewYear={viewYear} periodSelector={sectionPeriod} />}
+              {activeTab === "vendas" && <SalesManager periodSelector={sectionPeriod} viewMonth={viewMonth} viewYear={viewYear} onMonthChange={(m, y) => { setViewMonth(m); setViewYear(y); }} />}
+              {activeTab === "recibos" && <ReceiptsCenter viewMonth={viewMonth} viewYear={viewYear} periodSelector={sectionPeriod} />}
               {activeTab === "contratos" && <ContractsCenter />}
               {activeTab === "fornecedores" && <SuppliersManager />}
               {activeTab === "vendedores" && (
                 <div className="space-y-8">
-                  <SellersManager />
+                  <SellersManager periodSelector={sectionPeriod} />
                   <SellersCommissionReport viewMonth={viewMonth} viewYear={viewYear} />
                 </div>
               )}

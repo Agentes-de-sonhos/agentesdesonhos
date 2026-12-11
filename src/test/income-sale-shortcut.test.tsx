@@ -5,6 +5,8 @@ import { MemoryRouter, useSearchParams } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EntradasManager } from '@/components/financial/EntradasManager';
 import { SalesManager } from '@/components/financial/SalesManager';
+import { SmartDashboard } from '@/components/financial/SmartDashboard';
+import { SmartExpenseManager } from '@/components/financial/SmartExpenseManager';
 
 const { sales, saleProducts, updateSaleProduct } = vi.hoisted(() => {
   const sales = [
@@ -18,11 +20,17 @@ const { sales, saleProducts, updateSaleProduct } = vi.hoisted(() => {
   ];
   return { sales, saleProducts, updateSaleProduct: vi.fn().mockResolvedValue(undefined) };
 });
-vi.mock('@/hooks/useFinancial', () => ({ useFinancial: () => ({ sales, saleProducts, updateSaleProduct, incomeEntries: [], isLoading: false, isFetching: false }), useClosedOpportunities: () => ({ closedOpportunities: [] }) }));
+vi.mock('@/hooks/useFinancial', () => ({ useFinancial: () => ({ sales, saleProducts, updateSaleProduct, incomeEntries: [], expenseEntries: [], isLoading: false, isFetching: false }), useClosedOpportunities: () => ({ closedOpportunities: [] }) }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'demo' } }) }));
 vi.mock('@/hooks/usePermissions', () => ({ usePermissions: () => ({ can: () => true }), ensurePermission: () => true }));
 vi.mock('@/hooks/useSellers', () => ({ useSellers: () => ({ sellers: [] }) }));
-vi.mock('@/hooks/useFinancialExport', () => ({ useFinancialExport: () => ({ showExport: false }) }));
+vi.mock('@/hooks/useFinancialExport', async () => {
+  const { useState } = await import('react');
+  return { useFinancialExport: () => {
+    const [showExport, setShowExport] = useState(false);
+    return { showExport, setShowExport, agencyName: 'Agência Demo' };
+  } };
+});
 vi.mock('@/hooks/useAgencySupplierTerms', () => ({ useAgencySupplierTerms: () => ({ data: null }) }));
 vi.mock('@/components/financial/SupplierSelector', () => ({ SupplierSelector: () => null }));
 vi.mock('@/components/financial/commission/ServiceSelect', () => ({ ServiceSelect: () => null }));
@@ -171,4 +179,37 @@ it('keeps the period control beside Entradas and the filters and actions in one 
   fireEvent.click(nextMonth);
   expect(screen.queryByRole('button', { name: 'Abrir detalhes de Traslado teste' })).not.toBeInTheDocument();
   expect(screen.getByText('Nenhuma entrada encontrada')).toBeVisible();
+});
+
+
+it('places the sales month and customer search in the title row', () => {
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><SalesManager viewMonth={12} viewYear={2026}
+    periodSelector={<button>Próximo mês</button>} /></MemoryRouter></QueryClientProvider>);
+  const title = screen.getByRole('heading', { level: 2, name: 'Vendas' });
+  const row = title.parentElement!.parentElement!;
+  expect(within(row).getByRole('button', { name: 'Próximo mês' })).toBeVisible();
+  expect(within(row).getByRole('searchbox', { name: 'Buscar pelo nome do cliente' })).toBeVisible();
+  expect(row.nextElementSibling).toHaveTextContent('Clique em uma venda para ver ou adicionar serviços.');
+  expect(row.nextElementSibling!.nextElementSibling).toContainElement(screen.getByRole('button', { name: 'Ver serviços de Cliente Teste' }));
+});
+
+it.each(['vendas', 'dados'])('opens the %s export from the same overview menu without navigating away', async (kind) => {
+  render(<MemoryRouter initialEntries={['/financeiro?tab=dashboard']}><SmartDashboard viewMonth={12} viewYear={2026}
+    periodSelector={<button>Próximo mês</button>} /></MemoryRouter>);
+  const title = screen.getByRole('heading', { level: 2, name: 'Visão Geral' });
+  expect(within(title.parentElement!).getByRole('button', { name: 'Próximo mês' })).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Nova Venda' })).not.toBeInTheDocument();
+  fireEvent.keyDown(screen.getByRole('button', { name: 'Mais ações' }), { key: 'Enter' });
+  const menu = await screen.findByRole('menu');
+  expect(within(menu).getAllByRole('menuitem').map(item => item.textContent?.trim())).toEqual(['Exportar vendas', 'Exportar dados']);
+  fireEvent.click(within(menu).getByRole('menuitem', { name: `Exportar ${kind}` }));
+  expect(await screen.findByRole('dialog', { name: `Exportar ${kind}` })).toBeVisible();
+  expect(title).toBeInTheDocument();
+});
+
+it('keeps the expenses title and month visible with no expense records', () => {
+  render(<SmartExpenseManager viewMonth={12} viewYear={2026} periodSelector={<button>Próximo mês</button>} />);
+  const title = screen.getByRole('heading', { level: 2, name: 'Despesas' });
+  expect(within(title.parentElement!).getByRole('button', { name: 'Próximo mês' })).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Nova Despesa' })).toBeVisible();
 });

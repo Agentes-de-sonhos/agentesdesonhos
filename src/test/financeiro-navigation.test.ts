@@ -40,9 +40,7 @@ describe("Vendedores", () => {
   const SEL = read("src/components/financial/SellersManager.tsx");
   const REP = read("src/components/financial/SellersCommissionReport.tsx");
   it("+ Novo ao lado do título", () => {
-    const t = SEL.indexOf("Vendedores</h3>");
-    const b = SEL.indexOf("Novo");
-    expect(b).toBeGreaterThan(t);
+    expect(SEL).toMatch(/<FinancialSectionHeader title="Vendedores" periodSelector=\{periodSelector\} actions=\{[\s\S]*?> Novo[\s\S]*?<\/Button>/);
   });
   it("remove apenas os quatro cards de resumo e mantém filtros/exportação", () => {
     expect(REP).not.toContain("Total de Comissões");

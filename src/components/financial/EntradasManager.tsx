@@ -1,3 +1,4 @@
+import { FinancialSectionHeader } from "./FinancialSectionHeader";
 import { useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { usePermissions } from "@/hooks/usePermissions";
@@ -277,10 +278,7 @@ export function EntradasManager({ viewMonth, viewYear, periodSelector }: { viewM
           <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Pendentes de nota fiscal</CardTitle></CardHeader><CardContent><div className="text-xl font-bold">{incomeEntries.filter(pendingInvoice).length}</div><Button size="sm" variant="link" onClick={() => { setFilter('nf', 'pending'); }}>Ver pendências</Button></CardContent></Card>
         </div>
       )}
-      <div className="flex flex-nowrap items-center gap-3">
-        <h3 className="text-xl font-semibold leading-tight sm:text-2xl">Entradas</h3>
-        {periodSelector}
-      </div>
+      <FinancialSectionHeader title="Entradas" periodSelector={periodSelector} />
       {financialError ? <div role="alert" className="rounded-xl border p-6">Não foi possível carregar as entradas. <Button variant="outline" onClick={() => invalidateFinancial()}>Tentar novamente</Button></div> : allIncomeEntries.length === 0 ? (
         <div className="border border-dashed rounded-lg p-10 text-center space-y-3">
           <ArrowUpCircle className="h-8 w-8 mx-auto text-muted-foreground/60" />

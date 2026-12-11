@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { FinancialSectionHeader } from "./FinancialSectionHeader";
 import { useState, useMemo } from "react";
 import { format } from "date-fns";
 import { useFinancialExport } from "@/hooks/useFinancialExport";
@@ -50,9 +52,10 @@ interface ExpenseFormState {
 interface SmartExpenseManagerProps {
   viewMonth?: number; // 1-12
   viewYear?: number;
+  periodSelector?: ReactNode;
 }
 
-export function SmartExpenseManager({ viewMonth, viewYear }: SmartExpenseManagerProps = {}) {
+export function SmartExpenseManager({ viewMonth, viewYear, periodSelector }: SmartExpenseManagerProps = {}) {
   const { expenseEntries, createExpense, updateExpense, deleteExpense, isCreating, isUpdating } = useFinancial();
   const { showExport, setShowExport, agencyName } = useFinancialExport("Despesas");
   const handleExportExpenses = async (period: { start: Date; end: Date }, fmt: ExportFormat) => {
@@ -193,7 +196,8 @@ export function SmartExpenseManager({ viewMonth, viewYear }: SmartExpenseManager
 
   return (
     <div className="space-y-4">
-      {expenseEntries.length === 0 ? (
+      {expenseEntries.length === 0 ? (<>
+        <FinancialSectionHeader title="Despesas" periodSelector={periodSelector} />
         <div className="border border-dashed rounded-lg p-10 text-center space-y-3">
           <ArrowDownCircle className="h-8 w-8 mx-auto text-muted-foreground/60" />
           <div className="space-y-1">
@@ -206,16 +210,14 @@ export function SmartExpenseManager({ viewMonth, viewYear }: SmartExpenseManager
             <Plus className="h-4 w-4 mr-2" /> Nova Despesa
           </Button>
         </div>
-      ) : (<>
+      </>) : (<>
       <div className="grid gap-4 sm:grid-cols-3">
         <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Total do Mês</CardTitle></CardHeader><CardContent><div className="text-xl font-bold text-destructive">{formatCurrency(totalMonth)}</div></CardContent></Card>
         <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Despesas Fixas</CardTitle></CardHeader><CardContent><div className="text-xl font-bold">{formatCurrency(fixedTotal)}</div></CardContent></Card>
         <Card><CardHeader className="pb-2"><CardTitle className="text-sm text-muted-foreground">Despesas Variáveis</CardTitle></CardHeader><CardContent><div className="text-xl font-bold">{formatCurrency(variableTotal)}</div></CardContent></Card>
       </div>
 
-      <div className="flex items-center justify-between flex-wrap gap-2">
-        <h3 className="text-lg font-semibold">Despesas</h3>
-        <div className="flex items-center gap-2">
+      <FinancialSectionHeader title="Despesas" periodSelector={periodSelector} actions={<>
           {sellerNames.length > 0 && (
             <Select value={sellerFilter} onValueChange={setSellerFilter}>
               <SelectTrigger className="w-[180px] h-9">
@@ -246,8 +248,7 @@ export function SmartExpenseManager({ viewMonth, viewYear }: SmartExpenseManager
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
-      </div>
+      </>} />
 
       <div className="border rounded-lg">
         <Table>

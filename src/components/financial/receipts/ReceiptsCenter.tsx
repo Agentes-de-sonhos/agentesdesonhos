@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { FinancialSectionHeader } from "../FinancialSectionHeader";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
@@ -31,7 +33,7 @@ type ReceiptRow = InvoicePayment & {
  * Não existe recibo avulso — todo recibo nasce do registro de um pagamento
  * em uma fatura com saldo, pelo RegisterPaymentDialog já existente.
  */
-export function ReceiptsCenter({ viewMonth, viewYear }: { viewMonth?: number; viewYear?: number } = {}) {
+export function ReceiptsCenter({ viewMonth, viewYear, periodSelector }: { viewMonth?: number; viewYear?: number; periodSelector?: ReactNode } = {}) {
   const { user } = useAuth();
   const { toast } = useToast();
   const { invoices } = useInvoices();
@@ -118,12 +120,11 @@ export function ReceiptsCenter({ viewMonth, viewYear }: { viewMonth?: number; vi
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-lg font-semibold">Recibos</h2>
+      <FinancialSectionHeader title="Recibos" periodSelector={periodSelector} actions={
         <Button onClick={handleNew}>
           <Plus className="h-4 w-4 mr-1" /> Registrar pagamento / Gerar recibo
         </Button>
-      </div>
+      } />
 
       <Input
         placeholder="Buscar por recibo, cliente ou fatura..."

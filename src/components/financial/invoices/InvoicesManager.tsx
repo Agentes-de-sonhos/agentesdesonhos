@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { FinancialSectionHeader } from "../FinancialSectionHeader";
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -38,7 +40,7 @@ const STATUS_COLOR: Record<InvoiceStatus, string> = {
   cancelled: "bg-zinc-200 text-zinc-600",
 };
 
-export function InvoicesManager({ viewMonth, viewYear }: { viewMonth?: number; viewYear?: number } = {}) {
+export function InvoicesManager({ viewMonth, viewYear, periodSelector }: { viewMonth?: number; viewYear?: number; periodSelector?: ReactNode } = {}) {
   const { user } = useAuth();
   const { toast } = useToast();
   const { customDomain } = useAgencyCustomDomain();
@@ -130,12 +132,11 @@ export function InvoicesManager({ viewMonth, viewYear }: { viewMonth?: number; v
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-lg font-semibold">Faturas</h2>
+      <FinancialSectionHeader title="Faturas" periodSelector={periodSelector} actions={
         <Button onClick={() => setOpenForm(true)}>
           <Plus className="h-4 w-4 mr-1" /> Nova fatura
         </Button>
-      </div>
+      } />
 
       <Tabs value={subtab} onValueChange={(v) => setSubtab(v as any)}>
         <TabsList className="grid grid-cols-2 max-w-sm">

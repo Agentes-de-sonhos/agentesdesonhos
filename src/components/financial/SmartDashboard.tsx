@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { FinancialSectionHeader } from "./FinancialSectionHeader";
 import {
   Wallet, AlertTriangle, PiggyBank,
   Clock, ExternalLink, MoreHorizontal, Download,
@@ -6,7 +7,7 @@ import {
 import { useSearchParams } from "react-router-dom";
 import { useFinancialExport } from "@/hooks/useFinancialExport";
 import { ExportModal, type ExportFormat } from "@/components/financial/ExportModal";
-import { exportFinancialData, prepareDashboardExport } from "@/utils/financialExport";
+import { exportFinancialData, prepareDashboardExport, prepareSalesExport } from "@/utils/financialExport";
 import { projectExpensesInRange } from "@/utils/expenseRecurrence";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -33,9 +34,10 @@ const MONTH_NAMES = [
 interface SmartDashboardProps {
   viewMonth: number;
   viewYear: number;
+  periodSelector?: ReactNode;
 }
 
-export function SmartDashboard({ viewMonth, viewYear }: SmartDashboardProps) {
+export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDashboardProps) {
   const [, setSearchParams] = useSearchParams();
   const { sales, saleProducts, expenseEntries, incomeEntries } = useFinancial();
 
@@ -45,9 +47,17 @@ export function SmartDashboard({ viewMonth, viewYear }: SmartDashboardProps) {
   const now = new Date();
   const { showExport, setShowExport, agencyName } = useFinancialExport("Dashboard");
 
+  const [exportKind, setExportKind] = useState<"sales" | "data">("data");
+  const openExport = (kind: typeof exportKind) => {
+    setExportKind(kind);
+    setShowExport(true);
+  };
+
   const handleExportDashboard = async (p: { start: Date; end: Date }, fmt: ExportFormat) => {
-    const { columns, rows, totals } = prepareDashboardExport(sales, incomeEntries, expenseEntries, saleProducts, p);
-    await exportFinancialData({ tabLabel: "Dashboard", columns, rows, period: p, agencyName, totals }, fmt);
+    const { columns, rows, totals } = exportKind === "sales"
+      ? prepareSalesExport(sales, p)
+      : prepareDashboardExport(sales, incomeEntries, expenseEntries, saleProducts, p);
+    await exportFinancialData({ tabLabel: exportKind === "sales" ? "Vendas" : "Dashboard", columns, rows, period: p, agencyName, totals }, fmt);
   };
 
   const fmt = (v: number) =>
@@ -101,8 +111,7 @@ export function SmartDashboard({ viewMonth, viewYear }: SmartDashboardProps) {
 
   return (
     <div className="space-y-6">
-      {/* Actions */}
-      <div className="flex items-center justify-end">
+      <FinancialSectionHeader title="Visão Geral" periodSelector={periodSelector} actions={
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Mais ações">
@@ -110,13 +119,16 @@ export function SmartDashboard({ viewMonth, viewYear }: SmartDashboardProps) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-[10rem]">
-            <DropdownMenuItem onClick={() => setShowExport(true)} className="cursor-pointer">
+            <DropdownMenuItem onSelect={() => openExport("sales")} className="cursor-pointer">
+              <Download className="h-4 w-4 mr-2" /> Exportar vendas
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => openExport("data")} className="cursor-pointer">
               <Download className="h-4 w-4 mr-2" /> Exportar dados
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-      </div>
-      <ExportModal open={showExport} onOpenChange={setShowExport} tabName="Dashboard" onExport={handleExportDashboard} />
+      } />
+      <ExportModal open={showExport} onOpenChange={setShowExport} tabName={exportKind === "sales" ? "vendas" : "dados"} onExport={handleExportDashboard} />
 
       {/* ===== RESUMO DO MÊS ===== */}
       <div>

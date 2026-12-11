@@ -1,6 +1,7 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useState, useMemo, useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
+import type { ReactNode } from "react";
+import { FinancialSectionHeader } from "./FinancialSectionHeader";
 import { useSearchParams } from "react-router-dom";
 import { format, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -60,7 +61,7 @@ import { toast } from "sonner";
 const PRODUCT_STEPS = ["Dados do produto", "Comissão", "Recebimento", "Nota fiscal"] as const;
 const isInvoicePaymentRule = (rule: string) => rule === "after_invoice_issued" || rule === "after_invoice_sent";
 
-export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: { viewMonth?: number; viewYear?: number; onMonthChange?: (month: number, year: number) => void; toolbarEl?: HTMLElement | null } = {}) {
+export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelector }: { viewMonth?: number; viewYear?: number; onMonthChange?: (month: number, year: number) => void; periodSelector?: ReactNode } = {}) {
   const { sales: allSales, saleProducts, isLoading: salesLoading, isFetching: salesFetching, createSale, updateSale, deleteSale, createSaleProduct, updateSaleProduct, deleteSaleProduct, isCreating, isUpdating } = useFinancial();
   // Venda aberta por link direto "?sale=<id>": fica visível mesmo fora do limite
   // da lista, sem duplicar e SOMENTE no mês a que pertence (ou sem filtro).
@@ -483,38 +484,35 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
     </div>
   );
 
+  const actions = allSales.length > 0 ? (
+    <div className="flex items-center gap-1.5">
+      <TooltipProvider delayDuration={80}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button className="h-10 min-w-10 gap-2 rounded-xl px-2.5 font-semibold shadow-md transition-all hover:-translate-y-0.5 2xl:px-4" onClick={() => setIsWizardOpen(true)} aria-label="Nova Venda">
+              <Plus className="h-5 w-5" /> <span className="hidden lg:inline">Nova Venda</span>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" className="lg:hidden font-medium">Nova Venda</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl" aria-label="Mais ações">
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem onClick={() => setShowExport(true)}>
+            <Download className="h-4 w-4 mr-2" /> Exportar
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  ) : undefined;
+
   return (
     <div className="space-y-4">
-      {allSales.length > 0 && (() => {
-        const actions = (
-          <div className="flex items-center gap-1.5">
-            <TooltipProvider delayDuration={80}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button className="h-10 min-w-10 gap-2 rounded-xl px-2.5 font-semibold shadow-md transition-all hover:-translate-y-0.5 2xl:px-4" onClick={() => setIsWizardOpen(true)} aria-label="Nova Venda">
-                    <Plus className="h-5 w-5" /> <span className={toolbarEl ? "hidden 2xl:inline" : ""}>Nova Venda</span>
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent side="bottom" className="2xl:hidden font-medium">Nova Venda</TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl" aria-label="Mais ações">
-                  <MoreHorizontal className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setShowExport(true)}>
-                  <Download className="h-4 w-4 mr-2" /> Exportar
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        );
-        if (toolbarEl) return createPortal(actions, toolbarEl);
-        return <div className="flex justify-end">{actions}</div>;
-      })()}
       <ExportModal open={showExport} onOpenChange={setShowExport} tabName="Vendas" onExport={handleExportSales} />
 
       <NewSaleWizard
@@ -525,16 +523,15 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, toolbarEl }: 
 
       <section aria-label="Indicadores de vendas"><SalesOverviewCards {...salesMetrics} /></section>
 
-      <section className="space-y-3" aria-labelledby="finance-sales-heading">
-        <div>
-          <h3 id="finance-sales-heading" className="text-lg font-semibold">Vendas</h3>
-          <p className="text-sm text-muted-foreground">Clique em uma venda para ver ou adicionar serviços.</p>
-        </div>
-        <div className="relative w-full sm:max-w-sm">
-          <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" className="pl-9" aria-label="Buscar pelo nome do cliente" placeholder="Buscar pelo nome do cliente"
-            value={clientSearch} onChange={event => setClientSearch(event.target.value)} />
-        </div>
+      <section className="space-y-2" aria-labelledby="finance-sales-heading">
+        <FinancialSectionHeader title="Vendas" id="finance-sales-heading" periodSelector={periodSelector} actions={actions}>
+          <div className="relative w-full min-w-0 sm:w-64">
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input type="search" className="h-10 pl-9" aria-label="Buscar pelo nome do cliente" placeholder="Buscar pelo nome do cliente"
+              value={clientSearch} onChange={event => setClientSearch(event.target.value)} />
+          </div>
+        </FinancialSectionHeader>
+        <p className="pt-1 text-sm text-muted-foreground">Clique em uma venda para ver ou adicionar serviços.</p>
         <div className="space-y-2">
         {sales.length === 0 ? (
           <div className="border border-dashed rounded-lg p-10 text-center space-y-3">

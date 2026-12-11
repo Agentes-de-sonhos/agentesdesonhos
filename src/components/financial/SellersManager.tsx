@@ -1,5 +1,7 @@
+import type { ReactNode } from "react";
+import { FinancialSectionHeader } from "./FinancialSectionHeader";
 import { useState } from "react";
-import { Plus, Trash2, Pencil, Users, Percent } from "lucide-react";
+import { Plus, Trash2, Pencil, Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,7 +15,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useSellers } from "@/hooks/useSellers";
 
-export function SellersManager() {
+export function SellersManager({ periodSelector }: { periodSelector?: ReactNode } = {}) {
   const { sellers, createSeller, updateSeller, deleteSeller } = useSellers();
   const [isOpen, setIsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -49,15 +51,11 @@ export function SellersManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2">
-          <Users className="h-5 w-5 text-muted-foreground" />
-          <h3 className="text-lg font-semibold">Vendedores</h3>
-        </div>
+      <FinancialSectionHeader title="Vendedores" periodSelector={periodSelector} actions={
         <Button size="sm" onClick={() => { reset(); setIsOpen(true); }}>
           <Plus className="h-4 w-4 mr-1" /> Novo
         </Button>
-      </div>
+      } />
 
       {sellers.length === 0 ? (
         <Card>

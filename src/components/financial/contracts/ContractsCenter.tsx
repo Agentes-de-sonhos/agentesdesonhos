@@ -1,3 +1,4 @@
+import { FinancialSectionHeader } from "../FinancialSectionHeader";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -125,12 +126,11 @@ export function ContractsCenter() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="text-lg font-semibold">Contratos</h2>
+      <FinancialSectionHeader title="Contratos" actions={
         <Button onClick={handleNew} disabled={loadingTemplate}>
           <Plus className="h-4 w-4 mr-1" /> Novo contrato
         </Button>
-      </div>
+      } />
       <p className="text-sm text-muted-foreground">
         Contratos de prestação de serviços turísticos entre a agência e seus clientes, vinculados às vendas.
       </p>

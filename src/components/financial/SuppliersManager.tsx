@@ -1,3 +1,4 @@
+import { FinancialSectionHeader } from "./FinancialSectionHeader";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -122,7 +123,7 @@ export function SuppliersManager() {
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-3">
               <div>
-                <h3 className="text-base font-semibold">Meus Fornecedores</h3>
+                <FinancialSectionHeader title="Meus Fornecedores" />
                 <p className="text-sm text-muted-foreground">
                   Configure regras comerciais por fornecedor para auto-preencher a Gestão Financeira.
                 </p>
