@@ -1,5 +1,5 @@
 import { FinancialSectionHeader } from "./FinancialSectionHeader";
-import { useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { usePermissions } from "@/hooks/usePermissions";
 import { IncomeDetailsDialog, type IncomeDialogFocus } from "./IncomeDetailsDialog";
@@ -13,8 +13,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { exportFinancialData, prepareEntradasExport, prepareCommissionsExport } from "@/utils/financialExport";
 import { ptBR } from "date-fns/locale";
-import { Plus, Trash2, CheckCircle2, Clock, AlertTriangle, Loader2, Pencil, MoreHorizontal, Download, ArrowUpCircle, FileClock, FileText, MinusCircle, Ban, CircleDashed } from "lucide-react";
+import { Plus, Trash2, CheckCircle2, Clock, AlertTriangle, Loader2, Pencil, MoreHorizontal, Download, ArrowUpCircle, FileClock, FileText, MinusCircle, Ban, CircleDashed, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -60,6 +61,8 @@ export function EntradasManager({ viewMonth, viewYear, periodSelector }: { viewM
   const incomeEntries = (!viewMonth || !viewYear || allMonths) ? allIncomeEntries : allIncomeEntries.filter(e => incomeInMonth(e, viewMonth, viewYear));
   const invoiceFilter = params.get('nf') || 'all';
   const search = params.get('busca') || '';
+  const searchId = useId();
+  const searchInput = useRef<HTMLInputElement>(null);
   const entryTab = params.get('entrada') || 'todas';
   const setFilter = (key: string, value: string) => setParams(prev => { const next = new URLSearchParams(prev); if (value) next.set(key, value); else next.delete(key); return next; }, { replace: true });
   const filteredEntries = incomeEntries.filter(e => matchesIncome(e, search, invoiceFilter));
@@ -294,8 +297,8 @@ export function EntradasManager({ viewMonth, viewYear, periodSelector }: { viewM
         </div>
       ) : (<>
       <Tabs value={entryTab} onValueChange={v => setFilter('entrada', v)} className="space-y-3">
-        <div role="group" aria-label="Filtros e ações de entradas" className="flex min-w-0 max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto overscroll-x-contain p-0.5">
-          <TabsList aria-label="Status do recebimento" className="inline-flex h-9 shrink-0 [&>button]:px-2">
+        <div role="group" aria-label="Filtros e ações de entradas" className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5 p-0.5">
+          <TabsList aria-label="Status do recebimento" className="grid h-auto w-full min-w-0 grid-cols-2 sm:inline-flex sm:w-auto [&>button]:min-w-0 [&>button]:px-2">
             <TabsTrigger value="todas">Todas</TabsTrigger>
             <TabsTrigger value="pendentes" className="gap-1">
               A Receber
@@ -304,7 +307,47 @@ export function EntradasManager({ viewMonth, viewYear, periodSelector }: { viewM
             <TabsTrigger value="recebidas">Recebidas</TabsTrigger>
             <TabsTrigger value="atrasadas">Atrasadas</TabsTrigger>
           </TabsList>
-          <Input className="h-9 w-48 shrink-0 lg:w-52 xl:w-56" aria-label="Buscar entradas" placeholder="Cliente, fornecedor ou descrição" value={search} onChange={e => setFilter('busca', e.target.value)} />
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant={search.trim() ? "default" : "outline"}
+                size="icon"
+                className="h-9 w-9 shrink-0"
+                aria-label={search.trim() ? "Buscar entradas (busca ativa)" : "Buscar entradas"}
+                title={search.trim() ? "Busca ativa" : "Buscar entradas"}
+              >
+                <Search className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="start" collisionPadding={12} className="w-[min(22rem,calc(100vw-1.5rem))] space-y-2 p-3" aria-labelledby={searchId + "-label"}>
+              <Label id={searchId + "-label"} htmlFor={searchId}>Buscar entradas</Label>
+              <div className="relative">
+                <Input
+                  id={searchId}
+                  ref={searchInput}
+                  type="text"
+                  className="h-9 pr-10"
+                  placeholder="Cliente, fornecedor ou descrição"
+                  value={search}
+                  onChange={event => setFilter('busca', event.target.value)}
+                />
+                {search && <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-0 top-0 h-9 w-9"
+                  aria-label="Limpar busca"
+                  onClick={() => {
+                    setFilter('busca', '');
+                    searchInput.current?.focus();
+                  }}
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </Button>}
+              </div>
+            </PopoverContent>
+          </Popover>
           <Select value={invoiceFilter} onValueChange={v => setFilter('nf', v)}><SelectTrigger className="h-9 w-44 shrink-0 px-2.5" aria-label="Filtrar notas fiscais"><SelectValue /></SelectTrigger><SelectContent className="min-w-[12rem]">
             <SelectItem value="all">Todas as notas fiscais</SelectItem><SelectItem value="required">Serviços com nota fiscal</SelectItem><SelectItem value="pending">Pendentes de NF</SelectItem>
             {Object.entries(INVOICE_LABELS).map(([key,label]) => <SelectItem key={key} value={key}>{label}</SelectItem>)}
