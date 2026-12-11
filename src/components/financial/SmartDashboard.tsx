@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { FinancialSectionHeader } from "./FinancialSectionHeader";
 import {
-  Wallet, AlertTriangle, PiggyBank,
+  Wallet, AlertTriangle, PiggyBank, ArrowDownCircle,
   Clock, ExternalLink, MoreHorizontal, Download,
 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
@@ -133,7 +133,7 @@ export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDas
       {/* ===== RESUMO DO MÊS ===== */}
       <div>
         <h3 className="text-sm font-semibold text-muted-foreground mb-3">Resumo do mês</h3>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Recebido</CardTitle>
@@ -169,7 +169,20 @@ export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDas
           </CardContent>
         </Card>
 
-        <Card className={cn("ring-2", currentProfit >= 0 ? "ring-emerald-500/20" : "ring-destructive/20")}>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">Total de despesas</CardTitle>
+            <div className="p-2 rounded-lg bg-destructive/10"><ArrowDownCircle className="h-4 w-4 text-destructive" /></div>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold text-destructive">{fmt(totalExpenses)}</div>
+            <p className="text-xs text-muted-foreground">
+              {periodExpenses.length ? "No mês selecionado" : "Sem despesas no mês"}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className={cn("ring-2 sm:col-span-2 xl:col-span-1", currentProfit >= 0 ? "ring-emerald-500/20" : "ring-destructive/20")}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Lucro até agora</CardTitle>
             <div className={cn("p-2 rounded-lg", currentProfit >= 0 ? "bg-emerald-500/10" : "bg-destructive/10")}>

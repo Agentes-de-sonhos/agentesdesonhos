@@ -8,7 +8,7 @@ import { SalesManager } from '@/components/financial/SalesManager';
 import { SmartDashboard } from '@/components/financial/SmartDashboard';
 import { SmartExpenseManager } from '@/components/financial/SmartExpenseManager';
 
-const { sales, saleProducts, updateSaleProduct } = vi.hoisted(() => {
+const { sales, saleProducts, updateSaleProduct, expenseEntries } = vi.hoisted(() => {
   const sales = [
     { id: 'sale-one', client_name: 'Cliente Teste', destination: 'Praia do Forte', sale_date: '2026-12-03', sale_amount: 320 },
     { id: 'sale-two', client_name: 'Outro Teste', destination: 'Rio', sale_date: '2026-12-04', sale_amount: 100 },
@@ -18,9 +18,9 @@ const { sales, saleProducts, updateSaleProduct } = vi.hoisted(() => {
     { id: 'service-one', sale_id: 'sale-one', product_type: 'transfer', description: 'Traslado teste', sale_price: 320, commission_type: 'percentage', commission_value: 15, requires_invoice: true, invoice_number: 'NF-TESTE', invoice_status: 'emitida', invoice_issued_date: '2026-12-05', payment_rule: 'after_invoice_issued', payment_days: 7, expected_date: '2026-12-12', sale: sales[0] },
     { id: 'service-two', sale_id: 'sale-two', product_type: 'transfer', description: 'Serviço de outra venda', sale_price: 100, commission_type: 'percentage', commission_value: 10, sale: sales[1] },
   ];
-  return { sales, saleProducts, updateSaleProduct: vi.fn().mockResolvedValue(undefined) };
+  return { sales, saleProducts, expenseEntries: [] as { id: string; entry_date: string; amount: number; expense_type: string; is_recurring?: boolean; recurrence_end_type?: string; recurrence_occurrences?: number }[], updateSaleProduct: vi.fn().mockResolvedValue(undefined) };
 });
-vi.mock('@/hooks/useFinancial', () => ({ useFinancial: () => ({ sales, saleProducts, updateSaleProduct, incomeEntries: [], expenseEntries: [], isLoading: false, isFetching: false }), useClosedOpportunities: () => ({ closedOpportunities: [] }) }));
+vi.mock('@/hooks/useFinancial', () => ({ useFinancial: () => ({ sales, saleProducts, updateSaleProduct, incomeEntries: [], expenseEntries, isLoading: false, isFetching: false }), useClosedOpportunities: () => ({ closedOpportunities: [] }) }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'demo' } }) }));
 vi.mock('@/hooks/usePermissions', () => ({ usePermissions: () => ({ can: () => true }), ensurePermission: () => true }));
 vi.mock('@/hooks/useSellers', () => ({ useSellers: () => ({ sellers: [] }) }));
@@ -47,7 +47,7 @@ function FinancialView() {
 function setup(path: string) {
   render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[path]}><FinancialView /></MemoryRouter></QueryClientProvider>);
 }
-afterEach(() => { cleanup(); updateSaleProduct.mockClear(); });
+afterEach(() => { cleanup(); updateSaleProduct.mockClear(); expenseEntries.length = 0; });
 describe('Atalhos de Entradas', () => {
   it('opens the existing editor of the exact linked service from the income row', async () => {
     setup('/financeiro?tab=entradas');
@@ -212,4 +212,23 @@ it('keeps the expenses title and month visible with no expense records', () => {
   const title = screen.getByRole('heading', { level: 2, name: 'Despesas' });
   expect(within(title.parentElement!).getByRole('button', { name: 'Próximo mês' })).toBeVisible();
   expect(screen.getByRole('button', { name: 'Nova Despesa' })).toBeVisible();
+});
+
+it('shows the expenses for the selected month between Atrasado and Lucro até agora', () => {
+  expenseEntries.push(
+    { id: 'monthly', entry_date: '2026-11-11', amount: 40, expense_type: 'fixed', is_recurring: true, recurrence_end_type: 'occurrences', recurrence_occurrences: 3 },
+    { id: 'dec', entry_date: '2026-12-11', amount: 80, expense_type: 'variable' },
+    { id: 'jan', entry_date: '2027-01-11', amount: 200, expense_type: 'variable' },
+  );
+  const view = (viewMonth: number, viewYear: number) => <MemoryRouter><SmartDashboard viewMonth={viewMonth} viewYear={viewYear} /></MemoryRouter>;
+  const { rerender } = render(view(12, 2026));
+  const card = () => screen.getByText('Total de despesas').parentElement!.parentElement!;
+  expect(card().previousElementSibling).toHaveTextContent('Atrasado');
+  expect(card().nextElementSibling).toHaveTextContent('Lucro até agora');
+  expect(card()).toHaveTextContent(/R\$\s*120,00/);
+  rerender(view(1, 2027));
+  expect(card()).toHaveTextContent(/R\$\s*240,00/);
+  rerender(view(2, 2027));
+  expect(card()).toHaveTextContent(/R\$\s*0,00/);
+  expect(card()).toHaveTextContent('Sem despesas no mês');
 });
