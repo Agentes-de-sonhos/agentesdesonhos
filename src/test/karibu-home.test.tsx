@@ -159,6 +159,7 @@ describe("Karibu homepage and Orlando configuration", () => {
   it("reads only the live Karibu hostname and shows published offers in its general channel", async () => {
     rpc.mockImplementation(async (name) => ({ data: name === "get_public_offers" ? [
       { slug: "publica", title: "Oferta da Karibu", status: "published", channels: ["ofertas"] },
+      ...Array.from({ length: 5 }, (_, i) => ({ slug: `carnaval-teste-${i}`, title: `Pacote de Carnaval ${i + 1}`, status: "published", channels: ["ofertas"] })),
       { slug: "campanha", title: "Oferta somente de campanha", status: "published", channels: ["novembro"] },
       { slug: "vencida", title: "Oferta vencida", status: "published", expires_at: "2000-01-01T00:00:00Z" },
       { slug: "pausada", title: "Oferta pausada", status: "paused" },
@@ -169,6 +170,8 @@ describe("Karibu homepage and Orlando configuration", () => {
     await waitFor(() => expect(within(offerSection).getByRole("link", { name: /Oferta da Karibu/ })).toHaveAttribute("href", "/ofertas/publica"));
     expect(rpc).toHaveBeenCalledWith("get_public_offers", { p_hostname: officialHosts[0] });
     expect(within(offerSection).queryByText(/somente de campanha|vencida|pausada/)).toBeNull();
+    expect(within(offerSection).getAllByRole("link").filter((el) => el.getAttribute("href")?.startsWith("/ofertas/"))).toHaveLength(6);
+    expect(offerSection.closest("[data-bagagem-section]")?.previousElementSibling).toHaveAttribute("data-bagagem-section", "bagagemFlightSearch");
   });
   it("offers Disney and Universal links and shows the nine-photo gallery only on eligible hosts", () => {
     const { container, unmount } = render(<OrlandoTicketsSection hostname={officialHosts[0]} />);

@@ -57,7 +57,8 @@ function loadRcaPublicCatalog() {
   return publicCatalog;
 }
 
-function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: boolean; onRequest: (row: FlightSpotlightRow, trigger: HTMLButtonElement) => void }) {
+export function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: boolean; onRequest: (row: FlightSpotlightRow, trigger: HTMLButtonElement) => void }) {
+  const showInstallments = !full && !row.sample && row.priceBrl != null && Number.isFinite(row.priceBrl) && row.priceBrl > 0;
   const content = <>
     <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-slate-50">
       {row.image ? <img src={row.image} alt="" width={400} height={220} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover" /> : <div aria-hidden className="grid h-full place-items-center bg-primary/10 text-primary"><Plane size={32} /></div>}
@@ -72,9 +73,15 @@ function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; full: b
         <div><span className="block">Volta</span>{row.sample ? <span className="font-semibold">Sob consulta</span> : <time dateTime={row.back} className="whitespace-nowrap font-semibold tabular-nums">{cardDate(row.back, row.out.slice(0, 4) !== row.back.slice(0, 4))}</time>}</div>
       </div>
       {(row.returnDeparture || row.returnArrival) && <p className="mb-2 text-xs text-slate-600">Volta: {row.returnDeparture || row.destinationAirport} → {row.returnArrival || row.airport}</p>}
-      <p className="text-base font-semibold text-slate-950">{row.priceBrl == null ? "Aéreo sob consulta" : money.format(row.priceBrl)}</p>
-      <p className="text-xs text-slate-600">{row.priceBrl == null ? "Consulte valores e disponibilidade" : row.estimated ? "Estimativa do aéreo por pessoa, com taxas" : "Aéreo por pessoa, com taxas"}</p>
-      <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><CreditCard size={14} aria-hidden /> Consulte pagamento em até 10×</p>
+      {showInstallments ? <>
+        {row.estimated && <p className="text-xs font-medium text-slate-600">Parcela estimada</p>}
+        <p className="text-lg font-semibold text-slate-950">10x de {money.format(row.priceBrl! / 10)}</p>
+        <p className="text-xs text-slate-600">{row.estimated ? "Total estimado" : "Total"}: {money.format(row.priceBrl!)} por pessoa, com taxas.</p>
+      </> : <>
+        <p className="text-base font-semibold text-slate-950">{row.priceBrl == null ? "Aéreo sob consulta" : money.format(row.priceBrl)}</p>
+        <p className="text-xs text-slate-600">{row.priceBrl == null ? "Consulte valores e disponibilidade" : row.estimated ? "Estimativa do aéreo por pessoa, com taxas" : "Aéreo por pessoa, com taxas"}</p>
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-600"><CreditCard size={14} aria-hidden /> Consulte pagamento em até 10×</p>
+      </>}
       {full && <p className="mt-2 text-xs leading-relaxed text-slate-600"><strong>Tarifa exclusiva em pacote.</strong> Hospedagem e traslados cotados à parte.</p>}
       <div className="relative z-20 mt-2 empty:hidden [&>p]:border-0 [&>p]:p-0">
         <InlineFlightPhotoCredit image={row.image} />
@@ -300,6 +307,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
           <p className="min-w-0 basis-full text-sm text-slate-600 md:basis-auto md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela {agencyName}.</p>
           {marketToggle}
         </div>
+        {!full && <p className="mt-2 text-xs text-slate-600">Valores e disponibilidade sujeitos à confirmação. As parcelas podem variar alguns centavos por arredondamento.</p>}
         {!full && rioDefault && <p className="mt-3 text-sm font-medium text-slate-700">{laterRioDepartures ? "Próximas saídas disponíveis do Rio de Janeiro" : "Saídas do Rio de Janeiro"}</p>}
         {full && searchBox}
         {full && <p className="mt-5 text-sm font-medium text-slate-600" aria-live="polite">{filtered.length === 1 ? "1 saída nesta seleção" : `${filtered.length} saídas nesta seleção`}</p>}

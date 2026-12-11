@@ -6,6 +6,7 @@ import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { usesSiteStandard } from "@/lib/siteStandard";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
+import { isKaribuServiceLanding } from "@/lib/agencyServiceLandings";
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 
 export function AgencyOffersHomeSection({ hostname, container }: { hostname: string; container: string }) {
@@ -13,10 +14,11 @@ export function AgencyOffersHomeSection({ hostname, container }: { hostname: str
   const replica = hasReplicatedOffersHome(hostname);
   // O padrão compartilhado só exibe ofertas publicadas e dentro da validade.
   const standard = usesSiteStandard(resolveSiteProfile(hostname).key);
-  const useImmStyle = isImmHostname(hostname) || replica;
+  const karibu = isKaribuServiceLanding(hostname);
+  const useImmStyle = isImmHostname(hostname) || replica || karibu;
   const offers = data.filter((offer) => offerInChannel(offer, "ofertas")
     && (!(replica || standard) || (offer.status === "published"
-      && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now())))).slice(0, 3);
+      && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now())))).slice(0, karibu ? 6 : 3);
   return (
     <section id="ofertas" className="wl-soft-gradient scroll-mt-24">
       <div className={`${container} py-14 md:py-24`}>
