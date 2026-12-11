@@ -13,6 +13,7 @@ interface ExportModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   tabName: string;
+  defaultRange?: { start: string; end: string };
   onExport: (period: { start: Date; end: Date }, format: ExportFormat) => Promise<void>;
 }
 
@@ -50,14 +51,17 @@ const PERIOD_OPTIONS: { value: ExportPeriod; label: string }[] = [
   { value: "custom", label: "Personalizado" },
 ];
 
-export function ExportModal({ open, onOpenChange, tabName, onExport }: ExportModalProps) {
-  const [period, setPeriod] = useState<ExportPeriod>("month");
+export function ExportModal({ open, onOpenChange, tabName, onExport, defaultRange }: ExportModalProps) {
+  const [period, setPeriod] = useState<ExportPeriod>(defaultRange ? "custom" : "month");
   const [format, setFormat] = useState<ExportFormat>("xlsx");
-  const [customStart, setCustomStart] = useState("");
-  const [customEnd, setCustomEnd] = useState("");
+  const [customStart, setCustomStart] = useState(defaultRange?.start ?? "");
+  const [customEnd, setCustomEnd] = useState(defaultRange?.end ?? "");
   const [loading, setLoading] = useState(false);
 
+  const invalidRange = period === "custom" && !!defaultRange && (!customStart || !customEnd || customStart > customEnd);
+
   const handleExport = async () => {
+    if (invalidRange) return;
     setLoading(true);
     try {
       const dates = getPeriodDates(period, customStart, customEnd);
@@ -145,7 +149,7 @@ export function ExportModal({ open, onOpenChange, tabName, onExport }: ExportMod
             </div>
           </div>
 
-          <Button onClick={handleExport} disabled={loading} className="w-full">
+          <Button onClick={handleExport} disabled={loading || invalidRange} className="w-full">
             {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Download className="h-4 w-4 mr-2" />}
             Gerar arquivo
           </Button>

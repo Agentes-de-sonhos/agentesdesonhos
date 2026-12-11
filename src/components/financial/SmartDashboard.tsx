@@ -8,28 +8,28 @@ import { useSearchParams } from "react-router-dom";
 import { useFinancialExport } from "@/hooks/useFinancialExport";
 import { ExportModal, type ExportFormat } from "@/components/financial/ExportModal";
 import { exportFinancialData, prepareDashboardExport, prepareSalesExport } from "@/utils/financialExport";
-import { projectExpensesInRange } from "@/utils/expenseRecurrence";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { FinancialCutoffControl } from "./FinancialCutoffControl";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  dashboardCashSummary, financialCutoffKey, financialDateLabel, financialMonthBounds,
+  isValidFinancialCutoff, localFinancialDate,
+} from "@/lib/financialClosingPeriod";
 import { useFinancial } from "@/hooks/useFinancial";
 import { SalesOverviewCards } from "./SalesOverviewCards";
 import { summarizeSalesPeriod } from "@/lib/salesPeriodMetrics";
 import { cn } from "@/lib/utils";
 import {
-  computeMonthIncomeSummary,
   getIncomeDueDate,
   getIncomeRemainingAmount,
   isIncomeOverdue,
 } from "@/lib/financialMonthSummary";
 
-
-const MONTH_NAMES = [
-  "", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-  "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
-];
 
 interface SmartDashboardProps {
   viewMonth: number;
@@ -41,66 +41,57 @@ export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDas
   const [, setSearchParams] = useSearchParams();
   const { sales, saleProducts, expenseEntries, incomeEntries } = useFinancial();
 
-  // Regras de status compartilhadas com o painel white label (fonte única).
-
-
+  const { user } = useAuth();
   const now = new Date();
   const { showExport, setShowExport, agencyName } = useFinancialExport("Dashboard");
 
   const [exportKind, setExportKind] = useState<"sales" | "data">("data");
+  const [exportSession, setExportSession] = useState(0);
   const openExport = (kind: typeof exportKind) => {
     setExportKind(kind);
     setShowExport(true);
+    setExportSession(seq => seq + 1);
   };
 
   const handleExportDashboard = async (p: { start: Date; end: Date }, fmt: ExportFormat) => {
+    const matchesOverview = localFinancialDate(p.start) === month.start && localFinancialDate(p.end) === periodEnd;
     const { columns, rows, totals } = exportKind === "sales"
       ? prepareSalesExport(sales, p)
-      : prepareDashboardExport(sales, incomeEntries, expenseEntries, saleProducts, p);
+      : prepareDashboardExport(sales, incomeEntries, expenseEntries, saleProducts, p, today, matchesOverview ? month : undefined);
     await exportFinancialData({ tabLabel: exportKind === "sales" ? "Vendas" : "Dashboard", columns, rows, period: p, agencyName, totals }, fmt);
   };
 
   const fmt = (v: number) =>
     new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 
-  const today = now.toISOString().split("T")[0];
-
-  // Period boundaries based on selected month
-  const periodStart = `${viewYear}-${String(viewMonth).padStart(2, "0")}-01`;
-  const periodEnd = viewMonth === 12
-    ? `${viewYear + 1}-01-01`
-    : `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-01`;
+  const today = localFinancialDate(now);
+  const month = financialMonthBounds(viewMonth, viewYear);
+  const preferenceKey = financialCutoffKey(viewMonth, viewYear);
+  const saved = user?.user_metadata?.[preferenceKey];
+  const cutoff = isValidFinancialCutoff(saved, month.start, month.end) && saved !== month.end ? saved : null;
+  const periodEnd = cutoff ?? month.end;
+  const saveCutoff = async (date: string | null) => {
+    if (!user || (date !== null && !isValidFinancialCutoff(date, month.start, month.end))) {
+      throw new Error("Período inválido");
+    }
+    // One metadata field per month avoids replacing preferences from other months/devices.
+    // The auth client updates only the logged-in account. No ledger writes.
+    const { error } = await supabase.auth.updateUser({ data: { [preferenceKey]: date } });
+    if (error) throw error;
+  };
 
   const salesMetrics = useMemo(() => summarizeSalesPeriod(sales, saleProducts, viewMonth, viewYear), [sales, saleProducts, viewMonth, viewYear]);
-  const periodExpenses = useMemo(() => {
-    // periodEnd é exclusivo (primeiro dia do mês seguinte). projectExpensesInRange
-    // espera uma data final inclusiva, então passamos o último dia do mês corrente.
-    const lastDay = new Date(viewYear, viewMonth, 0).getDate();
-    const endInclusive = `${viewYear}-${String(viewMonth).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
-    return projectExpensesInRange(expenseEntries, periodStart, endInclusive);
-  }, [expenseEntries, periodStart, viewMonth, viewYear]);
-
-  // KPIs
-  const totalExpenses = periodExpenses.reduce((s, e) => s + Number(e.amount), 0);
-
-  // Income statuses (mesmas regras do resumo financeiro do painel white label)
-  const monthIncome = useMemo(
-    () => computeMonthIncomeSummary(incomeEntries as any[], viewMonth, viewYear, today),
-    [incomeEntries, viewMonth, viewYear, today],
+  const { received: incomeReceived, pending: incomePending, overdue: overdueTotal, totalExpenses,
+    expenseCount, forecastResult, actualResult } = useMemo(
+    () => dashboardCashSummary(incomeEntries, expenseEntries, month.start, periodEnd, today),
+    [incomeEntries, expenseEntries, month.start, periodEnd, today],
   );
-  const incomeReceived = monthIncome.received;
-  const incomePending = monthIncome.pending;
   const overdueEntries = incomeEntries.filter(e => isIncomeOverdue(e, today));
-  const overdueTotal = monthIncome.overdue;
-
-
-
-  // Profit
-  const currentProfit = salesMetrics.totalCommission - totalExpenses;
 
   // Alerts
-  const salesWithoutProducts = sales.filter(s => !saleProducts.some(p => p.sale_id === s.id));
-  const in7days = new Date(now.getTime() + 7 * 86400000).toISOString().split("T")[0];
+  const nextWeek = new Date(now);
+  nextWeek.setDate(now.getDate() + 7);
+  const in7days = localFinancialDate(nextWeek);
   const upcomingIncome = incomeEntries.filter(e => {
     const due = getIncomeDueDate(e);
     return getIncomeRemainingAmount(e) > 0 && !!due && due >= today && due <= in7days;
@@ -128,11 +119,22 @@ export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDas
           </DropdownMenuContent>
         </DropdownMenu>
       } />
-      <ExportModal open={showExport} onOpenChange={setShowExport} tabName={exportKind === "sales" ? "vendas" : "dados"} onExport={handleExportDashboard} />
+      <ExportModal key={exportSession} open={showExport} onOpenChange={setShowExport}
+        tabName={exportKind === "sales" ? "vendas" : "dados"} onExport={handleExportDashboard}
+        defaultRange={{ start: month.start, end: exportKind === "sales" ? month.end : periodEnd }} />
 
       {/* ===== RESUMO DO MÊS ===== */}
       <div>
-        <h3 className="text-sm font-semibold text-muted-foreground mb-3">Resumo do mês</h3>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div>
+            <h3 className="text-sm font-semibold text-muted-foreground">Resumo do período</h3>
+            <p className="text-xs text-muted-foreground" aria-live="polite">
+              {financialDateLabel(month.start)} a {financialDateLabel(periodEnd)}
+            </p>
+          </div>
+          {user && <FinancialCutoffControl key={`${user.id}:${preferenceKey}`} start={month.start} end={month.end}
+            cutoff={cutoff} onSave={saveCutoff} />}
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -152,7 +154,7 @@ export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDas
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">{fmt(incomePending)}</div>
-            <p className="text-xs text-muted-foreground">Previsto para este mês</p>
+            <p className="text-xs text-muted-foreground">Previsto no período</p>
           </CardContent>
         </Card>
 
@@ -164,7 +166,7 @@ export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDas
           <CardContent>
             <div className={cn("text-2xl font-bold", overdueTotal > 0 ? "text-destructive" : "text-muted-foreground")}>{fmt(overdueTotal)}</div>
             <p className="text-xs text-muted-foreground">
-              {overdueTotal > 0 ? `${overdueEntries.length} pagamento${overdueEntries.length > 1 ? "s" : ""} vencido${overdueEntries.length > 1 ? "s" : ""}` : "Pagamentos vencidos"}
+              {overdueTotal > 0 ? `${overdueEntries.length} em aberto, de todos os meses` : "Nenhum atraso em aberto"}
             </p>
           </CardContent>
         </Card>
@@ -177,21 +179,24 @@ export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDas
           <CardContent>
             <div className="text-2xl font-bold text-destructive">{fmt(totalExpenses)}</div>
             <p className="text-xs text-muted-foreground">
-              {periodExpenses.length ? "No mês selecionado" : "Sem despesas no mês"}
+              {expenseCount ? "Despesas registradas no período" : "Sem despesas cadastradas no período"}
             </p>
           </CardContent>
         </Card>
 
-        <Card className={cn("ring-2 sm:col-span-2 xl:col-span-1", currentProfit >= 0 ? "ring-emerald-500/20" : "ring-destructive/20")}>
+        <Card className={cn("ring-2 sm:col-span-2 xl:col-span-1", forecastResult >= 0 ? "ring-emerald-500/20" : "ring-destructive/20")}>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Lucro até agora</CardTitle>
-            <div className={cn("p-2 rounded-lg", currentProfit >= 0 ? "bg-emerald-500/10" : "bg-destructive/10")}>
-              <PiggyBank className={cn("h-4 w-4", currentProfit >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-destructive")} />
+            <CardTitle className="text-sm font-medium text-muted-foreground">Resultado previsto</CardTitle>
+            <div className={cn("p-2 rounded-lg", forecastResult >= 0 ? "bg-emerald-500/10" : "bg-destructive/10")}>
+              <PiggyBank className={cn("h-4 w-4", forecastResult >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-destructive")} />
             </div>
           </CardHeader>
           <CardContent>
-            <div className={cn("text-2xl font-bold", currentProfit >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-destructive")}>{fmt(currentProfit)}</div>
-            <p className="text-xs text-muted-foreground">Comissões − despesas</p>
+            <div className={cn("text-2xl font-bold", forecastResult >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-destructive")}>{fmt(forecastResult)}</div>
+            <p className="text-xs text-muted-foreground">Recebido + a receber − despesas</p>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              Recebido menos despesas: <span className="font-semibold text-foreground">{fmt(actualResult)}</span>
+            </p>
           </CardContent>
         </Card>
         </div>
@@ -199,7 +204,7 @@ export function SmartDashboard({ viewMonth, viewYear, periodSelector }: SmartDas
 
       {/* ===== VENDAS DO MÊS ===== */}
       <div>
-        <h3 className="text-sm font-semibold text-muted-foreground mb-3">Vendas do mês</h3>
+        <h3 className="text-sm font-semibold text-muted-foreground mb-3">Vendas do mês · pela data da venda</h3>
         <SalesOverviewCards {...salesMetrics} />
       </div>
 

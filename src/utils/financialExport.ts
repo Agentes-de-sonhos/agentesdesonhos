@@ -6,6 +6,9 @@ import jsPDF from "jspdf";
 import type { ExportFormat } from "@/components/financial/ExportModal";
 import { projectExpensesInRange } from "@/utils/expenseRecurrence";
 
+import { dashboardCashSummary, financialDateLabel, localFinancialDate } from "@/lib/financialClosingPeriod";
+import { summarizeSalesPeriod } from "@/lib/salesPeriodMetrics";
+
 type Row = Record<string, string | number>;
 
 interface ExportConfig {
@@ -295,38 +298,33 @@ export function prepareExpensesExport(expenses: any[], period: { start: Date; en
 
 export function prepareDashboardExport(
   sales: any[], incomeEntries: any[], expenseEntries: any[], saleProducts: any[],
-  period: { start: Date; end: Date }
+  period: { start: Date; end: Date }, today = localFinancialDate(new Date()),
+  salesRange?: { start: string; end: string },
 ) {
-  const filteredSales = filterByPeriod(sales, "sale_date", period.start, period.end);
-  const filteredIncome = filterByPeriod(incomeEntries, "entry_date", period.start, period.end);
-  // Projeta despesas recorrentes para o período do relatório.
-  const startIso = period.start.toISOString().split("T")[0];
-  const endIso = period.end.toISOString().split("T")[0];
-  const filteredExpenses = projectExpensesInRange(expenseEntries, startIso, endIso);
-
-  const totalVendido = filteredSales.reduce((s, i) => s + Number(i.sale_amount), 0);
-  const totalEntradas = filteredIncome.reduce((s, i) => s + Number(i.amount), 0);
-  const totalDespesas = filteredExpenses.reduce((s, i) => s + Number(i.amount), 0);
-  
-  // Commission from products of filtered sales
-  const saleIds = new Set(filteredSales.map(s => s.id));
-  const relatedProducts = saleProducts.filter(p => saleIds.has(p.sale_id));
-  const totalComissoes = relatedProducts.reduce((s, p) => {
-    const base = Number(p.sale_price) - (Number(p.non_commissionable_taxes) || 0);
-    return s + (p.commission_type === "percentage" ? base * Number(p.commission_value) / 100 : Number(p.commission_value));
-  }, 0);
-
+  const start = localFinancialDate(period.start);
+  const end = localFinancialDate(period.end);
+  const cash = dashboardCashSummary(incomeEntries, expenseEntries, start, end, today);
+  const salesDates = salesRange ?? { start, end };
+  const salesInRange = sales.filter(sale => {
+    const date = String(sale.sale_date ?? "").slice(0, 10);
+    return date >= salesDates.start && date <= salesDates.end;
+  });
+  const metrics = summarizeSalesPeriod(salesInRange, saleProducts);
   const columns = [
-    { key: "metric", header: "Indicador", width: 30 },
-    { key: "value", header: "Valor", width: 20 },
+    { key: "metric", header: "Indicador", width: 38 },
+    { key: "value", header: "Valor", width: 24 },
   ];
   const rows = [
-    { metric: "Total Vendido", value: fmtCurrency(totalVendido) },
-    { metric: "Qtd. Vendas", value: String(filteredSales.length) },
-    { metric: "Total Entradas", value: fmtCurrency(totalEntradas) },
-    { metric: "Total Despesas", value: fmtCurrency(totalDespesas) },
-    { metric: "Total Comissões (previsto)", value: fmtCurrency(totalComissoes) },
-    { metric: "Lucro Líquido (Entradas - Despesas)", value: fmtCurrency(totalEntradas - totalDespesas) },
+    { metric: "Recebido no período", value: fmtCurrency(cash.received) },
+    { metric: "A receber no período", value: fmtCurrency(cash.pending) },
+    { metric: "Atrasado em aberto (todos os meses)", value: fmtCurrency(cash.overdue) },
+    { metric: "Total de despesas", value: fmtCurrency(cash.totalExpenses) },
+    { metric: "Recebido menos despesas", value: fmtCurrency(cash.actualResult) },
+    { metric: "Resultado previsto", value: fmtCurrency(cash.forecastResult) },
+    { metric: "Período das vendas (pela data da venda)", value: `${financialDateLabel(salesDates.start)} a ${financialDateLabel(salesDates.end)}` },
+    { metric: "Total vendido", value: fmtCurrency(metrics.totalSold) },
+    { metric: "Qtd. de vendas", value: String(metrics.count) },
+    { metric: "Comissões das vendas", value: fmtCurrency(metrics.totalCommission) },
   ];
   return { columns, rows, totals: [] };
 }

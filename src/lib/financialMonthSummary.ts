@@ -71,12 +71,6 @@ export function isAutoIncomeEntry(entry: any): boolean {
   return entry?.source === "auto" && !!entry?.sale_product_id;
 }
 
-function isInMonthStr(date: string | null, month: number, year: number): boolean {
-  if (!date) return false;
-  const prefix = `${year}-${String(month).padStart(2, "0")}`;
-  return String(date).slice(0, 7) === prefix;
-}
-
 export interface MonthIncomeSummary {
   /** Valores recebidos no mês (pela data real de recebimento). */
   received: number;
@@ -100,14 +94,27 @@ export function computeMonthIncomeSummary(
   viewYear: number,
   today: string,
 ): MonthIncomeSummary {
+  const month = `${viewYear}-${String(viewMonth).padStart(2, "0")}`;
+  const lastDay = new Date(viewYear, viewMonth, 0).getDate();
+  return computeRangeIncomeSummary(incomeEntries, `${month}-01`, `${month}-${lastDay}`, today);
+}
+
+/** Inclusive civil dates. Overdue is intentionally a global alert, not an extra income line. */
+export function computeRangeIncomeSummary(
+  incomeEntries: any[], start: string, end: string, today: string,
+): MonthIncomeSummary {
+  const inRange = (date: string | null) => {
+    const day = date?.slice(0, 10);
+    return !!day && day >= start && day <= end;
+  };
   const entries = (incomeEntries || []).filter(e => getIncomeStatus(e) !== "cancelled");
 
   const received = entries
-    .filter(e => isInMonthStr(getIncomeReceivedDate(e), viewMonth, viewYear))
+    .filter(e => inRange(getIncomeReceivedDate(e)))
     .reduce((s, e) => s + getIncomeReceivedAmount(e), 0);
 
   const pending = entries
-    .filter(e => isInMonthStr(getIncomeDueDate(e), viewMonth, viewYear))
+    .filter(e => inRange(getIncomeDueDate(e)))
     .reduce((s, e) => s + getIncomeRemainingAmount(e), 0);
 
   const overdueEntries = entries.filter(e => isIncomeOverdue(e, today));

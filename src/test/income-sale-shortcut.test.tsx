@@ -214,7 +214,7 @@ it('keeps the expenses title and month visible with no expense records', () => {
   expect(screen.getByRole('button', { name: 'Nova Despesa' })).toBeVisible();
 });
 
-it('shows the expenses for the selected month between Atrasado and Lucro até agora', () => {
+it('shows the expenses for the selected month between Atrasado and Resultado previsto', () => {
   expenseEntries.push(
     { id: 'monthly', entry_date: '2026-11-11', amount: 40, expense_type: 'fixed', is_recurring: true, recurrence_end_type: 'occurrences', recurrence_occurrences: 3 },
     { id: 'dec', entry_date: '2026-12-11', amount: 80, expense_type: 'variable' },
@@ -224,11 +224,11 @@ it('shows the expenses for the selected month between Atrasado and Lucro até ag
   const { rerender } = render(view(12, 2026));
   const card = () => screen.getByText('Total de despesas').parentElement!.parentElement!;
   expect(card().previousElementSibling).toHaveTextContent('Atrasado');
-  expect(card().nextElementSibling).toHaveTextContent('Lucro até agora');
+  expect(card().nextElementSibling).toHaveTextContent('Resultado previsto');
   expect(card()).toHaveTextContent(/R\$\s*120,00/);
   rerender(view(1, 2027));
   expect(card()).toHaveTextContent(/R\$\s*240,00/);
   rerender(view(2, 2027));
   expect(card()).toHaveTextContent(/R\$\s*0,00/);
-  expect(card()).toHaveTextContent('Sem despesas no mês');
+  expect(card()).toHaveTextContent('Sem despesas cadastradas no período');
 });
