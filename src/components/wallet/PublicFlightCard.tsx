@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { CalendarDays, Copy, Check, Users, UserRound, Luggage, Briefcase, AlertTriangle, ChevronDown, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -9,6 +9,7 @@ import { ServiceDocumentsCard, type ServiceDocumentsAccess } from "./ServiceDocu
 import { publicFlightRoute, publicFlightSegments } from "@/lib/publicWalletFlight";
 import { resolveServicePlaceId } from "@/lib/serviceImages";
 import { publicAirportText } from "@/lib/airportDisplay";
+import { CurtiFlightConnection, CurtiFlightSegment } from "./CurtiFlightSegment";
 import { AirlineLogo } from "@/components/shared/AirlineLogo";
 import { tWallet } from "@/i18n/publicMaterials/wallet";
 import { tPublicFlight } from "@/i18n/publicMaterials/flights";
@@ -32,7 +33,7 @@ export function resolveArrivalDate(seg: { flight_date?: string; arrival_date?: s
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export function PublicFlightCard({ service, access, locale = "pt-BR" }: { service: TripService; access: ServiceDocumentsAccess; locale?: PublicLocale }) {
+export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "classic" }: { service: TripService; access: ServiceDocumentsAccess; locale?: PublicLocale; layout?: "classic" | "curti" }) {
   const data = service.service_data as Partial<TripFlightData>;
   const t = tWallet(locale);
   const tf = tPublicFlight(locale);
@@ -73,7 +74,10 @@ export function PublicFlightCard({ service, access, locale = "pt-BR" }: { servic
       <span className="sr-only" role="status">{copiedCode && copiedCode === data.locator_code ? tf("copied") : ""}</span>
     </section>
     <div className="space-y-4">
-      {segments.map((seg, i) => <section key={i} className="rounded-2xl border border-border bg-card p-4 sm:p-5" aria-label={`${t("fldVoo")} ${i + 1}`}>
+      {segments.map((seg, i) => <Fragment key={i}>
+        {layout === "curti" && <CurtiFlightConnection previous={segments[i - 1]} current={seg} locale={locale} />}
+        <section className="rounded-2xl border border-border bg-card p-4 sm:p-5" aria-label={`${t("fldVoo")} ${i + 1}`}>
+        {layout === "curti" ? <CurtiFlightSegment segment={seg} index={i} label={seg.segment_type === "volta" ? t("segVolta") : t("fldIda")} fallbackAirline={data.main_airline || data.airline} locale={locale} /> : <>
         {(() => {
           const label = <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase text-primary">{seg.segment_type === "volta" ? t("segVolta") : seg.segment_type === "conexao" ? t("segConexao") : t("fldIda")}{seg.flight_date ? ` · ${date(seg.flight_date)}` : ""}</span>;
           const airline = <span className="inline-flex items-center gap-2 text-sm font-semibold"><AirlineLogo airline={seg.airline || data.main_airline || data.airline} flightNumber={seg.flight_number} />{seg.airline || data.main_airline || data.airline}{seg.flight_number ? ` · ${seg.flight_number}` : ""}</span>;
@@ -98,10 +102,11 @@ export function PublicFlightCard({ service, access, locale = "pt-BR" }: { servic
           </div>
           <div className="min-w-0 max-w-[5.5rem] text-right sm:w-32 sm:max-w-[9rem]"><p className="text-2xl font-bold leading-none sm:text-3xl">{seg.arrival_time || "—"}</p><p className="mt-2 text-base font-bold">{seg.destination_airport || "—"}</p><p className="text-sm text-muted-foreground">{seg.destination_city || ""}</p></div>
         </div>
+        </>}
         {(seg.origin_airport_name || seg.destination_airport_name) && <p className="mt-3 text-sm text-muted-foreground">{publicAirportText({ code: seg.origin_airport, customName: seg.origin_airport_name, city: seg.origin_city })} → {publicAirportText({ code: seg.destination_airport, customName: seg.destination_airport_name, city: seg.destination_city })}</p>}
         {(seg.terminal || seg.gate) && <p className="mt-3 text-sm text-muted-foreground">{[seg.terminal ? `${t("fldTerminal")}: ${seg.terminal}` : "", seg.gate ? `${t("fldPortao")}: ${seg.gate}` : ""].filter(Boolean).join(" · ")}</p>}
         {seg.flight_number && seg.flight_date && <div className="mt-3"><FlightStatusBadge tripServiceId={service.id} flightNumber={seg.flight_number} flightDate={seg.flight_date} locale={locale} /></div>}
-      </section>)}
+      </section></Fragment>)}
       {!segments.length && <p className="text-muted-foreground">{tf("noSegments")}</p>}
     </div>
     {!!data.passengers?.length && <Section title={t("fldPassageiros")} icon={<Users className="h-5 w-5 text-primary" />}><ul className="divide-y divide-border">

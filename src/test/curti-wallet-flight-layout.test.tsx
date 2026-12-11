@@ -1,0 +1,71 @@
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { PublicFlightCard } from "@/components/wallet/PublicFlightCard";
+import { curtiWalletUsesFlightLayout } from "@/pages/ViagemPublica";
+import { CurtiFlightConnection, CurtiFlightSegment } from "@/components/wallet/CurtiFlightSegment";
+import type { TripFlightSegment, TripService } from "@/types/trip";
+
+vi.mock("@/hooks/useSecureDocument", () => ({ useSecureDocument: () => ({ open: false }) }));
+vi.mock("@/components/trip/FlightStatusBadge", () => ({ FlightStatusBadge: () => null }));
+vi.mock("@/components/quote/ServiceImageCarousel", () => ({ ServiceImageCarousel: () => null }));
+
+const first: Partial<TripFlightSegment> = {
+  origin_airport: "AAA", origin_city: "Origem", destination_airport: "BBB", destination_city: "Cidade de Conexão",
+  flight_date: "2026-12-31", arrival_date: "2027-01-01", departure_time: "18:25", arrival_time: "09:00",
+  flight_number: "1234", airline: "LATAM", segment_type: "ida",
+};
+const second: Partial<TripFlightSegment> = {
+  origin_airport: "BBB", origin_city: "Cidade de Conexão", destination_airport: "CCC", destination_city: "Destino",
+  flight_date: "2027-01-01", arrival_date: "2027-01-01", departure_time: "11:10", arrival_time: "12:40",
+  flight_number: "5678", airline: "LATAM", segment_type: "conexao",
+};
+const access = { mode: "public" as const };
+
+describe("layout compacto de passagens", () => {
+  it("liga apenas nos domínios da Curti e em prévia autorizada", () => {
+    expect(curtiWalletUsesFlightLayout("www.curtiviagens.com.br", "")).toBe(true);
+    expect(curtiWalletUsesFlightLayout("curtiviagens.com.br", "")).toBe(true);
+    const query = "?__agency_host=www.curtiviagens.com.br";
+    expect(curtiWalletUsesFlightLayout("id-preview.lovable.app", query)).toBe(true);
+    expect(curtiWalletUsesFlightLayout("www.immturismo.com.br", query)).toBe(false);
+    expect(curtiWalletUsesFlightLayout("curtiviagens.com.br.other.example", "")).toBe(false);
+  });
+
+  it("mantém horários, datas e logotipo no trecho correto e mostra a conexão entre cartões", () => {
+    render(<PublicFlightCard layout="curti" access={access} service={{
+      id: "fake-flight", service_type: "flight",
+      service_data: { segments: [first, second], flight_status: "emitido", locator_code: "TESTXX" },
+    } as unknown as TripService} />);
+    const outbound = within(screen.getByRole("region", { name: "Voo 1" }));
+    const connection = within(screen.getByRole("region", { name: "Voo 2" }));
+    expect(outbound.getByTestId("curti-flight-departure")).toHaveTextContent("18:25");
+    expect(outbound.getByTestId("curti-flight-arrival")).toHaveTextContent("09:00");
+    expect(outbound.getByTestId("curti-flight-departure-date").querySelector("time")).toHaveAttribute("datetime", "2026-12-31");
+    expect(outbound.getByTestId("curti-flight-arrival-date").querySelector("time")).toHaveAttribute("datetime", "2027-01-01");
+    expect(outbound.getByText("+1 dia")).toBeVisible();
+    expect(outbound.getByText("LATAM · 1234")).toBeVisible();
+    expect(outbound.getByText("LATAM · 1234").parentElement?.querySelector("img")).toBeInTheDocument();
+    expect(screen.getByTestId("curti-flight-connection")).toHaveTextContent("Conexão em Cidade de Conexão · 2h 10min");
+    expect(connection.getByText("Trecho 2")).toBeVisible();
+    expect(connection.getByTestId("curti-flight-arrival-date")).not.toHaveTextContent("+1 dia");
+    expect(screen.getByText("TESTXX")).toBeVisible();
+  });
+
+  it("não presume data por comparação de relógios em fusos distintos", () => {
+    render(<CurtiFlightSegment segment={{...first, arrival_date: undefined}} index={0} locale="pt-BR" label="Ida" />);
+    expect(screen.getByTestId("curti-flight-arrival-date")).toHaveTextContent("Data não informada");
+    expect(screen.queryByText("+1 dia")).toBeNull();
+  });
+
+  it("não mostra conexão em aeroportos diferentes ou numa ruptura de itinerário", () => {
+    const { container, rerender } = render(<CurtiFlightConnection previous={first} current={{...second, origin_airport: "DDD"}} locale="pt-BR" />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<CurtiFlightConnection previous={first} current={{...second, flight_date: "2027-01-04"}} locale="pt-BR" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("permite indicar a conexão sem inventar a duração", () => {
+    render(<CurtiFlightConnection previous={{...first, arrival_date: undefined}} current={second} locale="pt-BR" />);
+    expect(screen.getByTestId("curti-flight-connection")).toHaveTextContent(/^Conexão em Cidade de Conexão$/);
+  });
+});

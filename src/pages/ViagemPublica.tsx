@@ -1,3 +1,4 @@
+import { clientAreaHostname } from "@/lib/agencyDomains";
 import { useAgencyStartupContent, useManagedAgencyStartup } from "@/components/public/PublicAgencyStartup";
 import { descriptionToPlainText } from "@/lib/richDescription";
 import { FormattedText } from "@/components/ui/formatted-text";
@@ -741,6 +742,11 @@ function ServiceSection({
   );
 }
 
+export function curtiWalletUsesFlightLayout(hostname = window.location.hostname, search = window.location.search) {
+  const host = clientAreaHostname(hostname, search);
+  return host === "curtiviagens.com.br" || host === "www.curtiviagens.com.br";
+}
+
 // Service Card for Public View
 export function PublicServiceCard({ service, locale = "pt-BR" }: { service: TripService; locale?: PublicLocale }) {
   const t = tWallet(locale);
@@ -766,7 +772,7 @@ export function PublicServiceCard({ service, locale = "pt-BR" }: { service: Trip
   const isInsurance = service.service_type === 'insurance';
   const isOther = service.service_type === 'other';
 
-  if (isFlight) return <PublicFlightCard service={service} locale={locale} access={{
+  if (isFlight) return <PublicFlightCard service={service} locale={locale} layout={curtiWalletUsesFlightLayout() ? "curti" : "classic"} access={{
     mode: "public", slug: voucherAccess.slug || undefined,
     shareToken: voucherAccess.shareToken || undefined, password: voucherAccess.password,
   }} />;
