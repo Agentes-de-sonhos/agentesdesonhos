@@ -732,10 +732,10 @@ export default function AgencySiteHome({
       });
     }
     if (siteStandard && !mundoOfficial) {
-      const resortsIndex = resolved.findIndex(({ key }) => key === "resorts");
-      if (resortsIndex >= 0) {
-        resolved.splice(resortsIndex + 1, 0, {
-          key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: resolved[resortsIndex].order + 0.1,
+      const anchorIndex = resolved.findIndex(({ key }) => key === (karibu ? "flights" : "resorts"));
+      if (anchorIndex >= 0) {
+        resolved.splice(anchorIndex + 1, 0, {
+          key: BAGAGEM_FLIGHT_SEARCH_KEY, label: karibu ? "Encontre a sua próxima viagem" : "Encontre seu próximo voo", enabled: true, order: resolved[anchorIndex].order + 0.1,
         });
       }
     }
@@ -751,7 +751,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, mundoOfficial]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, mundoOfficial, karibu]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;

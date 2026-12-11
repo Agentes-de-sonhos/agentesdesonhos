@@ -263,7 +263,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><SearchHeadingIcon size={19} aria-hidden /></span>
-          <SearchTitle id={splitSearch ? "bagagem-flight-search-title" : undefined} className="text-lg font-semibold tracking-tight sm:text-xl">{(rioDefault || splitSearch) && !full ? "Encontre seu próximo voo" : "Encontre voos com bons preços"}</SearchTitle>
+          <SearchTitle id={splitSearch ? "bagagem-flight-search-title" : undefined} className="text-lg font-semibold tracking-tight sm:text-xl">{splitSearch && agency === "karibu" ? "Encontre a sua próxima viagem" : (rioDefault || splitSearch) && !full ? "Encontre seu próximo voo" : "Encontre voos com bons preços"}</SearchTitle>
         </div>
         {splitSearch && marketToggle}
       </div>

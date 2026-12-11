@@ -108,8 +108,10 @@ describe("Karibu homepage and Orlando configuration", () => {
     const { container } = home();
     const ids = Array.from(container.querySelectorAll<HTMLElement>("[data-bagagem-section]")).map((el) => el.dataset.bagagemSection);
     // Sem ofertas publicadas e sem artigos, esses dois blocos não aparecem.
-    expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "modules", "resorts", "bagagemFlightSearch", "about", "differentials", "concierge", "faq", "newsletter"]);
+    expect(ids).toEqual(["flights", "bagagemFlightSearch", "destinations", "orlando", "authority", "modules", "resorts", "about", "differentials", "concierge", "faq", "newsletter"]);
     const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
+    expect(within(surface("bagagemFlightSearch")).getByRole("heading", { name: "Encontre a sua próxima viagem" })).toBeVisible();
+    expect(screen.getAllByRole("heading", { name: "Encontre a sua próxima viagem" })).toHaveLength(1);
     expect(surface("destinations")).not.toHaveClass("wl-bagagem-home-tint");
     expect(surface("orlando")).toHaveClass("wl-bagagem-home-tint");
     expect(surface("authority")).toHaveClass("wl-bagagem-season");
