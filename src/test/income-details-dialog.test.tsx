@@ -67,3 +67,29 @@ describe('Detalhes da entrada', () => {
     expect(screen.queryByRole('button', { name: 'Editar venda e comissão' })).not.toBeInTheDocument();
   });
 });
+
+it('keeps step navigation outside the scroll area and drafts across all three steps', () => {
+  const close = vi.fn();
+  render(<IncomeDetailsDialog entry={row} canManage onClose={close} />);
+  const dialog = screen.getByRole('dialog', { name: 'Detalhes da entrada' });
+  const body = dialog.querySelector<HTMLElement>('[data-income-stage-body]')!;
+  const footer = dialog.querySelector<HTMLElement>('[data-income-stage-footer]')!;
+  const next = () => fireEvent.click(within(footer).getByRole('button', { name: 'Próxima etapa' }));
+  expect(body).toHaveClass('overflow-y-auto');
+  expect(dialog).not.toHaveClass('overflow-y-auto');
+  expect(body).not.toContainElement(footer);
+  expect(body).not.toContainElement(within(dialog).getByRole('navigation'));
+  expect(within(body).getByRole('heading', { name: 'Venda e comissão' })).toBeVisible();
+  fill('Observações da comissão', 'Rascunho de teste');
+  body.scrollTop = 50;
+  next();
+  expect(body.scrollTop).toBe(0);
+  expect(within(body).getByRole('button', { name: 'Registrar recebimento' })).toBeVisible();
+  next();
+  expect(within(body).getByRole('button', { name: 'Salvar nota fiscal' })).toBeVisible();
+  expect(within(footer).getByRole('button', { name: 'Fechar detalhes' })).toBeVisible();
+  fireEvent.click(within(dialog).getByRole('button', { name: /Venda e comissão/ }));
+  expect(within(body).getByLabelText('Observações da comissão')).toHaveValue('Rascunho de teste');
+  expect(mutate).not.toHaveBeenCalled();
+  expect(close).not.toHaveBeenCalled();
+});
