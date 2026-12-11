@@ -209,8 +209,8 @@ export function EditClientDialog({ clientId, open, onOpenChange }: Props) {
                   <FormItem>
                     <FormControl>
                       <Select onValueChange={field.onChange} value={field.value || ""}>
-                        <SelectTrigger><SelectValue placeholder="Dia" /></SelectTrigger>
-                        <SelectContent>
+                        <SelectTrigger aria-label="Dia de aniversário"><SelectValue placeholder="Dia" /></SelectTrigger>
+                        <SelectContent scrollable>
                           {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                             <SelectItem key={d} value={String(d)}>{d}</SelectItem>
                           ))}
@@ -223,8 +223,8 @@ export function EditClientDialog({ clientId, open, onOpenChange }: Props) {
                   <FormItem>
                     <FormControl>
                       <Select onValueChange={field.onChange} value={field.value || ""}>
-                        <SelectTrigger><SelectValue placeholder="Mês" /></SelectTrigger>
-                        <SelectContent>
+                        <SelectTrigger aria-label="Mês de aniversário"><SelectValue placeholder="Mês" /></SelectTrigger>
+                        <SelectContent scrollable>
                           {["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"].map((m, i) => (
                             <SelectItem key={i} value={String(i + 1)}>{m}</SelectItem>
                           ))}
