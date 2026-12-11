@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { AlertCircle, Download, FileText, Loader2, X } from "lucide-react";
 import {
   Dialog,
@@ -9,6 +10,22 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { SecureDocumentBlob } from "@/lib/secureDocumentFetch";
+
+import SecureMobilePdf from "./SecureMobilePdf";
+const MOBILE_PDF_QUERY = "(max-width: 767px), (pointer: coarse)";
+
+function useMobilePdfViewer() {
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia?.(MOBILE_PDF_QUERY)?.matches === true);
+  useEffect(() => {
+    const query = window.matchMedia?.(MOBILE_PDF_QUERY);
+    if (!query) return;
+    const sync = () => setMobile(query.matches);
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
+  return mobile;
+}
 
 interface Props {
   open: boolean;
@@ -41,6 +58,7 @@ export function SecureDocumentViewer({
   onDownload,
 }: Props) {
   const canPreview = doc?.kind === "pdf" || doc?.kind === "image";
+  const mobile = useMobilePdfViewer();
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
@@ -117,11 +135,11 @@ export function SecureDocumentViewer({
           )}
 
           {!loading && !error && doc && doc.kind === "pdf" && (
-            <iframe
-              src={doc.objectUrl}
-              title={doc.fileName}
-              className="h-full w-full border-0 bg-background"
-            />
+            mobile ? (
+              <SecureMobilePdf key={doc.objectUrl} blob={doc.blob} onDownload={onDownload} downloading={downloading} />
+            ) : (
+              <iframe src={doc.objectUrl} title={doc.fileName} className="h-full w-full border-0 bg-background" />
+            )
           )}
 
           {!loading && !error && doc && doc.kind === "image" && (
