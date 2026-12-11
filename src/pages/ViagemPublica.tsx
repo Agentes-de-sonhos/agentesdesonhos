@@ -1411,11 +1411,11 @@ export function PublicServiceCard({ service, locale = "pt-BR" }: { service: Trip
           <div className="mt-3 p-3 bg-destructive/5 border border-destructive/20 rounded-lg space-y-2">
             <p className="text-xs font-semibold text-destructive uppercase tracking-wide">{t("secAssistencia24h")}</p>
             {data.emergency_phone && (
-              <div className="flex items-center gap-2">
-                <a href={`tel:${data.emergency_phone}`} className="flex-1">
-                  <Button variant="destructive" size="sm" className="text-xs w-full">{t("ctaLigarAssistencia24h").replace("{phone}", data.emergency_phone)}</Button>
+              <Button asChild variant="destructive" size="sm" className="h-auto min-h-11 w-full min-w-0 max-w-full whitespace-normal px-2.5 py-2 text-center text-xs leading-snug">
+                <a href={`tel:${data.emergency_phone}`}>
+                  <span className="min-w-0 max-w-full [overflow-wrap:anywhere]">{t("ctaLigarAssistencia24h").replace("{phone}", String(data.emergency_phone))}</span>
                 </a>
-              </div>
+              </Button>
             )}
             {data.emergency_whatsapp && (
               <a href={`https://wa.me/${data.emergency_whatsapp.replace(/[^0-9+]/g, '')}`} target="_blank" rel="noopener noreferrer" className="block">
