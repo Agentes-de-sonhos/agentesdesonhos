@@ -1,3 +1,4 @@
+import { KARIBU_DESTINATION_CREDITS, KARIBU_TRAVEL_HIGHLIGHTS } from "@/lib/karibuTravelHighlights";
 import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import { STANDARD_HEADER_NAV, STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { MUNDO_NOVEMBER_CAMPAIGN_PATH, MUNDO_NOVEMBER_CAMPAIGN_PUBLIC } from "@/lib/mundoNovemberCampaign";
@@ -1310,7 +1311,9 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
   key: "karibuBriefing21",
   nav: karibuBaseline.nav,
   // Menu do padrão compartilhado; o Blog entra sozinho após o primeiro artigo.
-  headerNav: STANDARD_HEADER_NAV,
+  headerNav: STANDARD_HEADER_NAV.map((item) => item.label === "Especialidades" ? {
+    ...item, children: [...(item.children ?? []), { label: "Club Med na neve", to: "/club-med-neve" }],
+  } : item),
   cruiseSeasonInNav: false,
   hero: karibuBaseline.hero,
   heroPresentation: karibuBaseline.heroPresentation,
@@ -1318,10 +1321,13 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
     ...KARIBU_MUNDO_SOURCE_PROFILE.sections,
     // Ordem do padrão compartilhado (modelo Bagagem na Mão).
     ...STANDARD_SECTIONS,
+    modules: { enabled: true, order: 4.5 },
   },
   signature: karibuBaseline.signature,
   modules: karibuBaseline.modules,
-  destinations: karibuBaseline.destinations,
+  destinations: KARIBU_TRAVEL_HIGHLIGHTS,
+  destinationCredits: KARIBU_DESTINATION_CREDITS,
+  clubMedSnowHome: { enabled: true, videoUrl: clubMedSkiVideo.url },
   destinationsFixedOrder: true,
   about: karibuBaseline.about,
   featuredExperience: undefined,

@@ -86,8 +86,8 @@ describe("Karibu homepage and Orlando configuration", () => {
     const p = KARIBU_PREVIEW_PROFILE;
     expect(p.hero?.map((slide) => slide.kicker)).toEqual(["CRUZEIROS", "ORLANDO · PARQUES E INGRESSOS", "DESTINOS NO BRASIL E NO EXTERIOR"]);
     expect(p.hero?.every((slide) => slide.title && slide.subtitle && slide.image)).toBe(true);
-    expect(p.destinations?.map((destination) => destination.key)).toEqual(["brasil", "europa", "cruzeiros", "america-do-sul", "orlando", "eua-canada"]);
-    expect(resolveSections(p.sections).map(({key}) => key).slice(0, 8)).toEqual(["flights", "offers", "blog", "destinations", "orlando", "authority", "resorts", "about"]);
+    expect(p.destinations?.map((destination) => destination.key)).toEqual(["vilagale", "temporada-brasileira", "turquia", "santiago-valle-nevado", "marrocos", "orlando-disney"]);
+    expect(resolveSections(p.sections).map(({key}) => key).slice(0, 8)).toEqual(["flights", "offers", "blog", "destinations", "orlando", "authority", "modules", "resorts"]);
     expect(p.about?.title).toBe("Cerca de 30 anos de experiência, histórias e conexões");
     expect(p.about?.badge?.value).toBe("Desde 2011");
     expect(p.about?.text?.split("\n\n")).toHaveLength(4);
@@ -108,7 +108,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     const { container } = home();
     const ids = Array.from(container.querySelectorAll<HTMLElement>("[data-bagagem-section]")).map((el) => el.dataset.bagagemSection);
     // Sem ofertas publicadas e sem artigos, esses dois blocos não aparecem.
-    expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "resorts", "bagagemFlightSearch", "about", "differentials", "concierge", "faq", "newsletter"]);
+    expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "modules", "resorts", "bagagemFlightSearch", "about", "differentials", "concierge", "faq", "newsletter"]);
     const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
     expect(surface("destinations")).not.toHaveClass("wl-bagagem-home-tint");
     expect(surface("orlando")).toHaveClass("wl-bagagem-home-tint");
@@ -118,6 +118,20 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(container.querySelector("#experiencia-xcaret")).toBeNull();
     expect(container.querySelector("#ofertas")).toBeNull();
     expect(container.querySelector("#rodape img[alt^='Logo ']")?.parentElement).not.toHaveClass("shadow");
+  });
+  it("opens the chosen destinations and renders the Karibu fleet, Club Med and hotel list", () => {
+    const { container } = home();
+    expect(container.querySelector('[data-destination="vilagale"]')).toHaveAttribute("href", "#vila-gale-brasil");
+    expect(container.querySelector('[data-destination="temporada-brasileira"]')).toHaveAttribute("href", "#autoridade");
+    expect(container.querySelector('[data-destination="orlando-disney"]')).toHaveAttribute("href", "/disney");
+    const hotels = screen.getByRole("region", { name: "Vila Galé no Brasil" });
+    expect(within(hotels).getAllByRole("listitem", { hidden: true })).toHaveLength(16);
+    const fleet = screen.getByRole("region", { name: "Disney Cruise Line" });
+    expect(within(fleet).getAllByRole("link")).toHaveLength(8);
+    expect(within(fleet).getByRole("link", { name: "Disney Adventure" })).toHaveAttribute("href", "/cruzeiros/disney-cruise-line/disney-adventure");
+    expect(screen.getByTestId("club-med-snow-home")).toBeVisible();
+    expect(screen.getByTestId("destination-credits")).toHaveTextContent("Rebecca Searle");
+    expect(screen.getByText("Turquia", { selector: "h3" })).toBeVisible();
   });
   it("uses carousel controls above the quote and renders the newsletter then the approved Instagram and footer", () => {
     const { container } = home();

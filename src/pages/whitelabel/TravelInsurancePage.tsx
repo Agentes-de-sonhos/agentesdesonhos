@@ -1,7 +1,7 @@
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
 import gtaLogo from "@/assets/curti-gta-logo.png.asset.json";
-import { CURTI_GTA_QUOTE_URL, isBagagemServiceLanding, isCurtiServiceLanding, isImmServiceLanding, isMundoServiceLanding, isShoppingServiceLanding } from "@/lib/agencyServiceLandings";
+import { CURTI_GTA_QUOTE_URL, isBagagemServiceLanding, isCurtiServiceLanding, isImmServiceLanding, isKaribuServiceLanding, isMundoServiceLanding, isShoppingServiceLanding } from "@/lib/agencyServiceLandings";
 import { SEO } from "@/components/seo/SEO";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CircleCheck, Headphones, Plane, ShieldCheck } from "lucide-react";
@@ -29,7 +29,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 type Transport = { send?: (values: InsuranceQuote) => Promise<unknown>; busy?: boolean; error?: string | null };
 
-function InsuranceForm({ preview, send, busy, error }: Transport & { preview: boolean }) {
+function InsuranceForm({ preview, send, busy, error, withProvider = false }: Transport & { preview: boolean; withProvider?: boolean }) {
   const [step, setStep] = useState(1);
   const [q, setQ] = useState(initialInsuranceQuote);
   const [issue, setIssue] = useState<string | null>(null);
@@ -64,6 +64,7 @@ function InsuranceForm({ preview, send, busy, error }: Transport & { preview: bo
     <h3 ref={heading} tabIndex={-1} className="mb-4 text-xl font-bold">{["Para onde você vai?", "Quem vai viajar?", "Como podemos falar com você?"][step-1]}</h3>
     <div className="grid gap-4">
       {step === 1 && <>
+        {withProvider && <Field label="Preferência de fornecedor"><select className={inputClass} value={q.provider} onChange={e => set("provider", e.target.value)}><option value="">Comparar GTA e SafetyCard</option><option>GTA</option><option>SafetyCard</option></select></Field>}
         <Field label="Tipo de destino"><select className={inputClass} value={q.market} onChange={e => set("market",e.target.value)}><option>Internacional</option><option>Nacional</option></select></Field>
         <Field label={q.market === "Nacional" ? "Cidade e estado" : "Países do roteiro"}><input className={inputClass} required maxLength={160} value={q.destination} onChange={e => set("destination",e.target.value)} placeholder={q.market === "Nacional" ? "Ex.: Recife, PE" : "Ex.: França e Portugal"}/></Field>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -88,9 +89,9 @@ function InsuranceForm({ preview, send, busy, error }: Transport & { preview: bo
   </form>;
 }
 
-function LiveInsuranceForm({ hostname }: { hostname: string }) {
+function LiveInsuranceForm({ hostname, withProvider }: { hostname: string; withProvider?: boolean }) {
   const { state, error, submit } = useAgencySiteRequest(hostname);
-  return <InsuranceForm preview={false} busy={state === "submitting"} error={error} send={q => submit(insurancePayload(q))}/>;
+  return <InsuranceForm preview={false} withProvider={withProvider} busy={state === "submitting"} error={error} send={q => submit(insurancePayload(q))}/>;
 }
 
 export default function TravelInsurancePage({ hostname, preview, info }: { hostname: string; preview: boolean; info?: AgencyDomainInfo }) {
@@ -99,10 +100,11 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const bagagem = isBagagemServiceLanding(hostname);
   const curti = isCurtiServiceLanding(hostname);
   const mundo = isMundoServiceLanding(hostname);
+  const karibu = isKaribuServiceLanding(hostname);
   const coris = imm || bagagem || mundo;
   const corisAgency = imm ? "IMM" : "Bagagem na Mão";
   const gtaAgency = curti ? "Curti Viagens" : "Shopping Viagens";
-  const homeFaq = shopping || imm || bagagem || curti || mundo;
+  const homeFaq = shopping || imm || bagagem || curti || mundo || karibu;
   const softSection = homeFaq ? "bg-white" : "wl-alt-gradient";
   return <div className="bg-background">
     <SEO title="Seguro viagem no Brasil e no exterior" description="Compare condições de seguro viagem com a orientação da sua agência. Solicite uma cotação para seu roteiro." noindex={preview} />
@@ -117,7 +119,19 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
       <img className="mx-auto aspect-[4/3] h-auto w-full max-w-md rounded-2xl object-cover" src="/seguro-viagem/capa-seguro.webp" alt="Família observando os aviões enquanto aguarda o embarque no aeroporto" width={960} height={720} fetchPriority="high" />
     </div></section>
     <section className={softSection}><div className={`${siteContainer(true)} py-12 md:py-16`}><h2 className="text-3xl font-bold tracking-tight">O que olhar antes de escolher seu seguro viagem</h2><div className="mt-7 grid gap-4 md:grid-cols-3">{benefits.map(({icon: Icon,title,body}) => <article key={title} className="rounded-2xl border bg-card p-5"><span className="si-benefit-icon mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true"/></span><h3 className="text-lg font-bold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{body}</p></article>)}</div></div></section>
-    {homeFaq ? (
+    {karibu ? (
+      <section className="bg-white" aria-labelledby="insurance-partner-title">
+        <div className={`${siteContainer(true)} py-12 md:py-16`}>
+          <p className={eyebrow}>Seguro e assistência</p>
+          <h2 id="insurance-partner-title" className="text-3xl font-bold tracking-tight">GTA e SafetyCard</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">Peça à Karibu para comparar as opções e explicar o que cada plano oferece para o seu roteiro.</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2" aria-label="Fornecedores de seguro e assistência">
+            <li className="grid min-h-28 place-items-center rounded-xl border bg-white p-5"><img src={gtaLogo.url} alt="GTA — Global Travel Assistance" loading="lazy" className="h-16 w-48 object-contain" /></li>
+            <li className="grid min-h-28 place-items-center rounded-xl border bg-white p-5"><img src="/seguro-viagem/safetycard-karibu.png" alt="SafetyCard — Assistência Viagem" width={848} height={224} loading="lazy" className="h-auto max-h-16 w-56 max-w-full object-contain" /></li>
+          </ul>
+        </div>
+      </section>
+    ) : homeFaq ? (
       <section className="bg-white" aria-labelledby="insurance-partner-title">
         <div className={`${siteContainer(true)} grid items-center gap-6 py-12 md:grid-cols-[1.1fr_0.9fr] md:py-16`}>
           <div>
@@ -135,8 +149,8 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
     ) : (
     <section className="bg-card"><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Marcas de referência</p><h2 className="text-3xl font-bold tracking-tight">Opções de seguro e assistência</h2><p className="mt-2 text-muted-foreground">Exemplos do mercado. As marcas não indicam parceria comercial nem disponibilidade para todos os roteiros.</p><ul className="mt-6 grid max-w-lg grid-cols-2 gap-3" aria-label="Exemplos de marcas">{[["Allianz Travel","allianz.png"],["Affinity Seguro Viagem","affinity.png"]].map(([name,file])=><li key={name} className="grid min-h-20 place-items-center rounded-xl border bg-white p-3"><img src={`/seguro-viagem/${file}`} alt={name} loading="lazy" className="h-10 w-32 object-contain"/></li>)}</ul></div></section>
     )}
-    <section id="cotar-seguro" className={`${softSection} scroll-mt-24`}><div className={`${siteContainer(true)} grid gap-7 py-12 md:grid-cols-[0.85fr_1.15fr] md:py-16`}><div><p className={eyebrow}>Cotação em três etapas</p><h2 className="text-3xl font-bold tracking-tight">Conte como será a viagem</h2><p className="mt-3 leading-relaxed text-muted-foreground">Destino, datas e idades ajudam a equipe a selecionar as opções. Solicitar a proposta não gera cobrança nem contrata uma apólice.</p>{preview && <p className="mt-4 font-semibold">Use dados fictícios para testar.</p>}</div>{preview ? <InsuranceForm preview/> : <LiveInsuranceForm hostname={hostname}/>}</div></section>
-    {homeFaq ? <ShoppingServiceFaq agencyName={imm ? "IMM Viagens e Turismo" : bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : mundo ? "O Mundo em Cores" : undefined} hostname={hostname} info={info} questions={faqs} topic="seguro viagem" preview={preview} /> :
+    <section id="cotar-seguro" className={`${softSection} scroll-mt-24`}><div className={`${siteContainer(true)} grid gap-7 py-12 md:grid-cols-[0.85fr_1.15fr] md:py-16`}><div><p className={eyebrow}>Cotação em três etapas</p><h2 className="text-3xl font-bold tracking-tight">Conte como será a viagem</h2><p className="mt-3 leading-relaxed text-muted-foreground">Destino, datas e idades ajudam a equipe a selecionar as opções. Solicitar a proposta não gera cobrança nem contrata uma apólice.</p>{preview && <p className="mt-4 font-semibold">Use dados fictícios para testar.</p>}</div>{preview ? <InsuranceForm preview withProvider={karibu}/> : <LiveInsuranceForm hostname={hostname} withProvider={karibu}/>}</div></section>
+    {homeFaq ? <ShoppingServiceFaq agencyName={imm ? "IMM Viagens e Turismo" : bagagem ? "Bagagem na Mão" : curti ? "Curti Viagens" : mundo ? "O Mundo em Cores" : karibu ? "Karibu Viagens e Turismo" : undefined} hostname={hostname} info={info} questions={faqs} topic="seguro viagem" preview={preview} /> :
     <section className="bg-card"><div className={`${siteContainer(true)} py-12 md:py-16`}><p className={eyebrow}>Perguntas frequentes</p><h2 className="mb-6 text-3xl font-bold tracking-tight">Antes de pedir sua cotação</h2>{faqs.map(([q,a])=><details key={q} className="mb-3 rounded-xl border bg-background p-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 leading-relaxed text-muted-foreground">{a}</p></details>)}</div></section>}
   </div>;
 }

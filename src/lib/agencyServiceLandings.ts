@@ -27,6 +27,11 @@ export function isCurtiServiceLanding(host: string) {
   return normalizedHost(host) === "curtiviagens.com.br";
 }
 
+export function isKaribuServiceLanding(host: string) {
+  const key = normalizedHost(host);
+  return key === "kaributurismo.com.br" || key === "briefing-21-v1.preview.local";
+}
+
 export function agencyServiceLandingMode(agencyHost: string, browserHost: string) {
   const host = normalizedHost(browserHost);
   if (/^id-preview--[a-f0-9-]+\.lovable\.app$/.test(host) || host === "localhost" || host === "127.0.0.1") return "preview";

@@ -23,7 +23,7 @@ describe.each(hosts)("padrão compartilhado (%s)", (host, flights) => {
     expect(nav.map((item) => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de carro", "Seguro viagem", "Blog", "Sobre"]);
     expect(specialties.map((item) => item.label)).toEqual(flights === "bardelli"
       ? ["Orlando", "Cruzeiros", "Resorts no Brasil", "Club Med na Neve", "Grupos Elas Viajam 2027", "Grupo Japão 2027"]
-      : ["Orlando", "Disney Cruise Line", "Resorts no Brasil", "Cruzeiros Temporada Brasileira 26/27"]);
+      : ["Orlando", "Disney Cruise Line", "Resorts no Brasil", "Cruzeiros Temporada Brasileira 26/27", ...(flights === "karibu" ? ["Club Med na neve"] : [])]);
     expect(specialties[0].children?.map((item) => item.label)).toEqual(["Disney", "Universal", "Parques e experiências"]);
     expect(nav.at(-1)?.children?.map((item) => item.label)).toEqual(["Quem somos", "Perguntas frequentes"]);
   });
@@ -35,7 +35,7 @@ describe.each(hosts)("padrão compartilhado (%s)", (host, flights) => {
   });
 
   it("não herda itens exclusivos da Bagagem na Mão", () => {
-    expect(JSON.stringify(nav)).not.toMatch(flights === "bardelli" ? /Guiamento|Xcaret|Norwegian|Luna/ : /Guiamento|Elas Viajam|Club Med|Japão/);
+    expect(JSON.stringify(nav)).not.toMatch(flights === "bardelli" ? /Guiamento|Xcaret|Norwegian|Luna/ : flights === "karibu" ? /Guiamento|Elas Viajam|Japão/ : /Guiamento|Elas Viajam|Club Med|Japão/);
   });
 
   it("tem seis destaques e os bloqueios aéreos da própria agência", () => {

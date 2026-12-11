@@ -1,4 +1,4 @@
-export const initialInsuranceQuote = { destination: "", start: "", end: "", market: "Internacional", purpose: "Lazer", ages: "", sport: "", name: "", phone: "", email: "", consent: false };
+export const initialInsuranceQuote = { destination: "", start: "", end: "", market: "Internacional", purpose: "Lazer", ages: "", sport: "", name: "", phone: "", email: "", consent: false, provider: "" };
 export type InsuranceQuote = typeof initialInsuranceQuote;
 
 export function insuranceValidation(q: InsuranceQuote, step: number, today: string): string | null {
@@ -22,8 +22,8 @@ export function insurancePayload(q: InsuranceQuote) {
   const ages = q.ages.split(",").map((v) => Number(v));
   return {
     service_key: "seguro", service_label: "Seguro viagem", destination: q.destination.trim(),
-    summary: `${q.market} • ${q.destination.trim()} • ${q.start} a ${q.end} • ${ages.length} viajante(s) • ${q.purpose}`,
-    details: { destino: q.destination.trim(), inicio: q.start, fim: q.end, modalidade: q.market, tipo_viagem: q.purpose, idades: ages.join(", "), ...(q.purpose === "Esportes" ? { atividade: q.sport.trim() } : {}) },
+    summary: `${q.provider ? `Preferência: ${q.provider} • ` : ""}${q.market} • ${q.destination.trim()} • ${q.start} a ${q.end} • ${ages.length} viajante(s) • ${q.purpose}`,
+    details: { destino: q.destination.trim(), inicio: q.start, fim: q.end, modalidade: q.market, tipo_viagem: q.purpose, idades: ages.join(", "), ...(q.provider ? { preferencia_seguradora: q.provider } : {}), ...(q.purpose === "Esportes" ? { atividade: q.sport.trim() } : {}) },
     lead_name: q.name.trim(), lead_phone: q.phone.trim(), lead_email: q.email.trim() || undefined, preferred_channel: "WhatsApp", consent: q.consent, consent_version: "v1",
   };
 }

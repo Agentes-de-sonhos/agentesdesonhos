@@ -1,3 +1,5 @@
+import { KaribuVilaGale, KaribuDisneyFleet } from "@/components/whitelabel/KaribuTravelSections";
+import { KARIBU_TRAVEL_PHOTOS } from "@/lib/karibuTravelHighlights";
 import { standardFlightAgency, usesSiteStandard } from "@/lib/siteStandard";
 import { BagagemHighlightPhotoCredits } from "@/components/whitelabel/BagagemHighlightPhotoCredits";
 import bagagemMendozaVendimia from "@/assets/elas-viajam/mendoza-vendimia-2027-0.webp.asset.json";
@@ -204,6 +206,7 @@ import {
 
 /** Image slots referenced by the editorial config (config stays asset-free). */
 const DESTINATION_IMAGES: Record<string, string> = {
+  ...KARIBU_TRAVEL_PHOTOS,
   innovatiMscSeaview: mscSeaviewExterior,
   innovatiGramadoPortico: "/innovati-travel/gramado-portico.webp",
   innovatiJalapaoFervedouro: "/innovati-travel/jalapao-fervedouro.webp",
@@ -1223,6 +1226,12 @@ export default function AgencySiteHome({
       }
 
       case "modules":
+        if (karibu && profile.clubMedSnowHome?.enabled) {
+          return <Fragment key={key}>
+            <KaribuDisneyFleet container={container} />
+            <ClubMedSnowHomeSection config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle desktopVideoRight />
+          </Fragment>;
+        }
         if (profile.key === "immOfficial") {
           return <AgencyOffersHomeSection key={key} hostname={info.hostname} container={container} />;
         }
@@ -1492,6 +1501,7 @@ export default function AgencySiteHome({
                 )}
               </div>
             </section>
+            {karibu && <KaribuVilaGale container={container} onQuote={() => openRequest("hospedagem")} />}
             {profile.key === "innovatiOfficial" && profile.visaHome ? (
               <UsVisaHomeTeaser agencyName={name} />
             ) : profile.visaConsult ? (
@@ -2786,7 +2796,7 @@ export default function AgencySiteHome({
         if (siteStandard) {
           // Conta apenas as seções exibidas e reinicia no branco depois da faixa azul.
           const cruise = section.key === "authority";
-          const intro = section.key === "offers" || section.key === "flights" || section.key === "blog" || section.key === BAGAGEM_FLIGHT_SEARCH_KEY || section.key === "resorts";
+          const intro = section.key === "offers" || section.key === "flights" || section.key === "blog" || section.key === BAGAGEM_FLIGHT_SEARCH_KEY || section.key === "resorts" || (karibu && section.key === "modules");
           const alwaysWhite = intro || section.key === "destinations" || section.key === "newsletter";
           const alwaysTinted = section.key === "orlando" || section.key === "modules" || section.key === "faq";
           const gradient = alwaysTinted || (!cruise && !alwaysWhite && rendered % 2 === 1);

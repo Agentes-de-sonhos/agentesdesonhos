@@ -75,3 +75,12 @@ it.each(["www.bagagemnamao.com.br", "www.immturismo.com.br", "www.shoppingviagen
   expect(screen.queryByText("Por que cotar com a agência?")).not.toBeInTheDocument();
   expect(screen.queryByText("Compare o que importa, não só o preço")).not.toBeInTheDocument();
 });
+
+
+it.each(["www.kaributurismo.com.br", "briefing-21-v1.preview.local"])("mostra os dois fornecedores da Karibu e permite comparar no formulário (%s)", (hostname) => {
+  render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname={hostname} preview/></MemoryRouter></HelmetProvider>);
+  expect(screen.getByRole("img", { name: "GTA — Global Travel Assistance" })).toBeVisible();
+  expect(screen.getByRole("img", { name: "SafetyCard — Assistência Viagem" })).toBeVisible();
+  expect(screen.getByRole("option", { name: "Comparar GTA e SafetyCard" })).toBeVisible();
+  expect(screen.queryByRole("img", { name: "Allianz Travel" })).not.toBeInTheDocument();
+});
