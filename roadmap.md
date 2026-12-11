@@ -36,3 +36,8 @@
 ## Tag no cadastro
 - [x] Instalar GTM-5LBKQWFT apenas no cadastro, com aviso regional e preferências revisáveis.
 - [x] Validar carregamento, bloqueio e ausência da tag no login (desktop/mobile; requisição de GTM simulada no navegador, carregador real respondeu HTTP 200).
+
+## Cadastro em cinco etapas
+- [x] Reorganizar o cadastro em cinco etapas com progresso, mantendo verificação, teste grátis e aviso único na conclusão (servidor inalterado).
+- [x] Conferir no computador e celular, com respostas do servidor simuladas: código incorreto/expirado, correção de e-mail, e-mail já cadastrado, Voltar e clique duplo (uma única conclusão).
+- [ ] Conferir um cadastro real de ponta a ponta com código recebido por e-mail: depende de uma caixa de e-mail real.
