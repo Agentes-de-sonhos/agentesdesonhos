@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthSplitLayout, AUTH_SUPPORT_HREF } from "@/components/auth/AuthSplitLayout";
 import { MultiStepSignup } from "@/components/auth/MultiStepSignup";
+import { SignupTracking } from "@/components/auth/SignupTracking";
 import {
   Form,
   FormControl,
@@ -373,6 +374,7 @@ export default function Auth() {
   if (signupSuccess) {
     return (
       <AuthSplitLayout wide={view === "password-signup"}>
+        {view === "password-signup" && <SignupTracking />}
         <Card className="w-full border-0 bg-transparent shadow-none">
           <CardHeader className="px-0 pt-0 pb-6 text-center space-y-6">
                         <div className="space-y-2">
@@ -477,6 +479,7 @@ export default function Auth() {
 
   return (
     <AuthSplitLayout wide={view === "password-signup"}>
+        {view === "password-signup" && <SignupTracking />}
         <Card className="w-full border-0 bg-transparent shadow-none">
         <CardHeader className="px-0 pt-0 pb-8 text-center space-y-6">
           

@@ -32,3 +32,7 @@
 - [x] Unificar entradas, ficha de comissão/recebimento/NF e filtros sem perda de registros.
 - [x] Criar transição de 60 dias para contas antigas e confirmação persistente, preservando links antigos.
 - [x] Conferir regras (77 testes), telas desktop/mobile, dados reais do Iberostar e ações em simulação; corrigir os dois pontos da revisão e salvar sem publicar.
+
+## Tag no cadastro
+- [x] Instalar GTM-5LBKQWFT apenas no cadastro, com aviso regional e preferências revisáveis.
+- [x] Validar carregamento, bloqueio e ausência da tag no login (desktop/mobile; requisição de GTM simulada no navegador, carregador real respondeu HTTP 200).

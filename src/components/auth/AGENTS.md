@@ -1,0 +1,2 @@
+- Signup tracking is mounted only in the agent signup view on exact platform hosts, never in agency pages. Both consent purposes gate the whole GTM container; the shared consent module owns geographic decisions and refusal. Why: a mixed third-party container must not run before its purposes are allowed.
+- The signup cookie notice uses the shared consent module and a revisable policy-page panel; no form fields are pushed to tracking. Why: separate consent from mandatory account creation.

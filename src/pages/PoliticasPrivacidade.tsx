@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/layout/Footer";
 import { ArrowLeft } from "lucide-react";
 import { SEO } from "@/components/seo/SEO";
+import { SignupTracking } from "@/components/auth/SignupTracking";
 
 export default function PoliticasPrivacidade() {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ export default function PoliticasPrivacidade() {
 
           <div className="space-y-2">
             <h1 className="text-3xl md:text-4xl font-display font-bold">Políticas de Privacidade</h1>
-            <p className="text-muted-foreground">Última atualização: Março de 2026</p>
+            <p className="text-muted-foreground">Última atualização: Dezembro de 2026</p>
           </div>
 
           <div className="prose prose-sm max-w-none space-y-8 text-foreground">
@@ -189,6 +190,15 @@ export default function PoliticasPrivacidade() {
                 </a>
                 .
               </p>
+            </section>
+
+            <section className="space-y-4" id="cookies-cadastro">
+              <h2 className="text-xl font-semibold">Cookies e medição no cadastro</h2>
+              <p>O cadastro utiliza o Google Tag Manager para carregar ferramentas de análise e publicidade do Google. Essas ferramentas podem receber dados técnicos, como IP, navegador, página visitada e interações, para medir publicidade e ajudar na sua otimização. Não enviamos os campos pessoais do formulário por esta instalação.</p>
+              <p>Nas regiões que exigem consentimento, o contêiner só é carregado após autorização para análise e publicidade. A escolha pode ser revista em Configurações de cookies, no cadastro ou nesta página. A recusa e o sinal de privacidade do navegador bloqueiam o carregamento. Fora dessas regiões, a medição pode ser ativada quando não houver recusa.</p>
+              <p>Registramos a data, as finalidades escolhidas e a versão do aviso no navegador. Esta instalação não inclui envio de conversões pelo servidor nem envio de dados pessoais para correspondência de clientes.</p>
+              <a className="underline" href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer">Privacidade e segurança do Google</a>
+              <SignupTracking policy />
             </section>
 
             <section className="space-y-4">
