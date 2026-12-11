@@ -51,6 +51,7 @@ interface Props {
   className?: string;
   locale?: PublicLocale;
   variant?: "default" | "flight" | "hotel" | "car";
+  detailStyle?: "curti";
 }
 
 const INITIAL_LIMIT = 3;
@@ -62,6 +63,7 @@ function DocumentRow({
   downloading,
   locale = "pt-BR",
   variant = "default",
+  detailStyle,
 }: {
   doc: ServiceDocument;
   onOpen: (doc: ServiceDocument) => void;
@@ -69,6 +71,7 @@ function DocumentRow({
   downloading: boolean;
   locale?: PublicLocale;
   variant?: "default" | "flight" | "hotel" | "car";
+  detailStyle?: "curti";
 }) {
   const t = tWallet(locale);
   const tf = tPublicFlight(locale);
@@ -77,9 +80,10 @@ function DocumentRow({
   const tc = tPublicCar(locale);
   const Icon = KIND_ICON[doc.kind];
   const meta = [doc.ext, doc.size].filter(Boolean).join(" · ");
+  const styled = detailStyle === "curti";
 
   return (
-    <li className={cn("flex flex-col gap-2.5 rounded-xl border border-border/70 bg-muted/30 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3", flight && "border-0 bg-transparent p-0 sm:flex-col sm:items-stretch")}>
+    <li className={cn("flex flex-col gap-2.5 rounded-xl border border-border/70 bg-muted/30 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3", flight && "border-0 bg-transparent p-0 sm:flex-col sm:items-stretch", styled && "border border-border/60 bg-muted/30 p-3 sm:flex-row sm:items-center")}>
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <span
           aria-hidden
@@ -99,7 +103,7 @@ function DocumentRow({
         </div>
       </div>
 
-      <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto">
+      <div className={cn("flex w-full shrink-0 items-center gap-2 sm:w-auto", styled && "sm:shrink")}>
         <Button
           type="button"
           onClick={() => onOpen(doc)}
@@ -108,6 +112,7 @@ function DocumentRow({
             "inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-4 text-[12px] font-semibold text-primary-foreground sm:flex-none",
             "transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
             flight && "h-auto min-h-12 rounded-xl px-3 py-3 text-sm whitespace-normal sm:flex-1",
+            styled && "min-h-11 leading-snug sm:flex-none",
           )}
         >
           <Eye className="h-3.5 w-3.5" aria-hidden />
@@ -123,6 +128,7 @@ function DocumentRow({
             "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-background text-muted-foreground",
             "transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
             flight && "h-12 w-12 rounded-xl",
+            styled && "h-11 w-11",
           )}
         >
           <Download className="h-3.5 w-3.5" aria-hidden />
@@ -140,6 +146,7 @@ export function ServiceDocumentsCard({
   className,
   locale = "pt-BR",
   variant = "default",
+  detailStyle,
 }: Props) {
   const t = tWallet(locale);
   const tf = tPublicFlight(locale);
@@ -193,11 +200,12 @@ export function ServiceDocumentsCard({
         "mt-3 w-full min-w-0 rounded-2xl border border-border bg-background p-3.5",
         className,
         flight && "m-0 bg-card p-4 sm:p-5",
+        detailStyle && "shadow-sm",
       )}
       aria-label={t("docsHeading")}
     >
-      <header className="mb-2.5 flex items-center gap-1.5">
-        <Paperclip className="h-3.5 w-3.5 text-primary" aria-hidden />
+      <header className={cn("mb-2.5 flex items-center gap-1.5", detailStyle && "mb-4 gap-2.5")}>
+        {detailStyle ? <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary" aria-hidden="true"><Paperclip className="size-[18px]" /></span> : <Paperclip className="h-3.5 w-3.5 text-primary" aria-hidden />}
         <h4 className={cn("text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground", flight && "text-base font-bold normal-case tracking-normal")}>
           {variant === "car" ? tc("documents") : variant === "hotel" ? th("documents") : flight ? tf("documents") : t("docsHeading")}
         </h4>
@@ -218,6 +226,7 @@ export function ServiceDocumentsCard({
             downloading={viewer.downloading}
             locale={locale}
             variant={variant}
+            detailStyle={detailStyle}
           />
         ))}
       </ul>

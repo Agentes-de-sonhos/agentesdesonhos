@@ -85,6 +85,29 @@ describe("Passagens públicas — apresentação e dados reais", () => {
     fireEvent.click(screen.getByRole("button", { name: "Abrir arquivo Foto.jpg" }));
     expect(openDocument).toHaveBeenLastCalledWith(expect.objectContaining({ filePath: "owner/photo.jpg" }));
   });
+  it("padroniza os detalhes só no layout Curti sem mudar as ações protegidas", () => {
+    const details = { ...service, service_data: {
+      ...service.service_data, checkin_status: "pendente", checkin_url: "https://example.test/checkin",
+      carry_on: "Bagagem de mão incluída", checked_baggage: "Uma mala despachada",
+    } } as TripService;
+    const { container, rerender } = render(<PublicFlightCard service={details} access={access} layout="curti" />);
+    const area = container.querySelector('[data-flight-details="curti"]')!;
+    expect(area).toContainElement(screen.getByRole("heading", { name: "Passageiros" }));
+    expect(area).toContainElement(screen.getByRole("heading", { name: "Bagagem" }));
+    expect(screen.getByText("Passageiro Teste")).toBeVisible();
+    expect(screen.getByText("Uma mala despachada")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Fazer Check-in Online" })).toHaveAttribute("href", "https://example.test/checkin");
+    const boarding = screen.getByRole("button", { name: "Orientações de embarque" });
+    expect(boarding).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(boarding);
+    expect(screen.getByText("Terminal cadastrado")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Abrir arquivo Passagem.pdf" }));
+    expect(openDocument).toHaveBeenCalledWith({ filePath: "owner/flight.pdf", fileName: "Passagem.pdf", ...access });
+    fireEvent.click(screen.getByRole("button", { name: "Baixar arquivo Passagem.pdf" }));
+    expect(download).toHaveBeenCalledWith(expect.objectContaining({ filePath: "owner/flight.pdf", ...access }));
+    rerender(<PublicFlightCard service={details} access={access} />);
+    expect(container.querySelector('[data-flight-details="curti"]')).toBeNull();
+  });
   it("traduz a apresentação sem traduzir conteúdo do agente", () => {
     render(<PublicFlightCard service={service} access={access} locale="it-IT" />);
     expect(screen.getByRole("button", { name: "Copia codice di prenotazione" })).toBeInTheDocument();

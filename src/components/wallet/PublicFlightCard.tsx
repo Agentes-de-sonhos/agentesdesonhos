@@ -1,5 +1,5 @@
 import { Fragment, useState, type ReactNode } from "react";
-import { CalendarDays, Copy, Check, Users, UserRound, Luggage, Briefcase, AlertTriangle, ChevronDown, CheckCircle2 } from "lucide-react";
+import { CalendarDays, Copy, Check, Users, UserRound, Luggage, Briefcase, AlertTriangle, ChevronDown, CheckCircle2, ArrowUpRight, Clock3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { FormattedText } from "@/components/ui/formatted-text";
@@ -16,10 +16,17 @@ import { tPublicFlight } from "@/i18n/publicMaterials/flights";
 import { formatPublicShortDate, type PublicLocale } from "@/i18n/publicMaterials/locale";
 import type { TripService, TripFlightData, TripFlightSegment } from "@/types/trip";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 
-function Section({ title, icon, children }: { title: string; icon: ReactNode; children: ReactNode }) {
-  return <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
-    <h3 className="mb-4 flex items-center gap-2 text-base font-bold">{icon}{title}</h3>{children}
+const detailIconTile = "grid size-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary [&>svg]:size-[18px]";
+
+function DetailIcon({ styled, children }: { styled: boolean; children: ReactNode }) {
+  return styled ? <span className={detailIconTile} aria-hidden="true">{children}</span> : <>{children}</>;
+}
+
+function Section({ title, icon, styled = false, children }: { title: string; icon: ReactNode; styled?: boolean; children: ReactNode }) {
+  return <section className={cn("rounded-2xl border border-border bg-card p-4 sm:p-5", styled && "shadow-sm")}>
+    <h3 className={cn("mb-4 flex items-center gap-2 text-base font-bold", styled && "gap-2.5 tracking-tight")}><DetailIcon styled={styled}>{icon}</DetailIcon>{title}</h3>{children}
   </section>;
 }
 
@@ -35,6 +42,7 @@ export function resolveArrivalDate(seg: { flight_date?: string; arrival_date?: s
 
 export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "classic" }: { service: TripService; access: ServiceDocumentsAccess; locale?: PublicLocale; layout?: "classic" | "curti" }) {
   const data = service.service_data as Partial<TripFlightData>;
+  const styled = layout === "curti";
   const t = tWallet(locale);
   const tf = tPublicFlight(locale);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
@@ -121,25 +129,59 @@ export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "
       </section></Fragment>)}
       {!segments.length && <p className="text-muted-foreground">{tf("noSegments")}</p>}
     </div>
-    {!!data.passengers?.length && <Section title={t("fldPassageiros")} icon={<Users className="h-5 w-5 text-primary" />}><ul className="divide-y divide-border">
-      {data.passengers.map((p, i) => <li key={i} className="flex gap-3 py-3 first:pt-0 last:pb-0"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"><UserRound className="h-4 w-4" /></span><div className="min-w-0 flex-1"><p className="text-base font-bold">{p.name || "—"}</p>
-        {p.passenger_type && <p className="text-sm text-muted-foreground">{p.passenger_type === "adulto" ? t("paxAdulto") : p.passenger_type === "crianca" ? t("paxCrianca") : p.passenger_type === "bebe" ? t("paxBebe") : p.passenger_type}</p>}
-        {p.seat && <p className="text-sm text-muted-foreground">{t("fldAssento")}: {p.seat}</p>}{p.document && <p className="text-sm text-muted-foreground">{tf("ticket")}: {p.document}</p>}{p.notes && <FormattedText>{p.notes}</FormattedText>}
-      </div></li>)}
-    </ul></Section>}
-    <Section title={tf("baggage")} icon={<Luggage className="h-5 w-5 text-primary" />}>
-      <div className="grid grid-cols-2 gap-4"><div><Briefcase className="mb-2 h-5 w-5 text-muted-foreground" /><h4 className="font-semibold">{t("fldMao")}</h4><p className="mt-1 text-muted-foreground">{data.carry_on || t("fldNaoInformado")}</p></div><div><Luggage className="mb-2 h-5 w-5 text-muted-foreground" /><h4 className="font-semibold">{t("fldDespachada")}</h4><p className="mt-1 text-muted-foreground">{data.checked_baggage || t("fldNaoInformado")}</p></div></div>
-      {baggageFields.map(([label, value], i) => <div key={i} className="mt-3 border-t border-border pt-3 text-muted-foreground">{label && <span className="font-semibold">{label}: </span>}<FormattedText>{String(value)}</FormattedText></div>)}
-    </Section>
-    {boardingFields.length > 0 && <Collapsible open={boardingOpen} onOpenChange={setBoardingOpen} className="rounded-2xl border border-border bg-card">
-      <CollapsibleTrigger asChild><Button variant="ghost" className="h-auto min-h-14 w-full justify-start gap-3 whitespace-normal rounded-2xl p-4 text-left text-base font-semibold hover:bg-muted hover:text-foreground"><AlertTriangle className="h-5 w-5 shrink-0 text-warning" /><span className="flex-1">{t("sectionOrientacoesEmbarquePlain")}</span><ChevronDown className={`h-5 w-5 shrink-0 transition-transform motion-reduce:transition-none ${boardingOpen ? "rotate-180" : ""}`} /></Button></CollapsibleTrigger>
-      <CollapsibleContent><div className="space-y-3 border-t border-border p-4 text-sm">{boardingFields.map(([label, value], i) => <div key={i}><p className="font-semibold">{label}</p><FormattedText>{String(value)}</FormattedText></div>)}</div></CollapsibleContent>
-    </Collapsible>}
-    {(data.checkin_url || data.checkin_notes || data.checkin_open_date || data.checkin_status) && <Section title={t("fldCheckin")} icon={<CheckCircle2 className="h-5 w-5 text-primary" />}>
-      {data.checkin_status && <p className="mb-2">{data.checkin_status === "realizado" ? t("stRealizado") : t("stPendente")}</p>}
-      {data.checkin_url && /^https?:\/\//i.test(data.checkin_url) && <Button asChild className="h-11 w-full rounded-xl"><a href={data.checkin_url} target="_blank" rel="noopener noreferrer">{t("ctaCheckinOnline")}</a></Button>}
-      {data.checkin_open_date && <p className="mt-2 text-muted-foreground">{t("fldAbertura")}: {data.checkin_open_date}</p>}{data.checkin_notes && <FormattedText>{data.checkin_notes}</FormattedText>}
-    </Section>}
-    <ServiceDocumentsCard service={service} access={access} locale={locale} variant="flight" />
+    <div className="space-y-4 sm:space-y-5" data-flight-details={styled ? "curti" : undefined}>
+      {!!data.passengers?.length && <Section styled={styled} title={t("fldPassageiros")} icon={<Users className="h-5 w-5 text-primary" />}>
+        <ul className={styled ? "grid gap-2.5" : "divide-y divide-border"}>
+          {data.passengers.map((p, i) => {
+            const category = p.passenger_type && (p.passenger_type === "adulto" ? t("paxAdulto") : p.passenger_type === "crianca" ? t("paxCrianca") : p.passenger_type === "bebe" ? t("paxBebe") : p.passenger_type);
+            return <li key={i} className={cn("flex min-w-0 gap-3", styled ? "rounded-xl border border-border/60 bg-muted/30 p-3" : "py-3 first:pt-0 last:pb-0")}>
+              <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground", styled && "rounded-lg bg-background text-primary")} aria-hidden="true"><UserRound className="h-4 w-4" /></span>
+              <div className="min-w-0 flex-1">
+                <div className={cn(styled && "flex flex-wrap items-baseline gap-x-2 gap-y-1")}>
+                  <p className={cn("text-base font-bold", styled && "leading-snug")}>{p.name || "—"}</p>
+                  {category && <p className={styled ? "rounded-full bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground" : "text-sm text-muted-foreground"}>{category}</p>}
+                </div>
+                <div className={cn(styled && "mt-1.5 text-sm text-muted-foreground empty:hidden")}>
+                  {p.seat && <p className="text-sm text-muted-foreground">{t("fldAssento")}: {p.seat}</p>}
+                  {p.document && <p className="text-sm text-muted-foreground">{tf("ticket")}: {p.document}</p>}
+                  {p.notes && <FormattedText>{p.notes}</FormattedText>}
+                </div>
+              </div>
+            </li>;
+          })}
+        </ul>
+      </Section>}
+      <Section styled={styled} title={tf("baggage")} icon={<Luggage className="h-5 w-5 text-primary" />}>
+        <div className={cn("grid grid-cols-2 gap-4", styled && "grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5")}>
+          <div className={cn(styled && "min-w-0 rounded-xl border border-border/60 bg-muted/30 p-2.5 sm:p-3")}><Briefcase className={cn("mb-2 h-5 w-5 text-muted-foreground", styled && "text-primary")} aria-hidden="true" /><h4 className="font-semibold">{t("fldMao")}</h4><p className="mt-1 text-muted-foreground">{data.carry_on || t("fldNaoInformado")}</p></div>
+          <div className={cn(styled && "min-w-0 rounded-xl border border-border/60 bg-muted/30 p-2.5 sm:p-3")}><Luggage className={cn("mb-2 h-5 w-5 text-muted-foreground", styled && "text-primary")} aria-hidden="true" /><h4 className="font-semibold">{t("fldDespachada")}</h4><p className="mt-1 text-muted-foreground">{data.checked_baggage || t("fldNaoInformado")}</p></div>
+        </div>
+        {baggageFields.map(([label, value], i) => <div key={i} className="mt-3 border-t border-border pt-3 text-muted-foreground">{label && <span className={cn("font-semibold", styled && "text-foreground")}>{label}: </span>}<FormattedText>{String(value)}</FormattedText></div>)}
+      </Section>
+      {boardingFields.length > 0 && <Collapsible open={boardingOpen} onOpenChange={setBoardingOpen} className={cn("rounded-2xl border border-border bg-card", styled && "shadow-sm")}>
+        <CollapsibleTrigger asChild><Button variant="ghost" className="h-auto min-h-14 w-full justify-start gap-3 whitespace-normal rounded-2xl p-4 text-left text-base font-semibold hover:bg-muted hover:text-foreground">
+          <DetailIcon styled={styled}><AlertTriangle className="h-5 w-5 shrink-0 text-warning" /></DetailIcon>
+          <span className="min-w-0 flex-1">{t("sectionOrientacoesEmbarquePlain")}</span>
+          <ChevronDown className={`h-5 w-5 shrink-0 transition-transform motion-reduce:transition-none ${boardingOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+        </Button></CollapsibleTrigger>
+        <CollapsibleContent><div className={cn("space-y-3 border-t border-border p-4 text-sm", styled && "sm:p-5")}>
+          {boardingFields.map(([label, value], i) => <div key={i} className={cn(styled && "rounded-xl bg-muted/30 px-3 py-2.5")}><p className="font-semibold">{label}</p><FormattedText>{String(value)}</FormattedText></div>)}
+        </div></CollapsibleContent>
+      </Collapsible>}
+      {(data.checkin_url || data.checkin_notes || data.checkin_open_date || data.checkin_status) && <Section styled={styled} title={t("fldCheckin")} icon={<CheckCircle2 className="h-5 w-5 text-primary" />}>
+        <div className={cn(styled && "flex flex-wrap items-center gap-3")}>
+          {data.checkin_status && <p className={styled ? cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold", data.checkin_status === "realizado" ? "bg-success/10 text-success" : "bg-muted text-foreground") : "mb-2"}>
+            {styled && (data.checkin_status === "realizado" ? <CheckCircle2 className="size-3.5" aria-hidden /> : <Clock3 className="size-3.5" aria-hidden />)}
+            {data.checkin_status === "realizado" ? t("stRealizado") : t("stPendente")}
+          </p>}
+          {data.checkin_url && /^https?:\/\//i.test(data.checkin_url) && <Button asChild className={cn("h-11 w-full rounded-xl", styled && "min-w-0 gap-2 whitespace-normal sm:ml-auto sm:w-auto")}>
+            <a href={data.checkin_url} target="_blank" rel="noopener noreferrer">{styled ? t("ctaCheckinOnline").replace(/^✅\s*/u, "") : t("ctaCheckinOnline")}{styled && <ArrowUpRight className="size-4 shrink-0" aria-hidden />}</a>
+          </Button>}
+        </div>
+        {data.checkin_open_date && <p className="mt-2 text-muted-foreground">{t("fldAbertura")}: {data.checkin_open_date}</p>}
+        {data.checkin_notes && <div className={styled ? "mt-3 rounded-xl bg-muted/30 p-3" : undefined}><FormattedText>{data.checkin_notes}</FormattedText></div>}
+      </Section>}
+      <ServiceDocumentsCard service={service} access={access} locale={locale} variant="flight" detailStyle={styled ? "curti" : undefined} />
+    </div>
   </article>;
 }
