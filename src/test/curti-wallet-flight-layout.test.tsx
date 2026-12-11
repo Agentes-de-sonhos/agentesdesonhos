@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { PublicFlightCard } from "@/components/wallet/PublicFlightCard";
-import { curtiWalletUsesFlightLayout } from "@/pages/ViagemPublica";
+import { PublicServiceCard } from "@/pages/ViagemPublica";
 import { CurtiFlightConnection, CurtiFlightSegment } from "@/components/wallet/CurtiFlightSegment";
 import type { TripFlightSegment, TripService } from "@/types/trip";
 
@@ -22,17 +22,19 @@ const second: Partial<TripFlightSegment> = {
 const access = { mode: "public" as const };
 
 describe("layout compacto de passagens", () => {
-  it("liga apenas nos domínios da Curti e em prévia autorizada", () => {
-    expect(curtiWalletUsesFlightLayout("www.curtiviagens.com.br", "")).toBe(true);
-    expect(curtiWalletUsesFlightLayout("curtiviagens.com.br", "")).toBe(true);
-    const query = "?__agency_host=www.curtiviagens.com.br";
-    expect(curtiWalletUsesFlightLayout("id-preview.lovable.app", query)).toBe(true);
-    expect(curtiWalletUsesFlightLayout("www.immturismo.com.br", query)).toBe(false);
-    expect(curtiWalletUsesFlightLayout("curtiviagens.com.br.other.example", "")).toBe(false);
+  it("usa o layout aprovado na rota compartilhada da Carteira Digital", () => {
+    render(<PublicServiceCard service={{
+      id: "test-public-agency-flight", service_type: "flight",
+      service_data: { segments: [first, second, { ...second, segment_type: "interno" }] },
+    } as unknown as TripService} />);
+    const internal = within(screen.getByRole("region", { name: "Voo 3" }));
+    expect(internal.getByText("Voo interno")).toBeVisible();
+    expect(internal.getByTestId("curti-flight-arrival")).toBeVisible();
+    expect(screen.getByTestId("public-flight-card").querySelector('[data-flight-details="modern"]')).toBeInTheDocument();
   });
 
   it("mantém horários, datas e logotipo no trecho correto e mostra a conexão entre cartões", () => {
-    render(<PublicFlightCard layout="curti" access={access} service={{
+    render(<PublicFlightCard access={access} service={{
       id: "fake-flight", service_type: "flight",
       service_data: { segments: [first, second], flight_status: "emitido", locator_code: "TESTXX" },
     } as unknown as TripService} />);
@@ -52,7 +54,7 @@ describe("layout compacto de passagens", () => {
   });
 
   it("separa ida, conexão, voo interno e volta sem deduzir conexão só pelo aeroporto", () => {
-    render(<PublicFlightCard layout="curti" access={access} service={{
+    render(<PublicFlightCard access={access} service={{
       id: "mixed-flight", service_type: "flight", service_data: { segments: [
         first, second,
         { ...second, segment_type: "interno", origin_airport: "CCC", destination_airport: "DDD", departure_time: "16:00" },

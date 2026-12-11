@@ -40,9 +40,9 @@ export function resolveArrivalDate(seg: { flight_date?: string; arrival_date?: s
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "classic" }: { service: TripService; access: ServiceDocumentsAccess; locale?: PublicLocale; layout?: "classic" | "curti" }) {
+export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "modern" }: { service: TripService; access: ServiceDocumentsAccess; locale?: PublicLocale; layout?: "classic" | "modern" }) {
   const data = service.service_data as Partial<TripFlightData>;
-  const styled = layout === "curti";
+  const styled = layout === "modern";
   const t = tWallet(locale);
   const tf = tPublicFlight(locale);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
@@ -95,9 +95,9 @@ export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "
     </section>
     <div className="space-y-4">
       {segments.map((seg, i) => <Fragment key={i}>
-        {layout === "curti" && <CurtiFlightConnection previous={segments[i - 1]} current={seg} locale={locale} />}
+        {layout === "modern" && <CurtiFlightConnection previous={segments[i - 1]} current={seg} locale={locale} />}
         <section className="rounded-2xl border border-border bg-card p-4 sm:p-5" aria-label={`${t("fldVoo")} ${i + 1}`}>
-        {layout === "curti" ? <CurtiFlightSegment segment={seg} label={labels[i].label} connectionLeg={labels[i].connectionLeg} fallbackAirline={data.main_airline || data.airline} locale={locale} /> : <>
+        {layout === "modern" ? <CurtiFlightSegment segment={seg} label={labels[i].label} connectionLeg={labels[i].connectionLeg} fallbackAirline={data.main_airline || data.airline} locale={locale} /> : <>
         {(() => {
           const label = <span className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase text-primary">{seg.segment_type === "conexao" ? t("segConexao") : labels[i].label}{seg.flight_date ? ` · ${date(seg.flight_date)}` : ""}</span>;
           const airline = <span className="inline-flex items-center gap-2 text-sm font-semibold"><AirlineLogo airline={seg.airline || data.main_airline || data.airline} flightNumber={seg.flight_number} />{seg.airline || data.main_airline || data.airline}{seg.flight_number ? ` · ${seg.flight_number}` : ""}</span>;
@@ -129,7 +129,7 @@ export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "
       </section></Fragment>)}
       {!segments.length && <p className="text-muted-foreground">{tf("noSegments")}</p>}
     </div>
-    <div className="space-y-4 sm:space-y-5" data-flight-details={styled ? "curti" : undefined}>
+    <div className="space-y-4 sm:space-y-5" data-flight-details={styled ? "modern" : undefined}>
       {!!data.passengers?.length && <Section styled={styled} title={t("fldPassageiros")} icon={<Users className="h-5 w-5 text-primary" />}>
         <ul className={styled ? "grid gap-2.5" : "divide-y divide-border"}>
           {data.passengers.map((p, i) => {
@@ -181,7 +181,7 @@ export function PublicFlightCard({ service, access, locale = "pt-BR", layout = "
         {data.checkin_open_date && <p className="mt-2 text-muted-foreground">{t("fldAbertura")}: {data.checkin_open_date}</p>}
         {data.checkin_notes && <div className={styled ? "mt-3 rounded-xl bg-muted/30 p-3" : undefined}><FormattedText>{data.checkin_notes}</FormattedText></div>}
       </Section>}
-      <ServiceDocumentsCard service={service} access={access} locale={locale} variant="flight" detailStyle={styled ? "curti" : undefined} />
+      <ServiceDocumentsCard service={service} access={access} locale={locale} variant="flight" detailStyle={styled ? "modern" : undefined} />
     </div>
   </article>;
 }

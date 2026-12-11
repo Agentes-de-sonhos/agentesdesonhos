@@ -51,7 +51,7 @@ interface Props {
   className?: string;
   locale?: PublicLocale;
   variant?: "default" | "flight" | "hotel" | "car";
-  detailStyle?: "curti";
+  detailStyle?: "modern";
 }
 
 const INITIAL_LIMIT = 3;
@@ -71,7 +71,7 @@ function DocumentRow({
   downloading: boolean;
   locale?: PublicLocale;
   variant?: "default" | "flight" | "hotel" | "car";
-  detailStyle?: "curti";
+  detailStyle?: "modern";
 }) {
   const t = tWallet(locale);
   const tf = tPublicFlight(locale);
@@ -80,7 +80,7 @@ function DocumentRow({
   const tc = tPublicCar(locale);
   const Icon = KIND_ICON[doc.kind];
   const meta = [doc.ext, doc.size].filter(Boolean).join(" · ");
-  const styled = detailStyle === "curti";
+  const styled = detailStyle === "modern";
 
   return (
     <li className={cn("flex flex-col gap-2.5 rounded-xl border border-border/70 bg-muted/30 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3", flight && "border-0 bg-transparent p-0 sm:flex-col sm:items-stretch", styled && "border border-border/60 bg-muted/30 p-3 sm:flex-row sm:items-center")}>

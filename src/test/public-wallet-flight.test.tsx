@@ -27,7 +27,7 @@ beforeEach(() => { cleanup(); vi.clearAllMocks(); });
 
 describe("Passagens públicas — apresentação e dados reais", () => {
   it("evita origem→origem na volta e preserva todos os trechos", () => {
-    render(<PublicFlightCard service={service} access={access} />);
+    render(<PublicFlightCard service={service} access={access} layout="classic" />);
     expect(screen.getByRole("heading", { name: "São Paulo ⇄ Montevidéu" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Voo 1" })).toHaveTextContent("13:15");
     expect(screen.getByRole("region", { name: "Voo 2" })).toHaveTextContent("29/10/2026");
@@ -37,13 +37,13 @@ describe("Passagens públicas — apresentação e dados reais", () => {
   it("copia exatamente o localizador e mostra feedback acessível", async () => {
     const writeText = vi.fn(async () => {});
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
-    render(<PublicFlightCard service={service} access={access} />);
+    render(<PublicFlightCard service={service} access={access} layout="classic" />);
     fireEvent.click(screen.getByRole("button", { name: "Copiar localizador" }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith("ABC123"));
     expect(screen.getByRole("status")).toHaveTextContent("Localizador copiado");
   });
   it("mantém selo junto ao título e trajeto flexível preenchido em ida e volta", () => {
-    render(<PublicFlightCard service={service} access={access} />);
+    render(<PublicFlightCard service={service} access={access} layout="classic" />);
     const title = screen.getByRole("heading", { name: "São Paulo ⇄ Montevidéu" });
     expect(title).toHaveClass("min-w-0", "flex-1");
     expect(title.parentElement).toContainElement(screen.getByText("Emitido"));
@@ -59,7 +59,7 @@ describe("Passagens públicas — apresentação e dados reais", () => {
     }
   });
   it("orientações começam fechadas, incluindo campos isolados", () => {
-    render(<PublicFlightCard service={service} access={access} />);
+    render(<PublicFlightCard service={service} access={access} layout="classic" />);
     const trigger = screen.getByRole("button", { name: "Orientações de embarque" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByText("Regra cadastrada")).not.toBeInTheDocument();
@@ -68,7 +68,7 @@ describe("Passagens públicas — apresentação e dados reais", () => {
     expect(screen.getByText("Regra cadastrada")).toBeVisible();
   });
   it("mantém bilhete, assentos por trecho, notas e bagagens sem inventar franquia", () => {
-    render(<PublicFlightCard service={service} access={access} />);
+    render(<PublicFlightCard service={service} access={access} layout="classic" />);
     expect(screen.getByText(/12A \(GRU→MVD\), 14B/)).toBeInTheDocument();
     expect(screen.getByText(/Nº do bilhete: 957123/)).toBeInTheDocument();
     expect(screen.getAllByText("não informado")).toHaveLength(2);
@@ -76,7 +76,7 @@ describe("Passagens públicas — apresentação e dados reais", () => {
     expect(screen.getByText("Check-in cadastrado")).toBeInTheDocument();
   });
   it("PDF e demais anexos usam a mesma fonte segura com credenciais de acesso", () => {
-    render(<PublicFlightCard service={service} access={access} />);
+    render(<PublicFlightCard service={service} access={access} layout="classic" />);
     expect(screen.getByText("Abrir passagem em PDF")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Abrir arquivo Passagem.pdf" }));
     expect(openDocument).toHaveBeenCalledWith({ filePath: "owner/flight.pdf", fileName: "Passagem.pdf", ...access });
@@ -85,13 +85,13 @@ describe("Passagens públicas — apresentação e dados reais", () => {
     fireEvent.click(screen.getByRole("button", { name: "Abrir arquivo Foto.jpg" }));
     expect(openDocument).toHaveBeenLastCalledWith(expect.objectContaining({ filePath: "owner/photo.jpg" }));
   });
-  it("padroniza os detalhes só no layout Curti sem mudar as ações protegidas", () => {
+  it("usa os detalhes modernos por padrão sem mudar as ações protegidas", () => {
     const details = { ...service, service_data: {
       ...service.service_data, checkin_status: "pendente", checkin_url: "https://example.test/checkin",
       carry_on: "Bagagem de mão incluída", checked_baggage: "Uma mala despachada",
     } } as TripService;
-    const { container, rerender } = render(<PublicFlightCard service={details} access={access} layout="curti" />);
-    const area = container.querySelector('[data-flight-details="curti"]')!;
+    const { container, rerender } = render(<PublicFlightCard service={details} access={access} />);
+    const area = container.querySelector('[data-flight-details="modern"]')!;
     expect(area).toContainElement(screen.getByRole("heading", { name: "Passageiros" }));
     expect(area).toContainElement(screen.getByRole("heading", { name: "Bagagem" }));
     expect(screen.getByText("Passageiro Teste")).toBeVisible();
@@ -105,8 +105,8 @@ describe("Passagens públicas — apresentação e dados reais", () => {
     expect(openDocument).toHaveBeenCalledWith({ filePath: "owner/flight.pdf", fileName: "Passagem.pdf", ...access });
     fireEvent.click(screen.getByRole("button", { name: "Baixar arquivo Passagem.pdf" }));
     expect(download).toHaveBeenCalledWith(expect.objectContaining({ filePath: "owner/flight.pdf", ...access }));
-    rerender(<PublicFlightCard service={details} access={access} />);
-    expect(container.querySelector('[data-flight-details="curti"]')).toBeNull();
+    rerender(<PublicFlightCard service={details} access={access} layout="classic" />);
+    expect(container.querySelector('[data-flight-details="modern"]')).toBeNull();
   });
   it("traduz a apresentação sem traduzir conteúdo do agente", () => {
     render(<PublicFlightCard service={service} access={access} locale="it-IT" />);

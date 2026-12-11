@@ -9,11 +9,11 @@ const mk = (arrival_date?: string) => ({ id: "f", service_type: "flight", image_
 const access = { mode: "public" as const, shareToken: "t", slug: "s", password: "p" };
 describe("data de chegada na passagem pública", () => {
   it("mostra a chegada quando é outro dia", () => {
-    render(<PublicFlightCard service={mk("2026-11-24")} access={access} />);
+    render(<PublicFlightCard service={mk("2026-11-24")} access={access} layout="classic" />);
     expect(screen.getByTestId("flight-next-day-header")).toHaveTextContent("Chegada · 24/11/2026");
   });
   it("não mostra chegada no mesmo dia", () => {
-    render(<PublicFlightCard service={mk("2026-11-23")} access={access} />);
+    render(<PublicFlightCard service={mk("2026-11-23")} access={access} layout="classic" />);
     expect(screen.queryByTestId("flight-next-day-header")).toBeNull();
   });
 });
