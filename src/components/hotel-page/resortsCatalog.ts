@@ -3,6 +3,7 @@ import { NANNAI_MURO_ALTO } from "./nannaiFixture";
 import googleData from "./resortsGoogleData.json";
 import resortsTexts from "./resortsTexts.json";
 import type { HotelPageData } from "./types";
+import { getVilaGaleResort } from "./vilaGaleBrasil";
 
 /**
  * Catálogo único das páginas de resort (mesmo layout do Nannai para todos).
@@ -32,6 +33,8 @@ const DATA = googleData as Record<string, GoogleSnapshot>;
 
 export function getResortPage(slug: string): HotelPageData | null {
   if (slug === NANNAI_MURO_ALTO.slug) return NANNAI_MURO_ALTO;
+  const vilaGale = getVilaGaleResort(slug);
+  if (vilaGale) return vilaGale;
   const base = BRAZIL_RESORTS.find((r) => r.slug === slug);
   const g = DATA[slug];
   if (!base || !g) return null;

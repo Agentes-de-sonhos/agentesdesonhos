@@ -1,8 +1,11 @@
 // Associados oficiais da Resorts Brasil (fonte: resortsbrasil.com.br/associados).
 // `slug` reservado para as futuras páginas individuais de cada resort.
+import { VILA_GALE_RESORTS } from "@/components/hotel-page/vilaGaleBrasil";
+
 export interface BrazilResort { slug: string; name: string; uf: string; website: string }
 
 export const BRAZIL_RESORTS: BrazilResort[] = [
+  ...VILA_GALE_RESORTS.map(({ uf, website, hotel }) => ({ uf, website, slug: hotel.slug, name: hotel.name })),
   {"slug": "almenat", "name": "Almenat Tapestry Collection by Hilton", "uf": "SP", "website": "https://hotelalmenat.com.br/"},
   {"slug": "blue-tree-thermas-de-lins-resort", "name": "blue tree thermas de lins resort", "uf": "SP", "website": "http://bluetreethermasdelins.com.br/"},
   {"slug": "bourbon-atibaia-resort", "name": "bourbon atibaia", "uf": "SP", "website": "https://www.bourbon.com.br/hotel/bourbon-atibaia"},
