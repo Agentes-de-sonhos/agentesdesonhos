@@ -127,7 +127,9 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(container.querySelector('[data-destination="temporada-brasileira"]')).toHaveAttribute("href", "#autoridade");
     expect(container.querySelector('[data-destination="orlando-disney"]')).toHaveAttribute("href", "/disney");
     const hotels = screen.getByRole("region", { name: "Vila Galé no Brasil" });
-    expect(within(hotels).getAllByRole("listitem", { hidden: true })).toHaveLength(16);
+    expect(within(hotels).getAllByRole("listitem", { hidden: true })).toHaveLength(6);
+    expect(hotels.querySelector('a[href="/resorts-brasil/vila-gale-mares"]')).toBeInTheDocument();
+    expect(hotels).not.toHaveTextContent(/Collection|Vila Galé Salvador/);
     const fleet = screen.getByRole("region", { name: "Disney Cruise Line" });
     expect(within(fleet).getAllByRole("link")).toHaveLength(8);
     expect(within(fleet).getByRole("link", { name: "Disney Adventure" })).toHaveAttribute("href", "/cruzeiros/disney-cruise-line/disney-adventure");

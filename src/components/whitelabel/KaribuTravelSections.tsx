@@ -2,7 +2,7 @@ import { ArrowRight, Ship } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
-import { KARIBU_VILA_GALE_HOTELS } from "@/lib/karibuTravelHighlights";
+import { VILA_GALE_RESORTS } from "@/components/hotel-page/vilaGaleBrasil";
 
 export function KaribuVilaGale({ container, onQuote }: { container: string; onQuote: () => void }) {
   return (
@@ -10,16 +10,20 @@ export function KaribuVilaGale({ container, onQuote }: { container: string; onQu
       <div className={container}>
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Hospedagem no Brasil</p>
         <h2 id="karibu-vila-gale-title" className="mt-2 text-3xl font-semibold tracking-tight">Vila Galé no Brasil</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">Do Vila Galé Marés, na praia de Guarajuba, aos hotéis urbanos e históricos da rede. Escolha onde quer ficar e deixe a Karibu consultar as opções para suas datas.</p>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Do Vila Galé Marés, na praia de Guarajuba, ao Vila Galé Angra, na Costa Verde: conheça os seis resorts all-inclusive e escolha onde quer ficar.</p>
         <details className="mt-5 rounded-xl border border-border bg-card px-4 py-3">
-          <summary className="cursor-pointer font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Ver os 16 hotéis por estado</summary>
+          <summary className="cursor-pointer font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">Ver os seis resorts all-inclusive</summary>
           <div className="mt-4 grid gap-5 border-t border-border pt-4 sm:grid-cols-2 lg:grid-cols-4">
-            {KARIBU_VILA_GALE_HOTELS.map(({ state, hotels }) => (
-              <div key={state}>
-                <h3 className="text-sm font-semibold text-primary">{state}</h3>
-                <ul className="mt-1 space-y-1 text-sm text-muted-foreground">{hotels.map((hotel) => <li key={hotel}>{hotel}</li>)}</ul>
-              </div>
-            ))}
+            <ul className="col-span-full grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {VILA_GALE_RESORTS.map(({ hotel }) => (
+                <li key={hotel.slug}>
+                  <a href={agencySiteHref(`/resorts-brasil/${hotel.slug}`)} className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-border px-3 py-2 hover:border-primary">
+                    <span><span className="block text-sm font-semibold">{hotel.name}</span><span className="block text-xs text-muted-foreground">{hotel.city} · {hotel.state}</span></span>
+                    <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <a href="https://www.vilagale.com/pt-pt/hoteis-brasil/" target="_blank" rel="noreferrer" className="mt-4 inline-block text-xs text-muted-foreground underline underline-offset-4">Fonte: Vila Galé</a>
         </details>

@@ -1,0 +1,536 @@
+[
+  {
+    "uf": "RJ",
+    "website": "https://www.vilagale.com/pt-br/hoteis-brasil/hoteis-rio-de-janeiro/vila-gale-eco-resort-de-angra/",
+    "hotel": {
+      "slug": "vila-gale-angra",
+      "name": "Vila Galé Angra",
+      "address": "Estrada Vereador Benedito Adelino, 8413, Fazenda Tanguá, Angra dos Reis, RJ",
+      "city": "Angra dos Reis",
+      "state": "Rio de Janeiro",
+      "photos": [
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161848/vg-eco-resort-de-angra-aerea-1_header.jpg",
+          "alt": "Vista aérea da piscina e da enseada — Vila Galé Angra"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145417/VG-Eco-Resort-de-Angra-Aerea-5.webp",
+          "alt": "Vista da enseada e da Mata Atlântica — Vila Galé Angra"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161848/vg-angra-video.jpg",
+          "alt": "Piscina externa — Vila Galé Angra"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11160712/vg-eco-resort-de-angra-quarto-standard-superior-4_baixa.jpg",
+          "alt": "Apartamento com duas camas — Vila Galé Angra"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11160712/vg-eco-resort-de-angra-quarto-standard-superior-3_baixa.jpg",
+          "alt": "Apartamento com cama de casal — Vila Galé Angra"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161847/vg-eco-resort-de-angra-restaurante-versatil-4-baixa.jpg",
+          "alt": "Buffet do restaurante Versátil — Vila Galé Angra"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145717/VG_ANGRA-RESTAURANTE-massa-fina.webp",
+          "alt": "Salão de outro restaurante — Vila Galé Angra"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161847/vg-eco-resort-de-angra-spa-4_baixa.jpg",
+          "alt": "Sala de tratamentos do spa — Vila Galé Angra"
+        }
+      ],
+      "galleryCredit": "Acervo oficial Vila Galé",
+      "descriptionTitle": "Por que escolher o Vila Galé Angra?",
+      "description": [
+        "Na antiga Fazenda Tanguá, o Vila Galé Angra fica entre a Mata Atlântica e uma enseada de águas mais abrigadas. É uma boa escolha para quem quer passar boa parte da viagem perto do mar, sem abrir mão da estrutura de um resort. As construções preservadas da fazenda e as palmeiras imperiais dão personalidade ao lugar.",
+        "O all-inclusive facilita as viagens em família: cada pessoa pode alternar entre praia, piscina e quadras, e o grupo volta a se encontrar na hora das refeições. Para quem viaja com crianças, o clube infantil oferece uma alternativa às atividades de água. Vale confirmar a programação e as faixas etárias na cotação.",
+        "Os quartos têm varanda, com vistas que variam entre mar, piscina e Mata Atlântica. Quem prioriza silêncio ou quer acordar com vista para a enseada deve comparar as categorias, não só a metragem. Para descansar fora do sol, o Satsanga Spa oferece massagens e outros tratamentos.",
+        "Se quiser sair do resort, reserve um período para conhecer as ilhas da Costa Verde. Caminhadas, mergulho e passeios de barco dão outro ritmo à estadia. Atividades náuticas terceirizadas são contratadas à parte; a agência pode combinar a hospedagem com o passeio e o traslado."
+      ],
+      "amenities": [
+        {
+          "icon": "beach",
+          "label": "Enseada e Mata Atlântica"
+        },
+        {
+          "icon": "all-inclusive",
+          "label": "Refeições e bebidas no regime all-inclusive"
+        },
+        {
+          "icon": "pool",
+          "label": "Piscinas"
+        },
+        {
+          "icon": "kids",
+          "label": "Clube infantil"
+        },
+        {
+          "icon": "leisure",
+          "label": "Quadras esportivas"
+        },
+        {
+          "icon": "spa",
+          "label": "Satsanga Spa"
+        }
+      ],
+      "location": {
+        "lat": -23.00836,
+        "lng": -44.355382,
+        "mapsUrl": "https://www.google.com/maps?q=-23.00836,-44.355382"
+      },
+      "google": {
+        "rating": 4.5,
+        "totalReviews": 13093,
+        "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChcI_MXCqtnk8YpFGgsvZy8xdnR6amZnNhAB"
+      }
+    }
+  },
+  {
+    "uf": "PE",
+    "website": "https://www.vilagale.com/pt-br/hoteis-brasil/hoteis-pernambuco/vila-gale-cabo/",
+    "hotel": {
+      "slug": "vila-gale-cabo",
+      "name": "Vila Galé Cabo",
+      "address": "Avenida Beira Mar, 750, Vila Suape, Cabo de Santo Agostinho, PE",
+      "city": "Cabo de Santo Agostinho",
+      "state": "Pernambuco",
+      "photos": [
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161841/vg-eco-resort-do-cabo_aerea_4_header-3.jpg",
+          "alt": "Vista aérea do resort em Suape — Vila Galé Cabo"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145305/VG-Eco-Resort-do-Cabo_Aerea_5.webp",
+          "alt": "Resort entre a praia e a água da enseada — Vila Galé Cabo"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161909/vg-eco-resort-do-cabo_exteriores_14_baixa.jpg",
+          "alt": "Piscina em meio aos coqueiros — Vila Galé Cabo"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161742/vg-eco-resort-do-cabo_quartostandard_1_baixa.jpg",
+          "alt": "Apartamento standard — Vila Galé Cabo"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161738/vg-eco-resort-do-cabo_quartostandardsuperior_1_baixa.jpg",
+          "alt": "Apartamento standard superior — Vila Galé Cabo"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11150012/VG-Eco-Resort-do-Cabo_RestauranteVers_til_1.webp",
+          "alt": "Buffet do restaurante Versátil — Vila Galé Cabo"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11150016/VG-Eco-Resort-do-Cabo_RestauranteMassaFina_5.webp",
+          "alt": "Salão de restaurante — Vila Galé Cabo"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161908/vg-eco-resort-do-cabo_spa_8_baixa.jpg",
+          "alt": "Sala de tratamentos do spa — Vila Galé Cabo"
+        }
+      ],
+      "galleryCredit": "Acervo oficial Vila Galé",
+      "descriptionTitle": "Por que escolher o Vila Galé Cabo?",
+      "description": [
+        "O Vila Galé Cabo ocupa um trecho à beira-mar em Suape, no litoral sul de Pernambuco. Combina bem com quem quer alguns dias de praia sem se afastar tanto da Região Metropolitana do Recife. Dá para planejar uma estadia só no resort ou encaixá-la entre outros destinos do litoral.",
+        "O all-inclusive é especialmente prático para grupos com horários diferentes. É possível alternar entre piscina, praia e atividades esportivas sem precisar sair para almoçar. Para uma noite diferente, confira na chegada as regras e a disponibilidade dos restaurantes à la carte.",
+        "Há apartamentos familiares e suítes, além de recreação infantil e quadras de tênis e poliesportivas. Para famílias que preferem ficar juntas no mesmo quarto, vale informar as idades das crianças já na cotação, para encontrar a configuração certa. O Satsanga Spa é uma opção para quem prefere uma pausa mais tranquila.",
+        "As piscinas naturais e a paisagem de Suape mudam com a maré. Vale consultar o melhor horário antes de planejar um passeio, seja uma caminhada pelo litoral ou um catamarã no rio Massangana. Esses passeios não fazem parte do pacote padrão: peça à agência para cotá-los separadamente."
+      ],
+      "amenities": [
+        {
+          "icon": "beach",
+          "label": "Praia de Suape"
+        },
+        {
+          "icon": "all-inclusive",
+          "label": "All-inclusive"
+        },
+        {
+          "icon": "pool",
+          "label": "Piscinas"
+        },
+        {
+          "icon": "leisure",
+          "label": "Tênis e quadras poliesportivas"
+        },
+        {
+          "icon": "kids",
+          "label": "Recreação para crianças"
+        },
+        {
+          "icon": "spa",
+          "label": "Satsanga Spa"
+        }
+      ],
+      "location": {
+        "lat": -8.361951,
+        "lng": -34.959225,
+        "mapsUrl": "https://www.google.com/maps?q=-8.361951,-34.959225"
+      },
+      "google": {
+        "rating": 4.4,
+        "totalReviews": 6517,
+        "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChkIsNLxjeyUq_6iARoML2cvMXlmaF9qNm02EAE"
+      }
+    }
+  },
+  {
+    "uf": "CE",
+    "website": "https://www.vilagale.com/pt-br/hoteis-brasil/hoteis-ceara/vila-gale-cumbuco/",
+    "hotel": {
+      "slug": "vila-gale-cumbuco",
+      "name": "Vila Galé Cumbuco",
+      "address": "Rua Lagoa das Rosas, 5, Cumbuco, Caucaia, CE",
+      "city": "Caucaia",
+      "state": "Ceará",
+      "photos": [
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161919/vg-cumbuco-aerea-4_baixa-header.jpg",
+          "alt": "Vista aérea do resort à beira-mar — Vila Galé Cumbuco"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11151605/VG-Cumbuco-Aerea-11-2.webp",
+          "alt": "Praia do Cumbuco vista do alto — Vila Galé Cumbuco"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161919/thumbnails_video-vg-cumbuco.jpg",
+          "alt": "Vista geral do Vila Galé Cumbuco — Vila Galé Cumbuco"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11152803/vg-cumbuco-quarto-standard-2-baixa.jpg",
+          "alt": "Apartamento standard — Vila Galé Cumbuco"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11152759/vg-cumbuco-quarto-standard-superior-1_baixa.jpg",
+          "alt": "Apartamento standard superior — Vila Galé Cumbuco"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145735/VG-Cumbuco-Restaurante-Versa__til-2.webp",
+          "alt": "Salão do restaurante Versátil — Vila Galé Cumbuco"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145736/VG-Cumbuco-Restaurante-Massa-Fina-2.webp",
+          "alt": "Salão da Massa Fina — Vila Galé Cumbuco"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161918/vg-cumbuco-spa-10-baixa.jpg",
+          "alt": "Tratamento no Satsanga Spa — Vila Galé Cumbuco"
+        }
+      ],
+      "galleryCredit": "Acervo oficial Vila Galé",
+      "descriptionTitle": "Por que escolher o Vila Galé Cumbuco?",
+      "description": [
+        "Em Caucaia, o Vila Galé Cumbuco fica entre a praia e as dunas da Costa dos Ventos. É uma boa base para combinar dias de descanso com passeios no litoral cearense. Quem prefere aproveitar a estrutura do resort encontra praia e piscina sem precisar organizar um deslocamento a cada dia.",
+        "A hospedagem all-inclusive funciona bem para famílias e grupos, com restaurantes e bares distribuídos pelo complexo. As categorias incluem apartamentos, suítes e chalés. O chalé é uma alternativa para quem gosta de uma acomodação mais separada; compare a capacidade, a distância das áreas comuns e a categoria disponível.",
+        "Crianças têm clube com atividades, enquanto adultos podem alternar entre as quadras, a academia e o Satsanga Spa. A agenda de recreação e as condições de uso do spa não são a mesma coisa que o regime de alimentação, por isso vale confirmar o que está incluído na tarifa.",
+        "O vento e as dunas são parte da identidade do Cumbuco. Quem quer explorar pode reservar um passeio de buggy ou buscar uma escola de kitesurf na região; para algo mais calmo, há passeios pelas lagoas. São atividades que merecem cotação à parte e dependem do clima e das condições locais."
+      ],
+      "amenities": [
+        {
+          "icon": "beach",
+          "label": "Praia do Cumbuco e dunas"
+        },
+        {
+          "icon": "all-inclusive",
+          "label": "All-inclusive"
+        },
+        {
+          "icon": "pool",
+          "label": "Piscinas"
+        },
+        {
+          "icon": "kids",
+          "label": "Clube infantil"
+        },
+        {
+          "icon": "home",
+          "label": "Apartamentos, suítes e chalés"
+        },
+        {
+          "icon": "spa",
+          "label": "Satsanga Spa"
+        }
+      ],
+      "location": {
+        "lat": -3.6093055,
+        "lng": -38.7636628,
+        "mapsUrl": "https://www.google.com/maps?q=-3.6093055,-38.7636628"
+      },
+      "google": {
+        "rating": 4.6,
+        "totalReviews": 14512,
+        "reviewsUrl": "https://www.google.com/travel/hotels/entity/CgoI9qvm94jbicITEAE"
+      }
+    }
+  },
+  {
+    "uf": "BA",
+    "website": "https://www.vilagale.com/pt-br/hoteis-brasil/hoteis-bahia/vila-gale-mares/",
+    "hotel": {
+      "slug": "vila-gale-mares",
+      "name": "Vila Galé Marés",
+      "address": "Rua da Alegria, s/n, Guarajuba, Camaçari, BA",
+      "city": "Guarajuba, Camaçari",
+      "state": "Bahia",
+      "photos": [
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161904/mares_header.jpg",
+          "alt": "Piscina principal e coqueiros — Vila Galé Marés"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145330/VG-Mares_Aereas_5.webp",
+          "alt": "Vista aérea do resort à beira da praia — Vila Galé Marés"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/30111614/Thumbnail_VGMares.webp",
+          "alt": "Vista geral do Vila Galé Marés — Vila Galé Marés"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11150415/VG-Mares_QuartoStandard_4.webp",
+          "alt": "Apartamento standard — Vila Galé Marés"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11150434/VG-Mares_QuartoFamilia_2.webp",
+          "alt": "Apartamento família — Vila Galé Marés"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145537/VG-Mares_RestauranteVers_til-II_2.webp",
+          "alt": "Buffet do restaurante Versátil — Vila Galé Marés"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145540/VG-Mares_RestauranteMassaFina_1.webp",
+          "alt": "Salão da Massa Fina — Vila Galé Marés"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161903/vg-mares_spa_5_wellness.jpg",
+          "alt": "Piscina interna do Satsanga Spa — Vila Galé Marés"
+        }
+      ],
+      "galleryCredit": "Acervo oficial Vila Galé",
+      "descriptionTitle": "Por que escolher o Vila Galé Marés?",
+      "description": [
+        "O Vila Galé Marés é o resort da rede em Guarajuba, no litoral norte da Bahia. A grande piscina de frente para a praia é o ponto de encontro da estadia. É uma escolha prática para quem quer muitos dias de lazer no próprio hotel e a opção de conhecer a Praia do Forte sem trocar de hospedagem.",
+        "O resort atende bem viagens com crianças: o Clube Nep tem parque aquático e atividades programadas, e há apartamentos familiares, suítes e chalés. Para acertar na escolha, informe as idades e o número de hóspedes por quarto e confira o que fica perto da piscina ou do clube infantil.",
+        "No all-inclusive, dá para variar entre sabores baianos, brasileiros e portugueses. Para quem procura um ambiente mais reservado, a ala premium tem acesso privativo e áreas próprias de piscina, restaurante e bar. É uma categoria diferente, não um benefício automático de todas as reservas.",
+        "Uma boa combinação é deixar a maior parte da viagem livre para praia e piscina e reservar um dia para a Praia do Forte e o Projeto Tamar. Se o foco for descanso, o Satsanga Spa oferece piscina interna e tratamentos. Passeios, tratamentos e serviços opcionais devem ser conferidos na cotação."
+      ],
+      "amenities": [
+        {
+          "icon": "beach",
+          "label": "Praia de Guarajuba"
+        },
+        {
+          "icon": "all-inclusive",
+          "label": "All-inclusive"
+        },
+        {
+          "icon": "pool",
+          "label": "Piscina de frente para a praia"
+        },
+        {
+          "icon": "kids",
+          "label": "Clube Nep e parque aquático infantil"
+        },
+        {
+          "icon": "restaurant",
+          "label": "Cozinha regional e internacional"
+        },
+        {
+          "icon": "spa",
+          "label": "Satsanga Spa e opção de ala premium"
+        }
+      ],
+      "location": {
+        "lat": -12.639027,
+        "lng": -38.057005,
+        "mapsUrl": "https://www.google.com/maps?q=-12.639027,-38.057005"
+      },
+      "google": {
+        "rating": 4.5,
+        "totalReviews": 16526,
+        "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChgI7PvI3dDiqPssGgwvZy8xcTVocmQzdnQQAQ"
+      }
+    }
+  },
+  {
+    "uf": "RN",
+    "website": "https://www.vilagale.com/pt-br/hoteis-brasil/hoteis-rio-grande-do-norte/vila-gale-touros/",
+    "hotel": {
+      "slug": "vila-gale-touros",
+      "name": "Vila Galé Touros",
+      "address": "Fazenda das Garças, s/n, Gameleira, zona rural de Touros, RN",
+      "city": "Touros",
+      "state": "Rio Grande do Norte",
+      "photos": [
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161912/vg-touros-aerea-1_baixa.jpg",
+          "alt": "Vista aérea do resort junto ao mar — Vila Galé Touros"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145302/VG_TOUROS-foto-secundaria-scaled.webp",
+          "alt": "Piscina externa vista do alto — Vila Galé Touros"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161912/vg-touros-bar-splash-3_baixa.jpg",
+          "alt": "Bebidas servidas na área da piscina — Vila Galé Touros"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11152552/139-vg-touros-quarto-standard-2_baixa.jpg",
+          "alt": "Apartamento standard — Vila Galé Touros"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11152553/vg-touros-quarto-standard-1_baixa.jpg",
+          "alt": "Outra configuração de apartamento standard — Vila Galé Touros"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145423/VG_TOUROS-restaurante-versatil.webp",
+          "alt": "Salão do restaurante Versátil — Vila Galé Touros"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145428/VG_TOUROS-restaurante-massa-fina.webp",
+          "alt": "Finalização de prato no restaurante — Vila Galé Touros"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161911/vg-touros-spa-5_baixa.jpg",
+          "alt": "Espaço de descanso do Satsanga Spa — Vila Galé Touros"
+        }
+      ],
+      "galleryCredit": "Acervo oficial Vila Galé",
+      "descriptionTitle": "Por que escolher o Vila Galé Touros?",
+      "description": [
+        "No litoral norte do Rio Grande do Norte, o Vila Galé Touros fica em uma área ampla à beira-mar, longe do movimento de Natal. É uma boa escolha para quem quer desacelerar e alternar piscina e praia, mas ter atividades à mão quando o grupo não quiser ficar parado.",
+        "Duas piscinas externas, clube infantil, quadras e campos de futebol dão opções para idades diferentes. O all-inclusive facilita as refeições do grupo, e a variedade de apartamentos, suítes e bangalôs permite escolher entre praticidade para a família e mais privacidade.",
+        "Para conhecer a região, guarde um dia para São Miguel do Gostoso ou para os Parrachos de Maracajaú. São programas diferentes: vila e praia de um lado, recifes do outro. Passeios no mar dependem da maré e do tempo, e devem ser cotados separadamente.",
+        "Como o resort fica fora da capital, vale definir o traslado antes de sair de casa, especialmente em chegadas à noite ou com crianças. Com a logística resolvida, a estadia pode ficar concentrada no resort, com tempo para a gastronomia local e, se quiser, um tratamento no Satsanga Spa."
+      ],
+      "amenities": [
+        {
+          "icon": "beach",
+          "label": "Litoral norte potiguar"
+        },
+        {
+          "icon": "all-inclusive",
+          "label": "All-inclusive"
+        },
+        {
+          "icon": "pool",
+          "label": "Duas piscinas externas"
+        },
+        {
+          "icon": "kids",
+          "label": "Clube Nep"
+        },
+        {
+          "icon": "leisure",
+          "label": "Quadras e campos de futebol"
+        },
+        {
+          "icon": "spa",
+          "label": "Satsanga Spa"
+        }
+      ],
+      "location": {
+        "lat": -5.2265244,
+        "lng": -35.415777,
+        "mapsUrl": "https://www.google.com/maps?q=-5.2265244,-35.415777"
+      },
+      "google": {
+        "rating": 4.5,
+        "totalReviews": 3891,
+        "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChkIj_m2z66o_tUeGg0vZy8xMWYzeHpfcGxwEAE"
+      }
+    }
+  },
+  {
+    "uf": "AL",
+    "website": "https://www.vilagale.com/pt-br/hoteis-brasil/hoteis-alagoas/vila-gale-alagoas/",
+    "hotel": {
+      "slug": "vila-gale-alagoas",
+      "name": "Vila Galé Alagoas",
+      "address": "Sítio Riacho das Varas, s/n, Ilha da Croa, Barra de Santo Antônio, AL",
+      "city": "Barra de Santo Antônio",
+      "state": "Alagoas",
+      "photos": [
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161906/vg-alagoas-piscina-2_baixa.jpg",
+          "alt": "Piscina principal e vista do litoral — Vila Galé Alagoas"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11145320/VG-Alagoas-Aereas-8.webp",
+          "alt": "Coqueiral na praia junto ao resort — Vila Galé Alagoas"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161906/vg-alagoas-aereas-1_baixa.jpg",
+          "alt": "Vista aérea das áreas de lazer — Vila Galé Alagoas"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11150209/VG-Alagoas-Quarto-Standard-3.webp",
+          "alt": "Apartamento standard — Vila Galé Alagoas"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11150221/VG-Alagoas-Quarto-Familiar-1.webp",
+          "alt": "Apartamento familiar — Vila Galé Alagoas"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11150129/VG-Alagoas-Restaurante-Vers_til-11.webp",
+          "alt": "Salão do restaurante Versátil — Vila Galé Alagoas"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11150139/VG-Alagoas-Restaurante-Massa-Fina-2.webp",
+          "alt": "Salão da Massa Fina — Vila Galé Alagoas"
+        },
+        {
+          "url": "https://d2h50f2ee3zau3.cloudfront.net/app/uploads/2026/03/11161906/vg-alagoas-satsanga-spa.jpg",
+          "alt": "Detalhe de sala do Satsanga Spa — Vila Galé Alagoas"
+        }
+      ],
+      "galleryCredit": "Acervo oficial Vila Galé",
+      "descriptionTitle": "Por que escolher o Vila Galé Alagoas?",
+      "description": [
+        "O Vila Galé Alagoas fica na Barra de Santo Antônio, perto das falésias da Praia do Carro Quebrado. É uma opção para quem prefere passar as férias em um resort no litoral norte a ficar hospedado na área urbana de Maceió. A paisagem também rende um passeio fora do hotel.",
+        "A piscina principal de 100 metros é um dos destaques, mas a estrutura não gira só em torno dela. O Clube Nep tem parque aquático para crianças, e algumas categorias de apartamentos familiares e chalés levam a temática infantil para o quarto. Vale comparar essas categorias se estiver viajando com crianças pequenas.",
+        "Os restaurantes dão variedade a uma estadia de vários dias. No Museu do Sertão, a proposta destaca sabores alagoanos; o resort também divulga cozinha portuguesa, mediterrânea e pizzas artesanais. Alguns espaços têm horários, regras e reservas próprias, então confirme as condições da tarifa escolhida.",
+        "É um resort indicado tanto para famílias que querem ficar no complexo quanto para quem pretende explorar falésias e outras praias da região. Se a prioridade é descanso, reserve tempo para o Satsanga Spa. Na cotação, a agência pode separar hospedagem, transporte e passeios para você decidir o que quer incluir."
+      ],
+      "amenities": [
+        {
+          "icon": "beach",
+          "label": "Praia do Carro Quebrado"
+        },
+        {
+          "icon": "all-inclusive",
+          "label": "All-inclusive"
+        },
+        {
+          "icon": "pool",
+          "label": "Piscina de 100 metros"
+        },
+        {
+          "icon": "kids",
+          "label": "Clube Nep e parque aquático infantil"
+        },
+        {
+          "icon": "restaurant",
+          "label": "Restaurante Museu do Sertão"
+        },
+        {
+          "icon": "spa",
+          "label": "Satsanga Spa"
+        }
+      ],
+      "location": {
+        "lat": -9.367817,
+        "lng": -35.483956,
+        "mapsUrl": "https://www.google.com/maps?q=-9.367817,-35.483956"
+      },
+      "google": {
+        "rating": 4.6,
+        "totalReviews": 3757,
+        "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChoIsu6A9Pzb9YXdARoNL2cvMTFuZ2piMzI0YhAB"
+      }
+    }
+  }
+]
