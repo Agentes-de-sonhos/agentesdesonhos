@@ -26,6 +26,14 @@ describe("Vila Galé all-inclusive selection", () => {
     }
   });
 
+  it.each([
+    ["PE", "summerville-all-inclusive-resort"],
+    ["BA", "jardim-atlantico"],
+    ["AL", "salinas-maragogi-resort"],
+  ])("preserves the sixth default compact card for %s", (uf, expectedSlug) => {
+    expect(BRAZIL_RESORTS.filter((resort) => resort.uf === uf)[5]?.slug).toBe(expectedSlug);
+  });
+
   it("links from the state map to the corresponding resort", () => {
     render(<BrazilResortsMap resortHref={slug => "/resorts-brasil/" + slug} />);
     fireEvent.click(screen.getByRole("button", { name: /^Alagoas.*[0-9].*resort/i, exact: false }));
