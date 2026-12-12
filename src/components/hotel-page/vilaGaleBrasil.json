@@ -82,6 +82,8 @@
         "mapsUrl": "https://www.google.com/maps?q=-23.00836,-44.355382"
       },
       "google": {
+          "source": "Google Travel",
+          "verifiedAt": "2026-12-12",
         "rating": 4.5,
         "totalReviews": 13093,
         "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChcI_MXCqtnk8YpFGgsvZy8xdnR6amZnNhAB"
@@ -171,6 +173,8 @@
         "mapsUrl": "https://www.google.com/maps?q=-8.361951,-34.959225"
       },
       "google": {
+          "source": "Google Travel",
+          "verifiedAt": "2026-12-12",
         "rating": 4.4,
         "totalReviews": 6517,
         "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChkIsNLxjeyUq_6iARoML2cvMXlmaF9qNm02EAE"
@@ -260,6 +264,8 @@
         "mapsUrl": "https://www.google.com/maps?q=-3.6093055,-38.7636628"
       },
       "google": {
+          "source": "Google Travel",
+          "verifiedAt": "2026-12-12",
         "rating": 4.6,
         "totalReviews": 14512,
         "reviewsUrl": "https://www.google.com/travel/hotels/entity/CgoI9qvm94jbicITEAE"
@@ -349,6 +355,8 @@
         "mapsUrl": "https://www.google.com/maps?q=-12.639027,-38.057005"
       },
       "google": {
+          "source": "Google Travel",
+          "verifiedAt": "2026-12-12",
         "rating": 4.5,
         "totalReviews": 16526,
         "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChgI7PvI3dDiqPssGgwvZy8xcTVocmQzdnQQAQ"
@@ -438,6 +446,8 @@
         "mapsUrl": "https://www.google.com/maps?q=-5.2265244,-35.415777"
       },
       "google": {
+          "source": "Google Travel",
+          "verifiedAt": "2026-12-12",
         "rating": 4.5,
         "totalReviews": 3891,
         "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChkIj_m2z66o_tUeGg0vZy8xMWYzeHpfcGxwEAE"
@@ -527,6 +537,8 @@
         "mapsUrl": "https://www.google.com/maps?q=-9.367817,-35.483956"
       },
       "google": {
+          "source": "Google Travel",
+          "verifiedAt": "2026-12-12",
         "rating": 4.6,
         "totalReviews": 3757,
         "reviewsUrl": "https://www.google.com/travel/hotels/entity/ChoIsu6A9Pzb9YXdARoNL2cvMTFuZ2piMzI0YhAB"
