@@ -119,3 +119,11 @@ describe('Edição explícita de entrada recebida', () => {
     expect(receiptDisplay(e, '2027-05-01').balance).toBe(68);
   });
 });
+
+describe('entradas manuais antigas', () => {
+  it('ficam no mês do próprio lançamento, não no da venda', () => {
+    const e = { id: 'm1', user_id: 'u', sale_id: 's', amount: 100, entry_date: '2026-11-10', status: 'received', source: 'manual', payment_method: 'pix', sale: { sale_date: '2026-09-02' } };
+    expect(incomeInMonth(e, 11, 2026)).toBe(true);
+    expect(incomeInMonth(e, 9, 2026)).toBe(false);
+  });
+});

@@ -38,7 +38,8 @@ export function buildUnifiedIncome(incomes: any[], products: any[], sales: any[]
 }
 export function incomeInMonth(e: UnifiedIncome, month: number, year: number) {
   if (e.expected_date || e.received_date) return isInMonth(e.expected_date, month, year) || isInMonth(e.received_date, month, year);
-  return isInMonth(e.sale?.sale_date || e.entry_date, month, year);
+  // Manual entries belong to their own date; only sale-driven rows fall back to the sale date.
+  return isInMonth(e.source === 'auto' ? e.sale?.sale_date || e.entry_date : e.entry_date, month, year);
 }
 export function requiresInvoice(e: UnifiedIncome) { return !!e.product?.requires_invoice; }
 export function pendingInvoice(e: UnifiedIncome) {
