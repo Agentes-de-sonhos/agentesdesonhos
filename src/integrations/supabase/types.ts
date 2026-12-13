@@ -18180,6 +18180,10 @@ export type Database = {
         }
         Returns: Json
       }
+      business_card_accepts_stats: {
+        Args: { _card_id: string }
+        Returns: boolean
+      }
       can_chat_externally: { Args: { _uid: string }; Returns: boolean }
       can_chat_internally: { Args: { _uid: string }; Returns: boolean }
       can_see_agency_user: { Args: { _target: string }; Returns: boolean }
@@ -18981,6 +18985,10 @@ export type Database = {
         Args: { _feature: string; _user_id: string }
         Returns: boolean
       }
+      has_platform_access: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -19327,6 +19335,10 @@ export type Database = {
       }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      showcase_accepts_stats: {
+        Args: { _showcase_id: string }
+        Returns: boolean
+      }
       start_signup_trial: {
         Args: {
           _days: number
@@ -19397,6 +19409,7 @@ export type Database = {
         Returns: boolean
       }
       supplier_slug_exists: { Args: { p_slug: string }; Returns: boolean }
+      survey_is_active: { Args: { _survey_id: string }; Returns: boolean }
       sync_agency_booking_requests: {
         Args: { _agency_id: string }
         Returns: number
