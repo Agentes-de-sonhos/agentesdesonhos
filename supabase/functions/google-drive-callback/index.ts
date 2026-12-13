@@ -100,13 +100,13 @@ Deno.serve(async (req) => {
     const tokenText = await tokenRes.text();
     console.log("=== TOKEN EXCHANGE RESPONSE ===");
     console.log("HTTP Status:", tokenRes.status);
-    console.log("Response body:", tokenText);
+    console.log("Response length:", tokenText.length);
 
     let tokenData: any;
     try {
       tokenData = JSON.parse(tokenText);
     } catch (e) {
-      const msg = `Resposta inválida do Google (não é JSON). Status: ${tokenRes.status}. Body: ${tokenText.substring(0, 500)}`;
+      const msg = `Resposta inválida do Google. Status: ${tokenRes.status}.`;
       console.error(msg);
       return new Response(redirectHtml(msg, false), { headers: { "Content-Type": "text/html" } });
     }
@@ -115,7 +115,7 @@ Deno.serve(async (req) => {
       const errorCode = tokenData.error || "unknown_error";
       const errorDetail = tokenData.error_description || "sem detalhes";
       const msg = `Erro ao conectar: ${errorCode} — ${errorDetail} (HTTP ${tokenRes.status})`;
-      console.error("Token exchange failed:", JSON.stringify(tokenData));
+      console.error("Token exchange failed:", errorCode, tokenRes.status);
       return new Response(redirectHtml(msg, false), { headers: { "Content-Type": "text/html" } });
     }
 
@@ -135,9 +135,9 @@ Deno.serve(async (req) => {
       if (userInfoRes.ok) {
         const userInfo = JSON.parse(userInfoText);
         googleEmail = userInfo.email || null;
-        console.log("Google email:", googleEmail);
+        console.log("Google email received:", !!googleEmail);
       } else {
-        console.warn("UserInfo fetch failed:", userInfoText);
+        console.warn("UserInfo fetch failed:", userInfoRes.status);
       }
     } catch (e) {
       console.warn("Could not fetch Google user info:", e instanceof Error ? e.message : String(e));
@@ -159,8 +159,8 @@ Deno.serve(async (req) => {
       }, { onConflict: "user_id" });
 
     if (upsertError) {
-      const msg = `Erro ao salvar tokens no banco: ${upsertError.message || JSON.stringify(upsertError)}`;
-      console.error(msg);
+      console.error("Erro ao salvar tokens:", upsertError.message);
+      const msg = "Não foi possível salvar a conexão com o Google Drive. Tente novamente.";
       return new Response(redirectHtml(msg, false), { headers: { "Content-Type": "text/html" } });
     }
 
@@ -169,8 +169,8 @@ Deno.serve(async (req) => {
       headers: { "Content-Type": "text/html" },
     });
   } catch (err) {
-    const msg = `Erro inesperado: ${err instanceof Error ? err.message : String(err)}\nStack: ${err instanceof Error ? err.stack : ""}`;
-    console.error(msg);
+    console.error("Erro inesperado:", err instanceof Error ? err.message : String(err));
+    const msg = "Erro inesperado ao conectar o Google Drive. Tente novamente.";
     return new Response(redirectHtml(msg, false), { headers: { "Content-Type": "text/html" } });
   }
 });

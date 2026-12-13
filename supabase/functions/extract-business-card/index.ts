@@ -122,7 +122,7 @@ IMPORTANT:
     try {
       extracted = JSON.parse(content);
     } catch {
-      console.error("Failed to parse AI response:", content);
+      console.error("Failed to parse AI response, chars:", String(content ?? "").length);
       return new Response(JSON.stringify({ error: "Não foi possível interpretar os dados do cartão. Tente outra foto." }), {
         status: 422,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

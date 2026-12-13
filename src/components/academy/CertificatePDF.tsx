@@ -1,3 +1,4 @@
+import { escapeHtml } from "@/lib/printHtml";
 import { Button } from "@/components/ui/button";
 import { Download, Award } from "lucide-react";
 import { format } from "date-fns";
@@ -26,7 +27,7 @@ export function CertificatePDF({ certificate, trail }: CertificatePDFProps) {
           <!DOCTYPE html>
           <html>
             <head>
-              <title>Certificado - ${trail.name}</title>
+              <title>Certificado - ${escapeHtml(trail.name)}</title>
               <style>
                 body { margin: 0; padding: 40px; font-family: 'Georgia', serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
                 .certificate { background: white; padding: 60px; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); max-width: 800px; text-align: center; border: 8px solid #667eea; }
@@ -44,11 +45,11 @@ export function CertificatePDF({ certificate, trail }: CertificatePDFProps) {
                 <div class="title">Certificado de Conclusão</div>
                 <div class="subtitle">Educa Travel Academy</div>
                 <div>Certificamos que</div>
-                <div class="recipient">${certificate.agent_name}</div>
+                <div class="recipient">${escapeHtml(certificate.agent_name)}</div>
                 <div>concluiu com sucesso a trilha de aprendizado</div>
-                <div class="trail-name">${trail.name}</div>
+                <div class="trail-name">${escapeHtml(trail.name)}</div>
                 <div class="date">Emitido em ${format(new Date(certificate.issued_at), "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}</div>
-                <div class="cert-number">Nº ${certificate.certificate_number}</div>
+                <div class="cert-number">Nº ${escapeHtml(certificate.certificate_number)}</div>
               </div>
             </body>
           </html>

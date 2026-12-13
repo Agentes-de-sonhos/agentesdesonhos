@@ -101,8 +101,7 @@ Deno.serve(async (req) => {
     const err = error instanceof Error ? error : new Error(String(error));
     console.error("=== GOOGLE DRIVE AUTH FATAL ERROR ===");
     console.error("Error:", err.message);
-    console.error("Stack:", err.stack);
-    return new Response(JSON.stringify({ error: `Erro interno: ${err.message}` }), {
+    return new Response(JSON.stringify({ error: "Erro interno ao conectar o Google Drive. Tente novamente." }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

@@ -1,3 +1,4 @@
+import { sanitizePrintDocument } from "@/lib/printHtml";
 import { Itinerary, ItineraryDay } from "@/types/itinerary";
 import { parseLocalDate } from "@/lib/dateParsing";
 import type { AgentProfile } from "@/hooks/useAgentProfile";
@@ -337,7 +338,7 @@ export function downloadPDF(
   const html = generatePDFContent(itinerary, profile, weatherByDate, locale);
   const printWindow = window.open("", "_blank");
   if (printWindow) {
-    printWindow.document.write(html);
+    printWindow.document.write(sanitizePrintDocument(html));
     printWindow.document.close();
     printWindow.onload = () => {
       printWindow.print();

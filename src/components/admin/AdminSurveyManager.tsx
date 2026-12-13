@@ -1,3 +1,4 @@
+import { csvCellText } from "@/lib/csvSafe";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -587,7 +588,7 @@ function ResponsesViewer({ surveyId, onClose }: { surveyId: string; onClose: () 
       ];
     });
 
-    const csv = [headers, ...rows].map((row) => row.map((c: string) => `"${c}"`).join(",")).join("\n");
+    const csv = [headers, ...rows].map((row) => row.map((c: string) => `"${csvCellText(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

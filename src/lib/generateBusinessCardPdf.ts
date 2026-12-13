@@ -1,3 +1,4 @@
+import { sanitizePrintFragment } from "@/lib/printHtml";
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
 import type { BusinessCard, SocialLinks } from "@/hooks/useBusinessCard";
@@ -154,7 +155,7 @@ export async function generateBusinessCardPdf(card: BusinessCard): Promise<void>
   // --- Render off-screen ---
   const container = document.createElement("div");
   container.style.cssText = "position:fixed;left:-9999px;top:0;z-index:-1;";
-  container.innerHTML = html;
+  container.innerHTML = sanitizePrintFragment(html);
   document.body.appendChild(container);
 
   const root = container.querySelector("#pdf-card-root") as HTMLElement;

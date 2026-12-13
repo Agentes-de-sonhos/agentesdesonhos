@@ -186,7 +186,7 @@ Deno.serve(async (req) => {
     }
 
     const activationUrl = `https://app.agentesdesonhos.com.br/ativar-cartao?token=${activationToken}`;
-    console.log(`[${traceId}] ✅ Activation token created for ${customerEmail} (${plan}): ${activationUrl}`);
+    console.log(`[${traceId}] ✅ Activation token created (${plan})`);
 
     // Send activation email via Resend
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
@@ -217,7 +217,7 @@ Deno.serve(async (req) => {
       if (!emailRes.ok) {
         console.error(`[${traceId}] Resend email error:`, await emailRes.text());
       } else {
-        console.log(`[${traceId}] 📧 Activation email sent to ${customerEmail}`);
+        console.log(`[${traceId}] 📧 Activation email sent`);
       }
     }
 
@@ -246,7 +246,7 @@ Deno.serve(async (req) => {
                 .from("subscriptions")
                 .update({ is_active: true })
                 .eq("user_id", user.id);
-              console.log(`[${traceId}] invoice.paid: subscription activated for ${email}`);
+              console.log(`[${traceId}] invoice.paid: subscription activated`);
             }
           }
         }
@@ -286,7 +286,7 @@ Deno.serve(async (req) => {
                   stripe_subscription_id: subscription.id,
                 })
                 .eq("user_id", user.id);
-              console.log(`[${traceId}] subscription.updated: ${email} -> ${plan} (active: ${isActive})`);
+              console.log(`[${traceId}] subscription.updated: -> ${plan} (active: ${isActive})`);
             }
           }
         }
@@ -323,7 +323,7 @@ Deno.serve(async (req) => {
                   stripe_subscription_id: null,
                 })
                 .eq("user_id", user.id);
-              console.log(`[${traceId}] subscription.deleted: ${email} downgraded to start`);
+              console.log(`[${traceId}] subscription.deleted: downgraded to start`);
             }
           }
         }

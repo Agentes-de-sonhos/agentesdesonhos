@@ -339,6 +339,10 @@ const TXT_FG = "color:#1e293b;font-size:11px;line-height:1.4;margin:1px 0;";
 const TXT_ITALIC = "color:#475569;font-size:11px;line-height:1.4;margin:1px 0;font-style:italic;";
 const SECTION_TITLE = "font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.6px;color:#0f766e;margin:0 0 5px;";
 
+function safeDecode(v: string): string {
+  try { return decodeURIComponent(v); } catch { return v; }
+}
+
 function escapeHtml(s: any): string {
   if (s == null) return "";
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -813,7 +817,7 @@ function renderServiceLayout(service: TripService, bodyHtml: string, resolveImg:
     <table style="width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;">
       <tr>
         <td style="width:30%;vertical-align:top;padding:0 14px 0 0;">
-          <img src="${firstImage}" style="width:100%;height:130px;object-fit:cover;border-radius:12px;border:1px solid #e2e8f0;display:block;" />
+          <img src="${escapeHtml(firstImage)}" style="width:100%;height:130px;object-fit:cover;border-radius:12px;border:1px solid #e2e8f0;display:block;" />
         </td>
         <td style="vertical-align:top;">
           ${bodyHtml}
@@ -905,25 +909,25 @@ function generateItinerarySection(
       
       const actsHtml = periodActs.map(act => `
         <div style="border-left: 2px solid #0f766e33; padding-left: 10px; margin-bottom: 6px;">
-          <p style="font-weight: 600; font-size: 13px; margin: 0;">${act.title}</p>
-          ${act.description ? `<p style="font-size: 12px; color: #475569; margin: 2px 0 0 0;">${act.description}</p>` : ''}
-          ${act.start_time ? `<p style="font-size: 11px; color: #64748b; margin: 2px 0 0 0;">${pdfIcon("calendar", 12)} ${act.start_time}</p>` : ''}
-          ${act.location ? `<p style="font-size: 11px; color: #64748b; margin: 2px 0 0 0;">${pdfIcon("pin", 12)} ${act.location}</p>` : ''}
-          ${act.notes ? `<p style="font-size: 11px; color: #64748b; font-style: italic; margin: 2px 0 0 0;">${act.notes}</p>` : ''}
-          ${act.maps_url ? `<p style="font-size: 11px; margin: 2px 0 0 0;"><a href="${act.maps_url.startsWith('http') ? act.maps_url : `https://www.google.com/maps/search/${encodeURIComponent(act.maps_url)}`}" style="color: #0f766e; text-decoration: underline;">${t("pdfMapsLink")}</a></p>` : ''}
+          <p style="font-weight: 600; font-size: 13px; margin: 0;">${escapeHtml(act.title)}</p>
+          ${act.description ? `<p style="font-size: 12px; color: #475569; margin: 2px 0 0 0;">${richNote(act.description)}</p>` : ''}
+          ${act.start_time ? `<p style="font-size: 11px; color: #64748b; margin: 2px 0 0 0;">${pdfIcon("calendar", 12)} ${escapeHtml(act.start_time)}</p>` : ''}
+          ${act.location ? `<p style="font-size: 11px; color: #64748b; margin: 2px 0 0 0;">${pdfIcon("pin", 12)} ${escapeHtml(act.location)}</p>` : ''}
+          ${act.notes ? `<p style="font-size: 11px; color: #64748b; font-style: italic; margin: 2px 0 0 0;">${richNote(act.notes)}</p>` : ''}
+          ${act.maps_url ? `<p style="font-size: 11px; margin: 2px 0 0 0;"><a href="${escapeHtml(/^https?:\/\//i.test(act.maps_url) ? act.maps_url : `https://www.google.com/maps/search/${encodeURIComponent(act.maps_url)}`)}" style="color: #0f766e; text-decoration: underline;">${t("pdfMapsLink")}</a></p>` : ''}
           ${(() => {
             const photos = (act.photo_urls || [])
               .map(p => resolveUrl(p))
               .filter((u): u is string => !!u);
             if (!photos.length) return '';
-            return `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">${photos.map(u => `<img src="${u}" style="width:90px;height:90px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0;" />`).join('')}</div>`;
+            return `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">${photos.map(u => `<img src="${escapeHtml(u)}" style="width:90px;height:90px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0;" />`).join('')}</div>`;
           })()}
           ${(() => {
             const docs = (act.document_urls || [])
-              .map(p => ({ url: resolveUrl(p), name: decodeURIComponent((p.split('/').pop() || 'documento').replace(/^\d+_/, '')) }))
+              .map(p => ({ url: resolveUrl(p), name: safeDecode((p.split('/').pop() || 'documento').replace(/^\d+_/, '')) }))
               .filter(d => !!d.url);
             if (!docs.length) return '';
-            return `<div style="margin-top:6px;">${docs.map(d => `<a href="${d.url}" style="display:inline-block;font-size:11px;color:#0f766e;text-decoration:underline;margin-right:8px;">${pdfIcon("file", 12)} ${d.name}</a>`).join('')}</div>`;
+            return `<div style="margin-top:6px;">${docs.map(d => `<a href="${escapeHtml(d.url)}" style="display:inline-block;font-size:11px;color:#0f766e;text-decoration:underline;margin-right:8px;">${pdfIcon("file", 12)} ${escapeHtml(d.name)}</a>`).join('')}</div>`;
           })()}
         </div>
       `).join("");

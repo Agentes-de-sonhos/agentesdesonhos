@@ -1,3 +1,4 @@
+import { escapeHtml } from "@/lib/printHtml";
 import { useState, useCallback } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { NotesGrid, type NotesVariant } from "@/components/notes/NotesGrid";
@@ -114,7 +115,7 @@ function BlocoNotasInner({ variant = "notes" }: { variant?: NotesVariant }) {
         <!DOCTYPE html>
         <html>
         <head>
-          <title>${note.title}</title>
+          <title>${escapeHtml(note.title)}</title>
           <style>
             body {
               font-family: Arial, sans-serif;
@@ -140,8 +141,8 @@ function BlocoNotasInner({ variant = "notes" }: { variant?: NotesVariant }) {
           </style>
         </head>
         <body>
-          <h1>${note.title}</h1>
-          <div class="content">${note.content.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+          <h1>${escapeHtml(note.title)}</h1>
+          <div class="content">${escapeHtml(note.content)}</div>
           <div class="footer">
             Exportado de Agentes de Sonhos - Bloco de Notas
           </div>

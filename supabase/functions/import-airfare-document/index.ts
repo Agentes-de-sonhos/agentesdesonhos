@@ -380,7 +380,7 @@ Deno.serve(async (req) => {
     }
 
     if (!parsed) {
-      console.error("[json_parse] failed", parseError, "raw:", rawAiText.slice(0, 500));
+      console.error("[json_parse] failed, chars:", rawAiText.length);
       await logError(supabase, userId, quoteId, fileUrl, fileName, fileMimeType, "parse_error", parseError || "Sem tool_call e sem JSON extraível");
       return debugFail(
         currentStage,

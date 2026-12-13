@@ -217,7 +217,7 @@ serve(async (req) => {
       if (s.endsWith("```")) s = s.slice(0, -3);
       parsed = JSON.parse(s.trim());
     } catch (e) {
-      console.error(`[${traceId}] JSON parse failed:`, e, "raw:", String(raw).slice(0, 500));
+      console.error(`[${traceId}] JSON parse failed, chars:`, String(raw).length);
       return new Response(
         JSON.stringify({ error: "A IA retornou um formato inesperado. Tente novamente." }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }

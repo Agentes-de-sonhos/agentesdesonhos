@@ -28,12 +28,21 @@ function slugify(s: string): string {
     .slice(0, 60) || "fornecedor";
 }
 
+// Teto por arquivo recebido (o Telegram entrega até 20 MB a robôs).
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+
 async function downloadTelegramFile(filePath: string, apiKey: string, lovableKey: string): Promise<ArrayBuffer> {
   const r = await fetch(`${GATEWAY_URL}/file/${filePath}`, {
     headers: { Authorization: `Bearer ${lovableKey}`, "X-Connection-Api-Key": apiKey },
   });
   if (!r.ok) throw new Error(`download ${r.status}`);
-  return await r.arrayBuffer();
+  if (Number(r.headers.get("content-length") || 0) > MAX_FILE_BYTES) {
+    await r.body?.cancel();
+    throw new Error("file too large");
+  }
+  const data = await r.arrayBuffer();
+  if (data.byteLength > MAX_FILE_BYTES) throw new Error("file too large");
+  return data;
 }
 
 async function getFilePath(fileId: string, apiKey: string, lovableKey: string): Promise<string> {

@@ -1,3 +1,4 @@
+import { csvCellText } from "@/lib/csvSafe";
 import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -531,7 +532,7 @@ export function AdminUserManager() {
               onClick={() => {
                 const headers = ["Nome","E-mail","Telefone","Agência","Cidade","Estado","Permissão","Plano","Ativo","Pago no Mês","Cadastrado em"];
                 const escape = (v: any) => {
-                  const s = v === null || v === undefined ? "" : String(v);
+                  const s = csvCellText(v);
                   return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
                 };
                 const rows = filteredUsers.map((u) => [

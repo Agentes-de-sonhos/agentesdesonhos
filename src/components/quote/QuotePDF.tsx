@@ -1,3 +1,4 @@
+import { sanitizePrintDocument } from "@/lib/printHtml";
 import { hotelRefundLabel } from "@/lib/hotelRefundPolicy";
 import { hotelRates, mealPlanLabel } from "@/lib/hotelRates";
 import { sanitizedDescriptionHtml, descriptionToPlainText, isHtmlDescription } from "@/lib/richDescription";
@@ -1189,7 +1190,7 @@ export async function generateQuotePDF(quote: Quote & Record<string, any>, profi
   // Substituição INTEGRAL do documento: o aviso de carregamento é descartado
   // aqui, então nunca aparece no PDF.
   doc.open();
-  doc.write(html);
+  doc.write(sanitizePrintDocument(html));
   doc.close();
 
   // Esperas com prazo e vigiando a janela: os timers são do opener, de modo

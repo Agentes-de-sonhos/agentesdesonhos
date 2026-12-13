@@ -403,7 +403,7 @@ Deno.serve(async (req) => {
     }
 
     if (!parsed) {
-      console.error("[json_parse] failed", parseError, "raw:", rawAiText.slice(0, 500));
+      console.error("[json_parse] failed, chars:", rawAiText.length);
       return debugFail(currentStage, "parse_error", "A IA retornou uma resposta sem estrutura reconhecível. Tente novamente com uma imagem mais nítida.", 422, { raw_ai_response: rawAiText });
     }
 

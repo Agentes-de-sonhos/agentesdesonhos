@@ -94,13 +94,24 @@ async function listDriveFiles(accessToken: string, folderId: string): Promise<Dr
   return data.files || [];
 }
 
+// Teto por arquivo importado do Drive.
+const MAX_FILE_MB = 100;
+const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
+
 async function downloadDriveFile(accessToken: string, fileId: string): Promise<ArrayBuffer> {
   const res = await fetch(
     `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
     { headers: { Authorization: `Bearer ${accessToken}` } }
   );
   if (!res.ok) throw new Error(`Erro ao baixar arquivo ${fileId}: ${res.status}`);
-  return res.arrayBuffer();
+  const declared = Number(res.headers.get("content-length") || 0);
+  if (declared > MAX_FILE_BYTES) {
+    await res.body?.cancel();
+    throw new Error(`Arquivo acima do limite de ${MAX_FILE_MB} MB`);
+  }
+  const data = await res.arrayBuffer();
+  if (data.byteLength > MAX_FILE_BYTES) throw new Error(`Arquivo acima do limite de ${MAX_FILE_MB} MB`);
+  return data;
 }
 
 async function trashDriveFile(accessToken: string, fileId: string): Promise<void> {

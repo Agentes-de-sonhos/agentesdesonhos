@@ -94,7 +94,7 @@ Deno.serve(async (req) => {
         .single();
 
       if (upsertError) {
-        console.error(`Error upserting ${user.email}:`, upsertError.message);
+        console.error(`Error upserting user ${user.id}:`, upsertError.message);
         skipped++;
       } else {
         // We can't easily distinguish insert vs update with upsert, count all as imported

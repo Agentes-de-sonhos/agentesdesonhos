@@ -1,3 +1,4 @@
+import { csvCellText } from "@/lib/csvSafe";
 import * as XLSX from "xlsx";
 import type { RaffleParticipant } from "./types";
 
@@ -31,7 +32,7 @@ export function winnersToCsv(winners: WinnerRow[]): string {
   const records = winners.map(winnerToRecord);
   if (!records.length) return "";
   const headers = Object.keys(records[0]);
-  const escape = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const escape = (v: unknown) => `"${csvCellText(v).replace(/"/g, '""')}"`;
   const lines = [
     headers.map(escape).join(";"),
     ...records.map((r) => headers.map((h) => escape(r[h])).join(";")),
