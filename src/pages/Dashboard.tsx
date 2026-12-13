@@ -6,6 +6,7 @@ import { useGamification } from "@/hooks/useGamification";
 import { Loader2, User, LogOut, Users } from "lucide-react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { DashboardContainer } from "@/components/dashboard/DashboardContainer";
+import { TrialCountdownBadge } from "@/components/subscription/TrialCountdownBadge";
 import { usePermissions } from "@/hooks/usePermissions";
 
 // Lazy load heavy dashboard cards to reduce initial bundle
@@ -80,6 +81,7 @@ export default function Dashboard() {
             <h1 className="min-w-0 truncate whitespace-nowrap font-display text-base font-bold text-foreground min-[360px]:text-xl lg:text-xl xl:text-3xl">
               {getGreeting()}, {firstName}!
             </h1>
+            <TrialCountdownBadge variant="greeting" />
           </div>
 
           <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3" data-dashboard-action-bar>
