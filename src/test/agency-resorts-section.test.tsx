@@ -17,9 +17,10 @@ describe("AgencyResortsSection", () => {
 
   it("filtra ao clicar no estado e desmarca no segundo clique", () => {
     render(<AgencyResortsSection {...props} />);
-    const al = screen.getByRole("button", { name: /^Alagoas, 7 resorts/ });
+    const total = BRAZIL_RESORTS.filter((resort) => resort.uf === "AL").length;
+    const al = screen.getByRole("button", { name: `Alagoas, ${total} resorts` });
     fireEvent.click(al);
-    expect(screen.getByText(/mostrando 6 de 7/)).toBeTruthy();
+    expect(screen.getByText(new RegExp(`mostrando 6 de ${total}`))).toBeTruthy();
     fireEvent.click(al);
     expect(screen.getByText("Destaques pelo Brasil")).toBeTruthy();
   });
@@ -61,7 +62,7 @@ describe("AgencyResortsSection", () => {
     render(<AgencyResortsSection {...props} curation={curation} agencyName="Teste" />);
     expect(screen.getByText("Seleção da Teste")).toBeTruthy();
     expect(screen.getAllByRole("listitem").length).toBe(1);
-    expect(screen.getByRole("button", { name: /^Alagoas, 6 resorts/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: `Alagoas, ${al.length - 1} resorts` })).toBeTruthy();
   });
 });
 

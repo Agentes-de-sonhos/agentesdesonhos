@@ -1,5 +1,7 @@
 // Associados oficiais da Resorts Brasil (fonte: resortsbrasil.com.br/associados).
 // `slug` reservado para as futuras páginas individuais de cada resort.
+import { VILA_GALE_RESORTS } from "@/components/hotel-page/vilaGaleBrasil";
+
 export interface BrazilResort { slug: string; name: string; uf: string; website: string }
 
 export const BRAZIL_RESORTS: BrazilResort[] = [
@@ -85,4 +87,5 @@ export const BRAZIL_RESORTS: BrazilResort[] = [
   {"slug": "taua-resort-alexania", "name": "tauá resort alexania", "uf": "GO", "website": "https://reservas.tauaresorts.com.br/alexania"},
   {"slug": "malai-manso-resort", "name": "malai manso resort", "uf": "MT", "website": "https://www.malaimansoresort.com.br/"},
   {"slug": "zagaia-eco-resort", "name": "Zagaia Eco Resort", "uf": "MS", "website": "https://zagaia.com.br/"},
+  ...VILA_GALE_RESORTS.map(({ uf, website, hotel }) => ({ uf, website, slug: hotel.slug, name: hotel.name })),
 ];
