@@ -401,15 +401,15 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
       {/* Step 1: initial data */}
       {currentStep === 1 && (
         <Form {...initialForm}>
-          <form onSubmit={initialForm.handleSubmit(handleInitialSubmit)} className="space-y-4" noValidate>
+          <form id="signup-initial-form" onSubmit={initialForm.handleSubmit(handleInitialSubmit)} className="space-y-4" noValidate>
             <FormField
               control={initialForm.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nome completo</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Seu nome completo" autoComplete="name" {...field} />
+                  <FormLabel htmlFor="signup-name">Nome completo</FormLabel>
+                  <FormControl id="signup-name">
+                    <Input id="signup-name" placeholder="Seu nome completo" autoComplete="name" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -420,9 +420,9 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>E-mail</FormLabel>
-                  <FormControl>
-                    <Input type="email" placeholder="seu@email.com" autoComplete="email" {...field} />
+                  <FormLabel htmlFor="signup-email">E-mail</FormLabel>
+                  <FormControl id="signup-email">
+                    <Input id="signup-email" type="email" placeholder="seu@email.com" autoComplete="email" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -433,9 +433,10 @@ export function MultiStepSignup({ onComplete, onCancel }: MultiStepSignupProps) 
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>WhatsApp</FormLabel>
-                  <FormControl>
+                  <FormLabel htmlFor="signup-phone">WhatsApp</FormLabel>
+                  <FormControl id="signup-phone">
                     <Input
+                      id="signup-phone"
                       type="tel"
                       inputMode="numeric"
                       placeholder="(00) 00000-0000"
