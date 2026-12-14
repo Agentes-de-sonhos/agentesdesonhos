@@ -167,13 +167,22 @@ function AmountField({
 
 export default function ProcessoReserva() {
   const { id } = useParams<{ id: string }>();
+  return (
+    <DashboardLayout>
+      <ProcessoReservaContent key={id} id={id} />
+    </DashboardLayout>
+  );
+}
+
+/** A Central e o funil abrem o mesmo registro e compartilham todas as ações. */
+export function ProcessoReservaContent({ id, embedded = false }: { id?: string; embedded?: boolean }) {
   const navigate = useNavigate();
   const nav = useAdminNav();
   const { user } = useAuth();
   // Sempre a lista da Central no contexto atual (plataforma, painel white label
   // ou Site Lab). Nunca uma aba de projetos protegida por outro plano.
   const backToList = nav.reservas();
-  const { data, isLoading } = useTravelFile(id);
+  const { data, isLoading, isError, refetch } = useTravelFile(id);
   const { members, memberNames } = useAgencyTeamDirectory();
   const { setStatus, setResponsibles, saveService, saveManualData, saveManualService } =
     useTravelFileMutations(id);
@@ -432,27 +441,29 @@ export default function ProcessoReserva() {
 
   if (isLoading) {
     return (
-      <DashboardLayout>
-        <div className="flex items-center justify-center py-24">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-        </div>
-      </DashboardLayout>
+      <div className="flex items-center justify-center py-16" role="status">
+        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-hidden="true" />
+        <span className="sr-only">Carregando solicitação de reserva</span>
+      </div>
     );
   }
 
   if (!file) {
     return (
-      <DashboardLayout>
-        <div className="mx-auto max-w-lg py-20 text-center">
-          <h1 className="text-lg font-semibold text-foreground">Processo não encontrado</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Este processo de reserva não existe ou não pertence à sua agência.
-          </p>
-          <Button className="mt-4" onClick={() => navigate(backToList)}>
-            Voltar para Reservas
-          </Button>
-        </div>
-      </DashboardLayout>
+      <div className="mx-auto max-w-lg py-12 text-center">
+        <h2 className="text-lg font-semibold text-foreground">
+          {isError ? "Não foi possível carregar o processo" : "Processo não encontrado"}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {isError
+            ? "Tente carregar novamente. Nenhuma alteração foi feita."
+            : "Este processo de reserva não existe ou não pertence à sua agência."}
+        </p>
+        {isError && <Button className="mt-4" onClick={() => void refetch()}>Tentar novamente</Button>}
+        {!embedded && !isError && (
+          <Button className="mt-4" onClick={() => navigate(backToList)}>Voltar para Reservas</Button>
+        )}
+      </div>
     );
   }
 
@@ -513,10 +524,9 @@ export default function ProcessoReserva() {
 
 
   return (
-    <DashboardLayout>
       <div className="w-full min-w-0 space-y-6">
         <div className="flex min-w-0 flex-wrap items-center gap-3">
-          <Button
+          {!embedded && <Button
             variant="ghost"
             size="sm"
             className="gap-2"
@@ -524,10 +534,16 @@ export default function ProcessoReserva() {
           >
             <ArrowLeft className="h-4 w-4" />
             Reservas
-          </Button>
-          <h1 className="min-w-0 font-display text-xl font-bold text-foreground sm:text-2xl">
-            Processo de reserva nº {file.file_number_display}
-          </h1>
+          </Button>}
+          {embedded ? (
+            <h2 className="min-w-0 font-display text-lg font-bold text-foreground">
+              Processo de reserva nº {file.file_number_display}
+            </h2>
+          ) : (
+            <h1 className="min-w-0 font-display text-xl font-bold text-foreground sm:text-2xl">
+              Processo de reserva nº {file.file_number_display}
+            </h1>
+          )}
           <Badge variant="secondary">{FILE_STATUS_LABELS[file.status]}</Badge>
           {isSitePackage && <Badge variant="outline">Pacote solicitado no site</Badge>}
           {file.revision > 1 && <Badge variant="outline">Revisão {file.revision}</Badge>}
@@ -693,7 +709,7 @@ export default function ProcessoReserva() {
                   etapas de venda confirmada e operação ficam bloqueadas até a verificação
                   terminar.
                 </p>
-                <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
+                <Button variant="outline" size="sm" onClick={() => void unified.refetch()}>
                   Tentar novamente
                 </Button>
               </div>
@@ -1190,7 +1206,7 @@ export default function ProcessoReserva() {
                 Ficha do cliente
               </Button>
             )}
-            {file.opportunity_id && (
+            {!embedded && file.opportunity_id && (
               <Button
                 variant="outline"
                 size="sm"
@@ -1385,7 +1401,6 @@ export default function ProcessoReserva() {
           />
         )}
       </div>
-    </DashboardLayout>
   );
 }
 

@@ -3,16 +3,29 @@
 // venda acontece exclusivamente pelo CTA canônico "Confirmar venda e iniciar
 // operação" (bloco Confirmação da venda). Etapas anteriores mantêm o Avançar.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import type { ReactNode } from "react";
 
 import ProcessoReserva from "@/pages/ProcessoReserva";
+import { OpportunityDetailsDrawer } from "@/components/crm/OpportunityDetailsDrawer";
+
+vi.mock("@/hooks/useOpportunityExtras", () => ({
+  useOpportunityLabelAssignments: () => ({ byOpportunity: {}, unassignLabel: vi.fn() }),
+}));
+vi.mock("@/hooks/useOpportunityFollowups", () => ({
+  useOpportunityFollowups: () => ({ followups: [] }),
+}));
+vi.mock("@/components/crm/OpportunityLabelPicker", () => ({ OpportunityLabelPicker: () => null }));
+vi.mock("@/components/crm/OpportunityNotesTimeline", () => ({ OpportunityNotesTimeline: () => null }));
+vi.mock("@/components/crm/OpportunityBookingRequests", () => ({ OpportunityBookingRequests: () => null }));
 
 const mocks = vi.hoisted(() => ({
   markViewed: vi.fn().mockResolvedValue(undefined),
-  setStatus: vi.fn(),
+  setStatus: vi.fn().mockResolvedValue(undefined),
+  mayViewReservation: true,
+  loadTravelFile: vi.fn(),
   setResponsibles: vi.fn(),
 }));
 
@@ -27,7 +40,7 @@ vi.mock("@/components/layout/DashboardLayout", () => ({
 }));
 
 vi.mock("@/hooks/usePermissions", () => ({
-  usePermissions: () => ({ can: () => true }),
+  usePermissions: () => ({ can: (key: string) => key !== "reservations.view" || mocks.mayViewReservation }),
 }));
 
 vi.mock("@/lib/agencyAdminNav", () => ({
@@ -64,7 +77,10 @@ vi.mock("@/hooks/useUnifiedWorkflow", () => ({
 }));
 
 vi.mock("@/hooks/useTravelFiles", () => ({
-  useTravelFile: () => ({ data: DATA, isLoading: false, isError: false }),
+  useTravelFile: (id: string) => {
+    mocks.loadTravelFile(id);
+    return { data: DATA, isLoading: false, isError: false };
+  },
   useAgencyTeamDirectory: () => ({ members: [], memberNames: {} }),
   useReservationsCenterAccess: () => ({ allowed: true, loading: false }),
   useTravelFileMutations: () => ({
@@ -210,7 +226,8 @@ function renderPage() {
 
 describe("ProcessoReserva — Avançar genérico x CTA canônico no fluxo unificado V2", () => {
   beforeEach(() => {
-    Object.values(mocks).forEach((mock) => mock.mockClear());
+    vi.clearAllMocks();
+    mocks.mayViewReservation = true;
   });
   afterEach(() => {
     cleanup();
@@ -239,5 +256,64 @@ describe("ProcessoReserva — Avançar genérico x CTA canônico no fluxo unific
     expect(
       await screen.findByRole("button", { name: /Avançar para Aguardando cliente/i }),
     ).toBeInTheDocument();
+  });
+});
+
+
+function CurrentRoute() {
+  return <output data-testid="current-route">{useLocation().pathname}</output>;
+}
+
+function renderCardPopup(bookingId: string | null) {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={["/crm"]}>
+        <CurrentRoute />
+        <OpportunityDetailsDrawer
+          open
+          onOpenChange={vi.fn()}
+          opportunity={{
+            id: "opp-1",
+            client: { name: "Cliente Teste" },
+            stage: "new",
+            destination: "Paris",
+            site_offer_booking_id: bookingId,
+            estimated_value: 29000,
+          } as any}
+        />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
+describe("Solicitação de reserva dentro do funil", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.mayViewReservation = true;
+    FILE.status = "partially_available";
+  });
+  afterEach(() => cleanup());
+
+  it("abre a reserva vinculada no próprio pop-up e executa a mesma ação da Central", async () => {
+    renderCardPopup(FILE.id);
+    const dialog = within(await screen.findByRole("dialog"));
+    expect(dialog.getByRole("tab", { name: "Solicitação de reserva" })).toHaveAttribute("aria-selected", "true");
+    expect(await dialog.findByText("Processo de reserva nº 0000005")).toBeInTheDocument();
+    expect(mocks.loadTravelFile).toHaveBeenCalledWith(FILE.id);
+    expect(dialog.queryByRole("button", { name: "Reservas", exact: true })).not.toBeInTheDocument();
+    fireEvent.click(dialog.getByRole("button", { name: /Avançar para Aguardando cliente/i }));
+    expect(mocks.setStatus).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("current-route")).toHaveTextContent("/crm");
+    fireEvent.focus(dialog.getByRole("tab", { name: "Oportunidade" }));
+    expect(dialog.getByText("Resumo da Viagem")).toBeInTheDocument();
+  });
+
+  it.each([false, true])("preserva o cartão comum quando não há acesso à aba (vínculo=%s)", (linked) => {
+    mocks.mayViewReservation = !linked;
+    renderCardPopup(linked ? FILE.id : null);
+    expect(screen.queryByRole("tab", { name: "Solicitação de reserva" })).not.toBeInTheDocument();
+    expect(screen.getByText("Resumo da Viagem")).toBeInTheDocument();
+    expect(mocks.loadTravelFile).not.toHaveBeenCalled();
   });
 });

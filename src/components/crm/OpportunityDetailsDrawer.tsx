@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -19,11 +20,14 @@ import {
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { usePermissions } from "@/hooks/usePermissions";
 import { Separator } from "@/components/ui/separator";
 import { OpportunityNotesTimeline } from "./OpportunityNotesTimeline";
 import { OpportunityBookingRequests } from "./OpportunityBookingRequests";
@@ -36,6 +40,10 @@ import { useOpportunityFollowups } from "@/hooks/useOpportunityFollowups";
 import { STAGE_LABELS, STAGE_COLORS, type Opportunity } from "@/types/crm";
 import { cn } from "@/lib/utils";
 import { useAdminNav } from "@/lib/agencyAdminNav";
+
+const EmbeddedReservation = lazy(() =>
+  import("@/pages/ProcessoReserva").then(({ ProcessoReservaContent }) => ({ default: ProcessoReservaContent })),
+);
 
 interface OpportunityDetailsDrawerProps {
   opportunity: Opportunity | null;
@@ -119,10 +127,12 @@ export function OpportunityDetailsDrawer({
   const nav = useAdminNav();
   const { byOpportunity, unassignLabel } = useOpportunityLabelAssignments();
   const { followups } = useOpportunityFollowups(opportunity?.id);
+  const { can } = usePermissions();
   const appliedLabels = opportunity ? byOpportunity[opportunity.id] || [] : [];
 
   if (!opportunity) return null;
 
+  const reservationId = can("reservations.view") ? opportunity.site_offer_booking_id : null;
   const client = opportunity.client;
   const start = parseDateOnly(opportunity.start_date);
   const end = parseDateOnly(opportunity.end_date);
@@ -152,9 +162,13 @@ export function OpportunityDetailsDrawer({
       <SheetContent
         className="w-full max-w-none h-[100dvh] max-h-[100dvh] overflow-y-auto p-0 sm:max-w-3xl lg:max-w-4xl"
       >
+        <Tabs key={`${opportunity.id}:${reservationId ?? "details"}`} defaultValue={reservationId ? "reservation" : "details"}>
         {/* HEADER */}
         <div className="sticky top-0 z-10 bg-card/95 backdrop-blur border-b border-border px-6 pt-6 pb-4">
-          <SheetHeader className="space-y-3 text-left">
+          <SheetHeader className="space-y-3 pr-6 text-left">
+            <SheetDescription className="sr-only">
+              Detalhes da oportunidade e, quando vinculada, sua solicitação de reserva.
+            </SheetDescription>
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -239,10 +253,23 @@ export function OpportunityDetailsDrawer({
               <OpportunityLabelPicker opportunityId={opportunity.id} />
             </div>
           </SheetHeader>
+          {reservationId && (
+            <TabsList aria-label="Detalhes do cartão" className="mt-3 h-auto w-full justify-start sm:w-auto">
+              <TabsTrigger value="reservation" className="min-w-0 whitespace-normal">Solicitação de reserva</TabsTrigger>
+              <TabsTrigger value="details" className="min-w-0 whitespace-normal">Oportunidade</TabsTrigger>
+            </TabsList>
+          )}
         </div>
 
-        {/* BODY */}
-        <div className="px-6 py-6 space-y-8">
+        {open && reservationId && (
+          <TabsContent value="reservation" className="m-0 min-w-0 px-4 py-5 sm:px-6">
+            <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">Carregando solicitação de reserva…</p>}>
+              <EmbeddedReservation key={reservationId} id={reservationId} embedded />
+            </Suspense>
+          </TabsContent>
+        )}
+        <TabsContent value="details" className="m-0 px-4 py-6 sm:px-6">
+        <div className="space-y-8">
           {/* SECTION 1 — Resumo da Viagem */}
           <section>
             <SectionTitle icon={FileText}>Resumo da Viagem</SectionTitle>
@@ -441,6 +468,8 @@ export function OpportunityDetailsDrawer({
             <OpportunityBookingRequests opportunityId={opportunity.id} />
           </section>
         </div>
+        </TabsContent>
+        </Tabs>
       </SheetContent>
     </Sheet>
   );

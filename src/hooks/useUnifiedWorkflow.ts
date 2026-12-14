@@ -80,6 +80,7 @@ export function useUnifiedWorkflowV2() {
     isFetching: query.isFetching,
     isError: query.isError,
     resolved: typeof query.data === "boolean",
+    refetch: query.refetch,
   };
 }
 

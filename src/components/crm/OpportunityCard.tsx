@@ -514,7 +514,7 @@ export function OpportunityCard({
                 )}
 
                 {opportunity.site_offer_booking_id && can("reservations.view") && (
-                  <DropdownMenuItem onClick={() => navigate(nav.reservas(opportunity.site_offer_booking_id!))}>
+                  <DropdownMenuItem onClick={() => setShowDetails(true)}>
                     <ClipboardList className="mr-2 h-4 w-4" /> Abrir solicitação de reserva
                   </DropdownMenuItem>
                 )}
@@ -595,7 +595,7 @@ export function OpportunityCard({
 
             {opportunity.site_offer_booking_id && can("reservations.view") && (
               <button type="button" className="inline-flex max-w-full items-center gap-1 text-left text-xs font-medium text-primary hover:underline"
-                onClick={(event) => { event.stopPropagation(); navigate(nav.reservas(opportunity.site_offer_booking_id!)); }}>
+                aria-haspopup="dialog" onClick={() => setShowDetails(true)}>
                 <ClipboardList className="h-3.5 w-3.5 shrink-0" />
                 Reserva: {opportunity.site_offer_booking_status ? FILE_STATUS_LABELS[opportunity.site_offer_booking_status] : "Solicitação recebida"}
               </button>

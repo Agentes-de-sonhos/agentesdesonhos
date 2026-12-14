@@ -7,6 +7,8 @@
 - A agência inicia a reconfirmação e preenche o valor reconfirmado. O cartão mostra o valor atualizado. O valor original não é reescrito. O valor vendido substitui a referência no cartão só quando a venda é formalmente confirmada no processo. Permissões, aceite do cliente e conversão financeira continuam do fluxo existente.
 - Se não houver preço, base de cálculo ou acesso à Central, não se cria um processo inacessível nem se apresenta um total inventado.
 
+- No funil, clicar no cartão de um pedido vinculado abre a aba Solicitação de reserva no próprio pop-up. Os controles vêm do mesmo componente da Central; a aba Oportunidade preserva os detalhes do CRM. Ações, permissões e confirmação da venda continuam compartilhadas.
+
 ## Teste e ativação
 - Rodar `SITE_PACKAGE_SQL=./drizzle/migrations/0089_site_package_reservation.sql node scripts/test-site-package-reservation.mjs` com `@electric-sql/pglite` instalado ou `PGLITE_MODULE` apontando para o módulo. O teste usa Postgres local e dados fictícios.
 - Implantar primeiro a migração oficial em ambiente de testes, depois a interface. Validar o fluxo inteiro com uma oferta fictícia e o perfil da agência, sem disparar e-mail, WhatsApp, cobrança ou reserva com fornecedor. Não alterar solicitações anteriores.
