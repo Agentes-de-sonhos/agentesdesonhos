@@ -214,8 +214,7 @@ const BroadwayPreview = lazy(() => import("./pages/broadway/BroadwayPreview"));
 
 const App = () => {
   // Editorial approval only, isolated from agency routing and backend providers.
-  if ((/^(?:id-preview--[a-z0-9-]+\.lovable\.app|localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-      || window.location.hostname === "preview--agentedesonhoproject.lovable.app")
+  if (/^(?:id-preview--[a-z0-9-]+\.lovable\.app|localhost|127\.0\.0\.1)$/.test(window.location.hostname)
       && /^\/preview\/broadway(?:\/[a-z0-9-]+)?\/?$/.test(window.location.pathname)) {
     return <ErrorBoundary><Suspense fallback={<PageFallback />}><BroadwayPreview /></Suspense></ErrorBoundary>;
   }
