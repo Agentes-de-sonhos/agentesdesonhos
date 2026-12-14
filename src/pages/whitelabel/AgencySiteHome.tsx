@@ -1,7 +1,8 @@
 import { KaribuVilaGale } from "@/components/whitelabel/KaribuTravelSections";
-import { KARIBU_TRAVEL_PHOTOS } from "@/lib/karibuTravelHighlights";
+import { KARIBU_TRAVEL_PHOTOS, karibuHighlightPhotoRows } from "@/lib/karibuTravelHighlights";
 import { standardFlightAgency, usesSiteStandard } from "@/lib/siteStandard";
 import { BagagemHighlightPhotoCredits } from "@/components/whitelabel/BagagemHighlightPhotoCredits";
+import { KaribuHighlightPhotoCredits } from "@/components/whitelabel/KaribuHighlightPhotoCredits";
 import bagagemMendozaVendimia from "@/assets/elas-viajam/mendoza-vendimia-2027-0.webp.asset.json";
 import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
 import { additionalFlightAgencyForHost, isDestinosJuFlightHost, isImmFlightHomePreview } from "@/lib/immFlightSpotlight";
@@ -1471,10 +1472,11 @@ export default function AgencySiteHome({
                   })}
                 </div>
                 {bagagemOfficial && <BagagemHighlightPhotoCredits images={DESTINATION_IMAGES} />}
+                {karibu && <KaribuHighlightPhotoCredits photos={karibuHighlightPhotoRows(destinations, DESTINATION_IMAGES)} />}
                 {profile.key === "mundoEmCoresBriefing14" && (
                   <p className="mt-3 text-right text-[11px] text-muted-foreground">Fotos do navio e da neve: Norwegian Cruise Line e Club Med.</p>
                 )}
-                {profile.destinationCredits?.length ? (
+                {!karibu && profile.destinationCredits?.length ? (
                   <p data-testid="destination-credits" className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
                     Fotos:{" "}
                     {profile.destinationCredits.map((c, ci) => (
