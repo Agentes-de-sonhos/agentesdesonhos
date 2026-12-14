@@ -617,6 +617,13 @@
       "when": 1797285298792,
       "tag": "0087_site_offer_opportunity_quote",
       "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1797286062790,
+      "tag": "0088_fix_site_offer_opportunity_schema",
+      "breakpoints": true
     }
   ]
 }
