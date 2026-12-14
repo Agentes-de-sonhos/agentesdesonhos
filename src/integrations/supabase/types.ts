@@ -13010,6 +13010,7 @@ export type Database = {
           client_id: string | null
           client_name: string
           created_at: string
+          created_from_site_offer: boolean
           currency: string
           currency_mode: string
           destination: string
@@ -13062,6 +13063,7 @@ export type Database = {
           client_id?: string | null
           client_name: string
           created_at?: string
+          created_from_site_offer?: boolean
           currency?: string
           currency_mode?: string
           destination: string
@@ -13112,6 +13114,7 @@ export type Database = {
           client_id?: string | null
           client_name?: string
           created_at?: string
+          created_from_site_offer?: boolean
           currency?: string
           currency_mode?: string
           destination?: string
@@ -18447,6 +18450,10 @@ export type Database = {
       }
       create_quote_from_offer_request: {
         Args: { p_request_id: string }
+        Returns: Json
+      }
+      create_quote_from_site_offer_opportunity: {
+        Args: { p_form?: Json; p_opportunity_id: string }
         Returns: Json
       }
       current_agency_can_use_booking_requests: {
