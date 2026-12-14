@@ -9,7 +9,7 @@ export const chicagoToday = (now = new Date()) =>
 export function chicagoBookingMonths(now = new Date()) {
   const [year, month] = chicagoToday(now).split("-").map(Number);
   const formatter = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" });
-  return Array.from({ length: 24 }, (_, offset) => {
+  return Array.from({ length: 13 }, (_, offset) => {
     const d = new Date(Date.UTC(year, month - 1 + offset, 1));
     return { key: d.toISOString().slice(0, 7), label: formatter.format(d) };
   });
@@ -18,7 +18,7 @@ export function chicagoBookingMonths(now = new Date()) {
 export function chicagoRequest(form: FormData, now = new Date()) {
   const get = (key: string) => String(form.get(key) ?? "").trim();
   const name = get("name"), email = get("email"), phone = get("phone");
-  const date = get("date"), month = get("month"), count = Number(get("tickets"));
+  const date = get("date"), month = get("month") || date.slice(0, 7), count = Number(get("tickets"));
   const sector = get("sector"), flex = get("flex");
   const today = chicagoToday(now);
   const requestedMonth = chicagoBookingMonths(now).find(option => option.key === month);

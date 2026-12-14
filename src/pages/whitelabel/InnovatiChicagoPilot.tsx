@@ -21,12 +21,22 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
   const [flex, setFlex] = useState("Posso considerar datas próximas");
   const months = chicagoBookingMonths();
   const today = chicagoToday();
-  const [selectedYear, selectedMonth] = month.split("-").map(Number);
-  const lastDay = month ? new Date(Date.UTC(selectedYear, selectedMonth, 0)).toISOString().slice(0, 10) : undefined;
+  const [lastYear, lastMonth] = months[months.length - 1].key.split("-").map(Number);
+  const lastDay = new Date(Date.UTC(lastYear, lastMonth, 0)).toISOString().slice(0, 10);
   const [summary, setSummary] = useState("");
   const [zoom, setZoom] = useState(false);
   const seatDialog = useRef<HTMLDialogElement>(null);
-  const seatButton = useRef<HTMLButtonElement>(null);
+  const seatButton = useRef<HTMLButtonElement | null>(null);
+  function openSeatMap(button: HTMLButtonElement) {
+    seatButton.current = button;
+    setZoom(false);
+    seatDialog.current?.showModal();
+  }
+  function choosePeriod(exact: boolean) {
+    setPrecise(exact);
+    setFlex("Posso considerar datas próximas");
+    setSummary("");
+  }
   async function request(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current || !isChicagoInnovatiHost(hostname) || !isChicagoInnovatiHost(window.location.hostname)) return;
@@ -49,28 +59,32 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
         <section id="cotacao" className="mt-8 scroll-mt-6 rounded-2xl border border-[#eadde2] bg-white p-5 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div><p className={AGENCY_SECTION_EYEBROW_CLASS} style={kickerStyle}>Planeje sua ida</p><h2 className="mt-1 font-serif text-3xl font-semibold">Solicite uma cotação</h2></div>
-            <a className={secondary} href="#assentos">Comparar setores</a>
           </div>
-          <p className="mt-2 text-sm text-[#58494f]">Informe o mês e a quantidade de ingressos. Se já souber o dia, você pode incluir a data exata.</p>
+          <p className="mt-2 text-sm text-[#58494f]">Escolha um mês ou uma data exata e informe a quantidade de ingressos.</p>
           <form className="mt-5" onSubmit={request} onChange={() => setSummary("")}>
             <fieldset disabled={state === "submitting" || state === "success"} className="space-y-4"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="min-w-0">
-                <label className="block text-sm font-semibold">Mês desejado
-                  <select className={field} name="month" value={month} required onChange={e => setMonth(e.target.value)}>
+                <div role="group" aria-label="Tipo de período" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <button type="button" aria-pressed={!precise} onClick={() => choosePeriod(false)} className={`rounded-sm font-semibold focus-visible:outline focus-visible:outline-offset-2 ${!precise ? "text-foreground" : "text-primary underline underline-offset-2"}`}>Mês desejado</button>
+                  <button type="button" aria-pressed={precise} onClick={() => choosePeriod(true)} className={`rounded-sm font-semibold focus-visible:outline focus-visible:outline-offset-2 ${precise ? "text-foreground" : "text-primary underline underline-offset-2"}`}>Data exata</button>
+                </div>
+                {precise ? (
+                  <input aria-label="Data exata" className={field} name="date" type="date" min={today} max={lastDay} required />
+                ) : (
+                  <select aria-label="Mês desejado" className={field} name="month" value={month} required onChange={e => setMonth(e.target.value)}>
                     <option value="">Selecione o mês</option>
                     {months.map(m => <option key={m.key} value={m.key}>{m.label.charAt(0).toUpperCase() + m.label.slice(1)}</option>)}
                   </select>
-                </label>
-                {month && <button type="button" className="mt-2 text-left text-xs font-semibold text-primary underline underline-offset-2 focus-visible:outline"
-                  aria-expanded={precise} onClick={() => { setPrecise(!precise); setFlex("Posso considerar datas próximas"); }}>
-                  {precise ? "Informar somente o mês" : "Já sei a data exata"}
-                </button>}
-                {month && precise && <label className="mt-2 block text-sm font-semibold">Data exata
-                  <input key={month} className={field} name="date" type="date" min={month === today.slice(0,7) ? today : `${month}-01`} max={lastDay} required />
-                </label>}
+                )}
               </div>
               <label className="min-w-0 text-sm font-semibold">Ingressos<input className={field} name="tickets" type="number" min={1} max={200} defaultValue={2} required /></label>
-              <label className="min-w-0 text-sm font-semibold">Setor de preferência<select className={field} name="sector" defaultValue="Sem preferência"><option>Sem preferência</option><option>Orquestra</option><option>Mezanino dianteiro</option><option>Mezanino traseiro</option></select></label>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <label htmlFor="chicago-sector" className="text-sm font-semibold">Setor de preferência</label>
+                  <button type="button" aria-haspopup="dialog" aria-controls="chicago-seat-map" className="rounded-sm text-xs font-semibold text-primary underline underline-offset-2 focus-visible:outline focus-visible:outline-offset-2" onClick={e => openSeatMap(e.currentTarget)}>Ver mapa</button>
+                </div>
+                <select id="chicago-sector" className={field} name="sector" defaultValue="Sem preferência"><option>Sem preferência</option><option>Orquestra</option><option>Mezanino dianteiro</option><option>Mezanino traseiro</option></select>
+              </div>
               <label className="min-w-0 text-sm font-semibold">Flexibilidade<select className={field} name="flex" value={flex} onChange={e => setFlex(e.target.value)}><option>Posso considerar datas próximas</option><option>{precise ? "Só nessa data" : "Somente nesse mês"}</option></select></label>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -98,12 +112,11 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
           <section id="assentos" className="scroll-mt-6 rounded-2xl border border-[#eadde2] bg-white p-5 sm:p-6">
             <p className={AGENCY_SECTION_EYEBROW_CLASS} style={kickerStyle}>Escolha seu setor</p><h2 className="mt-1 font-serif text-3xl font-semibold">Mapa de assentos</h2>
             <p className="mt-2 text-sm text-[#58494f]">Orquestra no nível do palco; mezanino dianteiro e traseiro no piso superior. É uma planta do teatro, não um mapa de disponibilidade.</p>
-            <button ref={seatButton} type="button" onClick={() => {setZoom(false);seatDialog.current?.showModal();}} aria-label="Ampliar mapa oficial de assentos" className="mt-4 block w-full overflow-hidden rounded-xl border border-[#eadde2] bg-white text-center focus-visible:outline">
+            <button type="button" aria-haspopup="dialog" aria-controls="chicago-seat-map" onClick={e => openSeatMap(e.currentTarget)} aria-label="Ampliar mapa oficial de assentos" className="mt-4 block w-full overflow-hidden rounded-xl border border-[#eadde2] bg-white text-center focus-visible:outline">
               <img src={chicago.seats} alt="Planta do Ambassador Theatre: palco, orquestra e mezanino" className="h-56 w-full object-contain p-2" loading="lazy" />
               <span className="flex items-center justify-center gap-2 border-t border-[#eadde2] py-3 text-sm font-semibold text-primary"><ZoomIn className="h-4 w-4" aria-hidden /> Ampliar mapa</span>
             </button>
-            <p className="mt-2 text-xs text-[#65535d]">Fonte: <a href={chicago.seats} target="_blank" rel="noreferrer" className="underline">Broadway Inbound · abrir original</a></p>
-            <dialog ref={seatDialog} aria-labelledby="mapa-dialog" onClose={() => seatButton.current?.focus()} className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl bg-white p-0 text-[#211a20] backdrop:bg-black/65">
+            <dialog ref={seatDialog} id="chicago-seat-map" aria-labelledby="mapa-dialog" onClose={() => seatButton.current?.focus()} className="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl bg-white p-0 text-[#211a20] backdrop:bg-black/65">
               <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b bg-white px-4 py-3"><h3 id="mapa-dialog" className="font-semibold">Ambassador Theatre · assentos</h3><div className="flex flex-wrap gap-2"><button type="button" aria-pressed={zoom} className={secondary} onClick={() => setZoom(!zoom)}>{zoom ? "Ajustar à tela" : "Aumentar zoom"}</button><button type="button" aria-label="Fechar mapa" className={secondary} onClick={() => seatDialog.current?.close()}><X className="h-4 w-4" /></button></div></div>
               <div className="max-h-[70vh] overflow-auto bg-white p-4"><img src={chicago.seats} alt="Planta oficial dos assentos do Ambassador Theatre" className={zoom ? "w-[1100px] max-w-none" : "mx-auto h-auto w-full max-w-[800px]"} /></div>
             </dialog>
