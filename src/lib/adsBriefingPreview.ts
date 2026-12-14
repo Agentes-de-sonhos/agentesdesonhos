@@ -1312,7 +1312,21 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
   nav: karibuBaseline.nav,
   // Menu do padrão compartilhado; o Blog entra sozinho após o primeiro artigo.
   headerNav: STANDARD_HEADER_NAV.map((item) => item.label === "Especialidades" ? {
-    ...item, children: [...(item.children ?? []), { label: "Club Med na neve", to: "/club-med-neve" }],
+    ...item,
+    children: [
+      ...(item.children ?? []).filter((child) => child.to === "/#ingressos-orlando"),
+      {
+        label: "Cruzeiros",
+        to: "/cruzeiros/temporada-brasileira-2026-2027",
+        children: [
+          ...(item.children ?? []).filter((child) => child.label === "Disney Cruise Line"),
+          { label: "Temporada Brasileira 26/27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
+        ],
+      },
+      { label: "Resorts no Brasil", to: "/resorts-brasil" },
+      { label: "Vila Galé no Brasil", to: "/#vila-gale-brasil" },
+      { label: "Club Med na Neve", to: "/club-med-neve" },
+    ],
   } : item),
   cruiseSeasonInNav: false,
   hero: karibuBaseline.hero,
