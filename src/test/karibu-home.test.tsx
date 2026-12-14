@@ -112,7 +112,10 @@ describe("Karibu homepage and Orlando configuration", () => {
     const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
     expect(within(surface("bagagemFlightSearch")).getByRole("heading", { name: "Encontre a sua próxima viagem" })).toBeVisible();
     expect(screen.getAllByRole("heading", { name: "Encontre a sua próxima viagem" })).toHaveLength(1);
-    expect(surface("bagagemFlightSearch").querySelector("section")).toHaveClass("bg-blue-50");
+    const searchSection = surface("bagagemFlightSearch").querySelector("section")!;
+    expect(searchSection).toHaveClass("bg-blue-50");
+    expect(searchSection.firstElementChild).toHaveClass("py-5", "md:py-7");
+    expect(searchSection.firstElementChild).not.toHaveClass("pb-10", "md:pb-14");
     expect(surface("destinations")).not.toHaveClass("wl-bagagem-home-tint");
     expect(surface("orlando")).toHaveClass("wl-bagagem-home-tint");
     expect(surface("authority")).toHaveClass("wl-bagagem-season");
