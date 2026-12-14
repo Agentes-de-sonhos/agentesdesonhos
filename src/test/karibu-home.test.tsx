@@ -110,8 +110,8 @@ describe("Karibu homepage and Orlando configuration", () => {
     // Sem ofertas publicadas e sem artigos, esses dois blocos não aparecem.
     expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "resorts", "bagagemFlightSearch", "modules", "about", "differentials", "concierge", "faq", "newsletter"]);
     const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
-    expect(within(surface("bagagemFlightSearch")).getByRole("heading", { name: "Encontre a sua próxima viagem" })).toBeVisible();
-    expect(screen.getAllByRole("heading", { name: "Encontre a sua próxima viagem" })).toHaveLength(1);
+    expect(within(surface("bagagemFlightSearch")).getByRole("heading", { name: "Seu próximo voo começa aqui" })).toBeVisible();
+    expect(screen.getAllByRole("heading", { name: "Seu próximo voo começa aqui" })).toHaveLength(1);
     const searchSection = surface("bagagemFlightSearch").querySelector("section")!;
     expect(searchSection).toHaveClass("bg-blue-50");
     expect(searchSection.firstElementChild).toHaveClass("py-5", "md:py-7");

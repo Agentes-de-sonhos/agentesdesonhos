@@ -736,7 +736,7 @@ export default function AgencySiteHome({
       const anchorIndex = resolved.findIndex(({ key }) => key === "resorts");
       if (anchorIndex >= 0) {
         resolved.splice(anchorIndex + 1, 0, {
-          key: BAGAGEM_FLIGHT_SEARCH_KEY, label: karibu ? "Encontre a sua próxima viagem" : "Encontre seu próximo voo", enabled: true, order: resolved[anchorIndex].order + 0.1,
+          key: BAGAGEM_FLIGHT_SEARCH_KEY, label: karibu ? "Seu próximo voo começa aqui" : "Encontre seu próximo voo", enabled: true, order: resolved[anchorIndex].order + 0.1,
         });
       }
     }
