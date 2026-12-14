@@ -1,4 +1,5 @@
-export const CHICAGO_PILOT_PATH = "/broadway/chicago";
+export const CHICAGO_PILOT_PATH = "/shows/broadway/chicago";
+export const CHICAGO_LEGACY_PATH = "/broadway/chicago";
 const hosts = ["innovati.tur.br", "www.innovati.tur.br"];
 export const isChicagoInnovatiHost = (host?: string | null) => hosts.includes((host ?? "").toLowerCase());
 

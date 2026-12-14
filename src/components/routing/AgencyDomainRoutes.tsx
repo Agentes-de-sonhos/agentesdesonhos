@@ -27,7 +27,7 @@ import { AGENCY_PUBLIC_TOOL_ROUTES } from "@/lib/agencyPublicToolRoutes";
 import { shouldNoindexAgencyPath } from "@/lib/agencySlugRouting";
 import { useNoindex } from "@/hooks/useNoindex";
 import { AgencySitePasswordGate } from "@/components/whitelabel/AgencySitePasswordGate";
-import { CHICAGO_PILOT_PATH, isChicagoInnovatiHost } from "@/lib/broadway/chicagoRequest";
+import { CHICAGO_LEGACY_PATH, CHICAGO_PILOT_PATH, isChicagoInnovatiHost } from "@/lib/broadway/chicagoRequest";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveContentPages } from "@/lib/agencySiteContentPages";
 import { AgencyBrandSpinner, agencyLoaderBackdropClass, isAgencyLoaderSuppressed } from "@/components/whitelabel/AgencyBrandSpinner";
@@ -65,6 +65,11 @@ import { MUNDO_EM_CORES_XCARET_SLOTS, MUNDO_EM_CORES_XCARET_REWRITES, MUNDO_EM_C
 const DisneyLandingPage = lazy(() => import("@/pages/whitelabel/DisneyLandingPage"));
 const DisneyHotelPage = lazy(() => import("@/pages/whitelabel/DisneyHotelPage"));
 const InnovatiChicagoPilot = lazy(() => import("@/pages/whitelabel/InnovatiChicagoPilot"));
+
+function ChicagoLegacyRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: CHICAGO_PILOT_PATH, search, hash }} />;
+}
 import { isDisneyPreviewRouteEnabled } from "@/lib/disneyPreviewGate";
 const AgencyContentPage = lazy(() => import("@/pages/whitelabel/AgencyContentPage"));
 const BagagemDisneyGuidingPage = lazy(() => import("@/pages/whitelabel/BagagemDisneyGuidingPage"));
@@ -311,7 +316,12 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             {typeof window !== "undefined" && flightSearchPilotEnabled(import.meta.env.DEV, window.location.hostname) && (
               <Route path={FLIGHT_SEARCH_PILOT_PATH} element={<FlightSearchPilotPage />} />
             )}
-            {!construction && isChicagoInnovatiHost(info.hostname) && isChicagoInnovatiHost(window.location.hostname) && <Route path={CHICAGO_PILOT_PATH} element={<AgencySiteLayout info={info}><InnovatiChicagoPilot hostname={info.hostname} /></AgencySiteLayout>} />}
+            {!construction && isChicagoInnovatiHost(info.hostname) && isChicagoInnovatiHost(window.location.hostname) && (
+              <>
+                <Route path={CHICAGO_PILOT_PATH} element={<InnovatiChicagoPilot hostname={info.hostname} />} />
+                <Route path={CHICAGO_LEGACY_PATH} element={<ChicagoLegacyRedirect />} />
+              </>
+            )}
             <Route path="/ofertas/:slug" element={<AgencyOfferDetail info={info} />} />
             <Route path="/circuitos/:slug" element={<CircuitTourPage info={info} />} />
             {/* Página de navio (compartilhada por todas as agências; pedido entra no CRM do domínio). */}
