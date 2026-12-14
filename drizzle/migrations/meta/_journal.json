@@ -624,6 +624,13 @@
       "when": 1797286062790,
       "tag": "0088_fix_site_offer_opportunity_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1797288999894,
+      "tag": "0089_site_package_booking_requests",
+      "breakpoints": true
     }
   ]
 }

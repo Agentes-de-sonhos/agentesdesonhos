@@ -909,6 +909,7 @@ export type Database = {
           agency_owner_id: string
           auto_publish_new_quotes: boolean
           auto_publish_since: string | null
+          booking_requests_from_site: boolean
           created_at: string
           default_validity_days: number
           enabled: boolean
@@ -919,6 +920,7 @@ export type Database = {
           agency_owner_id: string
           auto_publish_new_quotes?: boolean
           auto_publish_since?: string | null
+          booking_requests_from_site?: boolean
           created_at?: string
           default_validity_days?: number
           enabled?: boolean
@@ -928,6 +930,7 @@ export type Database = {
           agency_owner_id?: string
           auto_publish_new_quotes?: boolean
           auto_publish_since?: string | null
+          booking_requests_from_site?: boolean
           created_at?: string
           default_validity_days?: number
           enabled?: boolean
@@ -10812,6 +10815,9 @@ export type Database = {
           notes: string | null
           passengers_count: number
           position: number
+          site_offer_booking_id: string | null
+          site_offer_booking_status: string | null
+          site_offer_currency: string | null
           stage: string
           stage_entered_at: string | null
           stage_id: string | null
@@ -10839,6 +10845,9 @@ export type Database = {
           notes?: string | null
           passengers_count?: number
           position?: number
+          site_offer_booking_id?: string | null
+          site_offer_booking_status?: string | null
+          site_offer_currency?: string | null
           stage?: string
           stage_entered_at?: string | null
           stage_id?: string | null
@@ -10865,6 +10874,9 @@ export type Database = {
           notes?: string | null
           passengers_count?: number
           position?: number
+          site_offer_booking_id?: string | null
+          site_offer_booking_status?: string | null
+          site_offer_currency?: string | null
           stage?: string
           stage_entered_at?: string | null
           stage_id?: string | null
@@ -10893,6 +10905,13 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "opportunities_site_offer_booking_id_fkey"
+            columns: ["site_offer_booking_id"]
+            isOneToOne: false
+            referencedRelation: "travel_files"
             referencedColumns: ["id"]
           },
           {
@@ -16445,6 +16464,7 @@ export type Database = {
           responsible_user_id: string | null
           revision: number
           root_request_id: string | null
+          source_site_request_id: string | null
           start_date: string | null
           status: string
           trip_name: string | null
@@ -16497,6 +16517,7 @@ export type Database = {
           responsible_user_id?: string | null
           revision?: number
           root_request_id?: string | null
+          source_site_request_id?: string | null
           start_date?: string | null
           status?: string
           trip_name?: string | null
@@ -16548,13 +16569,22 @@ export type Database = {
           responsible_user_id?: string | null
           revision?: number
           root_request_id?: string | null
+          source_site_request_id?: string | null
           start_date?: string | null
           status?: string
           trip_name?: string | null
           updated_at?: string
           workflow_version?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "travel_files_source_site_request_id_fkey"
+            columns: ["source_site_request_id"]
+            isOneToOne: false
+            referencedRelation: "agency_site_requests"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       travel_requirements_consultations: {
         Row: {
