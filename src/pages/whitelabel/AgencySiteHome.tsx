@@ -1503,7 +1503,7 @@ export default function AgencySiteHome({
             {karibu && (
               <>
                 <hr aria-hidden="true" className="m-0 border-0 border-t border-[#e1e4e4]" data-karibu-divider="destinations-vila-gale" />
-                <KaribuVilaGale container={container} onQuote={() => openRequest("hospedagem")} />
+                <KaribuVilaGale container={container} hostname={hostname} agencyName={name} />
               </>
             )}
             {profile.key === "innovatiOfficial" && profile.visaHome ? (

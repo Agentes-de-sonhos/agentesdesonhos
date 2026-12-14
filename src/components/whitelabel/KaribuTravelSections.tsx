@@ -5,6 +5,7 @@ import { agencySiteHref } from "@/lib/agencyContextLink";
 import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
 import { VILA_GALE_RESORTS } from "@/components/hotel-page/vilaGaleBrasil";
 import { VILA_GALE_BRAND_IMAGE } from "@/lib/vilaGaleResortBrand";
+import { AgencyQuoteJourney } from "@/components/whitelabel/AgencyQuoteJourney";
 
 // Use only already-published photos from the shared official resort catalog.
 const VILA_GALE_HOME_PHOTO: Readonly<Record<string, number>> = {
@@ -12,8 +13,12 @@ const VILA_GALE_HOME_PHOTO: Readonly<Record<string, number>> = {
   "vila-gale-mares": 1, "vila-gale-touros": 0, "vila-gale-alagoas": 0,
 };
 
-export function KaribuVilaGale({ container, onQuote }: { container: string; onQuote: () => void }) {
+const VILA_GALE_QUOTE_OPTIONS = VILA_GALE_RESORTS.map(({ hotel, uf }) => `${hotel.name} — ${hotel.city} · ${uf}`);
+const VILA_GALE_QUOTE_DEFAULTS = { tipo_hospedagem: "Resort", regime: "All inclusive" };
+
+export function KaribuVilaGale({ container, hostname, agencyName }: { container: string; hostname: string; agencyName: string }) {
   const [active, setActive] = useState(0);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const count = VILA_GALE_RESORTS.length;
   const { hotel, uf } = VILA_GALE_RESORTS[active];
   const photo = hotel.photos[VILA_GALE_HOME_PHOTO[hotel.slug] ?? 0] ?? hotel.photos[0];
@@ -29,7 +34,7 @@ export function KaribuVilaGale({ container, onQuote }: { container: string; onQu
               <p>Fundada em Portugal em 1986, a Vila Galé abriu seu primeiro hotel no Algarve, em 1988. A rede chegou ao Brasil pelo Ceará e hoje tem resorts que vão da Costa Verde, em Angra dos Reis, ao litoral do Nordeste.</p>
               <p>Num resort all-inclusive, refeições e bebidas previstas na diária ajudam a planejar o orçamento e deixam mais tempo para aproveitar a viagem. São seis destinos com paisagens e estruturas diferentes. A Karibu ajuda você a comparar o que cada resort inclui e a escolher o que combina com a sua família.</p>
             </div>
-            <Button type="button" onClick={onQuote} className="mt-6 min-h-11 max-w-full whitespace-normal text-left">Cotar hospedagem com a Karibu <ArrowRight className="ml-2 size-4 shrink-0" aria-hidden /></Button>
+            <Button type="button" onClick={() => setQuoteOpen(true)} className="mt-6 min-h-11 max-w-full whitespace-normal text-left">Cotar hospedagem com a Karibu <ArrowRight className="ml-2 size-4 shrink-0" aria-hidden /></Button>
           </div>
           <div className="min-w-0">
             <div role="region" aria-roledescription="carrossel" aria-label="Resorts Vila Galé" className="min-w-0">
@@ -62,6 +67,7 @@ export function KaribuVilaGale({ container, onQuote }: { container: string; onQu
           </div>
         </div>
       </div>
+      <AgencyQuoteJourney hostname={hostname} agencyName={agencyName} open={quoteOpen} onOpenChange={setQuoteOpen} primaryService="hospedagem" quickValues={VILA_GALE_QUOTE_DEFAULTS} resortChoices={VILA_GALE_QUOTE_OPTIONS} />
     </section>
   );
 }

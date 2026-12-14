@@ -257,6 +257,8 @@ export interface AgencyQuoteJourneyProps {
   primaryService: string;
   /** Valores já digitados na cotação rápida. */
   quickValues: ServiceValues;
+  /** Em vitrines de resorts, restringe hospedagem à seleção indicada. */
+  resortChoices?: string[];
   /** Rota estruturada de multidestinos vinda da cotação rápida (aéreo). */
   quickRoute?: RouteLeg[];
   /** @deprecated a jornada nunca fecha o modal para editar. */
@@ -294,6 +296,7 @@ export function AgencyQuoteJourney({
   onOpenChange,
   primaryService,
   quickValues,
+  resortChoices,
   quickRoute,
   privacyUrl = "/politicasdeprivacidade",
   termsUrl = "/termosdeuso",
@@ -302,7 +305,8 @@ export function AgencyQuoteJourney({
   const editorial = isEditorialTheme(hostname);
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
 
-  const draftKey = `wl-journey:${hostname}:${primaryService}`;
+  const limitedResorts = primaryService === "hospedagem" && !!resortChoices?.length;
+  const draftKey = `wl-journey:${hostname}:${primaryService}${limitedResorts ? ":resorts" : ""}`;
   const signature = useMemo(
     () => JSON.stringify({ quickValues, quickRoute: quickRoute ?? [] }),
     [quickValues, quickRoute],
@@ -417,8 +421,20 @@ export function AgencyQuoteJourney({
   const groupIndex = stage === "primary" ? 0 : stepIndex;
   const group = groups[groupIndex];
   const groupService = useMemo(
-    () => serviceByKey(group?.key ?? primaryService),
-    [group?.key, primaryService],
+    (): RequestService => {
+      const original = serviceByKey(group?.key ?? primaryService);
+      if (!limitedResorts || groupIndex !== 0) return original;
+      return {
+        ...original,
+        fields: original.fields
+          .filter((field) => !["tipo_hospedagem", "categoria", "regime"].includes(field.name))
+          .map((field) => field.name === "destino" ? {
+            ...field, label: "Resort Vila Galé", type: "select", options: resortChoices,
+            search: undefined, span: 2,
+          } : field),
+      };
+    },
+    [group?.key, primaryService, limitedResorts, groupIndex, resortChoices],
   );
   const isPrimaryStep = stage === "primary";
 
@@ -427,7 +443,7 @@ export function AgencyQuoteJourney({
     [groups, primaryService],
   );
 
-  const totalSteps = 3 + Math.max(0, groups.length - 1);
+  const totalSteps = limitedResorts ? 2 : 3 + Math.max(0, groups.length - 1);
   const currentStep =
     stage === "primary" ? 1 : stage === "pick" ? 2 : stage === "additional" ? stepIndex + 2 : totalSteps;
   const isLastStep = stage === "contact";
@@ -502,6 +518,9 @@ export function AgencyQuoteJourney({
         childAges: context.idades_criancas,
         childCount,
       });
+      if (limitedResorts && role === "primary" && !resortChoices?.includes(String(item.values.destino ?? ""))) {
+        itemErrors.destino = "Escolha um dos seis resorts Vila Galé.";
+      }
       if (Object.keys(itemErrors).length) hasError = true;
       found[item.id] = itemErrors;
     });
@@ -538,7 +557,7 @@ export function AgencyQuoteJourney({
 
   const handlePrimaryContinue = () => {
     if (!commitStep()) return;
-    goToStage("pick");
+    goToStage(limitedResorts ? "contact" : "pick");
   };
 
   const startSelected = (keys: string[]) => {
@@ -579,6 +598,10 @@ export function AgencyQuoteJourney({
   };
 
   const handleContactBack = () => {
+    if (limitedResorts) {
+      goToStage("primary");
+      return;
+    }
     if (groups.length > 1) {
       setStepIndex(groups.length - 1);
       goToStage("additional");
@@ -646,7 +669,10 @@ export function AgencyQuoteJourney({
     } catch { /* ambiente sem navegação */ }
   };
 
-  const heading = PRIMARY_HEADINGS[groupService.key] ?? {
+  const heading = limitedResorts ? {
+    title: "Cote sua hospedagem na Vila Galé",
+    text: "Escolha o resort e informe os dados da estadia. A Karibu prepara a cotação para você.",
+  } : PRIMARY_HEADINGS[groupService.key] ?? {
     title: "Confirme os últimos detalhes",
     text: groupService.intro,
   };
@@ -757,14 +783,14 @@ export function AgencyQuoteJourney({
         {group.items.map((item, index) => renderOccurrence(item, index, group.items.length))}
       </div>
 
-      <button
+      {!limitedResorts && <button
         type="button"
         onClick={addOccurrence}
         data-testid="wlq-add-occurrence"
         className="wl-add-action mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <Plus className="h-4 w-4" aria-hidden="true" /> Adicionar outro {groupService.label.toLowerCase()}
-      </button>
+      </button>}
     </div>
   ) : null;
 
