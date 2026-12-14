@@ -231,7 +231,8 @@ describe("Karibu homepage and Orlando configuration", () => {
     await waitFor(() => expect(within(offerSection).getByRole("link", { name: /Pacote de Carnaval: gramado/ })).toHaveAttribute("href", "/ofertas/carnaval-2027-gramado"));
     expect(rpc).toHaveBeenCalledWith("get_public_offers", { p_hostname: officialHosts[0] });
     expect(within(offerSection).queryByText(/Oferta da Karibu|somente de campanha|vencida|pausada|rascunho/)).toBeNull();
-    expect(within(offerSection).getAllByRole("link").filter((el) => el.getAttribute("href")?.startsWith("/ofertas/"))).toHaveLength(6);
+    expect(within(offerSection).getAllByRole("link").filter((el) => el.getAttribute("href")?.startsWith("/ofertas/"))).toHaveLength(3);
+    expect(within(offerSection).getByRole("link", { name: "Ver todas as ofertas" })).toHaveAttribute("href", "/ofertas");
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-bagagem-section]"))
       .map((el) => el.dataset.bagagemSection);
     expect(sections.slice(0, 2)).toEqual(["offers", "flights"]);
