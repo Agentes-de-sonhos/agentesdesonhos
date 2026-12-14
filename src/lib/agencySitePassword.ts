@@ -13,9 +13,7 @@ import { isAgencyPublicToolPath } from "@/lib/agencyPublicToolRoutes";
 import { isAgencyAdminPath } from "@/lib/agencyAdmin";
 
 /** Ativar/desativar aqui. owner user_id → rótulo interno. */
-export const PASSWORD_PROTECTED_TENANTS: Record<string, string> = {
-  "45af6989-38fd-4446-9a58-f87cc9acea63": "Karibu Viagens e Turismo",
-};
+export const PASSWORD_PROTECTED_TENANTS: Record<string, string> = {};
 
 export const SITE_UNLOCK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const PRISTUR_TENANT = "0c61893e-0e8c-4d98-a1f5-4d2fd3c357ab";
