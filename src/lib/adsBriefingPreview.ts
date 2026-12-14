@@ -1321,6 +1321,8 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
     ...KARIBU_MUNDO_SOURCE_PROFILE.sections,
     // Ordem do padrão compartilhado (modelo Bagagem na Mão).
     ...STANDARD_SECTIONS,
+    // Nas duas versões da Karibu, a vitrine vem antes dos bloqueios.
+    offers: { enabled: true, order: 0.25 },
     modules: { enabled: true, order: 4.5 },
   },
   signature: karibuBaseline.signature,
