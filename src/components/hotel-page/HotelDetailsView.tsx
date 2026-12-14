@@ -4,8 +4,6 @@ import {
   Mountain, Snowflake, Eye, House, CableCar, BedDouble, Clock, Dumbbell, ExternalLink, MapPin, PawPrint, ParkingCircle, Baby, Waves,
   Sparkles, Star, UtensilsCrossed, ConciergeBell, Wifi, Wine, Umbrella, ChevronRight, ChevronLeft, type LucideIcon,
 } from "lucide-react";
-import { vilaGaleUnit } from "@/lib/vilaGaleResortBrand";
-import { VilaGaleGoogleReviews } from "./VilaGaleGoogleReviews";
 import { HotelGallery } from "./HotelGallery";
 import { HotelQuoteBox } from "./HotelQuoteBox";
 import type { HotelAmenityIcon, HotelPageData, HotelQuoteRequest, HotelReview } from "./types";
@@ -246,7 +244,6 @@ export function HotelDetailsView({
                 Ver avaliações <ChevronRight className="h-4 w-4" />
               </a>
               <ReviewsCarousel reviews={g.reviews?.length ? g.reviews.slice(0, 5) : g.featuredReview ? [g.featuredReview] : []} />
-              {vilaGaleUnit(hotel.slug) && !previewMode && <VilaGaleGoogleReviews key={hotel.slug} slug={hotel.slug} renderReviews={(reviews) => <ReviewsCarousel reviews={reviews} />} />}
               {g.verifiedAt && <p className="mt-4 text-xs text-muted-foreground">Fonte: {g.source ?? "Google Maps"} · consultado em {g.verifiedAt.split("-").reverse().join("/")}</p>}
             </section>
           )}

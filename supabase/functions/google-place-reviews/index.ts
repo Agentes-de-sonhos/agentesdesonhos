@@ -66,79 +66,6 @@ async function fetchNewest(placeId: string, key: string) {
 const FIELD_MASK = "id,displayName,rating,userRatingCount,googleMapsUri,reviews,attributions";
 const TIMEOUT_MS = 8000;
 
-const VILA_GALE: Readonly<Record<string, {name: string; query: string; lat: number; lng: number}>> = {
-  "vila-gale-angra": {
-    "name": "Angra",
-    "query": "Vila Galé Angra Angra dos Reis Brasil",
-    "lat": -23.00836,
-    "lng": -44.355382
-  },
-  "vila-gale-cabo": {
-    "name": "Cabo",
-    "query": "Vila Galé Cabo Cabo de Santo Agostinho Brasil",
-    "lat": -8.361951,
-    "lng": -34.959225
-  },
-  "vila-gale-cumbuco": {
-    "name": "Cumbuco",
-    "query": "Vila Galé Cumbuco Caucaia Brasil",
-    "lat": -3.6093055,
-    "lng": -38.7636628
-  },
-  "vila-gale-mares": {
-    "name": "Marés",
-    "query": "Vila Galé Marés Guarajuba, Camaçari Brasil",
-    "lat": -12.639027,
-    "lng": -38.057005
-  },
-  "vila-gale-touros": {
-    "name": "Touros",
-    "query": "Vila Galé Touros Touros Brasil",
-    "lat": -5.2265244,
-    "lng": -35.415777
-  },
-  "vila-gale-alagoas": {
-    "name": "Alagoas",
-    "query": "Vila Galé Alagoas Barra de Santo Antônio Brasil",
-    "lat": -9.367817,
-    "lng": -35.483956
-  }
-};
-const normalize = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-
-async function vilaGaleReviews(slug: string) {
-  if (!Object.prototype.hasOwnProperty.call(VILA_GALE, slug)) return json({ enabled: false }, 404);
-  const key = Deno.env.get("GOOGLE_PLACES_API_KEY");
-  if (!key || Deno.env.get("VILA_GALE_REVIEWS_ENABLED") !== "true") return json({ enabled: false }, 503);
-  const target = VILA_GALE[slug];
-  try {
-    const response = await fetch("https://places.googleapis.com/v1/places:searchText", {
-      method: "POST", signal: AbortSignal.timeout(8000),
-      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": "places.displayName,places.location,places.reviews,places.attributions" },
-      body: JSON.stringify({ textQuery: target.query, languageCode: "pt-BR", regionCode: "BR", pageSize: 3 }),
-    });
-    if (!response.ok) return json({ enabled: false }, 502);
-    const payload = await response.json();
-    const match = (Array.isArray(payload?.places) ? payload.places : []).filter((p: any) => {
-      const name = normalize(String(p.displayName?.text ?? ""));
-      return name.includes("vila gale") && name.includes(normalize(target.name)) && !name.includes("collection")
-        && Math.hypot((p.location?.latitude ?? 0) - target.lat, (p.location?.longitude ?? 0) - target.lng) < 0.015;
-    });
-    if (match.length !== 1) return json({ enabled: false }, 404);
-    const place = match[0];
-    const reviews = (Array.isArray(place.reviews) ? place.reviews : []).filter((r: any) =>
-      r.authorAttribution?.displayName && (r.originalText?.text?.trim() || r.text?.text?.trim()),
-    ).slice(0, 5).map((r: any) => ({
-      authorAttribution: { displayName: r.authorAttribution.displayName, uri: r.authorAttribution.uri ?? null },
-      rating: r.rating, text: r.originalText?.text ?? r.text?.text, relativePublishTimeDescription: r.relativePublishTimeDescription,
-    }));
-    return json({ enabled: true, reviews, attributions: place.attributions ?? [] });
-  } catch {
-    return json({ enabled: false }, 502);
-  }
-}
-
-
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -157,7 +84,6 @@ Deno.serve(async (req) => {
   let hostname = "";
   try {
     const body = await req.json();
-    if (typeof body?.resortSlug === "string") return vilaGaleReviews(body.resortSlug);
     hostname = String(body?.hostname ?? "").trim().toLowerCase().replace(/\.$/, "").slice(0, 253);
   } catch {
     return json({ error: "Requisição inválida." }, 400);
