@@ -210,13 +210,13 @@ const queryClient = new QueryClient({
   },
 });
 
-const ChicagoPreview = lazy(() => import("./pages/broadway/ChicagoPreview"));
+const BroadwayPreview = lazy(() => import("./pages/broadway/BroadwayPreview"));
 
 const App = () => {
   // Editorial approval only, isolated from agency routing and backend providers.
   if (/^(?:id-preview--[a-z0-9-]+\.lovable\.app|localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-      && /^\/preview\/broadway\/chicago\/?$/.test(window.location.pathname)) {
-    return <ErrorBoundary><Suspense fallback={<PageFallback />}><ChicagoPreview /></Suspense></ErrorBoundary>;
+      && /^\/preview\/broadway(?:\/[a-z0-9-]+)?\/?$/.test(window.location.pathname)) {
+    return <ErrorBoundary><Suspense fallback={<PageFallback />}><BroadwayPreview /></Suspense></ErrorBoundary>;
   }
   if (/^\/preview\/roteiros\/elas-viajam(?:\/|$)/.test(window.location.pathname)) {
     return <QueryClientProvider client={queryClient}><TooltipProvider><ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/preview/roteiros/elas-viajam/:slug?" element={<ElasViajamPreview />} /></Routes></Suspense></BrowserRouter></ErrorBoundary></TooltipProvider></QueryClientProvider>;
