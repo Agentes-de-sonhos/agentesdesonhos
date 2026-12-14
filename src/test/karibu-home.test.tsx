@@ -207,6 +207,14 @@ describe("Karibu homepage and Orlando configuration", () => {
     fireEvent.click(within(newsletter).getByRole("button", { name: "Quero me cadastrar" }));
     expect(screen.getByRole("dialog", { name: "Receba as novidades da Karibu" })).toBeInTheDocument();
   });
+  it("opens a Vila Galé-specific quote without generic destination or lodging type", async () => {
+    home(officialHosts[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Cotar hospedagem com a Karibu" }));
+    const modal = await screen.findByRole("dialog", { name: "Cote sua hospedagem na Vila Galé" });
+    expect(within(modal).getByRole("combobox", { name: /Resort Vila Galé/i })).toBeInTheDocument();
+    expect(within(modal).queryByLabelText(/^Destino/i)).not.toBeInTheDocument();
+    expect(within(modal).queryByLabelText(/Tipo de hospedagem/i)).not.toBeInTheDocument();
+  });
   it("puts six live Karibu Carnival packages ahead of other offers and flight blocks", async () => {
     rpc.mockImplementation(async (name) => ({ data: name === "get_public_offers" ? [
       { slug: "publica", title: "Oferta da Karibu", status: "published", channels: ["ofertas"] },
