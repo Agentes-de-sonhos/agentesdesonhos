@@ -1500,7 +1500,12 @@ export default function AgencySiteHome({
                 )}
               </div>
             </section>
-            {karibu && <KaribuVilaGale container={container} onQuote={() => openRequest("hospedagem")} />}
+            {karibu && (
+              <>
+                <hr aria-hidden="true" className="m-0 border-0 border-t border-[#e1e4e4]" data-karibu-divider="destinations-vila-gale" />
+                <KaribuVilaGale container={container} onQuote={() => openRequest("hospedagem")} />
+              </>
+            )}
             {profile.key === "innovatiOfficial" && profile.visaHome ? (
               <UsVisaHomeTeaser agencyName={name} />
             ) : profile.visaConsult ? (
@@ -2792,6 +2797,10 @@ export default function AgencySiteHome({
           (previousRenderedKey === "resorts" && section.key === "flights") ||
           (previousRenderedKey === MUNDO_CLUB_MED_KEY && section.key === "about")
         );
+        const karibuDivider = karibu && (
+          (previousRenderedKey === "offers" && section.key === "flights") ||
+          (previousRenderedKey === "flights" && section.key === "destinations")
+        ) ? `${previousRenderedKey}-${section.key}` : undefined;
         previousRenderedKey = section.key;
         let tagged = node;
         if (profile.key === "luxuryCurated") {
@@ -2832,6 +2841,7 @@ export default function AgencySiteHome({
               className={`wl-alt-surface wl-bagagem-home-surface ${cruise ? "wl-bagagem-season" : gradient ? "wl-bagagem-home-tint" : ""}`}
               data-bagagem-section={section.key}
               style={index === 0 && editorial ? { paddingTop: bottomOverlap } : undefined}>
+              {karibuDivider && <hr aria-hidden="true" className="m-0 border-0 border-t border-[#e1e4e4]" data-karibu-divider={karibuDivider} />}
               {node}
             </div>
           );
