@@ -68,6 +68,8 @@ type FormValues = z.infer<typeof formSchema>;
 interface QuoteClientFormProps {
   onSubmit: (data: QuoteFormData) => void;
   isLoading?: boolean;
+  submitDisabled?: boolean;
+  lockClient?: boolean;
   /**
    * Optional initial data for pre-filling the form (e.g., when navigating
    * here from a CRM opportunity). When provided, these values take precedence
@@ -91,6 +93,8 @@ interface QuoteClientFormProps {
 export function QuoteClientForm({
   onSubmit,
   isLoading,
+  submitDisabled = false,
+  lockClient = false,
   defaults,
   draftKey = "quote-client",
   submitLabel = "Criar Orçamento",
@@ -197,12 +201,16 @@ export function QuoteClientForm({
         <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
           <div className="space-y-2 md:col-span-2 min-w-0">
             <Label className="text-sm font-medium">Cliente *</Label>
-            <ClientSelector
-              value={selectedClient}
-              onChange={setSelectedClient}
-              required
-              error={clientError}
-            />
+            {lockClient ? (
+              <Input value={selectedClient?.name ?? ""} readOnly aria-label="Cliente da oportunidade" className="h-10 rounded-lg" />
+            ) : (
+              <ClientSelector
+                value={selectedClient}
+                onChange={setSelectedClient}
+                required
+                error={clientError}
+              />
+            )}
           </div>
 
           <FormField
@@ -520,7 +528,7 @@ export function QuoteClientForm({
           </CollapsibleContent>
         </Collapsible>
 
-        <Button type="submit" className="w-full h-11 rounded-lg shadow-sm" disabled={isLoading}>
+        <Button type="submit" className="w-full h-11 rounded-lg shadow-sm" disabled={isLoading || submitDisabled}>
           {isLoading ? (
             <>Criando...</>
           ) : (
