@@ -166,7 +166,8 @@ describe("Karibu homepage and Orlando configuration", () => {
     const slugs = ["angra", "cabo", "cumbuco", "mares", "touros", "alagoas"];
     for (const [index, slug] of slugs.entries()) {
       expect(within(carousel).getAllByRole("article")).toHaveLength(1);
-      expect(within(carousel).getAllByRole("img")).toHaveLength(1);
+      expect(within(carousel).getAllByRole("img")).toHaveLength(2);
+      expect(within(carousel).getByRole("img", { name: "Logotipo Vila Galé" })).toHaveAttribute("data-karibu-vila-gale-logo");
       expect(carousel.querySelector(`a[href="/resorts-brasil/vila-gale-${slug}"]`)).toHaveTextContent("Ver mais sobre o hotel");
       expect(carousel.querySelector("[aria-live=polite]")).toHaveTextContent(`${index + 1} de 6`);
       fireEvent.click(nextResort);

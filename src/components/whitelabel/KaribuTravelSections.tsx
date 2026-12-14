@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
 import { VILA_GALE_RESORTS } from "@/components/hotel-page/vilaGaleBrasil";
+import { VILA_GALE_BRAND_IMAGE } from "@/lib/vilaGaleResortBrand";
 
 // Use only already-published photos from the shared official resort catalog.
 const VILA_GALE_HOME_PHOTO: Readonly<Record<string, number>> = {
@@ -34,12 +35,15 @@ export function KaribuVilaGale({ container, onQuote }: { container: string; onQu
             <div role="region" aria-roledescription="carrossel" aria-label="Resorts Vila Galé" className="min-w-0">
               <article id="karibu-vila-gale-card" className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card">
                 {photo && <img key={photo.url} src={photo.url} alt={photo.alt} loading="lazy" decoding="async" width={640} height={360} className="aspect-video w-full bg-muted object-cover" />}
-                <div className="p-4">
-                  <p className="text-xs text-muted-foreground">{hotel.city} · {uf}</p>
-                  <h3 className="mt-1 font-semibold leading-snug">{hotel.name}</h3>
-                  <a href={agencySiteHref(`/resorts-brasil/${hotel.slug}`)} aria-label={`Ver mais sobre o hotel: ${hotel.name}`} className="mt-2 inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                    Ver mais sobre o hotel <ArrowRight className="size-4 shrink-0" aria-hidden />
-                  </a>
+                <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-end gap-3 bg-white p-4 sm:gap-5">
+                  <div className="min-w-0">
+                    <p className="text-xs text-muted-foreground">{hotel.city} · {uf}</p>
+                    <h3 className="mt-1 font-semibold leading-snug">{hotel.name}</h3>
+                    <a href={agencySiteHref(`/resorts-brasil/${hotel.slug}`)} aria-label={`Ver mais sobre o hotel: ${hotel.name}`} className="mt-2 inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                      Ver mais sobre o hotel <ArrowRight className="size-4 shrink-0" aria-hidden />
+                    </a>
+                  </div>
+                  <img data-karibu-vila-gale-logo src={VILA_GALE_BRAND_IMAGE} alt="Logotipo Vila Galé" loading="lazy" decoding="async" className="h-12 w-[4.25rem] shrink-0 object-contain object-right-bottom sm:h-[4.75rem] sm:w-32" />
                 </div>
               </article>
               <div className="mt-3 flex items-center justify-between gap-2">
