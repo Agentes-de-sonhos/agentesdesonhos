@@ -87,7 +87,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(p.hero?.map((slide) => slide.kicker)).toEqual(["CRUZEIROS", "ORLANDO · PARQUES E INGRESSOS", "DESTINOS NO BRASIL E NO EXTERIOR"]);
     expect(p.hero?.every((slide) => slide.title && slide.subtitle && slide.image)).toBe(true);
     expect(p.destinations?.map((destination) => destination.key)).toEqual(["vilagale", "temporada-brasileira", "turquia", "santiago-valle-nevado", "marrocos", "orlando-disney"]);
-    expect(resolveSections(p.sections).map(({key}) => key).slice(0, 8)).toEqual(["offers", "flights", "blog", "destinations", "orlando", "authority", "modules", "resorts"]);
+    expect(resolveSections(p.sections).map(({key}) => key).slice(0, 8)).toEqual(["offers", "flights", "blog", "destinations", "orlando", "authority", "resorts", "modules"]);
     expect(p.about?.title).toBe("Cerca de 30 anos de experiência, histórias e conexões");
     expect(p.about?.badge?.value).toBe("Desde 2011");
     expect(p.about?.text?.split("\n\n")).toHaveLength(4);
@@ -108,7 +108,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     const { container } = home();
     const ids = Array.from(container.querySelectorAll<HTMLElement>("[data-bagagem-section]")).map((el) => el.dataset.bagagemSection);
     // Sem ofertas publicadas e sem artigos, esses dois blocos não aparecem.
-    expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "modules", "resorts", "bagagemFlightSearch", "about", "differentials", "concierge", "faq", "newsletter"]);
+    expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "resorts", "bagagemFlightSearch", "modules", "about", "differentials", "concierge", "faq", "newsletter"]);
     const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
     expect(within(surface("bagagemFlightSearch")).getByRole("heading", { name: "Encontre a sua próxima viagem" })).toBeVisible();
     expect(screen.getAllByRole("heading", { name: "Encontre a sua próxima viagem" })).toHaveLength(1);
@@ -189,7 +189,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(sections.slice(0, 2)).toEqual(["offers", "flights"]);
     const resortIndex = sections.indexOf("resorts");
     expect(resortIndex).toBeGreaterThan(1);
-    expect(sections.slice(resortIndex, resortIndex + 3)).toEqual(["resorts", "bagagemFlightSearch", "about"]);
+    expect(sections.slice(resortIndex, resortIndex + 4)).toEqual(["resorts", "bagagemFlightSearch", "modules", "about"]);
     expect(document.getElementById("cotacao")!.compareDocumentPosition(offerSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(document.querySelectorAll("#ofertas")).toHaveLength(1);
     expect(rpc).not.toHaveBeenCalledWith("get_public_offers", { p_hostname: "immturismo.com.br" });

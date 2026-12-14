@@ -1323,7 +1323,7 @@ export const KARIBU_PREVIEW_PROFILE: AgencySiteProfile = {
     ...STANDARD_SECTIONS,
     // Nas duas versões da Karibu, a vitrine vem antes dos bloqueios.
     offers: { enabled: true, order: 0.25 },
-    modules: { enabled: true, order: 4.5 },
+    modules: { enabled: true, order: 5.5 },
   },
   signature: karibuBaseline.signature,
   modules: karibuBaseline.modules,
