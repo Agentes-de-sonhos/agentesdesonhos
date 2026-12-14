@@ -29,7 +29,7 @@ export function AgencyOffersHomeSection({ hostname, container }: { hostname: str
     ...eligible.filter(({ slug }) => KARIBU_RCA_CARNIVAL_SLUGS.has(slug)),
     ...eligible.filter(({ slug }) => !KARIBU_RCA_CARNIVAL_SLUGS.has(slug)),
   ] : eligible;
-  const offers = prioritized.slice(0, karibu ? 6 : 3);
+  const offers = prioritized.slice(0, 3);
   return (
     <section id="ofertas" className="wl-soft-gradient scroll-mt-24">
       <div className={`${container} py-14 md:py-24`}>

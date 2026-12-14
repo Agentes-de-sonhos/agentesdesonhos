@@ -1,0 +1,33 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { AgencyOffersHomeSection } from "@/components/whitelabel/AgencyOffersHomeSection";
+
+const { usePublicOffers } = vi.hoisted(() => ({ usePublicOffers: vi.fn() }));
+vi.mock("@/pages/whitelabel/AgencyOffersPage", () => ({
+  usePublicOffers,
+  OfferCard: ({ offer, href }: { offer: { title: string }; href: string }) => <a href={href}>{offer.title}</a>,
+}));
+vi.mock("@/lib/agencyContextLink", () => ({
+  agencyContextHref: (url: string) => url, agencySiteHref: (url: string) => url,
+}));
+vi.mock("@/lib/agencySiteProfile", () => ({ resolveSiteProfile: () => ({ key: "karibuOfficial" }) }));
+vi.mock("@/lib/siteStandard", () => ({ usesSiteStandard: () => true }));
+vi.mock("@/lib/offerReplicaPresentation", () => ({ hasReplicatedOffersHome: () => true }));
+afterEach(cleanup);
+
+describe("vitrine de ofertas da Karibu", () => {
+  it("mostra três ofertas ativas e mantém o link para o catálogo", () => {
+    const slugs = ["gramado", "bonito", "foz-do-iguacu", "jericoacoara", "buenos-aires", "santiago-do-chile"];
+    const data = slugs.map((slug) => ({
+      slug: `carnaval-2027-${slug}`, title: slug, status: "published",
+      expires_at: "2999-12-17T14:33:15Z", channels: ["ofertas"],
+    }));
+    usePublicOffers.mockReturnValue({ data, isLoading: false, isError: false });
+    render(<AgencyOffersHomeSection hostname="kaributurismo.com.br" container="mx-auto" />);
+    const all = screen.getAllByRole("link");
+    expect(all.filter((link) => link.getAttribute("href")?.startsWith("/ofertas/"))).toHaveLength(3);
+    expect(screen.getByRole("link", { name: "Ver todas as ofertas" })).toHaveAttribute("href", "/ofertas");
+    expect(usePublicOffers).toHaveBeenCalledWith("kaributurismo.com.br");
+    expect(data).toHaveLength(6);
+  });
+});
