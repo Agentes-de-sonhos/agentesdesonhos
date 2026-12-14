@@ -1,0 +1,4 @@
+# Vila Galé — identidade e comentários (prévia)
+- Cards no mapa e na home usam o logotipo do grupo extraído da página oficial do Marés + nome da unidade. Substituir por arquivos individuais quando o kit oficial estiver disponível; não tratar os arranjos como seis marcas oficiais.
+- Mantém mapa, nota de referência e solicitador. Consulta Google Places somente após clique, não grava comentários e mostra até 5 retornados com texto e atribuição. Pesquisa restrita aos 6 resorts; não aceita consulta arbitrária.
+- NÃO ativar VILA_GALE_REVIEWS_ENABLED em produção antes de verificar preço/cotas da Google Places Text Search Enterprise + Atmosphere, termos/atribuição Maps e validar os 6 perfis e comentários em prévia. Desativado por padrão. A nova função precisa ser implantada separadamente da interface.

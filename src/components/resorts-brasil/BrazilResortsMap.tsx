@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { VILA_GALE_BRAND_IMAGE, vilaGaleUnit } from "@/lib/vilaGaleResortBrand";
 import { ChevronLeft, ChevronRight, MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -280,7 +281,12 @@ export function BrazilResortsMap({
                       <a href={resortHref(r.slug)} className="absolute inset-0 z-10" aria-label={`Ver página do ${name}`} />
                     )}
                     <div className="flex h-40 items-center justify-center bg-card px-6">
-                      {logo ? (
+                      {!logo && vilaGaleUnit(r.slug) ? (
+                        <div className="flex flex-col items-center gap-2 text-center">
+                          <img src={VILA_GALE_BRAND_IMAGE} alt="Vila Galé" loading="lazy" className="h-14 max-w-32 object-contain" />
+                          <span className="text-sm font-semibold text-foreground">{vilaGaleUnit(r.slug)}</span>
+                        </div>
+                      ) : logo ? (
                         <img src={logo} alt={`Logotipo ${name}`} loading="lazy" className="max-h-28 w-full object-contain transition duration-300 group-hover:scale-105" />
                       ) : (
                         <span className="text-center font-display text-lg text-foreground">{name}</span>
