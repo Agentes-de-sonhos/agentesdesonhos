@@ -30,12 +30,15 @@ describe("Chicago photo mosaic", () => {
     clickButton(b => b.getAttribute("aria-label") === "Fechar galeria");
     expect(host.querySelector("iframe")).toBeNull();
   });
-  it("opens four photos and navigates to the second", () => {
+  it("opens ten photos and can jump to the last one", () => {
     act(() => root.render(<ChicagoGallery videoId="example" />));
     clickButton(b => b.textContent?.includes("Ver todas as fotos") ?? false);
-    expect(host.querySelector("dialog[open] h2")?.textContent).toContain("Foto 1 de 4");
+    expect(host.querySelector("dialog[open] h2")?.textContent).toContain("Foto 1 de 10");
     expect(host.querySelector("dialog img")?.className).toContain("object-contain");
     clickButton(b => b.getAttribute("aria-label") === "Próxima foto ou vídeo");
-    expect(host.querySelector("dialog[open] h2")?.textContent).toContain("Foto 2 de 4");
+    expect(host.querySelector("dialog[open] h2")?.textContent).toContain("Foto 2 de 10");
+    expect(host.querySelectorAll('[aria-label="Índice da galeria"] button')).toHaveLength(11);
+    clickButton(b => b.getAttribute("aria-label")?.startsWith("Foto 10: ") ?? false);
+    expect(host.querySelector("dialog[open] h2")?.textContent).toContain("Foto 10 de 10");
   });
 });

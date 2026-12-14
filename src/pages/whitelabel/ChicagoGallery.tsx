@@ -7,6 +7,12 @@ const photos = [
   { src: "/broadway/chicago/cena-370.jpg", label: "Elenco de Chicago em um número coreografado", credit: "Julieta Cervantes" },
   { src: "/broadway/chicago/cena-439.jpg", label: "Elenco no palco sob o letreiro iluminado de Chicago", credit: "Julieta Cervantes" },
   { src: "/broadway/chicago/arte-oficial.jpg", label: "Cartaz oficial de Chicago", credit: "Chicago · acervo Broadway Inbound" },
+  { src: "/broadway/chicago/cena-157.jpg", label: "Artista no palco em fotografia em preto e branco", credit: "Julieta Cervantes" },
+  { src: "/broadway/chicago/cena-1367.jpg", label: "Duas dançarinas em frente a uma cortina brilhante", credit: "Julieta Cervantes" },
+  { src: "/broadway/chicago/cena-131.jpg", label: "Elenco enquadrado por plumas vermelhas e azuis", credit: "Julieta Cervantes" },
+  { src: "/broadway/chicago/cena-96.jpg", label: "Duas artistas sob um holofote em cena em preto e branco", credit: "Julieta Cervantes" },
+  { src: "/broadway/chicago/cena-537.jpg", label: "Atriz ergue um jornal com a manchete Roxie Rocks Chicago", credit: "Julieta Cervantes" },
+  { src: "/broadway/chicago/cena-655.jpg", label: "Duas artistas no palco em fotografia em preto e branco", credit: "Julieta Cervantes" },
 ];
 const tile = "relative grid min-w-0 place-items-center overflow-hidden rounded-xl bg-[#160e13] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 const toolbar = "inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-3 py-2 text-sm text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-white";
@@ -36,15 +42,15 @@ export function ChicagoGallery({ videoId }: { videoId: string }) {
           </span>
         </button>
         <div className="grid grid-cols-2 grid-rows-2 gap-2">
-          {photos.slice(0,3).map((p,i) => (
+          {[0, 1, 5].map(i => { const p = photos[i]; return (
             <button key={p.src} type="button" className={tile + " min-h-24 sm:min-h-28"} aria-label={`Ampliar: ${p.label}`} onClick={ev => openGallery(i, ev.currentTarget)}>
               <img src={p.src} alt={p.label} className={imageClass} referrerPolicy="no-referrer" />
             </button>
-          ))}
-          <button type="button" className={tile + " min-h-24 sm:min-h-28"} onClick={ev => openGallery(0, ev.currentTarget)}>
+          ); })}
+          <button type="button" aria-label="Ver todas as fotos" className={tile + " min-h-24 sm:min-h-28"} onClick={ev => openGallery(0, ev.currentTarget)}>
             <img src={photos[3].src} alt="" className={imageClass} />
             <span className="absolute inset-0 bg-black/55" aria-hidden />
-            <span className="relative flex flex-col items-center gap-1 px-2 text-center text-xs font-semibold text-white sm:text-sm"><Images className="h-5 w-5" aria-hidden />Ver todas as fotos</span>
+            <span className="relative flex flex-col items-center gap-1 px-2 text-center text-xs font-semibold text-white sm:text-sm"><Images className="h-5 w-5" aria-hidden />Ver todas as fotos<span aria-hidden className="text-[11px] font-medium text-white/90">{photos.length} fotos + vídeo</span></span>
           </button>
         </div>
       </div>
@@ -64,6 +70,10 @@ export function ChicagoGallery({ videoId }: { videoId: string }) {
           {photo ? <span className="text-center text-xs">{photo.credit}</span> : <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer" className="text-xs underline">Abrir no YouTube</a>}
           <button type="button" className={toolbar} onClick={() => next(1)} aria-label="Próxima foto ou vídeo"><ChevronRight className="h-5 w-5" /></button>
         </div>
+        {open && <div role="group" aria-label="Índice da galeria" className="flex min-w-0 gap-2 overflow-x-auto border-t border-white/10 px-3 py-2">
+          <button type="button" aria-pressed={index === -1} onClick={() => setIndex(-1)} className="grid h-12 w-[4.5rem] shrink-0 place-items-center rounded-md border border-white/30 aria-pressed:border-white aria-pressed:bg-white/20 focus-visible:outline focus-visible:outline-white" aria-label="Vídeo oficial"><Play className="h-4 w-4" aria-hidden /></button>
+          {photos.map((item, i) => <button type="button" key={item.src} aria-label={`Foto ${i + 1}: ${item.label}`} aria-pressed={index === i} onClick={() => setIndex(i)} className="relative h-12 w-[4.5rem] shrink-0 overflow-hidden rounded-md border border-white/30 aria-pressed:border-white aria-pressed:ring-1 aria-pressed:ring-white focus-visible:outline focus-visible:outline-white"><img src={item.src} alt="" className={imageClass} loading="lazy" /></button>)}
+        </div>}
       </dialog>
     </section>
   );
