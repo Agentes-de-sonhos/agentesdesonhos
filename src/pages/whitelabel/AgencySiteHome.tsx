@@ -732,7 +732,7 @@ export default function AgencySiteHome({
       });
     }
     if (siteStandard && !mundoOfficial) {
-      const anchorIndex = resolved.findIndex(({ key }) => key === (karibu ? "flights" : "resorts"));
+      const anchorIndex = resolved.findIndex(({ key }) => key === "resorts");
       if (anchorIndex >= 0) {
         resolved.splice(anchorIndex + 1, 0, {
           key: BAGAGEM_FLIGHT_SEARCH_KEY, label: karibu ? "Encontre a sua próxima viagem" : "Encontre seu próximo voo", enabled: true, order: resolved[anchorIndex].order + 0.1,

@@ -108,7 +108,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     const { container } = home();
     const ids = Array.from(container.querySelectorAll<HTMLElement>("[data-bagagem-section]")).map((el) => el.dataset.bagagemSection);
     // Sem ofertas publicadas e sem artigos, esses dois blocos não aparecem.
-    expect(ids).toEqual(["flights", "bagagemFlightSearch", "destinations", "orlando", "authority", "modules", "resorts", "about", "differentials", "concierge", "faq", "newsletter"]);
+    expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "modules", "resorts", "bagagemFlightSearch", "about", "differentials", "concierge", "faq", "newsletter"]);
     const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
     expect(within(surface("bagagemFlightSearch")).getByRole("heading", { name: "Encontre a sua próxima viagem" })).toBeVisible();
     expect(screen.getAllByRole("heading", { name: "Encontre a sua próxima viagem" })).toHaveLength(1);
@@ -180,9 +180,12 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(rpc).toHaveBeenCalledWith("get_public_offers", { p_hostname: officialHosts[0] });
     expect(within(offerSection).queryByText(/Oferta da Karibu|somente de campanha|vencida|pausada|rascunho/)).toBeNull();
     expect(within(offerSection).getAllByRole("link").filter((el) => el.getAttribute("href")?.startsWith("/ofertas/"))).toHaveLength(6);
-    const firstSections = Array.from(document.querySelectorAll<HTMLElement>("[data-bagagem-section]"))
-      .slice(0, 3).map((el) => el.dataset.bagagemSection);
-    expect(firstSections).toEqual(["offers", "flights", "bagagemFlightSearch"]);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-bagagem-section]"))
+      .map((el) => el.dataset.bagagemSection);
+    expect(sections.slice(0, 2)).toEqual(["offers", "flights"]);
+    const resortIndex = sections.indexOf("resorts");
+    expect(resortIndex).toBeGreaterThan(1);
+    expect(sections.slice(resortIndex, resortIndex + 3)).toEqual(["resorts", "bagagemFlightSearch", "about"]);
     expect(document.getElementById("cotacao")!.compareDocumentPosition(offerSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(document.querySelectorAll("#ofertas")).toHaveLength(1);
     expect(rpc).not.toHaveBeenCalledWith("get_public_offers", { p_hostname: "immturismo.com.br" });
