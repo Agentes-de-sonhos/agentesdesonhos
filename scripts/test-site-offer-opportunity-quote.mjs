@@ -3,7 +3,7 @@ const { PGlite } = await import(process.env.PGLITE_MODULE || '@electric-sql/pgli
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const db = new PGlite();
-const ids = Object.fromEntries(Array.from(['owner','foreign','agent','agencyClient','stage','gramado','oneway','manual','ambiguous','noservices','legacy','foreignRequest','teamOpportunity'].entries(), ([i,k])=>[k,'00000000-0000-4000-8000-'+String(i+1).padStart(12,'0')]));
+const ids = Object.fromEntries(Array.from(['owner','foreign','agent','agencyClient','stage','gramado','oneway','manual','ambiguous','noservices','legacy','foreignRequest','teamOpportunity','threeNights','fourDays','explicitReturn','badDuration','monthTurn'].entries(), ([i,k])=>[k,'00000000-0000-4000-8000-'+String(i+1).padStart(12,'0')]));
 await db.exec(`
 CREATE SCHEMA auth;
 CREATE ROLE anon; CREATE ROLE authenticated;
@@ -26,11 +26,18 @@ const table=async q=> (await db.query(q)).rows;
 const call=async (id,form=null)=> (await db.query("SELECT public.create_quote_from_site_offer_opportunity($1,$2::jsonb) AS result",[id,form && JSON.stringify(form)])).rows[0].result;
 const snapshot={title:'Gramado de inverno', destination:'Gramado',travel_start:'2027-02-05', travel_end:'2027-02-10',currency:'BRL', price_from:1290,included_services:[{type:'Hospedagem',name:'Hotel exemplo',detail:'Café da manhã'},{type:'Traslado',name:'Aeroporto e hotel'},{type:'Seguro viagem',name:'Cobertura a confirmar'},{type:'Passagem aérea',name:'Aéreo'},{type:'Passeio',name:'City tour'},{type:'Outra inclusão',name:'Assistência'}]};
 await db.query('INSERT INTO public.clients VALUES ($1,$2,$3)',[ids.agencyClient,ids.owner,'Cliente fictício']);
-for(const name of ['gramado','oneway','manual','ambiguous','noservices','legacy','foreignRequest','teamOpportunity']){
+for(const name of ['gramado','oneway','manual','ambiguous','noservices','legacy','foreignRequest','teamOpportunity','threeNights','fourDays','explicitReturn','badDuration','monthTurn']){
  await db.query("INSERT INTO public.opportunities VALUES ($1,$2,$3,'Gramado','2027-02-05',null,2,1,null,$4,$5)",[ids[name],ids.owner,ids.agencyClient,name==='teamOpportunity' ? ids.agent : null,ids.stage]);
 }
 const request=async (name,data,owner=ids.owner)=> db.query('INSERT INTO public.agency_site_requests (agency_user_id,opportunity_id,offer_snapshot) VALUES ($1,$2,$3::jsonb)',[owner,ids[name],JSON.stringify(data)]);
-await request('gramado',snapshot);await request('oneway',{...snapshot,travel_end:null});await request('ambiguous',snapshot);await request('ambiguous',{...snapshot,title:'Outro pacote'});
+await request('gramado',snapshot);
+await request('threeNights',{...snapshot,travel_end:null,nights:3,days:9});
+await request('fourDays',{...snapshot,travel_end:null,days:4});
+await request('explicitReturn',{...snapshot,travel_end:'2027-02-07',nights:3});
+await request('badDuration',{...snapshot,travel_end:null,nights:'3 noites'});
+await db.query("UPDATE public.opportunities SET start_date='2027-02-27' WHERE id=$1",[ids.monthTurn]);
+await request('monthTurn',{...snapshot,travel_end:null,nights:3});
+await request('oneway',{...snapshot,travel_end:null});await request('ambiguous',snapshot);await request('ambiguous',{...snapshot,title:'Outro pacote'});
 await request('noservices',{...snapshot,included_services:[]});await request('legacy',snapshot);await request('foreignRequest',snapshot,ids.foreign);await request('teamOpportunity',snapshot);
 await setActor(ids.foreign);
 await assert.rejects(call(ids.gramado),e=>e.code==='42501');
@@ -41,6 +48,7 @@ assert.deepEqual(await call(ids.manual),{status:'not_offer'});
 assert.deepEqual(await call(ids.foreignRequest),{status:'not_offer'});
 assert.deepEqual(await call(ids.ambiguous),{status:'ambiguous'});
 assert.deepEqual(await call(ids.oneway),{status:'needs_period'});
+assert.deepEqual(await call(ids.badDuration),{status:'needs_period'});
 assert.equal((await table('SELECT * FROM public.quotes')).length,0);
 const initial=await call(ids.gramado);
 assert.equal(initial.status,'ready');assert.equal(initial.existing,false);
@@ -68,5 +76,11 @@ await assert.rejects(call(ids.teamOpportunity),e=>e.code==='42501');
 await db.query("SELECT set_config('app.deny','',false)");
 assert.equal((await call(ids.teamOpportunity)).status,'ready');
 await assert.rejects(call(ids.gramado),e=>e.code==='42501');
+await setActor(ids.owner);
+for (const [which,expected] of [['threeNights','2027-02-08'],['fourDays','2027-02-08'],['explicitReturn','2027-02-07'],['monthTurn','2027-03-02']]) {
+ assert.equal((await call(ids[which])).status,'ready');
+ assert.equal((await db.query('SELECT end_date::text AS end_date FROM public.quotes WHERE opportunity_id=$1',[ids[which]])).rows[0].end_date,expected);
+}
+console.log('Postgres: noites, dias, retorno explícito e virada de mês passaram.');
 console.log('Postgres: snapshot de Gramado, 6 serviços, datas incompletas, revisão, idempotência, oferta vazia, orçamento existente, múltiplas ofertas, isolamento e permissões passaram.');
 await db.close();

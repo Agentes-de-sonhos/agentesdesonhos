@@ -28,6 +28,7 @@ DECLARE
   v_adults integer;
   v_children integer;
   v_matches integer;
+  v_duration_nights integer;
 BEGIN
   -- Ignore browser-supplied catalog identifiers. Only use the exact stored request linked to this opportunity.
   SELECT * INTO v_op FROM public.opportunities WHERE id = p_opportunity_id;
@@ -84,6 +85,19 @@ BEGIN
   END IF;
   v_start := coalesce((p_form->>'start_date')::date, v_op.start_date, (v_snapshot->>'travel_start')::date);
   v_end := coalesce((p_form->>'end_date')::date, v_op.end_date, (v_snapshot->>'travel_end')::date);
+  -- The published departure plus N nights yields checkout/return after N calendar days.
+  -- Older or partner snapshots may have structured inclusive days instead of nights.
+  -- Never guess from a title, free text, a missing duration or a malformed number.
+  IF v_end IS NULL AND v_start IS NOT NULL AND isfinite(v_start) THEN
+    IF coalesce(v_snapshot->>'nights', '') ~ '^[1-9][0-9]{0,2}$' THEN
+      v_duration_nights := (v_snapshot->>'nights')::integer;
+    ELSIF coalesce(v_snapshot->>'days', '') ~ '^[1-9][0-9]{0,2}$' THEN
+      v_duration_nights := (v_snapshot->>'days')::integer - 1;
+    END IF;
+    IF v_duration_nights BETWEEN 0 AND 365 THEN
+      v_end := v_start + v_duration_nights;
+    END IF;
+  END IF;
   IF v_start IS NULL OR v_end IS NULL OR NOT isfinite(v_start) OR NOT isfinite(v_end) OR v_end < v_start THEN
     RETURN jsonb_build_object('status', 'needs_period');
   END IF;
