@@ -758,7 +758,7 @@ export function KanbanBoard() {
                                 title={`Expandir ${stage.name}`}
                                 aria-label={`Expandir coluna ${stage.name}`}
                                 className={cn(
-                                  "flex min-h-[14rem] w-11 flex-col items-center gap-3 self-start rounded-xl border py-3 text-foreground transition-colors hover:brightness-95",
+                                  "flex min-h-0 w-11 flex-1 flex-col items-center gap-3 self-start rounded-xl md:min-h-[14rem] md:flex-initial border py-3 text-foreground transition-colors hover:brightness-95",
                                   tokens.bg,
                                   tokens.border,
                                   dragOver?.stageId === stage.id && "ring-2 ring-primary/50"
@@ -773,7 +773,7 @@ export function KanbanBoard() {
                             ) : (
                             <div
                               className={cn(
-                                "flex w-full max-h-full min-h-0 min-w-0 flex-col self-start rounded-xl border p-3 transition-shadow",
+                                "flex w-full max-h-full min-h-0 min-w-0 flex-1 flex-col self-start rounded-xl md:flex-initial border p-3 transition-shadow",
                                 tokens.bg,
                                 tokens.border,
                                 isDragging && "shadow-xl ring-2 ring-primary/30"
@@ -800,7 +800,7 @@ export function KanbanBoard() {
                               />
                               </div>
 
-                              <div className="kanban-column-scroll -mx-1 min-h-0 min-w-0 flex-initial space-y-2.5 overflow-y-auto overscroll-contain px-1 py-1">
+                              <div className="kanban-column-scroll -mx-1 min-h-0 min-w-0 flex-1 space-y-2.5 md:flex-initial overflow-y-auto overscroll-contain px-1 py-1">
 
 
                                 {stageOpps.map((opportunity) => {
