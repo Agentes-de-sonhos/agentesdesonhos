@@ -850,6 +850,12 @@ export default function GerarOrcamento() {
 
   // `location.state` continua tendo prioridade e funcionando como antes.
   const opportunityPrefill = statePrefill ?? linkPrefill;
+  const opportunityStartDate = opportunityPrefill?.start_date;
+  const opportunityEndDate = opportunityPrefill?.end_date;
+  const needsOpportunityPeriod = Boolean(
+    opportunityPrefill?.opportunity_id &&
+    (!opportunityStartDate || !opportunityEndDate || opportunityEndDate < opportunityStartDate),
+  );
 
   const handleCreateQuote = async (formData: QuoteFormData) => {
     const newQuote = await createQuote({
@@ -863,7 +869,7 @@ export default function GerarOrcamento() {
   };
 
   /**
-   * Criação direta a partir de uma oportunidade: sem tela intermediária.
+   * Criação direta a partir de uma oportunidade com período completo.
    * Reutiliza orçamento já vinculado à oportunidade e protege contra duplo
    * clique / retry / corrida (guarda síncrona por oportunidade).
    */
@@ -878,7 +884,7 @@ export default function GerarOrcamento() {
     let active = true;
     (async () => {
       try {
-        const { data: existing } = await supabase
+        const { data: existing, error } = await supabase
           .from("quotes")
           .select("id")
           .eq("opportunity_id", opportunityId)
@@ -890,16 +896,22 @@ export default function GerarOrcamento() {
           navigate(nav.quote(existing.id), { replace: true });
           return;
         }
+        if (error) throw error;
+        // A oportunidade pode ter só a ida; o orçamento exige as duas datas.
+        // Preserve os dados preenchidos e deixe o agente informar o período.
+        const { start_date, end_date } = prefill;
+        if (!start_date || !end_date || end_date < start_date) return;
+
         const created = await createQuote({
           client_id: prefill.client_id,
           client_name: prefill.client_name,
           destination: prefill.destination || "",
-          start_date: prefill.start_date || null,
-          end_date: prefill.end_date || null,
+          start_date,
+          end_date,
           adults_count: prefill.adults_count ?? 1,
           children_count: prefill.children_count ?? 0,
           opportunity_id: opportunityId,
-        } as QuoteFormData);
+        });
         if (!active) return;
         incrementUsage();
         setDraftBanner(null);
@@ -1303,8 +1315,13 @@ export default function GerarOrcamento() {
                   )}
                 </CardHeader>
                 <CardContent className="p-6">
+                  {needsOpportunityPeriod && (
+                    <p className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
+                      Complete o período da viagem para criar o orçamento. Se for só ida, selecione essa opção no formulário.
+                    </p>
+                  )}
                   <QuoteClientForm
-                    key={aiPrefill ? `ai-${aiPendingTick}` : "base"}
+                    key={opportunityPrefill?.opportunity_id ?? (aiPrefill ? `ai-${aiPendingTick}` : "base")}
                     onSubmit={handleCreateQuote}
                     isLoading={isCreating}
                     defaults={
