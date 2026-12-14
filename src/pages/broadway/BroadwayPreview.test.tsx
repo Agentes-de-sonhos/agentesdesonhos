@@ -10,7 +10,7 @@ afterEach(()=>{act(()=>root.unmount());node.remove();vi.restoreAllMocks();});
 const render=(path:string)=>{history.replaceState({}, "",path);act(()=>root.render(<BroadwayPreview/>));};
 const click=(el:Element|null|undefined)=>{expect(el).toBeTruthy();act(()=>(el as HTMLElement).click());};
 describe("Private Broadway preview",()=>{
- it("lists five shows and handles missing slugs",()=>{render("/preview/broadway");expect(node.querySelectorAll("li")).toHaveLength(5);render("/preview/broadway/unknown");expect(node.textContent).toContain("não está disponível");});
+ it("lists the editorial catalog and handles missing slugs",()=>{render("/preview/broadway");expect(node.querySelectorAll("li")).toHaveLength(shows.length);expect(new Set(shows.map(show=>show.slug)).size).toBe(shows.length);render("/preview/broadway/unknown");expect(node.textContent).toContain("não está disponível");});
  for(const show of shows) it("shows the correct venue, chart, video and local quote for "+show.slug,()=>{
   const fetchSpy=vi.spyOn(globalThis,"fetch");
   render("/preview/broadway/"+show.slug);expect(node.querySelector("h1")?.textContent).toBe(show.title);

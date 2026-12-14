@@ -10,6 +10,7 @@ export type BroadwayShow = {
 
 import { chicago } from "./chicago";
 import { lote01 } from "./lote01";
+import { lote02 } from "./lote02";
 
 export const shows: readonly BroadwayShow[] = [
   {
@@ -23,4 +24,5 @@ export const shows: readonly BroadwayShow[] = [
     faq: [...chicago.faq, ["Há legendas em português?", "Chicago é apresentado em inglês. A produção anuncia legendas em português pelo GalaPro em sessões elegíveis. Confirme disponibilidade e eventual custo antes de reservar."]],
   },
   ...lote01,
+  ...lote02,
 ];
