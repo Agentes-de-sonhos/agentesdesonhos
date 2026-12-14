@@ -75,6 +75,8 @@ export interface TravelFile {
   updated_at: string;
   /** Campos da Central de Reservas (cadastro manual). */
   origin: TravelFileOrigin;
+  /** Presente quando o processo veio de um pedido de pacote no site. */
+  source_site_request_id?: string | null;
   contractor_type: TravelFileContractorType;
   company_id: string | null;
   contact_client_id: string | null;

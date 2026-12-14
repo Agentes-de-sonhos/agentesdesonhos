@@ -459,6 +459,7 @@ export default function ProcessoReserva() {
   const next = nextFileStatus(file.status);
   // Reservas cadastradas à mão podem ter dados e serviços editados aqui.
   const isManual = file.origin === "manual";
+  const isSitePackage = Boolean(file.source_site_request_id);
   /**
    * Solicitação recebida do site, no fluxo unificado e ainda não convertida:
    * a etapa da agência é reconfirmar cada serviço antes da venda.
@@ -528,6 +529,7 @@ export default function ProcessoReserva() {
             Processo de reserva nº {file.file_number_display}
           </h1>
           <Badge variant="secondary">{FILE_STATUS_LABELS[file.status]}</Badge>
+          {isSitePackage && <Badge variant="outline">Pacote solicitado no site</Badge>}
           {file.revision > 1 && <Badge variant="outline">Revisão {file.revision}</Badge>}
           <span className="text-xs text-muted-foreground">
             Etapa {fileStatusStep(file.status) || "—"} de 7
@@ -644,7 +646,7 @@ export default function ProcessoReserva() {
               unifiedV2 && ["sale_confirmed", "in_operation"].includes(next)
             ) && (
               <Button size="sm" className="gap-2" onClick={() => updateFileStatus(next)}>
-                Avançar para {FILE_STATUS_LABELS[next]}
+                {isSitePackage && file.status === "request_received" && next === "awaiting_reconfirmation" ? "Iniciar reconfirmação" : `Avançar para ${FILE_STATUS_LABELS[next]}`}
                 <ArrowRight className="h-4 w-4" />
               </Button>
             )}
@@ -743,7 +745,7 @@ export default function ProcessoReserva() {
                   </span>
 
                 ))}
-              {canManage && (
+              {canManage && !isSitePackage && (
                 <Button
                   variant="outline"
                   size="sm"
@@ -805,7 +807,7 @@ export default function ProcessoReserva() {
                     </Badge>
                   )}
                   {!reconfirmationMode && service.is_required && <Badge variant="outline">Obrigatório</Badge>}
-                  {isManual && canManage && (
+                  {isManual && canManage && service.snapshot?.site_package !== true && (
                     <Button
                       variant="ghost"
                       size="sm"
@@ -848,6 +850,10 @@ export default function ProcessoReserva() {
                   )}
                 </div>
 
+
+                {service.snapshot?.site_package === true && (
+                  <SitePackageInclusions snapshot={service.snapshot} />
+                )}
 
                 {reconfirmationMode && (pendingByService[service.id]?.length ?? 0) > 0 && (
                   <div
@@ -1380,5 +1386,35 @@ export default function ProcessoReserva() {
         )}
       </div>
     </DashboardLayout>
+  );
+}
+
+function SitePackageInclusions({ snapshot }: { snapshot: Record<string, unknown> }) {
+  const inclusions: { label: string; detail: string }[] = Array.isArray(snapshot.included_services)
+    ? snapshot.included_services.flatMap((value: unknown) => {
+        if (!value || typeof value !== "object") return [];
+        const row = value as Record<string, unknown>;
+        const name = typeof row.name === "string" ? row.name.trim() : "";
+        const type = typeof row.type === "string" ? row.type.trim() : "";
+        const detail = typeof row.detail === "string" ? row.detail.trim() : "";
+        const label = type && name && type.toLowerCase() !== name.toLowerCase() ? `${type}: ${name}` : name || type;
+        return label ? [{ label, detail }] : [];
+      })
+    : [];
+  return (
+    <div className="mt-3 space-y-2 rounded-lg border border-border/50 bg-muted/20 p-3 text-sm">
+      {typeof snapshot.description === "string" && <p className="whitespace-pre-line text-muted-foreground">{snapshot.description}</p>}
+      {inclusions.length > 0 && (
+        <>
+          <p className="font-medium">O que está incluído</p>
+          <ul className="list-disc space-y-0.5 pl-5">
+            {inclusions.map((item, index) => <li key={index}>{item.label}{item.detail && ` · ${item.detail}`}</li>)}
+          </ul>
+        </>
+      )}
+      <p className="text-xs text-muted-foreground">
+        Valor solicitado é uma estimativa. Confirme disponibilidade, taxas e tarifas infantis antes de registrar a venda.
+      </p>
+    </div>
   );
 }
