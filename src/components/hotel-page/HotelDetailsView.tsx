@@ -244,7 +244,7 @@ export function HotelDetailsView({
                 Ver avaliações <ChevronRight className="h-4 w-4" />
               </a>
               <ReviewsCarousel reviews={g.reviews?.length ? g.reviews.slice(0, 5) : g.featuredReview ? [g.featuredReview] : []} />
-              {g.verifiedAt && <p className="mt-4 text-xs text-muted-foreground">Fonte: Google Maps · consultado em {g.verifiedAt.split("-").reverse().join("/")}</p>}
+              {g.verifiedAt && <p className="mt-4 text-xs text-muted-foreground">Fonte: {g.source ?? "Google Maps"} · consultado em {g.verifiedAt.split("-").reverse().join("/")}</p>}
             </section>
           )}
 

@@ -33,6 +33,8 @@ export interface HotelGoogleData {
   illustrative?: boolean;
   /** Date of the manually verified Google snapshot, never a live-update claim. */
   verifiedAt?: string;
+  /** Source of the snapshot when it differs from Google Maps. */
+  source?: "Google Travel";
 }
 
 export interface HotelPageData {
