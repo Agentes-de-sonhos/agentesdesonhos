@@ -15,7 +15,7 @@ describe("Chicago quote period controls", () => {
     const month = screen.getByRole("combobox", {name:"Mês desejado"}) as HTMLSelectElement;
     expect(month.options).toHaveLength(14);
     expect(screen.queryByLabelText("Data exata", {selector:"input"})).toBeNull();
-    fireEvent.click(screen.getByRole("button",{name:"Data exata"}));
+    fireEvent.click(screen.getByRole("button",{name:"Data exata",exact:true}));
     const day = screen.getByLabelText("Data exata", {selector:"input"}) as HTMLInputElement;
     expect(day.type).toBe("date");
     expect(day.max.startsWith(month.options[13].value)).toBe(true);
@@ -31,7 +31,7 @@ describe("Chicago quote period controls", () => {
     HTMLDialogElement.prototype.showModal = function() { this.setAttribute("open",""); };
     HTMLDialogElement.prototype.close = function() { this.removeAttribute("open"); this.dispatchEvent(new Event("close")); };
     render(<InnovatiChicagoPilot hostname="www.innovati.tur.br" />);
-    const map = screen.getByRole("button",{name:"Ver mapa"});
+    const map = screen.getByRole("button",{name:"Ver mapa",exact:true});
     fireEvent.click(map);
     const dialog = screen.getByRole("dialog",{name:"Ambassador Theatre · assentos"});
     expect(dialog.querySelector("img")?.getAttribute("src")).toContain("Ambassador-Theatre-Seating-Chart");

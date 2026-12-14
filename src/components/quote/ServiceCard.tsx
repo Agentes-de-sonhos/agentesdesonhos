@@ -59,6 +59,7 @@ function formatDate(dateStr: string) {
 
 function getServiceDescription(service: QuoteService): string {
   const data = service.service_data as any;
+  if (data.offer_inclusion) return data.inclusion_detail || "Incluído na oferta";
   switch (service.service_type) {
     case "flight": return `${data.origin_city} → ${data.destination_city} (${data.airline})`;
     case "hotel": return `${data.hotel_name} - ${data.city}`;
@@ -77,6 +78,7 @@ function getServiceDescription(service: QuoteService): string {
 function getServiceDetails(service: QuoteService, currency: QuoteCurrency = 'BRL'): string[] {
   const data = service.service_data as any;
   const details: string[] = [];
+  if (data.offer_inclusion) return details;
   switch (service.service_type) {
     case "flight":
       details.push(`Ida: ${formatDate(data.departure_date)}`);

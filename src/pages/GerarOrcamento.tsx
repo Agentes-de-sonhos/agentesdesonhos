@@ -421,7 +421,7 @@ export default function GerarOrcamento() {
   const location = useLocation();
   const { toast } = useToast();
   const { user } = useAuth();
-  const { quotes, isLoading: quotesLoading, createQuote, isCreating, ensureQuotePublicLink, deleteQuote, duplicateQuote, isDuplicating } = useQuotes();
+  const { quotes, isLoading: quotesLoading, createQuote, isCreating, ensureQuotePublicLink, publishQuote, isPublishing, deleteQuote, duplicateQuote, isDuplicating } = useQuotes();
   const {
     quote, addService, updateService, deleteService, reorderServices, isAddingService,
     createSection, renameSection, deleteSection, reorderSections, saveServiceLayout, isSavingSections,
@@ -430,7 +430,7 @@ export default function GerarOrcamento() {
   // Seção destino quando o usuário cria um serviço a partir de uma seção
   const [pendingSectionId, setPendingSectionId] = useState<string | null>(null);
   const [sectionServicePickerOpen, setSectionServicePickerOpen] = useState(false);
-  const { canUse: canCreateQuote, remaining: quotesRemaining, hasLimit, incrementUsage } = useDailyLimit("quote_generator");
+  const { canUse: canCreateQuote, remaining: quotesRemaining, hasLimit, isLoading: quoteLimitLoading, incrementUsage } = useDailyLimit("quote_generator");
 
   // Persist UI state in sessionStorage so tab switches don't lose progress
   const storageKey = id ? `quote-editor-${id}` : null;
@@ -850,8 +850,63 @@ export default function GerarOrcamento() {
 
   // `location.state` continua tendo prioridade e funcionando como antes.
   const opportunityPrefill = statePrefill ?? linkPrefill;
+  const opportunityStartDate = opportunityPrefill?.start_date;
+  const opportunityEndDate = opportunityPrefill?.end_date;
+  const needsOpportunityPeriod = Boolean(
+    opportunityPrefill?.opportunity_id &&
+    (!opportunityStartDate || !opportunityEndDate || opportunityEndDate < opportunityStartDate),
+  );
+
+  type OfferFlow = "checking" | "standard" | "needs_period" | "blocked";
+  const [siteOfferFlow, setSiteOfferFlow] = useState<{ id: string; phase: OfferFlow; message?: string }>();
+  const [siteOfferRetry, setSiteOfferRetry] = useState(0);
+  const [savingSiteOffer, setSavingSiteOffer] = useState(false);
+  const siteOfferSubmitting = useRef(false);
+  const flow = siteOfferFlow?.id === opportunityPrefill?.opportunity_id ? siteOfferFlow : undefined;
+  const waitingForOfferCheck = Boolean(opportunityPrefill?.opportunity_id &&
+    (!flow || flow.phase === "checking" || flow.phase === "blocked"));
+
+  const requestSiteOfferQuote = async (opportunityId: string, form?: QuoteFormData) => {
+    const { data, error } = await (supabase as any).rpc("create_quote_from_site_offer_opportunity", {
+      p_opportunity_id: opportunityId,
+      ...(form ? { p_form: {
+        client_id: form.client_id,
+        start_date: form.start_date,
+        end_date: form.end_date,
+        destination: form.destination,
+        adults_count: form.adults_count,
+        children_count: form.children_count,
+      } } : {}),
+    });
+    if (error) throw error;
+    return data as { status: "not_offer" | "needs_period" | "ambiguous" | "ready"; quote_id?: string; existing?: boolean };
+  };
 
   const handleCreateQuote = async (formData: QuoteFormData) => {
+    if (waitingForOfferCheck || siteOfferSubmitting.current) return;
+    if (flow?.phase === "needs_period") {
+      siteOfferSubmitting.current = true;
+      setSavingSiteOffer(true);
+      try {
+        const offer = await requestSiteOfferQuote(flow.id, formData);
+        if (offer.status !== "ready" || !offer.quote_id) {
+          toast({ title: "Não foi possível importar o pacote", description: "Confira o período e a solicitação vinculada.", variant: "destructive" });
+          return;
+        }
+        if (!offer.existing) incrementUsage();
+        queryClient.invalidateQueries({ queryKey: ["quotes"] });
+        queryClient.invalidateQueries({ queryKey: ["offer-requests"] });
+        setDraftBanner(null);
+        navigate(nav.quote(offer.quote_id), { replace: true });
+      } catch {
+        toast({ title: "Não foi possível importar o pacote", description: "Tente novamente. Nenhum orçamento vazio será criado.", variant: "destructive" });
+      } finally {
+        siteOfferSubmitting.current = false;
+        setSavingSiteOffer(false);
+      }
+      return;
+    }
+
     const newQuote = await createQuote({
       ...formData,
       opportunity_id: opportunityPrefill?.opportunity_id || formData.opportunity_id || null,
@@ -863,7 +918,7 @@ export default function GerarOrcamento() {
   };
 
   /**
-   * Criação direta a partir de uma oportunidade: sem tela intermediária.
+   * Criação direta a partir de uma oportunidade com período completo.
    * Reutiliza orçamento já vinculado à oportunidade e protege contra duplo
    * clique / retry / corrida (guarda síncrona por oportunidade).
    */
@@ -872,13 +927,14 @@ export default function GerarOrcamento() {
     if (id) return;
     const prefill = opportunityPrefill;
     const opportunityId = prefill?.opportunity_id;
-    if (!opportunityId || !prefill?.client_id || !prefill?.client_name) return;
-    if (autoQuoteRef.current === opportunityId) return;
+    if (!opportunityId || !prefill) return;
+    if (quoteLimitLoading || autoQuoteRef.current === opportunityId) return;
     autoQuoteRef.current = opportunityId;
     let active = true;
+    setSiteOfferFlow({ id: opportunityId, phase: "checking" });
     (async () => {
       try {
-        const { data: existing } = await supabase
+        const { data: existing, error } = await supabase
           .from("quotes")
           .select("id")
           .eq("opportunity_id", opportunityId)
@@ -890,30 +946,64 @@ export default function GerarOrcamento() {
           navigate(nav.quote(existing.id), { replace: true });
           return;
         }
+        if (error) throw error;
+        if (!canCreateQuote) {
+          setSiteOfferFlow({ id: opportunityId, phase: "blocked", message: "Limite diário de orçamentos atingido." });
+          return;
+        }
+
+        const offer = await requestSiteOfferQuote(opportunityId);
+        if (!active) return;
+        if (offer.status === "ready" && offer.quote_id) {
+          if (!offer.existing) incrementUsage();
+          queryClient.invalidateQueries({ queryKey: ["quotes"] });
+          queryClient.invalidateQueries({ queryKey: ["offer-requests"] });
+          setDraftBanner(null);
+          navigate(nav.quote(offer.quote_id), { replace: true });
+          return;
+        }
+        if (offer.status === "needs_period") {
+          setSiteOfferFlow({ id: opportunityId, phase: "needs_period" });
+          return;
+        }
+        if (offer.status !== "not_offer") {
+          setSiteOfferFlow({ id: opportunityId, phase: "blocked", message: "Confira em Ofertas qual solicitação pertence a este orçamento." });
+          return;
+        }
+        setSiteOfferFlow({ id: opportunityId, phase: "standard" });
+        // A oportunidade pode ter só a ida; o orçamento exige as duas datas.
+        // Preserve os dados preenchidos e deixe o agente informar o período.
+        const { start_date, end_date } = prefill;
+        if (!prefill.client_id || !prefill.client_name || !start_date || !end_date || end_date < start_date) return;
+
         const created = await createQuote({
           client_id: prefill.client_id,
           client_name: prefill.client_name,
           destination: prefill.destination || "",
-          start_date: prefill.start_date || null,
-          end_date: prefill.end_date || null,
+          start_date,
+          end_date,
           adults_count: prefill.adults_count ?? 1,
           children_count: prefill.children_count ?? 0,
           opportunity_id: opportunityId,
-        } as QuoteFormData);
+        });
         if (!active) return;
         incrementUsage();
         setDraftBanner(null);
         navigate(nav.quote(created.id), { replace: true });
       } catch {
-        // Falha de criação automática cai no formulário manual desta tela.
-        autoQuoteRef.current = null;
+        if (!active) return;
+        // Never fall back to an empty quote when origin lookup fails.
+        setSiteOfferFlow(prev => prev?.id === opportunityId && prev.phase === "standard"
+          ? prev
+          : { id: opportunityId, phase: "blocked", message: "Não foi possível consultar a oferta vinculada. Tente novamente." });
       }
     })();
     return () => {
       active = false;
+      if (autoQuoteRef.current === opportunityId) autoQuoteRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, opportunityPrefill?.opportunity_id, opportunityPrefill?.client_id]);
+  }, [id, opportunityPrefill?.opportunity_id, opportunityPrefill?.client_id, quoteLimitLoading, canCreateQuote, siteOfferRetry]);
 
 
   /**
@@ -1017,13 +1107,13 @@ export default function GerarOrcamento() {
   // público silenciosamente ao abrir o editor. Uma única vez por registro.
   const ensuredLinkRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!quote?.id || (quote as any).share_token) return;
+    if (!quote?.id || quote.created_from_site_offer || quote.share_token) return;
     if (ensuredLinkRef.current === quote.id) return;
     ensuredLinkRef.current = quote.id;
     ensureQuotePublicLink(quote.id).catch(() => {
       ensuredLinkRef.current = null;
     });
-  }, [quote?.id, (quote as any)?.share_token, ensureQuotePublicLink]);
+  }, [quote?.id, quote?.created_from_site_offer, quote?.share_token, ensureQuotePublicLink]);
 
 
   const handleEditService = (service: QuoteService) => {
@@ -1303,10 +1393,31 @@ export default function GerarOrcamento() {
                   )}
                 </CardHeader>
                 <CardContent className="p-6">
+                  {flow?.phase === "checking" && (
+                    <p className="mb-4 text-sm text-muted-foreground" role="status">Conferindo a oferta vinculada…</p>
+                  )}
+                  {flow?.phase === "blocked" && (
+                    <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg border p-3 text-sm" role="status">
+                      {flow.message}
+                      <Button type="button" variant="outline" size="sm" onClick={() => setSiteOfferRetry(n => n + 1)}>Tentar novamente</Button>
+                    </div>
+                  )}
+                  {flow?.phase === "needs_period" && (
+                    <p className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
+                      Complete o período da viagem. Os serviços do pacote serão incluídos ao criar o orçamento.
+                    </p>
+                  )}
+                  {flow?.phase !== "needs_period" && needsOpportunityPeriod && (
+                    <p className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
+                      Complete o período da viagem para criar o orçamento. Se for só ida, selecione essa opção no formulário.
+                    </p>
+                  )}
                   <QuoteClientForm
-                    key={aiPrefill ? `ai-${aiPendingTick}` : "base"}
+                    key={opportunityPrefill?.opportunity_id ?? (aiPrefill ? `ai-${aiPendingTick}` : "base")}
                     onSubmit={handleCreateQuote}
-                    isLoading={isCreating}
+                    isLoading={isCreating || savingSiteOffer}
+                    submitDisabled={waitingForOfferCheck}
+                    lockClient={flow?.phase === "needs_period"}
                     defaults={
                       aiPrefill && !opportunityPrefill
                         ? { client_id: null, client_name: null, destination: aiPrefill.destination, start_date: aiPrefill.start_date, end_date: aiPrefill.end_date, adults_count: aiPrefill.adults_count, children_count: aiPrefill.children_count }
@@ -1492,7 +1603,15 @@ export default function GerarOrcamento() {
           <div className="min-w-0 space-y-4">
             <QuoteStepsGuide
               steps={QUOTE_STEPS}
-              actions={!quote.share_token ? (
+              actions={quote.created_from_site_offer && !quote.share_token ? (
+                <Button size="sm" disabled={isPublishing || !(Number(quote.total_amount) > 0)}
+                  onClick={() => {
+                    if (blockForFareReview() || blockForFareSync()) return;
+                    publishQuote(quote.id).catch(() => undefined);
+                  }}>
+                  Publicar orçamento
+                </Button>
+              ) : !quote.share_token ? (
                 <TooltipProvider delayDuration={150}>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -1507,6 +1626,12 @@ export default function GerarOrcamento() {
               ) : undefined}
             />
 
+
+            {quote.created_from_site_offer && !quote.share_token && (
+              <p className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
+                {quote.services?.length ? "Serviços trazidos da oferta solicitada no site." : "A oferta solicitada não tinha serviços detalhados."} Revise os serviços, confirme a disponibilidade e preencha o preço antes de publicar.
+              </p>
+            )}
 
             {/* 1. Adicionar serviços */}
             <QuoteStepCard
