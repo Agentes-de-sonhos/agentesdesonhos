@@ -1,13 +1,18 @@
 import { useRef, useState, type FormEvent } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Clock3, MapPin, Play, Ticket, Users, X, ZoomIn } from "lucide-react";
-import { chicago } from "./chicago";
+import { chicago } from "@/lib/broadway/chicagoPilot";
+import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
+import { agencySiteHref } from "@/lib/agencyContextLink";
+import { chicagoRequest, isChicagoInnovatiHost } from "@/lib/broadway/chicagoRequest";
 
 const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#a91e41] px-5 py-3 text-sm font-semibold text-white hover:bg-[#831531] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
 const secondary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#d6cbd0] bg-white px-4 py-2 text-sm font-semibold text-[#551b2c] hover:bg-[#faf2f5] focus-visible:outline focus-visible:outline-2";
 const field = "mt-2 min-h-11 w-full min-w-0 rounded-xl border border-[#d6cbd0] bg-white px-3 py-2 font-normal text-[#201920]";
 const icons = [Clock3, Users, CalendarDays, Ticket];
 
-export default function ChicagoPreview() {
+export default function InnovatiChicagoPilot({ hostname }: { hostname: string }) {
+  const { state, error, submit } = useAgencySiteRequest(hostname);
+  const sending = useRef(false);
   const [slide, setSlide] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [summary, setSummary] = useState("");
@@ -20,21 +25,19 @@ export default function ChicagoPreview() {
     setPlaying(false);
     setSlide((i + slides.length) % slides.length);
   }
-  function simulate(event: FormEvent<HTMLFormElement>) {
+  async function request(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const values = new FormData(event.currentTarget);
-    const date = String(values.get("date") ?? "").split("-").reverse().join("/");
-    setSummary(`${values.get("tickets")} ingresso(s) · ${date} · ${values.get("sector")}`);
+    if (sending.current || !isChicagoInnovatiHost(hostname) || !isChicagoInnovatiHost(window.location.hostname)) return;
+    const payload = chicagoRequest(new FormData(event.currentTarget));
+    if (!payload) { setSummary("Confira os dados de contato, a data, a quantidade e o consentimento."); return; }
+    sending.current = true;
+    setSummary("");
+    try { await submit(payload); }
+    finally { sending.current = false; }
   }
 
   return (
     <div className="min-h-screen bg-[#fbf9f8] text-[#211a20]">
-      <header className="border-b border-[#ece2e6] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <p className="flex items-center gap-2 font-semibold"><Ticket aria-hidden className="h-5 w-5 text-[#a91e41]" /> Experiências em Nova York</p>
-          <span className="rounded-full bg-[#f5e8ec] px-3 py-1 text-xs font-semibold text-[#721a35]">Prévia para aprovação</span>
-        </div>
-      </header>
       <main className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 md:pt-12">
         <p className="text-xs font-bold uppercase tracking-[.22em] text-[#951b3a]">Musical · Broadway</p>
         <h1 className="mt-2 font-serif text-5xl font-semibold leading-none tracking-tight sm:text-7xl">{chicago.title}</h1>
@@ -48,7 +51,7 @@ export default function ChicagoPreview() {
             {photo ? <img src={photo.file} alt={photo.alt} className="absolute inset-0 h-full w-full object-contain" /> : playing ? (
               <iframe className="absolute inset-0 h-full w-full" src={`https://www.youtube-nocookie.com/embed/${chicago.videoId}?autoplay=1`} title="Chicago: vídeo oficial do musical" referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             ) : <>
-              <img src={chicago.gallery[0].file} alt="" className="absolute inset-0 h-full w-full object-contain" />
+              <p className="sr-only">Trailer de Chicago, o musical</p>
               <button type="button" onClick={() => setPlaying(true)} className="z-10 inline-flex items-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-bold text-[#54182b] shadow-xl hover:bg-[#fff3f6]"><Play className="h-4 w-4 fill-current" aria-hidden /> Assistir ao vídeo oficial</button>
             </>}
           </div>
@@ -57,7 +60,7 @@ export default function ChicagoPreview() {
             {slides.map((label, i) => <button key={label} aria-pressed={slide === i} onClick={() => go(i)} type="button" className={slide === i ? primary : secondary}>{label}</button>)}
             <button className={secondary} aria-label="Próximo item" onClick={() => go(slide + 1)}><ChevronRight className="h-4 w-4" /></button>
           </div>
-          <p className="mt-2 text-xs leading-relaxed text-[#65535d]">Imagens: produção de Chicago / <a className="underline" href={chicago.mediaKit} target="_blank" rel="noreferrer">Broadway Inbound</a>. {slide === 0 && <a href={`https://www.youtube.com/watch?v=${chicago.videoId}`} target="_blank" rel="noreferrer" className="underline">Abrir vídeo no YouTube</a>}</p>
+          <p className="mt-2 text-xs leading-relaxed text-[#65535d]">Fotos oficiais: <a className="underline" href={chicago.mediaKit} target="_blank" rel="noreferrer">abrir galeria da produção</a>. {slide === 0 && <a href={`https://www.youtube.com/watch?v=${chicago.videoId}`} target="_blank" rel="noreferrer" className="underline">Abrir vídeo no YouTube</a>}</p>
         </section>
 
         <section id="cotacao" className="mt-8 scroll-mt-6 rounded-2xl border border-[#eadde2] bg-white p-5 sm:p-7">
@@ -66,16 +69,27 @@ export default function ChicagoPreview() {
             <a className={secondary} href="#assentos">Comparar setores</a>
           </div>
           <p className="mt-2 text-sm text-[#58494f]">Informe a data e a quantidade de ingressos. Preços e lugares são confirmados por sessão.</p>
-          <form className="mt-5" onSubmit={simulate} onChange={() => setSummary("")}>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <form className="mt-5" onSubmit={request} onChange={() => setSummary("")}>
+            <fieldset disabled={state === "submitting" || state === "success"} className="space-y-4"><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <label className="min-w-0 text-sm font-semibold">Data desejada<input className={field} name="date" type="date" required /></label>
               <label className="min-w-0 text-sm font-semibold">Ingressos<input className={field} name="tickets" type="number" min={1} max={200} defaultValue={2} required /></label>
               <label className="min-w-0 text-sm font-semibold">Setor de preferência<select className={field} name="sector" defaultValue="Sem preferência"><option>Sem preferência</option><option>Orquestra</option><option>Mezanino dianteiro</option><option>Mezanino traseiro</option></select></label>
               <label className="min-w-0 text-sm font-semibold">Flexibilidade<select className={field} name="flex"><option>Posso considerar datas próximas</option><option>Só nessa data</option></select></label>
             </div>
             <details className="mt-4"><summary className="cursor-pointer text-sm font-medium text-[#752039]">Idades, acessibilidade ou outras preferências</summary><label className="mt-3 block text-sm font-semibold">Observações opcionais<textarea className={field} name="notes" rows={2} maxLength={300} placeholder="Ex.: lugares juntos ou necessidade de assento acessível" /></label></details>
-            <div className="mt-5 flex flex-wrap items-center gap-4"><button className={primary} type="submit"><Ticket className="h-4 w-4" aria-hidden /> Simular solicitação</button><p className="text-xs text-[#65535d]">Demonstração: nenhum pedido será enviado.</p></div>
-            {summary && <p role="status" className="mt-4 rounded-xl bg-[#f8eef2] px-4 py-3 text-sm"><strong>Simulação concluída.</strong> {summary}. Nada foi enviado.</p>}
+            <div className="grid gap-4 sm:grid-cols-3">
+            <label className="text-sm font-semibold">Seu nome<input className={field} name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
+            <label className="text-sm font-semibold">WhatsApp<input className={field} name="phone" type="tel" maxLength={24} autoComplete="tel" /></label>
+            <label className="text-sm font-semibold">E-mail<input className={field} name="email" type="email" maxLength={160} autoComplete="email" /></label>
+          </div>
+          <p className="text-xs text-[#65535d]">Informe pelo menos um contato.</p>
+          <input aria-hidden="true" className="hidden" name="website" tabIndex={-1} autoComplete="off" />
+          <label className="block text-sm"><input type="checkbox" name="consent" required className="mr-2" />Autorizo a Innovati Travel a usar meus dados para responder à cotação conforme a <a className="underline" href={agencySiteHref("/politicasdeprivacidade")} target="_blank" rel="noreferrer">Política de Privacidade</a>.</label>
+          <button className={primary} type="submit"><Ticket className="h-4 w-4" aria-hidden /> {state === "submitting" ? "Enviando…" : "Solicitar cotação à Innovati Travel"}</button>
+          </fieldset>
+          {state === "success" && <p role="status" className="mt-4 text-sm font-semibold">Pedido recebido pela Innovati Travel. A equipe entrará em contato para confirmar as opções.</p>}
+          {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
+            {summary && <p role="status" className="mt-4 rounded-xl bg-[#f8eef2] px-4 py-3 text-sm">{summary}</p>}
           </form>
         </section>
 
@@ -106,7 +120,7 @@ export default function ChicagoPreview() {
         </div>
 
         <section id="perguntas" className="mt-10 scroll-mt-6"><h2 className="font-serif text-3xl font-semibold">Perguntas frequentes</h2><div className="mt-4 divide-y divide-[#eee4e8] rounded-2xl border border-[#eadde2] bg-white px-5">{chicago.faq.map(([q,a]) => <details key={q} className="py-4"><summary className="cursor-pointer font-semibold text-[#54182b]">{q}</summary><p className="mt-2 max-w-[72ch] text-sm leading-relaxed text-[#58494f]">{a}</p></details>)}</div></section>
-        <footer className="mt-8 text-xs leading-relaxed text-[#65535d]">Informações consultadas em 14/12/2026 no <a href={chicago.supplier} target="_blank" rel="noreferrer" className="underline">Broadway Inbound</a> e na <a href={chicago.venueSource} target="_blank" rel="noreferrer" className="underline">Shubert Organization</a>. Prévia sem conexão com vendas, reservas ou CRM.</footer>
+        <footer className="mt-8 text-xs leading-relaxed text-[#65535d]">Informações consultadas em 14/12/2026 no <a href={chicago.supplier} target="_blank" rel="noreferrer" className="underline">Broadway Inbound</a> e na <a href={chicago.venueSource} target="_blank" rel="noreferrer" className="underline">Shubert Organization</a>. Cotação sem compromisso; não emite ingressos nem efetua cobrança.</footer>
       </main>
     </div>
   );

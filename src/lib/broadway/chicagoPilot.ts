@@ -5,15 +5,12 @@ export const chicago = {
   address: "219 West 49th Street, Nova York, NY 10019",
   supplier: "https://www.broadwayinbound.com/shows/chicago",
   venueSource: "https://shubert.nyc/theatres/ambassador/",
-  mediaKit: "https://www.broadwayinbound.com/media-galleries",
+  mediaKit: "https://shubertticketing.egnyte.com/fl/yrbcJMHFFHfM",
   seats: "https://www.broadwayinbound.com/product-resources/Ambassador-Theatre-Seating-Chart-Full-060916.gif",
   maps: "https://www.google.com/maps/search/?api=1&query=Ambassador%20Theatre%20219%20West%2049th%20Street%20New%20York",
   mapsEmbed: "https://maps.google.com/maps?q=Ambassador%20Theatre%2C%20219%20West%2049th%20Street%2C%20New%20York&z=16&output=embed",
   videoId: "jfVloQwuO0I",
-  gallery: [
-    { file: "/broadway/chicago/elenco.jpg", label: "Cena de Chicago", alt: "Elenco de Chicago no palco, em foto oficial da produção" },
-    { file: "/broadway/chicago/arte-oficial.jpg", label: "Cartaz oficial", alt: "Material promocional oficial do musical Chicago" },
-  ],
+  gallery: [] as { file: string; label: string; alt: string }[],
   facts: [
     { label: "Duração", value: "2h30", note: "Inclui 15 min de intervalo" },
     { label: "Idade recomendada", value: "A partir de 13 anos", note: "Menores de 4 anos não entram" },
@@ -44,6 +41,7 @@ export const chicago = {
     ["O ingresso dá acesso aos bastidores?", "Não. Atividades educativas para grupos são propostas separadas e dependem de consulta."],
     ["Preciso comprar dez ingressos?", "Dez é o mínimo informado pelo Broadway Inbound para cotação de grupo. Você pode pedir opções para menos pessoas; as condições são diferentes."],
     ["Quando vale a pena consultar ingressos?", "Assim que souber as datas da viagem, principalmente se quiser lugares juntos ou um setor específico. Não há garantia de disponibilidade antecipada."],
+    ["Há legendas em português?", "A produção informa legendas em português pelo GalaPro. Confirme no aplicativo a disponibilidade para a sessão e se há custo antes de comprar."],
     ["Há opções de acessibilidade?", "O teatro informa lugares para cadeirantes na orquestra e opções de assento com braço móvel. Informe suas necessidades na cotação para confirmar os recursos e lugares disponíveis na sessão."],
   ],
 } as const;
