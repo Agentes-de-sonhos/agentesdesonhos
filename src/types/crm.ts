@@ -69,6 +69,9 @@ export interface Opportunity {
   children_count: number;
   children_ages?: number[] | null;
   estimated_value: number;
+  site_offer_booking_id?: string | null;
+  site_offer_booking_status?: import("./travelFile").TravelFileStatus | null;
+  site_offer_currency?: string | null;
   notes: string | null;
   stage: OpportunityStage;
   stage_id: string | null;

@@ -511,6 +511,7 @@ export function useTravelFileMutations(fileId?: string) {
     queryClient.invalidateQueries({ queryKey: ["travel-files-page"] });
     queryClient.invalidateQueries({ queryKey: ["travel-files-summary"] });
     queryClient.invalidateQueries({ queryKey: ["agency-admin-dashboard"] });
+    queryClient.invalidateQueries({ queryKey: ["opportunities"] });
   };
 
   const setStatus = useMutation({

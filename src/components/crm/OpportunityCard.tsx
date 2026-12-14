@@ -90,6 +90,7 @@ import {
   useOpportunityNotesCounts,
   useOpportunityLabelAssignments,
 } from "@/hooks/useOpportunityExtras";
+import { FILE_STATUS_LABELS } from "@/lib/travelFiles";
 import { STAGE_LABELS, STAGE_COLORS, STAGE_TEXT_COLORS, CLIENT_STATUS_LABELS, type Opportunity, type OpportunityStage } from "@/types/crm";
 import { cn } from "@/lib/utils";
 import { parseLocalDate } from "@/lib/dateParsing";
@@ -107,10 +108,10 @@ interface OpportunityCardProps {
 }
 
 
-function formatCurrency(value: number) {
+function formatCurrency(value: number, currency = "BRL") {
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",
-    currency: "BRL",
+    currency: /^[A-Z]{3}$/.test(currency) ? currency : "BRL",
   }).format(value);
 }
 
@@ -512,6 +513,11 @@ export function OpportunityCard({
                   </DropdownMenuItem>
                 )}
 
+                {opportunity.site_offer_booking_id && can("reservations.view") && (
+                  <DropdownMenuItem onClick={() => setShowDetails(true)}>
+                    <ClipboardList className="mr-2 h-4 w-4" /> Abrir solicitação de reserva
+                  </DropdownMenuItem>
+                )}
                 {hasBookingRequest && (
                   <DropdownMenuItem
                     onClick={() => {
@@ -583,9 +589,17 @@ export function OpportunityCard({
                 )}
               </div>
               <span className="text-sm font-bold text-foreground">
-                {formatCurrency(opportunity.estimated_value)}
+                {formatCurrency(opportunity.estimated_value, opportunity.site_offer_currency ?? "BRL")}
               </span>
             </div>
+
+            {opportunity.site_offer_booking_id && can("reservations.view") && (
+              <button type="button" className="inline-flex max-w-full items-center gap-1 text-left text-xs font-medium text-primary hover:underline"
+                aria-haspopup="dialog" onClick={() => setShowDetails(true)}>
+                <ClipboardList className="h-3.5 w-3.5 shrink-0" />
+                Reserva: {opportunity.site_offer_booking_status ? FILE_STATUS_LABELS[opportunity.site_offer_booking_status] : "Solicitação recebida"}
+              </button>
+            )}
 
             {/* Time in stage - subtle */}
             <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-border/50">
