@@ -38,7 +38,7 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
 
   return (
     <div className="min-h-screen bg-[#fbf9f8] text-[#211a20]">
-      <main className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 md:pt-12">
+      <div className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 md:pt-12">
         <p className="text-xs font-bold uppercase tracking-[.22em] text-[#951b3a]">Musical · Broadway</p>
         <h1 className="mt-2 font-serif text-5xl font-semibold leading-none tracking-tight sm:text-7xl">{chicago.title}</h1>
         <a href="#localizacao" className="mt-3 inline-flex items-start gap-2 text-sm text-[#58494f] hover:underline"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {chicago.venue} · West 49th Street, Nova York</a>
@@ -121,7 +121,7 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
 
         <section id="perguntas" className="mt-10 scroll-mt-6"><h2 className="font-serif text-3xl font-semibold">Perguntas frequentes</h2><div className="mt-4 divide-y divide-[#eee4e8] rounded-2xl border border-[#eadde2] bg-white px-5">{chicago.faq.map(([q,a]) => <details key={q} className="py-4"><summary className="cursor-pointer font-semibold text-[#54182b]">{q}</summary><p className="mt-2 max-w-[72ch] text-sm leading-relaxed text-[#58494f]">{a}</p></details>)}</div></section>
         <footer className="mt-8 text-xs leading-relaxed text-[#65535d]">Informações consultadas em 14/12/2026 no <a href={chicago.supplier} target="_blank" rel="noreferrer" className="underline">Broadway Inbound</a> e na <a href={chicago.venueSource} target="_blank" rel="noreferrer" className="underline">Shubert Organization</a>. Cotação sem compromisso; não emite ingressos nem efetua cobrança.</footer>
-      </main>
+      </div>
     </div>
   );
 }
