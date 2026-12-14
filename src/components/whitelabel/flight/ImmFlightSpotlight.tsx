@@ -338,7 +338,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
         </div>}
         {!full && !splitSearch && searchBox}
         {splitSearch && searchTarget && createPortal(
-          <section id="encontre-seu-proximo-voo" aria-labelledby="bagagem-flight-search-title" className={`scroll-mt-28 text-slate-950${bardelliSearchPilot ? " bg-primary/[0.06]" : ""}`}>
+          <section id="encontre-seu-proximo-voo" aria-labelledby="bagagem-flight-search-title" className={`scroll-mt-28 text-slate-950${agency === "karibu" ? " bg-blue-50" : bardelliSearchPilot ? " bg-primary/[0.06]" : ""}`}>
             <div className={`${container} ${bardelliSearchPilot ? "py-7 md:py-10" : "pb-10 md:pb-14"}`}>{searchBox}</div>
           </section>,
           searchTarget,

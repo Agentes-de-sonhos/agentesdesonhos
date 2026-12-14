@@ -112,6 +112,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
     expect(within(surface("bagagemFlightSearch")).getByRole("heading", { name: "Encontre a sua próxima viagem" })).toBeVisible();
     expect(screen.getAllByRole("heading", { name: "Encontre a sua próxima viagem" })).toHaveLength(1);
+    expect(surface("bagagemFlightSearch").querySelector("section")).toHaveClass("bg-blue-50");
     expect(surface("destinations")).not.toHaveClass("wl-bagagem-home-tint");
     expect(surface("orlando")).toHaveClass("wl-bagagem-home-tint");
     expect(surface("authority")).toHaveClass("wl-bagagem-season");
@@ -121,7 +122,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(container.querySelector("#ofertas")).toBeNull();
     expect(container.querySelector("#rodape img[alt^='Logo ']")?.parentElement).not.toHaveClass("shadow");
   });
-  it("opens the chosen destinations and renders the Karibu fleet, Club Med and hotel list", () => {
+  it("opens the chosen destinations and keeps Club Med and the hotel list without the Disney fleet on the home", () => {
     const { container } = home();
     expect(container.querySelector('[data-destination="vilagale"]')).toHaveAttribute("href", "#vila-gale-brasil");
     expect(container.querySelector('[data-destination="temporada-brasileira"]')).toHaveAttribute("href", "#autoridade");
@@ -130,9 +131,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(within(hotels).getAllByRole("listitem", { hidden: true })).toHaveLength(6);
     expect(hotels.querySelector('a[href="/resorts-brasil/vila-gale-mares"]')).toBeInTheDocument();
     expect(hotels).not.toHaveTextContent(/Collection|Vila Galé Salvador/);
-    const fleet = screen.getByRole("region", { name: "Disney Cruise Line" });
-    expect(within(fleet).getAllByRole("link")).toHaveLength(8);
-    expect(within(fleet).getByRole("link", { name: "Disney Adventure" })).toHaveAttribute("href", "/cruzeiros/disney-cruise-line/disney-adventure");
+    expect(screen.queryByRole("region", { name: "Disney Cruise Line" })).not.toBeInTheDocument();
     expect(screen.getByTestId("club-med-snow-home")).toBeVisible();
     expect(screen.getByTestId("destination-credits")).toHaveTextContent("Rebecca Searle");
     expect(screen.getByText("Turquia", { selector: "h3" })).toBeVisible();

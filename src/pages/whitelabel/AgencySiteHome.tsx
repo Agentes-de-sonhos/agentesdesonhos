@@ -1,4 +1,4 @@
-import { KaribuVilaGale, KaribuDisneyFleet } from "@/components/whitelabel/KaribuTravelSections";
+import { KaribuVilaGale } from "@/components/whitelabel/KaribuTravelSections";
 import { KARIBU_TRAVEL_PHOTOS } from "@/lib/karibuTravelHighlights";
 import { standardFlightAgency, usesSiteStandard } from "@/lib/siteStandard";
 import { BagagemHighlightPhotoCredits } from "@/components/whitelabel/BagagemHighlightPhotoCredits";
@@ -1227,10 +1227,7 @@ export default function AgencySiteHome({
 
       case "modules":
         if (karibu && profile.clubMedSnowHome?.enabled) {
-          return <Fragment key={key}>
-            <KaribuDisneyFleet container={container} />
-            <ClubMedSnowHomeSection config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle desktopVideoRight />
-          </Fragment>;
+          return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle desktopVideoRight />;
         }
         if (profile.key === "immOfficial") {
           return <AgencyOffersHomeSection key={key} hostname={info.hostname} container={container} />;
