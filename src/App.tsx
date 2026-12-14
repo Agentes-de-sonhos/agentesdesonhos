@@ -169,7 +169,6 @@ const ProcessoReserva = lazy(() => import("./pages/ProcessoReserva"));
 const CentralReservas = lazy(() => import("./pages/CentralReservas"));
 const ProximasViagens = lazy(() => import("./pages/ProximasViagens"));
 const Sorteador = lazy(() => import("./pages/Sorteador"));
-const CardCaptureQuickAccess = lazy(() => import("./pages/CardCaptureQuickAccess"));
 const CadastroFornecedor = lazy(() => import("./pages/CadastroFornecedor"));
 const CadastroGuia = lazy(() => import("./pages/CadastroGuia"));
 const GuideDetail = lazy(() => import("./pages/GuideDetail"));
@@ -342,7 +341,6 @@ const App = () => {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/convite/:token" element={<AceitarConvite />} />
             <Route path="/criar-cartao" element={<CriarCartao />} />
-            <Route path="/captura-cartao/:token" element={<CardCaptureQuickAccess />} />
             <Route path="/certificate-test" element={<CertificateTest />} />
             {/* SiteLab — laboratório privado, sempre ANTES dos catch-alls dinâmicos. */}
             {/* Prévias técnicas ADS: fixtures locais isoladas; só no host id-preview, demais hosts = 404. */}

@@ -19300,10 +19300,6 @@ export type Database = {
         }[]
       }
       same_agency_as: { Args: { _owner: string }; Returns: boolean }
-      save_card_capture_via_token: {
-        Args: { _data: Json; _token: string }
-        Returns: string
-      }
       save_product_landing_notifications: {
         Args: { p_config: Json; p_landing_id: string }
         Returns: Json
@@ -19704,7 +19700,6 @@ export type Database = {
       }
       unaccent: { Args: { "": string }; Returns: string }
       user_agency_id: { Args: { _uid: string }; Returns: string }
-      validate_quick_access_token: { Args: { _token: string }; Returns: string }
       verify_trip_access: {
         Args: { p_password: string; p_token: string }
         Returns: Json

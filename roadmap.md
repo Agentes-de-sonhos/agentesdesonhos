@@ -41,3 +41,8 @@
 - [x] Reorganizar o cadastro em cinco etapas com progresso, mantendo verificação, teste grátis e aviso único na conclusão (servidor inalterado).
 - [x] Conferir no computador e celular, com respostas do servidor simuladas: código incorreto/expirado, correção de e-mail, e-mail já cadastrado, Voltar e clique duplo (uma única conclusão).
 - [ ] Conferir um cadastro real de ponta a ponta com código recebido por e-mail: depende de uma caixa de e-mail real.
+
+## Leitor de cartões e Raio-X (dez/2026)
+- [x] Exigir login e acesso válido no Raio-X de hotéis.
+- [x] Remover o leitor de cartões do painel, das rotas e do servidor.
+- [ ] Apagar os 19 cartões lidos, os links de acesso rápido e as funções do leitor no banco.

@@ -16,7 +16,7 @@ export interface RoutePermission {
 export const PUBLIC_ROUTE_PREFIXES = [
   '/auth', '/onboarding', '/reset-password', '/convite', '/cadastro',
   '/orcamento', '/roteiro', '/viagem', '/fatura', '/c/', '/v/', '/lp/',
-  '/formulario', '/pesquisa', '/playbook', '/ativar-cartao', '/captura-cartao',
+  '/formulario', '/pesquisa', '/playbook', '/ativar-cartao',
   '/politicasdeprivacidade', '/termosdeuso', '/blog', '/planos',
   '/desconto30off', '/experiencias', '/demonstracao-crm', '/cadastro-fornecedor', '/cadastro-guia',
   '/.lovable', '/certificate-test',

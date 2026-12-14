@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -12,7 +12,30 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  const json = (body: unknown, status: number) =>
+    new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
   try {
+    // Only signed-in agents with valid platform access may spend Google Places / AI quota.
+    const authHeader = req.headers.get("Authorization") ?? "";
+    if (!authHeader.toLowerCase().startsWith("bearer ")) {
+      return json({ error: "Faça login para usar o Raio-X do Hotel." }, 401);
+    }
+    const userClient = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: authHeader } },
+      auth: { persistSession: false },
+    });
+    const { data: claimsData, error: claimsError } = await userClient.auth
+      .getClaims(authHeader.slice(7).trim())
+      .catch(() => ({ data: null, error: new Error("invalid token") }));
+    if (claimsError || !claimsData?.claims?.sub || claimsData.claims.role !== "authenticated") {
+      return json({ error: "Sessão inválida. Entre novamente para usar o Raio-X do Hotel." }, 401);
+    }
+    const { data: hasAccess, error: accessError } = await userClient.rpc("has_platform_access");
+    if (accessError || hasAccess !== true) {
+      return json({ error: "Sua conta não tem acesso ao Raio-X do Hotel." }, 403);
+    }
+
     const { hotel_name, city, country, place_id: inputPlaceId, force_update } = await req.json();
 
     if (!inputPlaceId && (!hotel_name || !city)) {

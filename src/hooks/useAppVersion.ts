@@ -115,7 +115,6 @@ export function isPublicUpdateContext(): boolean {
     "/pesquisa/",
     "/lp/",
     "/experiencias/",
-    "/captura-cartao/",
     "/cadastro/",
     "/cadastro-fornecedor",
     "/cadastro-guia",

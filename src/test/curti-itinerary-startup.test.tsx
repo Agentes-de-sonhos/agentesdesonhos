@@ -164,7 +164,7 @@ it("never covers internal app pages with the public document opening", async () 
   const app = readFileSync("src/App.tsx", "utf8");
   const documents = new Set(["orcamento", "roteiro", "viagem", "c", "v"]);
   const prefixes = [...app.matchAll(/path="\/([a-z0-9-]+)\/:[A-Za-z]+"/g)].map((m) => m[1]).filter((p) => !documents.has(p));
-  expect(prefixes).toEqual(expect.arrayContaining(["reservas", "captura-cartao", "mentorias", "cursos"]));
+  expect(prefixes).toEqual(expect.arrayContaining(["reservas", "mentorias", "cursos"]));
   for (const prefix of prefixes) {
     expect(isPlatformDocumentPath("app.agentesdesonhos.com.br", `/${prefix}/3f2b8c1e-9a4d-4c6b-8e21-0a1b2c3d4e5f`), prefix).toBe(false);
   }

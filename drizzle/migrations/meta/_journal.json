@@ -603,6 +603,13 @@
       "when": 1797197790552,
       "tag": "0085_restrict_shared_content_to_valid_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1797259490787,
+      "tag": "0086_retire_card_reader_access",
+      "breakpoints": true
     }
   ]
 }
