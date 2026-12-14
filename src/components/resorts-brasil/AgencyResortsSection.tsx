@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { VILA_GALE_BRAND_IMAGE, vilaGaleUnit } from "@/lib/vilaGaleResortBrand";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -182,7 +183,12 @@ export function AgencyResortsSection({
                     <span className="absolute left-2 top-2 z-[5] rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">Destaque</span>
                   )}
                   <div className="wl-resort-logo-box flex h-32 items-center justify-center px-5">
-                    {logo ? (
+                    {!logo && vilaGaleUnit(r.slug) ? (
+                        <div className="flex flex-col items-center gap-2 text-center">
+                          <img src={VILA_GALE_BRAND_IMAGE} alt="Vila Galé" loading="lazy" className="h-14 max-w-32 object-contain" />
+                          <span className="text-sm font-semibold text-foreground">{vilaGaleUnit(r.slug)}</span>
+                        </div>
+                      ) : logo ? (
                       <img src={logo} alt={`Logotipo ${name}`} loading="lazy" className="wl-resort-logo max-h-24 w-full object-contain transition duration-300 group-hover:scale-105" />
                     ) : (
                       <span className="text-center font-display text-base text-foreground">{name}</span>
