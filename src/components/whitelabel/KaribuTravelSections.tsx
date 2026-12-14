@@ -1,4 +1,5 @@
-import { ArrowRight, Ship } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, Ship } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
@@ -11,6 +12,11 @@ const VILA_GALE_HOME_PHOTO: Readonly<Record<string, number>> = {
 };
 
 export function KaribuVilaGale({ container, onQuote }: { container: string; onQuote: () => void }) {
+  const [active, setActive] = useState(0);
+  const count = VILA_GALE_RESORTS.length;
+  const { hotel, uf } = VILA_GALE_RESORTS[active];
+  const photo = hotel.photos[VILA_GALE_HOME_PHOTO[hotel.slug] ?? 0] ?? hotel.photos[0];
+  const move = (step: number) => setActive(index => (index + step + count) % count);
   return (
     <section id="vila-gale-brasil" aria-labelledby="karibu-vila-gale-title" className="scroll-mt-32 border-b border-border/60 bg-background py-12 md:py-16">
       <div className={container}>
@@ -25,23 +31,29 @@ export function KaribuVilaGale({ container, onQuote }: { container: string; onQu
             <Button type="button" onClick={onQuote} className="mt-6 min-h-11 max-w-full whitespace-normal text-left">Cotar hospedagem com a Karibu <ArrowRight className="ml-2 size-4 shrink-0" aria-hidden /></Button>
           </div>
           <div className="min-w-0">
-            <ul aria-label="Seis resorts Vila Galé no Brasil" className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
-              {VILA_GALE_RESORTS.map(({ hotel, uf }) => {
-                const photo = hotel.photos[VILA_GALE_HOME_PHOTO[hotel.slug] ?? 0] ?? hotel.photos[0];
-                return (
-                  <li key={hotel.slug} className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card">
-                    {photo && <img src={photo.url} alt={photo.alt} loading="lazy" decoding="async" width={640} height={360} className="aspect-video w-full bg-muted object-cover" />}
-                    <div className="p-4">
-                      <p className="text-xs text-muted-foreground">{hotel.city} · {uf}</p>
-                      <h3 className="mt-1 font-semibold leading-snug">{hotel.name}</h3>
-                      <a href={agencySiteHref(`/resorts-brasil/${hotel.slug}`)} aria-label={`Ver mais sobre o hotel: ${hotel.name}`} className="mt-2 inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                        Ver mais sobre o hotel <ArrowRight className="size-4 shrink-0" aria-hidden />
-                      </a>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <div role="region" aria-roledescription="carrossel" aria-label="Resorts Vila Galé" className="min-w-0">
+              <article id="karibu-vila-gale-card" className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card">
+                {photo && <img key={photo.url} src={photo.url} alt={photo.alt} loading="lazy" decoding="async" width={640} height={360} className="aspect-video w-full bg-muted object-cover" />}
+                <div className="p-4">
+                  <p className="text-xs text-muted-foreground">{hotel.city} · {uf}</p>
+                  <h3 className="mt-1 font-semibold leading-snug">{hotel.name}</h3>
+                  <a href={agencySiteHref(`/resorts-brasil/${hotel.slug}`)} aria-label={`Ver mais sobre o hotel: ${hotel.name}`} className="mt-2 inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    Ver mais sobre o hotel <ArrowRight className="size-4 shrink-0" aria-hidden />
+                  </a>
+                </div>
+              </article>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <Button type="button" variant="outline" aria-label="Resort anterior" aria-controls="karibu-vila-gale-card" className="min-h-11 gap-1 px-2 sm:px-3" onClick={() => move(-1)}>
+                  <ChevronLeft className="size-4 shrink-0" aria-hidden /> Anterior
+                </Button>
+                <p aria-live="polite" aria-atomic="true" className="shrink-0 text-center text-sm font-medium tabular-nums text-muted-foreground">
+                  {active + 1} de {count}<span className="sr-only">: {hotel.name}</span>
+                </p>
+                <Button type="button" variant="outline" aria-label="Próximo resort" aria-controls="karibu-vila-gale-card" className="min-h-11 gap-1 px-2 sm:px-3" onClick={() => move(1)}>
+                  Próximo <ChevronRight className="size-4 shrink-0" aria-hidden />
+                </Button>
+              </div>
+            </div>
             <p className="mt-3 text-xs text-muted-foreground">Fotos: Acervo oficial Vila Galé.</p>
           </div>
         </div>

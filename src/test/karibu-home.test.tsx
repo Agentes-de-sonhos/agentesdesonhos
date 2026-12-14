@@ -160,12 +160,20 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(container.querySelector('[data-destination="temporada-brasileira"]')).toHaveAttribute("href", "#autoridade");
     expect(container.querySelector('[data-destination="orlando-disney"]')).toHaveAttribute("href", "/disney");
     const hotels = screen.getByRole("region", { name: "Vila Galé no Brasil" });
-    expect(within(hotels).getAllByRole("listitem", { hidden: true })).toHaveLength(6);
-    const hotelCards = within(hotels).getByRole("list", { name: "Seis resorts Vila Galé no Brasil" });
-    expect(within(hotelCards).getAllByRole("img")).toHaveLength(6);
-    for (const slug of ["angra", "cabo", "cumbuco", "mares", "touros", "alagoas"]) {
-      expect(hotelCards.querySelector(`a[href="/resorts-brasil/vila-gale-${slug}"]`)).toHaveTextContent("Ver mais sobre o hotel");
+    const carousel = within(hotels).getByRole("region", { name: "Resorts Vila Galé" });
+    const nextResort = within(carousel).getByRole("button", { name: "Próximo resort" });
+    const prevResort = within(carousel).getByRole("button", { name: "Resort anterior" });
+    const slugs = ["angra", "cabo", "cumbuco", "mares", "touros", "alagoas"];
+    for (const [index, slug] of slugs.entries()) {
+      expect(within(carousel).getAllByRole("article")).toHaveLength(1);
+      expect(within(carousel).getAllByRole("img")).toHaveLength(1);
+      expect(carousel.querySelector(`a[href="/resorts-brasil/vila-gale-${slug}"]`)).toHaveTextContent("Ver mais sobre o hotel");
+      expect(carousel.querySelector("[aria-live=polite]")).toHaveTextContent(`${index + 1} de 6`);
+      fireEvent.click(nextResort);
     }
+    expect(carousel.querySelector('a[href="/resorts-brasil/vila-gale-angra"]')).toBeInTheDocument();
+    fireEvent.click(prevResort);
+    expect(carousel.querySelector('a[href="/resorts-brasil/vila-gale-alagoas"]')).toBeInTheDocument();
     expect(hotels).toHaveTextContent("Acervo oficial Vila Galé");
     expect(hotels).not.toHaveTextContent(/Collection|Vila Galé Salvador/);
     expect(screen.queryByRole("region", { name: "Disney Cruise Line" })).not.toBeInTheDocument();
