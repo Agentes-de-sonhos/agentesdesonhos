@@ -10,6 +10,7 @@ import { ChicagoGallery } from "./ChicagoGallery";
 const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4";
 const secondary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-primary/30 bg-background px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/5 focus-visible:outline focus-visible:outline-2";
 const field = "mt-2 min-h-11 w-full min-w-0 rounded-xl border border-input bg-background px-3 py-2 font-normal text-[#201920]";
+const kickerStyle = { color: "var(--wl-innovati-logo-orange, #F88C0D)" };
 const icons = [Clock3, Users, CalendarDays, Ticket];
 
 export default function InnovatiChicagoPilot({ hostname }: { hostname: string }) {
@@ -40,14 +41,14 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
   return (
     <div className="min-h-screen bg-[#fbf9f8] text-[#211a20]">
       <div className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 md:pt-12">
-        <p className={AGENCY_SECTION_EYEBROW_CLASS}>Musical · Broadway</p>
+        <p className={AGENCY_SECTION_EYEBROW_CLASS} style={kickerStyle}>Musical · Broadway</p>
         <h1 className="mt-2 font-serif text-5xl font-semibold leading-none tracking-tight sm:text-7xl">{chicago.title}</h1>
         <a href="#localizacao" className="mt-3 inline-flex items-start gap-2 text-sm text-[#58494f] hover:underline"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {chicago.venue} · West 49th Street, Nova York</a>
         <ChicagoGallery videoId={chicago.videoId} />
 
         <section id="cotacao" className="mt-8 scroll-mt-6 rounded-2xl border border-[#eadde2] bg-white p-5 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div><p className={AGENCY_SECTION_EYEBROW_CLASS}>Planeje sua ida</p><h2 className="mt-1 font-serif text-3xl font-semibold">Solicite uma cotação</h2></div>
+            <div><p className={AGENCY_SECTION_EYEBROW_CLASS} style={kickerStyle}>Planeje sua ida</p><h2 className="mt-1 font-serif text-3xl font-semibold">Solicite uma cotação</h2></div>
             <a className={secondary} href="#assentos">Comparar setores</a>
           </div>
           <p className="mt-2 text-sm text-[#58494f]">Informe o mês e a quantidade de ingressos. Se já souber o dia, você pode incluir a data exata.</p>
@@ -95,7 +96,7 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           <section id="assentos" className="scroll-mt-6 rounded-2xl border border-[#eadde2] bg-white p-5 sm:p-6">
-            <p className={AGENCY_SECTION_EYEBROW_CLASS}>Escolha seu setor</p><h2 className="mt-1 font-serif text-3xl font-semibold">Mapa de assentos</h2>
+            <p className={AGENCY_SECTION_EYEBROW_CLASS} style={kickerStyle}>Escolha seu setor</p><h2 className="mt-1 font-serif text-3xl font-semibold">Mapa de assentos</h2>
             <p className="mt-2 text-sm text-[#58494f]">Orquestra no nível do palco; mezanino dianteiro e traseiro no piso superior. É uma planta do teatro, não um mapa de disponibilidade.</p>
             <button ref={seatButton} type="button" onClick={() => {setZoom(false);seatDialog.current?.showModal();}} aria-label="Ampliar mapa oficial de assentos" className="mt-4 block w-full overflow-hidden rounded-xl border border-[#eadde2] bg-white text-center focus-visible:outline">
               <img src={chicago.seats} alt="Planta do Ambassador Theatre: palco, orquestra e mezanino" className="h-56 w-full object-contain p-2" loading="lazy" />
@@ -108,7 +109,7 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
             </dialog>
           </section>
           <section id="localizacao" className="scroll-mt-6 rounded-2xl border border-[#eadde2] bg-white p-5 sm:p-6">
-            <p className={AGENCY_SECTION_EYEBROW_CLASS}>Como chegar</p><h2 className="mt-1 font-serif text-3xl font-semibold">{chicago.venue}</h2><p className="mt-2 text-sm text-[#58494f]">{chicago.address}</p>
+            <p className={AGENCY_SECTION_EYEBROW_CLASS} style={kickerStyle}>Como chegar</p><h2 className="mt-1 font-serif text-3xl font-semibold">{chicago.venue}</h2><p className="mt-2 text-sm text-[#58494f]">{chicago.address}</p>
             <iframe src={chicago.mapsEmbed} title="Localização do Ambassador Theatre no Google Maps" className="mt-4 h-56 w-full rounded-xl border border-[#eadde2]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
             <a href={chicago.maps} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary underline" target="_blank" rel="noreferrer"><MapPin className="h-4 w-4" aria-hidden /> Abrir no Google Maps</a>
           </section>

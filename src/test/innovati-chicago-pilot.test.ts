@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { chicagoRequest, isChicagoInnovatiHost } from "@/lib/broadway/chicagoRequest";
+import { CHICAGO_PILOT_PATH, CHICAGO_LEGACY_PATH, chicagoRequest, isChicagoInnovatiHost } from "@/lib/broadway/chicagoRequest";
 const date = new Date("2026-12-14T16:00:00Z");
 const fields = () => { const f = new FormData(); for (const [key, value] of Object.entries({name:"Pessoa Fictícia", email:"test@example.invalid", month:"2027-01", date:"2027-01-15",tickets:"2",sector:"Orquestra",flex:"Só nessa data",consent:"on"})) f.set(key, value); return f; };
 describe("Innovati Chicago pilot",()=>{
+  it("keeps the verified public path and legacy alias",()=>{
+    expect(CHICAGO_PILOT_PATH).toBe("/shows/broadway/chicago");
+    expect(CHICAGO_LEGACY_PATH).toBe("/broadway/chicago");
+  });
   it("allows only the two real Innovati hosts",()=>{
     expect(["innovati.tur.br","www.innovati.tur.br"].every(isChicagoInnovatiHost)).toBe(true);
     expect(["briefing-24-v1.preview.local","imm.tur.br","innovati.tur.br.example.org","localhost"].some(isChicagoInnovatiHost)).toBe(false);
