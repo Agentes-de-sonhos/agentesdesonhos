@@ -6,7 +6,7 @@
 import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.20.0";
 
 // src/lib/mcp/tools/list-clients.ts
-import { createClient } from "npm:@supabase/supabase-js@^2.93.3";
+import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z } from "npm:zod@^3.23.8";
 function supabaseForUser(ctx) {
@@ -44,7 +44,7 @@ var list_clients_default = defineTool({
 });
 
 // src/lib/mcp/tools/list-quotes.ts
-import { createClient as createClient2 } from "npm:@supabase/supabase-js@^2.93.3";
+import { createClient as createClient2 } from "npm:@supabase/supabase-js@2.95.0";
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z2 } from "npm:zod@^3.23.8";
 function supabaseForUser2(ctx) {
@@ -79,7 +79,7 @@ var list_quotes_default = defineTool2({
 });
 
 // src/lib/mcp/tools/list-trips.ts
-import { createClient as createClient3 } from "npm:@supabase/supabase-js@^2.93.3";
+import { createClient as createClient3 } from "npm:@supabase/supabase-js@2.95.0";
 import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z3 } from "npm:zod@^3.23.8";
 function supabaseForUser3(ctx) {
@@ -117,7 +117,7 @@ var list_trips_default = defineTool3({
 });
 
 // src/lib/mcp/tools/list-itineraries.ts
-import { createClient as createClient4 } from "npm:@supabase/supabase-js@^2.93.3";
+import { createClient as createClient4 } from "npm:@supabase/supabase-js@2.95.0";
 import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.0";
 import { z as z4 } from "npm:zod@^3.23.8";
 function supabaseForUser4(ctx) {
@@ -152,7 +152,7 @@ var list_itineraries_default = defineTool4({
 import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.20.0";
 
 // src/lib/mcp/tools/_admin.ts
-import { createClient as createClient5 } from "npm:@supabase/supabase-js@^2.93.3";
+import { createClient as createClient5 } from "npm:@supabase/supabase-js@2.95.0";
 function callerClient(ctx) {
   return createClient5(process.env.SUPABASE_URL, process.env.SUPABASE_PUBLISHABLE_KEY, {
     global: { headers: { Authorization: `Bearer ${ctx.getToken()}` } },

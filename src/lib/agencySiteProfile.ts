@@ -1539,7 +1539,6 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
   innovatiOfficial: {
     ...INNOVATI_PREVIEW_PROFILE,
     key: "innovatiOfficial",
-    nav: [...(INNOVATI_PREVIEW_PROFILE.nav ?? []), { label: "Chicago na Broadway", to: CHICAGO_PILOT_PATH }],
     hero: INNOVATI_PREVIEW_PROFILE.hero?.map((slide) => {
       if (slide.order === 1) return {
         ...slide,
