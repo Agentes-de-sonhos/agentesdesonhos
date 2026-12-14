@@ -9,6 +9,11 @@ import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
 import { isKaribuServiceLanding } from "@/lib/agencyServiceLandings";
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 
+const KARIBU_RCA_CARNIVAL_SLUGS = new Set([
+  "carnaval-2027-gramado", "carnaval-2027-bonito", "carnaval-2027-foz-do-iguacu",
+  "carnaval-2027-jericoacoara", "carnaval-2027-buenos-aires", "carnaval-2027-santiago-do-chile",
+]);
+
 export function AgencyOffersHomeSection({ hostname, container }: { hostname: string; container: string }) {
   const { data = [], isLoading, isError } = usePublicOffers(hostname);
   const replica = hasReplicatedOffersHome(hostname);
@@ -16,9 +21,15 @@ export function AgencyOffersHomeSection({ hostname, container }: { hostname: str
   const standard = usesSiteStandard(resolveSiteProfile(hostname).key);
   const karibu = isKaribuServiceLanding(hostname);
   const useImmStyle = isImmHostname(hostname) || replica || karibu;
-  const offers = data.filter((offer) => offerInChannel(offer, "ofertas")
+  const eligible = data.filter((offer) => offerInChannel(offer, "ofertas")
     && (!(replica || standard) || (offer.status === "published"
-      && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now())))).slice(0, karibu ? 6 : 3);
+      && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now()))));
+  // Preserve catalogue order within each group; never pull offers from another domain.
+  const prioritized = karibu ? [
+    ...eligible.filter(({ slug }) => KARIBU_RCA_CARNIVAL_SLUGS.has(slug)),
+    ...eligible.filter(({ slug }) => !KARIBU_RCA_CARNIVAL_SLUGS.has(slug)),
+  ] : eligible;
+  const offers = prioritized.slice(0, karibu ? 6 : 3);
   return (
     <section id="ofertas" className="wl-soft-gradient scroll-mt-24">
       <div className={`${container} py-14 md:py-24`}>

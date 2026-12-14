@@ -87,7 +87,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(p.hero?.map((slide) => slide.kicker)).toEqual(["CRUZEIROS", "ORLANDO · PARQUES E INGRESSOS", "DESTINOS NO BRASIL E NO EXTERIOR"]);
     expect(p.hero?.every((slide) => slide.title && slide.subtitle && slide.image)).toBe(true);
     expect(p.destinations?.map((destination) => destination.key)).toEqual(["vilagale", "temporada-brasileira", "turquia", "santiago-valle-nevado", "marrocos", "orlando-disney"]);
-    expect(resolveSections(p.sections).map(({key}) => key).slice(0, 8)).toEqual(["flights", "offers", "blog", "destinations", "orlando", "authority", "modules", "resorts"]);
+    expect(resolveSections(p.sections).map(({key}) => key).slice(0, 8)).toEqual(["offers", "flights", "blog", "destinations", "orlando", "authority", "modules", "resorts"]);
     expect(p.about?.title).toBe("Cerca de 30 anos de experiência, histórias e conexões");
     expect(p.about?.badge?.value).toBe("Desde 2011");
     expect(p.about?.text?.split("\n\n")).toHaveLength(4);
@@ -108,7 +108,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     const { container } = home();
     const ids = Array.from(container.querySelectorAll<HTMLElement>("[data-bagagem-section]")).map((el) => el.dataset.bagagemSection);
     // Sem ofertas publicadas e sem artigos, esses dois blocos não aparecem.
-    expect(ids).toEqual(["flights", "bagagemFlightSearch", "destinations", "orlando", "authority", "modules", "resorts", "about", "differentials", "concierge", "faq", "newsletter"]);
+    expect(ids).toEqual(["flights", "destinations", "orlando", "authority", "modules", "resorts", "bagagemFlightSearch", "about", "differentials", "concierge", "faq", "newsletter"]);
     const surface = (key: string) => container.querySelector<HTMLElement>(`[data-bagagem-section="${key}"]`)!;
     expect(within(surface("bagagemFlightSearch")).getByRole("heading", { name: "Encontre a sua próxima viagem" })).toBeVisible();
     expect(screen.getAllByRole("heading", { name: "Encontre a sua próxima viagem" })).toHaveLength(1);
@@ -163,10 +163,12 @@ describe("Karibu homepage and Orlando configuration", () => {
     fireEvent.click(within(newsletter).getByRole("button", { name: "Quero me cadastrar" }));
     expect(screen.getByRole("dialog", { name: "Receba as novidades da Karibu" })).toBeInTheDocument();
   });
-  it("reads only the live Karibu hostname and shows published offers in its general channel", async () => {
+  it("puts six live Karibu Carnival packages ahead of other offers and flight blocks", async () => {
     rpc.mockImplementation(async (name) => ({ data: name === "get_public_offers" ? [
       { slug: "publica", title: "Oferta da Karibu", status: "published", channels: ["ofertas"] },
-      ...Array.from({ length: 5 }, (_, i) => ({ slug: `carnaval-teste-${i}`, title: `Pacote de Carnaval ${i + 1}`, status: "published", channels: ["ofertas"] })),
+      ...["gramado", "bonito", "foz-do-iguacu", "jericoacoara", "buenos-aires", "santiago-do-chile"]
+        .map((slug) => ({ slug: `carnaval-2027-${slug}`, title: `Pacote de Carnaval: ${slug}`, status: "published", channels: ["ofertas"] })),
+      { slug: "rascunho", title: "Oferta em rascunho", status: "draft", channels: ["ofertas"] },
       { slug: "campanha", title: "Oferta somente de campanha", status: "published", channels: ["novembro"] },
       { slug: "vencida", title: "Oferta vencida", status: "published", expires_at: "2000-01-01T00:00:00Z" },
       { slug: "pausada", title: "Oferta pausada", status: "paused" },
@@ -174,11 +176,19 @@ describe("Karibu homepage and Orlando configuration", () => {
     home(officialHosts[0]);
     await waitFor(() => expect(document.getElementById("ofertas")).not.toBeNull());
     const offerSection = document.getElementById("ofertas")!;
-    await waitFor(() => expect(within(offerSection).getByRole("link", { name: /Oferta da Karibu/ })).toHaveAttribute("href", "/ofertas/publica"));
+    await waitFor(() => expect(within(offerSection).getByRole("link", { name: /Pacote de Carnaval: gramado/ })).toHaveAttribute("href", "/ofertas/carnaval-2027-gramado"));
     expect(rpc).toHaveBeenCalledWith("get_public_offers", { p_hostname: officialHosts[0] });
-    expect(within(offerSection).queryByText(/somente de campanha|vencida|pausada/)).toBeNull();
+    expect(within(offerSection).queryByText(/Oferta da Karibu|somente de campanha|vencida|pausada|rascunho/)).toBeNull();
     expect(within(offerSection).getAllByRole("link").filter((el) => el.getAttribute("href")?.startsWith("/ofertas/"))).toHaveLength(6);
-    expect(offerSection.closest("[data-bagagem-section]")?.previousElementSibling).toHaveAttribute("data-bagagem-section", "bagagemFlightSearch");
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-bagagem-section]"))
+      .map((el) => el.dataset.bagagemSection);
+    expect(sections.slice(0, 2)).toEqual(["offers", "flights"]);
+    const resortIndex = sections.indexOf("resorts");
+    expect(resortIndex).toBeGreaterThan(1);
+    expect(sections.slice(resortIndex, resortIndex + 3)).toEqual(["resorts", "bagagemFlightSearch", "about"]);
+    expect(document.getElementById("cotacao")!.compareDocumentPosition(offerSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelectorAll("#ofertas")).toHaveLength(1);
+    expect(rpc).not.toHaveBeenCalledWith("get_public_offers", { p_hostname: "immturismo.com.br" });
   });
   it("offers Disney and Universal links and shows the nine-photo gallery only on eligible hosts", () => {
     const { container, unmount } = render(<OrlandoTicketsSection hostname={officialHosts[0]} />);
