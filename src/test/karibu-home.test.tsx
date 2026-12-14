@@ -132,7 +132,12 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(container.querySelector('[data-destination="orlando-disney"]')).toHaveAttribute("href", "/disney");
     const hotels = screen.getByRole("region", { name: "Vila Galé no Brasil" });
     expect(within(hotels).getAllByRole("listitem", { hidden: true })).toHaveLength(6);
-    expect(hotels.querySelector('a[href="/resorts-brasil/vila-gale-mares"]')).toBeInTheDocument();
+    const hotelCards = within(hotels).getByRole("list", { name: "Seis resorts Vila Galé no Brasil" });
+    expect(within(hotelCards).getAllByRole("img")).toHaveLength(6);
+    for (const slug of ["angra", "cabo", "cumbuco", "mares", "touros", "alagoas"]) {
+      expect(hotelCards.querySelector(`a[href="/resorts-brasil/vila-gale-${slug}"]`)).toHaveTextContent("Ver mais sobre o hotel");
+    }
+    expect(hotels).toHaveTextContent("Acervo oficial Vila Galé");
     expect(hotels).not.toHaveTextContent(/Collection|Vila Galé Salvador/);
     expect(screen.queryByRole("region", { name: "Disney Cruise Line" })).not.toBeInTheDocument();
     expect(screen.getByTestId("club-med-snow-home")).toBeVisible();
