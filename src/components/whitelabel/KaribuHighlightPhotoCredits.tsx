@@ -1,5 +1,5 @@
-import { Camera } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Camera, X } from "lucide-react";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 import type { KaribuHighlightPhoto } from "@/lib/karibuTravelHighlights";
 
@@ -13,11 +13,14 @@ export function KaribuHighlightPhotoCredits({ photos }: { photos: KaribuHighligh
           <Camera className="size-4 shrink-0" aria-hidden="true" /> Créditos das fotos
         </DialogTrigger>
       </div>
-      <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl bg-white">
+      <DialogContent hideClose className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl bg-white">
         <DialogHeader className="pr-5">
           <DialogTitle>Créditos das fotos</DialogTitle>
           <DialogDescription>Imagens da seção Destaques da Karibu Turismo.</DialogDescription>
         </DialogHeader>
+        <DialogClose aria-label="Fechar créditos das fotos" className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <X className="size-4" aria-hidden="true" />
+        </DialogClose>
         <ul className="grid gap-3 sm:grid-cols-2">
           {photos.map(photo => (
             <li key={photo.key} className="flex min-w-0 items-start gap-3 rounded-xl border border-border p-3">

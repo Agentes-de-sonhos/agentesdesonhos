@@ -146,6 +146,7 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(rows[4]).toHaveTextContent("cattan2011");
     expect(rows[5]).toHaveTextContent("© Disney");
     expect(within(rows[5]).getByRole("link", { name: "Fonte" })).toHaveAttribute("href", "https://disneyworld.disney.go.com/destinations/magic-kingdom/");
+    expect(within(dialog).getByRole("button", { name: "Fechar créditos das fotos" })).toBeVisible();
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog", { name: "Créditos das fotos" })).not.toBeInTheDocument();
   });
