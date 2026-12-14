@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { CalendarDays, Clock3, MapPin, Ticket, Users, X, ZoomIn } from "lucide-react";
-import { chicago } from "@/lib/broadway/chicagoPilot";
+import { chicago, chicagoBroadwayInboundFaq } from "@/lib/broadway/chicagoPilot";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { chicagoBookingMonths, chicagoRequest, chicagoToday, isChicagoInnovatiHost } from "@/lib/broadway/chicagoRequest";
@@ -128,7 +128,17 @@ export default function InnovatiChicagoPilot({ hostname }: { hostname: string })
           </section>
         </div>
 
-        <section id="perguntas" className="mt-10 scroll-mt-6"><h2 className="font-serif text-3xl font-semibold">Perguntas frequentes</h2><div className="mt-4 divide-y divide-[#eee4e8] rounded-2xl border border-[#eadde2] bg-white px-5">{chicago.faq.map(([q,a]) => <details key={q} className="py-4"><summary className="cursor-pointer font-semibold text-primary">{q}</summary><p className="mt-2 max-w-[72ch] text-sm leading-relaxed text-[#58494f]">{a}</p></details>)}</div></section>
+        <section id="perguntas" className="mt-10 scroll-mt-6">
+          <h2 className="font-serif text-3xl font-semibold">Perguntas frequentes</h2>
+          {chicagoBroadwayInboundFaq.map(group => (
+            <div key={group.title} className="mt-5">
+              <h3 className="mb-2 text-lg font-semibold">{group.title}</h3>
+              <div className="divide-y divide-[#eee4e8] rounded-2xl border border-[#eadde2] bg-white px-5">
+                {group.items.map(([q, a]) => <details key={q} className="py-4"><summary className="cursor-pointer font-semibold text-primary">{q}</summary><p className="mt-2 max-w-[72ch] text-sm leading-relaxed text-[#58494f]">{a}</p></details>)}
+              </div>
+            </div>
+          ))}
+        </section>
         <footer className="mt-8 text-xs leading-relaxed text-[#65535d]">Informações consultadas em 14/12/2026 no <a href={chicago.supplier} target="_blank" rel="noreferrer" className="underline">Broadway Inbound</a>.</footer>
       </div>
     </div>

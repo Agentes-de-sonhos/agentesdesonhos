@@ -1,4 +1,103 @@
 // Sources and verified performance metadata are kept per show, not in the layout.
+// Referência editorial: texto de Broadway Inbound fornecido por Fernando (Chicago FAQs).
+export const chicagoBroadwayInboundFaq: readonly { title: string; items: readonly (readonly [string, string])[] }[] = [
+  {
+    "title": "Informações gerais",
+    "items": [
+      [
+        "Quanto tempo dura Chicago na Broadway?",
+        "O musical dura 2h30, incluindo um intervalo de 15 minutos."
+      ],
+      [
+        "Em qual teatro Chicago está em cartaz?",
+        "No Ambassador Theatre, no número 219 da West 49th Street, entre a Broadway e a Oitava Avenida, em Nova York."
+      ],
+      [
+        "Quantos lugares tem o Ambassador Theatre?",
+        "A ficha da Broadway Inbound informa 1.125 lugares."
+      ],
+      [
+        "Quais são os melhores lugares no Ambassador Theatre?",
+        "Lugares centrais ou mais próximos do palco costumam ser procurados. Algumas pessoas preferem a orquestra; outras, o mezanino. Lugares no corredor também são disputados. A melhor escolha depende da visão que você prefere e do orçamento."
+      ],
+      [
+        "Há quanto tempo Chicago está na Broadway?",
+        "A remontagem está em cartaz desde 1996 e é a remontagem de maior duração na história da Broadway."
+      ],
+      [
+        "Que horas devo chegar ao Ambassador Theatre?",
+        "A Broadway Inbound recomenda chegar pelo menos 30 minutos antes do início da sessão."
+      ],
+      [
+        "Existe traje obrigatório para assistir a Chicago?",
+        "Não. Um visual casual arrumado é uma opção, não uma exigência."
+      ],
+      [
+        "Chicago ainda está em cartaz na Broadway em 2026?",
+        "Sim. A remontagem segue no Ambassador Theatre. Consulte a disponibilidade da sessão ao cotar."
+      ]
+    ]
+  },
+  {
+    "title": "Sobre o espetáculo",
+    "items": [
+      [
+        "Chicago é adequado para crianças?",
+        "A ficha indica o musical a partir dos 13 anos, e menores de 4 anos não entram. O espetáculo aborda temas adultos."
+      ],
+      [
+        "O que posso esperar de Chicago no palco?",
+        "Um musical premiado com números de dança marcantes, banda e canções de jazz. A encenação usa a coreografia para contar a história, mesmo com um cenário mais contido."
+      ],
+      [
+        "Quem criou o musical Chicago?",
+        "Fred Ebb e Bob Fosse assinam o texto; John Kander, a música; e Fred Ebb, as letras. A remontagem foi dirigida por Walter Bobbie, com coreografia de Ann Reinking. A montagem original estreou na Broadway em 1975."
+      ],
+      [
+        "Em que história Chicago foi baseado?",
+        "O musical adapta uma peça de Maurine Dallas Watkins sobre duas mulheres julgadas por assassinato. A autora se inspirou livremente em dois processos de 1924, de Beulah Annan e Belva Gaertner, ambas absolvidas."
+      ],
+      [
+        "Chicago é uma escolha popular para grupos?",
+        "Sim. A Broadway Inbound destaca as canções, o elenco e a ambientação na vida noturna dos anos 1920 como motivos para assistir em grupo."
+      ],
+      [
+        "Qual é o gênero de Chicago?",
+        "É uma comédia musical satírica. Passada nos anos 1920, critica o sistema de justiça criminal e a forma como a imprensa transforma acusados em celebridades. A trilha combina jazz, blues e gospel."
+      ],
+      [
+        "Chicago recebeu boas críticas?",
+        "Sim. A Broadway Inbound destaca a direção, a música e o elenco. O cenário é de John Lee Beatty, e os figurinos são de William Ivey Long."
+      ],
+      [
+        "Chicago é uma boa opção para grupos escolares?",
+        "Pode ser uma boa escolha para estudantes mais velhos, especialmente de teatro. Os temas adultos fazem dele uma opção menos adequada para turmas de crianças."
+      ]
+    ]
+  },
+  {
+    "title": "Outras dúvidas",
+    "items": [
+      [
+        "Posso tirar fotos durante o espetáculo?",
+        "Não. Fotografar ou gravar durante a apresentação não é permitido."
+      ],
+      [
+        "Posso visitar os bastidores de Chicago?",
+        "Não. O ingresso não inclui acesso aos bastidores. A Broadway Inbound oferece oficinas separadas para grupos com profissionais do teatro, que podem abordar canto, coreografia, instrumentos, combate cênico e técnicas de palco."
+      ],
+      [
+        "Chicago é o espetáculo há mais tempo em cartaz na Broadway?",
+        "Sim. Entre os espetáculos atualmente em cartaz na Broadway, Chicago é o que está no palco há mais tempo, segundo a Broadway Inbound."
+      ],
+      [
+        "Com quanta antecedência devo comprar para ter mais opções de assento?",
+        "A Broadway Inbound recomenda comprar com pelo menos três meses de antecedência para encontrar mais opções de lugares."
+      ]
+    ]
+  }
+];
+
 export const chicago = {
   title: "Chicago",
   venue: "Ambassador Theatre",
@@ -23,21 +122,5 @@ export const chicago = {
     "A remontagem de 1996 ganhou seis prêmios Tony. Quem conhece o filme encontra os personagens e as músicas de novo, mas vê como a montagem ao vivo transforma cadeiras, luz e movimento em parte da narrativa.",
     "É uma boa pedida para casais, grupos de amigos e adolescentes que já curtem teatro. O Ambassador fica no Theater District, entre a Broadway e a Oitava Avenida. Dá para combinar a sessão com um jantar por perto sem atravessar a cidade.",
   ],
-  // Perguntas adaptadas em português a partir do FAQ oficial da produção de Nova York.
-  faq: [
-    ["Preciso usar máscara no teatro?","Não. A produção incentiva o uso de máscara, mas ela é opcional no Ambassador Theatre."],
-    ["Para qual idade Chicago é recomendado?","A produção recomenda o musical a partir dos 13 anos. O teatro não admite menores de 4 anos."],
-    ["Em quais dias e horários há sessões?","Os dias e horários constam do calendário oficial da produção. Informe o período da viagem na cotação para a Innovati conferir as sessões disponíveis."],
-    ["Onde fica o teatro e como chego de metrô?","O Ambassador Theatre fica no número 219 da West 49th Street, entre a Broadway e a Oitava Avenida. As linhas C e E param na 50th Street com a Oitava Avenida; a linha 1, na 50th Street com a Broadway; N, R e W, na 49th Street com a Sétima Avenida; e B, D, F e M, na estação 47–50 Sts, na Sexta Avenida."],
-    ["Como descubro onde ficam os meus assentos?","Confira o setor e a posição dos lugares no mapa de assentos do Ambassador Theatre disponível nesta página. Ele mostra a planta do teatro, não a disponibilidade de ingressos."],
-    ["Quanto tempo dura Chicago?","A apresentação dura cerca de 2h30 no total, incluindo um intervalo de 15 minutos."],
-    ["Há produtos do musical à venda no teatro?","Sim. Os quiosques do teatro vendem camisetas, gravações do elenco e outros produtos. A produção também mantém uma loja on-line."],
-    ["O teatro vende bebidas e lanches?","Sim. Há balcões nos diferentes andares com água, refrigerantes, bebidas alcoólicas e lanches. É possível pedir a bebida do intervalo antes do espetáculo. Nas poltronas, só é permitido levar água engarrafada."],
-    ["Existe um traje obrigatório?","Não. O teatro não exige roupa formal. Você pode se arrumar para a ocasião ou ir com uma roupa confortável."],
-    ["Como é a temperatura dentro do teatro?","O Ambassador Theatre tem ar-condicionado e mantém o ambiente climatizado no verão e no inverno."],
-    ["Com quanta antecedência devo chegar?","As portas abrem 45 minutos antes da sessão. A produção recomenda chegar pelo menos 15 minutos antes do início."],
-    ["O mezanino tem acesso por elevador?","Não. O acesso é por escadas. A escadaria leva ao topo do mezanino dianteiro. De lá, você desce para os lugares dianteiros ou sobe para os traseiros. A equipe do teatro pode orientar."],
-    ["Quantos degraus há até o mezanino?","O FAQ do musical estima cerca de 34 degraus até os assentos e 26 até os banheiros do mezanino. O teatro descreve dois lances, com 38 degraus até o nível do mezanino e degraus adicionais entre as filas. Se escadas forem um problema, peça à agência para conferir a rota até o assento."],
-    ["Quais recursos de acessibilidade estão disponíveis?","A orquestra tem lugares para cadeirantes e um banheiro acessível de uso individual. A produção orienta chegar mais cedo se precisar de apoio. A equipe pode orientar no saguão, mas o teatro informa que não presta assistência para subir ou descer degraus. Cães-guia e animais de serviço são aceitos. O teatro empresta fones de amplificação de som sem cobrança, mediante documento com foto como garantia. Avise a agência ao cotar se precisar de alguma adaptação."],
-  ],
+  faq: chicagoBroadwayInboundFaq.flatMap(group => group.items),
 } as const;
