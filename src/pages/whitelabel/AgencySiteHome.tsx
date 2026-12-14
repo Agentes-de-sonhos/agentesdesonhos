@@ -2256,34 +2256,7 @@ export default function AgencySiteHome({
         const shoppingSignup = profile.key === "shoppingOfficial";
         const directGroup = shoppingSignup ? null : safeWhatsappGroupUrl(profile.newsletterDirectGroupUrl);
         const luxuryMedia = profile.key === "luxuryCurated" ? profile.newsletterMedia : undefined;
-        if (karibu && profile.newsletterMedia) {
-          const media = profile.newsletterMedia;
-          return (
-            <Fragment key={key}>
-              <section id="novidades" className="bg-white">
-                <div className={`${container} ${compactSpacing ? "pt-8 pb-14 md:pt-12 md:pb-24" : "py-14 md:py-24"}`}>
-                  <div className="grid min-w-0 overflow-hidden rounded-2xl border border-border/60 bg-white lg:items-center" data-karibu-newsletter-art>
-                    <div className="min-w-0 bg-white p-6 sm:p-8 lg:z-10 lg:col-start-1 lg:row-start-1 lg:ml-9 lg:my-6 lg:w-[min(42%,27rem)] lg:rounded-2xl lg:shadow-lg">
-                      <p className="wl-kicker inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-                        <Mail className="h-3.5 w-3.5" aria-hidden="true" /> {copy.kicker ?? "Novidades da agência"}
-                      </p>
-                      <h2 className="mt-3 text-pretty text-3xl font-semibold leading-tight text-foreground md:text-[clamp(2rem,3vw,2.6rem)]">
-                        {copy.title ?? "Receba novidades e oportunidades"}
-                      </h2>
-                      <p className="mt-4 text-pretty text-[15px] leading-relaxed text-muted-foreground">{copy.subtitle}</p>
-                      <Button size="lg" className="wl-inspiration-cta mt-6 min-h-12 w-full rounded-xl bg-primary px-6 text-primary-foreground hover:bg-primary/90 sm:w-auto" onClick={() => setInspirationOpen(true)}>
-                        {copy.cta ?? "Quero me cadastrar"} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                      </Button>
-                    </div>
-                    <img src={media.src} alt={media.alt} loading="lazy" decoding="async" width={1398} height={569} className="block h-auto w-full object-contain lg:col-start-1 lg:row-start-1" />
-                  </div>
-                </div>
-              </section>
-              {profile.socialStrip && <SocialStrip strip={profile.socialStrip} />}
-            </Fragment>
-          );
-        }
-        if (editorial && profile.newsletterMedia && !luxuryMedia) {
+        if (editorial && !karibu && profile.newsletterMedia && !luxuryMedia) {
           const media = profile.newsletterMedia;
           return (
             <Fragment key={key}>
@@ -2325,7 +2298,7 @@ export default function AgencySiteHome({
             <Fragment key={key}>
             <section id="novidades" className="bg-background">
               <div className={`${container} ${compactSpacing ? "pt-8 pb-14 md:pt-12 md:pb-24" : "py-14 md:py-24"}`}>
-                <div className={`wl-newsletter-card ${shoppingSignup ? "wl-shopping-newsletter" : ""} overflow-hidden rounded-2xl ${luxuryMedia ? "wl-paraiso-newsletter" : "px-8 py-12 md:px-14 md:py-16"} ${copy.surface === "navy" ? "bg-[hsl(var(--wl-navy))]" : "bg-[var(--brand-primary)]"}`}>
+                <div className={`${karibu ? "wl-karibu-newsletter bg-[var(--std-deep)]" : `wl-newsletter-card ${copy.surface === "navy" ? "bg-[hsl(var(--wl-navy))]" : "bg-[var(--brand-primary)]"}`} ${shoppingSignup ? "wl-shopping-newsletter" : ""} overflow-hidden rounded-2xl ${luxuryMedia ? "wl-paraiso-newsletter" : "px-8 py-12 md:px-14 md:py-16"}`}>
                   <div className={luxuryMedia ? "wl-paraiso-newsletter-grid" : "grid items-center gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-14"}>
                     <div className={luxuryMedia ? "wl-paraiso-newsletter-copy" : undefined}>
                       <p className="wl-kicker inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white">
@@ -2349,7 +2322,7 @@ export default function AgencySiteHome({
                         </Button>
                       ) : <Button
                         size="lg"
-                        className={innovatiOfficial ? "wl-newsletter-cta h-12 w-full rounded-xl border border-white bg-white px-7 text-primary hover:bg-white/90 md:w-auto" : "wl-newsletter-cta h-12 w-full rounded-xl border border-[var(--brand-secondary)] bg-[var(--brand-secondary)] px-7 text-[var(--brand-on-secondary)] hover:bg-[var(--brand-secondary-hover)] [&_svg]:text-[var(--brand-on-secondary)] md:w-auto"}
+                        className={karibu ? "h-auto min-h-12 w-full whitespace-normal rounded-xl border border-transparent bg-[var(--bagagem-turquoise)] px-7 text-[var(--std-deep)] hover:bg-[var(--std-line)] md:w-auto" : innovatiOfficial ? "wl-newsletter-cta h-12 w-full rounded-xl border border-white bg-white px-7 text-primary hover:bg-white/90 md:w-auto" : "wl-newsletter-cta h-12 w-full rounded-xl border border-[var(--brand-secondary)] bg-[var(--brand-secondary)] px-7 text-[var(--brand-on-secondary)] hover:bg-[var(--brand-secondary-hover)] [&_svg]:text-[var(--brand-on-secondary)] md:w-auto"}
                         onClick={() => setInspirationOpen(true)}
                       >
                         {copy.cta ?? "Quero receber inspirações"}{" "}

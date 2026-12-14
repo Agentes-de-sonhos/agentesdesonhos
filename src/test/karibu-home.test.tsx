@@ -189,12 +189,9 @@ describe("Karibu homepage and Orlando configuration", () => {
     fireEvent.click(within(desktopNav).getByRole("button", { name: "Próximo destaque" }));
     expect(screen.getByRole("heading", { name: "Orlando no ritmo de quem viaja" })).toBeInTheDocument();
     const newsletter = document.getElementById("novidades")!;
-    expect(newsletter).toHaveClass("bg-white");
-    const artwork = within(newsletter).getByRole("img", { name: "Asa de avião ao pôr do sol vista da janela" });
-    expect(artwork).toHaveAttribute("src", "/karibu/novidades-asa-aviao.webp");
-    expect(artwork).toHaveAttribute("width", "1398");
-    expect(artwork).toHaveAttribute("height", "569");
-    expect(artwork).toHaveClass("object-contain", "h-auto");
+    expect(newsletter.querySelector(".wl-karibu-newsletter")).toHaveClass("bg-[var(--std-deep)]");
+    expect(within(newsletter).queryByRole("img")).not.toBeInTheDocument();
+    expect(within(newsletter).getByRole("button", { name: "Quero me cadastrar" })).toHaveClass("bg-[var(--bagagem-turquoise)]");
 
     expect(newsletter.compareDocumentPosition(document.getElementById("rodape")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const social = screen.getByRole("region", { name: "Siga-nos nas redes" });
