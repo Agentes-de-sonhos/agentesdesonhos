@@ -29,6 +29,7 @@ import {
   OFFER_CONSENT_VERSION,
   OFFER_PRICE_NOTICE,
   formatOfferPeriod,
+  formatOfferPrice,
   formatOfferDeparture,
   publicOfferSchedule,
   isProvenPromotion,
@@ -208,6 +209,17 @@ export function OfferRequestDialog({
   offer: PublicOffer;
 }) {
   const [form, setForm] = useState<OfferRequestForm>(EMPTY_OFFER_REQUEST);
+  const passengerCount = Number(form.adults) + Number(form.children);
+  const basePrice = Number(offer.price_from);
+  const basePax = Number(offer.base_pax);
+  const perPerson = /(?:por pessoa|por passageiro|por viajante|por pax|p\/\s*pessoa)/i.test(offer.price_note ?? "");
+  const reservationPilot = /^(?:www\.)?kaributurismo\.com\.br$/i.test(info.hostname.trim());
+  const packagePrice = reservationPilot && /^pacotes?(?:\s|$)/i.test(offer.category?.trim() ?? "")
+    && offer.price_mode === "fixed" && basePrice > 0 && Number.isInteger(passengerCount)
+    && Number(form.adults) >= 1 && Number(form.adults) <= 30
+    && Number(form.children) >= 0 && Number(form.children) <= 20
+    && (perPerson || (Number.isInteger(basePax) && basePax > 0))
+    ? Math.round(100 * basePrice * passengerCount / (perPerson ? 1 : basePax)) / 100 : null;
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [serverError, setServerError] = useState<string | null>(null);
@@ -417,7 +429,14 @@ export function OfferRequestDialog({
                 </label>
                 <div className="sm:col-span-2">{err("consent")}</div>
                 <div className="sm:col-span-2 flex gap-2 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
-                  <Info className="h-4 w-4 shrink-0" /> {OFFER_PRICE_NOTICE}
+                  <Info className="h-4 w-4 shrink-0" />
+                  <div className="space-y-1">
+                    {packagePrice != null && <p className="font-medium">
+                      Estimativa para {passengerCount} {passengerCount === 1 ? "viajante" : "viajantes"}: {formatOfferPrice(packagePrice, offer.currency)}
+                    </p>}
+                    <p>{OFFER_PRICE_NOTICE}</p>
+                    {reservationPilot && <p>A solicitação não confirma reserva nem gera cobrança. Tarifas infantis podem variar.</p>}
+                  </div>
                 </div>
                 {serverError && <p className="sm:col-span-2 text-sm text-destructive">{serverError}</p>}
                 <Button className="sm:col-span-2" size="lg" onClick={submit} disabled={illustrative || state === "sending"}>
