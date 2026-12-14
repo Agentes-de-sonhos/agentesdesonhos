@@ -125,6 +125,35 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(container.querySelector("#ofertas")).toBeNull();
     expect(container.querySelector("#rodape img[alt^='Logo ']")?.parentElement).not.toHaveClass("shadow");
   });
+  it.each([preview, ...officialHosts])("shows the six displayed photos with accurate credits on %s", (hostname) => {
+    const { container } = home(hostname);
+    const highlights = container.querySelector<HTMLElement>("#destinos")!;
+    const cards = [...highlights.querySelectorAll<HTMLImageElement>("[data-destination] img")];
+    expect(cards).toHaveLength(6);
+    const trigger = within(highlights).getByRole("button", { name: "Créditos das fotos" });
+    expect(trigger.querySelector("svg")).toBeInTheDocument();
+    fireEvent.click(trigger);
+    const dialog = screen.getByRole("dialog", { name: "Créditos das fotos" });
+    const rows = within(dialog).getAllByRole("listitem");
+    expect(rows.map((row) => row.querySelector("img")?.getAttribute("src"))).toEqual(cards.map((card) => card.getAttribute("src")));
+    expect(rows[0]).toHaveTextContent("Rebecca Searle");
+    expect(rows[0]).toHaveTextContent("não é foto do hotel");
+    expect(rows[1]).toHaveTextContent("Ilustração gerada com IA.");
+    expect(within(rows[1]).queryByRole("link")).not.toBeInTheDocument();
+    expect(rows[2]).toHaveTextContent("Leventtuncay");
+    expect(within(rows[2]).getByRole("link", { name: "CC BY-SA 4.0" })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+    expect(rows[3]).toHaveTextContent("Zoz Jullye");
+    expect(rows[4]).toHaveTextContent("cattan2011");
+    expect(rows[5]).toHaveTextContent("© Disney");
+    expect(within(rows[5]).getByRole("link", { name: "Fonte" })).toHaveAttribute("href", "https://disneyworld.disney.go.com/destinations/magic-kingdom/");
+    expect(within(dialog).getByRole("button", { name: "Fechar créditos das fotos" })).toBeVisible();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Créditos das fotos" })).not.toBeInTheDocument();
+  });
+  it("does not show Karibu credits on another agency", () => {
+    const { container } = home("omundoemcores.com.br");
+    expect(within(container.querySelector<HTMLElement>("#destinos")!).queryByRole("button", { name: "Créditos das fotos" })).not.toBeInTheDocument();
+  });
   it("opens the chosen destinations and keeps Club Med and the hotel list without the Disney fleet on the home", () => {
     const { container } = home();
     expect(container.querySelector('[data-destination="vilagale"]')).toHaveAttribute("href", "#vila-gale-brasil");
@@ -132,11 +161,16 @@ describe("Karibu homepage and Orlando configuration", () => {
     expect(container.querySelector('[data-destination="orlando-disney"]')).toHaveAttribute("href", "/disney");
     const hotels = screen.getByRole("region", { name: "Vila Galé no Brasil" });
     expect(within(hotels).getAllByRole("listitem", { hidden: true })).toHaveLength(6);
-    expect(hotels.querySelector('a[href="/resorts-brasil/vila-gale-mares"]')).toBeInTheDocument();
+    const hotelCards = within(hotels).getByRole("list", { name: "Seis resorts Vila Galé no Brasil" });
+    expect(within(hotelCards).getAllByRole("img")).toHaveLength(6);
+    for (const slug of ["angra", "cabo", "cumbuco", "mares", "touros", "alagoas"]) {
+      expect(hotelCards.querySelector(`a[href="/resorts-brasil/vila-gale-${slug}"]`)).toHaveTextContent("Ver mais sobre o hotel");
+    }
+    expect(hotels).toHaveTextContent("Acervo oficial Vila Galé");
     expect(hotels).not.toHaveTextContent(/Collection|Vila Galé Salvador/);
     expect(screen.queryByRole("region", { name: "Disney Cruise Line" })).not.toBeInTheDocument();
     expect(screen.getByTestId("club-med-snow-home")).toBeVisible();
-    expect(screen.getByTestId("destination-credits")).toHaveTextContent("Rebecca Searle");
+    expect(screen.queryByTestId("destination-credits")).not.toBeInTheDocument();
     expect(screen.getByText("Turquia", { selector: "h3" })).toBeVisible();
   });
   it("uses carousel controls above the quote and renders the newsletter then the approved Instagram and footer", () => {

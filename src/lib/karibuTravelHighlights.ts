@@ -18,8 +18,41 @@ export const KARIBU_TRAVEL_PHOTOS = {
 };
 
 export const KARIBU_DESTINATION_CREDITS = [
-  { title: "Praia de Guarajuba (não é foto do hotel)", author: "Rebecca Searle", source: "https://commons.wikimedia.org/wiki/File:Guarajuba_Beach.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
-  { title: "Capadócia", author: "Leventtuncay", source: "https://commons.wikimedia.org/wiki/File:Cappadocia_balloons.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
-  { title: "Valle Nevado", author: "Zoz Jullye", source: "https://commons.wikimedia.org/wiki/File:Valle_Nevado.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
-  { title: "Palácio da Bahia, Marrakesh", author: "cattan2011", source: "https://commons.wikimedia.org/wiki/File:Bahia_Palace,_Marrakesh,_Morocco.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+  { image: "karibuGuarajuba", title: "Praia de Guarajuba (não é foto do hotel)", author: "Rebecca Searle", source: "https://commons.wikimedia.org/wiki/File:Guarajuba_Beach.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+  { image: "karibuTurquia", title: "Capadócia", author: "Leventtuncay", source: "https://commons.wikimedia.org/wiki/File:Cappadocia_balloons.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { image: "karibuValleNevado", title: "Valle Nevado", author: "Zoz Jullye", source: "https://commons.wikimedia.org/wiki/File:Valle_Nevado.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
+  { image: "karibuMarrocos", title: "Palácio da Bahia, Marrakesh", author: "cattan2011", source: "https://commons.wikimedia.org/wiki/File:Bahia_Palace,_Marrakesh,_Morocco.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
 ];
+
+export type KaribuHighlightPhoto = {
+  key: string;
+  image: string;
+  title: string;
+  author: string;
+  caption?: string;
+  source?: string;
+  license?: string;
+  licenseUrl?: string;
+};
+
+/** Cards and dialog share the same image resolver; never use a credit from another image. */
+export function karibuHighlightPhotoRows(destinations: readonly AgencyDestination[], images: Record<string, string>): KaribuHighlightPhoto[] {
+  return destinations.flatMap<KaribuHighlightPhoto>(({ key, image, title }) => {
+    const src = images[image];
+    if (!src) return [];
+    const base = { key, image: src, title };
+    const commons = KARIBU_DESTINATION_CREDITS.find((credit) => credit.image === image);
+    if (commons) {
+      const { title: caption, author, source, license, licenseUrl } = commons;
+      return [{ ...base, caption, author, source, license, licenseUrl }];
+    }
+    if (image === "immDisneyCastle") return [{
+      ...base, caption: "Castelo da Cinderela no Magic Kingdom",
+      author: "© Disney · Walt Disney World (site oficial)",
+      source: "https://disneyworld.disney.go.com/destinations/magic-kingdom/",
+    }];
+    // destino-cruzeiro.jpg carries IPTC XMP DigitalSourceType: trainedAlgorithmicMedia.
+    if (image === "cruzeiro") return [{ ...base, author: "Ilustração gerada com IA. Autoria não documentada." }];
+    return [{ ...base, author: "Crédito da imagem não confirmado." }];
+  });
+}
