@@ -45,4 +45,4 @@
 ## Leitor de cartões e Raio-X (dez/2026)
 - [x] Exigir login e acesso válido no Raio-X de hotéis.
 - [x] Remover o leitor de cartões do painel, das rotas e do servidor.
-- [ ] Apagar os 19 cartões lidos, os links de acesso rápido e as funções do leitor no banco.
+- [x] Apagar os 19 cartões lidos, os links de acesso rápido e as funções do leitor no banco (tabelas vazias e sem acesso).
