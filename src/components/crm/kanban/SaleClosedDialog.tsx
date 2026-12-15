@@ -36,11 +36,11 @@ export function SaleClosedDialog({ open, destination, onDismiss }: {
         <div className="grid gap-3 rounded-xl border bg-muted/35 p-4 text-sm">
           <p className="flex items-start gap-2.5 leading-relaxed">
             <Archive className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span>Ao fechar, a oportunidade vai para <strong>Vendas arquivadas</strong>.</span>
+            <span>Ao fechar uma venda, a oportunidade vai para <strong>Vendas arquivadas</strong>.</span>
           </p>
           <p className="flex items-start gap-2.5 leading-relaxed">
             <Briefcase className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span>O funil de <strong>Operações</strong> abre com o cartão em destaque, sem abrir a ficha.</span>
+            <span>O funil de <strong>Operações</strong> abre com o cartão em destaque.</span>
           </p>
         </div>
         <DialogClose asChild>
