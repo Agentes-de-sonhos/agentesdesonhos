@@ -22,12 +22,14 @@ export function SaleClosedDialog({ open, destination, onDismiss }: {
           </Button>
         </DialogClose>
         <DialogHeader className="items-start space-y-2 pr-8 text-left">
-          <div aria-hidden="true" className="mb-1 rounded-2xl bg-emerald-500/10 p-3 text-emerald-700 dark:text-emerald-300">
-            <CircleCheck className="size-7" />
+          <div className="flex items-center gap-3">
+            <div aria-hidden="true" className="shrink-0 rounded-2xl bg-emerald-500/10 p-2.5 text-emerald-700 dark:text-emerald-300">
+              <CircleCheck className="size-6" />
+            </div>
+            <DialogTitle className="text-xl leading-tight sm:text-2xl">Parabéns pela venda!</DialogTitle>
           </div>
-          <DialogTitle className="text-2xl leading-tight">Parabéns pela venda!</DialogTitle>
           <DialogDescription className="leading-relaxed">
-            Venda registrada com sucesso. Este aviso só fecha quando você decidir continuar.
+            Venda registrada com sucesso.
           </DialogDescription>
         </DialogHeader>
         {destination && <p className="break-words text-sm font-semibold">{destination}</p>}
