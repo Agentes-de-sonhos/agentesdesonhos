@@ -10,8 +10,19 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { formatPackageAmount, parsePackageAmount, useSitePackageOperations } from "@/hooks/useSitePackageOperations";
-import type { PackageAction } from "@/hooks/useSitePackageOperations";
+import type { PackageAction, PackageInclusion } from "@/hooks/useSitePackageOperations";
 import type { TravelFile, TravelFileService } from "@/types/travelFile";
+
+function readPackageInclusions(value: unknown): PackageInclusion[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const type = typeof item.type === "string" ? item.type.trim() : "";
+    const name = typeof item.name === "string" ? item.name.trim() : "";
+    const detail = typeof item.detail === "string" ? item.detail.trim() : "";
+    return type || name ? [{ type, name, detail }] : [];
+  });
+}
 
 type Props = {
   file: TravelFile;
@@ -29,6 +40,12 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
   const formId = useId();
   const [panel, setPanel] = useState<"conditions" | "unavailable" | "book" | "receipt" | null>(null);
   const [input, setInput] = useState("");
+  const [loadedVersion, setLoadedVersion] = useState<string>();
+  const [editingItems, setEditingItems] = useState(false);
+  const [draftItems, setDraftItems] = useState<PackageInclusion[]>([]);
+  const currentItems = readPackageInclusions(service.snapshot?.included_services);
+  const originalItems = readPackageInclusions(service.snapshot?.original_included_services);
+  const hasRevisedItems = Array.isArray(service.snapshot?.original_included_services);
   const [error, setError] = useState("");
   const [supplierId, setSupplierId] = useState("");
   const [searchSupplier, setSearchSupplier] = useState("");
@@ -46,6 +63,7 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
   const cancelled = file.status === "cancelled";
   const available = service.status === "awaiting_client";
   const booked = service.status === "booked";
+  const accepted = available && nextAction === "book_supplier";
   const canAct = canEdit && !converted && !cancelled && file.status !== "sale_confirmed";
   const total = Number(service.reconfirmed_amount ?? 0);
 
@@ -54,7 +72,11 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
     setSupplierId("");
     setSearchSupplier("");
     setError("");
-    setInput(mode === "conditions" && total > 0 ? String(total).replace(".", ",") : "");
+    setLoadedVersion(service.updated_at || undefined);
+    setEditingItems(false);
+    setDraftItems(currentItems);
+    const suggested = total > 0 ? total : Number(service.requested_amount ?? 0);
+    setInput(mode === "conditions" && suggested > 0 ? suggested.toFixed(2).replace(".", ",") : "");
   };
   const submit = async (action: PackageAction) => {
     setError("");
@@ -71,9 +93,18 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
       setError("Informe o motivo.");
       return;
     }
+    if (action === "conditions" && JSON.stringify(draftItems) !== JSON.stringify(currentItems)
+        && (!draftItems.length || draftItems.some((item) => !item.name.trim()))) {
+      setError("Informe o nome de todos os itens do pacote.");
+      return;
+    }
+    const touchedItems = action === "conditions" &&
+      JSON.stringify(draftItems) !== JSON.stringify(currentItems);
     try {
       await apply.mutateAsync({ action, amount, supplier: action === "book" ? supplier?.name : undefined,
-        reason: action === "unavailable" ? input : undefined });
+        reason: action === "unavailable" ? input : undefined,
+        expectedUpdatedAt: panel ? loadedVersion : service.updated_at || undefined,
+        includedServices: touchedItems ? draftItems : undefined });
       setPanel(null);
       toast.success(action === "receipt" ? "Recebimento registrado. A viagem está em Operações." : "Atendimento atualizado.");
     } catch (err) {
@@ -82,7 +113,7 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
   };
 
   const label = converted ? "Em Operações" : cancelled ? "Cancelado" : booked ? "Reservado · aguardando sinal" :
-    available ? nextAction === "book_supplier" ? "Cliente aceitou · confirmar com fornecedor" : "Aguardando cliente" : service.status === "unavailable" ? "Indisponível" :
+    available ? accepted ? "Cliente aceitou · confirmar com fornecedor" : "Aguardando o aceite do cliente" : service.status === "unavailable" ? "Indisponível" :
       service.status === "reconfirming" ? "Em conferência" : "Pendente de conferência";
 
   return (
@@ -95,6 +126,16 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
         <p className="text-sm font-medium">{service.product_name}</p>
         <p className="text-xs text-muted-foreground">{file.passengers_count} viajante(s) · 1 pacote</p>
         {children}
+        {hasRevisedItems && (
+          <details className="mt-3 rounded-md border px-3 py-2 text-sm">
+            <summary className="cursor-pointer font-medium">Itens originais da oferta do site</summary>
+            {originalItems.length ? <ul className="mt-2 list-disc space-y-1 pl-5">
+              {originalItems.map((item, index) => <li key={index}>
+                {[item.type, item.name].filter(Boolean).join(": ")}{item.detail && (" · " + item.detail)}
+              </li>)}
+            </ul> : <p className="mt-2 text-muted-foreground">A oferta original não listava itens separadamente.</p>}
+          </details>
+        )}
         {canViewAmounts && (
           <dl className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
             <div><dt className="text-muted-foreground">Solicitado no site</dt><dd>{formatPackageAmount(Number(service.requested_amount ?? 0), file.currency)}</dd></div>
@@ -109,14 +150,17 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
           </div>
         )}
         {canAct && !panel && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {!booked && canViewAmounts && <Button onClick={() => openPanel("conditions")}>{available ? "Revisar condições" : "Registrar condições conferidas"}</Button>}
-            {!booked && !available && service.status !== "reconfirming" && <Button variant="outline" onClick={() => void submit("check")} disabled={apply.isPending}>Iniciar conferência</Button>}
-            {!booked && <Button variant="outline" onClick={() => openPanel("unavailable")}>Marcar indisponível</Button>}
-            {available && <>
-              {nextAction !== "book_supplier" && <Button variant="outline" onClick={() => void submit("accept")} disabled={apply.isPending}>Registrar aceite do cliente</Button>}
-              <Button variant="outline" onClick={() => openPanel("book")}>Registrar reserva confirmada</Button>
-            </>}
+          <div className="mt-4 space-y-2">
+            {!booked && !available && <div className="flex flex-wrap gap-2">
+              {canViewAmounts && <Button onClick={() => openPanel("conditions")}>Reconfirmar valor do pacote</Button>}
+              <Button variant="outline" onClick={() => openPanel("unavailable")}>Marcar indisponível</Button>
+            </div>}
+            {available && <div className="flex flex-wrap gap-2">
+              {canViewAmounts && <Button variant="outline" onClick={() => openPanel("conditions")}>Revisar condições</Button>}
+              {accepted ? <Button onClick={() => openPanel("book")}>Reserva confirmada pelo fornecedor</Button> :
+                canViewAmounts && <Button onClick={() => void submit("accept")} disabled={apply.isPending}>Cliente aceitou o valor reconfirmado</Button>}
+              <Button variant="outline" onClick={() => openPanel("unavailable")}>Marcar indisponível</Button>
+            </div>}
             {booked && canTakeReceipt && <Button onClick={() => openPanel("receipt")}>Registrar sinal ou pagamento</Button>}
             {booked && !canTakeReceipt && <p className="text-sm text-muted-foreground">O titular da agência registra o recebimento para abrir a operação.</p>}
           </div>
@@ -148,6 +192,29 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
             <Input id={formId} required value={input} onChange={(e) => setInput(e.target.value)} maxLength={panel === "unavailable" ? 500 : panel === "book" ? 200 : 20}
               inputMode={panel === "receipt" || panel === "conditions" ? "decimal" : "text"} />
             )}
+            {panel === "conditions" && <div className="space-y-2">
+              <Button type="button" variant="outline" size="sm" aria-expanded={editingItems} onClick={() => setEditingItems(!editingItems)}>
+                {editingItems ? "Ocultar edição de itens" : "Editar itens do pacote"}
+              </Button>
+              {editingItems && <fieldset className="space-y-3 rounded-lg border p-3">
+                <legend className="px-1 text-sm font-medium">Itens desta reserva</legend>
+                <p className="text-xs text-muted-foreground">Alterar um item pede novo aceite, mesmo se o valor não mudar. A oferta do site não será alterada.</p>
+                {draftItems.map((item, index) => <div key={index} className="space-y-2 rounded-md border p-2">
+                  <Label htmlFor={formId + "-name-" + index}>Nome do item {index + 1}</Label>
+                  <Input id={formId + "-name-" + index} maxLength={160} value={item.name}
+                    onChange={(e) => setDraftItems(draftItems.map((row, i) => i === index ? { ...row, name: e.target.value } : row))} />
+                  <Label htmlFor={formId + "-type-" + index}>Tipo do item {index + 1}</Label>
+                  <Input id={formId + "-type-" + index} maxLength={80} value={item.type}
+                    onChange={(e) => setDraftItems(draftItems.map((row, i) => i === index ? { ...row, type: e.target.value } : row))} />
+                  <Label htmlFor={formId + "-detail-" + index}>Detalhes do item {index + 1}</Label>
+                  <Input id={formId + "-detail-" + index} maxLength={500} value={item.detail}
+                    onChange={(e) => setDraftItems(draftItems.map((row, i) => i === index ? { ...row, detail: e.target.value } : row))} />
+                  <Button type="button" size="sm" variant="ghost" onClick={() => setDraftItems(draftItems.filter((_, i) => i !== index))}>Remover item {index + 1}</Button>
+                </div>)}
+                <Button type="button" size="sm" variant="outline" disabled={draftItems.length >= 30}
+                  onClick={() => setDraftItems([...draftItems, { name: "", type: "", detail: "" }])}>Adicionar item</Button>
+              </fieldset>}
+            </div>}
             <p className="text-xs text-muted-foreground">
               {panel === "conditions" ? "Use a ação após informar o preço e a disponibilidade ao cliente. Não envia mensagem automaticamente." :
                 panel === "book" ? "Registre só depois do aceite do cliente e com a confirmação real do fornecedor." :
@@ -155,7 +222,7 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
                 "Deixe registrado o que ficou indisponível ou qual alternativa vai verificar."}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button type="submit" disabled={apply.isPending || (panel === "book" && (!supplier || supplierQuery.isError))}>{panel === "receipt" ? "Salvar e abrir em Operações" : panel === "conditions" ? "Salvar e aguardar cliente" : "Salvar"}</Button>
+              <Button type="submit" disabled={apply.isPending || (panel === "book" && (!supplier || supplierQuery.isError))}>{panel === "receipt" ? "Salvar e abrir em Operações" : panel === "conditions" ? "Salvar condições" : "Salvar"}</Button>
               <Button type="button" variant="ghost" disabled={apply.isPending} onClick={() => { setPanel(null); setError(""); }}>Voltar</Button>
             </div>
           </form>
