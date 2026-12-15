@@ -10614,6 +10614,9 @@ export type Database = {
           priority: string
           quote_id: string | null
           sale_amount: number
+          site_package_currency: string | null
+          site_package_customer_received: number | null
+          site_package_customer_total: number | null
           stage: string
           stage_entered_at: string
           supplier_payment_status: string
@@ -10647,6 +10650,9 @@ export type Database = {
           priority?: string
           quote_id?: string | null
           sale_amount?: number
+          site_package_currency?: string | null
+          site_package_customer_received?: number | null
+          site_package_customer_total?: number | null
           stage?: string
           stage_entered_at?: string
           supplier_payment_status?: string
@@ -10679,6 +10685,9 @@ export type Database = {
           priority?: string
           quote_id?: string | null
           sale_amount?: number
+          site_package_currency?: string | null
+          site_package_customer_received?: number | null
+          site_package_customer_total?: number | null
           stage?: string
           stage_entered_at?: string
           supplier_payment_status?: string
@@ -10818,6 +10827,7 @@ export type Database = {
           site_offer_booking_id: string | null
           site_offer_booking_status: string | null
           site_offer_currency: string | null
+          site_package_next_action: string | null
           stage: string
           stage_entered_at: string | null
           stage_id: string | null
@@ -10848,6 +10858,7 @@ export type Database = {
           site_offer_booking_id?: string | null
           site_offer_booking_status?: string | null
           site_offer_currency?: string | null
+          site_package_next_action?: string | null
           stage?: string
           stage_entered_at?: string | null
           stage_id?: string | null
@@ -10877,6 +10888,7 @@ export type Database = {
           site_offer_booking_id?: string | null
           site_offer_booking_status?: string | null
           site_offer_currency?: string | null
+          site_package_next_action?: string | null
           stage?: string
           stage_entered_at?: string | null
           stage_id?: string | null
@@ -19371,6 +19383,21 @@ export type Database = {
       showcase_accepts_stats: {
         Args: { _showcase_id: string }
         Returns: boolean
+      }
+      site_package_operations_apply: {
+        Args: {
+          _action: string
+          _amount?: number
+          _expected_received?: number
+          _file_id: string
+          _reason?: string
+          _supplier?: string
+        }
+        Returns: string
+      }
+      site_package_operations_status: {
+        Args: { _file_id: string }
+        Returns: Json
       }
       start_signup_trial: {
         Args: {
