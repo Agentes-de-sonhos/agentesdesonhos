@@ -1,6 +1,11 @@
-import { firstArchiveOperation, type ArchiveEvidence } from "@/lib/opportunityArchive";
+import { firstArchiveOperation, opportunityArchiveReadyAt, type ArchiveEvidence } from "@/lib/opportunityArchive";
 
-export const SALE_CLOSED_HANDOFF_MS = 4500;
+/** While the local confirmation is open, the same card can't appear in both columns. */
+export function visibleArchivedSaleIds(rows: ArchiveEvidence[], heldId?: string | null): Set<string> {
+  return new Set(rows.filter((row) => row.id !== heldId && opportunityArchiveReadyAt(row) !== null)
+    .map((row) => row.id));
+}
+
 export const HIGHLIGHT_OPERATION_PARAM = "highlightOperation";
 type ClosedEvidence = ArchiveEvidence & { stage?: string | null };
 

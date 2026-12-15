@@ -69,10 +69,10 @@ import { extractWorkflowCode, humanizeWorkflowError, resolveActiveTravelFiles } 
 import { useAdminNav } from "@/lib/agencyAdminNav";
 import { OpportunityDetailsDrawer } from "./OpportunityDetailsDrawer";
 import { SaleClosedDialog } from "./kanban/SaleClosedDialog";
-import { getConfirmedOperation, operationsBoardFocusUrl } from "@/lib/saleClosedHandoff";
+import { getConfirmedOperation, operationsBoardFocusUrl, visibleArchivedSaleIds } from "@/lib/saleClosedHandoff";
 import { ArchivedSalesColumn } from "./kanban/ArchivedSalesColumn";
-import { useArchiveClock, useArchiveEvidence, useArchivedOpportunities } from "@/hooks/useOpportunityArchive";
-import { archivedOpportunityIds, type ArchiveEvidence } from "@/lib/opportunityArchive";
+import { useArchiveEvidence, useArchivedOpportunities } from "@/hooks/useOpportunityArchive";
+import type { ArchiveEvidence } from "@/lib/opportunityArchive";
 
 
 const EMPTY_ARCHIVE: ArchiveEvidence[] = [];
@@ -225,7 +225,10 @@ export function KanbanBoard() {
   );
 
 
-  const [closedHandoff, setClosedHandoff] = useState<string | null>(null);
+  const [closedHandoff, setClosedHandoff] = useState<{
+    opportunityId: string; operationId: string; destination?: string; viewer: string;
+  } | null>(null);
+  const [archiveHold, setArchiveHold] = useState<{ id: string; viewer: string } | null>(null);
   const closingViewer = useRef<string | null>(null);
   closingViewer.current = user?.id && agencyOwnerId ? user.id + ":" + agencyOwnerId : null;
   const closeSequence = useRef(0);
@@ -246,10 +249,10 @@ export function KanbanBoard() {
     open: canViewArchive && archiveOpen, search });
   const archivePageRows = useMemo(() => archivePages.data?.pages.flat() ?? [], [archivePages.data]);
   const verifiedEvidence = !archiveEvidence.isError ? (archiveEvidence.data ?? EMPTY_ARCHIVE) : EMPTY_ARCHIVE;
-  const archiveClockRows = useMemo(() => [...verifiedEvidence, ...archivePageRows], [verifiedEvidence, archivePageRows]);
-  const archiveNow = useArchiveClock(archiveClockRows);
-  const archivedIds = canViewArchive ? archivedOpportunityIds(verifiedEvidence, archiveNow) : new Set<string>();
-  const archiveReadyIds = archivedOpportunityIds(archivePageRows, archiveNow);
+  // Keep the current sale in Fechado while its success notice is being prepared or read.
+  const heldSaleId = archiveHold?.viewer === closingViewer.current ? archiveHold?.id : confirmSaleTarget?.opportunityId;
+  const archivedIds = canViewArchive ? visibleArchivedSaleIds(verifiedEvidence, heldSaleId) : new Set<string>();
+  const archiveReadyIds = visibleArchivedSaleIds(archivePageRows, heldSaleId);
   const archiveRows = [...new Map(archivePageRows.filter((row) => archiveReadyIds.has(row.id))
     .map((row) => [row.id, row] as const)).values()];
   const archiveColumn = canViewArchive ? (
@@ -335,23 +338,25 @@ export function KanbanBoard() {
     if (!canViewArchive || !agencyOwnerId || !closingViewer.current) return;
     const viewer = closingViewer.current;
     const attempt = ++closeSequence.current;
+    setArchiveHold({ id: opportunityId, viewer });
     for (const delay of [0, 400, 900]) {
       if (delay) await new Promise<void>((resolve) => window.setTimeout(resolve, delay));
       if (attempt !== closeSequence.current || viewer !== closingViewer.current) return;
       try {
         const { data, error } = await supabase.from("opportunities")
-          .select("id,stage,stage_entered_at,linked_ops:operations!operations_opportunity_id_fkey!inner(id,created_at)")
+          .select("id,stage,destination,stage_entered_at,linked_ops:operations!operations_opportunity_id_fkey!inner(id,created_at)")
           .eq("user_id", agencyOwnerId).eq("linked_ops.user_id", agencyOwnerId)
           .eq("id", opportunityId).maybeSingle();
         if (attempt !== closeSequence.current || viewer !== closingViewer.current) return;
         const operationId = !error && data ? getConfirmedOperation(data as unknown as ArchiveEvidence & { stage: string }, expectedOperationId) : null;
         if (operationId) {
-          setClosedHandoff(operationId);
+          setClosedHandoff({ opportunityId, operationId, destination: data?.destination, viewer });
           return;
         }
       } catch { /* Read failure cannot confirm that the operation exists. */ }
     }
     if (attempt === closeSequence.current && viewer === closingViewer.current) {
+      setArchiveHold((hold) => hold?.id === opportunityId && hold.viewer === viewer ? null : hold);
       toast.info("Venda fechada. Ainda não foi possível confirmar o cartão em Operações.");
     }
   };
@@ -468,6 +473,8 @@ export function KanbanBoard() {
 
 
 
+    const holdViewer = celebrate && canViewArchive ? closingViewer.current : null;
+    if (holdViewer) setArchiveHold({ id: draggedId, viewer: holdViewer });
     try {
       await reorderOpportunities({
         movedId: draggedId,
@@ -481,6 +488,7 @@ export function KanbanBoard() {
         orderedSourceIds: sourceList,
       });
     } catch (error: any) {
+      if (holdViewer) setArchiveHold((hold) => hold?.id === draggedId && hold.viewer === holdViewer ? null : hold);
       const message = String(error?.message || "");
       const code = extractWorkflowCode(error);
       if (code === "USE_CONFIRM_SALE") {
@@ -506,7 +514,7 @@ export function KanbanBoard() {
     }
 
     // Só após a persistência confirmada (uma vez por movimentação bem-sucedida).
-    if (celebrate) void celebrateClosedSale(draggedId);
+    if (celebrate && (!holdViewer || holdViewer === closingViewer.current)) void celebrateClosedSale(draggedId);
 
   };
 
@@ -1003,12 +1011,15 @@ export function KanbanBoard() {
         />
 
         <SaleClosedDialog
-          open={closedHandoff !== null && canViewArchive}
-          onStay={() => setClosedHandoff(null)}
-          onOpenBoard={() => {
-            if (!closedHandoff || !canViewArchive) return;
-            const url = operationsBoardFocusUrl(nav.crm("operacoes"), closedHandoff);
+          open={!!closedHandoff && closedHandoff.viewer === closingViewer.current && canViewArchive}
+          destination={closedHandoff?.destination}
+          onDismiss={() => {
+            if (!closedHandoff || closedHandoff.viewer !== closingViewer.current || !canViewArchive) return;
+            const url = operationsBoardFocusUrl(nav.crm("operacoes"), closedHandoff.operationId);
+            setArchiveHold((hold) => hold?.id === closedHandoff.opportunityId &&
+              hold.viewer === closedHandoff.viewer ? null : hold);
             setClosedHandoff(null);
+            void queryClient.invalidateQueries({ queryKey: ["operations", "opportunity-archive-pages", agencyOwnerId, user?.id] });
             navigate(url);
           }}
         />

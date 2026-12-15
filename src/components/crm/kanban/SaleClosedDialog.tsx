@@ -1,39 +1,51 @@
-import { useEffect, useRef } from "react";
-import { Briefcase, CircleCheck } from "lucide-react";
+import { Archive, ArrowRight, Briefcase, CircleCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { SALE_CLOSED_HANDOFF_MS } from "@/lib/saleClosedHandoff";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-export function SaleClosedDialog({ open, onStay, onOpenBoard }: {
+export function SaleClosedDialog({ open, destination, onDismiss }: {
   open: boolean;
-  onStay: () => void;
-  onOpenBoard: () => void;
+  destination?: string;
+  onDismiss: () => void;
 }) {
-  const go = useRef(onOpenBoard);
-  go.current = onOpenBoard;
-  useEffect(() => {
-    if (!open) return;
-    const timer = window.setTimeout(() => go.current(), SALE_CLOSED_HANDOFF_MS);
-    return () => window.clearTimeout(timer);
-  }, [open]);
-
   return (
-    <Dialog open={open} onOpenChange={(next) => { if (!next) onStay(); }}>
-      <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-2xl p-6">
-        <DialogHeader className="items-start gap-3 text-left">
-          <div aria-hidden="true" className="rounded-full bg-emerald-500/10 p-2 text-emerald-600 dark:text-emerald-300">
-            <CircleCheck className="size-6" />
+    <Dialog open={open} onOpenChange={(next) => { if (!next) onDismiss(); }}>
+      <DialogContent
+        hideClose
+        onInteractOutside={(event) => event.preventDefault()}
+        className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md gap-5 overflow-y-auto rounded-2xl p-5 sm:p-7"
+        overlayClassName="bg-black/55"
+      >
+        <DialogClose asChild>
+          <Button variant="ghost" size="icon" aria-label="Fechar aviso e ir para Operações"
+            className="absolute right-3 top-3 rounded-full text-muted-foreground">
+            <X className="size-5" aria-hidden="true" />
+          </Button>
+        </DialogClose>
+        <DialogHeader className="items-start space-y-2 pr-8 text-left">
+          <div aria-hidden="true" className="mb-1 rounded-2xl bg-emerald-500/10 p-3 text-emerald-700 dark:text-emerald-300">
+            <CircleCheck className="size-7" />
           </div>
-          <DialogTitle>Parabéns pela venda!</DialogTitle>
-          <DialogDescription className="space-y-2 text-sm leading-relaxed">
-            A oportunidade vai para <strong>Vendas arquivadas</strong>. O cartão da venda já está em <strong>Operações</strong>.
-            <span className="block pt-2">O quadro vai abrir em instantes, sem abrir a ficha.</span>
+          <DialogTitle className="text-2xl leading-tight">Parabéns pela venda!</DialogTitle>
+          <DialogDescription className="leading-relaxed">
+            Venda registrada com sucesso. Este aviso só fecha quando você decidir continuar.
           </DialogDescription>
         </DialogHeader>
-        <div className="mt-1 flex flex-wrap justify-end gap-2">
-          <Button variant="outline" onClick={onStay}>Ficar no funil</Button>
-          <Button onClick={onOpenBoard}><Briefcase className="mr-1.5 size-4" /> Ir para Operações</Button>
+        {destination && <p className="break-words text-sm font-semibold">{destination}</p>}
+        <div className="grid gap-3 rounded-xl border bg-muted/35 p-4 text-sm">
+          <p className="flex items-start gap-2.5 leading-relaxed">
+            <Archive className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span>Ao fechar, a oportunidade vai para <strong>Vendas arquivadas</strong>.</span>
+          </p>
+          <p className="flex items-start gap-2.5 leading-relaxed">
+            <Briefcase className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span>O funil de <strong>Operações</strong> abre com o cartão em destaque, sem abrir a ficha.</span>
+          </p>
         </div>
+        <DialogClose asChild>
+          <Button className="w-full gap-2 sm:w-auto sm:justify-self-end">
+            Ir para Operações <ArrowRight className="size-4" aria-hidden="true" />
+          </Button>
+        </DialogClose>
       </DialogContent>
     </Dialog>
   );

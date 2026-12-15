@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SaleClosedDialog } from "@/components/crm/kanban/SaleClosedDialog";
-import { getConfirmedOperation, operationsBoardFocusUrl, SALE_CLOSED_HANDOFF_MS } from "@/lib/saleClosedHandoff";
+import { getConfirmedOperation, operationsBoardFocusUrl, visibleArchivedSaleIds } from "@/lib/saleClosedHandoff";
 
 const c = { id: "opp", stage: "closed", stage_entered_at: "2026-12-15T03:00:00Z",
   linked_ops: [{ id: "op-new", created_at: "2026-12-15T03:00:01Z" }] };
@@ -25,25 +24,27 @@ describe("venda fechada: da oportunidade ao quadro de Operações", () => {
     expect(parsed.searchParams.has("new")).toBe(false);
     expect(parsed.searchParams.get("tab")).toBe("ops");
   });
-  it("parabeniza e direciona automaticamente depois de mostrar o aviso", () => {
+  it("não fecha nem navega por tempo decorrido", () => {
     const go = vi.fn();
-    render(<SaleClosedDialog open onStay={() => {}} onOpenBoard={go} />);
+    render(<SaleClosedDialog open destination="Foz do Iguaçu" onDismiss={go} />);
     expect(screen.getByRole("dialog", { name: "Parabéns pela venda!" })).toBeVisible();
+    expect(screen.getByText("Foz do Iguaçu")).toBeVisible();
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(go).not.toHaveBeenCalled();
     expect(screen.getByText("Vendas arquivadas")).toBeVisible();
-    act(() => vi.advanceTimersByTime(SALE_CLOSED_HANDOFF_MS - 1));
-    expect(go).not.toHaveBeenCalled();
-    act(() => vi.advanceTimersByTime(1));
-    expect(go).toHaveBeenCalledOnce();
   });
-  it("permite ficar no funil e cancela o redirecionamento", () => {
-    const go = vi.fn();
-    function Fixture() {
-      const [open, setOpen] = useState(true);
-      return <SaleClosedDialog open={open} onStay={() => setOpen(false)} onOpenBoard={go} />;
-    }
-    render(<Fixture />);
-    fireEvent.click(screen.getByRole("button", { name: "Ficar no funil" }));
-    act(() => vi.advanceTimersByTime(SALE_CLOSED_HANDOFF_MS + 10));
-    expect(go).not.toHaveBeenCalled();
+  it.each(["Fechar aviso e ir para Operações", "Ir para Operações"])(
+    "continua apenas por ação explícita: %s", (name) => {
+      const go = vi.fn();
+      render(<SaleClosedDialog open onDismiss={go} />);
+      fireEvent.click(screen.getByRole("button", { name }));
+      expect(go).toHaveBeenCalledOnce();
+    },
+  );
+  it("não arquiva o cartão retido; libera ao fechar e não inventa vínculos", () => {
+    const other = { ...c, id: "other" };
+    const unconfirmed = { ...c, id: "unconfirmed", linked_ops: [] };
+    expect([...visibleArchivedSaleIds([c, other, unconfirmed], c.id)]).toEqual(["other"]);
+    expect([...visibleArchivedSaleIds([c, other, unconfirmed], null)]).toEqual(["opp", "other"]);
   });
 });
