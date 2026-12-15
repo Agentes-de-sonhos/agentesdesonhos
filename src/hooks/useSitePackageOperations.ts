@@ -40,7 +40,7 @@ export function useSitePackageOperations(fileId: string | undefined, enabled: bo
     },
     onSuccess: async () => {
       await Promise.all(["travel-file", "travel-files-page", "travel-files-summary", "opportunities", "operations",
-        "operation-services", "sales", "client-sales"].map((key) => qc.invalidateQueries({ queryKey: [key] })));
+        "operation-services", "sales", "sale_products", "income_entries", "client-sales"].map((key) => qc.invalidateQueries({ queryKey: [key] })));
     },
   });
   return { status, apply, owner: user?.id };

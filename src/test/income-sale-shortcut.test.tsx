@@ -151,6 +151,23 @@ describe('Lista de Vendas', () => {
     expect(screen.getByRole('alertdialog')).toBeVisible();
     expect(disclosure).toHaveAttribute('aria-expanded', 'false');
   });
+  it('opens a CRM-linked service already filled in when only its price is pending', () => {
+    const row = sales[2] as typeof sales[number] & { import_provenance?: unknown };
+    row.import_provenance = { origin: 'crm_close', review: 'review_amount', pending_services: [
+      { id: 'pending-crm', kind: 'quote', product_type: 'hotel', description: 'Hospedagem vinculada' },
+    ] };
+    try {
+      setup('/financeiro?tab=vendas');
+      fireEvent.click(screen.getByRole('button', { name: 'Ver serviços de Venda sem produto' }));
+      expect(screen.getByText('Serviços vinculados aguardando valor em reais')).toBeVisible();
+      fireEvent.click(screen.getByRole('button', { name: 'Informar valor' }));
+      const dialog = within(screen.getByRole('dialog', { name: 'Adicionar Produto' }));
+      expect(dialog.getByDisplayValue('Hospedagem vinculada')).toBeVisible();
+    } finally {
+      delete row.import_provenance;
+    }
+  });
+
   it('explains an empty sale and reveals the primary add action when opened', () => {
     setup('/financeiro?tab=vendas');
     const disclosure = screen.getByRole('button', { name: 'Ver serviços de Venda sem produto' });
