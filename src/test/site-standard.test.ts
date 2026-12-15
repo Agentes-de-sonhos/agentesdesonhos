@@ -106,9 +106,24 @@ it("a Viaje na Magia segue o padrão só na prévia, sem redes inventadas, domí
     expect(profile.sections?.[key]).toBe(false);
   }
   expect(canSubmitFlightForAgency("viajeNaMagia", "briefing-27-v1.preview.local", false)).toBe(false);
-  expect(canSubmitFlightForAgency("viajeNaMagia", "viajenamagia.com.br", false)).toBe(false);
   expect(isUniversalLandingEnabled("briefing-27-v1.preview.local")).toBe(true);
+});
+
+it("liga viajenamagia.com.br ao site oficial no modelo padrão, sem avisos de prévia", () => {
   for (const host of ["viajenamagia.com.br", "www.viajenamagia.com.br"]) {
-    expect(usesSiteStandard(resolveSiteProfile(host).key)).toBe(false);
+    const profile = resolveSiteProfile(host);
+    expect(profile.key).toBe("viajeNaMagiaOfficial");
+    expect(profile.demo).toBe(false);
+    expect(profile.presentation).toBe(false);
+    expect(usesSiteStandard(profile.key)).toBe(true);
+    expect(standardFlightAgency(profile.key)).toBe("viajeNaMagia");
+    expect(canSubmitFlightForAgency("viajeNaMagia", host, false)).toBe(true);
+    expect(isUniversalLandingEnabled(host)).toBe(true);
+    expect(profile.hideConciergeWhatsapp).toBe(false);
+    expect(profile.footer?.legalLinksDisabled).toBe(false);
+    expect(JSON.stringify(profile)).not.toMatch(/pr[ée]via/i);
   }
+  // Envios reais só no domínio da agência; a prévia continua bloqueada.
+  expect(canSubmitFlightForAgency("viajeNaMagia", "briefing-27-v1.preview.local", false)).toBe(false);
+  expect(canSubmitFlightForAgency("viajeNaMagia", "kaributurismo.com.br", false)).toBe(false);
 });

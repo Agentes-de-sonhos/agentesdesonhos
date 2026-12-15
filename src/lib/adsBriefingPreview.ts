@@ -3016,6 +3016,23 @@ ADS_PREVIEW_FIXTURES["briefing-27-v1"] = {
   pages: { dmc: false, editorial: false, xcaret: null, visa: false, orlandoTickets: true, resorts: { title: "Explore os resorts do Brasil" } },
 };
 
+/** Site oficial (viajenamagia.com.br): conteúdo aprovado na prévia, sem avisos de teste e com contatos ativos. */
+export const VIAJE_NA_MAGIA_OFFICIAL_HOSTS = ["viajenamagia.com.br", "www.viajenamagia.com.br"] as const;
+export const VIAJE_NA_MAGIA_OFFICIAL_PROFILE: AgencySiteProfile = {
+  ...VIAJE_NA_MAGIA_PREVIEW_PROFILE,
+  key: "viajeNaMagiaOfficial",
+  demo: false,
+  presentation: false,
+  hideConciergeWhatsapp: false,
+  hideFaqWhatsapp: false,
+  requestCenter: { ...VIAJE_NA_MAGIA_PREVIEW_PROFILE.requestCenter, notice: undefined, submitLabel: undefined },
+  faq: VIAJE_NA_MAGIA_PREVIEW_PROFILE.faq?.map((item) => item.q === "Como entro em contato?"
+    ? { ...item, a: "WhatsApp (11) 98402-8192 ou e-mail viajenamagia@gmail.com." }
+    : item),
+  footer: { ...VIAJE_NA_MAGIA_PREVIEW_PROFILE.footer, legalLinksDisabled: false },
+  seo: { title: "Viaje na Magia Turismo", description: "Orlando e Disney em família, cruzeiros e destinos internacionais com planejamento completo da Viaje na Magia Turismo, em Franco da Rocha (SP)." },
+};
+
 /** Briefing 28: identity belongs only to the local fixture, never to an account. */
 export const ROTEIROS_DA_TERRA_PREVIEW_HOST = "briefing-28-v1.preview.local";
 export const ROTEIROS_DA_TERRA_PREVIEW_PATH = "/ads-briefing-preview/briefing-28-v1";

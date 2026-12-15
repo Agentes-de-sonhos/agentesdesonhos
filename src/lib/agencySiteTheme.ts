@@ -69,6 +69,8 @@ const THEME_BY_HOSTNAME: Record<string, AgencySiteThemeKey> = {
   "briefing-25-v1.preview.local": "siteBaseEditorial",
   "briefing-26-v1.preview.local": "siteBaseEditorial",
   "briefing-27-v1.preview.local": "siteBaseEditorial",
+  "viajenamagia.com.br": "siteBaseEditorial",
+  "www.viajenamagia.com.br": "siteBaseEditorial",
   "briefing-28-v1.preview.local": "siteBaseEditorial",
   "briefing-29-v1.preview.local": "siteBaseEditorial",
   "briefing-30-v1.preview.local": "siteBaseEditorial",
@@ -137,7 +139,7 @@ export function siteThemeRootClass(hostname?: string | null): string {
     const extra =
       h === "briefing-31-v1.preview.local"
         ? " wl-mundo wl-bagagem-official wl-std-blessing"
-        : h === "briefing-27-v1.preview.local"
+        : h === "briefing-27-v1.preview.local" || h === "viajenamagia.com.br" || h === "www.viajenamagia.com.br"
         ? " wl-mundo wl-bagagem-official wl-std-viajenamagia"
         : h === "briefing-30-v1.preview.local"
         ? " wl-mundo wl-bagagem-official wl-std-je"

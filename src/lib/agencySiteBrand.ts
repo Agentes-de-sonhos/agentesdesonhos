@@ -35,6 +35,9 @@ import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import arenaLogo from "@/assets/ads-preview/briefing-23-v1-logo.jpeg.asset.json";
 
 const LOGO_BY_HOSTNAME: Record<string, string> = {
+  /** Viaje na Magia — logotipo aprovado na prévia (briefing 27). */
+  "viajenamagia.com.br": "/viaje-na-magia/logo.webp",
+  "www.viajenamagia.com.br": "/viaje-na-magia/logo.webp",
   "briefing-30-v1.preview.local": jeLogo.url,
   "briefing-22-v1.preview.local": pristurLogo.url,
   "pristur.com.br": pristurLogo.url,
@@ -86,6 +89,8 @@ const FAVICON_BY_HOSTNAME: Record<string, string> = {
   "briefing-28-v1.preview.local": "/roteiros-da-terra/favicon.png",
   "briefing-26-v1.preview.local": "/requinte-turismo/favicon.png",
   "briefing-27-v1.preview.local": "/viaje-na-magia/favicon.png",
+  "viajenamagia.com.br": "/viaje-na-magia/favicon.png",
+  "www.viajenamagia.com.br": "/viaje-na-magia/favicon.png",
   "briefing-22-v1.preview.local": "/pristur/favicon.png",
   "pristur.com.br": "/pristur/favicon.png",
   "www.pristur.com.br": "/pristur/favicon.png",
@@ -130,6 +135,8 @@ const LOGO_WITH_WORDMARK_HOSTS = new Set([
   "briefing-29-v1.preview.local",
   "briefing-28-v1.preview.local",
   "briefing-27-v1.preview.local",
+  "viajenamagia.com.br",
+  "www.viajenamagia.com.br",
   "briefing-22-v1.preview.local",
   "pristur.com.br",
   "www.pristur.com.br",

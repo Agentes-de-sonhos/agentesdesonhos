@@ -11,7 +11,7 @@ const JU_OFFICIAL_HOSTS = ["destinoscomaju.com.br", "www.destinoscomaju.com.br"]
 const NEW_FLIGHT_AGENCIES = {
   mundo: { name: "O Mundo em Cores", hosts: ["omundoemcores.com.br", "www.omundoemcores.com.br"] },
   blessing: { name: "Blessingtravel", hosts: [] },
-  viajeNaMagia: { name: "Viaje na Magia Turismo", hosts: [] },
+  viajeNaMagia: { name: "Viaje na Magia Turismo", hosts: ["viajenamagia.com.br", "www.viajenamagia.com.br"] },
   requinte: { name: "Requinte Turismo", hosts: [] },
   je: { name: "JE VIAGENS", hosts: [] },
   curti: { name: "Curti Viagens", hosts: ["curtiviagens.com.br", "www.curtiviagens.com.br"] },

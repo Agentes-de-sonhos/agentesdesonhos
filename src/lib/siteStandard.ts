@@ -18,6 +18,7 @@ const STANDARD_FLIGHT_AGENCY: Record<string, FlightAgency> = {
   requinteBriefing26: "requinte",
   blessingBriefing31: "blessing",
   viajeNaMagiaBriefing27: "viajeNaMagia",
+  viajeNaMagiaOfficial: "viajeNaMagia",
 };
 
 /** Menu aprovado do padrão; o Blog só aparece depois do primeiro artigo publicado. */
