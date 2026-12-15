@@ -7,7 +7,6 @@ import { useUserRole } from "@/hooks/useUserRole";
 import { useTeamSession } from "@/contexts/TeamSessionContext";
 import { useTrialAccessBlocked } from "@/hooks/useTrialAccessBlocked";
 import { getInactiveAccountNotice } from "@/lib/accountAccessNotice";
-import { toast } from "sonner";
 import { LoadingScreen } from "./LoadingScreen";
 import { MustChangePasswordDialog } from "./MustChangePasswordDialog";
 
@@ -16,7 +15,7 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, signOut, setAccountDisabledNotice } = useAuth();
   const { plan, loading: subLoading } = useSubscription();
   const { role, loading: roleLoading, isFornecedor, isAdmin } = useUserRole();
   const { member: teamMember, loading: teamLoading } = useTeamSession();
@@ -43,7 +42,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     const checkActive = async () => {
       const notice = await getInactiveAccountNotice(user.id);
       if (notice && !disposed) {
-        toast.error(notice, { duration: 12000 });
+        setAccountDisabledNotice(notice);
         await signOut();
       }
     };
@@ -58,7 +57,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       disposed = true;
       if (checkInterval.current) clearInterval(checkInterval.current);
     };
-  }, [user, signOut]);
+  }, [user, signOut, setAccountDisabledNotice]);
 
   // Block ONLY on the auth session itself — that's required to know if the
   // user is logged in. Subscription/role can resolve in background; they only

@@ -29,6 +29,7 @@ import { useTeamSession } from "@/contexts/TeamSessionContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { AccountDisabledDialog } from "@/components/auth/AccountDisabledDialog";
 import { AuthSplitLayout, AUTH_SUPPORT_HREF } from "@/components/auth/AuthSplitLayout";
 import { MultiStepSignup } from "@/components/auth/MultiStepSignup";
 import { SignupTracking } from "@/components/auth/SignupTracking";
@@ -87,7 +88,7 @@ export default function Auth() {
   const navigate = useNavigate();
   const location = useLocation();
   const inactivityMessage = (location.state as any)?.message as string | undefined;
-  const { sendOtp, signIn, user, loading: authLoading, isNewUser } = useAuth();
+  const { sendOtp, signIn, user, loading: authLoading, isNewUser, accountDisabledNotice, setAccountDisabledNotice } = useAuth();
   const { role, loading: roleLoading } = useUserRole();
   const { plan, loading: subLoading } = useSubscription();
   const { member, loading: teamLoading } = useTeamSession();
@@ -248,7 +249,7 @@ export default function Auth() {
     if (signInError) {
       setIsLoading(false);
       if (signInError instanceof AccountDisabledError) {
-        setError(signInError.message);
+        setAccountDisabledNotice(signInError.message);
         return;
       }
       recordFailedAttempt();
@@ -484,6 +485,7 @@ export default function Auth() {
 
   return (
     <AuthSplitLayout wide={view === "password-signup"}>
+      <AccountDisabledDialog notice={accountDisabledNotice ?? null} onClose={() => setAccountDisabledNotice(null)} />
         {view === "password-signup" && <SignupTracking />}
         <Card className="w-full border-0 bg-transparent shadow-none">
         <CardHeader className="px-0 pt-0 pb-8 text-center space-y-6">

@@ -9,6 +9,8 @@ interface AuthContextType {
   session: Session | null;
   loading: boolean;
   isNewUser: boolean;
+  accountDisabledNotice: string | null;
+  setAccountDisabledNotice: (message: string | null) => void;
   // Passwordless OTP
   sendOtp: (email: string) => Promise<{ error: Error | null }>;
   verifyOtp: (email: string, token: string) => Promise<{ error: Error | null }>;
@@ -26,6 +28,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [isNewUser, setIsNewUser] = useState(false);
+  // Transient only: never put the notice in the URL or browser storage.
+  const [accountDisabledNotice, setAccountDisabledNotice] = useState<string | null>(null);
 
   // Ensure a profile exists after the user is authenticated.
   useEffect(() => {
@@ -115,6 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Password-based methods
   const signIn = async (email: string, password: string) => {
+    setAccountDisabledNotice(null);
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -166,6 +171,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session, 
       loading, 
       isNewUser,
+      accountDisabledNotice,
+      setAccountDisabledNotice,
       sendOtp, 
       verifyOtp, 
       signIn, 
