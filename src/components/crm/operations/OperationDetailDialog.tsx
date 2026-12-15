@@ -1,3 +1,5 @@
+import { SitePackageReceipt } from "@/components/reservas/SitePackageFlow";
+import { usePermissions } from "@/hooks/usePermissions";
 import { StandardPopupCard, StandardPopupHeader, standardPopupContentClass } from "@/components/ui/standard-popup";
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
@@ -83,6 +85,8 @@ interface Props {
 
 export function OperationDetailDialog({ operation, open, onOpenChange, defaultTab = "overview", focused = false }: Props) {
 
+  const { can } = usePermissions();
+  const packagePayment = operation?.site_package_customer_total != null;
   const { updateOperation, deleteOperation } = useOperations();
   const { tasks, seedChecklist, toggleTask, addTask, removeTask } = useOperationTasks(operation?.id ?? null);
   const { events, addNote } = useOperationTimeline(operation?.id ?? null);
@@ -125,6 +129,7 @@ export function OperationDetailDialog({ operation, open, onOpenChange, defaultTa
     ] as const;
     const patch: Record<string, any> = {};
     editable.forEach((k) => {
+      if (k === "sale_amount" && packagePayment) return;
       if (k in form) {
         const v = (form as any)[k];
         patch[k] = v === "" ? null : v;
@@ -208,8 +213,8 @@ export function OperationDetailDialog({ operation, open, onOpenChange, defaultTa
                 <Input type="number" min={1} value={form.passengers_count ?? 1} onChange={(e) => setForm({ ...form, passengers_count: Number(e.target.value) })} />
               </div>
               <div>
-                <Label>Valor da venda (R$)</Label>
-                <Input type="number" min={0} step="0.01" value={form.sale_amount ?? 0} onChange={(e) => setForm({ ...form, sale_amount: Number(e.target.value) })} />
+                <Label>Valor da venda ({operation.site_package_currency ?? "R$"})</Label>
+                <Input readOnly={packagePayment} type="number" min={0} step="0.01" value={form.sale_amount ?? 0} onChange={(e) => setForm({ ...form, sale_amount: Number(e.target.value) })} />
               </div>
               <div>
                 <Label>Prioridade</Label>
@@ -223,7 +228,7 @@ export function OperationDetailDialog({ operation, open, onOpenChange, defaultTa
                 </Select>
               </div>
               <div>
-                <Label>Status financeiro</Label>
+                <Label>{packagePayment ? "Pagamento a fornecedores" : "Status financeiro"}</Label>
                 <div className="flex h-10 items-center rounded-md border bg-muted/40 px-3">
                   <span className="text-sm font-medium">{PAYMENT_STATUS_LABELS[computedPaymentStatus]}</span>
                 </div>
@@ -231,6 +236,13 @@ export function OperationDetailDialog({ operation, open, onOpenChange, defaultTa
                   Calculado automaticamente conforme os pagamentos marcados na aba Serviços.
                 </p>
               </div>
+              {packagePayment && operation.travel_file_id && can("financial.view_revenue") && (
+                <div className="sm:col-span-2">
+                  <SitePackageReceipt fileId={operation.travel_file_id} total={Number(operation.site_package_customer_total)}
+                    received={Number(operation.site_package_customer_received ?? 0)} currency={operation.site_package_currency ?? "BRL"}
+                    canEdit={operation.stage !== "cancelado" && can("operations.edit") && can("reservations.financial.manage")} />
+                </div>
+              )}
               <div className="sm:col-span-2">
                 <Label>Etapa</Label>
                 <Select value={form.stage ?? operation.stage} onValueChange={(v) => setForm({ ...form, stage: v as OperationStage })}>

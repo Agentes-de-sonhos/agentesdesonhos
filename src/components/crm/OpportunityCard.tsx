@@ -1,3 +1,4 @@
+import { packageNextAction } from "@/hooks/useSitePackageOperations";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -597,7 +598,7 @@ export function OpportunityCard({
               <button type="button" className="inline-flex max-w-full items-center gap-1 text-left text-xs font-medium text-primary hover:underline"
                 aria-haspopup="dialog" onClick={() => setShowDetails(true)}>
                 <ClipboardList className="h-3.5 w-3.5 shrink-0" />
-                Reserva: {opportunity.site_offer_booking_status ? FILE_STATUS_LABELS[opportunity.site_offer_booking_status] : "Solicitação recebida"}
+                Reserva: {packageNextAction[opportunity.site_package_next_action ?? ""] ?? (opportunity.site_offer_booking_status ? FILE_STATUS_LABELS[opportunity.site_offer_booking_status] : "Solicitação recebida")}
               </button>
             )}
 

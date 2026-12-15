@@ -112,4 +112,85 @@ assert.equal(fallback.site_offer_booking_id,null);
 assert.equal((await rows('SELECT * FROM public.travel_file_services')).length,2);
 
 console.log('PostgreSQL: pedido público, valor por grupo, pacote único, preço original, reconfirmação, venda explícita simulada, deduplicação, permissão, falta de preço/base e isolamento passaram.');
+if (process.env.TEST_SITE_PACKAGE_OPS === "1") {
+ await db.exec(readFileSync('./scripts/test-site-package-operations-fixture.sql','utf8'));
+ await db.exec(readFileSync('./drizzle/migrations/0020_unified_workflow_v2_active_file_definition.sql','utf8').match(/CREATE OR REPLACE FUNCTION public.auto_create_operation_on_close\(\)[\s\S]*?\$function\$;/)[0]);
+ await db.exec(readFileSync('./drizzle/migrations/0021_unified_workflow_v2_canonical_active_predicate.sql','utf8'));
+ await db.exec(`CREATE TRIGGER trg_auto_create_operation AFTER INSERT OR UPDATE OF stage,stage_id ON public.opportunities
+    FOR EACH ROW EXECUTE FUNCTION public.auto_create_operation_on_close();
+   CREATE TRIGGER auto_create_sale_on_close AFTER UPDATE ON public.opportunities
+    FOR EACH ROW EXECUTE FUNCTION public.handle_opportunity_closed();`);
+ await db.exec(readFileSync('./drizzle/migrations/0090_site_package_operations_pilot.sql','utf8'));
+ const actor=async(act) => rows("SELECT set_config('app.actor',$1,false)",[act]);
+ const stage=async(fileID) => (await rows("SELECT stage,estimated_value,site_package_next_action FROM public.opportunities WHERE site_offer_booking_id=$1",[fileID]))[0];
+ const service=async(fileID) => (await rows("SELECT * FROM public.travel_file_services WHERE file_id=$1",[fileID]))[0];
+ const action=async(fileID, act, amount=null, supplier=null, reason=null, expected=null) =>
+   (await rows("SELECT public.site_package_operations_apply($1,$2,$3,$4,$5,$6) op",[fileID,act,amount,supplier,reason,expected]))[0].op;
+ const flag=async(fileID) => (await rows("SELECT public.site_package_operations_status($1) status",[fileID]))[0].status;
+ await seed(a,'bonito',2200,'Por pessoa');
+ const pkg=await submit('kaributurismo.com.br','bonito',draft('operations-test'));
+ const [p]=await rows("SELECT * FROM public.travel_files WHERE source_site_request_id=$1",[pkg.request_id]);
+ await actor(a);
+ assert.equal((await flag(p.id)).enabled,false);
+ await assert.rejects(action(p.id,'check'), /não está disponível/);
+ await rows("INSERT INTO private.site_package_operations_pilot VALUES ($1,true)",[a]);
+ assert.equal((await flag(p.id)).enabled,true);
+ await actor(b);
+ await assert.rejects(action(p.id,'check'), /Acesso negado/);
+ await actor(a);
+ await assert.rejects(rows("UPDATE public.opportunities SET stage='closed' WHERE id=$1",[p.opportunity_id]),/registre o sinal/);
+ await assert.rejects(action(p.id,'receipt',1000),/Confirme primeiro/);
+ await action(p.id,'check');
+ await action(p.id,'unavailable',null,null,'Sem lugar nessa saída');
+ assert.equal((await stage(p.id)).site_package_next_action,'unavailable');
+ await action(p.id,'conditions',10000);
+ await action(p.id,'accept');
+ assert.equal((await stage(p.id)).site_package_next_action,'book_supplier');
+ await action(p.id,'conditions',9800); // mudança de preço revoga o aceite anterior
+ assert.equal((await flag(p.id)).next_action,'waiting_client');
+ assert.equal((await stage(p.id)).estimated_value,'9800');
+ assert.equal((await service(p.id)).requested_amount,'8800.00');
+ await action(p.id,'accept');
+ assert.equal((await rows("SELECT count(*) n FROM public.operations"))[0].n,0);
+ await action(p.id,'book',null,'Operadora fictícia');
+ assert.equal((await service(p.id)).status,'booked');
+ await assert.rejects(action(p.id,'receipt',10001),/até o total/);
+ const op=await action(p.id,'receipt',2000);
+ assert.equal(await action(p.id,'receipt',2000),op);
+ const [opened]=await rows("SELECT * FROM public.operations WHERE id=$1",[op]);
+ assert.equal(opened.customer_payment_status,'parcial');
+ assert.equal(opened.supplier_payment_status,'pendente');
+ assert.equal(opened.site_package_customer_received,'2000.00');
+ assert.equal(opened.site_package_customer_total,'9800.00');
+ assert.equal((await stage(p.id)).stage,'closed');
+ assert.equal((await flag(p.id)).next_action,'in_operation');
+ assert.equal((await rows("SELECT count(*) n FROM public.operations"))[0].n,1);
+ assert.equal((await rows("SELECT count(*) n FROM public.sales"))[0].n,1);
+ const [materialized]=await rows("SELECT * FROM public.operation_services WHERE operation_id=$1",[op]);
+ assert.equal(materialized.service_type,'pacote');
+ assert.equal(materialized.service_data.included_services.length,5);
+ assert.equal(materialized.is_paid,false);
+ assert.equal(materialized.is_issued,false);
+ await assert.rejects(action(p.id,'receipt',9800,null,null,1000),/recebimento mudou/);
+ await action(p.id,'receipt',9800,null,null,2000);
+ const [paid]=await rows("SELECT customer_payment_status,supplier_payment_status FROM public.operations WHERE id=$1",[op]);
+ assert.equal(paid.customer_payment_status,'pago');
+ assert.equal(paid.supplier_payment_status,'pendente');
+ await db.exec("GRANT SELECT,UPDATE ON public.operations TO authenticated; SET ROLE authenticated");
+ await assert.rejects(rows("UPDATE public.operations SET site_package_customer_received=1000 WHERE id=$1",[op]),/controle da operação/);
+ await db.exec("RESET ROLE");
+
+ // General lead supplied by the home form is not enrolled in the feature.
+ const ordinary=(await rows("INSERT INTO public.opportunities(user_id,destination,estimated_value) VALUES ($1,'Viagem sob medida',0) RETURNING *",[a]))[0];
+ assert.equal(ordinary.site_offer_booking_id,null);
+ assert.equal(ordinary.site_package_next_action,null);
+ assert.equal((await rows("SELECT count(*) n FROM public.travel_files WHERE opportunity_id=$1",[ordinary.id]))[0].n,0);
+ const [other]=await rows("SELECT * FROM public.travel_files WHERE currency='USD'");
+ await action(other.id,'conditions',10000);
+ await action(other.id,'book',null,'Operadora fictícia');
+ await rows("INSERT INTO public.operations(user_id,opportunity_id) VALUES ($1,$2)",[a,other.opportunity_id]);
+ await assert.rejects(action(other.id,'receipt',1000),/já tem uma operação ou venda/);
+ assert.equal((await rows("SELECT count(*) n FROM public.operations WHERE opportunity_id=$1",[other.opportunity_id]))[0].n,1);
+ console.log("PostgreSQL: piloto isolado, aceite/repreço, fechamento protegido, sinal, saldo, repetição e conflito passaram.");
+}
 await db.close();

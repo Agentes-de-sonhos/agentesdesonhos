@@ -1,3 +1,5 @@
+import { SitePackageFlow } from "@/components/reservas/SitePackageFlow";
+import { useSitePackageOperations } from "@/hooks/useSitePackageOperations";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
@@ -232,6 +234,7 @@ export function ProcessoReservaContent({ id, embedded = false }: { id?: string; 
   const canFinancialManage = can("reservations.financial.manage");
 
   const file = data?.file;
+  const sitePackage = useSitePackageOperations(file?.id, Boolean(file?.source_site_request_id));
   const { notes, addNote, deleteNote } = useTravelFileNotes(id, file?.agency_id);
   // Somente para registrar leitura do processo (lista não é buscada aqui).
   const { markViewed } = useTravelFilesPage({ pageSize: 1 }, false);
@@ -465,6 +468,42 @@ export function ProcessoReservaContent({ id, embedded = false }: { id?: string; 
         )}
       </div>
     );
+  }
+
+  const packageService = services.find((service) => service.snapshot?.site_package === true);
+  if (file.source_site_request_id && sitePackage.status.isPending) {
+    return <p role="status" className="p-4 text-sm text-muted-foreground">Carregando atendimento do pacote…</p>;
+  }
+  if (file.source_site_request_id && sitePackage.status.isError) {
+    return <div className="space-y-2 p-4 text-sm">
+      <p>Não foi possível carregar o fluxo deste pacote. Nenhuma alteração foi feita.</p>
+      <Button onClick={() => void sitePackage.status.refetch()} variant="outline">Tentar novamente</Button>
+    </div>;
+  }
+  if (sitePackage.status.data?.enabled && packageService) {
+    const opHref = file.operation_id && can("operations.view") ? `${nav.crm("operacoes")}?operation=${file.operation_id}` : null;
+    return <div className="w-full min-w-0 space-y-4">
+      {!embedded && <Button variant="ghost" size="sm" className="gap-2" onClick={() => navigate(backToList)}>
+        <ArrowLeft className="h-4 w-4" /> Reservas
+      </Button>}
+      <SitePackageFlow file={file} service={packageService} canEdit={canManage && can("opportunities.edit")}
+        canTakeReceipt={sitePackage.owner === file.agency_id && canRevenue && canFinancialManage && can("operations.create")}
+        canViewAmounts={canRevenue} operationHref={opHref} nextAction={sitePackage.status.data.next_action}
+        apply={sitePackage.apply}>
+        <SitePackageInclusions snapshot={packageService.snapshot ?? {}} />
+      </SitePackageFlow>
+      <details className="rounded-xl border px-4 py-3 text-sm">
+        <summary className="cursor-pointer font-medium">Notas e histórico</summary>
+        {canManage && <div className="mt-3 space-y-2">
+          <Textarea value={noteDraft} onChange={(event) => setNoteDraft(event.target.value)} placeholder="Adicionar nota interna" aria-label="Nota interna" />
+          <Button size="sm" variant="outline" disabled={!noteDraft.trim() || addNote.isPending} onClick={() => void submitNote()}>Salvar nota</Button>
+        </div>}
+        <ul className="mt-3 space-y-2 text-muted-foreground">
+          {notes.map((note) => <li key={note.id} className="whitespace-pre-line">{note.body}</li>)}
+          {data?.events?.map((event) => <li key={event.id}>{dateLabel(event.created_at)} · {describeFileEvent(event)}</li>)}
+        </ul>
+      </details>
+    </div>;
   }
 
   const next = nextFileStatus(file.status);
