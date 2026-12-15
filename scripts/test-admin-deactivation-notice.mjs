@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const { PGlite } = await import(process.env.PGLITE_MODULE || "@electric-sql/pglite");
+const db = new PGlite();
+const admin = "a1000000-0000-4000-8000-000000000001";
+const alice = "a1000000-0000-4000-8000-000000000002";
+const bob = "a1000000-0000-4000-8000-000000000003";
+const missing = "a1000000-0000-4000-8000-000000000004";
+await db.exec(`
+  CREATE SCHEMA auth; CREATE SCHEMA private;
+  CREATE ROLE anon; CREATE ROLE authenticated;
+  CREATE TABLE auth.users (id uuid PRIMARY KEY);
+  CREATE TABLE subscriptions (user_id uuid PRIMARY KEY, is_active boolean);
+  CREATE TABLE roles (user_id uuid PRIMARY KEY, role_name text);
+  CREATE TABLE admin_action_logs (admin_user_id uuid, target_user_id uuid, action text, details jsonb);
+  CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql AS $$ SELECT nullif(current_setting('app.actor',true),'')::uuid $$;
+  CREATE FUNCTION public.has_role(uuid,text) RETURNS boolean LANGUAGE sql STABLE AS $$
+    SELECT EXISTS(SELECT 1 FROM roles WHERE user_id=$1 AND role_name=$2)
+  $$;
+  CREATE FUNCTION public.is_user_active(uuid) RETURNS boolean LANGUAGE sql STABLE AS $$
+    SELECT coalesce((SELECT is_active FROM subscriptions WHERE user_id=$1),true)
+  $$;
+`);
+await db.exec(readFileSync("drizzle/migrations/0093_admin_deactivation_notice.sql","utf8"));
+const q = async (s, args=[]) => (await db.query(s,args)).rows;
+const as = (id) => q("SELECT set_config('app.actor',$1,false)", [id]);
+const toggle = (id, active, notice=null) => q("SELECT public.admin_set_account_access_with_notice($1,$2,$3)", [id,active,notice]);
+const status = async () => (await q("SELECT public.my_account_access_status() AS s"))[0].s;
+await q("INSERT INTO auth.users VALUES ($1),($2),($3),($4)",[admin,alice,bob,missing]);
+await q("INSERT INTO subscriptions VALUES ($1,true),($2,true),($3,true)",[admin,alice,bob]);
+await q("INSERT INTO roles VALUES ($1,'admin')",[admin]);
+await as("");
+await assert.rejects(status(), /Autenticação/);
+assert.equal((await q("SELECT has_function_privilege('anon','public.my_account_access_status()','EXECUTE') AS allowed"))[0].allowed,false);
+await as(alice);
+await assert.rejects(toggle(bob,false,"Outro usuário"),/Acesso negado/);
+await as(admin);
+await assert.rejects(toggle(admin,false,"Própria conta"),/própria conta/);
+await assert.rejects(toggle(missing,false,"Sem assinatura"),/registro de acesso/);
+await assert.rejects(toggle(alice,false,"x".repeat(501)),/500 caracteres/);
+await toggle(alice,false,"  Mensagem só da conta A.  ");
+await toggle(bob,false,"   ");
+await as(alice);
+assert.deepEqual(await status(),{active:false,notice:"Mensagem só da conta A."});
+await as(bob);
+assert.deepEqual(await status(),{active:false,notice:null});
+await as(admin);
+assert.deepEqual(await status(),{active:true,notice:null});
+assert.doesNotMatch(JSON.stringify(await q("SELECT * FROM admin_action_logs")),/Mensagem só da conta A/);
+await toggle(alice,true);
+await q("UPDATE subscriptions SET is_active=false WHERE user_id=$1",[alice]);
+await as(alice);
+assert.deepEqual(await status(),{active:false,notice:null});
+await as(admin);
+await toggle(alice,false,"Um novo aviso isolado");
+await q("UPDATE subscriptions SET is_active=true WHERE user_id=$1",[alice]);
+await q("UPDATE subscriptions SET is_active=false WHERE user_id=$1",[alice]);
+await as(alice);
+assert.deepEqual(await status(),{active:false,notice:null});
+await q("UPDATE subscriptions SET is_active=false WHERE user_id=$1",[admin]);
+await as(admin);
+await assert.rejects(toggle(bob,true),/administradores ativos/);
+console.log("PostgreSQL: acesso restrito, aviso por conta, fallback, autorização e limpeza ao reativar.");
+await db.close();
