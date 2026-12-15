@@ -7,6 +7,9 @@ import type { TravelFile, TravelFileService } from "@/types/travelFile";
 
 const mutateAsync = vi.hoisted(() => vi.fn());
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
+vi.mock("@/hooks/useAgencyOwnerId", () => ({ useAgencyOwnerId: () => ({ agencyOwnerId: "agency" }) }));
+vi.mock("@/hooks/useFinancialSuppliers", () => ({ useFinancialSuppliers: (agencyId: string) => ({ data: agencyId === "agency" ? [{ id: "supplier-1", name: "Fornecedor Fictício" }] : [], isPending: false }) }));
+vi.mock("@/components/financial/SupplierCreateDialog", () => ({ SupplierCreateDialog: ({ onCreated, onOpenChange }: any) => <button type="button" onClick={() => { onCreated({ id: "new", name: "Novo Fictício" }); onOpenChange(false); }}>Confirmar cadastro fictício</button> }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "agency" } }) }));
 vi.mock("@tanstack/react-query", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@tanstack/react-query")>();
@@ -43,9 +46,23 @@ describe("atendimento de pacote do site e recebimento em Operações", () => {
     expect(screen.getByText("Cliente aceitou · confirmar com fornecedor")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Registrar sinal ou pagamento" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Registrar reserva confirmada" }));
-    fireEvent.change(screen.getByRole("textbox", { name: "Fornecedor" }), { target: { value: "Fornecedor Fictício" } });
+    expect(screen.getByRole("button", { name: /^Salvar$/ })).toBeDisabled();
+    fireEvent.change(screen.getByRole("combobox", { name: "Fornecedor" }), { target: { value: "supplier-1" } });
     fireEvent.click(screen.getByRole("button", { name: /^Salvar$/ }));
     await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({ action: "book", supplier: "Fornecedor Fictício" })));
+  });
+
+  it("seleciona o fornecedor recém-cadastrado sem confirmar a reserva antes de salvar", async () => {
+    wrap("awaiting_client", "book_supplier");
+    fireEvent.click(screen.getByRole("button", { name: "Registrar reserva confirmada" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Buscar fornecedor" }), { target: { value: "não consta" } });
+    expect(screen.getByText("Nenhum fornecedor encontrado.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Cadastrar novo fornecedor" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar cadastro fictício" }));
+    expect(screen.getByRole("combobox", { name: "Fornecedor" })).toHaveValue("new");
+    expect(mutateAsync).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /^Salvar$/ }));
+    await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({ action: "book", supplier: "Novo Fictício" })));
   });
 
   it("registra sinal real e depois apresenta só o atalho de Operações", async () => {

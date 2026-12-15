@@ -1,4 +1,7 @@
 import { useEffect, useId, useState } from "react";
+import { SupplierCreateDialog } from "@/components/financial/SupplierCreateDialog";
+import { useFinancialSuppliers } from "@/hooks/useFinancialSuppliers";
+import { useAgencyOwnerId } from "@/hooks/useAgencyOwnerId";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +30,18 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
   const [panel, setPanel] = useState<"conditions" | "unavailable" | "book" | "receipt" | null>(null);
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
+  const [supplierId, setSupplierId] = useState("");
+  const [searchSupplier, setSearchSupplier] = useState("");
+  const [creatingSupplier, setCreatingSupplier] = useState(false);
+  const [newSupplier, setNewSupplier] = useState<{ id: string; name: string; agencyId: string } | null>(null);
+  const { agencyOwnerId } = useAgencyOwnerId();
+  const canChooseSupplier = !!agencyOwnerId && agencyOwnerId === file.agency_id;
+  const supplierQuery = useFinancialSuppliers(agencyOwnerId, panel === "book" && canEdit && canChooseSupplier);
+  const suppliers = supplierQuery.data ?? [];
+  const createdHere = newSupplier?.agencyId === file.agency_id ? newSupplier : null;
+  const supplier = canChooseSupplier ? suppliers.find((item) => item.id === supplierId) ?? (createdHere?.id === supplierId ? createdHere : null) : null;
+  const options = createdHere && !suppliers.some((item) => item.id === createdHere.id) ? [createdHere, ...suppliers] : suppliers;
+  const visibleSuppliers = options.filter((item) => item.id === supplierId || item.name.toLocaleLowerCase("pt-BR").includes(searchSupplier.trim().toLocaleLowerCase("pt-BR")));
   const converted = file.status === "in_operation" || file.status === "trip_completed";
   const cancelled = file.status === "cancelled";
   const available = service.status === "awaiting_client";
@@ -36,6 +51,8 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
 
   const openPanel = (mode: NonNullable<typeof panel>) => {
     setPanel(mode);
+    setSupplierId("");
+    setSearchSupplier("");
     setError("");
     setInput(mode === "conditions" && total > 0 ? String(total).replace(".", ",") : "");
   };
@@ -46,12 +63,16 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
       setError("Confira o valor informado.");
       return;
     }
-    if (["unavailable", "book"].includes(action) && !input.trim()) {
-      setError(action === "book" ? "Informe o fornecedor." : "Informe o motivo.");
+    if (action === "book" && !supplier) {
+      setError("Selecione um fornecedor da agência.");
+      return;
+    }
+    if (action === "unavailable" && !input.trim()) {
+      setError("Informe o motivo.");
       return;
     }
     try {
-      await apply.mutateAsync({ action, amount, supplier: action === "book" ? input : undefined,
+      await apply.mutateAsync({ action, amount, supplier: action === "book" ? supplier?.name : undefined,
         reason: action === "unavailable" ? input : undefined });
       setPanel(null);
       toast.success(action === "receipt" ? "Recebimento registrado. A viagem está em Operações." : "Atendimento atualizado.");
@@ -103,8 +124,30 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
         {panel && canAct && (
           <form className="mt-4 space-y-2" onSubmit={(e) => { e.preventDefault(); void submit(panel); }}>
             <Label htmlFor={formId}>{panel === "book" ? "Fornecedor" : panel === "unavailable" ? "Motivo ou alternativa" : panel === "receipt" ? "Valor efetivamente recebido" : "Total reconfirmado para todos os viajantes"}</Label>
+            {panel === "book" ? (
+              <div className="space-y-2">
+                {canChooseSupplier ? <>
+                  <Input aria-label="Buscar fornecedor" placeholder="Buscar pelo nome"
+                    value={searchSupplier} onChange={(e) => setSearchSupplier(e.target.value)} />
+                  <select id={formId} required value={supplierId} onChange={(e) => setSupplierId(e.target.value)}
+                    disabled={supplierQuery.isPending || supplierQuery.isError}
+                    className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
+                    <option value="">{supplierQuery.isPending ? "Carregando fornecedores…" : "Selecione um fornecedor"}</option>
+                    {visibleSuppliers.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                  </select>
+                  {supplierQuery.isError ? <div className="space-y-1">
+                    <p role="alert" className="text-sm text-destructive">Não foi possível carregar os fornecedores.</p>
+                    <Button type="button" variant="outline" size="sm" onClick={() => void supplierQuery.refetch()}>Tentar novamente</Button>
+                  </div> : !supplierQuery.isPending && <>
+                    {!visibleSuppliers.length && <p className="text-xs text-muted-foreground">Nenhum fornecedor encontrado.</p>}
+                    <Button type="button" variant="outline" size="sm" onClick={() => setCreatingSupplier(true)}>Cadastrar novo fornecedor</Button>
+                  </>}
+                </> : <p role="alert" className="text-sm text-muted-foreground">Não foi possível identificar a agência para listar os fornecedores.</p>}
+              </div>
+            ) : (
             <Input id={formId} required value={input} onChange={(e) => setInput(e.target.value)} maxLength={panel === "unavailable" ? 500 : panel === "book" ? 200 : 20}
               inputMode={panel === "receipt" || panel === "conditions" ? "decimal" : "text"} />
+            )}
             <p className="text-xs text-muted-foreground">
               {panel === "conditions" ? "Use a ação após informar o preço e a disponibilidade ao cliente. Não envia mensagem automaticamente." :
                 panel === "book" ? "Registre só depois do aceite do cliente e com a confirmação real do fornecedor." :
@@ -112,13 +155,21 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
                 "Deixe registrado o que ficou indisponível ou qual alternativa vai verificar."}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button type="submit" disabled={apply.isPending}>{panel === "receipt" ? "Salvar e abrir em Operações" : panel === "conditions" ? "Salvar e aguardar cliente" : "Salvar"}</Button>
+              <Button type="submit" disabled={apply.isPending || (panel === "book" && (!supplier || supplierQuery.isError))}>{panel === "receipt" ? "Salvar e abrir em Operações" : panel === "conditions" ? "Salvar e aguardar cliente" : "Salvar"}</Button>
               <Button type="button" variant="ghost" disabled={apply.isPending} onClick={() => { setPanel(null); setError(""); }}>Voltar</Button>
             </div>
           </form>
         )}
         {error && <p role="alert" className="mt-2 text-sm text-destructive">{error}</p>}
       </div>
+      {canAct && canChooseSupplier && panel === "book" && creatingSupplier && (
+        <SupplierCreateDialog open onOpenChange={setCreatingSupplier} expectedAgencyId={file.agency_id}
+          onCreated={(item) => {
+            setNewSupplier({ ...item, agencyId: file.agency_id });
+            setSupplierId(item.id);
+            setSearchSupplier("");
+          }} />
+      )}
     </Card>
   );
 }

@@ -15,6 +15,8 @@ import { toast } from "sonner";
 interface Props {
   open: boolean;
   onOpenChange: (o: boolean) => void;
+  onCreated?: (supplier: { id: string; name: string }) => void;
+  expectedAgencyId?: string;
 }
 
 /**
@@ -23,7 +25,7 @@ interface Props {
  * is_published/is_public_visible = false — nunca aparece no Mapa do Turismo
  * nem para outra agência (garantido também por RLS).
  */
-export function SupplierCreateDialog({ open, onOpenChange }: Props) {
+export function SupplierCreateDialog({ open, onOpenChange, onCreated, expectedAgencyId }: Props) {
   const { user } = useAuth();
   const { agencyOwnerId } = useAgencyOwnerId();
   const qc = useQueryClient();
@@ -33,7 +35,9 @@ export function SupplierCreateDialog({ open, onOpenChange }: Props) {
 
   const create = useMutation({
     mutationFn: async () => {
-      if (!agencyOwnerId) throw new Error("Agência não identificada.");
+      if (!agencyOwnerId || (expectedAgencyId && agencyOwnerId !== expectedAgencyId)) {
+        throw new Error("Agência não identificada para este cadastro.");
+      }
       const { data, error } = await (supabase.from("tour_operators") as any)
         .insert({
           name: form.name.trim(),
@@ -47,12 +51,13 @@ export function SupplierCreateDialog({ open, onOpenChange }: Props) {
           is_active: true,
           source: "agency",
         })
-        .select("id")
+        .select("id, name")
         .single();
       if (error) throw error;
       return data;
     },
-    onSuccess: () => {
+    onSuccess: (supplier) => {
+      onCreated?.(supplier as { id: string; name: string });
       toast.success("Fornecedor cadastrado para a sua agência");
       void qc.invalidateQueries({ queryKey: ["my_suppliers"] });
       void qc.invalidateQueries({ queryKey: ["agency-supplier-terms"] });

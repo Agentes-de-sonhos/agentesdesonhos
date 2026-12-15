@@ -1,9 +1,8 @@
 import { FinancialSectionHeader } from "./FinancialSectionHeader";
 import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useFinancialSuppliers } from "@/hooks/useFinancialSuppliers";
 import { Link } from "react-router-dom";
 import { Loader2, Settings2, ExternalLink, CheckCircle2, AlertCircle, Search, Plus } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,14 +14,6 @@ import {
 import { useAgencySupplierTerms, type SupplierTerms } from "@/hooks/useAgencySupplierTerms";
 import { SupplierTermsDialog } from "./SupplierTermsDialog";
 import { SupplierCreateDialog } from "./SupplierCreateDialog";
-
-type SupplierRow = {
-  id: string;
-  name: string;
-  category: string | null;
-  logo_url: string | null;
-  owner_agency_id: string | null;
-};
 
 const PAYMENT_RULE_LABELS: Record<string, string> = {
   after_sale: "Após a venda",
@@ -53,61 +44,7 @@ export function SuppliersManager() {
 
   const { data: termsData } = useAgencySupplierTerms();
 
-  // Suppliers visible to this agency: global (owner null) + their own + any referenced via operator_id
-  const { data: suppliers, isLoading } = useQuery({
-    queryKey: ["my_suppliers", user?.id],
-    enabled: !!user?.id,
-    staleTime: 1000 * 60 * 5,
-    refetchOnWindowFocus: false,
-    queryFn: async () => {
-      // 1) suppliers the agency owns (any status — they see their own)
-      const ownedQ = supabase
-        .from("tour_operators")
-        .select("id, name, category, logo_url, owner_agency_id")
-        .eq("owner_agency_id", user!.id);
-
-      // 2) suppliers referenced by this agency's sale_products
-      const referencedQ = supabase
-        .from("sale_products")
-        .select("operator_id")
-        .eq("user_id", user!.id)
-        .not("operator_id", "is", null);
-
-      // 3) suppliers with configured terms
-      const termsQ = supabase
-        .from("agency_supplier_terms")
-        .select("operator_id")
-        .eq("agency_id", user!.id);
-
-      const [owned, refs, terms] = await Promise.all([ownedQ, referencedQ, termsQ]);
-      if (owned.error) throw owned.error;
-      if (refs.error) throw refs.error;
-      if (terms.error) throw terms.error;
-
-      const refIds = new Set<string>();
-      (refs.data || []).forEach((r: any) => r.operator_id && refIds.add(r.operator_id));
-      (terms.data || []).forEach((r: any) => r.operator_id && refIds.add(r.operator_id));
-      // Remove already-owned ids
-      (owned.data || []).forEach((r: any) => refIds.delete(r.id));
-
-      let referenced: SupplierRow[] = [];
-      if (refIds.size > 0) {
-        const { data, error } = await supabase
-          .from("tour_operators")
-          .select("id, name, category, logo_url, owner_agency_id")
-          .in("id", Array.from(refIds));
-        if (error) throw error;
-        referenced = (data || []) as SupplierRow[];
-      }
-
-      const combined: SupplierRow[] = [...(owned.data || []) as SupplierRow[], ...referenced];
-      // Dedup
-      const seen = new Set<string>();
-      const dedup = combined.filter((s) => (seen.has(s.id) ? false : (seen.add(s.id), true)));
-      dedup.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-      return dedup;
-    },
-  });
+  const { data: suppliers = [], isLoading } = useFinancialSuppliers(user?.id);
 
   const filtered = useMemo(() => {
     const list = suppliers || [];
