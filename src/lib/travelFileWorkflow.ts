@@ -240,6 +240,12 @@ export function describeFileEvent(
       return "Solicitação anterior substituída por nova revisão";
     case "crm_opportunity_linked":
       return "Oportunidade vinculada no CRM";
+    case "site_package_check": return "Conferência do pacote iniciada";
+    case "site_package_conditions": return "Condições reconfirmadas e apresentadas ao cliente";
+    case "site_package_unavailable": return payload.note ? `Pacote indisponível: ${String(payload.note)}` : "Pacote indisponível";
+    case "site_package_accept": return "Aceite do cliente registrado";
+    case "site_package_book": return "Confirmação do fornecedor registrada";
+    case "site_package_receipt": return "Recebimento do cliente registrado";
     case "file_status_changed":
       return `Etapa alterada de "${fileStatus(payload.from)}" para "${fileStatus(payload.to)}"${
         payload.reason ? ` — ${payload.reason}` : ""

@@ -1,3 +1,4 @@
+import { formatPackageAmount } from "@/hooks/useSitePackageOperations";
 import { useState } from "react";
 import { differenceInCalendarDays } from "date-fns";
 import {
@@ -65,6 +66,8 @@ export function OperationCard({
   const navigate = useNavigate();
   const nav = useAdminNav();
   const { can } = usePermissions();
+  const packageTotal = operation.site_package_customer_total;
+  const packageBalance = packageTotal == null ? null : Math.max(0, Number(packageTotal) - Number(operation.site_package_customer_received ?? 0));
   const { byOperation } = useOperationLabelAssignments();
   const { deleteOperation } = useOperations();
   const [showLabels, setShowLabels] = useState(false);
@@ -232,7 +235,7 @@ export function OperationCard({
               <DollarSign className="h-3 w-3" />
               {operation.sale_amount.toLocaleString("pt-BR", {
                 style: "currency",
-                currency: "BRL",
+                currency: operation.site_package_currency ?? "BRL",
                 maximumFractionDigits: 0,
               })}
             </span>
@@ -245,7 +248,12 @@ export function OperationCard({
             pagamento a fornecedores são duas ideias separadas. */}
         {operation.travel_file_id ? (
           <>
-            {operation.customer_payment_status && operation.customer_payment_status !== "pago" && (
+            {packageBalance !== null && can("financial.view_revenue") && (
+              <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-1">
+                <Wallet className="h-2.5 w-2.5" /> {packageBalance > 0 ? `Saldo pendente: ${formatPackageAmount(packageBalance, operation.site_package_currency ?? "BRL")}` : "Cliente: quitado"}
+              </Badge>
+            )}
+            {packageBalance === null && operation.customer_payment_status && operation.customer_payment_status !== "pago" && (
               <Badge variant="outline" className="text-[10px] px-1.5 py-0 gap-1">
                 <Wallet className="h-2.5 w-2.5" /> Cliente: {operation.customer_payment_status}
               </Badge>

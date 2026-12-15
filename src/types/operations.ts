@@ -35,6 +35,9 @@ export interface Operation {
    * `payment_status` continua existindo apenas como espelho de compatibilidade.
    */
   travel_file_id?: string | null;
+  site_package_customer_total?: number | null;
+  site_package_customer_received?: number | null;
+  site_package_currency?: string | null;
   conversion_key?: string | null;
   flow_origin?: string | null;
   customer_payment_status?: OperationPaymentStatus | null;
