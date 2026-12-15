@@ -298,7 +298,9 @@ export function useFinancial() {
 
   // Create sale product mutation
   const createSaleProductMutation = useMutation({
-    mutationFn: async ({ saleId, ...formData }: SaleProductFormData & { saleId: string }) => {
+    mutationFn: async ({ saleId, ...formData }: SaleProductFormData & {
+      saleId: string; source_kind?: string; source_service_id?: string; source_provenance?: Record<string, string>;
+    }) => {
       if (!user) throw new Error("User not authenticated");
       const sanitized: any = { ...formData };
       Object.keys(sanitized).forEach((k) => {

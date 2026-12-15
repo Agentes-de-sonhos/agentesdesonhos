@@ -439,6 +439,9 @@ export function useOpportunities() {
     },
     onSuccess: (id) => {
       queryClient.invalidateQueries({ queryKey: ["opportunities"] });
+      queryClient.invalidateQueries({ queryKey: ["sales"] });
+      queryClient.invalidateQueries({ queryKey: ["sale_products"] });
+      queryClient.invalidateQueries({ queryKey: ["income_entries"] });
       toast({ title: "Oportunidade atualizada" });
       logTeamAction({ action: 'opportunity.update', entity_type: 'opportunity', entity_id: id });
     },
@@ -497,6 +500,9 @@ export function useOpportunities() {
       queryClient.invalidateQueries({ queryKey: ["clients-total"] });
       queryClient.invalidateQueries({ queryKey: ["clients-phone-index"] });
       queryClient.invalidateQueries({ queryKey: ["sales-stats"] });
+      queryClient.invalidateQueries({ queryKey: ["sales"] });
+      queryClient.invalidateQueries({ queryKey: ["sale_products"] });
+      queryClient.invalidateQueries({ queryKey: ["income_entries"] });
       logTeamAction({ action: 'opportunity.stage_move', entity_type: 'opportunity', entity_id: res?.id, details: { from: res?.fromStageLabel, to: res?.toStageLabel } });
     },
     onError: (error) => {
@@ -611,6 +617,9 @@ export function useOpportunities() {
       if (res?.stageChanged) {
         queryClient.invalidateQueries({ queryKey: ["operations"] });
         queryClient.invalidateQueries({ queryKey: ["sales-stats"] });
+        queryClient.invalidateQueries({ queryKey: ["sales"] });
+        queryClient.invalidateQueries({ queryKey: ["sale_products"] });
+        queryClient.invalidateQueries({ queryKey: ["income_entries"] });
         logTeamAction({
           action: 'opportunity.stage_move',
           entity_type: 'opportunity',

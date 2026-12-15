@@ -1,3 +1,11 @@
+export interface PendingCRMService {
+  id: string;
+  kind: string;
+  product_type: ProductType;
+  description: string;
+  supplier_name?: string | null;
+  operator_id?: string | null;
+}
 export interface Sale {
   id: string;
   user_id: string;
@@ -14,6 +22,7 @@ export interface Sale {
   created_at: string;
   updated_at: string;
   products?: SaleProduct[];
+  import_provenance?: { origin?: string; review?: string; services_copied?: number; crm_total?: number; pending_services?: PendingCRMService[] | null } | null;
 }
 
 export interface SaleProduct {
@@ -28,6 +37,8 @@ export interface SaleProduct {
   commission_value: number;
   operator_id?: string | null;
   supplier_name?: string | null;
+  source_kind?: string | null;
+  source_service_id?: string | null;
   created_at: string;
   updated_at: string;
 }
