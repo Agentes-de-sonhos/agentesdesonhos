@@ -17,7 +17,7 @@ vi.mock("@tanstack/react-query", async (importOriginal) => {
 });
 
 const file = { id: "file", agency_id: "agency", status: "request_received", currency: "BRL", passengers_count: 4 } as TravelFile;
-const service = { id: "service", status: "requested", product_name: "Pacote Foz", requested_amount: 10300, updated_at: "2026-12-15T02:45:00Z", snapshot: { included_services: [{ type: "Hospedagem", name: "Hotel original", detail: "Café da manhã" }, { type: "Aéreo", name: "Voo original", detail: "" }] } } as TravelFileService;
+const service = { id: "service", status: "requested", product_name: "Pacote Foz", requested_amount: 10300, updated_at: "2026-12-15T02:45:00Z", snapshot: { included_services: [{ type: "Hospedagem", name: "Hotel original", detail: "Café da manhã" }, { type: "Aéreo", name: "Voo original", detail: "" }] } } as unknown as TravelFileService;
 const wrap = (status: TravelFileService["status"], nextAction: string | null = null, converted = false, canTakeReceipt = true) => render(
   <MemoryRouter>
     <SitePackageFlow file={{ ...file, status: converted ? "in_operation" : file.status }}

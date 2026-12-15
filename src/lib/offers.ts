@@ -339,6 +339,11 @@ export function offerPricing(o: PricingSource, opts: { cashDiscount?: boolean } 
   };
 }
 
+/** Só reconhece o aviso escrito por extenso; outras notas de preço ficam como estão. */
+export function offerExcludesBoardingFeesAndTaxes(note?: string | null): boolean {
+  return /\bnao inclui taxas de embarque e impostos\b/.test(normalizePricingNote(note ?? ""));
+}
+
 /** "YYYY-MM-DD" → Date local (sem deslocamento de fuso). */
 export function parseLocalDate(value?: string | null): Date | null {
   if (!value) return null;

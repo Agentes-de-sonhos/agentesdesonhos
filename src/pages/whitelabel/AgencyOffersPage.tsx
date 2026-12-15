@@ -1,4 +1,5 @@
 import { useOfferCardScroll } from "@/components/offers/useOfferScroll";
+import { isKaribuServiceLanding } from "@/lib/agencyServiceLandings";
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -187,7 +188,7 @@ function OfferCardHeadline({ title, nights }: { title: string | null; nights: nu
   );
 }
 
-export function OfferCard({ offer, href, creditOnPhoto = false, fixedDeparture = false, largeServiceIcons = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean }) {
+export function OfferCard({ offer, href, creditOnPhoto = false, fixedDeparture = false, largeServiceIcons = false, feesNotice = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean; feesNotice?: boolean }) {
   const cardScroll = useOfferCardScroll(href);
   const period = publicOfferSchedule(offer.description).label ??
     (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
@@ -238,7 +239,7 @@ export function OfferCard({ offer, href, creditOnPhoto = false, fixedDeparture =
           </TooltipProvider>
         )}
         <div className="mt-auto pt-3">
-          <OfferPublicPrice offer={offer} cashDiscount={creditOnPhoto} />
+          <OfferPublicPrice offer={offer} cashDiscount={creditOnPhoto} feesNotice={feesNotice} />
         </div>
       </div>
     </Link>
@@ -328,7 +329,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
           <p className="mt-10 text-center text-sm text-muted-foreground">Nenhuma oferta com esses filtros.</p>
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditOnPhoto={useImmStyle} fixedDeparture={useImmStyle} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
+            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditOnPhoto={useImmStyle} fixedDeparture={useImmStyle} feesNotice={isKaribuServiceLanding(info.hostname)} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
           </div>
         )}
       </section>

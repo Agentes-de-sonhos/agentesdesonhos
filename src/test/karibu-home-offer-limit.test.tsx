@@ -30,4 +30,27 @@ describe("vitrine de ofertas da Karibu", () => {
     expect(usePublicOffers).toHaveBeenCalledWith("kaributurismo.com.br");
     expect(data).toHaveLength(6);
   });
+
+  it("abre a vitrine da Karibu com a oferta de Dubai, acima das demais", () => {
+    const slugs = ["carnaval-2027-gramado", "carnaval-2027-bonito", "outra-oferta", "dubai-sob-o-ceu-das-arabias-2027"];
+    const data = slugs.map((slug) => ({
+      slug, title: slug, status: "published", expires_at: "2999-12-17T14:33:15Z", channels: ["ofertas"],
+    }));
+    usePublicOffers.mockReturnValue({ data, isLoading: false, isError: false });
+    render(<AgencyOffersHomeSection hostname="kaributurismo.com.br" container="mx-auto" />);
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href")).filter((href) => href?.startsWith("/ofertas/"));
+    expect(hrefs).toEqual([
+      "/ofertas/dubai-sob-o-ceu-das-arabias-2027", "/ofertas/carnaval-2027-gramado", "/ofertas/carnaval-2027-bonito",
+    ]);
+  });
+
+  it("não reordena as ofertas de outra agência", () => {
+    const data = ["primeira", "dubai-sob-o-ceu-das-arabias-2027"].map((slug) => ({
+      slug, title: slug, status: "published", expires_at: "2999-12-17T14:33:15Z", channels: ["ofertas"],
+    }));
+    usePublicOffers.mockReturnValue({ data, isLoading: false, isError: false });
+    render(<AgencyOffersHomeSection hostname="immturismo.com.br" container="mx-auto" />);
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href")).filter((href) => href?.startsWith("/ofertas/"));
+    expect(hrefs).toEqual(["/ofertas/primeira", "/ofertas/dubai-sob-o-ceu-das-arabias-2027"]);
+  });
 });
