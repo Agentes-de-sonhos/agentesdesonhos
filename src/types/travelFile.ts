@@ -134,7 +134,6 @@ export interface TravelFileService {
   status: TravelFileServiceStatus;
   snapshot: Record<string, unknown>;
   created_at: string;
-  updated_at?: string | null;
   /** Regra financeira confirmada (fluxo unificado V2). */
   operator_id?: string | null;
   commission_type?: string | null;

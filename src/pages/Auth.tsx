@@ -20,6 +20,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Eye, EyeOff, Mail, Lock } from "lucide-react";
 import logoAgentes from "@/assets/logo-agentes-de-sonhos.png";
+import { AccountDisabledError } from "@/lib/accountAccessNotice";
 import { useAuth } from "@/hooks/useAuth";
 import { useLoginProtection } from "@/hooks/useLoginProtection";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -116,7 +117,7 @@ export default function Auth() {
 
   // Redirect authenticated users away from auth page
   useEffect(() => {
-    if (!user) return;
+    if (!user || isLoading) return;
     if (roleLoading || subLoading || teamLoading) return;
 
     // Honor a same-origin ?next=/path so OAuth consent (and similar) can return here.
@@ -162,7 +163,7 @@ export default function Auth() {
       destination = "/dashboard";
     }
     navigate(destination, { replace: true });
-  }, [user, role, roleLoading, isNewUser, navigate, plan, subLoading, member, teamLoading]);
+  }, [user, isLoading, role, roleLoading, isNewUser, navigate, plan, subLoading, member, teamLoading]);
 
   // Show loading while checking auth state
   if (authLoading) {
@@ -246,6 +247,10 @@ export default function Auth() {
 
     if (signInError) {
       setIsLoading(false);
+      if (signInError instanceof AccountDisabledError) {
+        setError(signInError.message);
+        return;
+      }
       recordFailedAttempt();
       // Inactive user message
       if (signInError.message.includes("Usuário inativo")) {
@@ -411,7 +416,7 @@ export default function Auth() {
           <CardContent className="px-0 pb-0 space-y-6">
             {error && (
               <Alert variant="destructive" className="rounded-xl">
-                <AlertDescription>{error}</AlertDescription>
+                <AlertDescription className="whitespace-pre-wrap break-words">{error}</AlertDescription>
               </Alert>
             )}
             <div className="flex flex-col items-center gap-3 py-4">
@@ -520,7 +525,7 @@ export default function Auth() {
           )}
           {error && (
             <Alert variant="destructive" className="rounded-xl">
-              <AlertDescription>{error}</AlertDescription>
+              <AlertDescription className="whitespace-pre-wrap break-words">{error}</AlertDescription>
             </Alert>
           )}
 
