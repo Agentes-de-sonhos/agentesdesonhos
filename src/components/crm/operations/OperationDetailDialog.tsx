@@ -240,7 +240,7 @@ export function OperationDetailDialog({ operation, open, onOpenChange, defaultTa
                 <div className="sm:col-span-2">
                   <SitePackageReceipt fileId={operation.travel_file_id} total={Number(operation.site_package_customer_total)}
                     received={Number(operation.site_package_customer_received ?? 0)} currency={operation.site_package_currency ?? "BRL"}
-                    canEdit={operation.stage !== "cancelado" && can("operations.edit") && can("reservations.financial.manage")} />
+                    canEdit={can("operations.edit") && can("reservations.financial.manage")} />
                 </div>
               )}
               <div className="sm:col-span-2">

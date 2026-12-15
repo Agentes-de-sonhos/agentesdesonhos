@@ -44,7 +44,7 @@ describe("atendimento de pacote do site e recebimento em Operações", () => {
     expect(screen.queryByRole("button", { name: "Registrar sinal ou pagamento" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Registrar reserva confirmada" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Fornecedor" }), { target: { value: "Fornecedor Fictício" } });
-    fireEvent.click(screen.getByRole("button", { name: "Salvar", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: /^Salvar$/ }));
     await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({ action: "book", supplier: "Fornecedor Fictício" })));
   });
 
