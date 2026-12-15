@@ -121,10 +121,16 @@ if (process.env.TEST_SITE_PACKAGE_OPS === "1") {
    CREATE TRIGGER auto_create_sale_on_close AFTER UPDATE ON public.opportunities
     FOR EACH ROW EXECUTE FUNCTION public.handle_opportunity_closed();`);
  await db.exec(readFileSync('./drizzle/migrations/0090_site_package_operations_pilot.sql','utf8'));
+ const revisions = process.env.TEST_SITE_PACKAGE_REVISIONS === "1";
+ if (revisions) await db.exec(readFileSync('./drizzle/migrations/0092_site_package_revisions.sql','utf8'));
  const actor=async(act) => rows("SELECT set_config('app.actor',$1,false)",[act]);
  const stage=async(fileID) => (await rows("SELECT stage,estimated_value,site_package_next_action FROM public.opportunities WHERE site_offer_booking_id=$1",[fileID]))[0];
  const service=async(fileID) => (await rows("SELECT * FROM public.travel_file_services WHERE file_id=$1",[fileID]))[0];
+ const revision=async(fileID, act, amount=null, supplier=null, reason=null, expected=null, included=null, seen=undefined) =>
+   (await rows("SELECT public.site_package_operations_apply_revision($1,$2,$3,$4,$5,$6,$7,$8::jsonb) op",
+     [fileID,act,amount,supplier,reason,expected,seen===undefined ? (await service(fileID)).updated_at : seen,included ? JSON.stringify(included) : null]))[0].op;
  const action=async(fileID, act, amount=null, supplier=null, reason=null, expected=null) =>
+   revisions ? revision(fileID,act,amount,supplier,reason,expected) :
    (await rows("SELECT public.site_package_operations_apply($1,$2,$3,$4,$5,$6) op",[fileID,act,amount,supplier,reason,expected]))[0].op;
  const flag=async(fileID) => (await rows("SELECT public.site_package_operations_status($1) status",[fileID]))[0].status;
  await seed(a,'bonito',2200,'Por pessoa');
@@ -144,6 +150,7 @@ if (process.env.TEST_SITE_PACKAGE_OPS === "1") {
  await action(p.id,'unavailable',null,null,'Sem lugar nessa saída');
  assert.equal((await stage(p.id)).site_package_next_action,'unavailable');
  await action(p.id,'conditions',10000);
+ if (revisions) await assert.rejects(action(p.id,'book',null,'Operadora fictícia'), /aceitou/);
  await action(p.id,'accept');
  assert.equal((await stage(p.id)).site_package_next_action,'book_supplier');
  await action(p.id,'conditions',9800); // mudança de preço revoga o aceite anterior
@@ -152,8 +159,25 @@ if (process.env.TEST_SITE_PACKAGE_OPS === "1") {
  assert.equal((await service(p.id)).requested_amount,'8800.00');
  await action(p.id,'accept');
  assert.equal((await rows("SELECT count(*) n FROM public.operations"))[0].n,0);
+ if (revisions) {
+   const current=await service(p.id);
+   const original=current.snapshot.included_services;
+   await action(p.id,'conditions',9800);
+   assert.equal((await flag(p.id)).next_action,'book_supplier','same amount must preserve acceptance');
+   const revised=original.map((row,i)=>({ name:i===0 ? 'Hotel alternativo' : row.name || row.type || 'Serviço', type:row.type || '', detail:row.detail || '' }));
+   await revision(p.id,'conditions',9800,null,null,null,revised);
+   assert.equal((await flag(p.id)).next_action,'waiting_client','same-price replacement requires new acceptance');
+   assert.deepEqual((await service(p.id)).snapshot.original_included_services,original);
+   assert.equal((await service(p.id)).snapshot.included_services[0].name,'Hotel alternativo');
+   await assert.rejects(revision(p.id,'accept',null,null,null,null,null,current.updated_at), /condições mudaram/);
+   await assert.rejects(action(p.id,'book',null,'Operadora fictícia'), /aceitou/);
+   const [lastReview]=await rows("SELECT payload FROM public.travel_file_events WHERE file_id=$1 AND payload ? 'revised_included_services'",[p.id]);
+   assert.equal(lastReview.payload.revised_included_services[0].name,'Hotel alternativo');
+   await action(p.id,'accept');
+ }
  await action(p.id,'book',null,'Operadora fictícia');
  assert.equal((await service(p.id)).status,'booked');
+ if (revisions) await assert.rejects(action(p.id,'conditions',9800), /saiu da conferência/);
  await assert.rejects(action(p.id,'receipt',10001),/até o total/);
  const op=await action(p.id,'receipt',2000);
  assert.equal(await action(p.id,'receipt',2000),op);
@@ -169,6 +193,10 @@ if (process.env.TEST_SITE_PACKAGE_OPS === "1") {
  const [materialized]=await rows("SELECT * FROM public.operation_services WHERE operation_id=$1",[op]);
  assert.equal(materialized.service_type,'pacote');
  assert.equal(materialized.service_data.included_services.length,5);
+ if (revisions) {
+   assert.equal(materialized.service_data.included_services[0].name,'Hotel alternativo');
+   assert.notEqual((await rows("SELECT included_services FROM public.offers WHERE slug='bonito'"))[0].included_services[0].name,'Hotel alternativo');
+ }
  assert.equal(materialized.is_paid,false);
  assert.equal(materialized.is_issued,false);
  await assert.rejects(action(p.id,'receipt',9800,null,null,1000),/recebimento mudou/);
@@ -187,6 +215,7 @@ if (process.env.TEST_SITE_PACKAGE_OPS === "1") {
  assert.equal((await rows("SELECT count(*) n FROM public.travel_files WHERE opportunity_id=$1",[ordinary.id]))[0].n,0);
  const [other]=await rows("SELECT * FROM public.travel_files WHERE currency='USD'");
  await action(other.id,'conditions',10000);
+ if (revisions) await action(other.id,'accept');
  await action(other.id,'book',null,'Operadora fictícia');
  await rows("INSERT INTO public.operations(user_id,opportunity_id) VALUES ($1,$2)",[a,other.opportunity_id]);
  await assert.rejects(action(other.id,'receipt',1000),/já tem uma operação ou venda/);

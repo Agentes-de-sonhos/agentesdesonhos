@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
+export type PackageInclusion = { type: string; name: string; detail: string };
+
 export type PackageAction = "check" | "conditions" | "unavailable" | "accept" | "book" | "receipt";
 
 export const packageNextAction: Record<string, string> = {
@@ -27,19 +29,21 @@ export function useSitePackageOperations(fileId: string | undefined, enabled: bo
     retry: false,
   });
   const apply = useMutation({
-    mutationFn: async ({ action, amount, supplier, reason, expectedReceived }: {
+    mutationFn: async ({ action, amount, supplier, reason, expectedReceived, expectedUpdatedAt, includedServices }: {
       action: PackageAction; amount?: number; supplier?: string; reason?: string; expectedReceived?: number;
+      expectedUpdatedAt?: string; includedServices?: PackageInclusion[];
     }) => {
       if (!fileId) throw new Error("Reserva não encontrada.");
-      const { data, error } = await supabase.rpc("site_package_operations_apply" as never, {
+      const { data, error } = await supabase.rpc("site_package_operations_apply_revision" as never, {
         _file_id: fileId, _action: action, _amount: amount ?? null,
         _supplier: supplier ?? null, _reason: reason ?? null, _expected_received: expectedReceived ?? null,
+        _expected_updated_at: expectedUpdatedAt ?? null, _included_services: includedServices ?? null,
       } as never);
       if (error) throw error;
       return data as string | null;
     },
     onSuccess: async () => {
-      await Promise.all(["travel-file", "travel-files-page", "travel-files-summary", "opportunities", "operations",
+      await Promise.all(["site-package-operations", "travel-file", "travel-files-page", "travel-files-summary", "opportunities", "operations",
         "operation-services", "sales", "sale_products", "income_entries", "client-sales"].map((key) => qc.invalidateQueries({ queryKey: [key] })));
     },
   });

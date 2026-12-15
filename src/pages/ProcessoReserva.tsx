@@ -1457,10 +1457,12 @@ function SitePackageInclusions({ snapshot }: { snapshot: Record<string, unknown>
     : [];
   return (
     <div className="mt-3 space-y-2 rounded-lg border border-border/50 bg-muted/20 p-3 text-sm">
-      {typeof snapshot.description === "string" && <p className="whitespace-pre-line text-muted-foreground">{snapshot.description}</p>}
+      {typeof snapshot.description === "string" && <p className="whitespace-pre-line text-muted-foreground">
+        {Array.isArray(snapshot.original_included_services) && <strong>Descrição original do site: </strong>}{snapshot.description}
+      </p>}
       {inclusions.length > 0 && (
         <>
-          <p className="font-medium">O que está incluído</p>
+          <p className="font-medium">{Array.isArray(snapshot.original_included_services) ? "Itens revisados desta reserva" : "O que está incluído"}</p>
           <ul className="list-disc space-y-0.5 pl-5">
             {inclusions.map((item, index) => <li key={index}>{item.label}{item.detail && ` · ${item.detail}`}</li>)}
           </ul>

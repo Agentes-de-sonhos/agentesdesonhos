@@ -17,7 +17,7 @@ vi.mock("@tanstack/react-query", async (importOriginal) => {
 });
 
 const file = { id: "file", agency_id: "agency", status: "request_received", currency: "BRL", passengers_count: 4 } as TravelFile;
-const service = { id: "service", status: "requested", product_name: "Pacote Foz", requested_amount: 10300 } as TravelFileService;
+const service = { id: "service", status: "requested", product_name: "Pacote Foz", requested_amount: 10300, updated_at: "2026-12-15T02:45:00Z", snapshot: { included_services: [{ type: "Hospedagem", name: "Hotel original", detail: "Café da manhã" }, { type: "Aéreo", name: "Voo original", detail: "" }] } } as TravelFileService;
 const wrap = (status: TravelFileService["status"], nextAction: string | null = null, converted = false, canTakeReceipt = true) => render(
   <MemoryRouter>
     <SitePackageFlow file={{ ...file, status: converted ? "in_operation" : file.status }}
@@ -35,9 +35,9 @@ describe("atendimento de pacote do site e recebimento em Operações", () => {
     expect(screen.getByText("Serviços da reserva")).toBeInTheDocument();
     expect(screen.getByText("Pacote Foz")).toBeInTheDocument();
     expect(screen.queryByText("Andamento do processo")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Registrar condições conferidas" }));
+    fireEvent.click(screen.getByRole("button", { name: "Reconfirmar valor do pacote" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Total reconfirmado para todos os viajantes" }), { target: { value: "9.800,00" } });
-    fireEvent.click(screen.getByRole("button", { name: "Salvar e aguardar cliente" }));
+    fireEvent.click(screen.getByRole("button", { name: "Salvar condições" }));
     await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({ action: "conditions", amount: 9800 })));
   });
 
@@ -45,16 +45,42 @@ describe("atendimento de pacote do site e recebimento em Operações", () => {
     wrap("awaiting_client", "book_supplier");
     expect(screen.getByText("Cliente aceitou · confirmar com fornecedor")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Registrar sinal ou pagamento" })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Registrar reserva confirmada" }));
+    fireEvent.click(screen.getByRole("button", { name: "Reserva confirmada pelo fornecedor" }));
     expect(screen.getByRole("button", { name: /^Salvar$/ })).toBeDisabled();
     fireEvent.change(screen.getByRole("combobox", { name: "Fornecedor" }), { target: { value: "supplier-1" } });
     fireEvent.click(screen.getByRole("button", { name: /^Salvar$/ }));
     await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({ action: "book", supplier: "Fornecedor Fictício" })));
   });
 
+  it("não mostra reserva confirmada antes do aceite", async () => {
+    wrap("awaiting_client", "waiting_client");
+    expect(screen.queryByRole("button", { name: "Reserva confirmada pelo fornecedor" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Iniciar conferência" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Cliente aceitou o valor reconfirmado" }));
+    await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({ action: "accept", expectedUpdatedAt: service.updated_at })));
+  });
+
+  it("prefill no pedido inicial e permite mudar só um item sem mudar o total", async () => {
+    const initial = wrap("requested");
+    fireEvent.click(screen.getByRole("button", { name: "Reconfirmar valor do pacote" }));
+    expect(screen.getByRole("textbox", { name: "Total reconfirmado para todos os viajantes" })).toHaveValue("10300,00");
+    initial.unmount();
+    wrap("awaiting_client", "book_supplier");
+    fireEvent.click(screen.getByRole("button", { name: "Revisar condições" }));
+    expect(screen.getByRole("textbox", { name: "Total reconfirmado para todos os viajantes" })).toHaveValue("9800,00");
+    fireEvent.click(screen.getByRole("button", { name: "Editar itens do pacote" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Nome do item 1" }), { target: { value: "Hotel alternativo" } });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar condições" }));
+    await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({
+      action: "conditions", amount: 9800, expectedUpdatedAt: service.updated_at,
+      includedServices: [{ type: "Hospedagem", name: "Hotel alternativo", detail: "Café da manhã" },
+        { type: "Aéreo", name: "Voo original", detail: "" }],
+    })));
+  });
+
   it("seleciona o fornecedor recém-cadastrado sem confirmar a reserva antes de salvar", async () => {
     wrap("awaiting_client", "book_supplier");
-    fireEvent.click(screen.getByRole("button", { name: "Registrar reserva confirmada" }));
+    fireEvent.click(screen.getByRole("button", { name: "Reserva confirmada pelo fornecedor" }));
     fireEvent.change(screen.getByRole("textbox", { name: "Buscar fornecedor" }), { target: { value: "não consta" } });
     expect(screen.getByText("Nenhum fornecedor encontrado.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Cadastrar novo fornecedor" }));
