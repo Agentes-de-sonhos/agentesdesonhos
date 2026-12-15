@@ -46,4 +46,3 @@
 - PWA manifest: platform hosts only. Why: shared static files.
 - Itinerary wizard (`ItineraryBriefingWizard`) coexists with legacy form; optional `briefing` adds engine rules only when sent. Why: test before migrating.
 - Google Calendar: one-way push to app-created calendar (`calendar.app.created`), per-event `sync_to_google`; details in `supabase/functions/google-calendar-sync/AGENTS.md`. Why: no personal events imported.
-- Karibu home offer order is the slug lists in `AgencyOffersHomeSection` (first-slugs, then campaign slugs, then catalogue order); the card fee line is the opt-in `feesNotice` prop, shown only for the exact written tax-exclusion note. Why: per-agency pinning without reordering or relabeling other tenants' offers.

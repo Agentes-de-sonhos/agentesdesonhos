@@ -1,1 +1,2 @@
 - Opening-only agency artwork is resolved separately from header and favicon branding and passed to the shared startup boundary. Why: a splash image replacement must not rebrand the rest of the agency site.
+- Karibu home offer order is the slug lists in `AgencyOffersHomeSection` (first-slugs, then campaign slugs, then catalogue order); the card fee line is the opt-in `feesNotice` prop, shown only for the exact written tax-exclusion note. Why: per-agency pinning without reordering or relabeling other tenants' offers.
