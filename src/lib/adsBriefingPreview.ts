@@ -2918,9 +2918,10 @@ export const VIAJE_NA_MAGIA_PREVIEW_INFO: AgencyDomainInfo = {
 };
 export const VIAJE_NA_MAGIA_PREVIEW_PROFILE = buildGoldStandardProfile("viajeNaMagiaBriefing27", {
   textualWordmark: false, alternateSurfaces: true, destinationsFixedOrder: true, visaHome: false, navDensity: "compact", cruiseSeasonInNav: false,
-  // Keep the specialty rail instead of replacing it with an unrelated home campaign.
+  headerNav: STANDARD_HEADER_NAV,
+  newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
   featuredExperience: undefined,
-  sections: { avaliacoes: false, testimonials: false, credentials: false, team: false, dmc: false, offers: false, blog: false, newsletter: false },
+  sections: { ...STANDARD_SECTIONS, signature: false, highlights: false, testimonials: false, credentials: false, team: false, dmc: false },
   dmc: undefined, credentials: undefined, team: undefined, testimonials: undefined,
   heroPresentation: { kicker: "FRANCO DA ROCHA · SP · DESDE 2020", overlay: "strongLeft", titleWeight: "regular" },
   hero: [
@@ -2928,14 +2929,8 @@ export const VIAJE_NA_MAGIA_PREVIEW_PROFILE = buildGoldStandardProfile("viajeNaM
     { kicker: "CRUZEIROS", title: "Encontre um cruzeiro que combine com você", subtitle: "Compare roteiros, navios e cabines antes de escolher como e onde embarcar.", image: "cruzeiro", enabled: true, order: 2 },
     { kicker: "ROTEIROS INTERNACIONAIS", title: "O próximo destino começa com uma boa conversa", subtitle: "Da América do Norte à Europa, passando por Argentina e Chile, monte um roteiro com tempo para aproveitar.", image: "europa", enabled: true, order: 3 },
   ],
-  nav: [
-    { label: "Início", to: "/" }, { label: "Destinos", to: "/#destinos" },
-    { label: "Especialidades", to: "/#assinatura", children: [
-      { label: "Parques Orlando", to: "/#ingressos-orlando" }, { label: "Cruzeiros", to: "/#autoridade" },
-      { label: "Resorts no Brasil", to: "/#resorts" },
-    ] },
-    { label: "Sobre", to: "/#sobre", children: [{ label: "Nossa história", to: "/#sobre" }, { label: "Como funciona", to: "/#atendimento" }, { label: "Dúvidas frequentes", to: "/#faq" }] },
-  ],
+  // Rodapé segue os mesmos itens do menu padrão (sem âncoras de seções ocultas).
+  nav: STANDARD_HEADER_NAV,
   signature: {
     kicker: "O JEITO VIAJE NA MAGIA DE PLANEJAR", title: "Seu sonho também é importante para nós",
     text: "Uma viagem começa muito antes do embarque. Ela começa na vontade de viver algo especial com as pessoas que você ama. Na Viaje na Magia Turismo, planejamento, estudo e atualização constante ajudam a transformar esse desejo em escolhas possíveis, com orientação para cada etapa.",
@@ -2951,10 +2946,11 @@ export const VIAJE_NA_MAGIA_PREVIEW_PROFILE = buildGoldStandardProfile("viajeNaM
   ],
   destinations: [
     { key: "eua", title: "Estados Unidos e Canadá", label: "América do Norte", text: "Parques, entretenimento e descobertas culturais em um planejamento personalizado.", image: "parques", service: "pacotes", enabled: true, order: 1 },
-    { key: "orlando", title: "Orlando e Disney", label: "Famílias e parques", text: "O sonho que inspirou a agência, organizado com cuidado para toda a família.", image: "parques", service: "ingressos", enabled: true, order: 2 },
+    { key: "orlando", title: "Orlando e Disney", label: "Famílias e parques", text: "O sonho que inspirou a agência, organizado com cuidado para toda a família.", image: "orlandoMagicKingdom", service: "ingressos", enabled: true, order: 2 },
     { key: "cruzeiros", title: "Viagens de cruzeiro", label: "No mar", text: "Novos destinos e momentos a bordo, com orientação para escolher roteiro e cabine.", image: "cruzeiro", service: "cruzeiros", enabled: true, order: 3 },
     { key: "america-sul", title: "Argentina, Chile e Brasil", label: "América do Sul", text: "Paisagens e experiências sul-americanas para explorar com planejamento e apoio.", image: "mendoza", service: "pacotes", enabled: true, order: 4 },
     { key: "europa", title: "Europa", label: "Destinos internacionais", text: "História, cultura e cidades que podem fazer parte da sua próxima viagem.", image: "europa", service: "pacotes", enabled: true, order: 5 },
+    { key: "resorts", title: "Resorts no Brasil", label: "Brasil", text: "Dias de descanso com estrutura completa e lazer para todas as idades.", image: "resort", service: "hospedagem", enabled: true, order: 6 },
   ],
   authority: {
     kicker: "VIAGENS DE CRUZEIRO", title: "Escolha o cruzeiro pensando em quem vai embarcar",
@@ -2970,7 +2966,7 @@ export const VIAJE_NA_MAGIA_PREVIEW_PROFILE = buildGoldStandardProfile("viajeNaM
     { title: "Grupos de amigos", text: "Planos compartilhados, organização e descobertas em boa companhia.", service: "pacotes", cta: "Planejar com amigos" },
   ],
   about: {
-    kicker: "NOSSA HISTÓRIA", title: "Elisangela cuida da sua viagem do início ao retorno", media: "hidden",
+    kicker: "QUEM CUIDA DA SUA VIAGEM", title: "Elisangela cuida da sua viagem do início ao retorno", media: "hidden",
     text: "A Viaje na Magia Turismo nasceu do propósito de ajudar famílias a realizarem o sonho de Orlando e Disney. Em Franco da Rocha, SP, a agência acredita que viajar é possível com planejamento, estudo e atualização constante: conhecer as opções e organizar cada etapa torna o sonho mais próximo.\n\nElisangela Silva, Consultora de Viagens, conduz o atendimento pelo WhatsApp, e-mail, videochamada e presencialmente. A conversa começa pelo que é importante para você: quem vai viajar, o que deseja viver e como construir um roteiro que respeite suas prioridades.\n\nO cuidado continua no planejamento, nas reservas e nas orientações antes do embarque. Durante a viagem, você conta com acompanhamento; após o retorno, o contato permanece.",
     badge: { value: "Desde 2020", label: "Viaje na Magia Turismo" }, ownerName: "Elisangela Silva", showLocation: true,
     tagline: "Planejamento · Reservas · Orientações · Acompanhamento",
@@ -2982,11 +2978,12 @@ export const VIAJE_NA_MAGIA_PREVIEW_PROFILE = buildGoldStandardProfile("viajeNaM
     { title: "Suporte durante a viagem", text: "Orientações antes do embarque, acompanhamento durante a viagem e contato após o retorno.", icon: "acompanhamento" },
   ],
   hideConciergeWhatsapp: true, hideFaqWhatsapp: true,
+  conciergeNumberedCards: true,
   conciergePoints: [
-    { key: "conversa", title: "1. Conhecer seus planos", text: "WhatsApp, e-mail, videochamada ou atendimento presencial para entender o sonho e os viajantes." },
-    { key: "planejamento", title: "2. Planejar e reservar", text: "Roteiro personalizado, comparação das opções e organização das reservas." },
-    { key: "orientacoes", title: "3. Preparar o embarque", text: "Orientações e conferência dos detalhes antes de começar a viagem." },
-    { key: "suporte", title: "4. Acompanhar e ouvir", text: "Acompanhamento durante a viagem e contato após o retorno para saber como foi." },
+    { key: "conversa", title: "Conhecer seus planos", text: "WhatsApp, e-mail, videochamada ou atendimento presencial para entender o sonho e os viajantes." },
+    { key: "planejamento", title: "Planejar e reservar", text: "Roteiro personalizado, comparação das opções e organização das reservas." },
+    { key: "orientacoes", title: "Preparar o embarque", text: "Orientações e conferência dos detalhes antes de começar a viagem." },
+    { key: "suporte", title: "Acompanhar e ouvir", text: "Acompanhamento durante a viagem e contato após o retorno para saber como foi." },
   ],
   conciergeSteps: ["Conte seus planos à Elisangela.", "Construímos o roteiro e organizamos as reservas.", "Você recebe orientações antes do embarque.", "Seguimos em contato durante a viagem e após o retorno."],
   requestCenter: { title: "Central de solicitações", support: "Conte como imagina sua próxima viagem.", notice: "Prévia técnica: formulário simulado, sem envio de dados.", submitLabel: "Revisar", titlePlacement: "above-card" },
@@ -3001,13 +2998,14 @@ export const VIAJE_NA_MAGIA_PREVIEW_PROFILE = buildGoldStandardProfile("viajeNaM
   ],
   copy: {
     modules: { kicker: "ESPECIALIDADES", title: "O que você sonha viver?", subtitle: "Famílias e parques, cruzeiros e destinos internacionais com planejamento completo." },
-    destinations: { kicker: "DESTINOS PRIORITÁRIOS", title: "Destinos que inspiram novas histórias", subtitle: "Estados Unidos, Canadá, América do Sul e Europa entre as prioridades da sua próxima viagem." },
+    destinations: { kicker: "DESTINOS PARA A SUA PRÓXIMA VIAGEM", title: "Destinos que inspiram novas histórias", subtitle: "Estados Unidos, Canadá, América do Sul e Europa entre as prioridades da sua próxima viagem." },
     highlights: { kicker: "QUEM VIAJA CONOSCO", title: "Uma viagem para cada companhia", subtitle: "Casais, famílias multigeracionais e grupos de amigos." },
     differentials: { kicker: "POR QUE VIAJAR CONOSCO", title: "Cuidado em cada escolha", subtitle: "Atendimento pelo especialista e apoio do planejamento ao retorno." },
     concierge: { kicker: "COMO FUNCIONA", title: "Da primeira conversa ao retorno", subtitle: "Planejamento completo com Elisangela Silva, Consultora de Viagens." },
-    faq: { kicker: "DÚVIDAS FREQUENTES", title: "Viajar com tranquilidade começa aqui" },
+    faq: { kicker: "ANTES DE SOLICITAR", title: "Viajar com tranquilidade começa aqui" },
+    newsletter: { kicker: "NOVIDADES DA VIAJE NA MAGIA", title: "Inspirações para sua próxima viagem", subtitle: "Receba ideias de roteiros e novidades da Viaje na Magia Turismo.", cta: "Quero receber novidades" },
   },
-  footer: { description: "Planejamento completo para o cliente viajar com tranquilidade", email: "viajenamagia@gmail.com", whatsapp: "(11) 98402-8192", address: "Franco da Rocha/SP", showLocation: true, legalLinksDisabled: true },
+  footer: { description: "Planejamento completo para o cliente viajar com tranquilidade", email: "viajenamagia@gmail.com", whatsapp: "(11) 98402-8192", address: "Franco da Rocha/SP", showLocation: true, whatsappLabel: "Falar por WhatsApp", phoneHidden: true, legalLinksDisabled: true },
   seo: { title: "Prévia — Viaje na Magia Turismo", description: "Apresentação técnica da Viaje na Magia Turismo para revisão, sem envios ou publicação." },
 }, "Viaje na Magia Turismo");
 ADS_PREVIEW_FIXTURES["briefing-27-v1"] = {

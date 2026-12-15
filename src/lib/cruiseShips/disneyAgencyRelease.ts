@@ -5,6 +5,7 @@ export const BAGAGEM_DISNEY_SHIPS = ["magic", "wonder", "dream", "fantasy", "wis
 const DISNEY_SHIP_HOSTS = [
   "omundoemcores.com.br", "www.omundoemcores.com.br",
   "briefing-31-v1.preview.local",
+  "briefing-27-v1.preview.local",
   "briefing-26-v1.preview.local",
   "briefing-30-v1.preview.local",
   "bagagemnamao.com.br", "www.bagagemnamao.com.br", "briefing-19-v1.preview.local",

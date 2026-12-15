@@ -137,6 +137,8 @@ export function siteThemeRootClass(hostname?: string | null): string {
     const extra =
       h === "briefing-31-v1.preview.local"
         ? " wl-mundo wl-bagagem-official wl-std-blessing"
+        : h === "briefing-27-v1.preview.local"
+        ? " wl-mundo wl-bagagem-official wl-std-viajenamagia"
         : h === "briefing-30-v1.preview.local"
         ? " wl-mundo wl-bagagem-official wl-std-je"
         : h === "dricaviagens.com.br" || h === "www.dricaviagens.com.br"

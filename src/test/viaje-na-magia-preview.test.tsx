@@ -72,7 +72,7 @@ describe("Viaje na Magia — isolated briefing-27-v1", () => {
   it("blocks all backend endpoints including previously allowed public exceptions, forms and external actions", async () => {
     Object.defineProperty(window, "location", { value: { ...window.location, hostname: "localhost" }, writable: true });
     const rendered = render(<MemoryRouter initialEntries={["/ads-briefing-preview/briefing-27-v1"]}><Routes><Route path="/ads-briefing-preview/:jobId/*" element={<AdsBriefingPreview />} /></Routes></MemoryRouter>);
-    await screen.findByRole("status");
+    await screen.findByRole("status", { name: "Carregando" });
     const backend = import.meta.env.VITE_SUPABASE_URL;
     if (!backend) throw new Error("Backend config required for guard test");
     for (const path of ["/rest/v1/profiles", "/functions/v1/submit-agency-site-request", "/functions/v1/google-place-reviews", "/functions/v1/club-med-snow-places"]) await expect(window.fetch(`${backend}${path}`)).rejects.toThrow("backend desativado");

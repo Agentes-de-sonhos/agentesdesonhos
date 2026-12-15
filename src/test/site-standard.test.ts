@@ -10,6 +10,7 @@ const hosts: [string, string][] = [
   ["briefing-30-v1.preview.local", "je"],
   ["briefing-26-v1.preview.local", "requinte"],
   ["briefing-31-v1.preview.local", "blessing"],
+  ["briefing-27-v1.preview.local", "viajeNaMagia"],
   ["bardelli-mundo.preview.local", "bardelli"], ["bardelliviagens.com.br", "bardelli"],
 ];
 
@@ -93,4 +94,21 @@ it("a Blessing mantém identidade neutra, seção de cruzeiros e envios bloquead
   expect(canSubmitFlightForAgency("blessing", "blessingtravel.com.br", false)).toBe(false);
   expect(isUniversalLandingEnabled("briefing-31-v1.preview.local")).toBe(true);
   expect(usesSiteStandard(resolveSiteProfile("blessingtravel.com.br").key)).toBe(false);
+});
+
+it("a Viaje na Magia segue o padrão só na prévia, sem redes inventadas, domínio ou envios", () => {
+  const profile = resolveSiteProfile("briefing-27-v1.preview.local");
+  expect(profile.textualWordmark).toBe(false);
+  expect(profile.authority).toBeDefined();
+  expect(profile.newsletterMedia).toBeDefined();
+  expect(profile.socialStrip).toBeUndefined();
+  for (const key of ["signature", "highlights", "credentials", "team", "dmc", "avaliacoes"] as const) {
+    expect(profile.sections?.[key]).toBe(false);
+  }
+  expect(canSubmitFlightForAgency("viajeNaMagia", "briefing-27-v1.preview.local", false)).toBe(false);
+  expect(canSubmitFlightForAgency("viajeNaMagia", "viajenamagia.com.br", false)).toBe(false);
+  expect(isUniversalLandingEnabled("briefing-27-v1.preview.local")).toBe(true);
+  for (const host of ["viajenamagia.com.br", "www.viajenamagia.com.br"]) {
+    expect(usesSiteStandard(resolveSiteProfile(host).key)).toBe(false);
+  }
 });
