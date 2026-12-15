@@ -19395,6 +19395,19 @@ export type Database = {
         }
         Returns: string
       }
+      site_package_operations_apply_revision: {
+        Args: {
+          _action: string
+          _amount?: number
+          _expected_received?: number
+          _expected_updated_at?: string
+          _file_id: string
+          _included_services?: Json
+          _reason?: string
+          _supplier?: string
+        }
+        Returns: string
+      }
       site_package_operations_status: {
         Args: { _file_id: string }
         Returns: Json
