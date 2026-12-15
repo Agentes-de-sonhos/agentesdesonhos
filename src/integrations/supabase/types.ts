@@ -17930,6 +17930,10 @@ export type Database = {
           owner_name: string
         }[]
       }
+      admin_set_account_access_with_notice: {
+        Args: { _is_active: boolean; _notice?: string; _user_id: string }
+        Returns: undefined
+      }
       admin_set_news_curation: {
         Args: {
           p_curation_type: string
@@ -19121,6 +19125,10 @@ export type Database = {
       }
       moderate_supplier_review: {
         Args: { _action: string; _reason?: string; _review_id: string }
+        Returns: Json
+      }
+      my_account_access_status: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       news_highlights: { Args: Record<PropertyKey, never>; Returns: Json }
