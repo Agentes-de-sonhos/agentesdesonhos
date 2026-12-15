@@ -842,8 +842,9 @@ export function AgencySiteLayout({
     <div className={`min-h-screen bg-background ${siteThemeRootClass(info.hostname)}`}>
       <AgencyBrandBar info={info} navOverride={navOverride} />
       <main>{children}</main>
+      {!noWhatsapp && isMundoSeoHost(info.hostname) && <AgencyAssistLauncher info={info} />}
       <AgencyFooter info={info} noWhatsapp={noWhatsapp} navOverride={navOverride} />
-      {!noWhatsapp && <AgencyAssistLauncher info={info} />}
+      {!noWhatsapp && !isMundoSeoHost(info.hostname) && <AgencyAssistLauncher info={info} />}
     </div>
   );
 }

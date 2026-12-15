@@ -1772,6 +1772,21 @@ export function resolveProfileKey(hostname?: string | null): AgencySiteProfileKe
 // reutilizado em outras agências e não deve carregar este menu nem a vitrine.
 const MUNDO_EM_CORES_OFFICIAL_PROFILE: AgencySiteProfile = {
   ...MUNDO_EM_CORES_PREVIEW_PROFILE,
+  heroPresentation: { ...MUNDO_EM_CORES_PREVIEW_PROFILE.heroPresentation, kicker: "O MUNDO EM CORES · STUDIO DE VIAGENS" },
+  about: {
+    ...MUNDO_EM_CORES_PREVIEW_PROFILE.about!,
+    text: MUNDO_EM_CORES_PREVIEW_PROFILE.about!.text
+      ?.replace("Há 29 anos", "Há 30 anos")
+      .replace("Xcaret Expert", "Xperts Xcaret"),
+    badge: { value: "30 anos", label: "de experiência no turismo" },
+  },
+  copy: {
+    ...MUNDO_EM_CORES_PREVIEW_PROFILE.copy,
+    destinations: {
+      ...MUNDO_EM_CORES_PREVIEW_PROFILE.copy?.destinations,
+      subtitle: "Experiências escolhidas para casais, famílias de várias gerações e grupos de amigos.",
+    },
+  },
   navDensity: "compact",
   hideHeaderBlog: true,
   nav: [

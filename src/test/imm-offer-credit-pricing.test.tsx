@@ -99,3 +99,17 @@ describe("créditos do Wikimedia Commons", () => {
     }
   });
 });
+
+it("mostra crédito em uma linha separada e preserva autoria e licença", () => {
+  const cover = photo(10);
+  const offer = base({ title: "Buenos Aires", cover_url: cover.url, destination_photos: [cover] });
+  render(<MemoryRouter><OfferCard href="/ofertas/x" offer={offer} creditBelow /></MemoryRouter>);
+  const button = screen.getByRole("button", { name: "Crédito da foto" });
+  const cardLink = screen.getByRole("link", { name: /Buenos Aires/ });
+  expect(cardLink.nextElementSibling?.contains(button)).toBe(true);
+  expect(button.parentElement?.classList.contains("absolute")).toBe(false);
+  fireEvent.click(button);
+  const dialog = within(screen.getByRole("dialog", { name: "Créditos das fotos" }));
+  expect(dialog.getByRole("link", { name: "Autor 10" }).getAttribute("href")).toBe(cover.authorUrl);
+  expect(dialog.getByRole("link", { name: "Pexels License" }).getAttribute("href")).toBe(cover.licenseUrl);
+});

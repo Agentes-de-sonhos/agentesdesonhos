@@ -8,10 +8,10 @@ vi.mock("@/hooks/useAgencySiteRequest", () => ({
   useAgencySiteRequest: () => ({ state: "idle", error: null, submit: vi.fn(), reset: () => {} }),
 }));
 
-function mount(service: string) {
+function mount(service: string, hostname = "100limites.tur.br") {
   return render(
     <AgencyQuickQuote
-      hostname="100limites.tur.br"
+      hostname={hostname}
       agencyName="100 Limites Viagens"
       service={service}
       onServiceChange={() => {}}
@@ -76,4 +76,14 @@ describe("grade determinística por serviço", () => {
     const grid = document.querySelector('[data-testid="wl-initial-grid"]');
     expect(grid?.className).toContain(INITIAL_GRID_TEMPLATES.aereo);
   });
+});
+
+it("encurta os textos de aeroporto e período somente na O Mundo em Cores", () => {
+  mount("aereo", "www.omundoemcores.com.br");
+  expect(screen.getAllByPlaceholderText("Cidade/IATA")).toHaveLength(2);
+  expect(document.getElementById("quick-periodo")?.textContent).toBe("Ida e volta");
+  cleanup();
+  mount("aereo");
+  expect(screen.getAllByPlaceholderText("Cidade, aeroporto ou código IATA")).toHaveLength(2);
+  expect(screen.getByText("Selecione ida e volta")).toBeTruthy();
 });

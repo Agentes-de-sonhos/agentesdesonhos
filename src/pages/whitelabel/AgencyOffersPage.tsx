@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
+import { isMundoSeoHost } from "@/lib/mundoSeo";
 import { OfferPhotoCreditsDialog } from "@/components/offers/OfferPhotoGallery";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
@@ -188,7 +189,7 @@ function OfferCardHeadline({ title, nights }: { title: string | null; nights: nu
   );
 }
 
-export function OfferCard({ offer, href, creditOnPhoto = false, fixedDeparture = false, largeServiceIcons = false, feesNotice = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean; feesNotice?: boolean }) {
+export function OfferCard({ offer, href, creditOnPhoto = false, fixedDeparture = false, largeServiceIcons = false, feesNotice = false, creditBelow = false }: { offer: PublicOffer; href: string; creditOnPhoto?: boolean; fixedDeparture?: boolean; largeServiceIcons?: boolean; feesNotice?: boolean; creditBelow?: boolean }) {
   const cardScroll = useOfferCardScroll(href);
   const period = publicOfferSchedule(offer.description).label ??
     (fixedDeparture ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
@@ -244,7 +245,7 @@ export function OfferCard({ offer, href, creditOnPhoto = false, fixedDeparture =
       </div>
     </Link>
     {coverPhoto && (
-      <div className="pointer-events-none absolute inset-x-px top-px flex aspect-[4/3] items-end justify-end p-2">
+      <div className={creditBelow ? "flex justify-end pt-2" : "pointer-events-none absolute inset-x-px top-px flex aspect-[4/3] items-end justify-end p-2"}>
         <OfferPhotoCreditsDialog photos={photos} current={coverPhoto} />
       </div>
     )}
@@ -329,7 +330,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
           <p className="mt-10 text-center text-sm text-muted-foreground">Nenhuma oferta com esses filtros.</p>
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditOnPhoto={useImmStyle} fixedDeparture={useImmStyle} feesNotice={isKaribuServiceLanding(info.hostname)} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
+            {visible.map((o) => <OfferCard key={o.slug} offer={o} creditBelow={isMundoSeoHost(info.hostname)} creditOnPhoto={useImmStyle} fixedDeparture={useImmStyle} feesNotice={isKaribuServiceLanding(info.hostname)} href={agencyContextHref(`${basePath}/ofertas/${o.slug}`)} />)}
           </div>
         )}
       </section>

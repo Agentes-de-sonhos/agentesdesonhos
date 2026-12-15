@@ -100,3 +100,16 @@ describe("O Mundo em Cores approved isolated presentation", () => {
     expect(JSON.stringify(links).split(seasonPath).length - 1).toBe(1);
   });
 });
+
+describe("O Mundo em Cores, acabamento do site publicado", () => {
+  it.each(["omundoemcores.com.br", "www.omundoemcores.com.br"])("corrige o conteúdo exclusivamente em %s", (host) => {
+    const profile = resolveSiteProfile(host);
+    expect(profile.about?.badge?.value).toBe("30 anos");
+    expect(profile.about?.text).toContain("Há 30 anos");
+    expect(profile.about?.text).toContain("Xperts Xcaret");
+    expect(profile.about?.text).not.toMatch(/29 anos|Xcaret Expert/);
+    expect(profile.copy?.destinations?.subtitle).toMatch(/^Experiências escolhidas/);
+    expect(profile.hero?.[0].title).toBe("Viagem desenhada para você.");
+    expect(profile.heroPresentation?.kicker).toBe("O MUNDO EM CORES · STUDIO DE VIAGENS");
+  });
+});

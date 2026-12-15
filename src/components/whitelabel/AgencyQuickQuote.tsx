@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AgencyQuoteJourney } from "@/components/whitelabel/AgencyQuoteJourney";
 import { RouteLegsEditor } from "@/components/whitelabel/RouteLegsEditor";
+import { isMundoSeoHost } from "@/lib/mundoSeo";
 import { ServiceInitialFields } from "@/components/whitelabel/ServiceInitialFields";
 import { isEditorialTheme } from "@/lib/agencySiteTheme";
 import { initialGridClass } from "@/lib/agencyInitialGrid";
@@ -67,6 +68,7 @@ export function AgencyQuickQuote({
 }: AgencyQuickQuoteProps) {
   const service = useMemo(() => serviceByKey(activeKey), [activeKey]);
   const editorial = isEditorialTheme(hostname);
+  const compactLabels = isMundoSeoHost(hostname);
   const railWrapRef = useRef<HTMLDivElement | null>(null);
   const [quickErrors, setQuickErrors] = useState<Record<string, string>>({});
   /** Revela os demais campos assim que a pessoa interage com o formulário. */
@@ -345,6 +347,7 @@ export function AgencyQuickQuote({
             ages={ages}
             errors={quickErrors}
             editorial={editorial}
+            compactLabels={compactLabels}
             idPrefix="quick"
             onValue={setValue}
             onDates={setDates}

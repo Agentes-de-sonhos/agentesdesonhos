@@ -27,6 +27,7 @@ export interface ServiceInitialFieldsProps {
   /** Campos que o container renderiza por conta própria (ex.: rota do aéreo). */
   hidden?: string[];
   showAges?: boolean;
+  compactLabels?: boolean;
 }
 
 /**
@@ -40,7 +41,7 @@ export interface ServiceInitialFieldsProps {
  */
 export function ServiceInitialFields({
   service, values, ages, errors = {}, editorial, idPrefix,
-  onValue, onDates, onAgeChange, hidden = [], showAges = true,
+  onValue, onDates, onAgeChange, hidden = [], showAges = true, compactLabels = false,
 }: ServiceInitialFieldsProps) {
   const skip = new Set(hidden);
   const period = periodMode(service, values);
@@ -67,6 +68,9 @@ export function ServiceInitialFields({
               id={`${idPrefix}-periodo`}
               label={single ? service.period.singleLabel ?? service.period.label : service.period.label}
               mode={period}
+              placeholder={compactLabels ? (single ? "Escolha a data" : "Ida e volta") : undefined}
+              dateFormat={compactLabels ? "short" : undefined}
+              triggerClassName={compactLabels ? "h-auto min-h-12 gap-1 py-1.5 [&>svg]:mr-0 [&>span]:whitespace-normal [&>span]:leading-tight [&>span]:[overflow-wrap:anywhere]" : undefined}
               start={String(values[service.period.start] ?? "")}
               end={String(values[service.period.end] ?? "")}
               onChange={onDates}
@@ -115,7 +119,7 @@ export function ServiceInitialFields({
               kind={field.search}
               value={value}
               onChange={(next) => onValue(field.name, next)}
-              placeholder={field.placeholder}
+              placeholder={compactLabels && field.search === "airport" ? "Cidade/IATA" : field.placeholder}
               error={error}
               help={field.help}
               required={field.required}
