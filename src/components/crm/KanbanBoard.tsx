@@ -68,6 +68,8 @@ import { ConfirmSaleLauncher } from "@/components/reservas/ConfirmSaleLauncher";
 import { extractWorkflowCode, humanizeWorkflowError, resolveActiveTravelFiles } from "@/lib/confirmSaleMessages";
 import { useAdminNav } from "@/lib/agencyAdminNav";
 import { OpportunityDetailsDrawer } from "./OpportunityDetailsDrawer";
+import { SaleClosedDialog } from "./kanban/SaleClosedDialog";
+import { getConfirmedOperation, operationsBoardFocusUrl } from "@/lib/saleClosedHandoff";
 import { ArchivedSalesColumn } from "./kanban/ArchivedSalesColumn";
 import { useArchiveClock, useArchiveEvidence, useArchivedOpportunities } from "@/hooks/useOpportunityArchive";
 import { archivedOpportunityIds, type ArchiveEvidence } from "@/lib/opportunityArchive";
@@ -223,6 +225,11 @@ export function KanbanBoard() {
   );
 
 
+  const [closedHandoff, setClosedHandoff] = useState<string | null>(null);
+  const closingViewer = useRef<string | null>(null);
+  closingViewer.current = user?.id && agencyOwnerId ? user.id + ":" + agencyOwnerId : null;
+  const closeSequence = useRef(0);
+  useEffect(() => () => { closeSequence.current++; }, [user?.id, agencyOwnerId]);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [archiveDetail, setArchiveDetail] = useState<Opportunity | null>(null);
   const visibleStages = stages.filter((stage) => canStage("opportunities", stage.id, "view"));
@@ -321,6 +328,32 @@ export function KanbanBoard() {
     if (resolution.kind !== "single") return false;
     setConfirmSaleTarget({ fileId: resolution.fileId!, opportunityId });
     return true;
+  };
+
+  const celebrateClosedSale = async (opportunityId: string, expectedOperationId?: string | null) => {
+    fireCelebrationConfetti();
+    if (!canViewArchive || !agencyOwnerId || !closingViewer.current) return;
+    const viewer = closingViewer.current;
+    const attempt = ++closeSequence.current;
+    for (const delay of [0, 400, 900]) {
+      if (delay) await new Promise<void>((resolve) => window.setTimeout(resolve, delay));
+      if (attempt !== closeSequence.current || viewer !== closingViewer.current) return;
+      try {
+        const { data, error } = await supabase.from("opportunities")
+          .select("id,stage,stage_entered_at,linked_ops:operations!operations_opportunity_id_fkey!inner(id,created_at)")
+          .eq("user_id", agencyOwnerId).eq("linked_ops.user_id", agencyOwnerId)
+          .eq("id", opportunityId).maybeSingle();
+        if (attempt !== closeSequence.current || viewer !== closingViewer.current) return;
+        const operationId = !error && data ? getConfirmedOperation(data as unknown as ArchiveEvidence & { stage: string }, expectedOperationId) : null;
+        if (operationId) {
+          setClosedHandoff(operationId);
+          return;
+        }
+      } catch { /* Read failure cannot confirm that the operation exists. */ }
+    }
+    if (attempt === closeSequence.current && viewer === closingViewer.current) {
+      toast.info("Venda fechada. Ainda não foi possível confirmar o cartão em Operações.");
+    }
   };
 
   const performMove = async (
@@ -473,7 +506,7 @@ export function KanbanBoard() {
     }
 
     // Só após a persistência confirmada (uma vez por movimentação bem-sucedida).
-    if (celebrate) fireCelebrationConfetti();
+    if (celebrate) void celebrateClosedSale(draggedId);
 
   };
 
@@ -961,12 +994,24 @@ export function KanbanBoard() {
             if (!nextOpen) setConfirmSaleTarget(null);
           }}
           processHref={confirmSaleTarget ? nav.reservas(confirmSaleTarget.fileId) : undefined}
-          onConfirmed={() => {
+          onConfirmed={(result) => {
+            const opportunityId = confirmSaleTarget?.opportunityId;
             setConfirmSaleTarget(null);
-            fireCelebrationConfetti();
+            if (result.replayed) return;
+            if (opportunityId) void celebrateClosedSale(opportunityId, result.operation_id);
           }}
         />
 
+        <SaleClosedDialog
+          open={closedHandoff !== null && canViewArchive}
+          onStay={() => setClosedHandoff(null)}
+          onOpenBoard={() => {
+            if (!closedHandoff || !canViewArchive) return;
+            const url = operationsBoardFocusUrl(nav.crm("operacoes"), closedHandoff);
+            setClosedHandoff(null);
+            navigate(url);
+          }}
+        />
       </div>
     </TooltipProvider>
   );

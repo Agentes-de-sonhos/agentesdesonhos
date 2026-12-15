@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useOperations } from "@/hooks/useOperations";
 import { useRecordDeepLink } from "@/hooks/useRecordDeepLink";
+import { HIGHLIGHT_OPERATION_PARAM } from "@/lib/saleClosedHandoff";
 import { upsertRecord } from "@/lib/deepLinkRecords";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
@@ -63,6 +64,20 @@ export function OperationsModule() {
   const [deleteStageTarget, setDeleteStageTarget] = useState<{ id: string; name: string } | null>(null);
   const { isMaximized, toggle: toggleMaximize } = useKanbanMaximize();
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const highlightedId = searchParams.get(HIGHLIGHT_OPERATION_PARAM);
+  const highlighted = operations.find((operation) => operation.id === highlightedId);
+  const highlightCardRef = useRef<HTMLDivElement | null>(null);
+  const lastScrolled = useRef<string | null>(null);
+  useEffect(() => {
+    if (isLoading || !highlighted || !highlightedId || lastScrolled.current === highlightedId || !highlightCardRef.current) return;
+    const node = highlightCardRef.current;
+    const frame = window.requestAnimationFrame(() => {
+      lastScrolled.current = highlightedId;
+      node.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [highlighted, highlightedId, isLoading, stages.length]);
 
   /* Comando de URL "?new=1" (atalhos do menu/painel): abre o formulário real de
      nova operação, respeitando a permissão de criação. */
@@ -305,7 +320,8 @@ export function OperationsModule() {
                 const ops = byStage.get(stage.key) || [];
                 const tokens = getStageTokens(stage.color);
                 const stageCanEdit = canStage('operations', stage.id, 'edit');
-                const collapsed = isStageCollapsed(stage.id, ops.length);
+                const highlightStage = ops.some((operation) => operation.id === highlightedId);
+                const collapsed = !highlightStage && isStageCollapsed(stage.id, ops.length);
                 const placeholder = (
                   <div aria-hidden className="kanban-drop-placeholder rounded-lg bg-foreground/10 ring-1 ring-inset ring-foreground/10" style={{ height: draggedHeight }} />
                 );
@@ -373,7 +389,14 @@ export function OperationsModule() {
                           onRequestDelete={() => setDeleteStageTarget({ id: stage.id, name: stage.name })}
                           canEdit={stageCanEdit}
                           onQuickAdd={index === 0 && canCreate ? () => openCreate(null) : undefined}
-                          onCollapse={() => toggleCollapsed(stage.id, collapsed)}
+                          onCollapse={() => {
+                            if (highlightStage) {
+                              const next = new URLSearchParams(searchParams);
+                              next.delete(HIGHLIGHT_OPERATION_PARAM);
+                              setSearchParams(next, { replace: true });
+                            }
+                            toggleCollapsed(stage.id, collapsed);
+                          }}
                         />
                       </div>
                       <div className="kanban-column-scroll -mx-1 min-h-0 min-w-0 flex-initial space-y-2.5 overflow-y-auto overscroll-contain px-1 py-1">
@@ -382,11 +405,13 @@ export function OperationsModule() {
                           return (
                             <div
                               key={op.id}
+                              ref={op.id === highlightedId ? highlightCardRef : undefined}
                               onDragOver={(e) => handleCardDragOver(e, stage.key, op.id)}
                               onDrop={(e) => handleCardDrop(e, stage.key, op.id)}
-                              className={cn("space-y-2.5", draggedId === op.id && "hidden")}
+                              className={cn("space-y-2.5", draggedId === op.id && "hidden", op.id === highlightedId && "rounded-xl ring-2 ring-primary")}
                             >
                               {isIndicator && dragOver?.before && placeholder}
+                              {op.id === highlightedId && <p className="px-2 pt-2 text-xs font-semibold text-primary">Cartão desta venda</p>}
                               <OperationCard
                                 operation={op}
                                 onClick={() => { setSelectedTab("overview"); setSelected(op); }}
