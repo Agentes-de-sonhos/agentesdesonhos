@@ -145,7 +145,7 @@ export function SitePackageFlow({ file, service, canEdit, canTakeReceipt, canVie
                 </> : <p role="alert" className="text-sm text-muted-foreground">Não foi possível identificar a agência para listar os fornecedores.</p>}
               </div>
             ) : (
-            <Input id={formId} required value={input} onChange={(e) => setInput(e.target.value)} maxLength={panel === "unavailable" ? 500 : panel === "book" ? 200 : 20}
+            <Input id={formId} required value={input} onChange={(e) => setInput(e.target.value)} maxLength={panel === "unavailable" ? 500 : 20}
               inputMode={panel === "receipt" || panel === "conditions" ? "decimal" : "text"} />
             )}
             <p className="text-xs text-muted-foreground">
