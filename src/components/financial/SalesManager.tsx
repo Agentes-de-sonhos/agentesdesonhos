@@ -1,3 +1,4 @@
+import type { PendingCRMService } from "@/types/financial";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useState, useMemo, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
@@ -112,6 +113,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
     payment_rule: "after_sale", payment_days: 30, requires_invoice: false,
     supplier_name: "", operator_id: null,
   };
+  const [pendingCRMService, setPendingCRMService] = useState<PendingCRMService | null>(null);
   const [productFormData, setProductFormData] = useState<SaleProductFormData>(defaultProductForm);
 
   // Auto-open wizard when action=new. Depends on the primitive value so the
@@ -191,6 +193,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
   const getProductsForSale = (saleId: string) => saleProducts.filter(p => p.sale_id === saleId);
 
   const resetProductForm = () => {
+    setPendingCRMService(null);
     setProductStep(0);
     setProductFormData({ ...defaultProductForm });
     setEditingProductId(null);
@@ -252,7 +255,7 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
 
   const handleProductSubmit = async () => {
     if ((!selectedSaleId && !editingProductId) || isSaving) return;
-    if (editingProductId && productFormData.sale_price <= 0) {
+    if ((editingProductId || pendingCRMService) && productFormData.sale_price <= 0) {
       setProductStep(0);
       toast.error("Informe o preço de venda do produto.");
       return;
@@ -282,7 +285,11 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
       if (editingProductId) {
         await updateSaleProduct({ id: editingProductId, ...payload });
       } else {
-        await createSaleProduct({ saleId: selectedSaleId!, ...payload });
+        await createSaleProduct({
+          saleId: selectedSaleId!, ...payload,
+          ...(pendingCRMService ? { source_kind: pendingCRMService.kind, source_service_id: pendingCRMService.id,
+            source_provenance: { origin: "crm_close", resolution: "price_review" } } : {}),
+        });
       }
     } catch {
       return; // A mutação já informa o erro; mantenha o formulário e os dados.
@@ -324,8 +331,13 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
     setIsProductDialogOpen(true);
   };
 
-  const openAddProduct = (saleId: string) => {
+  const openAddProduct = (saleId: string, pending?: PendingCRMService) => {
     resetProductForm();
+    if (pending) {
+      setPendingCRMService(pending);
+      setProductFormData({ ...defaultProductForm, product_type: pending.product_type,
+        description: pending.description, supplier_name: pending.supplier_name || "", operator_id: pending.operator_id || null });
+    }
     setSelectedSaleId(saleId);
     setIsProductDialogOpen(true);
   };
@@ -583,6 +595,19 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
             const isExpanded = expandedSales.has(sale.id);
             const totalCommission = products.reduce((sum, product) => sum + saleProductCommission(product), 0);
             const gap = saleFinancialGap(products.length, totalCommission);
+            const crmImport = sale.import_provenance?.origin === "crm_close" ? sale.import_provenance : null;
+            const pendingServices = (crmImport?.pending_services ?? []).filter((item) => !products.some((product) =>
+              product.source_kind === item.kind && product.source_service_id === item.id));
+            const serviceTotal = products.reduce((sum, product) => sum + Number(product.sale_price ?? 0), 0);
+            const needsPriceReview = crmImport?.review === "review_amount" &&
+              (pendingServices.length > 0 ||
+                Math.abs(Number(sale.sale_amount ?? 0) - serviceTotal) >= 0.01);
+            const crmImportMessage = crmImport?.review === "multiple_sources" && products.length === 0
+              ? "Mais de uma fonte vinculada. Confira qual orçamento, operação ou carteira corresponde à venda."
+              : crmImport?.review === "quote_options_pending"
+                ? "Opções não selecionadas no orçamento não foram incluídas automaticamente."
+                : needsPriceReview ? "Confira os valores dos serviços. O fechamento não converte moedas nem estima valores faltantes."
+                : crmImport && products.length > 0 ? "Serviços trazidos da oportunidade." : null;
 
             return (
               <Collapsible key={sale.id} open={isExpanded} onOpenChange={open => setSaleExpanded(sale.id, open)}>
@@ -651,6 +676,18 @@ export function SalesManager({ viewMonth, viewYear, onMonthChange, periodSelecto
                         </div>
                       </div>
                       
+                      {crmImportMessage && <p role="status" className="mb-3 text-sm text-muted-foreground">{crmImportMessage}</p>}
+                      {pendingServices.length > 0 && (
+                        <div className="mb-3 rounded-lg border bg-card p-3">
+                          <p className="text-sm font-medium">Serviços vinculados aguardando valor em reais</p>
+                          {pendingServices.map((item) => (
+                            <div key={`${item.kind}:${item.id}`} className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-sm">{item.description}</span>
+                              <Button size="sm" variant="outline" onClick={() => openAddProduct(sale.id, item)}>Informar valor</Button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                       {products.length === 0 ? (
                         <p className="text-sm text-muted-foreground text-center py-4">Nenhum produto cadastrado. Adicione produtos para calcular custos e comissões.</p>
                       ) : (
