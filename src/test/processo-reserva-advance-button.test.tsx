@@ -301,7 +301,7 @@ describe("Solicitação de reserva dentro do funil", () => {
     expect(dialog.getByRole("tab", { name: "Solicitação de reserva" })).toHaveAttribute("aria-selected", "true");
     expect(await dialog.findByText("Processo de reserva nº 0000005")).toBeInTheDocument();
     expect(mocks.loadTravelFile).toHaveBeenCalledWith(FILE.id);
-    expect(dialog.queryByRole("button", { name: "Reservas", exact: true })).not.toBeInTheDocument();
+    expect(dialog.queryByRole("button", { name: "Reservas" })).not.toBeInTheDocument();
     fireEvent.click(dialog.getByRole("button", { name: /Avançar para Aguardando cliente/i }));
     expect(mocks.setStatus).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId("current-route")).toHaveTextContent("/crm");
