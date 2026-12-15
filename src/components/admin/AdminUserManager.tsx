@@ -5,6 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { DEFAULT_DEACTIVATION_NOTICE, DEACTIVATION_NOTICE_MAX } from "@/lib/accountAccessNotice";
 import { Switch } from "@/components/ui/switch";
 import {
   Select,
@@ -122,6 +124,10 @@ export function AdminUserManager() {
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [planFilter, setPlanFilter] = useState<string>("all");
   const [paymentFilter, setPaymentFilter] = useState<string>("all");
+  const [deactivationTarget, setDeactivationTarget] = useState<Pick<UserWithDetails, "user_id" | "name" | "email"> | null>(null);
+  const [customNotice, setCustomNotice] = useState(false);
+  const [noticeText, setNoticeText] = useState("");
+  const closeDeactivation = () => { setDeactivationTarget(null); setCustomNotice(false); setNoticeText(""); };
   const [editingUser, setEditingUser] = useState<UserWithDetails | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<string>("");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -258,9 +264,9 @@ export function AdminUserManager() {
     },
   });
   const toggleActiveMutation = useMutation({
-    mutationFn: async ({ userId, isActive }: { userId: string; isActive: boolean }) => {
-      const resp = await supabase.functions.invoke("admin-toggle-user-status", {
-        body: { user_id: userId, is_active: isActive },
+    mutationFn: async ({ userId, isActive, notice }: { userId: string; isActive: boolean; notice?: string }) => {
+      const resp = await supabase.functions.invoke("admin-manage-account-access", {
+        body: { user_id: userId, is_active: isActive, notice: isActive ? null : notice || null },
       });
       if (resp.error) throw new Error(resp.error.message || "Erro ao alterar status");
       if (resp.data?.error) throw new Error(resp.data.error);
@@ -268,7 +274,8 @@ export function AdminUserManager() {
     },
     onSuccess: (_, { isActive }) => {
       queryClient.invalidateQueries({ queryKey: ["admin-users-full"] });
-      toast({ title: isActive ? "Usuário ativado com sucesso!" : "Usuário desativado. Sessões encerradas." });
+      if (!isActive) closeDeactivation();
+      toast({ title: isActive ? "Usuário ativado com sucesso!" : "Usuário desativado." });
     },
     onError: (err: Error) => {
       toast({ title: "Erro ao atualizar status", description: err.message, variant: "destructive" });
@@ -715,12 +722,12 @@ export function AdminUserManager() {
                       {can.toggleActive ? (
                         <Switch
                           checked={user.is_active}
-                          onCheckedChange={(checked) =>
-                            toggleActiveMutation.mutate({
-                              userId: user.user_id,
-                              isActive: checked,
-                            })
-                          }
+                          aria-label={user.is_active ? "Desativar " + user.name : "Reativar " + user.name}
+                          disabled={toggleActiveMutation.isPending}
+                          onCheckedChange={(checked) => {
+                            if (checked) toggleActiveMutation.mutate({ userId: user.user_id, isActive: true });
+                            else setDeactivationTarget(user);
+                          }}
                         />
                       ) : user.is_orphan ? (
                         <Badge variant="destructive" className="text-xs">Registro órfão</Badge>
@@ -847,6 +854,41 @@ export function AdminUserManager() {
             </Table>
           </div>
         )}
+
+        <Dialog open={!!deactivationTarget} onOpenChange={(open) => {
+          if (!open && !toggleActiveMutation.isPending) closeDeactivation();
+        }}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Desativar acesso</DialogTitle>
+              <DialogDescription>
+                O acesso de {deactivationTarget?.name} será desativado. A mensagem abaixo será exibida somente para esta conta após uma tentativa válida de login.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-3">
+              {deactivationTarget?.email && <p className="break-all text-sm font-medium">{deactivationTarget.email}</p>}
+              <div className="flex items-center justify-between gap-3">
+                <Label htmlFor="admin-custom-deactivation-notice">Personalizar mensagem</Label>
+                <Switch id="admin-custom-deactivation-notice" checked={customNotice}
+                  disabled={toggleActiveMutation.isPending} onCheckedChange={setCustomNotice} />
+              </div>
+              {customNotice ? <div className="space-y-1.5">
+                <Label htmlFor="admin-deactivation-notice-text">Mensagem para este usuário</Label>
+                <Textarea id="admin-deactivation-notice-text" value={noticeText} maxLength={DEACTIVATION_NOTICE_MAX}
+                  rows={4} disabled={toggleActiveMutation.isPending}
+                  placeholder={DEFAULT_DEACTIVATION_NOTICE} onChange={(event) => setNoticeText(event.target.value)} />
+                <p className="text-xs text-muted-foreground">{noticeText.length}/{DEACTIVATION_NOTICE_MAX} · Se deixar em branco, usamos o aviso padrão.</p>
+              </div> : <p className="rounded-lg border bg-muted/40 p-3 text-sm">{DEFAULT_DEACTIVATION_NOTICE}</p>}
+            </div>
+            <DialogFooter>
+              <Button variant="outline" disabled={toggleActiveMutation.isPending} onClick={closeDeactivation}>Cancelar</Button>
+              <Button variant="destructive" disabled={!deactivationTarget || toggleActiveMutation.isPending}
+                onClick={() => deactivationTarget && toggleActiveMutation.mutate({
+                  userId: deactivationTarget.user_id, isActive: false, notice: customNotice ? noticeText.trim() : undefined,
+                })}>Desativar usuário</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
         {/* Edit Plan Dialog */}
         <Dialog open={!!editingUser} onOpenChange={() => setEditingUser(null)}>

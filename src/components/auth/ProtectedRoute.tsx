@@ -6,7 +6,7 @@ import { useSessionTracker } from "@/hooks/useSessionTracker";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useTeamSession } from "@/contexts/TeamSessionContext";
 import { useTrialAccessBlocked } from "@/hooks/useTrialAccessBlocked";
-import { supabase } from "@/integrations/supabase/client";
+import { getInactiveAccountNotice } from "@/lib/accountAccessNotice";
 import { toast } from "sonner";
 import { LoadingScreen } from "./LoadingScreen";
 import { MustChangePasswordDialog } from "./MustChangePasswordDialog";
@@ -39,12 +39,11 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   useEffect(() => {
     if (!user) return;
 
+    let disposed = false;
     const checkActive = async () => {
-      const { data: isActive } = await supabase.rpc("is_user_active", {
-        _user_id: user.id,
-      });
-      if (isActive === false) {
-        toast.error("Sua conta foi desativada. Entre em contato com o suporte.");
+      const notice = await getInactiveAccountNotice(user.id);
+      if (notice && !disposed) {
+        toast.error(notice, { duration: 12000 });
         await signOut();
       }
     };
@@ -56,6 +55,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     checkInterval.current = setInterval(checkActive, 60_000);
 
     return () => {
+      disposed = true;
       if (checkInterval.current) clearInterval(checkInterval.current);
     };
   }, [user, signOut]);

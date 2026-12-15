@@ -1,6 +1,7 @@
 import { useState, useEffect, createContext, useContext, ReactNode } from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { AccountDisabledError, getInactiveAccountNotice } from "@/lib/accountAccessNotice";
 import { clearPersonalCrmLoginControl } from "@/lib/personalCrmTab";
 
 interface AuthContextType {
@@ -122,13 +123,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Check if user is active
     if (data.user) {
-      const { data: isActive } = await supabase.rpc("is_user_active", {
-        _user_id: data.user.id,
-      });
-      if (isActive === false) {
+      const notice = await getInactiveAccountNotice(data.user.id);
+      if (notice) {
         await supabase.auth.signOut();
         return {
-          error: new Error("Usuário inativo. Entre em contato com o suporte.") as Error,
+          error: new AccountDisabledError(notice),
           userId: null,
         };
       }
