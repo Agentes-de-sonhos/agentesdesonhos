@@ -13,3 +13,26 @@
 - Rodar `SITE_PACKAGE_SQL=./drizzle/migrations/0089_site_package_reservation.sql node scripts/test-site-package-reservation.mjs` com `@electric-sql/pglite` instalado ou `PGLITE_MODULE` apontando para o módulo. O teste usa Postgres local e dados fictícios.
 - Implantar primeiro a migração oficial em ambiente de testes, depois a interface. Validar o fluxo inteiro com uma oferta fictícia e o perfil da agência, sem disparar e-mail, WhatsApp, cobrança ou reserva com fornecedor. Não alterar solicitações anteriores.
 - Após aceite, habilitar inicialmente a Karibu pela configuração da agência e validar pedido, processo, cartão e aceite manual. Não ativar as demais agências sem decisão de rollout. Desligar a configuração interrompe novos processos sem apagar os já gerados.
+
+## Piloto do atendimento simplificado (0090)
+
+A configuração da vitrine e o vínculo do 0089 continuam intactos. O 0090 adiciona uma
+lista privada de agências habilitadas, **vazia por padrão**. Após testar e implantar a
+migração oficial e a interface, habilitar só o titular da Karibu, conferindo o
+domínio e o ambiente. Não ativar em agências no fluxo unificado V2 nem alterar dados
+anteriores. O solicitador geral continua gerando somente oportunidades de orçamento.
+
+- Pacote anunciado: Central e pop-up do CRM usam o mesmo atendimento. O pacote
+  é um serviço; as inclusões ficam dentro dele. Reconfirmação e disponibilidade,
+  aceite e confirmação real pelo fornecedor são ações distintas. Revisar preço
+  antes da reserva devolve a ação para “Aguardando cliente”.
+- O titular confirma o recebimento real (sinal ou valor integral). A transação
+  fecha a oportunidade e abre uma operação, materializando o pacote uma vez;
+  a venda normal do CRM continua seguindo o fechamento já existente. Não cria
+  recebimento contábil, não cobra, não envia mensagens nem paga o fornecedor.
+- O cálculo do saldo é o total reconfirmado menos o total recebido. Operações
+  controla o saldo pelo acumulado; a mesma operação recebe a quitação. Pagamento do
+  cliente e pagamento a fornecedores ficam separados. Emissão e entrega ficam
+  apenas em Operações. Se já houver operação/venda anterior vinculada à
+  oportunidade, não duplicar nem migrar sem revisão.
+- Teste: `TEST_SITE_PACKAGE_OPS=1 SITE_PACKAGE_SQL=drizzle/migrations/0089_site_package_booking_requests.sql node scripts/test-site-package-reservation.mjs` com `@electric-sql/pglite` ou `PGLITE_MODULE` disponível. Clonar o fluxo em ambiente de teste com oferta e cliente fictícios antes de ativar.
