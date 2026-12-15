@@ -1,5 +1,5 @@
 import { StandardPopupCard, StandardPopupHeader, standardPopupContentClass } from "@/components/ui/standard-popup";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { format, differenceInDays, differenceInHours, isPast, isToday } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -67,7 +67,13 @@ import { useUnifiedWorkflowV2 } from "@/hooks/useUnifiedWorkflow";
 import { ConfirmSaleLauncher } from "@/components/reservas/ConfirmSaleLauncher";
 import { extractWorkflowCode, humanizeWorkflowError, resolveActiveTravelFiles } from "@/lib/confirmSaleMessages";
 import { useAdminNav } from "@/lib/agencyAdminNav";
+import { OpportunityDetailsDrawer } from "./OpportunityDetailsDrawer";
+import { ArchivedSalesColumn } from "./kanban/ArchivedSalesColumn";
+import { useArchiveClock, useArchiveEvidence, useArchivedOpportunities } from "@/hooks/useOpportunityArchive";
+import { archivedOpportunityIds, type ArchiveEvidence } from "@/lib/opportunityArchive";
 
+
+const EMPTY_ARCHIVE: ArchiveEvidence[] = [];
 
 function SortableColumn({
   stage,
@@ -109,6 +115,8 @@ function SortableColumn({
 export function KanbanBoard() {
   const { opportunities, isLoading, updateStage, reorderOpportunities } = useOpportunities();
   const { clients } = useClients();
+  const { user } = useAuth();
+  const { agencyOwnerId } = useAgencyOwnerId();
   const { can, canStage, isTeamMember } = usePermissions();
   const canCreateOpp = can('opportunities.create');
   const canEditOpp = can('opportunities.edit');
@@ -215,12 +223,42 @@ export function KanbanBoard() {
   );
 
 
+  const [archiveOpen, setArchiveOpen] = useState(false);
+  const [archiveDetail, setArchiveDetail] = useState<Opportunity | null>(null);
+  const visibleStages = stages.filter((stage) => canStage("opportunities", stage.id, "view"));
+  const closedStageIds = visibleStages.filter(isClosedOpportunityStage).map((stage) => stage.id);
+  const closedStageSet = new Set(closedStageIds);
+  const lostStageId = visibleStages.find((stage) => stage.legacy_key === "lost")?.id;
+  const canViewArchive = can("operations.view") && closedStageIds.length > 0;
+  const currentClosedIds = opportunities.filter((opp) =>
+    opp.stage_id ? closedStageSet.has(opp.stage_id) : opp.stage === "closed"
+  ).map((opp) => opp.id).sort();
+  const archiveEvidence = useArchiveEvidence({ ownerId: agencyOwnerId, userId: user?.id,
+    currentClosedIds, enabled: canViewArchive });
+  const archivePages = useArchivedOpportunities({ ownerId: agencyOwnerId, userId: user?.id, closedStageIds,
+    open: canViewArchive && archiveOpen, search });
+  const archivePageRows = useMemo(() => archivePages.data?.pages.flat() ?? [], [archivePages.data]);
+  const verifiedEvidence = !archiveEvidence.isError ? (archiveEvidence.data ?? EMPTY_ARCHIVE) : EMPTY_ARCHIVE;
+  const archiveClockRows = useMemo(() => [...verifiedEvidence, ...archivePageRows], [verifiedEvidence, archivePageRows]);
+  const archiveNow = useArchiveClock(archiveClockRows);
+  const archivedIds = canViewArchive ? archivedOpportunityIds(verifiedEvidence, archiveNow) : new Set<string>();
+  const archiveReadyIds = archivedOpportunityIds(archivePageRows, archiveNow);
+  const archiveRows = [...new Map(archivePageRows.filter((row) => archiveReadyIds.has(row.id))
+    .map((row) => [row.id, row] as const)).values()];
+  const archiveColumn = canViewArchive ? (
+    <ArchivedSalesColumn expanded={archiveOpen} onToggle={() => setArchiveOpen((open) => !open)}
+      rows={archiveRows} isLoading={archivePages.isLoading} hasError={archivePages.isError}
+      hasNext={archivePages.hasNextPage} isLoadingMore={archivePages.isFetchingNextPage}
+      onRetry={() => { void archivePages.refetch(); }} onMore={() => { void archivePages.fetchNextPage(); }}
+      onOpen={setArchiveDetail} operationUrl={(id) => `${nav.crm("operacoes")}?operation=${encodeURIComponent(id)}`} />
+  ) : null;
+
   const filteredOpportunities = opportunities.filter((opp) => {
     const matchesSearch =
       opp.destination.toLowerCase().includes(search.toLowerCase()) ||
       opp.client?.name.toLowerCase().includes(search.toLowerCase());
     const matchesClient = filterClient === "all" || opp.client_id === filterClient;
-    return matchesSearch && matchesClient;
+    return matchesSearch && matchesClient && !archivedIds.has(opp.id);
   });
 
   // Group opportunities by stage_id (fallback to legacy_key matching)
@@ -464,8 +502,6 @@ export function KanbanBoard() {
   };
 
 
-  const { user } = useAuth();
-  const { agencyOwnerId } = useAgencyOwnerId();
   const queryClient = useQueryClient();
   const clientNameOf = (o: Opportunity) =>
     (o as any).client?.name || clients.find((c) => c.id === o.client_id)?.name || "";
@@ -726,9 +762,7 @@ export function KanbanBoard() {
                   className="flex h-full items-stretch gap-4"
                   style={{ minWidth: "max-content" }}
                 >
-                  {stages
-                    .filter(s => canStage('opportunities', s.id, 'view'))
-                    .map((stage, index) => {
+                  {visibleStages.map((stage, index) => {
                     const stageOpps = getOpportunitiesForStage(stage.id);
                     const stageCollapsed = isStageCollapsed(stage.id, stageOpps.length);
                     const overdueCount = stageOpps.filter(hasOverdueFollowUp).length;
@@ -743,7 +777,8 @@ export function KanbanBoard() {
                     const stageCanEdit = canStage('opportunities', stage.id, 'edit');
 
                     return (
-                      <SortableColumn key={stage.id} stage={stage} collapsed={stageCollapsed}>
+                      <Fragment key={stage.id}>
+                      <SortableColumn stage={stage} collapsed={stageCollapsed}>
                         {({ dragHandleProps, isDragging }) => (
                           <div
                             onDragOver={(e) => handleDragOver(e, stage.id)}
@@ -877,8 +912,11 @@ export function KanbanBoard() {
                           </div>
                         )}
                       </SortableColumn>
+                      {stage.id === lostStageId && archiveColumn}
+                      </Fragment>
                     );
                   })}
+                  {!lostStageId && archiveColumn}
                   {!stagesLoading && (
                     <AddStageColumn
                       onCreate={async (name, color) => {
@@ -891,6 +929,11 @@ export function KanbanBoard() {
             </DndContext>
           </KanbanScrollArea>
         </div>
+
+        {canViewArchive && archiveDetail?.user_id === agencyOwnerId && (
+          <OpportunityDetailsDrawer opportunity={archiveDetail} open
+            onOpenChange={(open) => { if (!open) setArchiveDetail(null); }} />
+        )}
 
         <DeleteStageDialog
           open={!!deleteTarget}
