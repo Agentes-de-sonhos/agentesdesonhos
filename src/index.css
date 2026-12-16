@@ -1663,7 +1663,11 @@ body[data-booking-selection-bar] {
 [data-ads-preview="drica-completa-v1"] #autoridade [class*="text-[hsl(var(--wl-red))]"] { color: hsl(var(--primary-foreground)); }
 
 /* O Mundo em Cores: faixa de cruzeiros no azul-petróleo do logotipo, texto branco. */
-.wl-mundo .wl-alt-surface > #autoridade { background-color: #245C81 !important; background-image: none !important; }
+.wl-mundo .wl-alt-surface > #autoridade,
+.wl-std-dream-trip main:has(> #topo) .wl-alt-surface > #autoridade {
+  background-color: #245C81 !important;
+  background-image: none !important;
+}
 .wl-mundo #autoridade [class*="text-[hsl(var(--wl-red))]"] { color: #8CDFF1 !important; }
 .wl-mundo #autoridade button { background-color: #FFFFFF; color: #245C81; }
 .wl-mundo #autoridade button:hover { background-color: #F1F6FA; }
@@ -3357,6 +3361,22 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 @media (max-width: 767px) {
   .wl-std-dream-trip #topo h1 { font-size: 26px; text-shadow: none !important; }
   .wl-std-dream-trip #topo h1 + p { display: none; }
+}
+
+/* Dream Trip home only: flat white bands, with the shared blue cruise season.
+   Keep the hero, layered request form and individual cards intact. */
+.wl-std-dream-trip main:has(> #topo),
+.wl-std-dream-trip main:has(> #topo) > .wl-alt-surface:not(:has(> #autoridade)),
+.wl-std-dream-trip main:has(> #topo) > div:has(> .wl-alt-surface),
+.wl-std-dream-trip main:has(> #topo) > section:not(#topo, #autoridade),
+.wl-std-dream-trip main:has(> #topo) .wl-alt-surface > section:not(#autoridade),
+.wl-std-dream-trip main:has(> #topo) #encontre-seu-proximo-voo,
+.wl-std-dream-trip:has(> main > #topo) > #rodape,
+.wl-std-dream-trip:has(> main > #topo) > #rodape > :last-child {
+  background: #fff !important;
+}
+.wl-std-dream-trip main:has(> #topo) #encontre-seu-proximo-voo > div {
+  padding-block: 24px;
 }
 
 /* Solicitador das três prévias: mesmo formato e interação, cor da própria agência. */
