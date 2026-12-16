@@ -1,3 +1,4 @@
+import newsletterWing from "@/assets/whitelabel/mundo-newsletter-wing.jpg.asset.json";
 import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
 import { STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { buildGoldStandardProfile } from "@/lib/goldStandardSiteTemplate";
@@ -25,13 +26,14 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
     navDensity: imm.navDensity, hideHeaderBlog: true,
     alternateSurfaces: true, compactSectionSpacing: true, destinationsFixedOrder: true,
     featuredExperience: undefined, dmc: undefined, credentials: undefined, team: undefined,
-    testimonials: undefined, visaHome: false, inspirationDialog: undefined, newsletterMedia: undefined,
+    testimonials: undefined, visaHome: false, inspirationDialog: undefined,
+    newsletterMedia: { src: newsletterWing.url, alt: "Asa de avião vista da janela durante o voo" },
     sections: {
       ...STANDARD_SECTIONS, flights: false, offers: false, blog: false, dmc: false,
       signature: false, highlights: false, modules: false, orlando: { enabled: true, order: 1 },
       destinations: { enabled: true, order: 2 }, resorts: { enabled: true, order: 3 },
       authority: { enabled: true, order: 4 }, team: false, credentials: false,
-      avaliacoes: false, testimonials: false, newsletter: false,
+      avaliacoes: false, testimonials: false, newsletter: { enabled: true, order: 99 },
     },
     nav: [
       { label: "Início", to: "/" },
@@ -77,10 +79,11 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
       cta: "Planejar meu cruzeiro", service: "cruzeiros", image: "cruzeiro",
     },
     about: {
-      kicker: "QUEM CUIDA DA SUA VIAGEM", title: "A Dream Trip começou com uma viagem a Maragogi",
+      kicker: "QUEM SOMOS", title: "A Dream Trip nasceu de uma viagem a Maragogi",
       ownerName: "Lucas Barbosa", media: "hidden", showLocation: true,
       badge: { value: "Desde 2020", label: name },
-      text: "Na primeira viagem ao Nordeste, Lucas e Paloma sentiram falta de alguém que ajudasse a decidir onde ficar, o que fazer e como organizar os deslocamentos. Em 2020, essa experiência deu origem à Dream Trip.\n\nHoje, a agência monta viagens nacionais e internacionais sob medida. Um consultor dedicado acompanha o cliente antes do embarque, durante a viagem e depois do retorno.\n\nA escolha começa pelo que importa para você: o ritmo, o orçamento e o que não pode faltar no roteiro.",
+      text: "Em uma viagem a Maragogi, Lucas e Paloma sentiram falta de ter alguém por perto para orientar as escolhas e simplificar os preparativos. Em 2020, essa experiência deu origem à Dream Trip Viagens, uma agência de Canoinhas (SC) que faz do atendimento próximo o ponto de partida de cada roteiro.\n\nA gente começa ouvindo: quem vai viajar, o que você sonha conhecer e como gosta de aproveitar o tempo. A partir daí, montamos um roteiro sob medida, no Brasil ou no exterior, e comparamos datas, rotas e tarifas para encontrar passagens que façam sentido para a sua viagem e para o seu orçamento.\n\nVocê conta com um consultor dedicado antes, durante e depois da viagem. É alguém que conhece seu roteiro e está por perto quando você precisa ajustar um plano ou tirar uma dúvida.",
+      tagline: "Para nós, viajar não é só sobre destinos. É sobre experiências, pessoas e histórias.",
     },
     differentials: [
       { title: "Um consultor do começo ao fim", text: "Fale com quem conhece seu roteiro e acompanha as decisões ao longo da viagem.", icon: "consultivo" },

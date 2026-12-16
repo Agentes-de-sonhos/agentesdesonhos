@@ -3371,6 +3371,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-std-dream-trip main:has(> #topo) > section:not(#topo, #autoridade),
 .wl-std-dream-trip main:has(> #topo) .wl-alt-surface > section:not(#autoridade),
 .wl-std-dream-trip main:has(> #topo) #encontre-seu-proximo-voo,
+.wl-std-dream-trip main:has(> #topo) :is(#novidades .wl-newsletter-card, .wl-social-strip),
 .wl-std-dream-trip:has(> main > #topo) > #rodape,
 .wl-std-dream-trip:has(> main > #topo) > #rodape > :last-child {
   background: #fff !important;

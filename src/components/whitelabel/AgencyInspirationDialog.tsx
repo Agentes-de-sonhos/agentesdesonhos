@@ -44,6 +44,7 @@ export function AgencyInspirationDialog({
   submitLabel,
   notice,
   chooseChannel = false,
+  simulate = false,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -57,6 +58,7 @@ export function AgencyInspirationDialog({
   submitLabel?: string;
   notice?: string;
   chooseChannel?: boolean;
+  simulate?: boolean;
 }) {
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
   const [form, setForm] = useState<InspirationLeadForm>({ first_name: "", phone: "", email: "" });
@@ -96,7 +98,7 @@ export function AgencyInspirationDialog({
 
       submittingRef.current = true;
       setGroupError(false);
-      if (isDemo) {
+      if (isDemo || simulate) {
         setDone(true);
         submittingRef.current = false;
         return;
@@ -136,7 +138,7 @@ export function AgencyInspirationDialog({
       setDone(true);
       submittingRef.current = false;
     },
-    [channel, chooseChannel, consented, form, isDemo, requireCrmGroupAccess, requireInnovatiCrmGroupAccess, safeUrl, submit],
+    [channel, chooseChannel, consented, form, isDemo, simulate, requireCrmGroupAccess, requireInnovatiCrmGroupAccess, safeUrl, submit],
   );
 
   const submitting = state === "submitting";
@@ -147,7 +149,7 @@ export function AgencyInspirationDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-[var(--brand-primary)]">
             <Mail className="h-5 w-5" aria-hidden="true" />
-            {title ?? "Quero receber inspirações"}
+            {title ?? (simulate ? "Quero receber novidades" : "Quero receber inspirações")}
           </DialogTitle>
           <DialogDescription>
             {description ??
@@ -165,7 +167,7 @@ export function AgencyInspirationDialog({
               aria-hidden="true"
             />
             <p className="mt-3 text-base font-semibold text-[var(--brand-primary)]">
-              {confirmedGroup ? "Dados confirmados. Você já pode abrir o grupo." : chooseChannel ? "Cadastro confirmado. Você receberá as novidades pelo canal que escolheu." : "Pronto! Você receberá nossas próximas inspirações."}
+              {simulate ? "Teste concluído. Nenhum dado foi enviado." : confirmedGroup ? "Dados confirmados. Você já pode abrir o grupo." : chooseChannel ? "Cadastro confirmado. Você receberá as novidades pelo canal que escolheu." : "Pronto! Você receberá nossas próximas inspirações."}
             </p>
             {confirmedGroup ? (
               <Button asChild className={requireCrmGroupAccess ? "bagagem-group-button mt-5" : "mt-5"}>
@@ -176,7 +178,7 @@ export function AgencyInspirationDialog({
             )}
           </div>
         ) : (
-          <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+          <form className="space-y-4" data-preview-local={simulate ? "newsletter" : undefined} onSubmit={handleSubmit} noValidate>
             <div className="space-y-1.5">
               <Label htmlFor="inspiration-first-name">{requireInnovatiCrmGroupAccess ? "Nome" : "Primeiro nome"}</Label>
               <Input
@@ -274,7 +276,7 @@ export function AgencyInspirationDialog({
               {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
               {submitLabel ?? "Confirmar"}
             </Button>
-            {isDemo && (
+            {(isDemo || simulate) && (
               <p className="rounded-lg bg-[var(--brand-tertiary)] px-3 py-2 text-center text-[11px] text-[var(--brand-primary)]">
                 Demonstração: nenhum dado será enviado.
               </p>

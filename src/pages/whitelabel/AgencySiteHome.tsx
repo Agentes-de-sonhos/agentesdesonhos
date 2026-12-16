@@ -629,6 +629,7 @@ export default function AgencySiteHome({
   const standardizedBriefingFold = usesBriefingFirstFold(hostname, !!profile.presentation);
   const siteStandard = usesSiteStandard(profile.key);
   const sharedRcaHome = usesSharedRcaHome(profile.key);
+  const previewNewsletter = profile.key === "dreamTripBriefing13" || profile.key === "jeViagensBriefing30";
   const standardFlights = standardFlightAgency(profile.key);
   const [bagagemFlightSearchTarget, setBagagemFlightSearchTarget] = useState<HTMLDivElement | null>(null);
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
@@ -2284,7 +2285,13 @@ export default function AgencySiteHome({
 
       case "newsletter":
         {
-        const copy = copyFor("newsletter");
+        const copy = previewNewsletter ? {
+          ...copyFor("newsletter"),
+          kicker: `Novidades da ${name}`,
+          title: "Inspirações para sua próxima viagem",
+          subtitle: `Receba ideias de roteiros e novidades da ${name}.`,
+          cta: "Quero receber novidades",
+        } : copyFor("newsletter");
         const shoppingSignup = profile.key === "shoppingOfficial";
         const directGroup = shoppingSignup ? null : safeWhatsappGroupUrl(profile.newsletterDirectGroupUrl);
         const luxuryMedia = profile.key === "luxuryCurated" ? profile.newsletterMedia : undefined;
@@ -2958,6 +2965,7 @@ export default function AgencySiteHome({
         description={profile.inspirationDialog?.description}
         submitLabel={profile.inspirationDialog?.submitLabel}
         notice={profile.inspirationDialog?.notice}
+        simulate={previewNewsletter}
       />
     </>
   );

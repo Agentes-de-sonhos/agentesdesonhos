@@ -120,7 +120,10 @@ export default function AdsBriefingPreview() {
       e.preventDefault();
       // Only the cart item editor is local-only. Never allow checkout/lead submits,
       // including portals mounted outside the page wrapper.
-      if (!(e.target instanceof HTMLFormElement && e.target.dataset.previewLocal === "cart-item")) e.stopImmediatePropagation();
+      if (e.target instanceof HTMLFormElement) {
+        if (e.target.dataset.previewLocal === "newsletter" && (jobId === "briefing-13-v1" || jobId === "briefing-30-v1")) return;
+        if (e.target.dataset.previewLocal !== "cart-item") e.stopImmediatePropagation();
+      } else e.stopImmediatePropagation();
       flash();
     };
     document.addEventListener("click", onClick, true);

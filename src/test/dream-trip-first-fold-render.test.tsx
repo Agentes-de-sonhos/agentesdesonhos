@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -51,9 +51,28 @@ describe("primeira dobra no ponto de entrada de cada prévia", () => {
       } else {
         expect(request.querySelector("[data-standard-briefing-request]")).toBeNull();
       }
-      if (n === 13) expect(hero.closest(".wl-std-dream-trip")).not.toBeNull();
+      if (n === 13) {
+        expect(hero.closest(".wl-std-dream-trip")).not.toBeNull();
+        const about = within(r.container.querySelector<HTMLElement>("#sobre")!);
+        expect(about.getByRole("heading", { name: "A Dream Trip nasceu de uma viagem a Maragogi" })).toBeVisible();
+        expect(about.getByText(/Lucas e Paloma sentiram falta/)).toHaveTextContent("comparamos datas, rotas e tarifas");
+        expect(about.getByText("Para nós, viajar não é só sobre destinos. É sobre experiências, pessoas e histórias.")).toBeVisible();
+      }
 
       expectCruiseSeason(r.container);
+      const news = within(r.container.querySelector<HTMLElement>("#novidades")!);
+      const cta = news.getByRole("button", { name: "Quero receber novidades" });
+      expect(news.getByRole("img", { name: "Asa de avião vista da janela durante o voo" })).toBeVisible();
+      if (n === 13 || n === 30) {
+        fireEvent.click(cta);
+        const dialog = within(document.body).getByRole("dialog", { name: "Quero receber novidades" });
+        const popup = within(dialog);
+        fireEvent.change(popup.getByLabelText("Primeiro nome"), { target: { value: "Exemplo" } });
+        fireEvent.change(popup.getByLabelText("WhatsApp"), { target: { value: "11912345678" } });
+        fireEvent.change(popup.getByLabelText("E-mail"), { target: { value: "teste@example.com" } });
+        fireEvent.submit(dialog.querySelector("form")!);
+        expect(popup.getByText("Teste concluído. Nenhum dado foi enviado.")).toBeVisible();
+      }
     } finally {
       r.unmount();
       cache.clear();
