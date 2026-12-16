@@ -10,6 +10,7 @@ const IMM_OFFICIAL_HOSTS = ["immturismo.com.br", "www.immturismo.com.br"];
 const JU_OFFICIAL_HOSTS = ["destinoscomaju.com.br", "www.destinoscomaju.com.br"];
 const NEW_FLIGHT_AGENCIES = {
   mundo: { name: "O Mundo em Cores", hosts: ["omundoemcores.com.br", "www.omundoemcores.com.br"] },
+  dreamTrip: { name: "Dream Trip Viagens", hosts: [] },
   blessing: { name: "Blessingtravel", hosts: [] },
   viajeNaMagia: { name: "Viaje na Magia Turismo", hosts: ["viajenamagia.com.br", "www.viajenamagia.com.br"] },
   requinte: { name: "Requinte Turismo", hosts: [] },

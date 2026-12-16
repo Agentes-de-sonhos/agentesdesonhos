@@ -1,4 +1,5 @@
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { isSharedRcaPreview } from "@/lib/agencySharedRcaShowcase";
 import { standardFlightAgency } from "@/lib/siteStandard";
 import { ServiceLandingTheme } from "@/components/agencyServiceLandings/ServiceLandingTheme";
 import { IMM_FLIGHT_HOME_PREVIEW_ID, isImmFlightHomePreview } from "@/lib/immFlightSpotlight";
@@ -24,6 +25,8 @@ const DisneyLandingPage = lazy(() => import("@/pages/whitelabel/DisneyLandingPag
 const DisneyHotelPage = lazy(() => import("@/pages/whitelabel/DisneyHotelPage"));
 import { getUniversalHotelPage } from "@/components/landing/universal/universalHotelsCatalog";
 
+const AgencyOffersPage = lazy(() => import("@/pages/whitelabel/AgencyOffersPage"));
+const AgencyOfferDetail = lazy(() => import("@/pages/whitelabel/AgencyOfferDetail"));
 const AgencySiteHome = lazy(() => import("@/pages/whitelabel/AgencySiteHome"));
 const BagagemDisneyGuidingPage = lazy(() => import("@/pages/whitelabel/BagagemDisneyGuidingPage"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -155,8 +158,9 @@ export default function AdsBriefingPreview() {
   // Páginas do padrão compartilhado: sempre em modo de revisão, sem envio.
   const serviceLanding = subPath === CAR_RENTAL_PATH.slice(1) || subPath === TRAVEL_INSURANCE_PATH.slice(1);
   const standardFlights = fixture ? standardFlightAgency(fixture.profile.key) : undefined;
+  const sharedOfferRoute = !!fixture && isSharedRcaPreview(fixture.info.hostname) && /^ofertas(?:\/[a-z0-9-]+)?$/.test(subPath);
   const known =
-    bagagemGuiding || serviceLanding || (!!standardFlights && subPath === "passagens-aereas") ||
+    sharedOfferRoute || bagagemGuiding || serviceLanding || (!!standardFlights && subPath === "passagens-aereas") ||
     subPath === "" ||
     /^(circuitos\/[a-z0-9-]+|cruzeiros\/temporada-brasileira-2026-2027|cruzeiros\/[a-z0-9-]+\/[a-z0-9-]+|disney|universal|(?:disney|universal)\/hoteis\/[a-z0-9-]+)$/.test(subPath) ||
     (immFlight && subPath === "passagens-aereas") ||
@@ -201,6 +205,9 @@ export default function AdsBriefingPreview() {
       body = <div data-preview-interactive><UsVisaLandingPage info={info} presentation /></div>;
     } else if (subPath === "dmc-portugal") {
       body = <div data-preview-interactive><DmcPortugalLandingPage info={info} presentation /></div>;
+    } else if (sharedOfferRoute) {
+      body = <Routes><Route path="ofertas" element={<AgencyOffersPage info={info} basePath={base} />} />
+        <Route path="ofertas/:slug" element={<AgencyOfferDetail info={info} basePath={base} />} /></Routes>;
     } else if (pages.editorial && /^(ofertas|blog|politicas|termos|area-do-cliente)/.test(subPath)) {
       body = <AgencyPresentationPages page={subPath} info={info} />;
     } else if (subPath === "resorts-brasil") {

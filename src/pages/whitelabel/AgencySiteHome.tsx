@@ -32,6 +32,7 @@ import paraisoBrasilHotels from "@/data/paraiso/brasil-sofisticado-vitrine.json"
 import { useAgencyResortCuration } from "@/lib/resortCuration";
 import { AgencySportsEventsSection } from "@/components/whitelabel/AgencySportsEventsSection";
 import { AgencySportsRequestDialog, type SportsEventChoice } from "@/components/whitelabel/AgencySportsRequestDialog";
+import { RCA_HOME_ORDER, usesSharedRcaHome } from "@/lib/agencySharedRcaShowcase";
 import { OfferCard, usePublicOffers } from "@/pages/whitelabel/AgencyOffersPage";
 import { offerInChannel } from "@/lib/offers";
 import { OrlandoTicketsSection } from "@/components/orlando/OrlandoTicketsSection";
@@ -76,6 +77,7 @@ import { pinkFridayMode } from "@/lib/pinkFriday";
 
 /** Seção sintética (só O Mundo em Cores), fora do catálogo de seções. */
 const CRUISE_SEASON_TEASER_KEY = "cruiseSeasonTeaser" as AgencySectionKey;
+const SHARED_RCA_VISA_KEY = "sharedRcaVisa" as AgencySectionKey;
 const BAGAGEM_FLIGHT_SEARCH_KEY = "bagagemFlightSearch" as AgencySectionKey;
 const MUNDO_CLUB_MED_KEY = "mundoClubMed" as AgencySectionKey;
 const NOVEMBER_TEASER_KEY = "novemberTeaser" as AgencySectionKey;
@@ -626,6 +628,7 @@ export default function AgencySiteHome({
   // Padrão compartilhado (modelo Bagagem na Mão) com as cores de cada agência.
   const standardizedBriefingFold = usesBriefingFirstFold(hostname, !!profile.presentation);
   const siteStandard = usesSiteStandard(profile.key);
+  const sharedRcaHome = usesSharedRcaHome(profile.key);
   const standardFlights = standardFlightAgency(profile.key);
   const [bagagemFlightSearchTarget, setBagagemFlightSearchTarget] = useState<HTMLDivElement | null>(null);
   const karibu = profile.key === "karibuBriefing21" || profile.key === "karibuOfficial";
@@ -721,6 +724,13 @@ export default function AgencySiteHome({
         }
       }
     }
+    if (sharedRcaHome) {
+      // Keep agency-specific content but place any additional blocks after the agreed sequence.
+      for (const section of resolveSections(overrides)) {
+        overrides[section.key] = { enabled: true, order: 20 + section.order };
+      }
+      RCA_HOME_ORDER.forEach((key, i) => { overrides[key] = { enabled: true, order: i + 1 }; });
+    }
     const resolved = resolveSections(overrides);
     if (generatorPreview) {
       for (const key of ["visa", "social"]) {
@@ -740,13 +750,19 @@ export default function AgencySiteHome({
         key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: 4.5,
       });
     }
-    if (siteStandard && !mundoOfficial) {
+    if ((siteStandard || sharedRcaHome) && !mundoOfficial) {
       const anchorIndex = resolved.findIndex(({ key }) => key === "resorts");
       if (anchorIndex >= 0) {
         resolved.splice(anchorIndex + 1, 0, {
           key: BAGAGEM_FLIGHT_SEARCH_KEY, label: karibu ? "Seu próximo voo começa aqui" : "Encontre seu próximo voo", enabled: true, order: resolved[anchorIndex].order + 0.1,
         });
       }
+    }
+    if (sharedRcaHome && profile.visaHome) {
+      const aboutIndex = resolved.findIndex(({ key }) => key === "about");
+      if (aboutIndex >= 0) resolved.splice(aboutIndex + 1, 0, {
+        key: SHARED_RCA_VISA_KEY, label: "Visto americano", enabled: true, order: resolved[aboutIndex].order + 0.1,
+      });
     }
     // Campanha temporária da O Mundo em Cores, preservada para futura reativação.
     if (MUNDO_NOVEMBER_CAMPAIGN_PUBLIC && profile.key === "mundoEmCoresBriefing14") {
@@ -760,7 +776,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, mundoOfficial, karibu]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, mundoOfficial, karibu, sharedRcaHome]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -1318,9 +1334,10 @@ export default function AgencySiteHome({
           : null;
 
       case BAGAGEM_FLIGHT_SEARCH_KEY:
-        return siteStandard || mundoOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
+        return siteStandard || sharedRcaHome || mundoOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
 
       case "offers":
+        if (sharedRcaHome) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (siteStandard && standardFlights !== "bardelli" && !hasPublishedHomeOffers) return null;
         if (siteStandard || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (karibu) {
@@ -2135,6 +2152,9 @@ export default function AgencySiteHome({
       case "sports":
         return <Fragment key={key}><AgencySportsEventsSection container={container} onRequest={setSportsEvent} hideSulAmericana2026={profile.key === "dricaOfficial"} /><AgencySportsRequestDialog hostname={hostname} event={sportsEvent} onClose={() => setSportsEvent(null)} /></Fragment>;
 
+      case SHARED_RCA_VISA_KEY:
+        return <div key={key} className="wl-alt-surface bg-card" data-preview-interactive={profile.presentation ? "" : undefined}><UsVisaHomeTeaser presentation={profile.presentation} /></div>;
+
       case "orlando":
         return (
           <Fragment key={key}>
@@ -2145,7 +2165,7 @@ export default function AgencySiteHome({
             {destinosJuFlightHome && <ImmFlightSpotlight agency="ju" container={container} />}
             {additionalFlightAgency && !siteStandard && !mundoOfficial && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
-            {(profile.key === "editorialDmc" || (profile.visaHome && profile.key !== "innovatiOfficial")) && (
+            {(profile.key === "editorialDmc" || (!sharedRcaHome && profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
               // (o invólucro pai traz o degradê da seção Orlando).
               <div className="wl-alt-surface bg-card">

@@ -68,5 +68,5 @@ export function usesSiteStandard(profileKey?: string | null): boolean {
 
 /** Vitrine de bloqueios aéreos usada pela home padronizada do perfil. */
 export function standardFlightAgency(profileKey?: string | null): FlightAgency | undefined {
-  return profileKey ? STANDARD_FLIGHT_AGENCY[profileKey] : undefined;
+  return profileKey === "dreamTripBriefing13" ? "dreamTrip" : profileKey ? STANDARD_FLIGHT_AGENCY[profileKey] : undefined;
 }

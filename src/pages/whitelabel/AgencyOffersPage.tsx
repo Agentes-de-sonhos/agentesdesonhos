@@ -16,6 +16,7 @@ import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
 import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
 import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
 import { SEO } from "@/components/seo/SEO";
+import { activeRcaOffers, isSharedRcaPreview, isViajeRcaHost, rcaPreviewOffers, RCA_PUBLIC_REFERENCE_HOST } from "@/lib/agencySharedRcaShowcase";
 import { currentImmSample } from "@/lib/immOfferPreview";
 import { agencyContextHref } from "@/lib/agencyContextLink";
 import { Plane, Hotel, Car, Bus, Ticket, ShieldCheck, Ship, Train, Route, Package, type LucideIcon } from "lucide-react";
@@ -124,7 +125,19 @@ export function usePublicOffers(hostname: string, enabled = true) {
     staleTime: 2 * 60 * 1000,
     refetchOnWindowFocus: false,
     queryFn: async () => {
-      const { data, error } = await (supabase as any).rpc("get_public_offers", { p_hostname: hostname });
+      if (isSharedRcaPreview(hostname)) return rcaPreviewOffers();
+      const localRequest = (supabase as any).rpc("get_public_offers", { p_hostname: hostname });
+      if (isViajeRcaHost(hostname)) {
+        const [local, reference] = await Promise.all([
+          localRequest,
+          (supabase as any).rpc("get_public_offers", { p_hostname: RCA_PUBLIC_REFERENCE_HOST }),
+        ]);
+        const owned: PublicOffer[] = Array.isArray(local.data) ? local.data : [];
+        const shared = activeRcaOffers(Array.isArray(reference.data) ? reference.data : []);
+        const ownedSlugs = new Set(owned.map(o => o.slug));
+        return [...owned, ...shared.filter(o => !ownedSlugs.has(o.slug))];
+      }
+      const { data, error } = await localRequest;
       if (error) return [] as PublicOffer[];
       const offers = (Array.isArray(data) ? data : []) as PublicOffer[];
       const sample = currentImmSample(hostname);
@@ -300,9 +313,12 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
       <div className="flex min-h-[60vh] items-center justify-center"><AgencyBrandSpinner size="lg" /></div>
     );
   }
-  if (offers.length === 0) return legacy();
+  const readOnly = isSharedRcaPreview(info.hostname);
+  if (offers.length === 0) return readOnly
+    ? <section className="mx-auto max-w-6xl px-4 py-12"><h1 className="text-3xl font-semibold">Ofertas</h1><p className="mt-3">Nenhuma oferta vigente.</p></section>
+    : legacy();
 
-  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname);
+  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname) || readOnly || isViajeRcaHost(info.hostname);
   const agencyName = info.agency_name || "nossa equipe";
 
   return (
@@ -334,7 +350,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
           </div>
         )}
       </section>
-      {legacy(true)}
+      {!readOnly && legacy(true)}
     </>
   );
 }

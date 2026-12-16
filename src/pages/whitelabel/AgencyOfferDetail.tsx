@@ -22,6 +22,7 @@ import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
 import { SEO } from "@/components/seo/SEO";
 import { AgencyRequestCenter } from "@/components/whitelabel/AgencyRequestCenter";
 import { serviceIcon, serviceLabel } from "@/pages/whitelabel/AgencyOffersPage";
+import { activeRcaOffers, isSharedRcaOfferSlug, isSharedRcaPreview, isViajeRcaHost, rcaPreviewOffers, RCA_PUBLIC_REFERENCE_HOST } from "@/lib/agencySharedRcaShowcase";
 import { currentImmSample, IMM_SAMPLE_SLUG } from "@/lib/immOfferPreview";
 import { CheckCircle2, Info, Loader2, X } from "lucide-react";
 import {
@@ -68,18 +69,25 @@ function Unavailable({ title, text, basePath }: { title: string; text: string; b
 /** Página pública da oferta. Sem atalho para WhatsApp: contato só pelo formulário. */
 export default function AgencyOfferDetail({ info, basePath = "" }: { info: AgencyDomainInfo; basePath?: string }) {
   const { slug = "" } = useParams<{ slug: string }>();
-  const { data: offer, isLoading } = useQuery({
+  const readOnly = isSharedRcaPreview(info.hostname);
+  const { data, isLoading } = useQuery({
     queryKey: ["public-offer", info.hostname, slug],
     staleTime: 60 * 1000,
     refetchOnWindowFocus: false,
     queryFn: async () => {
+      if (readOnly) return { offer: rcaPreviewOffers().find(o => o.slug === slug), replica: true };
       const sample = currentImmSample(info.hostname);
-      if (sample && slug === IMM_SAMPLE_SLUG) return sample;
-      const { data, error } = await (supabase as any).rpc("get_public_offer_by_slug", { p_hostname: info.hostname, p_slug: slug });
-      if (error) return { status: "not_found" } as PublicOffer;
-      return data as PublicOffer;
+      if (sample && slug === IMM_SAMPLE_SLUG) return { offer: sample, replica: false };
+      const { data: owned, error } = await (supabase as any).rpc("get_public_offer_by_slug", { p_hostname: info.hostname, p_slug: slug });
+      if (!error && (!owned || owned.status === "not_found") && isViajeRcaHost(info.hostname) && isSharedRcaOfferSlug(slug)) {
+        const reference = await (supabase as any).rpc("get_public_offer_by_slug", { p_hostname: RCA_PUBLIC_REFERENCE_HOST, p_slug: slug });
+        return { offer: activeRcaOffers(reference.data ? [reference.data] : [])[0], replica: true };
+      }
+      return { offer: error ? undefined : owned as PublicOffer, replica: false };
     },
   });
+  const offer = data?.offer;
+  const replica = data?.replica === true;
   useOfferDetailScroll(isLoading);
   const [formOpen, setFormOpen] = useState(false);
   const [similarOpen, setSimilarOpen] = useState(false);
@@ -92,7 +100,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
     return <Unavailable basePath={basePath} title="Oferta temporariamente indisponível" text="Esta oferta está indisponível no momento. Confira outras oportunidades de viagem." />;
   }
 
-  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname);
+  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname) || replica || isViajeRcaHost(info.hostname);
   const closed = offer.status === "expired" || offer.status === "ended";
   const schedule = publicOfferSchedule(offer.description);
   const period = schedule.label ?? (useImmStyle ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);
@@ -167,19 +175,21 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
               {!useImmStyle && offer.expires_at && (
                 <p className="text-xs text-muted-foreground">Oferta válida até {new Date(offer.expires_at).toLocaleDateString("pt-BR")}</p>
               )}
-              <Button className="w-full" size="lg" onClick={() => setFormOpen(true)}>Solicitar esta oferta</Button>
+              {readOnly ? <p className="text-xs text-muted-foreground">Prévia: nenhuma solicitação é enviada.</p> :
+                replica ? <Button className="w-full" size="lg" onClick={() => setSimilarOpen(true)}>Solicitar cotação</Button> :
+                  <Button className="w-full" size="lg" onClick={() => setFormOpen(true)}>Solicitar esta oferta</Button>}
             </>
           )}
         </aside>
       </div>
 
-      {!closed && <OfferRequestDialog open={formOpen} onOpenChange={setFormOpen} info={info} offer={offer} />}
+      {!closed && !replica && !readOnly && <OfferRequestDialog open={formOpen} onOpenChange={setFormOpen} info={info} offer={offer} />}
 
-      {closed && (
+      {!readOnly && (closed || replica) && (
         <Dialog open={similarOpen} onOpenChange={setSimilarOpen}>
           <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl">
             <DialogHeader>
-              <DialogTitle>Cotação semelhante</DialogTitle>
+              <DialogTitle>{replica ? "Solicitar cotação" : "Cotação semelhante"}</DialogTitle>
               <DialogDescription>Já preenchemos o destino e os dados principais desta oferta.</DialogDescription>
             </DialogHeader>
             <AgencyRequestCenter
