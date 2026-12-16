@@ -5,7 +5,7 @@ import { WorkspaceGate } from "@/workspace/WorkspaceGate";
 
 const state = vi.hoisted(() => ({
   auth: { user: { id: "test-user" }, loading: false },
-  role: { role: "agente", loading: true, refetch: vi.fn() },
+  role: { role: "agente", loading: true, retryInitialLoad: vi.fn() },
   sub: { plan: "start", loading: true, hasFeature: vi.fn(() => false), refetch: vi.fn() },
 }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => state.auth }));
@@ -20,7 +20,7 @@ beforeEach(() => {
   state.auth.loading = false;
   state.role.loading = true;
   state.sub.loading = true;
-  state.role.refetch.mockReset().mockResolvedValue({});
+  state.role.retryInitialLoad.mockReset().mockResolvedValue({});
   state.sub.refetch.mockReset().mockResolvedValue(undefined);
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
@@ -39,7 +39,7 @@ describe("safe loading recovery", () => {
     act(() => vi.advanceTimersByTime(12000));
     expect(screen.queryByText("Área protegida")).not.toBeInTheDocument();
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" })));
-    expect(state.role.refetch).toHaveBeenCalledTimes(1);
+    expect(state.role.retryInitialLoad).toHaveBeenCalledTimes(1);
     expect(state.sub.refetch).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("Área protegida")).not.toBeInTheDocument();
     state.role.loading = false;
@@ -63,7 +63,7 @@ describe("safe loading recovery", () => {
   it("disables another retry while the checks are pending, and recovers from a failed retry", async () => {
     let release: () => void;
     state.sub.refetch.mockReturnValue(new Promise<void>((resolve) => { release = resolve; }));
-    state.role.refetch.mockRejectedValue(new Error("network"));
+    state.role.retryInitialLoad.mockRejectedValue(new Error("network"));
     render(<WorkspaceGate><div>Área protegida</div></WorkspaceGate>);
     act(() => vi.advanceTimersByTime(12000));
     fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));

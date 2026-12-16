@@ -1,4 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
 
@@ -6,15 +7,18 @@ export type AppRole = "admin" | "agente" | "promotor" | "fornecedor";
 
 export function useUserRole() {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [recovering, setRecovering] = useState(false);
 
   const { data: role = null, isLoading: loading, refetch } = useQuery({
     queryKey: ["user-role", user?.id],
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       if (!user) return null;
       const { data, error } = await supabase
         .from("user_roles")
         .select("role")
-        .eq("user_id", user.id);
+        .eq("user_id", user.id)
+        .abortSignal(signal);
 
       if (error) {
         console.error("Error fetching user role:", error);
@@ -34,5 +38,15 @@ export function useUserRole() {
   const isAgente = role === "agente";
   const isFornecedor = role === "fornecedor";
 
-  return { role, loading, isAdmin, isAgente, isFornecedor, refetch };
+  const retryInitialLoad = async () => {
+    setRecovering(true);
+    try {
+      await queryClient.cancelQueries({ queryKey: ["user-role", user?.id], exact: true });
+      return await refetch();
+    } finally {
+      setRecovering(false);
+    }
+  };
+
+  return { role, loading: loading || recovering, isAdmin, isAgente, isFornecedor, refetch, retryInitialLoad };
 }

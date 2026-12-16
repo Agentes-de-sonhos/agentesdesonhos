@@ -67,3 +67,4 @@
 - [x] Aumentar a tolerância do aviso para 12 segundos e permitir repetir as verificações sem contornar o acesso.
 - [x] Acelerar a ordenação de orçamentos e conferir o plano de leitura após a alteração (12,092 ms → 0,476 ms no teste de 100 linhas; não mede a página inteira).
 - [x] Conferir espera, recuperação e entrada normal com 17 testes e navegador na conta de Fernando, sem publicar.
+- [x] Corrigir o achado da revisão: cancelar a consulta inicial de papel travada antes de reiniciar, preservando o bloqueio durante a recuperação; conferido com teste integrado e navegador.

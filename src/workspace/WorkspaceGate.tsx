@@ -26,7 +26,7 @@ interface Props {
  */
 export function WorkspaceGate({ children }: Props) {
   const { user, loading: authLoading } = useAuth();
-  const { role, loading: roleLoading, refetch: refetchRole } = useUserRole();
+  const { role, loading: roleLoading, retryInitialLoad: refetchRole } = useUserRole();
   const { plan, loading: subLoading, hasFeature, refetch: refetchSubscription } = useSubscription();
   const [retrying, setRetrying] = useState(false);
   const retryChecks = async () => {
