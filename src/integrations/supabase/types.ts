@@ -13063,6 +13063,7 @@ export type Database = {
           payment_display_mode: string
           payment_method_label: string | null
           payment_terms: string | null
+          price_basis: string
           pricing_mode: string
           public_access_code: string | null
           public_locale: string | null
@@ -13116,6 +13117,7 @@ export type Database = {
           payment_display_mode?: string
           payment_method_label?: string | null
           payment_terms?: string | null
+          price_basis?: string
           pricing_mode?: string
           public_access_code?: string | null
           public_locale?: string | null
@@ -13167,6 +13169,7 @@ export type Database = {
           payment_display_mode?: string
           payment_method_label?: string | null
           payment_terms?: string | null
+          price_basis?: string
           pricing_mode?: string
           public_access_code?: string | null
           public_locale?: string | null

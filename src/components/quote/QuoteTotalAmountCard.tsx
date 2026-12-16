@@ -3,14 +3,24 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { CurrencyInput } from "@/components/shared/CurrencyInput";
 import { Pencil, RotateCcw } from "lucide-react";
-import { computeQuoteTotalState, type QuotePricingMode } from "@/lib/quotePricing";
+import { computeQuoteTotalState, getQuotePriceBasis, type QuotePriceBasis, type QuotePricingMode } from "@/lib/quotePricing";
+import { buildPassengerLabel } from "@/lib/quotePassengers";
+import { cn } from "@/lib/utils";
 import { formatQuoteCurrency, getQuoteCurrencyInfo } from "@/lib/quoteCurrency";
 
 interface Props {
   quote: any;
   onSavePricing: (input: { pricingMode: QuotePricingMode; packageTotal?: number | null }) => void | Promise<unknown>;
   saving?: boolean;
+  /** Quando informado, exibe a escolha "Total da viagem" x "Por pessoa". */
+  onSavePriceBasis?: (basis: QuotePriceBasis) => void | Promise<unknown>;
+  savingPriceBasis?: boolean;
 }
+
+const PRICE_BASIS_OPTIONS: { value: QuotePriceBasis; label: string }[] = [
+  { value: "total", label: "Total da viagem" },
+  { value: "per_person", label: "Por pessoa" },
+];
 
 /**
  * Bloco "Valor total do orçamento".
@@ -19,7 +29,22 @@ interface Props {
  * pode substituir esse valor manualmente (valor fechado de pacote) sem alterar
  * nenhum valor individual dos serviços.
  */
-export function QuoteTotalAmountCard({ quote, onSavePricing, saving }: Props) {
+export function QuoteTotalAmountCard({ quote, onSavePricing, saving, onSavePriceBasis, savingPriceBasis }: Props) {
+  const savedBasis = getQuotePriceBasis(quote);
+  const [basis, setBasis] = useState<QuotePriceBasis>(savedBasis);
+  useEffect(() => { setBasis(savedBasis); }, [quote?.id, savedBasis]);
+  const passengerLabel = buildPassengerLabel(quote);
+
+  async function handleBasis(next: QuotePriceBasis) {
+    if (next === basis || !onSavePriceBasis) return;
+    setBasis(next);
+    try {
+      await onSavePriceBasis(next);
+    } catch {
+      setBasis(savedBasis);
+    }
+  }
+
   const { currency } = getQuoteCurrencyInfo(quote);
   const state = computeQuoteTotalState(quote, quote?.services);
   const noValues = !state.hasAnyServiceValue && !state.manual;
@@ -125,6 +150,40 @@ export function QuoteTotalAmountCard({ quote, onSavePricing, saving }: Props) {
                 : `existem ${state.servicesWithoutValue} serviços sem valor que não foram incluídos neste total.`}
             </p>
           )}
+        </div>
+      )}
+
+      {onSavePriceBasis && (
+        <div className="space-y-2 border-t pt-3" data-testid="quote-price-basis">
+          <p id="quote-price-basis-label" className="text-sm font-medium">Este valor é</p>
+          <div role="radiogroup" aria-labelledby="quote-price-basis-label" className="flex flex-wrap gap-2">
+            {PRICE_BASIS_OPTIONS.map((option) => {
+              const active = basis === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  disabled={savingPriceBasis}
+                  onClick={() => handleBasis(option.value)}
+                  className={cn(
+                    "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60",
+                    active
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-foreground hover:bg-muted",
+                  )}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {basis === "per_person"
+              ? "O cliente verá este valor e as parcelas como \"por pessoa\". O sistema não multiplica pelo número de passageiros."
+              : `O cliente verá este valor como o total da viagem para ${passengerLabel}.`}
+          </p>
         </div>
       )}
     </section>

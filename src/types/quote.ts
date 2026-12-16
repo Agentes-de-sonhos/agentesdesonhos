@@ -12,6 +12,8 @@ export interface Quote {
   pricing_mode?: import("@/lib/quotePricing").QuotePricingMode;
   /** Valor fechado do pacote (usado quando `pricing_mode === 'package'`). */
   package_total_amount?: number | null;
+  /** Leitura do valor apresentado ao cliente: total da viagem (padrão) ou por pessoa. */
+  price_basis?: import("@/lib/quotePricing").QuotePriceBasis;
   status: 'draft' | 'published';
   share_token: string | null;
   show_detailed_prices: boolean;

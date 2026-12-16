@@ -659,6 +659,13 @@
       "when": 1797304981839,
       "tag": "0093_admin_deactivation_notice",
       "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1797437020472,
+      "tag": "0094_quote_price_basis",
+      "breakpoints": true
     }
   ]
 }

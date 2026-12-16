@@ -26,6 +26,7 @@ import {
   getInvestmentPresentationLayout,
   PACKAGE_INCLUDED_LABEL,
   PACKAGE_TOTAL_LABEL,
+  isPerPersonPricing,
 } from "@/lib/quotePricing";
 
 type QuoteDocument = {
@@ -1101,6 +1102,12 @@ export async function generateQuotePDF(quote: Quote & Record<string, any>, profi
           const entryPct = quote.entry_percentage || 0;
           const discountPct = quote.full_payment_discount_percent || 0;
           const methodLabel = formatPaymentMethodsInline(quote.payment_method_label) || "";
+          // Mesma leitura do link público: "por pessoa" só rotula, não recalcula.
+          const perPerson = isPerPersonPricing(quote);
+          const totalWord = perPerson ? t("perPersonValue") : t("total");
+          const perPersonLine = perPerson
+            ? `<p style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin:6px 0 0;line-height:1.3;color:${C.primary};">${t("perPersonNote")}</p>`
+            : "";
 
           let paymentHtml = "";
           if (mode === "installments") {
@@ -1108,7 +1115,8 @@ export async function generateQuotePDF(quote: Quote & Record<string, any>, profi
             paymentHtml = `
               <p style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:0;line-height:1.3;color:${C.faint};">${t("startingFrom")}</p>
               <p style="font-size:24px;font-weight:700;letter-spacing:-0.5px;margin:6px 0 0;line-height:1.2;color:${C.primary};">${t("installmentsCountOf", { count: installments })} ${formatCurrency(iv)}</p>
-              <p style="font-size:12px;margin:6px 0 0;line-height:1.4;color:${C.faint};">${t("total")}: ${formatCurrency(total)}${methodLabel ? ` • ${methodLabel}` : ""} • ${t("noInterest")}</p>
+              ${perPersonLine}
+              <p style="font-size:12px;margin:6px 0 0;line-height:1.4;color:${C.faint};">${totalWord}: ${formatCurrency(total)}${methodLabel ? ` • ${methodLabel}` : ""} • ${t("noInterest")}</p>
             `;
           } else if (mode === "installments_with_entry") {
             const entryValue = total * (entryPct / 100);
@@ -1117,17 +1125,18 @@ export async function generateQuotePDF(quote: Quote & Record<string, any>, profi
             paymentHtml = `
               <p style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:0;line-height:1.3;color:${C.faint};">${t("specialCondition")}</p>
               <p style="font-size:20px;font-weight:700;letter-spacing:-0.5px;margin:6px 0 0;line-height:1.25;color:${C.primary};">${t("entryOf", { value: formatCurrency(entryValue) })} + ${t("installmentsPlain", { count: installments, value: formatCurrency(iv) })}</p>
-              <p style="font-size:12px;margin:6px 0 0;line-height:1.4;color:${C.faint};">${t("total")}: ${formatCurrency(total)}${methodLabel ? ` • ${methodLabel}` : ""}</p>
+              ${perPersonLine}
+              <p style="font-size:12px;margin:6px 0 0;line-height:1.4;color:${C.faint};">${totalWord}: ${formatCurrency(total)}${methodLabel ? ` • ${methodLabel}` : ""}</p>
             `;
           } else if (mode === "total_only") {
             paymentHtml = `
-              <p style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:0;line-height:1.3;color:${C.faint};">${packagePricing ? PACKAGE_TOTAL_LABEL : t("totalTripValue")}</p>
+              <p style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:0;line-height:1.3;color:${C.faint};">${perPerson ? t("perPersonValue") : packagePricing ? PACKAGE_TOTAL_LABEL : t("totalTripValue")}</p>
               <p style="font-size:26px;font-weight:700;letter-spacing:-0.5px;margin:6px 0 0;line-height:1.2;color:${C.primary};">${formatCurrency(total)}</p>
             `;
           } else {
             const discountedTotal = total * (1 - discountPct / 100);
             paymentHtml = `
-              <p style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:0;line-height:1.3;color:${C.faint};">${packagePricing ? PACKAGE_TOTAL_LABEL : t("investment")}</p>
+              <p style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:0;line-height:1.3;color:${C.faint};">${perPerson ? t("perPersonValue") : packagePricing ? PACKAGE_TOTAL_LABEL : t("investment")}</p>
               <p style="font-size:26px;font-weight:700;letter-spacing:-0.5px;margin:6px 0 0;line-height:1.2;color:${C.primary};">${formatCurrency(discountedTotal)}</p>
               ${discountPct > 0 ? `<p style="font-size:12px;text-decoration:line-through;margin:4px 0 0;line-height:1.3;color:${C.faint};">${formatCurrency(total)}</p><p style="font-size:12px;margin:4px 0 0;line-height:1.3;color:${C.primary};font-weight:600;">${t("discountApplied", { percent: discountPct })}${methodLabel ? ` • ${methodLabel}` : ""}</p>` : ""}
               ${discountPct === 0 && methodLabel ? `<p style="font-size:12px;margin:6px 0 0;line-height:1.4;color:${C.faint};">${methodLabel}</p>` : ""}

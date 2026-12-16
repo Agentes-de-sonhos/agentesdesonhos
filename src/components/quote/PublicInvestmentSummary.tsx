@@ -14,6 +14,7 @@ import { buildPassengerLabel } from "@/lib/quotePassengers";
 import {
   getEffectiveQuoteTotal,
   hidesIndividualAmounts,
+  isPerPersonPricing,
   PACKAGE_TOTAL_LABEL,
 } from "@/lib/quotePricing";
 
@@ -190,6 +191,8 @@ export function PublicInvestmentSummary({
   const fmt = useMemo(() => makeFmt(currency), [currency]);
   // Total manual em modalidade detalhada/agrupada mantém os valores individuais.
   const packageMode = hidesIndividualAmounts(quote);
+  // "Por pessoa" muda apenas a leitura dos valores; nada é recalculado.
+  const perPerson = isPerPersonPricing(quote);
   const totalAll = useMemo(
     () => getEffectiveQuoteTotal(quote, services),
     [quote, services],
@@ -302,12 +305,13 @@ export function PublicInvestmentSummary({
         {items.map((item) => {
           const Icon = SERVICE_ICON[item.type] || Sparkles;
           const rows = item.payment.render(item.total);
-          const totalLabelText =
+          const baseTotalLabel =
             packageMode
-              ? PACKAGE_TOTAL_LABEL
+              ? (perPerson ? "Valor do pacote" : PACKAGE_TOTAL_LABEL)
               : groupingMode === "grouped"
               ? (GROUP_TOTAL_LABEL[item.type] || "Total dos Serviços")
-              : "Total do serviço";
+              : (perPerson ? "Valor do serviço" : "Total do serviço");
+          const totalLabelText = perPerson ? `${baseTotalLabel} por pessoa` : baseTotalLabel;
 
           return (
             <li
@@ -345,7 +349,7 @@ export function PublicInvestmentSummary({
               <div className="mt-5 grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 sm:items-center text-center">
                 <div className="sm:border-r sm:border-border/50 sm:pr-6">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    Forma de pagamento
+                    {perPerson ? "Forma de pagamento por pessoa" : "Forma de pagamento"}
                   </p>
                   <div className="mt-2 space-y-1">
                     {rows.map((r, i) => (
@@ -380,7 +384,7 @@ export function PublicInvestmentSummary({
               <Wallet className="h-5 w-5" />
             </span>
             <p className="mt-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-primary/80">
-              Investimento Total da Viagem
+              {perPerson ? "Investimento por Pessoa" : "Investimento Total da Viagem"}
             </p>
             <div className="mt-4 flex flex-col items-center gap-1">
               <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
@@ -393,7 +397,7 @@ export function PublicInvestmentSummary({
             <div className="mt-5 w-full flex justify-center">
               <div className="inline-block rounded-2xl bg-white border border-primary/20 shadow-sm px-8 sm:px-14 py-5 sm:py-6 text-center">
                 <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-                  {packageMode ? PACKAGE_TOTAL_LABEL : "Valor total"}
+                  {perPerson ? "Valor por pessoa" : packageMode ? PACKAGE_TOTAL_LABEL : "Valor total"}
                 </p>
                 <p className={cn("mt-1 text-[1.75rem] sm:text-[2.5rem] font-bold tracking-tight leading-tight", VALUE_PRIMARY)}>
                   {fmt(totalAll)}
@@ -403,7 +407,7 @@ export function PublicInvestmentSummary({
             {totalAVista !== null && (
               <p className="mt-4 text-xs sm:text-sm text-muted-foreground">
                 À vista com {discountPct}% de desconto:{" "}
-                <span className="font-semibold text-primary">{fmt(totalAVista)}</span>
+                <span className="font-semibold text-primary">{fmt(totalAVista)}{perPerson ? " por pessoa" : ""}</span>
               </p>
             )}
           </div>

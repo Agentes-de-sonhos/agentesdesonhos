@@ -58,6 +58,7 @@ import {
 import {
   getEffectiveQuoteTotal,
   hidesIndividualAmounts,
+  isPerPersonPricing,
 } from "@/lib/quotePricing";
 import { buildServicePaymentConditions } from "@/lib/servicePaymentConditions";
 
@@ -941,7 +942,11 @@ function ServiceInvestmentInline({ service, quote }: { service: QuoteService; qu
           <span className="text-muted-foreground">{t("serviceValueLabel")}:</span>
           <span className="font-semibold text-foreground tabular-nums">{fmt(amount)}</span>
         </div>
-        {passengerLabel && (
+        {isPerPersonPricing(quote) ? (
+          <p className="text-xs sm:text-[13px] font-semibold text-primary" data-price-basis="per_person">
+            {t("perPersonNote")}
+          </p>
+        ) : passengerLabel && (
           <p
             className="text-xs sm:text-[13px] font-medium text-muted-foreground break-words [overflow-wrap:anywhere]"
             data-service-passenger-label={service.id}
@@ -2028,6 +2033,9 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
           const discountPct = (quote as any).full_payment_discount_percent || 0;
           const methodLabel = formatPaymentMethodsInline((quote as any).payment_method_label) || null;
           const total = totalForBar;
+          // "Por pessoa" é só leitura do valor: nada é multiplicado nem dividido.
+          const perPerson = isPerPersonPricing(quote);
+          const basisSuffix = perPerson ? ` ${t("perPersonNote")}` : "";
           // Adicionais na entrada (somente no modo consolidado + parcelado com entrada)
           const entryExtras: QuoteEntryExtra[] =
             investmentLayout === "consolidated" && mode === "installments_with_entry"
@@ -2063,7 +2071,7 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
             secondaryDisplay = (
               <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mt-4">
                 <span>{t("cashValueLabel")}</span>
-                <span className="font-medium text-foreground/80">{formatCurrency(headlineTotal)}</span>
+                <span className="font-medium text-foreground/80">{formatCurrency(headlineTotal)}{basisSuffix}</span>
                 {discountPct > 0 && (
                   <span className="line-through text-muted-foreground/60">{formatCurrency(total)}</span>
                 )}
@@ -2090,7 +2098,7 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
             secondaryDisplay = (
               <div className="flex flex-col items-center justify-center gap-1 text-sm text-muted-foreground">
                 <div className="flex items-center justify-center gap-2">
-                  <span>{t("totalValueLabel")}</span>
+                  <span>{perPerson ? t("perPersonValueLabel") : t("totalValueLabel")}</span>
                   <span className="font-medium text-foreground/80">{formatCurrency(investimentoTotal)}</span>
                 </div>
                 {visibleExtras.length > 0 && (
@@ -2129,7 +2137,7 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
             primaryDisplay = (
               <div className="flex flex-col items-center gap-1">
                 <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-muted-foreground">
-                  {isTotalOnly ? t("totalTripValue") : t("investment")}
+                  {perPerson ? t("perPersonValue") : isTotalOnly ? t("totalTripValue") : t("investment")}
                 </span>
                 <span className="text-[1.75rem] sm:text-[2.5rem] font-bold tracking-tight text-primary leading-tight">
                   {formatCurrency(total)}
@@ -2161,7 +2169,7 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
                     id="investimento-total-title"
                     className="mt-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-primary/80"
                   >
-                    {t("totalInvestmentTitle")}
+                    {perPerson ? t("perPersonInvestmentTitle") : t("totalInvestmentTitle")}
                   </p>
                   <div className="mt-4 flex flex-col items-center gap-1">
                     <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
@@ -2175,6 +2183,14 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
                 <div className="flex flex-col items-center text-center">
                   <div className="w-full rounded-2xl border border-primary/20 bg-white shadow-sm px-6 sm:px-8 py-5 sm:py-6 text-center">
                     {primaryDisplay}
+                    {perPerson && (
+                      <p
+                        data-price-basis="per_person"
+                        className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-primary"
+                      >
+                        {t("perPersonNote")}
+                      </p>
+                    )}
                   </div>
                   {secondaryDisplay && <div className="mt-3">{secondaryDisplay}</div>}
                 </div>

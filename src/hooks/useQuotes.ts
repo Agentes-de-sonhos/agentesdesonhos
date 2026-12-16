@@ -14,6 +14,7 @@ import {
   PACKAGE_TOTAL_REQUIRED_MESSAGE,
   sumServiceAmounts,
   type QuotePricingMode,
+  type QuotePriceBasis,
 } from "@/lib/quotePricing";
 
 /** Token público opaco (128 bits) usado nos links do orçamento web. */
@@ -161,6 +162,7 @@ export function useQuotes() {
           destination_intro_text: (source as any).destination_intro_text ?? null,
           destination_intro_images: (source as any).destination_intro_images ?? [],
           investment_summary_layout: (source as any).investment_summary_layout ?? "grouped",
+          price_basis: (source as any).price_basis ?? "total",
         } as any)
         .select()
         .single();
@@ -550,6 +552,22 @@ export function useQuote(id: string | undefined) {
     },
   });
 
+  /** Define se o valor apresentado ao cliente é o total da viagem ou por pessoa. */
+  const setPriceBasisMutation = useMutation({
+    mutationFn: async (basis: QuotePriceBasis) => {
+      if (!id) throw new Error("Quote ID is required");
+      const { error } = await supabase.from("quotes").update({ price_basis: basis } as any).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["quote", id] });
+      queryClient.invalidateQueries({ queryKey: ["quotes"] });
+    },
+    onError: (error) => {
+      toast({ title: "Erro ao salvar a opção", description: (error as Error).message, variant: "destructive" });
+    },
+  });
+
   // ---------------------------------------------------------------------------
   // Seções do orçamento (organização visual)
   // ---------------------------------------------------------------------------
@@ -706,6 +724,8 @@ export function useQuote(id: string | undefined) {
     isAddingService: addServiceMutation.isPending,
     setPricingMode: setPricingModeMutation.mutateAsync,
     isSavingPricingMode: setPricingModeMutation.isPending,
+    setPriceBasis: setPriceBasisMutation.mutateAsync,
+    isSavingPriceBasis: setPriceBasisMutation.isPending,
     createSection: createSectionMutation.mutateAsync,
     renameSection: renameSectionMutation.mutateAsync,
     deleteSection: deleteSectionMutation.mutateAsync,

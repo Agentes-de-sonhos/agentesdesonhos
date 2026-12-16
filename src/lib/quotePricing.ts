@@ -27,6 +27,22 @@ export function isPackagePricing(quote: any): boolean {
 }
 
 /**
+ * Como o valor apresentado deve ser lido pelo cliente (`quotes.price_basis`):
+ * - `total`: valor da viagem para todos os passageiros (padrão histórico);
+ * - `per_person`: o mesmo valor é apresentado como "por pessoa".
+ * Apenas apresentação: nenhum valor é multiplicado ou dividido.
+ */
+export type QuotePriceBasis = 'total' | 'per_person';
+
+export function getQuotePriceBasis(quote: any): QuotePriceBasis {
+  return quote?.price_basis === 'per_person' ? 'per_person' : 'total';
+}
+
+export function isPerPersonPricing(quote: any): boolean {
+  return getQuotePriceBasis(quote) === 'per_person';
+}
+
+/**
  * Layout de apresentação do investimento (item 3 do wizard).
  * `legacy` = orçamentos antigos sem escolha explícita.
  */

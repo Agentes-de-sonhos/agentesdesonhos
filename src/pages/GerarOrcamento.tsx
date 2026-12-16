@@ -426,7 +426,7 @@ export default function GerarOrcamento() {
   const {
     quote, addService, updateService, deleteService, reorderServices, isAddingService,
     createSection, renameSection, deleteSection, reorderSections, saveServiceLayout, isSavingSections,
-    setPricingMode, isSavingPricingMode,
+    setPricingMode, isSavingPricingMode, setPriceBasis, isSavingPriceBasis,
   } = useQuote(id);
   // Seção destino quando o usuário cria um serviço a partir de uma seção
   const [pendingSectionId, setPendingSectionId] = useState<string | null>(null);
@@ -1966,6 +1966,8 @@ export default function GerarOrcamento() {
                           quote={quote}
                           onSavePricing={(input) => setPricingMode(input)}
                           saving={isSavingPricingMode}
+                          onSavePriceBasis={(basis) => setPriceBasis(basis)}
+                          savingPriceBasis={isSavingPriceBasis}
                         />
                       </div>
                       <div
@@ -1994,6 +1996,8 @@ export default function GerarOrcamento() {
                         quote={quote}
                         onSavePricing={(input) => setPricingMode(input)}
                         saving={isSavingPricingMode}
+                        onSavePriceBasis={(basis) => setPriceBasis(basis)}
+                        savingPriceBasis={isSavingPriceBasis}
                       />
                     </div>
                   )}
