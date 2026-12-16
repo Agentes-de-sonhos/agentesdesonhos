@@ -1,3 +1,5 @@
+import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
+import { DREAM_TRIP_PREVIEW_JOB_ID, DREAM_TRIP_PREVIEW_INFO, buildDreamTripPreview } from "@/lib/dreamTripBriefingPreview";
 import { KARIBU_DESTINATION_CREDITS, KARIBU_TRAVEL_HIGHLIGHTS } from "@/lib/karibuTravelHighlights";
 import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import { STANDARD_HEADER_NAV, STANDARD_SECTIONS } from "@/lib/siteStandard";
@@ -2892,6 +2894,18 @@ ADS_PREVIEW_FIXTURES[IMM_FLIGHT_HOME_PREVIEW_ID] = {
   realAgency: true, strictBackendBlock: true,
 };
 
+export const DREAM_TRIP_PREVIEW_PROFILE = buildDreamTripPreview(IMM_OFFICIAL_PROFILE);
+ADS_PREVIEW_FIXTURES[DREAM_TRIP_PREVIEW_JOB_ID] = {
+  jobId: DREAM_TRIP_PREVIEW_JOB_ID,
+  info: DREAM_TRIP_PREVIEW_INFO,
+  profile: DREAM_TRIP_PREVIEW_PROFILE,
+  realAgency: true,
+  strictBackendBlock: true,
+  notice: "Dream Trip Viagens · prévia para revisão · imagens ilustrativas · sem envio",
+  documentTitle: "Prévia — Dream Trip Viagens",
+  pages: { dmc: false, editorial: false, xcaret: null, visa: false, orlandoTickets: true, resorts: { title: "Resorts no Brasil com a Dream Trip" } },
+};
+
 ADS_PREVIEW_FIXTURES[REQUINTE_PREVIEW_JOB_ID] = {
   jobId: REQUINTE_PREVIEW_JOB_ID,
   info: REQUINTE_PREVIEW_INFO,
@@ -2986,7 +3000,7 @@ export const VIAJE_NA_MAGIA_PREVIEW_PROFILE = buildGoldStandardProfile("viajeNaM
     { key: "suporte", title: "Acompanhar e ouvir", text: "Acompanhamento durante a viagem e contato após o retorno para saber como foi." },
   ],
   conciergeSteps: ["Conte seus planos à Elisangela.", "Construímos o roteiro e organizamos as reservas.", "Você recebe orientações antes do embarque.", "Seguimos em contato durante a viagem e após o retorno."],
-  requestCenter: { title: "Central de solicitações", support: "Conte como imagina sua próxima viagem.", notice: "Prévia técnica: formulário simulado, sem envio de dados.", submitLabel: "Revisar", titlePlacement: "above-card" },
+  requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Conte como imagina sua próxima viagem.", notice: "Prévia técnica: formulário simulado, sem envio de dados.", submitLabel: "Revisar", titlePlacement: "above-card" },
   faq: [
     { q: "Quem atende na Viaje na Magia Turismo?", a: "Elisangela Silva, Consultora de Viagens, com atendimento por WhatsApp, e-mail, videochamada e presencial em Franco da Rocha, SP." },
     { q: "A agência planeja viagens para diferentes gerações?", a: "Sim. Casais, famílias multigeracionais e grupos de amigos estão entre os perfis atendidos. O roteiro considera os interesses e o ritmo dos viajantes." },
@@ -3271,7 +3285,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   destinationsFixedOrder: true,
   featuredExperience: undefined,
   newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
-  heroPresentation: { kicker: "SANTO ANDRÉ · SP · DESDE 2017", overlay: "strongLeft", titleWeight: "regular", cta: { label: "Planejar minha viagem", service: "pacotes" } },
+  heroPresentation: { kicker: "SANTO ANDRÉ · SP · DESDE 2017", overlay: "strongLeft", titleWeight: "regular" },
   hero: [
     { title: "JE VIAGENS", subtitle: "Atendimento personalizado para viagens nacionais e internacionais, com experiências escolhidas para o seu momento.", image: "heroVarenna", enabled: true, order: 1 },
     { title: "JE VIAGENS", subtitle: "Lazer e roteiros personalizados: paisagens e experiências como inspiração para a sua próxima viagem.", image: "litoral", enabled: true, order: 2 },
@@ -3340,7 +3354,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     { key: "suporte", title: "4. Combinar o suporte", text: "Alinhe com a JE VIAGENS os canais e as condições de atendimento ao viajante." },
   ],
   conciergeSteps: ["Compartilhe seus planos pelo contato público jeviagens.tur.br.", "Explore inspirações de viagem com atendimento personalizado.", "Converse sobre o roteiro e as experiências desejadas.", "Combine as condições e o suporte ao viajante com a agência."],
-  requestCenter: { title: "Planeje sua viagem com a JE VIAGENS", support: "Conte como você imagina sua próxima experiência.", notice: "Prévia técnica: formulário demonstrativo, sem envio de dados.", submitLabel: "Revisar solicitação", titlePlacement: "above-card" },
+  requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Conte como você imagina sua próxima experiência.", notice: "Prévia técnica: formulário demonstrativo, sem envio de dados.", submitLabel: "Revisar solicitação", titlePlacement: "above-card" },
   faq: [
     { q: "Onde a JE VIAGENS atua?", a: "A JE VIAGENS atua em Santo André/SP." },
     { q: "Quando a agência foi fundada?", a: "A JE VIAGENS foi fundada em 2017." },

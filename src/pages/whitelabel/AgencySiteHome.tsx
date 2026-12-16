@@ -1,3 +1,4 @@
+import { usesBriefingFirstFold } from "@/lib/briefingFirstFold";
 import { KaribuVilaGale } from "@/components/whitelabel/KaribuTravelSections";
 import { KARIBU_TRAVEL_PHOTOS, karibuHighlightPhotoRows } from "@/lib/karibuTravelHighlights";
 import { standardFlightAgency, usesSiteStandard } from "@/lib/siteStandard";
@@ -223,6 +224,11 @@ const DESTINATION_IMAGES: Record<string, string> = {
   // Palácio Belvedere, Viena — Alessio Medini / Pexels (https://www.pexels.com/photo/belvedere-palace-5997778/; https://www.pexels.com/license/).
   immViennaNight: "/imm/viena-belvedere-medini-5997778.webp",
   immCruise: "/imm/hero-cruzeiros.jpg",
+  dreamTripPorto: "/dream-trip/porto-de-galinhas.webp",
+  dreamTripNatal: "/pilotos/voo-hotel/photos/nat.webp",
+  dreamTripRio: "/pilotos/voo-hotel/photos/sdu.webp",
+  dreamTripBuenosAires: "/pilotos/voo-hotel/photos/aep.webp",
+  dreamTripSantiago: "/pilotos/voo-hotel/photos/scl.webp",
   // Machu Picchu: Brian Yang / Unsplash (DjfB4iRdF9g), landscape crop.
   immMachuPicchu: "/imm/machu-picchu-brian-yang.webp",
   immLesteEuropeu: "/imm/viena-foto-original.webp",
@@ -617,6 +623,7 @@ export default function AgencySiteHome({
   const innovatiOfficial = profile.key === "innovatiOfficial";
   const bagagemOfficial = profile.key === "bagagemNaMaoOfficial";
   // Padrão compartilhado (modelo Bagagem na Mão) com as cores de cada agência.
+  const standardizedBriefingFold = usesBriefingFirstFold(hostname, !!profile.presentation);
   const siteStandard = usesSiteStandard(profile.key);
   const standardFlights = standardFlightAgency(profile.key);
   const [bagagemFlightSearchTarget, setBagagemFlightSearchTarget] = useState<HTMLDivElement | null>(null);
@@ -2448,7 +2455,9 @@ export default function AgencySiteHome({
       <section
         id="topo"
         className={
-          editorial
+          standardizedBriefingFold
+            ? "relative h-[360px] min-h-[360px] overflow-hidden md:h-[500px]"
+            : editorial
             ? profile.key === "innovatiOfficial" || shoppingHero
               ? "relative min-h-[330px] overflow-hidden md:min-h-[500px]"
               : (siteStandard || profile.key === "mundoEmCoresBriefing14" || (profile.key === "karibuBriefing21" || profile.key === "karibuOfficial") || (profile.key === "arenaBriefing23" || profile.key === "arenaOfficial") || (profile.key === "bardelliMundoPreview" || profile.key === "bardelliMundoOfficial") || (profile.key === "bagagemNaMaoBriefing19" || profile.key === "bagagemNaMaoOfficial") || profile.key === "innovatiBriefing24" || (profile.key === "shoppingBriefing25" || profile.key === "immOfficial") || profile.key === "pristurBriefing22" || profile.key === "pristurOfficial")
@@ -2462,6 +2471,7 @@ export default function AgencySiteHome({
             ? (showRequests ? Math.round(quoteHalf) : 0) + 56
             : `calc(${topOverlap} + ${shoppingHero ? "2rem" : "1.5rem"})`,
         } : undefined}
+        data-briefing-first-fold={standardizedBriefingFold || undefined}
         data-mundo-panoramic-hero={mundoSignpostHero || undefined}
         data-mundo-europe-hero={mundoEuropeHero || undefined}
         data-mundo-hero={mundoOfficial || undefined}

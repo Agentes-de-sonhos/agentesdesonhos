@@ -1,0 +1,118 @@
+import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
+import { STANDARD_SECTIONS } from "@/lib/siteStandard";
+import { buildGoldStandardProfile } from "@/lib/goldStandardSiteTemplate";
+import { deriveTertiaryColor } from "@/lib/brandTheme";
+import type { AgencyDomainInfo } from "@/lib/agencyDomains";
+import type { AgencySiteProfile } from "@/lib/agencySiteProfile";
+
+export const DREAM_TRIP_PREVIEW_JOB_ID = "briefing-13-v1";
+export const DREAM_TRIP_PREVIEW_HOST = "briefing-13-v1.preview.local";
+export const DREAM_TRIP_PREVIEW_PATH = `/ads-briefing-preview/${DREAM_TRIP_PREVIEW_JOB_ID}`;
+const name = "Dream Trip Viagens";
+
+export const DREAM_TRIP_PREVIEW_INFO: AgencyDomainInfo = {
+  user_id: "00000000-0000-0000-0000-00000000ad13",
+  agency_slug: "", public_slug: null, hostname: DREAM_TRIP_PREVIEW_HOST, is_primary: false,
+  agency_name: name, owner_name: "Lucas Barbosa", logo_url: "/dream-trip/logo.png", cover_image_url: null,
+  primary_color: "#691446", secondary_color: "#E8520F", tertiary_color: deriveTertiaryColor("#691446"),
+  secondary_auto: false, tertiary_auto: false, on_secondary_color: "#210716",
+  phone: null, city: "Canoinhas", state: "SC", bio: null, cnpj: null, whatsapp_group_url: null,
+};
+
+export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile {
+  return buildGoldStandardProfile("dreamTripBriefing13", {
+    presentation: true, demo: false, textualWordmark: false,
+    navDensity: imm.navDensity, hideHeaderBlog: true,
+    alternateSurfaces: true, compactSectionSpacing: true, destinationsFixedOrder: true,
+    featuredExperience: undefined, dmc: undefined, credentials: undefined, team: undefined,
+    testimonials: undefined, visaHome: false, inspirationDialog: undefined, newsletterMedia: undefined,
+    sections: {
+      ...STANDARD_SECTIONS, flights: false, offers: false, blog: false, dmc: false,
+      signature: false, highlights: false, modules: false, orlando: { enabled: true, order: 1 },
+      destinations: { enabled: true, order: 2 }, resorts: { enabled: true, order: 3 },
+      authority: { enabled: true, order: 4 }, team: false, credentials: false,
+      avaliacoes: false, testimonials: false, newsletter: false,
+    },
+    nav: [
+      { label: "Início", to: "/" },
+      { label: "Destaques", to: "/#destinos" },
+      { label: "Especialidades", to: "/ingressos-orlando", children: [
+        { label: "Orlando em família", to: "/ingressos-orlando" },
+        { label: "Resorts no Brasil", to: "/resorts-brasil" },
+        { label: "Cruzeiros", to: "/cruzeiros/encontre-seu-cruzeiro" },
+      ] },
+      { label: "Sobre", to: "/#sobre", children: [
+        { label: "Quem cuida da sua viagem", to: "/#sobre" },
+        { label: "Como funciona", to: "/#atendimento" },
+        { label: "Perguntas frequentes", to: "/#faq" },
+      ] },
+    ],
+    heroImage: "nordesteResort",
+    heroPresentation: { overlay: imm.heroPresentation?.overlay ?? "strongLeft", titleWeight: "regular", kicker: "CANOINHAS · SC" },
+    hero: [
+      { order: 1, enabled: true, image: "nordesteResort", kicker: "BRASIL · DO SEU JEITO",
+        title: "Sua próxima viagem começa com uma boa conversa",
+        subtitle: "Compare destinos, datas e hospedagens com quem acompanha sua viagem do primeiro plano à volta para casa." },
+      { order: 2, enabled: true, image: "orlandoMagicKingdom", kicker: "FAMÍLIAS E PARQUES",
+        title: "Orlando no ritmo da sua família",
+        subtitle: "Escolha os parques, encaixe os dias de descanso e organize hotéis e ingressos em um roteiro que faça sentido para todos." },
+      { order: 3, enabled: true, image: "cancun", kicker: "CARIBE · VIAGENS A DOIS",
+        title: "Menos logística. Mais tempo juntos.",
+        subtitle: "Da lua de mel à próxima pausa no Caribe, planeje uma viagem com o equilíbrio certo entre conforto, experiências e orçamento." },
+    ],
+    destinations: [
+      { key: "porto-galinhas", label: "PERNAMBUCO", title: "Porto de Galinhas", text: "Piscinas naturais, dias de praia e hospedagens para o ritmo da sua família.", image: "dreamTripPorto", service: "pacotes", enabled: true, order: 1 },
+      { key: "natal", label: "RIO GRANDE DO NORTE", title: "Natal", text: "Uma base para combinar dunas, praias e passeios com tempo para descansar.", image: "dreamTripNatal", service: "pacotes", enabled: true, order: 2 },
+      { key: "rio-de-janeiro", label: "RIO DE JANEIRO", title: "Rio de Janeiro", text: "Combine praia, paisagem e passeios urbanos de acordo com os dias da sua viagem.", image: "dreamTripRio", service: "pacotes", enabled: true, order: 3 },
+      { key: "buenos-aires", label: "ARGENTINA", title: "Buenos Aires", text: "Bairros para caminhar, cafés, gastronomia e experiências para uma viagem a dois.", image: "dreamTripBuenosAires", service: "pacotes", enabled: true, order: 4 },
+      { key: "santiago", label: "CHILE", title: "Santiago", text: "Cidade, vinícolas e Andes: escolha os passeios conforme a estação e o tempo disponível.", image: "dreamTripSantiago", service: "pacotes", enabled: true, order: 5 },
+      { key: "caribe-mexico", label: "CARIBE E MÉXICO", title: "Caribe e México", text: "Compare praias, resorts e experiências para férias em família ou lua de mel.", image: "cancun", service: "pacotes", enabled: true, order: 6 },
+    ],
+    authority: {
+      kicker: "CRUZEIROS", sectionLabel: "Cruzeiros", title: "Descubra o próximo destino pelo mar",
+      paragraphs: [
+        "Compare navios, roteiros e épocas do ano antes de escolher seu próximo cruzeiro.",
+        "A Dream Trip ajuda você a decidir onde embarcar e qual experiência combina com quem vai viajar.",
+      ],
+      cta: "Planejar meu cruzeiro", service: "cruzeiros", image: "cruzeiro",
+    },
+    about: {
+      kicker: "QUEM CUIDA DA SUA VIAGEM", title: "A Dream Trip começou com uma viagem a Maragogi",
+      ownerName: "Lucas Barbosa", media: "hidden", showLocation: true,
+      badge: { value: "Desde 2020", label: name },
+      text: "Na primeira viagem ao Nordeste, Lucas e Paloma sentiram falta de alguém que ajudasse a decidir onde ficar, o que fazer e como organizar os deslocamentos. Em 2020, essa experiência deu origem à Dream Trip.\n\nHoje, a agência monta viagens nacionais e internacionais sob medida. Um consultor dedicado acompanha o cliente antes do embarque, durante a viagem e depois do retorno.\n\nA escolha começa pelo que importa para você: o ritmo, o orçamento e o que não pode faltar no roteiro.",
+    },
+    differentials: [
+      { title: "Um consultor do começo ao fim", text: "Fale com quem conhece seu roteiro e acompanha as decisões ao longo da viagem.", icon: "consultivo" },
+      { title: "Curadoria de hotéis e experiências", text: "Compare localização, estrutura, horários e o custo total antes de decidir.", icon: "conferido" },
+      { title: "Planejamento sob medida", text: "Ideal para famílias, casais e quem quer montar uma lua de mel sem um roteiro engessado.", icon: "fornecedores" },
+      { title: "Suporte durante a viagem", text: "Se surgir um imprevisto, a equipe ajuda a avaliar alternativas e acompanha a tratativa.", icon: "acompanhamento" },
+    ],
+    conciergeNumberedCards: true,
+    conciergePoints: [
+      { key: "conversa", title: "Conte quem vai viajar", text: "Datas, perfil, preferências e o orçamento que você tem em mente." },
+      { key: "proposta", title: "Compare os caminhos", text: "Ajuste voos, hotéis e passeios com seu consultor antes de reservar." },
+      { key: "embarque", title: "Prepare a viagem", text: "Receba orientações de embarque e revise a documentação e os serviços combinados." },
+      { key: "retorno", title: "Conte com a equipe", text: "Tenha apoio durante a viagem e mantenha o contato após a volta." },
+    ],
+    hideConciergeWhatsapp: true,
+    requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Escolha o serviço e conte o que você tem em mente.", notice: "Prévia para revisão: nenhuma solicitação é enviada.", submitLabel: "Revisar", titlePlacement: "above-card" },
+    faq: [
+      { q: "Vocês fazem pacotes nacionais e internacionais?", a: "Sim. A proposta pode combinar voos, hospedagem e experiências conforme o roteiro e o seu orçamento." },
+      { q: "Ainda não escolhi as datas. Posso conversar com vocês?", a: "Sim. A consultoria ajuda a comparar datas, temporadas e possibilidades antes de fechar a viagem." },
+      { q: "Dá para planejar Orlando com crianças ou uma lua de mel?", a: "Sim. O roteiro é pensado de acordo com as idades, o ritmo e as preferências de quem vai viajar." },
+      { q: "Como posso ser atendido?", a: "A Dream Trip atende por WhatsApp, videochamada ou presencialmente, conforme combinado com o consultor." },
+      { q: "Tenho suporte se acontecer algum imprevisto?", a: "A agência acompanha a viagem e ajuda a avaliar alternativas quando surge um imprevisto." },
+    ],
+    copy: {
+      destinations: { kicker: "DESTAQUES DA DREAM TRIP", title: "Por onde você quer começar?", subtitle: "Uma seleção de destinos para inspirar o seu roteiro. Imagens ilustrativas." },
+      differentials: { kicker: "POR QUE VIAJAR CONOSCO", title: "Planejamento cuidadoso, atendimento próximo" },
+      concierge: { kicker: "COMO FUNCIONA", title: "Da primeira conversa à volta para casa" },
+      faq: { kicker: "ANTES DE SOLICITAR", title: "Perguntas frequentes" },
+    },
+    footer: { description: "Consultoria de viagens nacionais e internacionais sob medida.", address: "Canoinhas/SC", showLocation: true,
+      whatsapp: "(47) 99961-8124", email: "comercial@dreamtripviagens.com.br", instagram: "https://www.instagram.com/dream_trip_viagens/", phoneHidden: true, legalLinksDisabled: true },
+    socialStrip: { title: "Acompanhe a Dream Trip", links: [{ network: "instagram", url: "https://www.instagram.com/dream_trip_viagens/" }] },
+    seo: { title: "Prévia — Dream Trip Viagens", description: "Viagens nacionais, Orlando em família, cruzeiros e roteiros sob medida. Prévia para revisão." },
+  }, name);
+}

@@ -68,6 +68,7 @@ const THEME_BY_HOSTNAME: Record<string, AgencySiteThemeKey> = {
   "briefing-24-v1.preview.local": "siteBaseEditorial",
   "briefing-25-v1.preview.local": "siteBaseEditorial",
   "briefing-26-v1.preview.local": "siteBaseEditorial",
+  "briefing-13-v1.preview.local": "siteBaseEditorial",
   "briefing-27-v1.preview.local": "siteBaseEditorial",
   "viajenamagia.com.br": "siteBaseEditorial",
   "www.viajenamagia.com.br": "siteBaseEditorial",

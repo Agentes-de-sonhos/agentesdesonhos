@@ -1,3 +1,4 @@
+import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
 import { STANDARD_HEADER_NAV, STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { deriveTertiaryColor } from "@/lib/brandTheme";
 import { buildGoldStandardProfile } from "@/lib/goldStandardSiteTemplate";
@@ -81,7 +82,7 @@ export const REQUINTE_PREVIEW_PROFILE = buildGoldStandardProfile("requinteBriefi
     { key: "acompanhamento", title: "Viaje com suporte", text: "Tenha acompanhamento durante a viagem e depois do retorno." },
   ],
   hideConciergeWhatsapp: true,
-  requestCenter: { title: "Vamos planejar sua próxima viagem?", support: "Escolha um serviço e conte o que você precisa.", notice: "Prévia para revisão: nenhuma solicitação é enviada.", submitLabel: "Revisar", titlePlacement: "above-card" },
+  requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Escolha um serviço e conte o que você precisa.", notice: "Prévia para revisão: nenhuma solicitação é enviada.", submitLabel: "Revisar", titlePlacement: "above-card" },
   faq: [
     { q: "Quem vai me atender?", a: "A Fernanda Petratti acompanha diretamente o planejamento e é seu contato para dúvidas e ajustes." },
     { q: "Vocês organizam lua de mel e viagens em família?", a: "Sim. O roteiro é montado para o casal ou para a família, com hospedagem, deslocamentos e experiências selecionados conforme o perfil de quem viaja." },
