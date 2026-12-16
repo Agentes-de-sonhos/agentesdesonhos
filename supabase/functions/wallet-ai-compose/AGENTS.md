@@ -1,0 +1,2 @@
+- Wallet inference is draft-only, uses the Gateway SDK Responses stream and validates JWT, platform access, wallet.create and the official AI quota before inference. Why: a conversation must not write records or bypass account/team gates.
+- The draft validator is shared with the app; service fields match the existing operational wallet types, while commercial totals and unknown fields are omitted. Why: one safe shape for preview and persistence without invented confirmations.

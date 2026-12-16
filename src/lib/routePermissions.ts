@@ -51,6 +51,8 @@ export const ROUTE_PERMISSIONS: RoutePermission[] = [
   { prefix: '/ferramentas-ia/gerar-orcamento', any: ['quotes.view'] },
   { prefix: '/ferramentas-ia/criar-roteiro', any: ['itineraries.view'] },
   { prefix: '/ferramentas-ia/modelos-roteiros', any: ['itineraries.view'] },
+  { prefix: '/ferramentas-ia/criar-carteira-ia', any: ['wallet.create'] },
+  { prefix: '/gestao/criar/carteira-ia', any: ['wallet.create'] },
   { prefix: '/ferramentas-ia/trip-wallet', any: ['wallet.view'] },
   { prefix: '/ferramentas-ia/criar-conteudo', any: ['marketing.captions.view'] },
   { prefix: '/ferramentas-ia', any: ['quotes.view', 'itineraries.view', 'wallet.view'] },

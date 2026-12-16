@@ -53,3 +53,7 @@
 ## Criar orçamento com IA — Em teste
 - [x] Liberar o novo chat para contas autenticadas com acesso válido, preservando cotas e o piloto antigo.
 - [x] Conferir botão, navegação e etiqueta em desktop/mobile, 32 testes e autorização 200/401; implantar somente quote-ai-compose.
+
+## Criar carteira com IA
+- [x] Implementar chat com orçamento ou documentos, prévia e confirmação sem alterar o fluxo manual.
+- [x] Conferir regras, autorização, anexos e navegação desktop/mobile; implantar só wallet-ai-compose, sem publicar o app.

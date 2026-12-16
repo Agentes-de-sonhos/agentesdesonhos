@@ -37,6 +37,7 @@ export interface AdminNavPaths {
   projects: (tab?: ProjectsTab) => string;
   quote: (id?: string) => string;
   wallet: (id?: string) => string;
+  walletAi: () => string;
   itinerary: (id?: string) => string;
   itineraryTemplates: string;
   crm: (tab?: CrmTab) => string;
@@ -59,6 +60,7 @@ function build(wl: boolean): AdminNavPaths {
     },
     quote: (id) => withId(wl ? "/gestao/criar/orcamento" : "/ferramentas-ia/gerar-orcamento", id),
     wallet: (id) => withId(wl ? "/gestao/criar/carteira" : "/ferramentas-ia/trip-wallet", id),
+    walletAi: () => wl ? "/gestao/criar/carteira-ia" : "/ferramentas-ia/criar-carteira-ia",
     itinerary: (id) => withId(wl ? "/gestao/criar/roteiro" : "/ferramentas-ia/criar-roteiro", id),
     itineraryTemplates: wl ? "/gestao/criar/modelos-roteiros" : "/ferramentas-ia/modelos-roteiros",
     crm: (tab = "funil") => (wl ? `/gestao/crm/${tab}` : `/gestao-clientes/${tab}`),

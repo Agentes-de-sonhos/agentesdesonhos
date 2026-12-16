@@ -2,7 +2,7 @@ import { removeServiceImage } from "@/lib/serviceImages";
 import { AgencyLibraryPicker, LibraryThumb } from "@/components/image-library/AgencyLibraryPicker";
 import { SubscriptionGuard } from "@/components/subscription/SubscriptionGuard";
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, useParams, useSearchParams, useLocation } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams, useLocation, Link } from "react-router-dom";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
@@ -47,6 +47,7 @@ import { ImportFullPackageIntoWalletDialog } from "@/components/trip/ImportFullP
 import { ImportQuoteAsNewWalletDialog } from "@/components/trip/ImportQuoteAsNewWalletDialog";
 import { ClientSelector } from "@/components/shared/ClientSelector";
 import { SupplierSelector, type SupplierSelectorValue } from "@/components/financial/SupplierSelector";
+import { useWalletAiStatus } from "@/hooks/useWalletAiStatus";
 import { useTrips, useTrip } from "@/hooks/useTrips";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
@@ -493,6 +494,7 @@ export default function TripWallet() {
 }
 
 function TripWalletContent() {
+  const walletAiStatus = useWalletAiStatus();
   const navigate = useNavigate();
   const nav = useAdminNav();
   const openInternalWindow = useOpenInternalWindow();
@@ -873,6 +875,7 @@ function TripWalletContent() {
             subtitle="Organize vouchers, documentos e serviços das viagens"
             icon={Wallet}
           />
+          {walletAiStatus.data?.eligible && <Button variant="outline" asChild><Link to={nav.walletAi()}><Sparkles className="h-4 w-4" />Criar carteira com IA<Badge variant="secondary">Em teste</Badge></Link></Button>}
           <Tabs
             value={activeTab}
             onValueChange={(v) => {
