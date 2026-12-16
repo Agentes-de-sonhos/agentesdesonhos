@@ -13,6 +13,8 @@ import cruiseLogo2 from "@/assets/presentation/cruise-company-2.webp.asset.json"
 import cruiseLogo3 from "@/assets/presentation/cruise-company-3.webp.asset.json";
 import cruiseLogo4 from "@/assets/presentation/cruise-company-4.webp.asset.json";
 
+export const STANDARD_CRUISE_COMPANIES = { title: "Aqui você encontra as principais companhias marítimas", items: ["Disney Cruise Line", "MSC Cruzeiros", "Norwegian Cruise Line", "Royal Caribbean", "Costa Cruzeiros"].map((name, i) => ({ name, logo: [cruiseLogo0, cruiseLogo1, cruiseLogo2, cruiseLogo3, cruiseLogo4][i].url })) };
+
 export const GOLD_STANDARD_SECTION_ORDER: AgencySectionKey[] = [
   "signature", "modules", "orlando", "destinations", "highlights", "resorts", "authority", "dmc", "about", "differentials", "credentials", "team", "concierge", "avaliacoes", "faq", "newsletter", "offers",
 ];
@@ -40,7 +42,7 @@ export function buildGoldStandardProfile(key: AgencySiteProfileKey, overrides: P
       consultantImage: null, badge: null, secondaryImages: [],
       highlights: ["Parques e experiências", "Hotéis na Riviera Maya", "Planejamento personalizado", "Orientação para sua viagem"],
     },
-    authority: { ...(EDITORIAL_ROSE.authority ?? { kicker: "", title: "", paragraphs: [], cta: "Solicitar cruzeiro", service: "cruzeiros" }), companies: { title: "Aqui você encontra as principais companhias marítimas", items: ["Disney Cruise Line", "MSC Cruzeiros", "Norwegian Cruise Line", "Royal Caribbean", "Costa Cruzeiros"].map((name, i) => ({ name, logo: [cruiseLogo0, cruiseLogo1, cruiseLogo2, cruiseLogo3, cruiseLogo4][i].url })) }, kicker: "ESCOLHAS PARA A SUA VIAGEM", title: "Cruzeiros para diferentes formas de viajar", paragraphs: [
+    authority: { ...(EDITORIAL_ROSE.authority ?? { kicker: "", title: "", paragraphs: [], cta: "Solicitar cruzeiro", service: "cruzeiros" }), companies: STANDARD_CRUISE_COMPANIES, kicker: "ESCOLHAS PARA A SUA VIAGEM", title: "Cruzeiros para diferentes formas de viajar", paragraphs: [
       "Disney, MSC, Norwegian, Royal Caribbean e Costa oferecem diferentes formas de viver uma viagem no mar. Navios, itinerários, cabines e atividades a bordo compõem experiências que podem combinar férias em família, momentos a dois e descobertas em novos destinos.",
       "A proposta é comparar as possibilidades com atenção ao perfil dos viajantes, às datas disponíveis e ao investimento desejado. Da escolha do roteiro aos detalhes da hospedagem a bordo, cada decisão merece informação clara e planejamento no seu ritmo.",
     ] },

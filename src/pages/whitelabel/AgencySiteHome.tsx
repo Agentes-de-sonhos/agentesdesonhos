@@ -66,6 +66,7 @@ import { AgencyQuickQuote } from "@/components/whitelabel/AgencyQuickQuote";
 import { AgencyFeaturedExperienceSection } from "@/components/whitelabel/AgencyFeaturedExperienceSection";
 import { AgencyOffersHomeSection } from "@/components/whitelabel/AgencyOffersHomeSection";
 import { hasReplicatedOffersHome, destinosJuOfferHomeOrder } from "@/lib/offerReplicaPresentation";
+import { STANDARD_CRUISE_COMPANIES } from "@/lib/goldStandardSiteTemplate";
 import { CruiseSeasonHomeTeaser } from "@/components/cruise-season/CruiseSeasonHomeTeaser";
 import { CruiseSeasonAuthorityBlock, CruiseSeasonHelp } from "@/components/cruise-season/CruiseSeasonAuthorityBlock";
 import { NovemberHomeTeaser } from "@/components/campaign/NovemberHomeTeaser";
@@ -1110,12 +1111,16 @@ export default function AgencySiteHome({
         const curtiSeasonEnabled = true;
         // Destinos com a Ju: set juSeasonEnabled to false to restore the original cruise authority block (kept intact in the profile).
         const juSeasonEnabled = true;
-        const seasonEnabled = siteStandard || profile.key === "dricaOfficial"
+        const dreamTripSeason = profile.key === "dreamTripBriefing13";
+        const viajeNaMagiaSeason = profile.key === "viajeNaMagiaBriefing27" || profile.key === "viajeNaMagiaOfficial";
+        const companies = authority.companies ?? (dreamTripSeason || viajeNaMagiaSeason ? STANDARD_CRUISE_COMPANIES : undefined);
+        const standardSeason = standardTenant || dreamTripSeason;
+        const seasonEnabled = siteStandard || dreamTripSeason || profile.key === "dricaOfficial"
           || (juSeasonEnabled && profile.key === "editorialRose") || (curtiSeasonEnabled && (profile.key === "curtiViagensOfficial" || profile.key === "curtiViagensBriefing20")) || profile.key === "mundoEmCoresBriefing14" || (profile.key === "karibuBriefing21" || profile.key === "karibuOfficial") || (profile.key === "arenaBriefing23" || profile.key === "arenaOfficial") || (profile.key === "bardelliMundoPreview" || profile.key === "bardelliMundoOfficial") || (profile.key === "bagagemNaMaoBriefing19" || profile.key === "bagagemNaMaoOfficial") || (profile.key === "innovatiBriefing24" || profile.key === "innovatiOfficial") || (profile.key === "shoppingBriefing25" || profile.key === "shoppingOfficial" || profile.key === "bardelliImmPreview" || profile.key === "immOfficial") || profile.key === "pristurBriefing22" || profile.key === "pristurOfficial";
         return (
           <Fragment key={key}>
           <section id="autoridade" className="scroll-mt-32 md:scroll-mt-36 bg-[hsl(var(--wl-navy))] text-background">
-            {seasonEnabled ? <CruiseSeasonAuthorityBlock container={container} brandedKicker={standardTenant || innovatiOfficial} /> : (
+            {seasonEnabled ? <CruiseSeasonAuthorityBlock container={container} brandedKicker={standardSeason || innovatiOfficial} /> : (
             <div className={`${container} grid items-center gap-x-10 py-14 md:grid-cols-[0.9fr_1.1fr] md:gap-x-16 md:py-24`}>
               <div className="order-2 mt-8 md:order-none md:col-start-1 md:row-span-2 md:row-start-1 md:mt-0">
               {authority.videos?.length ? (
@@ -1150,15 +1155,15 @@ export default function AgencySiteHome({
               </div>
             </div>
             )}
-            {authority.companies?.items.length ? (
-              <div data-testid={seasonEnabled ? "cruise-season-companies" : undefined} className={`${container} ${seasonEnabled ? ((profile.key === "pristurBriefing22" || profile.key === "pristurOfficial") ? "pt-6 pb-14 md:pt-10 md:pb-20" : standardTenant ? "pt-6 pb-5 md:pt-10 md:pb-[1.875rem]" : "pt-6 pb-8 md:pt-10 md:pb-12") : "pb-16 md:pb-24"}`}>
+            {companies?.items.length ? (
+              <div data-testid={seasonEnabled ? "cruise-season-companies" : undefined} className={`${container} ${seasonEnabled ? ((profile.key === "pristurBriefing22" || profile.key === "pristurOfficial") ? "pt-6 pb-14 md:pt-10 md:pb-20" : standardSeason ? "pt-6 pb-5 md:pt-10 md:pb-[1.875rem]" : "pt-6 pb-8 md:pt-10 md:pb-12") : "pb-16 md:pb-24"}`}>
                 {seasonEnabled ? (
                   <p className="text-center text-lg font-semibold text-background/90 md:text-xl">Na {name}, você encontra as principais companhias marítimas. Planeje seu próximo cruzeiro.</p>
                 ) : (
-                  <p className="text-center text-lg font-semibold text-background/90 md:text-xl">{authority.companies.title}</p>
+                  <p className="text-center text-lg font-semibold text-background/90 md:text-xl">{companies.title}</p>
                 )}
                 <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5 md:gap-5">
-                  {authority.companies.items.map((c, i, arr) => (
+                  {companies.items.map((c, i, arr) => (
                     <li key={c.name} className={`flex aspect-[3/2] items-center justify-center overflow-hidden rounded-2xl bg-background p-3 shadow-lg ring-1 ring-background/10 transition-transform duration-300 hover:-translate-y-1 hover:shadow-2xl ${arr.length % 2 === 1 && i === arr.length - 1 ? "col-span-2 mx-auto w-[calc(50%-0.5rem)] sm:col-span-1 sm:mx-0 sm:w-auto" : ""}`}>
                       <img src={c.logo} alt={`Logotipo da ${c.name}`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
                     </li>
