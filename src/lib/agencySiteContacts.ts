@@ -30,7 +30,11 @@ const PARAISO_CONTACTS: AgencySiteContacts = {
   phone: "(48) 99946-6467",
 };
 
+const DREAM_TRIP_CONTACTS: AgencySiteContacts = { phone: "5547999618124" };
+
 const CONTACTS_BY_HOSTNAME: Record<string, AgencySiteContacts> = {
+  "dreamtripviagens.com.br": DREAM_TRIP_CONTACTS,
+  "www.dreamtripviagens.com.br": DREAM_TRIP_CONTACTS,
   "arenatravelgroup.com.br": { email: "arenatravel@arenatravelgroup.com.br", instagram: "https://www.instagram.com/arenatravelgroup/", instagramLabel: "@arenatravelgroup", phone: "5547992690807" },
   "www.arenatravelgroup.com.br": { email: "arenatravel@arenatravelgroup.com.br", instagram: "https://www.instagram.com/arenatravelgroup/", instagramLabel: "@arenatravelgroup", phone: "5547992690807" },
   "paraisoviagens.com": PARAISO_CONTACTS,

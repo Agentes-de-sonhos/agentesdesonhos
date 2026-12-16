@@ -35,6 +35,8 @@ import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import arenaLogo from "@/assets/ads-preview/briefing-23-v1-logo.jpeg.asset.json";
 
 const LOGO_BY_HOSTNAME: Record<string, string> = {
+  "dreamtripviagens.com.br": "/dream-trip/logo.png",
+  "www.dreamtripviagens.com.br": "/dream-trip/logo.png",
   /** Viaje na Magia — logotipo aprovado na prévia (briefing 27). */
   "viajenamagia.com.br": "/viaje-na-magia/logo.webp",
   "www.viajenamagia.com.br": "/viaje-na-magia/logo.webp",

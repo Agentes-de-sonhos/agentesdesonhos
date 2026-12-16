@@ -1,3 +1,4 @@
+import { isDreamTripSiteHost } from "@/lib/dreamTripCatalog";
 /**
  * Preset visual dos sites White Label.
  *
@@ -69,6 +70,8 @@ const THEME_BY_HOSTNAME: Record<string, AgencySiteThemeKey> = {
   "briefing-25-v1.preview.local": "siteBaseEditorial",
   "briefing-26-v1.preview.local": "siteBaseEditorial",
   "briefing-13-v1.preview.local": "siteBaseEditorial",
+  "dreamtripviagens.com.br": "siteBaseEditorial",
+  "www.dreamtripviagens.com.br": "siteBaseEditorial",
   "briefing-27-v1.preview.local": "siteBaseEditorial",
   "viajenamagia.com.br": "siteBaseEditorial",
   "www.viajenamagia.com.br": "siteBaseEditorial",
@@ -138,7 +141,7 @@ export function siteThemeRootClass(hostname?: string | null): string {
     // O Mundo em Cores: acabamento claro próprio, só no host da prévia.
     const h = normalizeHost(hostname);
     const extra =
-      h === "briefing-13-v1.preview.local"
+      isDreamTripSiteHost(h)
         ? " wl-std-dream-trip"
         : h === "briefing-31-v1.preview.local"
         ? " wl-mundo wl-bagagem-official wl-std-blessing"

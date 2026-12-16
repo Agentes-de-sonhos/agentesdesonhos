@@ -3,7 +3,7 @@ import { KaribuVilaGale } from "@/components/whitelabel/KaribuTravelSections";
 import { KARIBU_TRAVEL_PHOTOS, karibuHighlightPhotoRows } from "@/lib/karibuTravelHighlights";
 import { standardFlightAgency, usesSiteStandard } from "@/lib/siteStandard";
 import { BagagemHighlightPhotoCredits } from "@/components/whitelabel/BagagemHighlightPhotoCredits";
-import { dreamTripAvailableFlights, dreamTripAvailableOffers, isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
+import { dreamTripAvailableFlights, dreamTripAvailableOffers, isDreamTripSiteHost, isDreamTripOfficialHost } from "@/lib/dreamTripCatalog";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { dreamTripBannerPhotos, dreamTripHighlightPhotoRows } from "@/lib/dreamTripHighlightPhotos";
 import { KaribuHighlightPhotoCredits } from "@/components/whitelabel/KaribuHighlightPhotoCredits";
@@ -639,10 +639,12 @@ export default function AgencySiteHome({
   const standardizedBriefingFold = usesBriefingFirstFold(hostname, !!profile.presentation);
   const siteStandard = usesSiteStandard(profile.key);
   const sharedRcaHome = usesSharedRcaHome(profile.key);
-  const dreamTrip = isDreamTripPreviewHost(hostname);
+  const dreamTrip = isDreamTripSiteHost(hostname);
+  const dreamTripLive = isDreamTripOfficialHost(hostname) && !profile.presentation;
+  const dreamOffersQuery = usePublicOffers(hostname, dreamTripLive);
   const dreamFlights = useMemo(() => dreamTrip ? dreamTripAvailableFlights() : undefined, [dreamTrip]);
   const hasDreamFlights = !!dreamFlights?.length;
-  const hasDreamOffers = dreamTrip && dreamTripAvailableOffers().length > 0;
+  const hasDreamOffers = dreamTrip && dreamTripAvailableOffers(dreamTripLive ? (dreamOffersQuery.data ?? []) : undefined).length > 0;
   const previewNewsletter = profile.key === "dreamTripBriefing13" || profile.key === "jeViagensBriefing30";
   const standardFlights = standardFlightAgency(profile.key);
   const [bagagemFlightSearchTarget, setBagagemFlightSearchTarget] = useState<HTMLDivElement | null>(null);
@@ -2332,7 +2334,7 @@ export default function AgencySiteHome({
 
       case "newsletter":
         {
-        const copy = previewNewsletter ? {
+        const copy = dreamTrip || previewNewsletter ? {
           ...copyFor("newsletter"),
           kicker: `Novidades da ${name}`,
           title: "Inspirações para sua próxima viagem",
@@ -3016,7 +3018,7 @@ export default function AgencySiteHome({
         description={profile.inspirationDialog?.description}
         submitLabel={profile.inspirationDialog?.submitLabel}
         notice={profile.inspirationDialog?.notice}
-        simulate={previewNewsletter}
+        simulate={previewNewsletter && !!profile.presentation}
       />
     </>
   );

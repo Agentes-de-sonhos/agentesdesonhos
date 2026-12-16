@@ -1,5 +1,5 @@
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
-import { DREAM_TRIP_PREVIEW_HOST } from "@/lib/dreamTripCatalog";
+import { DREAM_TRIP_OFFICIAL_HOST, DREAM_TRIP_PREVIEW_HOST } from "@/lib/dreamTripCatalog";
 import newsletterWing from "@/assets/whitelabel/mundo-newsletter-wing.jpg.asset.json";
 import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
 import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
@@ -9,6 +9,7 @@ import { deriveTertiaryColor } from "@/lib/brandTheme";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import type { AgencySiteProfile } from "@/lib/agencySiteProfile";
 
+export const DREAM_TRIP_PUBLIC_WHATSAPP = "(47) 99961-8124";
 export const DREAM_TRIP_INSTAGRAM_URL = "https://www.instagram.com/dream_trip_viagens/";
 export const DREAM_TRIP_FACEBOOK_URL = "https://www.facebook.com/people/Dream-Trip-Viagens/100090011755005/";
 export const DREAM_TRIP_PREVIEW_JOB_ID = "briefing-13-v1";
@@ -25,9 +26,9 @@ export const DREAM_TRIP_PREVIEW_INFO: AgencyDomainInfo = {
   phone: null, city: "Canoinhas", state: "SC", bio: null, cnpj: null, whatsapp_group_url: null,
 };
 
-export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile {
+export function buildDreamTripPreview(imm: AgencySiteProfile, live = false): AgencySiteProfile {
   return buildGoldStandardProfile("dreamTripBriefing13", {
-    presentation: true, demo: false, textualWordmark: false,
+    presentation: !live, demo: false, textualWordmark: false,
     navDensity: imm.navDensity, hideHeaderBlog: true,
     alternateSurfaces: true, compactSectionSpacing: true, destinationsFixedOrder: true,
     featuredExperience: undefined, dmc: undefined, credentials: undefined, team: undefined,
@@ -115,7 +116,7 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
       { key: "retorno", title: "Conte com a equipe", text: "Tenha apoio durante a viagem e mantenha o contato após a volta." },
     ],
     hideConciergeWhatsapp: true,
-    requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Escolha o serviço e conte o que você tem em mente.", notice: "Prévia para revisão: nenhuma solicitação é enviada.", submitLabel: "Revisar", titlePlacement: "above-card" },
+    requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Escolha o serviço e conte o que você tem em mente.", notice: live ? undefined : "Prévia para revisão: nenhuma solicitação é enviada.", submitLabel: "Solicitar", titlePlacement: "above-card" },
     faq: [
       { q: "Vocês fazem pacotes nacionais e internacionais?", a: "Sim. A proposta pode combinar voos, hospedagem e experiências conforme o roteiro e o seu orçamento." },
       { q: "Ainda não escolhi as datas. Posso conversar com vocês?", a: "Sim. A consultoria ajuda a comparar datas, temporadas e possibilidades antes de fechar a viagem." },
@@ -130,11 +131,13 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
       faq: { kicker: "ANTES DE SOLICITAR", title: "Perguntas frequentes" },
     },
     footer: { descriptionHidden: true, address: "Canoinhas/SC", showLocation: true,
-      whatsapp: "(47) 99961-8124", email: "comercial@dreamtripviagens.com.br", instagram: DREAM_TRIP_INSTAGRAM_URL, phoneHidden: true, legalLinksDisabled: true },
+      whatsapp: DREAM_TRIP_PUBLIC_WHATSAPP, email: "comercial@dreamtripviagens.com.br", instagram: DREAM_TRIP_INSTAGRAM_URL, phoneHidden: true, legalLinksDisabled: true },
     socialStrip: { title: "Siga-nos nas redes", links: [
       { network: "instagram", url: DREAM_TRIP_INSTAGRAM_URL },
       { network: "facebook", url: DREAM_TRIP_FACEBOOK_URL },
     ] },
-    seo: { title: "Prévia — Dream Trip Viagens", description: "Viagens nacionais, Orlando em família, cruzeiros e roteiros sob medida. Prévia para revisão." },
+    seo: live
+      ? { title: "Dream Trip Viagens | Viagens sob medida", canonical: `https://${DREAM_TRIP_OFFICIAL_HOST}/`, description: "Planeje sua próxima viagem com a Dream Trip Viagens: pacotes completos, parques, cruzeiros e roteiros personalizados." }
+      : { title: "Prévia — Dream Trip Viagens", description: "Viagens nacionais, Orlando em família, cruzeiros e roteiros sob medida. Prévia para revisão." },
   }, name);
 }

@@ -1,3 +1,5 @@
+import { isDreamTripOfficialHost } from "@/lib/dreamTripCatalog";
+import { buildDreamTripPreview } from "@/lib/dreamTripBriefingPreview";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
 import bagagemClubMedVideo from "@/assets/whitelabel/club-med-all-inclusive-ski-vacations.mp4.asset.json";
@@ -1826,8 +1828,11 @@ const MUNDO_EM_CORES_OFFICIAL_PROFILE: AgencySiteProfile = {
 };
 
 /** Perfil editorial completo do hostname (default: `classic`, sem overrides). */
+const dreamTripOfficialProfile = () => buildDreamTripPreview(IMM_OFFICIAL_PROFILE, true);
+let officialDreamTrip: AgencySiteProfile | undefined;
 export function resolveSiteProfile(hostname?: string | null): AgencySiteProfile {
   const host = normalizeHost(hostname);
+  if (isDreamTripOfficialHost(host)) return officialDreamTrip ??= dreamTripOfficialProfile();
   if (host === "omundoemcores.com.br" || host === "www.omundoemcores.com.br") return MUNDO_EM_CORES_OFFICIAL_PROFILE;
   return generatorPreviewContext(hostname)?.profile ?? PROFILES[resolveProfileKey(hostname)];
 }

@@ -1,3 +1,4 @@
+import { isDreamTripOfficialHost } from "@/lib/dreamTripCatalog";
 import { usesSiteStandard } from "@/lib/siteStandard";
 import { withLunaSpecialty } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { isMundoSeoHost } from "@/lib/mundoSeo";
@@ -833,7 +834,7 @@ export function AgencySiteLayout({
 }) {
   useHashScroll();
   // As paletas específicas da IMM e da Curti acompanham as páginas internas.
-  useAgencyBrandTheme(isImmHostname(info.hostname) || isCurtiSiteHostname(info.hostname) ? agencyPublicSiteBrandInput(info) : null);
+  useAgencyBrandTheme(isImmHostname(info.hostname) || isCurtiSiteHostname(info.hostname) || isDreamTripOfficialHost(info.hostname) ? agencyPublicSiteBrandInput(info) : null);
   // Propaga o tema do tenant para o `body`, para que Dialog/Popover/Select/
   // Calendar renderizados em portal herdem os tokens da agência.
   useAgencySiteThemeOnBody(info.hostname);

@@ -1,4 +1,4 @@
-import { isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
+import { isDreamTripSiteHost } from "@/lib/dreamTripCatalog";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
 import gtaLogo from "@/assets/curti-gta-logo.png.asset.json";
@@ -102,7 +102,7 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const curti = isCurtiServiceLanding(hostname);
   const mundo = isMundoServiceLanding(hostname);
   const karibu = isKaribuServiceLanding(hostname);
-  const dreamTrip = isDreamTripPreviewHost(hostname);
+  const dreamTrip = isDreamTripSiteHost(hostname);
   const providers = dreamTrip ? ["Coris", "Universal Assistance"] : karibu ? ["GTA", "SafetyCard"] : [];
   const coris = imm || bagagem || mundo;
   const corisAgency = imm ? "IMM" : "Bagagem na Mão";

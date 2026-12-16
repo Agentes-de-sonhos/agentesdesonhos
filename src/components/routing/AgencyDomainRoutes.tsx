@@ -1,3 +1,6 @@
+import { deriveTertiaryColor } from "@/lib/brandTheme";
+import { DreamTripTestimonials } from "@/components/whitelabel/DreamTripTestimonials";
+import { dreamTripAvailableFlights, isDreamTripOfficialHost } from "@/lib/dreamTripCatalog";
 import { additionalFlightAgencyForHost, isDestinosJuFlightHost } from "@/lib/immFlightSpotlight";
 import { resortsMapPaletteForProfile } from "@/components/resorts-brasil/InnovatiResortsMapSvg";
 import { AgencyStartupReady, useAgencyStartupFinish } from "@/components/public/PublicAgencyStartup";
@@ -224,6 +227,8 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
   const { pathname } = useLocation();
   const serviceMode = typeof window === "undefined" ? null : agencyServiceLandingMode(info.hostname, window.location.hostname);
   const arena = resolveSiteProfile(info.hostname).key === "arenaOfficial";
+  const dreamTrip = isDreamTripOfficialHost(info.hostname);
+  if (dreamTrip) info = { ...info, primary_color: "#691446", secondary_color: "#E8520F", tertiary_color: deriveTertiaryColor("#691446"), secondary_auto: false, tertiary_auto: false, on_secondary_color: "#210716" };
   const pinkFriday = typeof window === "undefined" ? null : pinkFridayMode(info.hostname, window.location.hostname, window.location.search);
   useNoindex(
     typeof window !== "undefined" &&
@@ -294,7 +299,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             <Route path="/xcaret" element={<XcaretLandingPage info={info} slots={MUNDO_EM_CORES_XCARET_SLOTS} textRewrites={MUNDO_EM_CORES_XCARET_REWRITES} cardImages={MUNDO_EM_CORES_XCARET_CARDS} showHeroMascot />} />
           )}
           {isUniversalLandingEnabled(info.hostname) && (
-            <Route path="/universal" element={arena || resolveSiteProfile(info.hostname).key === "innovatiOfficial" ? <AgencySiteLayout info={info}><UniversalLandingPage info={info} embedded /></AgencySiteLayout> : <UniversalLandingPage info={info} />} />
+            <Route path="/universal" element={arena || dreamTrip || resolveSiteProfile(info.hostname).key === "innovatiOfficial" ? <AgencySiteLayout info={info}><UniversalLandingPage info={info} embedded /></AgencySiteLayout> : <UniversalLandingPage info={info} />} />
           )}
           {isBagagemServiceLanding(info.hostname) && (
             <Route path="/guiamento-remoto-disney" element={<AgencySiteLayout info={info} noWhatsapp><Suspense fallback={<ContentFallback />}><BagagemDisneyGuidingPage /></Suspense></AgencySiteLayout>} />
@@ -302,7 +307,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
 
           {/* Disney: liberada para todas as agências. */}
           {isDisneyPreviewRouteEnabled(info.hostname) && (
-            <Route path="/disney" element={arena ? <AgencySiteLayout info={info}><DisneyLandingPage info={info} embedded /></AgencySiteLayout> : <DisneyLandingPage info={info} />} />
+            <Route path="/disney" element={arena || dreamTrip ? <AgencySiteLayout info={info}><DisneyLandingPage info={info} embedded /></AgencySiteLayout> : <DisneyLandingPage info={info} />} />
           )}
 
           {/* Página de oferta: mesmo chrome, porém SEM qualquer atalho para WhatsApp. */}
@@ -345,6 +350,10 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             {isImmHostname(info.hostname) && <Route path="/passagens-aereas" element={<ImmFlightSpotlight full />} />}
             {!construction && isDestinosJuFlightHost(info.hostname) && <Route path="/passagens-aereas" element={<ImmFlightSpotlight agency="ju" full />} />}
             {!construction && additionalFlightAgencyForHost(info.hostname) && <Route path="/passagens-aereas" element={<ImmFlightSpotlight agency={additionalFlightAgencyForHost(info.hostname)} full />} />}
+            {isDreamTripOfficialHost(info.hostname) && !construction && <Route path="/depoimentos" element={<DreamTripTestimonials full />} />}
+            {isDreamTripOfficialHost(info.hostname) && !construction && dreamTripAvailableFlights().length > 0 && (
+              <Route path="/passagens-aereas" element={<ImmFlightSpotlight agency="dreamTrip" ownedCatalog={dreamTripAvailableFlights()} full />} />
+            )}
             {serviceMode && <Route path={CAR_RENTAL_PATH} element={<ServiceLandingTheme info={info}><CarRentalPage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             {serviceMode && <Route path={TRAVEL_INSURANCE_PATH} element={<ServiceLandingTheme info={info}><TravelInsurancePage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             <Route path="/area-do-cliente" element={<AgencyClientArea info={info} />} />
@@ -365,7 +374,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             {isDisneyPreviewRouteEnabled(info.hostname) && (
               <Route path="/disney/hoteis/:slug" element={<DisneyHotelPage info={info} />} />
             )}
-            {["editorialDmc", "curtiViagensOfficial", "curtiViagensBriefing20", "essyaOfficial", "innovatiOfficial"].includes(resolveSiteProfile(info.hostname).key) && (
+            {["editorialDmc", "curtiViagensOfficial", "curtiViagensBriefing20", "essyaOfficial", "innovatiOfficial", "dreamTripBriefing13"].includes(resolveSiteProfile(info.hostname).key) && (
               <Route path="/visto-americano" element={<UsVisaLandingPage info={info} />} />
             )}
             {(() => {

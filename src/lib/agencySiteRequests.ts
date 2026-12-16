@@ -1,4 +1,4 @@
-import { isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
+import { isDreamTripSiteHost } from "@/lib/dreamTripCatalog";
 /**
  * Declarative schemas for the white-label agency site "Central de Solicitações".
  *
@@ -295,7 +295,7 @@ export type ServiceValues = Record<string, string | boolean>;
 
 export function serviceByKey(key: string, hostname?: string | null): RequestService {
   const service = REQUEST_SERVICES.find((s) => s.key === key) ?? REQUEST_SERVICES[0];
-  return isDreamTripPreviewHost(hostname) && service.key === "pacotes" ? { ...service, label: "Pacotes completos" } : service;
+  return isDreamTripSiteHost(hostname) && service.key === "pacotes" ? { ...service, label: "Pacotes completos" } : service;
 }
 
 
@@ -683,7 +683,7 @@ export const PRIMARY_REQUEST_SERVICES: RequestService[] = REQUEST_SERVICES.filte
 );
 
 export function primaryRequestServices(hostname?: string | null) {
-  return isDreamTripPreviewHost(hostname)
+  return isDreamTripSiteHost(hostname)
     ? [serviceByKey("pacotes", hostname), ...PRIMARY_REQUEST_SERVICES.filter(s => s.key !== "pacotes")]
     : PRIMARY_REQUEST_SERVICES;
 }

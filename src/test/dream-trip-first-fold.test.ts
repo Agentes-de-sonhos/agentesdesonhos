@@ -15,12 +15,12 @@ describe("primeira dobra de quatro sites", () => {
     expect(fixture.strictBackendBlock).toBe(true);
   });
 
-  it("alcança apenas os domínios oficiais de Viaje na Magia", () => {
-    for (const host of ["viajenamagia.com.br", "www.viajenamagia.com.br"]) {
+  it("alcança apenas os domínios oficiais de Viaje na Magia e Dream Trip", () => {
+    for (const host of ["viajenamagia.com.br", "www.viajenamagia.com.br", "dreamtripviagens.com.br", "www.dreamtripviagens.com.br"]) {
       expect(usesBriefingFirstFold(host, false)).toBe(true);
       expect(resolveSiteProfile(host).requestCenter).toMatchObject({ title: BRIEFING_REQUEST_TITLE, notice: undefined });
     }
-    for (const host of ["dreamtripviagens.com.br", "requinteturismo.com.br", "immturismo.com.br", "fake.viajenamagia.com.br", "briefing-30-v1.preview.local"]) {
+    for (const host of ["fake.dreamtripviagens.com.br", "requinteturismo.com.br", "immturismo.com.br", "fake.viajenamagia.com.br", "briefing-30-v1.preview.local"]) {
       expect(usesBriefingFirstFold(host, false)).toBe(false);
       expect(isCompletePresentationHost(host)).toBe(false);
     }
