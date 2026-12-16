@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { retryAbortedWrite, writeErrorMessage } from "@/lib/requestAbort";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { syncLinkImagesToLibrary } from "@/lib/agencyImageLibrarySync";
 import { supabase } from "@/integrations/supabase/client";
@@ -420,7 +421,7 @@ export function useQuote(id: string | undefined) {
       void syncLinkImagesToLibrary(vars.image_urls);
     },
     onError: (error) => {
-      toast({ title: "Erro ao adicionar serviço", description: error.message, variant: "destructive" });
+      toast({ title: "Erro ao adicionar serviço", description: writeErrorMessage(error), variant: "destructive" });
     },
   });
 
@@ -459,8 +460,11 @@ export function useQuote(id: string | undefined) {
       void syncLinkImagesToLibrary(vars.image_urls);
     },
     onError: (error) => {
-      toast({ title: "Erro ao atualizar serviço", description: error.message, variant: "destructive" });
+      toast({ title: "Erro ao atualizar serviço", description: writeErrorMessage(error), variant: "destructive" });
     },
+    // Atualização por id é idempotente: repete quando a requisição nem chegou a sair.
+    retry: retryAbortedWrite,
+    retryDelay: 800,
   });
 
   const deleteServiceMutation = useMutation({
@@ -475,8 +479,10 @@ export function useQuote(id: string | undefined) {
       toast({ title: "Serviço removido", description: "O serviço foi removido do orçamento." });
     },
     onError: (error) => {
-      toast({ title: "Erro ao remover serviço", description: error.message, variant: "destructive" });
+      toast({ title: "Erro ao remover serviço", description: writeErrorMessage(error), variant: "destructive" });
     },
+    retry: retryAbortedWrite,
+    retryDelay: 800,
   });
 
   const reorderServicesMutation = useMutation({
