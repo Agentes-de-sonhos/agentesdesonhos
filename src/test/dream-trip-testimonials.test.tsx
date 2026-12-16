@@ -8,14 +8,16 @@ describe("Depoimentos da Dream Trip", () => {
     expect(screen.getAllByRole("button", { name: /Ampliar depoimento/ })).toHaveLength(4);
     expect(screen.getByRole("link", { name: "Ver todos os depoimentos" })).toHaveAttribute("href", "/depoimentos");
     expect(screen.queryByText(/Google|5 estrelas|nota média/i)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Ampliar depoimento: O primeiro voo em família" }));
-    const dialog = screen.getByRole("dialog", { name: "O primeiro voo em família" });
+    expect(screen.getByRole("region", { name: "Carrossel de depoimentos" })).toBeVisible();
+    expect(screen.queryByText(/O primeiro voo em família|Hospedagem e passeios/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ampliar depoimento 1" }));
+    const dialog = screen.getByRole("dialog", { name: "Depoimento ampliado" });
     expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/dream-trip/depoimentos/primeiro-voo.webp");
-    fireEvent.click(within(dialog).getByRole("button", { name: "Próximo" }));
-    expect(within(dialog).getByRole("heading", { name: "Uma viagem a Vitória" })).toBeVisible();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Próximo depoimento" }));
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/dream-trip/depoimentos/vitoria.webp");
     fireEvent.keyDown(dialog, { key: "ArrowLeft" });
-    expect(within(dialog).getByRole("heading", { name: "O primeiro voo em família" })).toBeVisible();
-    expect(within(dialog).getByText("Ler como texto")).toBeVisible();
+    expect(within(dialog).getByRole("img")).toHaveAttribute("src", "/dream-trip/depoimentos/primeiro-voo.webp");
+    expect(within(dialog).queryByText("Ler como texto")).not.toBeInTheDocument();
   });
   it("mostra título principal e retorno na página de depoimentos", () => {
     render(<DreamTripTestimonials full />);
