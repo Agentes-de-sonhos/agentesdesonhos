@@ -1,4 +1,5 @@
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { DREAM_TRIP_FACEBOOK_URL, DREAM_TRIP_INSTAGRAM_URL, DREAM_TRIP_PREVIEW_JOB_ID } from "@/lib/dreamTripBriefingPreview";
 import { isSharedRcaPreview } from "@/lib/agencySharedRcaShowcase";
 import { standardFlightAgency } from "@/lib/siteStandard";
 import { ServiceLandingTheme } from "@/components/agencyServiceLandings/ServiceLandingTheme";
@@ -102,6 +103,7 @@ export default function AdsBriefingPreview() {
       if (link?.closest('[data-ads-preview="briefing-19-v1"]') && fixture.jobId === "briefing-19-v1"
         && (whatsappChannel === "group" || whatsappChannel === "contact")
         && href === whatsappChannels?.[whatsappChannel]) return;
+      if (jobId === DREAM_TRIP_PREVIEW_JOB_ID && (href === DREAM_TRIP_INSTAGRAM_URL || href === DREAM_TRIP_FACEBOOK_URL) && link?.closest(".wl-social-strip") && link.target === "_blank") return;
       if (link && href.startsWith("#")) return;
       if (immFlight && link?.hasAttribute("data-imm-photo-credit") &&
         (/^https:\/\/(commons\.wikimedia\.org\/wiki\/File[:%]|creativecommons\.org\/)/.test(href) ||

@@ -3380,6 +3380,17 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   padding-block: 24px;
 }
 
+/* Redes sociais da Dream Trip: ícones vinho, também no hover. */
+.wl-std-dream-trip main .wl-social-strip { --dream-trip-social-color: #691446; }
+.wl-std-dream-trip main .wl-social-strip a {
+  color: var(--dream-trip-social-color);
+}
+.wl-std-dream-trip main .wl-social-strip a:is(:hover, :focus-visible) {
+  border-color: var(--dream-trip-social-color);
+  background-color: color-mix(in srgb, var(--dream-trip-social-color) 7%, white);
+  color: var(--dream-trip-social-color);
+}
+
 /* Solicitador das três prévias: mesmo formato e interação, cor da própria agência. */
 .wl-editorial #cotacao .wl-qq-submit[data-standard-briefing-request] {
   background-color: hsl(var(--primary)) !important;

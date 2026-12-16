@@ -57,12 +57,29 @@ describe("primeira dobra no ponto de entrada de cada prévia", () => {
         expect(about.getByRole("heading", { name: "A Dream Trip nasceu de uma viagem a Maragogi" })).toBeVisible();
         expect(about.getByText(/Lucas e Paloma sentiram falta/)).toHaveTextContent("comparamos datas, rotas e tarifas");
         expect(about.getByText("Para nós, viajar não é só sobre destinos. É sobre experiências, pessoas e histórias.")).toBeVisible();
+        const visa = within(r.container.querySelector<HTMLElement>("#visto-americano")!);
+        expect(visa.getByText("Vistos e passaportes")).toBeVisible();
+        expect(visa.getByRole("link", { name: "Conhecer a assessoria completa" })).toHaveAttribute("href", expect.stringContaining("/visto-americano"));
+        fireEvent.click(visa.getByRole("tab", { name: "Recife" }));
+        expect(visa.getByRole("tab", { name: "Recife" })).toHaveAttribute("aria-selected", "true");
+        expect(visa.getByText("A consultar")).toBeVisible();
       }
 
       expectCruiseSeason(r.container);
       const news = within(r.container.querySelector<HTMLElement>("#novidades")!);
       const cta = news.getByRole("button", { name: "Quero receber novidades" });
       expect(news.getByRole("img", { name: "Asa de avião vista da janela durante o voo" })).toBeVisible();
+      if (n === 13) {
+        const social = within(r.container).getByRole("region", { name: "Siga-nos nas redes" });
+        expect(social.previousElementSibling?.id).toBe("novidades");
+        expect(within(social).getAllByRole("link")).toHaveLength(2);
+        const link = within(social).getByRole("link", { name: "Instagram da agência" });
+        expect(link).toHaveAttribute("href", "https://www.instagram.com/dream_trip_viagens/");
+        expect(link).toHaveAttribute("target", "_blank");
+        const facebook = within(social).getByRole("link", { name: "Facebook da agência" });
+        expect(facebook).toHaveAttribute("href", "https://www.facebook.com/people/Dream-Trip-Viagens/100090011755005/");
+        expect(facebook).toHaveAttribute("target", "_blank");
+      }
       if (n === 13 || n === 30) {
         fireEvent.click(cta);
         const dialog = within(document.body).getByRole("dialog", { name: "Quero receber novidades" });

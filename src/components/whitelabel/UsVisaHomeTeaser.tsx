@@ -24,7 +24,7 @@ function formatDate(iso: string | null | undefined) {
 }
 
 /** Vitrine interativa da home: espera por consulado (dados oficiais) + CTA para /visto-americano. */
-export function UsVisaHomeTeaser({ presentation = false, agencyName = "Curti Viagens" }: { presentation?: boolean; agencyName?: string } = {}) {
+export function UsVisaHomeTeaser({ presentation = false, agencyName = "Curti Viagens", eyebrow = "Visto americano" }: { presentation?: boolean; agencyName?: string; eyebrow?: string } = {}) {
   const { data, isLoading } = useUsVisaPublicInfo(!presentation);
   const waits = data?.interview_wait_times ?? null;
   const [selected, setSelected] = useState(CITIES[0].key);
@@ -59,7 +59,7 @@ export function UsVisaHomeTeaser({ presentation = false, agencyName = "Curti Via
           />
           <div data-visa-intro="">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--brand-primary)] wl-kicker">
-              Visto americano
+              {eyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-semibold leading-tight text-foreground md:text-4xl">
               Quanto tempo falta para a sua entrevista?

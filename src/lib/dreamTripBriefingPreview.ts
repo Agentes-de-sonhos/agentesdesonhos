@@ -6,6 +6,8 @@ import { deriveTertiaryColor } from "@/lib/brandTheme";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import type { AgencySiteProfile } from "@/lib/agencySiteProfile";
 
+export const DREAM_TRIP_INSTAGRAM_URL = "https://www.instagram.com/dream_trip_viagens/";
+export const DREAM_TRIP_FACEBOOK_URL = "https://www.facebook.com/people/Dream-Trip-Viagens/100090011755005/";
 export const DREAM_TRIP_PREVIEW_JOB_ID = "briefing-13-v1";
 export const DREAM_TRIP_PREVIEW_HOST = "briefing-13-v1.preview.local";
 export const DREAM_TRIP_PREVIEW_PATH = `/ads-briefing-preview/${DREAM_TRIP_PREVIEW_JOB_ID}`;
@@ -26,7 +28,7 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
     navDensity: imm.navDensity, hideHeaderBlog: true,
     alternateSurfaces: true, compactSectionSpacing: true, destinationsFixedOrder: true,
     featuredExperience: undefined, dmc: undefined, credentials: undefined, team: undefined,
-    testimonials: undefined, visaHome: false, inspirationDialog: undefined,
+    testimonials: undefined, visaHome: true, inspirationDialog: undefined,
     newsletterMedia: { src: newsletterWing.url, alt: "Asa de avião vista da janela durante o voo" },
     sections: {
       ...STANDARD_SECTIONS, flights: false, offers: false, blog: false, dmc: false,
@@ -114,8 +116,11 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
       faq: { kicker: "ANTES DE SOLICITAR", title: "Perguntas frequentes" },
     },
     footer: { description: "Consultoria de viagens nacionais e internacionais sob medida.", address: "Canoinhas/SC", showLocation: true,
-      whatsapp: "(47) 99961-8124", email: "comercial@dreamtripviagens.com.br", instagram: "https://www.instagram.com/dream_trip_viagens/", phoneHidden: true, legalLinksDisabled: true },
-    socialStrip: { title: "Acompanhe a Dream Trip", links: [{ network: "instagram", url: "https://www.instagram.com/dream_trip_viagens/" }] },
+      whatsapp: "(47) 99961-8124", email: "comercial@dreamtripviagens.com.br", instagram: DREAM_TRIP_INSTAGRAM_URL, phoneHidden: true, legalLinksDisabled: true },
+    socialStrip: { title: "Siga-nos nas redes", links: [
+      { network: "instagram", url: DREAM_TRIP_INSTAGRAM_URL },
+      { network: "facebook", url: DREAM_TRIP_FACEBOOK_URL },
+    ] },
     seo: { title: "Prévia — Dream Trip Viagens", description: "Viagens nacionais, Orlando em família, cruzeiros e roteiros sob medida. Prévia para revisão." },
   }, name);
 }

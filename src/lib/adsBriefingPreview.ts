@@ -2903,7 +2903,7 @@ ADS_PREVIEW_FIXTURES[DREAM_TRIP_PREVIEW_JOB_ID] = {
   strictBackendBlock: true,
   notice: "Dream Trip Viagens · prévia para revisão · imagens ilustrativas · sem envio",
   documentTitle: "Prévia — Dream Trip Viagens",
-  pages: { dmc: false, editorial: false, xcaret: null, visa: false, orlandoTickets: true, resorts: { title: "Resorts no Brasil com a Dream Trip" } },
+  pages: { dmc: false, editorial: false, xcaret: null, visa: true, orlandoTickets: true, resorts: { title: "Resorts no Brasil com a Dream Trip" } },
 };
 
 ADS_PREVIEW_FIXTURES[REQUINTE_PREVIEW_JOB_ID] = {
