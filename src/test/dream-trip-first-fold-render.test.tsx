@@ -68,6 +68,18 @@ describe("primeira dobra no ponto de entrada de cada prévia", () => {
         expect(visa.getByText("A consultar")).toBeVisible();
       }
 
+      if (n === 13) {
+        const highlights = within(r.container.querySelector<HTMLElement>("#destinos")!);
+        expect(highlights.getByRole("heading", { name: "Qual destino combina com a sua próxima viagem?" })).toBeVisible();
+        expect(highlights.queryByRole("heading", { name: "Por onde você quer começar?" })).not.toBeInTheDocument();
+        fireEvent.click(highlights.getByRole("button", { name: "Créditos das fotos" }));
+        const credits = within(document.body).getByRole("dialog", { name: "Créditos das fotos" });
+        const creditsPanel = within(credits);
+        expect(creditsPanel.getAllByRole("link", { name: "Fonte" })).toHaveLength(6);
+        expect(creditsPanel.getByText("Gustavocrocha")).toBeVisible();
+        expect(creditsPanel.getByText("Dpalma01")).toBeVisible();
+        fireEvent.click(creditsPanel.getByRole("button", { name: "Fechar créditos das fotos" }));
+      }
       expectCruiseSeason(r.container);
       const news = within(r.container.querySelector<HTMLElement>("#novidades")!);
       const cta = news.getByRole("button", { name: "Quero receber novidades" });

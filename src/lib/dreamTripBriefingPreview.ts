@@ -80,7 +80,7 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
       { key: "rio-de-janeiro", label: "RIO DE JANEIRO", title: "Rio de Janeiro", text: "Combine praia, paisagem e passeios urbanos de acordo com os dias da sua viagem.", image: "dreamTripRio", service: "pacotes", enabled: true, order: 3 },
       { key: "buenos-aires", label: "ARGENTINA", title: "Buenos Aires", text: "Bairros para caminhar, cafés, gastronomia e experiências para uma viagem a dois.", image: "dreamTripBuenosAires", service: "pacotes", enabled: true, order: 4 },
       { key: "santiago", label: "CHILE", title: "Santiago", text: "Cidade, vinícolas e Andes: escolha os passeios conforme a estação e o tempo disponível.", image: "dreamTripSantiago", service: "pacotes", enabled: true, order: 5 },
-      { key: "caribe-mexico", label: "CARIBE E MÉXICO", title: "Caribe e México", text: "Compare praias, resorts e experiências para férias em família ou lua de mel.", image: "cancun", service: "pacotes", enabled: true, order: 6 },
+      { key: "caribe-mexico", label: "CARIBE E MÉXICO", title: "Caribe e México", text: "Compare praias, resorts e experiências para férias em família ou lua de mel.", image: "dreamTripCancun", service: "pacotes", enabled: true, order: 6 },
     ],
     authority: {
       kicker: "CRUZEIROS", sectionLabel: "Cruzeiros", title: "Descubra o próximo destino pelo mar",
@@ -120,7 +120,7 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
       { q: "Tenho suporte se acontecer algum imprevisto?", a: "A agência acompanha a viagem e ajuda a avaliar alternativas quando surge um imprevisto." },
     ],
     copy: {
-      destinations: { kicker: "DESTAQUES DA DREAM TRIP", title: "Por onde você quer começar?", subtitle: "Uma seleção de destinos para inspirar o seu roteiro. Imagens ilustrativas." },
+      destinations: { kicker: "DESTAQUES DA DREAM TRIP", title: "Qual destino combina com a sua próxima viagem?", subtitle: "Das piscinas naturais de Porto de Galinhas aos cafés de Buenos Aires, explore os destinos que a Dream Trip selecionou para inspirar seu roteiro." },
       differentials: { kicker: "POR QUE VIAJAR CONOSCO", title: "Planejamento cuidadoso, atendimento próximo" },
       concierge: { kicker: "COMO FUNCIONA", title: "Da primeira conversa à volta para casa" },
       faq: { kicker: "ANTES DE SOLICITAR", title: "Perguntas frequentes" },

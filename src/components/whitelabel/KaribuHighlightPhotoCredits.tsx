@@ -3,8 +3,8 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, Di
 
 import type { KaribuHighlightPhoto } from "@/lib/karibuTravelHighlights";
 
-/** Uses the Bagagem na Mão photo-credit pattern, scoped to Karibu. */
-export function KaribuHighlightPhotoCredits({ photos }: { photos: KaribuHighlightPhoto[] }) {
+/** Shared gallery credit dialog, with tenant-specific captions and attribution. */
+export function KaribuHighlightPhotoCredits({ photos, agencyName = "Karibu Turismo", showEdits = false }: { photos: KaribuHighlightPhoto[]; agencyName?: string; showEdits?: boolean }) {
   if (photos.length === 0) return null;
   return (
     <Dialog>
@@ -16,7 +16,7 @@ export function KaribuHighlightPhotoCredits({ photos }: { photos: KaribuHighligh
       <DialogContent hideClose className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl bg-white">
         <DialogHeader className="pr-5">
           <DialogTitle>Créditos das fotos</DialogTitle>
-          <DialogDescription>Imagens da seção Destaques da Karibu Turismo.</DialogDescription>
+          <DialogDescription>Imagens da seção Destaques da {agencyName}.</DialogDescription>
         </DialogHeader>
         <DialogClose aria-label="Fechar créditos das fotos" className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
           <X className="size-4" aria-hidden="true" />
@@ -30,14 +30,14 @@ export function KaribuHighlightPhotoCredits({ photos }: { photos: KaribuHighligh
                 {photo.caption && <p className="text-muted-foreground">{photo.caption}</p>}
                 <p className="text-muted-foreground">{photo.author}</p>
                 <div className="flex flex-wrap gap-x-2">
-                  {photo.source && <a className="underline underline-offset-2" href={photo.source} target="_blank" rel="noopener noreferrer">Fonte</a>}
-                  {photo.licenseUrl && <a className="underline underline-offset-2" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.license}</a>}
+                  {photo.source && <a className="underline underline-offset-2" href={photo.source} data-highlight-photo-credit={showEdits ? "" : undefined} target="_blank" rel="noopener noreferrer">Fonte</a>}
+                  {photo.licenseUrl && <a className="underline underline-offset-2" href={photo.licenseUrl} data-highlight-photo-credit={showEdits ? "" : undefined} target="_blank" rel="noopener noreferrer">{photo.license}</a>}
                 </div>
               </div>
             </li>
           ))}
         </ul>
-        <p className="text-xs text-muted-foreground">O enquadramento das imagens nos destaques pode variar.</p>
+        <p className="text-xs text-muted-foreground">{showEdits ? "Fotografias redimensionadas para a web, com ajustes de enquadramento nos cartões." : "O enquadramento das imagens nos destaques pode variar."}</p>
       </DialogContent>
     </Dialog>
   );

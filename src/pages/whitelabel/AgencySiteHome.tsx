@@ -3,6 +3,7 @@ import { KaribuVilaGale } from "@/components/whitelabel/KaribuTravelSections";
 import { KARIBU_TRAVEL_PHOTOS, karibuHighlightPhotoRows } from "@/lib/karibuTravelHighlights";
 import { standardFlightAgency, usesSiteStandard } from "@/lib/siteStandard";
 import { BagagemHighlightPhotoCredits } from "@/components/whitelabel/BagagemHighlightPhotoCredits";
+import { dreamTripHighlightPhotoRows } from "@/lib/dreamTripHighlightPhotos";
 import { KaribuHighlightPhotoCredits } from "@/components/whitelabel/KaribuHighlightPhotoCredits";
 import bagagemMendozaVendimia from "@/assets/elas-viajam/mendoza-vendimia-2027-0.webp.asset.json";
 import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
@@ -229,10 +230,11 @@ const DESTINATION_IMAGES: Record<string, string> = {
   // Palácio Belvedere, Viena — Alessio Medini / Pexels (https://www.pexels.com/photo/belvedere-palace-5997778/; https://www.pexels.com/license/).
   immViennaNight: "/imm/viena-belvedere-medini-5997778.webp",
   immCruise: "/imm/hero-cruzeiros.jpg",
-  dreamTripPorto: "/dream-trip/porto-de-galinhas.webp",
-  dreamTripNatal: "/pilotos/voo-hotel/photos/nat.webp",
-  dreamTripRio: "/pilotos/voo-hotel/photos/sdu.webp",
-  dreamTripBuenosAires: "/pilotos/voo-hotel/photos/aep.webp",
+  dreamTripPorto: "/dream-trip/destaques/porto-de-galinhas.webp",
+  dreamTripNatal: "/dream-trip/destaques/natal.webp",
+  dreamTripRio: "/dream-trip/destaques/rio-de-janeiro.webp",
+  dreamTripBuenosAires: "/dream-trip/destaques/buenos-aires.webp",
+  dreamTripCancun: "/pilotos/voo-hotel/photos/cun.webp",
   dreamTripSantiago: "/pilotos/voo-hotel/photos/scl.webp",
   // Machu Picchu: Brian Yang / Unsplash (DjfB4iRdF9g), landscape crop.
   immMachuPicchu: "/imm/machu-picchu-brian-yang.webp",
@@ -1511,6 +1513,7 @@ export default function AgencySiteHome({
                 </div>
                 {bagagemOfficial && <BagagemHighlightPhotoCredits images={DESTINATION_IMAGES} />}
                 {karibu && <KaribuHighlightPhotoCredits photos={karibuHighlightPhotoRows(destinations, DESTINATION_IMAGES)} />}
+                {profile.key === "dreamTripBriefing13" && <KaribuHighlightPhotoCredits agencyName={name} photos={dreamTripHighlightPhotoRows(destinations, DESTINATION_IMAGES)} showEdits />}
                 {profile.key === "mundoEmCoresBriefing14" && (
                   <p className="mt-3 text-right text-[11px] text-muted-foreground">Fotos do navio e da neve: Norwegian Cruise Line e Club Med.</p>
                 )}
