@@ -4,8 +4,8 @@ import { useAuth } from "@/hooks/useAuth";
 
 /**
  * Piloto "Montar orçamento com IA".
- * UI aparece só quando: host de preview técnico + o servidor (modo "status", sem IA/sem contador) confirma eligible=true.
- * Não depende de papel admin; o servidor bloqueia qualquer outra conta.
+ * Os modais legados aparecem só na prévia e com legacyEligible=true; o chat usa eligible.
+ * O servidor valida acesso e cota; o chat não depende de lista individual.
  */
 export const QUOTE_AI_PILOT_KEY = "quote_ai_pilot";
 
@@ -23,22 +23,35 @@ export function readQuoteAiPilotFlag(): string | null {
   try { return window.localStorage.getItem(QUOTE_AI_PILOT_KEY); } catch { return null; }
 }
 
-/** Consulta o status somente se host e flag local permitirem (evita chamadas para usuários comuns). */
-export function useQuoteAiPilot(): boolean {
-  const host = typeof window !== "undefined" ? window.location.hostname : "";
+/** O novo chat é liberado pelo servidor, sem restrição de host ou lista individual. */
+export function isQuoteAiBetaEnabled(eligible: boolean | undefined): boolean {
+  return eligible === true;
+}
+
+function useQuoteAiStatus() {
   const { user } = useAuth();
-  const precheck = isPilotPreviewHost(host) && !!user;
   const { data } = useQuery({
     queryKey: ["quote-ai-pilot-status", user?.id],
-    enabled: precheck,
+    enabled: !!user,
     staleTime: 5 * 60_000,
     refetchOnWindowFocus: false,
     retry: false,
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke("quote-ai-compose", { body: { mode: "status" } });
-      if (error) return false;
-      return (data as { eligible?: boolean } | null)?.eligible === true;
+      if (error) return null;
+      return data as { eligible?: boolean; legacyEligible?: boolean } | null;
     },
   });
-  return isQuoteAiPilotEnabled({ host, eligible: data });
+  return user ? data : null;
+}
+
+export function useQuoteAiBeta(): boolean {
+  return isQuoteAiBetaEnabled(useQuoteAiStatus()?.eligible);
+}
+
+/** Os modais antigos continuam isolados na prévia e na lista original. */
+export function useQuoteAiPilot(): boolean {
+  const host = typeof window !== "undefined" ? window.location.hostname : "";
+  const data = useQuoteAiStatus();
+  return isQuoteAiPilotEnabled({ host, eligible: data?.legacyEligible });
 }

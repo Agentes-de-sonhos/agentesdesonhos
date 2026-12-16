@@ -49,3 +49,7 @@
 - [x] Exigir login e acesso válido no Raio-X de hotéis.
 - [x] Remover o leitor de cartões do painel, das rotas e do servidor.
 - [x] Apagar os 19 cartões lidos, os links de acesso rápido e as funções do leitor no banco (tabelas vazias e sem acesso).
+
+## Criar orçamento com IA — Em teste
+- [x] Liberar o novo chat para contas autenticadas com acesso válido, preservando cotas e o piloto antigo.
+- [x] Conferir botão, navegação e etiqueta em desktop/mobile, 32 testes e autorização 200/401; implantar somente quote-ai-compose.

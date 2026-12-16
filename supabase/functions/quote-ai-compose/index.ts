@@ -1,5 +1,5 @@
 /**
- * quote-ai-compose — PILOTO NÃO PUBLICADO (somente administradores).
+ * quote-ai-compose — chat em teste para contas autenticadas com acesso válido.
  *
  * mode "compose":  descrição livre (texto/ditado) → blocos de serviço no MESMO
  *                  formato do importador de pacote completo (prévia; nada é gravado).
@@ -7,13 +7,15 @@
  *                  (para comparação campo a campo no frontend).
  *
  * mode "status":   somente leitura, sem IA e sem contador → { eligible, enabled }.
- * Segurança/custo: kill switch QUOTE_AI_PILOT_ENABLED + allowlist QUOTE_AI_PILOT_ALLOWED_USER_IDS (sem papel admin), check_ai_usage, limite diário
+ * Segurança/custo: desligamento explícito QUOTE_AI_PILOT_ENABLED=false, acesso válido e check_ai_usage.
+ * Modos legados mantêm QUOTE_AI_PILOT_ALLOWED_USER_IDS e ativação explícita.
  * sem limite diário durante o teste (uso apenas registrado).
  * Não grava orçamento, não envia mensagens.
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { validateQuoteMaterials } from "../_shared/quoteAiAttachments.ts";
 import { callProposalModel } from "./proposalModel.ts";
+import { quoteAiAccess } from "./access.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -165,9 +167,9 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Método não permitido." }, 405);
 
   try {
-    // KILL SWITCH: desligado por padrão. Só funciona com config explícita no servidor.
-    // Autorização = allowlist explícita de auth user.id (NÃO depende de papel admin).
-    const enabled = Deno.env.get("QUOTE_AI_PILOT_ENABLED") === "true";
+    // O novo chat abre para contas válidas; false continua sendo o desligamento global.
+    // A lista individual continua restrita aos modos legados.
+    const switchValue = Deno.env.get("QUOTE_AI_PILOT_ENABLED");
     const allow = new Set((Deno.env.get("QUOTE_AI_PILOT_ALLOWED_USER_IDS") || "").split(",").map((x) => x.trim()).filter(Boolean));
 
     let body: any;
@@ -181,18 +183,22 @@ Deno.serve(async (req) => {
     const { data: u, error: uErr } = await admin.auth.getUser(auth.slice(7));
     if (uErr || !u?.user) return json({ error: "Sessão inválida. Faça login novamente." }, 401);
     const userId = u.user.id;
-    const eligible = enabled && allow.has(userId);
-
-    // STATUS: somente leitura — sem IA, sem contador, sem revelar allowlist/IDs.
-    if (mode === "status") return json({ eligible, enabled: eligible });
-
-    if (!eligible) return json({ error: "Recurso em teste, indisponível." }, 403);
-
-    // check_ai_usage usa auth.uid(): precisa ser chamado com a sessão do próprio usuário.
     const userClient = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, {
       auth: { persistSession: false },
       global: { headers: { Authorization: auth } },
     });
+    const { data: platformAccess, error: accessError } = await userClient.rpc("has_platform_access");
+    const { eligible, legacyEligible } = quoteAiAccess({
+      switchValue, legacyAllowed: allow.has(userId),
+      platformAccess: !accessError && platformAccess === true,
+    });
+
+    // STATUS: somente leitura — sem IA, sem consumo da cota nem exposição de IDs.
+    if (mode === "status") return json({ eligible, enabled: eligible, legacyEligible });
+    if (!["proposal", "compose", "document"].includes(mode)) return json({ error: "Modo inválido." }, 400);
+    if (!(mode === "proposal" ? eligible : legacyEligible)) return json({ error: "Recurso em teste, indisponível." }, 403);
+
+    // Mantém a cota oficial com a sessão do próprio usuário, inclusive equipes.
     const { data: canUse, error: cErr } = await userClient.rpc("check_ai_usage", { _user_id: userId });
     if (cErr || canUse !== true) return json({ error: "Cota de IA indisponível." }, 429);
 

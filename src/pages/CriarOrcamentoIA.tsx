@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { prepareQuoteFile, type QuoteAiMaterial } from "@/lib/quoteAiFiles";
 import { validateQuoteMaterials } from "../../supabase/functions/_shared/quoteAiAttachments";
-import { useQuoteAiPilot } from "@/lib/quoteAiPilot";
+import { useQuoteAiBeta } from "@/lib/quoteAiPilot";
 import { savePending, type PendingService } from "@/lib/quoteAiPending";
 import { persistAiServices } from "@/lib/quoteAiPersist";
 import { attachHotelPhotos, destinationCover } from "@/lib/quoteAiMedia";
@@ -38,7 +38,7 @@ export default function CriarOrcamentoIA() {
   const { createQuote } = useQuotes();
   const [clientOpen, setClientOpen] = useState(false);
   const [client, setClient] = useState<{ id: string; name: string } | null>(null);
-  const enabled = useQuoteAiPilot();
+  const enabled = useQuoteAiBeta();
   const [messages, setMessages] = useState<Msg[]>([{ role: "assistant", content: OPENING }]);
   const [materials, setMaterials] = useState<Material[]>([]);
   const [input, setInput] = useState("");
@@ -377,8 +377,8 @@ export default function CriarOrcamentoIA() {
                 </DialogFooter>
               </DialogContent>
             </Dialog>
-            <h1 className="text-2xl font-semibold">Criar orçamento com IA <Badge variant="outline" className="ml-2 align-middle">teste</Badge></h1>
-            <p className="text-sm text-muted-foreground">Nada é gravado até você clicar em Criar orçamento.</p>
+            <h1 className="text-2xl font-semibold">Criar orçamento com IA <Badge variant="outline" className="ml-2 align-middle">Em teste</Badge></h1>
+            <p className="text-sm text-muted-foreground">Recurso em teste: revise os serviços e valores antes de confirmar. Nada é gravado até você clicar em Criar orçamento.</p>
           </div>
           <Button variant="ghost" onClick={() => navigate("/ferramentas-ia/gerar-orcamento")}>Cancelar</Button>
         </div>

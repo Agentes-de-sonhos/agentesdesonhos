@@ -55,7 +55,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { ServiceModal } from "@/components/quote/ServiceModal";
 import { FullPackageImportModal, type FullPackageImportResult } from "@/components/quote/full-package-import/FullPackageImportModal";
 import { QuoteAiComposeDialog } from "@/components/quote/ai-compose/QuoteAiComposeDialog";
-import { useQuoteAiPilot } from "@/lib/quoteAiPilot";
+import { useQuoteAiBeta, useQuoteAiPilot } from "@/lib/quoteAiPilot";
 import { savePending, bindPending, pendingFor, takePending, clearPending } from "@/lib/quoteAiPending";
 import { QuoteSettingsModal, type QuoteSettingsStep } from "@/components/quote/QuoteSettingsModal";
 import { DocumentSignatureCard } from "@/components/quote/QuoteSignatureCard";
@@ -461,6 +461,7 @@ export default function GerarOrcamento() {
   const [aiPendingTick, setAiPendingTick] = useState(0);
   const [applyingAiPending, setApplyingAiPending] = useState(false);
   const aiPilotOn = useQuoteAiPilot();
+  const aiBetaOn = useQuoteAiBeta();
   // "Criar com IA": prévia aprovada no chat chega por sessionStorage (serviços já em quoteAiPending).
   useEffect(() => {
     try {
@@ -1353,7 +1354,7 @@ export default function GerarOrcamento() {
             <TabsContent value="create" className="mt-5">
               <Card className="max-w-3xl rounded-2xl border-border/60 bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
                 <CardHeader className="px-6 py-5 border-b border-border/60 bg-muted/20">
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:flex-wrap">
                     <div className="min-w-0">
                       <CardTitle className="text-lg font-semibold tracking-tight">Novo Orçamento</CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
@@ -1361,10 +1362,11 @@ export default function GerarOrcamento() {
                       </p>
                     </div>
                     <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-                      {aiPilotOn && (
+                      {aiBetaOn && (
                         <Button type="button" size="sm" className="h-9 rounded-lg" onClick={() => navigate("/ferramentas-ia/criar-orcamento-ia")}>
                           <Sparkles className="h-4 w-4" />
-                          Criar com IA
+                          Criar orçamento com IA
+                          <Badge variant="outline" className="border-current text-current">Em teste</Badge>
                         </Button>
                       )}
                       {aiPilotOn && (
