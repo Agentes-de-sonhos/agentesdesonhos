@@ -3353,6 +3353,39 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 /* Logo enviado tem fundo branco: no rodapé em degradê ele se funde à superfície. */
 .wl-std-viajenamagia footer img { mix-blend-mode: multiply; }
 
+/* Dream Trip: mesma escala tipográfica da Viaje na Magia, sem herdar sua paleta. */
+.wl-std-dream-trip :is(h1, h2, h3) { font-family: Manrope, sans-serif; }
+.wl-editorial.wl-site-base.wl-std-dream-trip #topo h1,
+.wl-editorial.wl-site-base.wl-std-dream-trip #cotacao > div > h2 {
+  font-weight: 600 !important;
+}
+@media (max-width: 767px) {
+  .wl-std-dream-trip #topo h1 { font-size: 26px; text-shadow: none !important; }
+  .wl-std-dream-trip #topo h1 + p { display: none; }
+}
+
+/* Solicitador das três prévias: mesmo formato e interação, cor da própria agência. */
+.wl-editorial #cotacao .wl-qq-submit[data-standard-briefing-request] {
+  background-color: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  color: #fff !important;
+  border-radius: 0.75rem !important;
+  min-height: 3rem;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: translate 180ms ease-out !important;
+}
+.wl-editorial #cotacao .wl-qq-submit[data-standard-briefing-request] svg { color: currentColor !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wl-editorial #cotacao .wl-qq-submit[data-standard-briefing-request]:hover:not(:disabled) {
+    translate: 0 -2px;
+  }
+}
+.wl-editorial #cotacao .wl-qq-submit[data-standard-briefing-request]:focus-visible {
+  outline: 2px solid var(--std-deep, hsl(var(--primary))) !important;
+  outline-offset: 3px;
+}
+
 /* Blessing: apresentação neutra enquanto logo e paleta oficial aguardam envio. */
 .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-blessing {
   --bagagem-turquoise: #0f1729;

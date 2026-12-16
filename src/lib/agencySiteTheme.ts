@@ -138,7 +138,9 @@ export function siteThemeRootClass(hostname?: string | null): string {
     // O Mundo em Cores: acabamento claro próprio, só no host da prévia.
     const h = normalizeHost(hostname);
     const extra =
-      h === "briefing-31-v1.preview.local"
+      h === "briefing-13-v1.preview.local"
+        ? " wl-std-dream-trip"
+        : h === "briefing-31-v1.preview.local"
         ? " wl-mundo wl-bagagem-official wl-std-blessing"
         : h === "briefing-27-v1.preview.local" || h === "viajenamagia.com.br" || h === "www.viajenamagia.com.br"
         ? " wl-mundo wl-bagagem-official wl-std-viajenamagia"

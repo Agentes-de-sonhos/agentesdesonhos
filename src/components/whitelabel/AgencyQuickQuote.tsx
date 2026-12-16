@@ -1,3 +1,4 @@
+import { usesStandardBriefingRequest } from "@/lib/briefingFirstFold";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Plane, BedDouble, Car, Bus, Ticket, ShieldCheck, Ship, Compass, ArrowRight,
@@ -67,6 +68,7 @@ export function AgencyQuickQuote({
   copy,
 }: AgencyQuickQuoteProps) {
   const service = useMemo(() => serviceByKey(activeKey), [activeKey]);
+  const standardBriefingRequest = usesStandardBriefingRequest(hostname);
   const editorial = isEditorialTheme(hostname);
   const compactLabels = isMundoSeoHost(hostname);
   const railWrapRef = useRef<HTMLDivElement | null>(null);
@@ -357,6 +359,7 @@ export function AgencyQuickQuote({
 
           <Button
             size="lg"
+            data-standard-briefing-request={standardBriefingRequest || undefined}
             className={cn(
               // No celular o botão ocupa a linha inteira das duas colunas.
               "col-span-2 w-full min-w-0 whitespace-nowrap px-4 lg:col-span-1",
@@ -366,7 +369,7 @@ export function AgencyQuickQuote({
             )}
             onClick={startJourney}
           >
-            {copy?.submitLabel ?? "Solicitar"} <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
+            {standardBriefingRequest ? "Solicitar" : copy?.submitLabel ?? "Solicitar"} <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
           </Button>
         </div>
 

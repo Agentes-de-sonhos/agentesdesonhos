@@ -29,6 +29,12 @@ describe("primeira dobra no ponto de entrada de cada prévia", () => {
       expect(within(hero).queryByRole("button", { name: /planejar minha viagem/i })).not.toBeInTheDocument();
       const request = r.container.querySelector<HTMLElement>("#cotacao")!;
       expect(within(request).getByRole("heading", { name: "Por onde você quer começar?" })).toBeVisible();
+      if (n !== 27) {
+        expect(within(request).getByRole("button", { name: "Solicitar" })).toHaveAttribute("data-standard-briefing-request", "true");
+      } else {
+        expect(request.querySelector("[data-standard-briefing-request]")).toBeNull();
+      }
+      if (n === 13) expect(hero.closest(".wl-std-dream-trip")).not.toBeNull();
     } finally {
       r.unmount();
       cache.clear();
