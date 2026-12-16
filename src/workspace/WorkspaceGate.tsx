@@ -26,8 +26,18 @@ interface Props {
  */
 export function WorkspaceGate({ children }: Props) {
   const { user, loading: authLoading } = useAuth();
-  const { role, loading: roleLoading } = useUserRole();
-  const { plan, loading: subLoading, hasFeature } = useSubscription();
+  const { role, loading: roleLoading, refetch: refetchRole } = useUserRole();
+  const { plan, loading: subLoading, hasFeature, refetch: refetchSubscription } = useSubscription();
+  const [retrying, setRetrying] = useState(false);
+  const retryChecks = async () => {
+    if (retrying) return;
+    setRetrying(true);
+    try {
+      await Promise.allSettled([refetchRole(), refetchSubscription()]);
+    } finally {
+      setRetrying(false);
+    }
+  };
   const { can, loading: permLoading } = usePermissions();
   const pinnedGuard = useMemo(
     () => buildPlatformPinnedGuard({ can, hasFeature }),
@@ -78,7 +88,13 @@ export function WorkspaceGate({ children }: Props) {
   }, [authLoading, decision, plan, role, roleLoading, subLoading, user]);
 
   if (!decision) {
-    return <LoadingScreen />;
+    // Never choose a router from an unresolved role/plan. Recovery retries the
+    // same checks instead of bypassing them or resetting the entire page.
+    return <LoadingScreen
+      escalatedMessage="A conexão está demorando mais que o esperado. Você pode aguardar ou tentar novamente sem sair desta página."
+      onRetry={authLoading ? undefined : retryChecks}
+      retrying={retrying}
+    />;
   }
 
   if (!decision.workspace) {

@@ -62,3 +62,8 @@
 - [x] Implementar conversa livre com prévia (cidades, noites, linha da viagem) e geração pelo editor atual após confirmação.
 - [x] Conferir regras (13 testes), autorização 200/401, conversas reais no computador e celular; implantar só itinerary-ai-compose, sem publicar o app.
 - [ ] Gerar um roteiro real de ponta a ponta pelo chat: depende de Fernando escolher um cliente para o teste.
+
+## Recuperação de carregamento
+- [x] Aumentar a tolerância do aviso para 12 segundos e permitir repetir as verificações sem contornar o acesso.
+- [x] Acelerar a ordenação de orçamentos e conferir o plano de leitura após a alteração (12,092 ms → 0,476 ms no teste de 100 linhas; não mede a página inteira).
+- [x] Conferir espera, recuperação e entrada normal com 17 testes e navegador na conta de Fernando, sem publicar.

@@ -8,6 +8,9 @@ interface Props {
   /** Message shown after `escalateAfterMs` if still loading. */
   escalatedMessage?: string;
   escalateAfterMs?: number;
+  /** Retry the pending checks without resetting the page. */
+  onRetry?: () => void;
+  retrying?: boolean;
 }
 
 const INTERNAL_PREFIXES = /^\/(dashboard|admin|auth|ferramentas-ia|crm|financeiro|gestao|meu-|minha-|configuracoes|comunidade|planos)/;
@@ -30,7 +33,9 @@ function isPublicClientPath(): boolean {
 export function LoadingScreen({
   message = "Carregando sua área...",
   escalatedMessage = "Ainda estamos carregando seus dados. Tente atualizar a página se demorar muito.",
-  escalateAfterMs = 6000,
+  escalateAfterMs = 12000,
+  onRetry,
+  retrying = false,
 }: Props) {
   const managedStartup = useManagedAgencyStartup();
   const [escalated, setEscalated] = useState(false);
@@ -61,10 +66,11 @@ export function LoadingScreen({
         {escalated && (
           <button
             type="button"
-            onClick={() => window.location.reload()}
+            onClick={onRetry ?? (() => window.location.reload())}
+            disabled={retrying}
             className="text-xs text-primary hover:underline"
           >
-            Atualizar a página
+            {onRetry ? (retrying ? "Tentando novamente..." : "Tentar novamente") : "Atualizar a página"}
           </button>
         )}
       </div>

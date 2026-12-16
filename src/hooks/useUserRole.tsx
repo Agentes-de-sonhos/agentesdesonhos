@@ -7,7 +7,7 @@ export type AppRole = "admin" | "agente" | "promotor" | "fornecedor";
 export function useUserRole() {
   const { user } = useAuth();
 
-  const { data: role = null, isLoading: loading } = useQuery({
+  const { data: role = null, isLoading: loading, refetch } = useQuery({
     queryKey: ["user-role", user?.id],
     queryFn: async () => {
       if (!user) return null;
@@ -34,5 +34,5 @@ export function useUserRole() {
   const isAgente = role === "agente";
   const isFornecedor = role === "fornecedor";
 
-  return { role, loading, isAdmin, isAgente, isFornecedor };
+  return { role, loading, isAdmin, isAgente, isFornecedor, refetch };
 }

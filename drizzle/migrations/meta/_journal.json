@@ -666,6 +666,13 @@
       "when": 1797437020472,
       "tag": "0094_quote_price_basis",
       "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1797451165284,
+      "tag": "0095_quotes_created_at_read_index",
+      "breakpoints": true
     }
   ]
 }
