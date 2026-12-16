@@ -1,5 +1,6 @@
 import newsletterWing from "@/assets/whitelabel/mundo-newsletter-wing.jpg.asset.json";
 import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
+import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
 import { STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { buildGoldStandardProfile } from "@/lib/goldStandardSiteTemplate";
 import { deriveTertiaryColor } from "@/lib/brandTheme";
@@ -37,17 +38,26 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
       authority: { enabled: true, order: 4 }, team: false, credentials: false,
       avaliacoes: false, testimonials: false, newsletter: { enabled: true, order: 99 },
     },
+    cruiseSeasonInNav: false,
     nav: [
       { label: "Início", to: "/" },
       { label: "Destaques", to: "/#destinos" },
-      { label: "Especialidades", to: "/ingressos-orlando", children: [
-        { label: "Orlando em família", to: "/ingressos-orlando" },
+      { label: "Especialidades", to: "/#ingressos-orlando", children: [
+        { label: "Orlando", to: "/#ingressos-orlando", children: [
+          { label: "Disney", to: "/disney" },
+          { label: "Universal", to: "/universal" },
+          { label: "Parques e experiências", to: "/#ingressos-orlando" },
+        ] },
+        { label: "Cruzeiros", to: "/#autoridade", children: [
+          BAGAGEM_DISNEY_MENU,
+          { label: "Temporada Brasileira 26/27", to: "/cruzeiros/temporada-brasileira-2026-2027" },
+        ] },
         { label: "Resorts no Brasil", to: "/resorts-brasil" },
-        { label: "Cruzeiros", to: "/cruzeiros/encontre-seu-cruzeiro" },
       ] },
       { label: "Sobre", to: "/#sobre", children: [
-        { label: "Quem cuida da sua viagem", to: "/#sobre" },
+        { label: "Quem somos", to: "/#sobre" },
         { label: "Como funciona", to: "/#atendimento" },
+        { label: "Depoimentos de clientes", to: "/depoimentos" },
         { label: "Perguntas frequentes", to: "/#faq" },
       ] },
     ],

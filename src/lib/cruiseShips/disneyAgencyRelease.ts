@@ -4,7 +4,7 @@ export const BAGAGEM_DISNEY_SHIPS = ["magic", "wonder", "dream", "fantasy", "wis
 /** Agências com opt-in explícito (hosts oficiais e a prévia técnica de cada uma). */
 const DISNEY_SHIP_HOSTS = [
   "omundoemcores.com.br", "www.omundoemcores.com.br",
-  "briefing-31-v1.preview.local",
+  "briefing-31-v1.preview.local", "briefing-13-v1.preview.local",
   "briefing-27-v1.preview.local", "viajenamagia.com.br", "www.viajenamagia.com.br",
   "briefing-26-v1.preview.local",
   "briefing-30-v1.preview.local",
