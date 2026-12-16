@@ -57,3 +57,8 @@
 ## Criar carteira com IA
 - [x] Implementar chat com orçamento ou documentos, prévia e confirmação sem alterar o fluxo manual.
 - [x] Conferir regras, autorização, anexos e navegação desktop/mobile; implantar só wallet-ai-compose, sem publicar o app.
+
+## Criar roteiro com IA
+- [x] Implementar conversa livre com prévia (cidades, noites, linha da viagem) e geração pelo editor atual após confirmação.
+- [x] Conferir regras (13 testes), autorização 200/401, conversas reais no computador e celular; implantar só itinerary-ai-compose, sem publicar o app.
+- [ ] Gerar um roteiro real de ponta a ponta pelo chat: depende de Fernando escolher um cliente para o teste.

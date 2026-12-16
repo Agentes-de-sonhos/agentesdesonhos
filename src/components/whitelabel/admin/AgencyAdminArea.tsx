@@ -42,6 +42,7 @@ const GestaoClientes = lazy(() => import("@/pages/GestaoClientes"));
 const Financeiro = lazy(() => import("@/pages/Financeiro"));
 const GerarOrcamento = lazy(() => import("@/pages/GerarOrcamento"));
 const CriarCarteiraIA = lazy(() => import("@/pages/CriarCarteiraIA"));
+const CriarRoteiroIA = lazy(() => import("@/pages/CriarRoteiroIA"));
 const TripWallet = lazy(() => import("@/pages/TripWallet"));
 const CriarRoteiro = lazy(() => import("@/pages/CriarRoteiro"));
 const ModelosRoteiros = lazy(() => import("@/pages/ModelosRoteiros"));
@@ -123,6 +124,7 @@ function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalIn
     ["criar/carteira-ia", CriarCarteiraIA],
     ["criar/carteira", TripWallet],
     ["criar/carteira/:id", TripWallet],
+    ["criar/roteiro-ia", CriarRoteiroIA],
     ["criar/roteiro", CriarRoteiro],
     ["criar/roteiro/:id", CriarRoteiro],
     ["criar/modelos-roteiros", ModelosRoteiros],
@@ -154,6 +156,7 @@ function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalIn
     ["/ferramentas-ia/criar-carteira-ia", CriarCarteiraIA],
     ["/ferramentas-ia/trip-wallet", TripWallet],
     ["/ferramentas-ia/trip-wallet/:id", TripWallet],
+    ["/ferramentas-ia/criar-roteiro-ia", CriarRoteiroIA],
     ["/ferramentas-ia/criar-roteiro", CriarRoteiro],
     ["/ferramentas-ia/criar-roteiro/:id", CriarRoteiro],
     ["/ferramentas-ia/modelos-roteiros", ModelosRoteiros],

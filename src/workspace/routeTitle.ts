@@ -46,6 +46,8 @@ const ROUTE_TITLES: Record<string, string> = {
   "/reservas": "Central de Solicitações",
   "/ferramentas-ia": "Ferramentas de IA",
   "/ferramentas-ia/criar-carteira-ia": "Criar carteira com IA",
+  "/ferramentas-ia/criar-roteiro-ia": "Criar roteiro com IA",
+  "/gestao/criar/roteiro-ia": "Criar roteiro com IA",
   "/gestao/criar/carteira-ia": "Criar carteira com IA",
   "/ferramentas-ia/trip-wallet": "Carteira Digital",
   "/ferramentas-ia/gerar-orcamento": "Orçamento",

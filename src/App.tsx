@@ -59,6 +59,7 @@ const ModelosRoteiros = lazy(() => import("./pages/ModelosRoteiros"));
 const CriarConteudo = lazy(() => import("./pages/CriarConteudo"));
 const RoteiroPublico = lazy(() => import("./pages/RoteiroPublico"));
 const CriarCarteiraIA = lazy(() => import("./pages/CriarCarteiraIA"));
+const CriarRoteiroIA = lazy(() => import("./pages/CriarRoteiroIA"));
 const TripWallet = lazy(() => import("./pages/TripWallet"));
 const ViagemPublica = lazy(() => import("./pages/ViagemPublica"));
 const CarteiraPublica = lazy(() => import("./pages/CarteiraPublica"));
@@ -383,6 +384,7 @@ const App = () => {
               <Route path="/reservas/:id" element={<ProcessoReserva />} />
               <Route path="/proximas-viagens" element={<ProximasViagens />} />
               <Route path="/sorteador" element={<Sorteador />} />
+              <Route path="/ferramentas-ia/criar-roteiro-ia" element={<CriarRoteiroIA />} />
               <Route path="/ferramentas-ia/criar-roteiro" element={<CriarRoteiro />} />
               <Route path="/ferramentas-ia/criar-roteiro/:id" element={<CriarRoteiro />} />
               <Route path="/ferramentas-ia/modelos-roteiros" element={<ModelosRoteiros />} />

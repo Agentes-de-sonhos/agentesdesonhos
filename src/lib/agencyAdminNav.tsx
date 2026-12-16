@@ -39,6 +39,7 @@ export interface AdminNavPaths {
   wallet: (id?: string) => string;
   walletAi: () => string;
   itinerary: (id?: string) => string;
+  itineraryAi: () => string;
   itineraryTemplates: string;
   crm: (tab?: CrmTab) => string;
   reservas: (id?: string) => string;
@@ -62,6 +63,7 @@ function build(wl: boolean): AdminNavPaths {
     wallet: (id) => withId(wl ? "/gestao/criar/carteira" : "/ferramentas-ia/trip-wallet", id),
     walletAi: () => wl ? "/gestao/criar/carteira-ia" : "/ferramentas-ia/criar-carteira-ia",
     itinerary: (id) => withId(wl ? "/gestao/criar/roteiro" : "/ferramentas-ia/criar-roteiro", id),
+    itineraryAi: () => wl ? "/gestao/criar/roteiro-ia" : "/ferramentas-ia/criar-roteiro-ia",
     itineraryTemplates: wl ? "/gestao/criar/modelos-roteiros" : "/ferramentas-ia/modelos-roteiros",
     crm: (tab = "funil") => (wl ? `/gestao/crm/${tab}` : `/gestao-clientes/${tab}`),
     reservas: (id) => withId(wl ? "/gestao/reservas" : "/reservas", id),

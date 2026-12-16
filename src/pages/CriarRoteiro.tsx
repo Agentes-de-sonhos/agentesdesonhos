@@ -41,6 +41,9 @@ import { resolvePublicLocale } from "@/i18n/publicMaterials/locale";
 import { PublishReviewDialog } from "@/components/itinerary/PublishReviewDialog";
 import { useItineraries } from "@/hooks/useItineraries";
 import { useDailyLimit } from "@/hooks/useDailyLimit";
+import { useItineraryAiStatus } from "@/hooks/useItineraryAiStatus";
+import { Badge } from "@/components/ui/badge";
+import { Link } from "react-router-dom";
 import { useItineraryDaysWeather } from "@/hooks/useTripWeather";
 import { parseLocalDate } from "@/lib/dateParsing";
 import { ItineraryFormData, Itinerary, ItineraryDay } from "@/types/itinerary";
@@ -165,6 +168,7 @@ export default function CriarRoteiro() {
   const [editHeadline, setEditHeadline] = useState("");
   const [savingHeadline, setSavingHeadline] = useState(false);
 
+  const itineraryAiStatus = useItineraryAiStatus();
   const { canUse: canCreateItinerary, remaining: itinerariesRemaining, hasLimit, incrementUsage } = useDailyLimit("itinerary");
 
   // Weather for current itinerary (used for PDF + future UI)
@@ -714,6 +718,15 @@ export default function CriarRoteiro() {
                         <Download className="h-4 w-4" />
                         Importar
                       </Button>
+                      {itineraryAiStatus.data?.eligible && (
+                        <Button variant="outline" size="sm" asChild className="h-9 shrink-0 rounded-lg">
+                          <Link to={nav.itineraryAi()}>
+                            <Sparkles className="h-4 w-4" />
+                            Criar roteiro com IA
+                            <Badge variant="secondary">Em teste</Badge>
+                          </Link>
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </CardHeader>
