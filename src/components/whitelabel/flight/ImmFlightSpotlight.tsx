@@ -103,7 +103,7 @@ export function FlightCard({ row, full, onRequest }: { row: FlightSpotlightRow; 
   );
 }
 
-export default function ImmFlightSpotlight({ agency = "imm", full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", searchTarget }: { agency?: FlightAgency; full?: boolean; container?: string; searchTarget?: HTMLElement | null }) {
+export default function ImmFlightSpotlight({ agency = "imm", full = false, container = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", searchTarget, ownedCatalog }: { ownedCatalog?: FlightSpotlightRow[]; agency?: FlightAgency; full?: boolean; container?: string; searchTarget?: HTMLElement | null }) {
   const imm = agency === "imm";
   const rioDefault = agency === "bagagem";
   const defaultOrigin = rioDefault ? RIO_FLIGHT_ORIGIN : "";
@@ -149,13 +149,13 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   const swallowClick = useRef(false);
   const now = useMemo(() => new Date(), []);
   const examples = useMemo(() => immSpotlightExamples(now), [now]);
-  const source = catalog ?? (technicalPreview ? examples : []);
+  const source = ownedCatalog ?? catalog ?? (technicalPreview ? examples : []);
   const marketRows = futureFlightRows(source, market, now);
   const origins = [...new Map(marketRows.map(row => [row.airport, row.origin || "Guarulhos"]))]
     .sort((a,b) => a[1].localeCompare(b[1],"pt-BR"));
   const fromOrigin = marketRows.filter(row => rioDefault ? matchesFlightOrigin(row, origin) : !origin || row.airport === origin);
   const destinations = [...new Set(fromOrigin.map(row => row.destination))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
-  const months = catalog ? flightSearchMonths(fromOrigin.filter(row => !dest || row.destination === dest)) : [];
+  const months = (ownedCatalog ?? catalog) ? flightSearchMonths(fromOrigin.filter(row => !dest || row.destination === dest)) : [];
   const filtered = fromOrigin.filter(r => (!dest || r.destination === dest) && (!month || r.out.startsWith(month)));
   const rows = full ? filtered.slice(0,shown) : rioDefault
     ? pickRioFlightSpotlight(source, market, now)
@@ -217,6 +217,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   // All enabled public agency hosts use the same current supplier snapshot.
   // The manual preview import stays isolated from production navigation.
   useEffect(() => {
+    if (ownedCatalog !== undefined) return;
     let alive = true;
     if (technicalPreview && previewCatalog) {
       setCatalog(previewCatalog);
@@ -229,7 +230,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
       });
     }
     return () => { alive = false; };
-  }, [technicalPreview]);
+  }, [technicalPreview, ownedCatalog]);
   async function importFile(file?: File) {
     if (!file) return;
     setBusy(true);
@@ -331,7 +332,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
           {!full && !edges.start && <button className={arrow+" left-1"} type="button" aria-label="Saídas anteriores" aria-controls="imm-flight-rail" onClick={()=>shift(-1)}><ArrowLeft size={18} aria-hidden /></button>}
           {!full && !edges.end && <button className={arrow+" right-1"} type="button" aria-label="Próximas saídas" aria-controls="imm-flight-rail" onClick={()=>shift(1)}><ArrowRight size={18} aria-hidden /></button>}
         </div>
-        {!rows.length && <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm" role="status">{catalog ? "Nenhuma saída para esses filtros." : "Carregando saídas…"}</p>}
+        {!rows.length && <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm" role="status">{(ownedCatalog ?? catalog) ? "Nenhuma saída para esses filtros." : "Carregando saídas…"}</p>}
         <ImmFlightPhotoCredits images={rows.map(row=>row.image)} />
         {full && filtered.length > rows.length && <div className="mt-6 flex justify-center">
           <button type="button" className={action} onClick={()=>setShown(n=>n+24)}>Mostrar mais bloqueios</button>

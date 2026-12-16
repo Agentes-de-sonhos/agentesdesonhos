@@ -11,6 +11,12 @@ const credits = {
   dreamTripCancun: { caption: "Vista aérea de Cancún, México", author: "Antony-22", source: commons("Cancún_aerial_2024.jpg"), license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
 } as const;
 
+export const dreamTripBannerPhotos: KaribuHighlightPhoto[] = [
+  { key: "dream-banner-porto", image: "/dream-trip/banners/porto.webp", title: "Litoral brasileiro", caption: "Mar e piscinas naturais em Porto de Galinhas", author: "Jobosco", source: commons("Porto_de_Galinhas_piscinas_naturais.jpg"), license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { key: "dream-banner-miami", image: "/dream-trip/banners/miami.webp", title: "Miami", caption: "Vista de Miami ao entardecer", author: "Wilfredor", source: commons("Miami,_Florida,_Skyline.jpg"), license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  { key: "dream-banner-saona", image: "/dream-trip/banners/saona.webp", title: "Punta Cana · Ilha Saona", caption: "Praia na Ilha Saona, República Dominicana", author: "Mihai mad", source: commons("Saona-playa.JPG"), license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
+];
+
 export function dreamTripHighlightPhotoRows(destinations: readonly AgencyDestination[], images: Record<string, string>): KaribuHighlightPhoto[] {
   return destinations.flatMap(({ key, image, title }) => {
     const credit = credits[image as keyof typeof credits];
@@ -19,5 +25,5 @@ export function dreamTripHighlightPhotoRows(destinations: readonly AgencyDestina
 }
 
 export function isDreamTripHighlightCreditLink(href: string) {
-  return Object.values(credits).some(credit => href === credit.source || href === credit.licenseUrl);
+  return [...Object.values(credits), ...dreamTripBannerPhotos].some(credit => href === credit.source || href === credit.licenseUrl);
 }

@@ -13,7 +13,9 @@ describe("padronização RCA para as quatro agências", () => {
     expect(rcaPreviewOffers(Date.parse("2026-12-17T14:36:00Z"))).toEqual([]);
   });
   it("limita sites e mantém envio de cotação aérea fora das prévias", () => {
-    for (const id of [13, 26, 27, 30]) expect(isSharedRcaPreview(`briefing-${id}-v1.preview.local`)).toBe(true);
+    for (const id of [26, 27, 30]) expect(isSharedRcaPreview(`briefing-${id}-v1.preview.local`)).toBe(true);
+    expect(isSharedRcaPreview("briefing-13-v1.preview.local")).toBe(false);
+    expect(usesSharedRcaHome("dreamTripBriefing13")).toBe(false);
     expect(isSharedRcaPreview("briefing-22-v1.preview.local")).toBe(false);
     expect(usesSharedRcaHome("immOfficial")).toBe(false);
     expect(isViajeRcaHost("www.viajenamagia.com.br")).toBe(true);

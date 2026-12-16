@@ -1,3 +1,4 @@
+import { dreamTripAvailableOffers, isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 import { useOfferCardScroll } from "@/components/offers/useOfferScroll";
 import { isKaribuServiceLanding } from "@/lib/agencyServiceLandings";
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -125,6 +126,7 @@ export function usePublicOffers(hostname: string, enabled = true) {
     staleTime: 2 * 60 * 1000,
     refetchOnWindowFocus: false,
     queryFn: async () => {
+      if (isDreamTripPreviewHost(hostname)) return dreamTripAvailableOffers();
       if (isSharedRcaPreview(hostname)) return rcaPreviewOffers();
       const localRequest = (supabase as any).rpc("get_public_offers", { p_hostname: hostname });
       if (isViajeRcaHost(hostname)) {

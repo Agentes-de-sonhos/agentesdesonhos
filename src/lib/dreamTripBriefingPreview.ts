@@ -1,3 +1,5 @@
+import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { DREAM_TRIP_PREVIEW_HOST } from "@/lib/dreamTripCatalog";
 import newsletterWing from "@/assets/whitelabel/mundo-newsletter-wing.jpg.asset.json";
 import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
 import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
@@ -10,7 +12,7 @@ import type { AgencySiteProfile } from "@/lib/agencySiteProfile";
 export const DREAM_TRIP_INSTAGRAM_URL = "https://www.instagram.com/dream_trip_viagens/";
 export const DREAM_TRIP_FACEBOOK_URL = "https://www.facebook.com/people/Dream-Trip-Viagens/100090011755005/";
 export const DREAM_TRIP_PREVIEW_JOB_ID = "briefing-13-v1";
-export const DREAM_TRIP_PREVIEW_HOST = "briefing-13-v1.preview.local";
+export { DREAM_TRIP_PREVIEW_HOST };
 export const DREAM_TRIP_PREVIEW_PATH = `/ads-briefing-preview/${DREAM_TRIP_PREVIEW_JOB_ID}`;
 const name = "Dream Trip Viagens";
 
@@ -54,6 +56,8 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
         ] },
         { label: "Resorts no Brasil", to: "/resorts-brasil" },
       ] },
+      { label: "Seguro viagem", to: TRAVEL_INSURANCE_PATH },
+      { label: "Locação de carro", to: CAR_RENTAL_PATH },
       { label: "Sobre", to: "/#sobre", children: [
         { label: "Quem somos", to: "/#sobre" },
         { label: "Como funciona", to: "/#atendimento" },
@@ -61,18 +65,18 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
         { label: "Perguntas frequentes", to: "/#faq" },
       ] },
     ],
-    heroImage: "nordesteResort",
+    heroImage: "dreamTripBannerPorto",
     heroPresentation: { overlay: imm.heroPresentation?.overlay ?? "strongLeft", titleWeight: "regular", kicker: "CANOINHAS · SC" },
     hero: [
-      { order: 1, enabled: true, image: "nordesteResort", kicker: "BRASIL · DO SEU JEITO",
-        title: "Sua próxima viagem começa com uma boa conversa",
-        subtitle: "Compare destinos, datas e hospedagens com quem acompanha sua viagem do primeiro plano à volta para casa." },
-      { order: 2, enabled: true, image: "orlandoMagicKingdom", kicker: "FAMÍLIAS E PARQUES",
-        title: "Orlando no ritmo da sua família",
-        subtitle: "Escolha os parques, encaixe os dias de descanso e organize hotéis e ingressos em um roteiro que faça sentido para todos." },
-      { order: 3, enabled: true, image: "cancun", kicker: "CARIBE · VIAGENS A DOIS",
-        title: "Menos logística. Mais tempo juntos.",
-        subtitle: "Da lua de mel à próxima pausa no Caribe, planeje uma viagem com o equilíbrio certo entre conforto, experiências e orçamento." },
+      { order: 1, enabled: true, image: "dreamTripBannerPorto", kicker: "PORTO DE GALINHAS E MACEIÓ",
+        title: "Viajar não é luxo, é planejamento.",
+        subtitle: "Escolha as datas certas e planeje dias de mar que caibam no seu orçamento." },
+      { order: 2, enabled: true, image: "dreamTripBannerMiami", kicker: "MIAMI",
+        title: "Miami vai além das compras.",
+        subtitle: "Entre praias, arte de rua e bons lugares para comer, descubra uma Miami com a sua cara." },
+      { order: 3, enabled: true, image: "dreamTripBannerSaona", kicker: "PUNTA CANA",
+        title: "O Caribe pede dias sem pressa.",
+        subtitle: "Escolha seu resort em Punta Cana e reserve um dia para conhecer a Ilha Saona." },
     ],
     destinations: [
       { key: "porto-galinhas", label: "PERNAMBUCO", title: "Porto de Galinhas", text: "Piscinas naturais, dias de praia e hospedagens para o ritmo da sua família.", image: "dreamTripPorto", service: "pacotes", enabled: true, order: 1 },

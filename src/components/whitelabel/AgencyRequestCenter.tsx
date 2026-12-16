@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  REQUEST_SERVICES, PRIMARY_REQUEST_SERVICES, CONTACT_CHANNELS, CONTACT_TIMES, EMPTY_CONTACT,
+  REQUEST_SERVICES, primaryRequestServices, CONTACT_CHANNELS, CONTACT_TIMES, EMPTY_CONTACT,
   buildDetailsPayload, buildRequestSummary, describeServiceValues,
   initialServiceValues, mergeServiceValues, resolveDestination, serviceByKey,
   validateContactStep, validateServiceStep,
@@ -145,7 +145,7 @@ export function AgencyRequestCenter({
   hideHeading = false,
 }: AgencyRequestCenterProps) {
   const [internalKey, setInternalKey] = useState(
-    () => serviceByKey(initialService ?? REQUEST_SERVICES[0].key).key,
+    () => serviceByKey(initialService ?? primaryRequestServices(hostname)[0].key, hostname).key,
   );
   const activeKey = controlledService ?? internalKey;
   const setActiveKey = useCallback(
@@ -167,13 +167,13 @@ export function AgencyRequestCenter({
     for (const service of REQUEST_SERVICES) initial[service.key] = initialServiceValues(service);
     const prefillKey = initialService ?? controlledService;
     if (prefill && prefillKey) {
-      const target = serviceByKey(prefillKey);
+      const target = serviceByKey(prefillKey, hostname);
       initial[target.key] = mergeServiceValues(target, prefill);
     }
     return initial;
   });
 
-  const service = useMemo(() => serviceByKey(activeKey), [activeKey]);
+  const service = useMemo(() => serviceByKey(activeKey, hostname), [activeKey, hostname]);
   const values = valuesByService[activeKey] ?? initialServiceValues(service);
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
 
@@ -253,7 +253,7 @@ export function AgencyRequestCenter({
             aria-label="Serviços disponíveis"
             className="flex h-auto w-full justify-start gap-1 overflow-x-auto rounded-none border-b-0 bg-transparent p-0 [scrollbar-width:thin]"
           >
-            {PRIMARY_REQUEST_SERVICES.map((item) => {
+            {primaryRequestServices(hostname).map((item) => {
               const Icon = SERVICE_ICONS[item.key] ?? Compass;
               return (
                 <TabsTrigger

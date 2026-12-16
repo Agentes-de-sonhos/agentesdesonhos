@@ -13,7 +13,7 @@ import { ServiceInitialFields } from "@/components/whitelabel/ServiceInitialFiel
 import { isEditorialTheme } from "@/lib/agencySiteTheme";
 import { initialGridClass } from "@/lib/agencyInitialGrid";
 import {
-  REQUEST_SERVICES, PRIMARY_REQUEST_SERVICES, initialBlockFields, initialServiceValues, isMultiRoute, periodMode, serviceByKey,
+  REQUEST_SERVICES, primaryRequestServices, initialBlockFields, initialServiceValues, isMultiRoute, periodMode, serviceByKey,
   validateQuickStep,
   type ServiceValues,
 } from "@/lib/agencySiteRequests";
@@ -67,7 +67,7 @@ export function AgencyQuickQuote({
   onOpenChange,
   copy,
 }: AgencyQuickQuoteProps) {
-  const service = useMemo(() => serviceByKey(activeKey), [activeKey]);
+  const service = useMemo(() => serviceByKey(activeKey, hostname), [activeKey, hostname]);
   const standardBriefingRequest = usesStandardBriefingRequest(hostname);
   const editorial = isEditorialTheme(hostname);
   const compactLabels = isMundoSeoHost(hostname);
@@ -283,7 +283,7 @@ export function AgencyQuickQuote({
                 : "wl-rail -mx-1 flex min-w-0 flex-1 flex-nowrap snap-x gap-1 overflow-x-auto px-1 pb-3"
             }
           >
-            {PRIMARY_REQUEST_SERVICES.map((item) => {
+            {primaryRequestServices(hostname).map((item) => {
               const Icon = ICONS[item.key] ?? Compass;
               const selected = item.key === service.key;
               return (

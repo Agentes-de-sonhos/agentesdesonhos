@@ -1,3 +1,4 @@
+import { dreamTripAvailableFlights, dreamTripAvailableOffers, isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { DreamTripTestimonials, DREAM_TRIP_TESTIMONIALS_PATH } from "@/components/whitelabel/DreamTripTestimonials";
 import { isDreamTripHighlightCreditLink } from "@/lib/dreamTripHighlightPhotos";
@@ -83,6 +84,9 @@ export default function AdsBriefingPreview() {
       setNotice(true);
       window.setTimeout(() => setNotice(false), 2200);
     };
+    const localServiceForm = (form: HTMLFormElement | null | undefined) =>
+      jobId === DREAM_TRIP_PREVIEW_JOB_ID && !!form?.closest("[data-dream-trip-service-preview]") &&
+      ["Cotação de seguro viagem", "Cotação de locação de carro"].includes(form.getAttribute("aria-label") ?? "");
     const onClick = (e: MouseEvent) => {
       const el = e.target as HTMLElement | null;
       const link = el?.closest("a");
@@ -114,6 +118,7 @@ export default function AdsBriefingPreview() {
           href === "https://www.pexels.com/license/")) return;
       // Local controls (filters, calculators, dialogs and carousels) are reviewable.
       // Submit events, external navigation and backend calls stay blocked below.
+      if (btn instanceof HTMLButtonElement && localServiceForm(btn.form)) return;
       const safe = btn && btn.getAttribute("type") !== "submit";
       if (link || (btn && !safe && btn.dataset.previewLocal !== "true")) {
         e.preventDefault();
@@ -126,6 +131,7 @@ export default function AdsBriefingPreview() {
       // Only the cart item editor is local-only. Never allow checkout/lead submits,
       // including portals mounted outside the page wrapper.
       if (e.target instanceof HTMLFormElement) {
+        if (localServiceForm(e.target)) return;
         if (e.target.dataset.previewLocal === "newsletter" && (jobId === "briefing-13-v1" || jobId === "briefing-30-v1")) return;
         if (e.target.dataset.previewLocal !== "cart-item") e.stopImmediatePropagation();
       } else e.stopImmediatePropagation();
@@ -165,8 +171,10 @@ export default function AdsBriefingPreview() {
   const snowSlug = /^club-med-neve\/([a-z0-9-]+)$/.exec(subPath)?.[1];
   // Páginas do padrão compartilhado: sempre em modo de revisão, sem envio.
   const serviceLanding = subPath === CAR_RENTAL_PATH.slice(1) || subPath === TRAVEL_INSURANCE_PATH.slice(1);
-  const standardFlights = fixture ? standardFlightAgency(fixture.profile.key) : undefined;
-  const sharedOfferRoute = !!fixture && isSharedRcaPreview(fixture.info.hostname) && /^ofertas(?:\/[a-z0-9-]+)?$/.test(subPath);
+  const dreamTrip = isDreamTripPreviewHost(fixture?.info.hostname);
+  const dreamFlights = dreamTrip ? dreamTripAvailableFlights() : undefined;
+  const standardFlights = fixture && (!dreamTrip || dreamFlights?.length) ? standardFlightAgency(fixture.profile.key) : undefined;
+  const sharedOfferRoute = !!fixture && (isSharedRcaPreview(fixture.info.hostname) || (dreamTrip && dreamTripAvailableOffers().length > 0)) && /^ofertas(?:\/[a-z0-9-]+)?$/.test(subPath);
   const dreamTestimonials = jobId === DREAM_TRIP_PREVIEW_JOB_ID && subPath === DREAM_TRIP_TESTIMONIALS_PATH.slice(1);
   const known =
     dreamTestimonials || sharedOfferRoute || bagagemGuiding || serviceLanding || (!!standardFlights && subPath === "passagens-aereas") ||
@@ -192,11 +200,11 @@ export default function AdsBriefingPreview() {
     }
     let body: JSX.Element = <AgencySiteHome info={info} noindex />;
     if (immFlight && subPath === "passagens-aereas") body = <ImmFlightSpotlight full key={window.location.search} />;
-    else if (standardFlights && subPath === "passagens-aereas") body = <ImmFlightSpotlight agency={standardFlights} full key={window.location.search} />;
+    else if (standardFlights && subPath === "passagens-aereas") body = <ImmFlightSpotlight agency={standardFlights} ownedCatalog={dreamFlights} full key={window.location.search} />;
     if (dreamTestimonials) body = <DreamTripTestimonials full />;
-    if (serviceLanding) body = <ServiceLandingTheme info={info}><Suspense fallback={null}>{subPath === CAR_RENTAL_PATH.slice(1)
+    if (serviceLanding) body = <div data-dream-trip-service-preview={dreamTrip || undefined}><ServiceLandingTheme info={info}><Suspense fallback={null}>{subPath === CAR_RENTAL_PATH.slice(1)
       ? <CarRentalPage hostname={info.hostname} info={info} preview />
-      : <TravelInsurancePage hostname={info.hostname} info={info} preview />}</Suspense></ServiceLandingTheme>;
+      : <TravelInsurancePage hostname={info.hostname} info={info} preview />}</Suspense></ServiceLandingTheme></div>;
     if (/^(circuitos|cruzeiros|disney|universal)(\/|$)/.test(subPath)) {
       body = <Routes>
         <Route path="circuitos/:slug" element={<CircuitTourPage info={info} />} />

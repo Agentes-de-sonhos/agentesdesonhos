@@ -3,7 +3,9 @@ import { KaribuVilaGale } from "@/components/whitelabel/KaribuTravelSections";
 import { KARIBU_TRAVEL_PHOTOS, karibuHighlightPhotoRows } from "@/lib/karibuTravelHighlights";
 import { standardFlightAgency, usesSiteStandard } from "@/lib/siteStandard";
 import { BagagemHighlightPhotoCredits } from "@/components/whitelabel/BagagemHighlightPhotoCredits";
-import { dreamTripHighlightPhotoRows } from "@/lib/dreamTripHighlightPhotos";
+import { dreamTripAvailableFlights, dreamTripAvailableOffers, isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
+import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { dreamTripBannerPhotos, dreamTripHighlightPhotoRows } from "@/lib/dreamTripHighlightPhotos";
 import { KaribuHighlightPhotoCredits } from "@/components/whitelabel/KaribuHighlightPhotoCredits";
 import bagagemMendozaVendimia from "@/assets/elas-viajam/mendoza-vendimia-2027-0.webp.asset.json";
 import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
@@ -39,7 +41,7 @@ import { offerInChannel } from "@/lib/offers";
 import { OrlandoTicketsSection } from "@/components/orlando/OrlandoTicketsSection";
 import { safeWhatsappGroupUrl } from "@/lib/agencyInspirationLead";
 import { SocialStrip } from "@/components/whitelabel/SocialStrip";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Plane, BedDouble, Car, Bus, Ticket, ShieldCheck, Ship, Compass,
@@ -79,6 +81,7 @@ import { pinkFridayMode } from "@/lib/pinkFriday";
 
 /** Seção sintética (só O Mundo em Cores), fora do catálogo de seções. */
 const CRUISE_SEASON_TEASER_KEY = "cruiseSeasonTeaser" as AgencySectionKey;
+const DREAM_TRIP_SERVICES_KEY = "dreamTripServices" as AgencySectionKey;
 const DREAM_TRIP_TESTIMONIALS_KEY = "dreamTripTestimonials" as AgencySectionKey;
 const SHARED_RCA_VISA_KEY = "sharedRcaVisa" as AgencySectionKey;
 const BAGAGEM_FLIGHT_SEARCH_KEY = "bagagemFlightSearch" as AgencySectionKey;
@@ -102,7 +105,7 @@ import {
   type AgencySectionKey, type AgencySectionOverride,
 } from "@/lib/agencySiteConfig";
 import { resolveSiteProfile, type AgencySectionCopy } from "@/lib/agencySiteProfile";
-import { REQUEST_SERVICES } from "@/lib/agencySiteRequests";
+import { primaryRequestServices } from "@/lib/agencySiteRequests";
 import { isEditorialTheme, siteContainer } from "@/lib/agencySiteTheme";
 import { isMundoSeoHost } from "@/lib/mundoSeo";
 import { SEO } from "@/components/seo/SEO";
@@ -230,6 +233,9 @@ const DESTINATION_IMAGES: Record<string, string> = {
   // Palácio Belvedere, Viena — Alessio Medini / Pexels (https://www.pexels.com/photo/belvedere-palace-5997778/; https://www.pexels.com/license/).
   immViennaNight: "/imm/viena-belvedere-medini-5997778.webp",
   immCruise: "/imm/hero-cruzeiros.jpg",
+  dreamTripBannerPorto: "/dream-trip/banners/porto.webp",
+  dreamTripBannerMiami: "/dream-trip/banners/miami.webp",
+  dreamTripBannerSaona: "/dream-trip/banners/saona.webp",
   dreamTripPorto: "/dream-trip/destaques/porto-de-galinhas.webp",
   dreamTripNatal: "/dream-trip/destaques/natal.webp",
   dreamTripRio: "/dream-trip/destaques/rio-de-janeiro.webp",
@@ -633,6 +639,10 @@ export default function AgencySiteHome({
   const standardizedBriefingFold = usesBriefingFirstFold(hostname, !!profile.presentation);
   const siteStandard = usesSiteStandard(profile.key);
   const sharedRcaHome = usesSharedRcaHome(profile.key);
+  const dreamTrip = isDreamTripPreviewHost(hostname);
+  const dreamFlights = useMemo(() => dreamTrip ? dreamTripAvailableFlights() : undefined, [dreamTrip]);
+  const hasDreamFlights = !!dreamFlights?.length;
+  const hasDreamOffers = dreamTrip && dreamTripAvailableOffers().length > 0;
   const previewNewsletter = profile.key === "dreamTripBriefing13" || profile.key === "jeViagensBriefing30";
   const standardFlights = standardFlightAgency(profile.key);
   const [bagagemFlightSearchTarget, setBagagemFlightSearchTarget] = useState<HTMLDivElement | null>(null);
@@ -729,12 +739,15 @@ export default function AgencySiteHome({
         }
       }
     }
-    if (sharedRcaHome) {
+    if (sharedRcaHome || dreamTrip) {
       // Keep agency-specific content but place any additional blocks after the agreed sequence.
       for (const section of resolveSections(overrides)) {
         overrides[section.key] = { enabled: true, order: 20 + section.order };
       }
-      RCA_HOME_ORDER.forEach((key, i) => { overrides[key] = { enabled: true, order: i + 1 }; });
+      RCA_HOME_ORDER.forEach((key, i) => {
+        const enabled = !dreamTrip || (key === "offers" ? hasDreamOffers : key === "flights" ? hasDreamFlights : true);
+        overrides[key] = { enabled, order: i + 1 };
+      });
     }
     const resolved = resolveSections(overrides);
     if (generatorPreview) {
@@ -755,7 +768,7 @@ export default function AgencySiteHome({
         key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: 4.5,
       });
     }
-    if ((siteStandard || sharedRcaHome) && !mundoOfficial) {
+    if ((siteStandard || sharedRcaHome || hasDreamFlights) && !mundoOfficial) {
       const anchorIndex = resolved.findIndex(({ key }) => key === "resorts");
       if (anchorIndex >= 0) {
         resolved.splice(anchorIndex + 1, 0, {
@@ -763,7 +776,7 @@ export default function AgencySiteHome({
         });
       }
     }
-    if (sharedRcaHome && profile.visaHome) {
+    if ((sharedRcaHome || dreamTrip) && profile.visaHome) {
       const aboutIndex = resolved.findIndex(({ key }) => key === "about");
       if (aboutIndex >= 0) resolved.splice(aboutIndex + 1, 0, {
         key: SHARED_RCA_VISA_KEY, label: "Visto americano", enabled: true, order: resolved[aboutIndex].order + 0.1,
@@ -772,6 +785,8 @@ export default function AgencySiteHome({
     if (profile.key === "dreamTripBriefing13") {
       const aboutIndex = resolved.findIndex(({ key }) => key === "about");
       if (aboutIndex >= 0) resolved.splice(aboutIndex + 1, 0, {
+        key: DREAM_TRIP_SERVICES_KEY, label: "Serviços para sua viagem", enabled: true, order: resolved[aboutIndex].order + 0.02,
+      }, {
         key: DREAM_TRIP_TESTIMONIALS_KEY, label: "Depoimentos", enabled: true, order: resolved[aboutIndex].order + 0.05,
       });
     }
@@ -787,7 +802,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, mundoOfficial, karibu, sharedRcaHome]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, mundoOfficial, karibu, sharedRcaHome, dreamTrip, hasDreamFlights, hasDreamOffers]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -812,7 +827,7 @@ export default function AgencySiteHome({
     (lab || profile.presentation) ? null : info.public_slug || info.agency_slug,
   );
 
-  const [service, setService] = useState(REQUEST_SERVICES[0].key);
+  const [service, setService] = useState(() => primaryRequestServices(hostname)[0].key);
   const [requestOpen, setRequestOpen] = useState(false);
   const [sportsEvent, setSportsEvent] = useState<SportsEventChoice | null>(null);
   // Captação de leads da seção editorial "Receba inspirações" (template compartilhado).
@@ -1336,7 +1351,7 @@ export default function AgencySiteHome({
 
       case "flights": {
         const flightAgency = standardFlights ?? (mundoOfficial ? additionalFlightAgency : undefined);
-        return flightAgency ? <ImmFlightSpotlight key={key} agency={flightAgency} container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
+        return flightAgency ? <ImmFlightSpotlight key={key} agency={flightAgency} ownedCatalog={dreamFlights} container={container} searchTarget={bagagemFlightSearchTarget} /> : null;
       }
 
       case MUNDO_CLUB_MED_KEY:
@@ -1345,10 +1360,10 @@ export default function AgencySiteHome({
           : null;
 
       case BAGAGEM_FLIGHT_SEARCH_KEY:
-        return siteStandard || sharedRcaHome || mundoOfficial ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
+        return siteStandard || sharedRcaHome || mundoOfficial || hasDreamFlights ? <div key={key} ref={setBagagemFlightSearchTarget} /> : null;
 
       case "offers":
-        if (sharedRcaHome) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
+        if (sharedRcaHome || hasDreamOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (siteStandard && standardFlights !== "bardelli" && !hasPublishedHomeOffers) return null;
         if (siteStandard || hasReplicaOffers) return <AgencyOffersHomeSection key={key} hostname={hostname} container={container} />;
         if (karibu) {
@@ -2164,6 +2179,24 @@ export default function AgencySiteHome({
       case "sports":
         return <Fragment key={key}><AgencySportsEventsSection container={container} onRequest={setSportsEvent} hideSulAmericana2026={profile.key === "dricaOfficial"} /><AgencySportsRequestDialog hostname={hostname} event={sportsEvent} onClose={() => setSportsEvent(null)} /></Fragment>;
 
+      case DREAM_TRIP_SERVICES_KEY:
+        return <section id="servicos-de-viagem" className="bg-white scroll-mt-24" key={key}>
+          <div className={`${container} py-12 md:py-16`}>
+            <SectionHeading eyebrow="COMPLETE SUA VIAGEM" title="Mais tranquilidade, mais liberdade" editorial={editorial} />
+            <div className="mt-7 grid gap-4 md:grid-cols-2">
+              {[
+                { title: "Seguro viagem", body: "Compare Coris e Universal Assistance e escolha a proteção de acordo com seu roteiro.", path: TRAVEL_INSURANCE_PATH, Icon: ShieldCheck },
+                { title: "Locação de carro", body: "Escolha onde retirar e devolver o carro e encontre a categoria certa para quem vai viajar.", path: CAR_RENTAL_PATH, Icon: Car },
+              ].map(({ title, body, path, Icon }) => <a key={path} href={agencySiteHref(path)} className="group rounded-2xl border border-border bg-white p-6 transition hover:border-primary/50 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span className="mb-4 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" aria-hidden="true" /></span>
+                <h3 className="text-xl font-bold">{title}</h3>
+                <p className="mt-2 text-muted-foreground">{body}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Conhecer e cotar <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden="true" /></span>
+              </a>)}
+            </div>
+          </div>
+        </section>;
+
       case DREAM_TRIP_TESTIMONIALS_KEY:
         return <DreamTripTestimonials key={key} />;
 
@@ -2180,7 +2213,7 @@ export default function AgencySiteHome({
             {destinosJuFlightHome && <ImmFlightSpotlight agency="ju" container={container} />}
             {additionalFlightAgency && !siteStandard && !mundoOfficial && <ImmFlightSpotlight agency={additionalFlightAgency} container={container} />}
             <OrlandoTicketsSection hostname={hostname} phone={info.phone} />
-            {(profile.key === "editorialDmc" || (!sharedRcaHome && profile.visaHome && profile.key !== "innovatiOfficial")) && (
+            {(profile.key === "editorialDmc" || (!sharedRcaHome && !dreamTrip && profile.visaHome && profile.key !== "innovatiOfficial")) && (
               // O Visto americano é uma seção à parte: superfície branca própria
               // (o invólucro pai traz o degradê da seção Orlando).
               <div className="wl-alt-surface bg-card">
@@ -2502,7 +2535,7 @@ export default function AgencySiteHome({
         id="topo"
         className={
           standardizedBriefingFold
-            ? "relative h-[360px] min-h-[360px] overflow-hidden md:h-[500px]"
+            ? (dreamTrip ? "relative h-[480px] min-h-[calc(var(--dream-trip-quote-overlap)+21rem)] overflow-hidden md:h-[500px] md:min-h-[500px]" : "relative h-[360px] min-h-[360px] overflow-hidden md:h-[500px]")
             : editorial
             ? profile.key === "innovatiOfficial" || shoppingHero
               ? "relative min-h-[330px] overflow-hidden md:min-h-[500px]"
@@ -2513,10 +2546,11 @@ export default function AgencySiteHome({
         }
         style={editorial ? {
           // Reserve space for the rising quote panel and its heading without clipping hero controls.
+          ...(dreamTrip ? { "--dream-trip-quote-overlap": topOverlap } : {}),
           paddingBottom: profile.key === "innovatiOfficial"
             ? (showRequests ? Math.round(quoteHalf) : 0) + 56
             : `calc(${topOverlap} + ${shoppingHero ? "2rem" : "1.5rem"})`,
-        } : undefined}
+        } as CSSProperties : undefined}
         data-briefing-first-fold={standardizedBriefingFold || undefined}
         data-mundo-panoramic-hero={mundoSignpostHero || undefined}
         data-mundo-europe-hero={mundoEuropeHero || undefined}
@@ -2526,6 +2560,9 @@ export default function AgencySiteHome({
         aria-roledescription="carrossel"
         aria-label="Destaques da agência"
       >
+        {dreamTrip && <div className="absolute right-4 top-3 z-20 md:right-8">
+          <KaribuHighlightPhotoCredits agencyName={name} photos={dreamTripBannerPhotos} showEdits sectionName="banners" onImage />
+        </div>}
         <div className="absolute inset-0">
           {mundoSignpostHero ? (
             <picture data-mundo-signpost-photo className="absolute inset-0 block">
@@ -2577,7 +2614,7 @@ export default function AgencySiteHome({
           ) : current.image ? (
             <img
               src={current.image}
-              alt={current.image === DESTINATION_IMAGES.bagagemPisaHero ? "Imagem ilustrativa da Torre de Pisa, na Itália" : `${name} — ${(current.title ?? "").replace(/\s*\n\s*/g, " ")}`}
+              alt={dreamTrip ? (dreamTripBannerPhotos.find(photo => photo.image === current.image)?.caption ?? "") : current.image === DESTINATION_IMAGES.bagagemPisaHero ? "Imagem ilustrativa da Torre de Pisa, na Itália" : `${name} — ${(current.title ?? "").replace(/\s*\n\s*/g, " ")}`}
               className={`h-full w-full object-cover ${heroImagePositionClass}`}
             />
           ) : (
@@ -2693,11 +2730,11 @@ export default function AgencySiteHome({
           )}
           </div>
           {/* Karibu approved copy includes a subtitle on all screen sizes. */}
-          <div className="hidden md:block" data-hero-subtitle>
+          <div className={dreamTrip ? "block max-w-[32ch] md:max-w-none" : "hidden md:block"} data-hero-subtitle>
             <p
               className={
                  editorial
-                   ? `${AGENCY_HERO_SUBTITLE_CLASS} ${standardTenant ? "max-md:line-clamp-none" : ""}`
+                   ? `${AGENCY_HERO_SUBTITLE_CLASS} ${standardTenant || dreamTrip ? "max-md:line-clamp-none" : ""}`
                    : "mt-3 line-clamp-2 w-full max-w-5xl break-words text-pretty text-[14px] leading-snug text-primary-foreground/85 md:mt-4 md:line-clamp-none md:text-lg"
               }
             >

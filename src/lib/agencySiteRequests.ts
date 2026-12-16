@@ -1,3 +1,4 @@
+import { isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 /**
  * Declarative schemas for the white-label agency site "Central de Solicitações".
  *
@@ -292,9 +293,11 @@ export const EMPTY_CONTACT: ContactValues = {
 
 export type ServiceValues = Record<string, string | boolean>;
 
-export function serviceByKey(key: string): RequestService {
-  return REQUEST_SERVICES.find((s) => s.key === key) ?? REQUEST_SERVICES[0];
+export function serviceByKey(key: string, hostname?: string | null): RequestService {
+  const service = REQUEST_SERVICES.find((s) => s.key === key) ?? REQUEST_SERVICES[0];
+  return isDreamTripPreviewHost(hostname) && service.key === "pacotes" ? { ...service, label: "Pacotes completos" } : service;
 }
+
 
 /**
  * Defaults numéricos de NOVOS formulários/itens (nunca aplicados a dados já
@@ -678,3 +681,9 @@ export const COMPLEMENT_ONLY_SERVICES = ["transfer"] as const;
 export const PRIMARY_REQUEST_SERVICES: RequestService[] = REQUEST_SERVICES.filter(
   (s) => !(COMPLEMENT_ONLY_SERVICES as readonly string[]).includes(s.key),
 );
+
+export function primaryRequestServices(hostname?: string | null) {
+  return isDreamTripPreviewHost(hostname)
+    ? [serviceByKey("pacotes", hostname), ...PRIMARY_REQUEST_SERVICES.filter(s => s.key !== "pacotes")]
+    : PRIMARY_REQUEST_SERVICES;
+}

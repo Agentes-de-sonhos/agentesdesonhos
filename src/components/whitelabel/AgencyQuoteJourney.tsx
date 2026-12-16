@@ -329,7 +329,7 @@ export function AgencyQuoteJourney({
   useRevealFocusedField(bodyRef, open);
 
   const buildFreshGroups = useCallback((): { groups: ServiceGroup[]; context: TripContext } => {
-    const service = serviceByKey(primaryService);
+    const service = serviceByKey(primaryService, hostname);
     const merged = mergeServiceValues(service, quickValues);
     const legs = quickRoute?.length ? quickRoute.map((l) => ({ ...l })) : emptyRouteLegs();
     let baseContext = contextFromService(service.key, merged, emptyTripContext());
@@ -345,7 +345,7 @@ export function AgencyQuoteJourney({
         },
       ],
     };
-  }, [primaryService, quickValues, quickRoute]);
+  }, [primaryService, quickValues, quickRoute, hostname]);
 
   /** Zera TODO o estado da jornada: nenhuma solicitação herda a anterior. */
   const resetJourney = useCallback(() => {
@@ -422,7 +422,7 @@ export function AgencyQuoteJourney({
   const group = groups[groupIndex];
   const groupService = useMemo(
     (): RequestService => {
-      const original = serviceByKey(group?.key ?? primaryService);
+      const original = serviceByKey(group?.key ?? primaryService, hostname);
       if (!limitedResorts || groupIndex !== 0) return original;
       return {
         ...original,
@@ -564,7 +564,7 @@ export function AgencyQuoteJourney({
     const base = groups.slice(0, 1);
     const added = keys.map((key) => ({
       key,
-      items: [inheritedOccurrence(serviceByKey(key), context)],
+      items: [inheritedOccurrence(serviceByKey(key, hostname), context)],
     }));
     setGroups([...base, ...added]);
     setSelection([]);
@@ -612,7 +612,7 @@ export function AgencyQuoteJourney({
 
   const entriesForPayload = (): JourneyEntry[] =>
     groups.flatMap((g) => {
-      const service = serviceByKey(g.key);
+      const service = serviceByKey(g.key, hostname);
       const hasAgesField = service.fields.some((f) => f.name === "idades_criancas");
       return g.items.map((item) => ({
         key: g.key,
@@ -817,7 +817,7 @@ export function AgencyQuoteJourney({
         onClick={() => startSelected([])}
         className="mt-5 text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
       >
-        Enviar somente {serviceByKey(groups[0]?.key ?? primaryService).label.toLowerCase()}
+        Enviar somente {serviceByKey(groups[0]?.key ?? primaryService, hostname).label.toLowerCase()}
       </button>
     </div>
   );
