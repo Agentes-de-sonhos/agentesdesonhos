@@ -1545,8 +1545,8 @@ body[data-booking-selection-bar] {
 .wl-mundo #rodape svg { color: hsl(var(--primary)) !important; }
 .wl-mundo #rodape a:hover { color: hsl(var(--primary)) !important; }
 
-/* O Mundo em Cores: títulos sem serifa (pedido do proprietário). */
-.wl-editorial.wl-site-base.wl-mundo :is(h1,h2,h3,h4) {
+/* Títulos sem serifa: Dream Trip compartilha o padrão de JE, Requinte e Viaje na Magia. */
+.wl-editorial.wl-site-base:is(.wl-mundo, .wl-std-dream-trip) :is(h1,h2,h3,h4) {
   font-family: 'Manrope', 'Inter', system-ui, sans-serif !important;
   font-weight: 700;
 }
@@ -1699,8 +1699,8 @@ body[data-booking-selection-bar] {
 .wl-mundo #inicio h1, .wl-mundo #inicio h1 + *, .wl-mundo #inicio p { text-shadow: 0 1px 3px rgb(0 0 0 / 0.45), 0 2px 14px rgb(0 0 0 / 0.3); }
 
 /* O Mundo em Cores: títulos do banner e aba da Central mais leves (Fernando). */
-.wl-editorial.wl-site-base.wl-mundo #topo h1 { font-weight: 600 !important; }
-.wl-editorial.wl-site-base.wl-mundo #cotacao > div > h2 { font-weight: 600 !important; }
+.wl-editorial.wl-site-base:is(.wl-mundo, .wl-std-dream-trip) #topo h1 { font-weight: 600 !important; }
+.wl-editorial.wl-site-base:is(.wl-mundo, .wl-std-dream-trip) #cotacao > div > h2 { font-weight: 600 !important; }
 
 /* Página dedicada de ingressos de Orlando: fundo branco em todos os sites. */
 .wl-orlando-page { --background: 0 0% 100%; background-color: hsl(0 0% 100%); }
@@ -3353,12 +3353,7 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 /* Logo enviado tem fundo branco: no rodapé em degradê ele se funde à superfície. */
 .wl-std-viajenamagia footer img { mix-blend-mode: multiply; }
 
-/* Dream Trip: mesma escala tipográfica da Viaje na Magia, sem herdar sua paleta. */
-.wl-std-dream-trip :is(h1, h2, h3) { font-family: Manrope, sans-serif; }
-.wl-editorial.wl-site-base.wl-std-dream-trip #topo h1,
-.wl-editorial.wl-site-base.wl-std-dream-trip #cotacao > div > h2 {
-  font-weight: 600 !important;
-}
+/* Dream Trip: mesma escala móvel da Viaje na Magia, sem herdar sua paleta. */
 @media (max-width: 767px) {
   .wl-std-dream-trip #topo h1 { font-size: 26px; text-shadow: none !important; }
   .wl-std-dream-trip #topo h1 + p { display: none; }
