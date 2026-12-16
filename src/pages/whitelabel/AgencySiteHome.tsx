@@ -67,6 +67,7 @@ import { AgencyQuickQuote } from "@/components/whitelabel/AgencyQuickQuote";
 import { AgencyFeaturedExperienceSection } from "@/components/whitelabel/AgencyFeaturedExperienceSection";
 import { AgencyOffersHomeSection } from "@/components/whitelabel/AgencyOffersHomeSection";
 import { hasReplicatedOffersHome, destinosJuOfferHomeOrder } from "@/lib/offerReplicaPresentation";
+import { DreamTripTestimonials } from "@/components/whitelabel/DreamTripTestimonials";
 import { STANDARD_CRUISE_COMPANIES } from "@/lib/goldStandardSiteTemplate";
 import { CruiseSeasonHomeTeaser } from "@/components/cruise-season/CruiseSeasonHomeTeaser";
 import { CruiseSeasonAuthorityBlock, CruiseSeasonHelp } from "@/components/cruise-season/CruiseSeasonAuthorityBlock";
@@ -77,6 +78,7 @@ import { pinkFridayMode } from "@/lib/pinkFriday";
 
 /** Seção sintética (só O Mundo em Cores), fora do catálogo de seções. */
 const CRUISE_SEASON_TEASER_KEY = "cruiseSeasonTeaser" as AgencySectionKey;
+const DREAM_TRIP_TESTIMONIALS_KEY = "dreamTripTestimonials" as AgencySectionKey;
 const SHARED_RCA_VISA_KEY = "sharedRcaVisa" as AgencySectionKey;
 const BAGAGEM_FLIGHT_SEARCH_KEY = "bagagemFlightSearch" as AgencySectionKey;
 const MUNDO_CLUB_MED_KEY = "mundoClubMed" as AgencySectionKey;
@@ -763,6 +765,12 @@ export default function AgencySiteHome({
       const aboutIndex = resolved.findIndex(({ key }) => key === "about");
       if (aboutIndex >= 0) resolved.splice(aboutIndex + 1, 0, {
         key: SHARED_RCA_VISA_KEY, label: "Visto americano", enabled: true, order: resolved[aboutIndex].order + 0.1,
+      });
+    }
+    if (profile.key === "dreamTripBriefing13") {
+      const aboutIndex = resolved.findIndex(({ key }) => key === "about");
+      if (aboutIndex >= 0) resolved.splice(aboutIndex + 1, 0, {
+        key: DREAM_TRIP_TESTIMONIALS_KEY, label: "Depoimentos", enabled: true, order: resolved[aboutIndex].order + 0.05,
       });
     }
     // Campanha temporária da O Mundo em Cores, preservada para futura reativação.
@@ -2152,6 +2160,9 @@ export default function AgencySiteHome({
 
       case "sports":
         return <Fragment key={key}><AgencySportsEventsSection container={container} onRequest={setSportsEvent} hideSulAmericana2026={profile.key === "dricaOfficial"} /><AgencySportsRequestDialog hostname={hostname} event={sportsEvent} onClose={() => setSportsEvent(null)} /></Fragment>;
+
+      case DREAM_TRIP_TESTIMONIALS_KEY:
+        return <DreamTripTestimonials key={key} />;
 
       case SHARED_RCA_VISA_KEY:
         return <div key={key} className="wl-alt-surface bg-card" data-preview-interactive={profile.presentation ? "" : undefined}><UsVisaHomeTeaser presentation={profile.presentation} agencyName={name} eyebrow={profile.key === "dreamTripBriefing13" ? "Vistos e passaportes" : undefined} /></div>;

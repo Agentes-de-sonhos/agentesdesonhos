@@ -3371,13 +3371,21 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 .wl-std-dream-trip main:has(> #topo) > section:not(#topo, #autoridade),
 .wl-std-dream-trip main:has(> #topo) .wl-alt-surface > section:not(#autoridade),
 .wl-std-dream-trip main:has(> #topo) #encontre-seu-proximo-voo,
-.wl-std-dream-trip main:has(> #topo) :is(#novidades .wl-newsletter-card, .wl-social-strip),
-.wl-std-dream-trip:has(> main > #topo) > #rodape,
-.wl-std-dream-trip:has(> main > #topo) > #rodape > :last-child {
+.wl-std-dream-trip main:has(> #topo) :is(#novidades .wl-newsletter-card, .wl-social-strip) {
   background: #fff !important;
 }
 .wl-std-dream-trip main:has(> #topo) #encontre-seu-proximo-voo > div {
   padding-block: 24px;
+}
+
+/* Dream Trip footer: a single soft 4% wash of the brand wine over white. */
+.wl-std-dream-trip > #rodape {
+  background: color-mix(in srgb, #691446 4%, #fff) !important;
+  color: #000;
+}
+.wl-std-dream-trip > #rodape > :last-child { background: transparent !important; }
+.wl-std-dream-trip > #rodape :is(p, a, span, li, h2, h3, h4, .wl-footer-copyright) {
+  color: #000 !important;
 }
 
 /* Redes sociais da Dream Trip: ícones vinho, também no hover. */

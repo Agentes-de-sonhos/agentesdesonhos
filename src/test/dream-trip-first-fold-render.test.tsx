@@ -53,6 +53,9 @@ describe("primeira dobra no ponto de entrada de cada prévia", () => {
       }
       if (n === 13) {
         expect(hero.closest(".wl-std-dream-trip")).not.toBeNull();
+        const footer = within(r.container.querySelector<HTMLElement>("#rodape")!);
+        expect(footer.getByRole("img", { name: "Logo Dream Trip Viagens" }).parentElement).not.toHaveClass("bg-white");
+        expect(footer.queryByText("Consultoria de viagens nacionais e internacionais sob medida.")).not.toBeInTheDocument();
         const about = within(r.container.querySelector<HTMLElement>("#sobre")!);
         expect(about.getByRole("heading", { name: "A Dream Trip nasceu de uma viagem a Maragogi" })).toBeVisible();
         expect(about.getByText(/Lucas e Paloma sentiram falta/)).toHaveTextContent("comparamos datas, rotas e tarifas");

@@ -115,7 +115,7 @@ export function buildDreamTripPreview(imm: AgencySiteProfile): AgencySiteProfile
       concierge: { kicker: "COMO FUNCIONA", title: "Da primeira conversa à volta para casa" },
       faq: { kicker: "ANTES DE SOLICITAR", title: "Perguntas frequentes" },
     },
-    footer: { description: "Consultoria de viagens nacionais e internacionais sob medida.", address: "Canoinhas/SC", showLocation: true,
+    footer: { descriptionHidden: true, address: "Canoinhas/SC", showLocation: true,
       whatsapp: "(47) 99961-8124", email: "comercial@dreamtripviagens.com.br", instagram: DREAM_TRIP_INSTAGRAM_URL, phoneHidden: true, legalLinksDisabled: true },
     socialStrip: { title: "Siga-nos nas redes", links: [
       { network: "instagram", url: DREAM_TRIP_INSTAGRAM_URL },

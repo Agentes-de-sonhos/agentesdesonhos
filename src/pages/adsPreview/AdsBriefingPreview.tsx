@@ -1,4 +1,5 @@
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { DreamTripTestimonials, DREAM_TRIP_TESTIMONIALS_PATH } from "@/components/whitelabel/DreamTripTestimonials";
 import { DREAM_TRIP_FACEBOOK_URL, DREAM_TRIP_INSTAGRAM_URL, DREAM_TRIP_PREVIEW_JOB_ID } from "@/lib/dreamTripBriefingPreview";
 import { isSharedRcaPreview } from "@/lib/agencySharedRcaShowcase";
 import { standardFlightAgency } from "@/lib/siteStandard";
@@ -164,8 +165,9 @@ export default function AdsBriefingPreview() {
   const serviceLanding = subPath === CAR_RENTAL_PATH.slice(1) || subPath === TRAVEL_INSURANCE_PATH.slice(1);
   const standardFlights = fixture ? standardFlightAgency(fixture.profile.key) : undefined;
   const sharedOfferRoute = !!fixture && isSharedRcaPreview(fixture.info.hostname) && /^ofertas(?:\/[a-z0-9-]+)?$/.test(subPath);
+  const dreamTestimonials = jobId === DREAM_TRIP_PREVIEW_JOB_ID && subPath === DREAM_TRIP_TESTIMONIALS_PATH.slice(1);
   const known =
-    sharedOfferRoute || bagagemGuiding || serviceLanding || (!!standardFlights && subPath === "passagens-aereas") ||
+    dreamTestimonials || sharedOfferRoute || bagagemGuiding || serviceLanding || (!!standardFlights && subPath === "passagens-aereas") ||
     subPath === "" ||
     /^(circuitos\/[a-z0-9-]+|cruzeiros\/temporada-brasileira-2026-2027|cruzeiros\/[a-z0-9-]+\/[a-z0-9-]+|disney|universal|(?:disney|universal)\/hoteis\/[a-z0-9-]+)$/.test(subPath) ||
     (immFlight && subPath === "passagens-aereas") ||
@@ -189,6 +191,7 @@ export default function AdsBriefingPreview() {
     let body: JSX.Element = <AgencySiteHome info={info} noindex />;
     if (immFlight && subPath === "passagens-aereas") body = <ImmFlightSpotlight full key={window.location.search} />;
     else if (standardFlights && subPath === "passagens-aereas") body = <ImmFlightSpotlight agency={standardFlights} full key={window.location.search} />;
+    if (dreamTestimonials) body = <DreamTripTestimonials full />;
     if (serviceLanding) body = <ServiceLandingTheme info={info}><Suspense fallback={null}>{subPath === CAR_RENTAL_PATH.slice(1)
       ? <CarRentalPage hostname={info.hostname} info={info} preview />
       : <TravelInsurancePage hostname={info.hostname} info={info} preview />}</Suspense></ServiceLandingTheme>;
