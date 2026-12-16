@@ -47,6 +47,7 @@ import { ImportFullPackageIntoWalletDialog } from "@/components/trip/ImportFullP
 import { ImportQuoteAsNewWalletDialog } from "@/components/trip/ImportQuoteAsNewWalletDialog";
 import { ClientSelector } from "@/components/shared/ClientSelector";
 import { SupplierSelector, type SupplierSelectorValue } from "@/components/financial/SupplierSelector";
+import { AiCreateButton } from "@/components/shared/AiCreateButton";
 import { useWalletAiStatus } from "@/hooks/useWalletAiStatus";
 import { useTrips, useTrip } from "@/hooks/useTrips";
 import { useQueryClient } from "@tanstack/react-query";
@@ -875,7 +876,6 @@ function TripWalletContent() {
             subtitle="Organize vouchers, documentos e serviços das viagens"
             icon={Wallet}
           />
-          {walletAiStatus.data?.eligible && <Button variant="outline" asChild><Link to={nav.walletAi()}><Sparkles className="h-4 w-4" />Criar carteira com IA<Badge variant="secondary">Em teste</Badge></Link></Button>}
           <Tabs
             value={activeTab}
             onValueChange={(v) => {
@@ -919,7 +919,7 @@ function TripWalletContent() {
             <TabsContent value="create" className="mt-5">
               <Card className="max-w-3xl rounded-2xl border-border/60 bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
                 <CardHeader className="px-6 py-5 border-b border-border/60 bg-muted/20">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
                       <CardTitle className="text-lg font-semibold tracking-tight flex items-center gap-2">
                         <Wallet className="h-5 w-5 text-primary" />
@@ -929,11 +929,8 @@ function TripWalletContent() {
                         Preencha os dados iniciais para criar uma carteira digital.
                       </p>
                     </div>
-                    <div className="flex flex-col items-start gap-1 sm:shrink-0 sm:items-end">
-                      <div className="flex items-center gap-1.5 text-sm font-medium">
-                        <FileTextIcon className="h-4 w-4 text-primary" />
-                        Já tem um orçamento pronto?
-                      </div>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {walletAiStatus.data?.eligible && <AiCreateButton to={nav.walletAi()} label="Criar carteira com IA" />}
                       <Button
                         type="button"
                         variant="outline"

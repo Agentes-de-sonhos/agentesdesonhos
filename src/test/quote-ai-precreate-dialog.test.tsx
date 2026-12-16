@@ -8,16 +8,17 @@ vi.mock("@/lib/pdfText", () => ({ extractPdfText: vi.fn() }));
 vi.mock("@/lib/fullPackageImportPayload", () => ({ hasSufficientText: () => true }));
 vi.mock("@/components/quote/full-package-import/FullPackageImportModal", () => ({ mapBlockToService: vi.fn() }));
 
-describe("botão inicial 'Montar com IA (teste)'", () => {
+describe("pré-criação antiga 'Montar com IA (teste)' fica oculta", () => {
   const src = readFileSync("src/pages/GerarOrcamento.tsx", "utf8");
   const start = src.indexOf("  if (!id) {\n    const activeTab");
   const end = src.indexOf("</DashboardLayout>", start);
   const preBranch = src.slice(start, end);
   const rest = src.slice(end);
 
-  it("o modal de pré-criação está montado no mesmo ramo (!id) do botão", () => {
+  it("o botão antigo não aparece mais; o modal segue montado no ramo (!id)", () => {
     expect(start).toBeGreaterThan(0);
-    expect(preBranch).toContain("setShowAiPre(true)");
+    expect(src).not.toContain("Montar com IA (teste)");
+    expect(src).not.toContain("setShowAiPre(true)");
     expect(preBranch).toContain("open={showAiPre}");
     expect(preBranch).toContain("onConfirmPlan=");
   });

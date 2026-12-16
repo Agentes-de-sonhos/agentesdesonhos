@@ -1,0 +1,1 @@
+- Entry points to AI chat creation (quote, wallet, itinerary) render the shared `AiCreateButton` (`.btn-ai-neon`, fixed `--ai-*` tokens) in the card title row, left of the outline "Importar". Why: one look for every AI entry, independent of tenant brand colors.

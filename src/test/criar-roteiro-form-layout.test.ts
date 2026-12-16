@@ -16,7 +16,8 @@ describe("Criar Roteiro — navegação e layout", () => {
 
   it("bloco de importação fica no cabeçalho do card, antes do formulário", () => {
     const header = page.indexOf("Novo Roteiro de Viagem");
-    const importBlock = page.indexOf("Já tem um roteiro ou orçamento?");
+    expect(page).not.toContain("Já tem um roteiro ou orçamento?");
+    const importBlock = page.indexOf("setImportSourceOpen(true)", header);
     const formTag = page.indexOf("onSubmit={handleCreateItinerary}");
     expect(header).toBeLessThan(importBlock);
     expect(importBlock).toBeLessThan(formTag);

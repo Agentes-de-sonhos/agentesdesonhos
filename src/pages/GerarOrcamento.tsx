@@ -93,6 +93,7 @@ import { QuoteBookingRequestSettings } from "@/components/quote/QuoteBookingRequ
 import { QuoteOfferPublishToggle } from "@/components/quote/QuoteOfferPublishToggle";
 import { AIImportServiceModal, type AIImportResult } from "@/components/shared/AIImportServiceModal";
 import { Sparkles } from "lucide-react";
+import { AiCreateButton } from "@/components/shared/AiCreateButton";
 import { QuoteTitleField } from "@/components/quote/QuoteTitleField";
 import { INITIAL_SETUP_HIGHLIGHT_CLASS, isInitialSetupItemPending, pendingInitialSetup } from "@/lib/quoteInitialSetup";
 import { ExportQuoteToWalletDialog } from "@/components/quote/ExportQuoteToWalletDialog";
@@ -1354,27 +1355,15 @@ export default function GerarOrcamento() {
             <TabsContent value="create" className="mt-5">
               <Card className="max-w-3xl rounded-2xl border-border/60 bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
                 <CardHeader className="px-6 py-5 border-b border-border/60 bg-muted/20">
-                  <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:flex-wrap">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
                       <CardTitle className="text-lg font-semibold tracking-tight">Novo Orçamento</CardTitle>
                       <p className="text-sm text-muted-foreground mt-1">
                         Preencha os dados iniciais para criar um orçamento profissional.
                       </p>
                     </div>
-                    <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-                      {aiBetaOn && (
-                        <Button type="button" size="sm" className="h-9 rounded-lg" onClick={() => navigate("/ferramentas-ia/criar-orcamento-ia")}>
-                          <Sparkles className="h-4 w-4" />
-                          Criar orçamento com IA
-                          <Badge variant="outline" className="border-current text-current">Em teste</Badge>
-                        </Button>
-                      )}
-                      {aiPilotOn && (
-                        <Button type="button" size="sm" variant="outline" className="h-9 rounded-lg" onClick={() => setShowAiPre(true)}>
-                          <Sparkles className="h-4 w-4" />
-                          Montar com IA (teste)
-                        </Button>
-                      )}
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {aiBetaOn && <AiCreateButton to="/ferramentas-ia/criar-orcamento-ia" label="Criar orçamento com IA" />}
                       <Button
                         type="button"
                         variant="outline"

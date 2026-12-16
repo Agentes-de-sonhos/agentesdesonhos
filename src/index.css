@@ -101,6 +101,9 @@ img {
     --popover-foreground: 222 47% 11%;
 
     /* Primary - Sky blue evoking travel/dreams */
+    --ai-button: 214 96% 48%;
+    --ai-button-deep: 226 90% 46%;
+    --ai-neon: 190 100% 55%;
     --primary: 201 94% 44%;
     --primary-foreground: 0 0% 100%;
 
@@ -3518,4 +3521,25 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --brand-tertiary: #fff5f5;
   --brand-border: #f5c2c4;
   --ring: 358 78% 40%;
+}
+
+/* Botão padrão das criações por conversa com IA (orçamento, carteira, roteiro). */
+@layer components {
+  .btn-ai-neon {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-medium transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+    color: #fff;
+    background: linear-gradient(135deg, hsl(var(--ai-button)), hsl(var(--ai-button-deep)));
+    border: 1px solid hsl(var(--ai-neon));
+    box-shadow: 0 0 0 1px hsl(var(--ai-neon) / 0.35), 0 0 12px hsl(var(--ai-neon) / 0.55);
+    --tw-ring-color: hsl(var(--ai-neon));
+  }
+  .btn-ai-neon:hover {
+    color: #fff;
+    box-shadow: 0 0 0 1px hsl(var(--ai-neon) / 0.6), 0 0 20px hsl(var(--ai-neon) / 0.85);
+  }
+  .btn-ai-neon-tag {
+    @apply rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4;
+    border: 1px solid hsl(var(--ai-neon) / 0.8);
+    background: hsl(0 0% 100% / 0.14);
+  }
 }

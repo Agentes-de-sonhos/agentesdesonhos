@@ -40,24 +40,21 @@ describe("Nova janela interna do sistema para as listagens contextuais", () => {
 
 
 describe("Carteira Digital — cabeçalho compacto", () => {
-  it("botão de importar orçamento fica no CardHeader, antes do formulário", () => {
+  it("criar com IA e importar ficam na linha do título, antes do formulário", () => {
     const header = wallet.indexOf("Informações da Viagem");
-    const prompt = wallet.indexOf("Já tem um orçamento pronto?");
-    const button = wallet.indexOf("<Download", prompt);
+    const ai = wallet.indexOf('label="Criar carteira com IA"', header);
+    const button = wallet.indexOf("<Download", ai);
     const form = wallet.indexOf("<TripForm");
-    expect(header).toBeLessThan(prompt);
-    expect(prompt).toBeLessThan(button);
+    expect(header).toBeLessThan(ai);
+    expect(ai).toBeLessThan(button);
     expect(button).toBeLessThan(form);
+    expect(wallet.match(/Criar carteira com IA/g)).toHaveLength(1);
   });
 
-  it("usa o padrão Download + Importar e remove a redação antiga", () => {
+  it("usa o padrão Download + Importar e remove as frases antigas", () => {
     expect(wallet).not.toContain("ou aproveite informações já cadastradas");
     expect(wallet).not.toContain("Importar de um Orçamento");
-    const prompt = wallet.indexOf("Já tem um orçamento pronto?");
-    const block = wallet.slice(wallet.lastIndexOf("<div", prompt), wallet.indexOf("</Button>", prompt));
-    expect(block).toContain('<FileTextIcon className="h-4 w-4 text-primary" />');
-    expect(block).toContain('<Download className="h-4 w-4" />');
-    expect(block).toContain("Importar");
+    expect(wallet).not.toContain("Já tem um orçamento pronto?");
   });
 
   it("mantém o mesmo modal conectado", () => {
@@ -99,20 +96,13 @@ describe("Criar Roteiro — barra com três opções e cabeçalho compacto", () 
     expect(itinerary).toContain("md:flex-row md:items-start md:justify-between");
     expect(itinerary).toContain("md:whitespace-nowrap");
     const header = itinerary.indexOf("Novo Roteiro de Viagem");
-    const prompt = itinerary.indexOf("Já tem um roteiro pronto?");
-    const button = itinerary.indexOf("<Download", prompt);
+    const ai = itinerary.indexOf('label="Criar roteiro com IA"', header);
+    const button = itinerary.indexOf("<Download", ai);
     const form = itinerary.indexOf("<ItineraryForm", button);
-    expect(header).toBeLessThan(prompt);
-    expect(prompt).toBeLessThan(button);
+    expect(header).toBeLessThan(ai);
+    expect(ai).toBeLessThan(button);
     expect(button).toBeLessThan(form);
-  });
-
-  it("mantém o ícone de documento fora do botão e Download dentro dele", () => {
-    const prompt = itinerary.indexOf("Já tem um roteiro pronto?");
-    const block = itinerary.slice(itinerary.lastIndexOf("<div", prompt), itinerary.indexOf("</Button>", prompt));
-    expect(block).toContain('<FileText className="h-4 w-4 text-primary" />');
-    expect(block).toContain('<Download className="h-4 w-4" />');
-    expect(block).toContain("Importar");
+    expect(itinerary).not.toContain("Já tem um roteiro");
   });
 
   it("mantém o wizard de importação conectado", () => {
@@ -129,6 +119,14 @@ describe("Padrão visual dos três botões de importação", () => {
       expect(source).toContain('size="sm"');
       expect(source).toContain('className="shrink-0 h-9 rounded-lg"');
     }
+  });
+
+  it("os três botões de IA usam o mesmo botão padrão azul neon", () => {
+    for (const source of [wallet, quote, itinerary]) {
+      expect(source).toContain("<AiCreateButton");
+    }
+    expect(quote).toContain('label="Criar orçamento com IA"');
+    expect(quote.indexOf('label="Criar orçamento com IA"')).toBeLessThan(quote.indexOf("onClick={() => setImportOpen(true)}"));
   });
 
   it("orçamento preserva o handler e não ganha frase externa", () => {

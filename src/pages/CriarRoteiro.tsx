@@ -41,6 +41,7 @@ import { resolvePublicLocale } from "@/i18n/publicMaterials/locale";
 import { PublishReviewDialog } from "@/components/itinerary/PublishReviewDialog";
 import { useItineraries } from "@/hooks/useItineraries";
 import { useDailyLimit } from "@/hooks/useDailyLimit";
+import { AiCreateButton } from "@/components/shared/AiCreateButton";
 import { useItineraryAiStatus } from "@/hooks/useItineraryAiStatus";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
@@ -702,12 +703,9 @@ export default function CriarRoteiro() {
                       </p>
                     </div>
 
-                    {/* Importação unificada: roteiro pronto (arquivo) ou orçamento */}
-                    <div className="flex flex-col items-start gap-1 md:shrink-0 md:items-end">
-                      <div className="flex items-center gap-1.5 text-sm font-medium">
-                        <FileText className="h-4 w-4 text-primary" />
-                        Já tem um roteiro ou orçamento?
-                      </div>
+                    {/* Criação por conversa e importação unificada (arquivo ou orçamento) */}
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {itineraryAiStatus.data?.eligible && <AiCreateButton to={nav.itineraryAi()} label="Criar roteiro com IA" />}
                       <Button
                         type="button"
                         variant="outline"
@@ -718,15 +716,6 @@ export default function CriarRoteiro() {
                         <Download className="h-4 w-4" />
                         Importar
                       </Button>
-                      {itineraryAiStatus.data?.eligible && (
-                        <Button variant="outline" size="sm" asChild className="h-9 shrink-0 rounded-lg">
-                          <Link to={nav.itineraryAi()}>
-                            <Sparkles className="h-4 w-4" />
-                            Criar roteiro com IA
-                            <Badge variant="secondary">Em teste</Badge>
-                          </Link>
-                        </Button>
-                      )}
                     </div>
                   </div>
                 </CardHeader>
