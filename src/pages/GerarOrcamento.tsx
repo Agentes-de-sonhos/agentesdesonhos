@@ -1830,10 +1830,7 @@ export default function GerarOrcamento() {
                 </h4>
                 <div className="mt-1.5 h-1 w-full rounded-full bg-sky-500" />
               </div>
-              <QuoteTitleField
-                quote={quote}
-                onUpdated={() => queryClient.invalidateQueries({ queryKey: ["quote", id] })}
-              />
+              <QuoteTitleField quote={quote} />
               <div data-testid="quote-cover-block">
               <DestinationIntroEditor
                 embedded
