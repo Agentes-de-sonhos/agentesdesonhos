@@ -149,6 +149,24 @@ describe("PDF do orçamento — documento final e paleta da agência", () => {
     expect(notes!.querySelector("script")).toBeNull();
   });
 
+  it("imprime os termos formatados de forma segura e preserva o texto antigo", async () => {
+    const format = "<p><strong>Condições da proposta</strong></p><p></p><ul><li>Consulte a disponibilidade.</li></ul><script>OCULTO</script>";
+    for (const [value, isRich] of [[format, true], ["Texto antigo < sem marcação", false]] as const) {
+      const { captured } = stubPrintWindow();
+      expect((await generateQuotePDF({ ...quote, validity_disclaimer: value }, baseProfile)).printed).toBe(true);
+      const terms = new DOMParser().parseFromString(captured.html, "text/html").querySelector(".quote-validity-terms")!;
+      expect(terms).toBeTruthy();
+      if (isRich) {
+        expect(terms.querySelector("strong")?.textContent).toBe("Condições da proposta");
+        expect(terms.querySelector("p > br")).toBeTruthy();
+        expect(terms.querySelector("li")?.textContent).toBe("Consulte a disponibilidade.");
+        expect(terms.textContent).not.toContain("OCULTO");
+      } else {
+        expect(terms.textContent).toBe(value);
+      }
+    }
+  });
+
   it("não imprime quando o popup foi bloqueado", async () => {
     vi.spyOn(window, "open").mockReturnValue(null as any);
     const result = await generateQuotePDF(quote, baseProfile);
