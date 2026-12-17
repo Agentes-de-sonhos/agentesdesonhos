@@ -15,7 +15,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import {
   Plus, FileText, Link as LinkIcon, Loader2, Lock, Eye, EyeOff,
@@ -2165,11 +2164,11 @@ export default function GerarOrcamento() {
                   </div>
                   <div className="space-y-1.5 rounded-xl border bg-card p-4 shadow-sm">
                     <Label className="text-sm">Termos e condições</Label>
-                    <Textarea
+                    <RichTextareaWithTemplate
+                      ariaLabel="Termos e condições"
                       value={validityDisclaimer}
-                      onChange={(e) => setValidityDisclaimer(e.target.value)}
-                      rows={3}
-                      placeholder="Valores sujeitos à alteração..."
+                      onValueChange={setValidityDisclaimer}
+                      silentContentSync
                     />
                   </div>
           </div>
