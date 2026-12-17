@@ -37,6 +37,7 @@ import { cn } from "@/lib/utils";
 import { canPreviewInline, SIGNED_URL_TTL_SECONDS, displayDocumentName, resolveDocumentPreviewKind } from "@/lib/publicDocumentViewer";
 import { BrandText } from "@/components/ui/brand-text";
 import { FormattedText } from "@/components/ui/formatted-text";
+import { isRichHotelRoomDescription } from "@/lib/quoteHotelRoomDescription";
 import { descriptionToPlainText } from "@/lib/richDescription";
 import { splitFlightLegs } from "@/lib/flightSegments";
 import { resolveWhatsIncludedItems, effectiveIncludedIconId } from "@/lib/whatsIncluded";
@@ -584,7 +585,9 @@ function HotelBody({ data, service, quote }: { data: any; service?: QuoteService
                   <span>
                     <span className="font-medium">{r.quantity || 1}x {r.room_type}</span>
                     {paxParts.length ? <span className="text-muted-foreground"> — {paxParts.join(" + ")}</span> : null}
-                    {r.notes ? <span className="block text-xs text-muted-foreground mt-0.5">{r.notes}</span> : null}
+                    {isRichHotelRoomDescription(r) ? (
+                      <FormattedText className="block text-xs text-muted-foreground mt-0.5">{r.notes}</FormattedText>
+                    ) : r.notes ? <span className="block text-xs text-muted-foreground mt-0.5">{r.notes}</span> : null}
                   </span>
                 </li>
               );
@@ -617,7 +620,9 @@ function HotelBody({ data, service, quote }: { data: any; service?: QuoteService
                     {paxParts.length > 0 && (
                       <div className="text-xs text-muted-foreground">{paxParts.join(" + ")}</div>
                     )}
-                    {r.notes && <div className="text-xs text-muted-foreground italic mt-0.5">{r.notes}</div>}
+                    {isRichHotelRoomDescription(r) ? (
+                      <FormattedText className="block text-xs text-muted-foreground mt-0.5">{r.notes}</FormattedText>
+                    ) : r.notes && <div className="text-xs text-muted-foreground italic mt-0.5">{r.notes}</div>}
                   </div>
                 </div>
                 {sim && (
@@ -2236,7 +2241,7 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
               <CreditCard className="h-4 w-4 text-primary" />
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">{t("paymentConditions")}</h3>
             </div>
-            <p className="text-sm text-foreground/85 leading-relaxed"><FormattedText>{paymentTerms}</FormattedText></p>
+            <div className="text-sm text-foreground/85 leading-relaxed"><FormattedText preserveBlankLines>{paymentTerms}</FormattedText></div>
           </div>
         )}
 
