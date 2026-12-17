@@ -1186,10 +1186,10 @@ export async function generateQuotePDF(quote: Quote & Record<string, any>, profi
         ` : ""}
 
         <!-- Validity -->
-        <p style="text-align:center;font-size:12px;color:${C.faint};margin:8px 0 16px;">
-          ${quote.valid_until ? t("validUntil", { date: formatDate(quote.valid_until) }) : ""}
-          ${quote.validity_disclaimer ? `<br/>${quote.validity_disclaimer}` : (quote.valid_until ? ` ${t("validityDisclaimerTail")}` : "")}
-        </p>
+        <div style="text-align:center;font-size:12px;color:${C.faint};margin:8px 0 16px;">
+          ${quote.valid_until ? `<p style="margin:0;">${t("validUntil", { date: formatDate(quote.valid_until) })}${quote.validity_disclaimer ? "" : ` ${t("validityDisclaimerTail")}`}</p>` : ""}
+          ${quote.validity_disclaimer ? `<div class="pdf-rich quote-validity-terms" style="margin-top:4px;word-break:break-word;">${sanitizedDescriptionHtml(quote.validity_disclaimer, { preserveBlankLines: true })}</div>` : ""}
+        </div>
 
         <!-- Agent Signature -->
         ${generateAgentSignature(profile || null, t)}
