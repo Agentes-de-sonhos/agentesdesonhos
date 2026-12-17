@@ -12,7 +12,10 @@ import { isKaribuServiceLanding } from "@/lib/agencyServiceLandings";
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 
 /** Ofertas que a Karibu pediu para abrir a vitrine da home, na ordem escolhida. */
-const KARIBU_FIRST_SLUGS = ["dubai-sob-o-ceu-das-arabias-2027"];
+const KARIBU_FIRST_SLUGS = [
+  "dubai-sob-o-ceu-das-arabias-2027",
+  "vila-gale-mares-guarajuba-janeiro-2027",
+];
 const KARIBU_RCA_CARNIVAL_SLUGS = new Set([
   "carnaval-2027-gramado", "carnaval-2027-bonito", "carnaval-2027-foz-do-iguacu",
   "carnaval-2027-jericoacoara", "carnaval-2027-buenos-aires", "carnaval-2027-santiago-do-chile",
