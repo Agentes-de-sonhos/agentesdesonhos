@@ -114,7 +114,8 @@ function normalizeItems(
   return {
     quotes: quotes.map((q) => ({
       id: q.id,
-      name: q.client_name || "Sem nome",
+      name: q.trip_title?.trim() || q.client_name?.trim() || "Sem nome",
+      clientName: q.client_name?.trim() || null,
       destination: q.destination || "—",
       date: q.created_at,
       startDate: q.start_date ?? null,
@@ -492,11 +493,12 @@ export default function MeusProjetos() {
     return (
       <div className="group grid grid-cols-1 md:grid-cols-[1fr_140px_180px] gap-3 md:gap-6 items-start md:items-center px-4 md:px-5 py-3.5 transition-colors hover:bg-muted/40">
         <div className="flex items-start gap-3 min-w-0">
-          <ClientAvatar name={item.name} className="h-10 w-10" />
+          <ClientAvatar name={item.type === "quote" ? item.clientName || "Sem nome" : item.name} className="h-10 w-10" />
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <p
-                className="font-medium text-foreground truncate text-[14px] leading-5 cursor-pointer hover:text-primary transition-colors"
+                className="max-w-full font-medium text-foreground truncate text-[14px] leading-5 cursor-pointer hover:text-primary transition-colors"
+                title={item.name}
                 onClick={() => handleEdit(item)}
               >
                 {item.name}
@@ -514,6 +516,9 @@ export default function MeusProjetos() {
               )}
             </div>
             <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
+              {item.type === "quote" && item.clientName && item.clientName !== item.name && (
+                <span className="max-w-full truncate" title={item.clientName}>{item.clientName}</span>
+              )}
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-3.5 w-3.5" />
                 <span className="truncate max-w-[200px]">{item.destination}</span>
@@ -668,7 +673,7 @@ export default function MeusProjetos() {
               <div className="relative flex-1 sm:max-w-[380px]">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Buscar por nome, cliente ou destino..."
+                  placeholder={activeTab === "orcamentos" ? "Buscar por título, cliente ou destino..." : "Buscar por nome, cliente ou destino..."}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="pl-9 h-10 rounded-lg bg-background"
@@ -724,7 +729,7 @@ export default function MeusProjetos() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="recent">Mais recentes</SelectItem>
-                    <SelectItem value="az">Nome A-Z</SelectItem>
+                    <SelectItem value="az">{activeTab === "orcamentos" ? "Título A-Z" : "Nome A-Z"}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -756,7 +761,7 @@ export default function MeusProjetos() {
                 <Card className="rounded-2xl border-border/60 bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
                   {filteredItems.length > 0 && (
                     <div className="hidden md:grid grid-cols-[1fr_140px_180px] gap-6 items-center px-5 py-2.5 border-b border-border/60 bg-muted/20 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      <div>Cliente</div>
+                      <div>Orçamento</div>
                       <div>Status</div>
                       <div className="justify-self-end pr-1">Ações</div>
                     </div>

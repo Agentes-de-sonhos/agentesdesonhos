@@ -132,6 +132,41 @@ describe("PDF do orçamento — documento final e paleta da agência", () => {
     expect(captured.html).toContain('counter(page) " de " counter(pages)');
   });
 
+  it.each([
+    ["HTML do editor", "<h2>Como pagar</h2><p>Depósito.</p><p></p><p>Saldo.</p><script>OCULTO</script>", 1],
+    ["texto antigo", "Depósito.\r\n\r\nSaldo.", 2],
+  ])("preserva as linhas em branco das condições de pagamento (%s)", async (_name, payment_terms, breaks) => {
+    const { captured } = stubPrintWindow();
+    const result = await generateQuotePDF({ ...quote, payment_terms }, baseProfile);
+    expect(result.printed).toBe(true);
+
+    const doc = new DOMParser().parseFromString(captured.html, "text/html");
+    const notes = doc.querySelector(".payment-terms .pdf-rich");
+    expect(notes).toBeTruthy();
+    expect(notes!.querySelectorAll("br")).toHaveLength(breaks);
+    expect(notes!.textContent).toContain("Depósito.");
+    expect(notes!.textContent).toContain("Saldo.");
+    expect(notes!.querySelector("script")).toBeNull();
+  });
+
+  it("imprime os termos formatados de forma segura e preserva o texto antigo", async () => {
+    const format = "<p><strong>Condições da proposta</strong></p><p></p><ul><li>Consulte a disponibilidade.</li></ul><script>OCULTO</script>";
+    for (const [value, isRich] of [[format, true], ["Texto antigo < sem marcação", false]] as const) {
+      const { captured } = stubPrintWindow();
+      expect((await generateQuotePDF({ ...quote, validity_disclaimer: value }, baseProfile)).printed).toBe(true);
+      const terms = new DOMParser().parseFromString(captured.html, "text/html").querySelector(".quote-validity-terms")!;
+      expect(terms).toBeTruthy();
+      if (isRich) {
+        expect(terms.querySelector("strong")?.textContent).toBe("Condições da proposta");
+        expect(terms.querySelector("p > br")).toBeTruthy();
+        expect(terms.querySelector("li")?.textContent).toBe("Consulte a disponibilidade.");
+        expect(terms.textContent).not.toContain("OCULTO");
+      } else {
+        expect(terms.textContent).toBe(value);
+      }
+    }
+  });
+
   it("não imprime quando o popup foi bloqueado", async () => {
     vi.spyOn(window, "open").mockReturnValue(null as any);
     const result = await generateQuotePDF(quote, baseProfile);

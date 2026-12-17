@@ -443,7 +443,7 @@ export function PublicInvestmentSummary({
                     </ul>
                   </div>
                 )}
-                {paymentTerms && <div className="leading-relaxed"><FormattedText>{paymentTerms}</FormattedText></div>}
+                {paymentTerms && <div className="leading-relaxed"><FormattedText preserveBlankLines>{paymentTerms}</FormattedText></div>}
               </div>
             </div>
           </div>

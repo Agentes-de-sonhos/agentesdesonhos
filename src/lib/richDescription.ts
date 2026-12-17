@@ -92,8 +92,26 @@ export function descriptionToPlainText(raw: string | null | undefined): string {
  * escaped and wrapped in paragraphs so `dangerouslySetInnerHTML`
  * always receives well-formed HTML.
  */
-export function sanitizedDescriptionHtml(value: string | null | undefined): string {
+export function sanitizedDescriptionHtml(
+  value: string | null | undefined,
+  { preserveBlankLines = false }: { preserveBlankLines?: boolean } = {},
+): string {
   if (!value) return "";
-  const html = isHtmlDescription(value) ? decodeEncodedHtml(value) : plainTextToHtml(value);
-  return sanitizePricingContent(html);
+  const html = isHtmlDescription(value)
+    ? decodeEncodedHtml(value)
+    : preserveBlankLines
+      ? `<p>${escapeHtml(value).replace(/\r\n?|\n/g, "<br/>")}</p>`
+      : plainTextToHtml(value);
+  const sanitized = sanitizePricingContent(html);
+  // TipTap serializes deliberate blank lines as empty paragraphs. Without
+  // a line box those paragraphs collapse in the public view and printout.
+  if (!preserveBlankLines || typeof document === "undefined") return sanitized;
+  const template = document.createElement("template");
+  template.innerHTML = sanitized;
+  template.content.querySelectorAll("p").forEach((paragraph) => {
+    if (!paragraph.firstElementChild && !paragraph.textContent?.trim()) {
+      paragraph.replaceChildren(document.createElement("br"));
+    }
+  });
+  return template.innerHTML;
 }

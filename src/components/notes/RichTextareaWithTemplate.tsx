@@ -9,6 +9,9 @@ interface Props {
   placeholder?: string;
   className?: string;
   rows?: number;
+  ariaLabel?: string;
+  legacyPlainText?: boolean;
+  silentContentSync?: boolean;
   [key: string]: unknown;
 }
 
@@ -17,8 +20,9 @@ interface Props {
  * fields: rich formatting, pasted images, and double default height.
  * Stores HTML; legacy plain text is converted on load.
  */
-export function RichTextareaWithTemplate({ value, onValueChange, className }: Props) {
-  const html = descriptionToEditorHtml(typeof value === "string" ? value : value == null ? "" : String(value));
+export function RichTextareaWithTemplate({ value, onValueChange, className, ariaLabel, legacyPlainText, silentContentSync }: Props) {
+  const text = typeof value === "string" ? value : value == null ? "" : String(value);
+  const html = legacyPlainText && text ? plainTextToHtml(text) : descriptionToEditorHtml(text);
   const handleChange = (next: string) => onValueChange?.(next === "<p></p>" ? "" : next);
   const handleInsert = (content: string) => {
     onValueChange?.(`${html}${plainTextToHtml(content)}`);
@@ -28,6 +32,8 @@ export function RichTextareaWithTemplate({ value, onValueChange, className }: Pr
       <RichContentEditor
         content={html || "<p></p>"}
         onChange={handleChange}
+        ariaLabel={ariaLabel}
+        silentContentSync={silentContentSync}
         editorClassName="min-h-[160px] [&_.ProseMirror]:min-h-[140px]"
       />
       <div className="absolute top-1.5 right-1.5">

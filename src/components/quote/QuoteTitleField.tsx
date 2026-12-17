@@ -11,6 +11,7 @@ import {
   isInitialSetupItemPending,
   defaultQuoteTitle,
 } from "@/lib/quoteInitialSetup";
+import { writeErrorMessage } from "@/lib/requestAbort";
 import type { Quote } from "@/types/quote";
 
 /**
@@ -18,8 +19,10 @@ import type { Quote } from "@/types/quote";
  * Enquanto está vazio, recebe realce azul suave e a orientação "Adicione um
  * título"; ao preencher, volta ao visual normal.
  */
-export function QuoteTitleField({ quote, onUpdated }: { quote: Quote; onUpdated?: () => void }) {
-  const current = ((quote as any).trip_title || "") as string;
+type TitledQuote = Quote & { trip_title?: string | null };
+
+export function QuoteTitleField({ quote }: { quote: TitledQuote }) {
+  const current = quote.trip_title ?? "";
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(current);
   const [saving, setSaving] = useState(false);
@@ -29,20 +32,48 @@ export function QuoteTitleField({ quote, onUpdated }: { quote: Quote; onUpdated?
   const pending = isInitialSetupItemPending(quote as any, "title");
   const fallback = defaultQuoteTitle(quote as any);
   const autoSaved = useRef<string | null>(null);
+  const saveInProgress = useRef(false);
 
   const save = async (value: string) => {
+    if (saveInProgress.current) return;
+    saveInProgress.current = true;
     const val = value.trim() || null;
+    const detailKey = ["quote", quote.id] as const;
     setSaving(true);
-    const { error } = await supabase.from("quotes").update({ trip_title: val } as any).eq("id", quote.id);
-    setSaving(false);
-    if (error) {
-      toast({ title: "Erro ao salvar título", description: error.message, variant: "destructive" });
-      return;
+    try {
+      const { data, error } = await supabase
+        .from("quotes")
+        .update({ trip_title: val })
+        .eq("id", quote.id)
+        .select("id, trip_title")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data || data.trip_title !== val) {
+        throw new Error("O sistema não confirmou a alteração. Seu texto foi mantido para você tentar novamente.");
+      }
+
+      // Não deixar uma leitura iniciada antes do salvamento recolocar o título antigo.
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: detailKey, exact: true }),
+        queryClient.cancelQueries({ queryKey: ["quotes"] }),
+      ]);
+      queryClient.setQueryData<TitledQuote>(detailKey, (cached) =>
+        cached ? { ...cached, trip_title: data.trip_title } : cached,
+      );
+      queryClient.setQueriesData<TitledQuote[]>({ queryKey: ["quotes"] }, (cached) =>
+        cached?.map((item) => item.id === data.id ? { ...item, trip_title: data.trip_title } : item),
+      );
+      setDraft(data.trip_title ?? "");
+      setEditing(false);
+      toast({ title: "Título atualizado" });
+      void queryClient.invalidateQueries({ queryKey: detailKey, exact: true });
+      void queryClient.invalidateQueries({ queryKey: ["quotes"] });
+    } catch (error) {
+      toast({ title: "Não foi possível salvar o título", description: writeErrorMessage(error), variant: "destructive" });
+    } finally {
+      saveInProgress.current = false;
+      setSaving(false);
     }
-    queryClient.invalidateQueries({ queryKey: ["quote", quote.id] });
-    onUpdated?.();
-    setEditing(false);
-    toast({ title: "Título atualizado" });
   };
 
   // Sem título: grava automaticamente o padrão "Viagem para {destino} {ano}".
@@ -56,8 +87,8 @@ export function QuoteTitleField({ quote, onUpdated }: { quote: Quote; onUpdated?
       .is("trip_title", null)
       .then(({ error }) => {
         if (!error) {
-          queryClient.invalidateQueries({ queryKey: ["quote", quote.id] });
-          onUpdated?.();
+          void queryClient.invalidateQueries({ queryKey: ["quote", quote.id] });
+          void queryClient.invalidateQueries({ queryKey: ["quotes"] });
         }
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,11 +108,15 @@ export function QuoteTitleField({ quote, onUpdated }: { quote: Quote; onUpdated?
             <Input
               className="h-8 text-sm"
               value={draft}
+              disabled={saving}
               autoFocus
               aria-label="Título do orçamento"
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") void save(draft);
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  void save(draft);
+                }
                 if (e.key === "Escape") {
                   setDraft(current);
                   setEditing(false);
@@ -89,7 +124,7 @@ export function QuoteTitleField({ quote, onUpdated }: { quote: Quote; onUpdated?
               }}
               placeholder="Ex.: Viagem para Orlando em julho"
             />
-            <Button variant="ghost" size="icon" className="h-7 w-7" disabled={saving} onClick={() => void save(draft)} title="Salvar">
+            <Button type="button" variant="ghost" size="icon" className="h-7 w-7" disabled={saving} onClick={() => void save(draft)} title="Salvar" aria-label="Salvar título">
               <Check className="h-3.5 w-3.5" />
             </Button>
           </span>
@@ -105,6 +140,7 @@ export function QuoteTitleField({ quote, onUpdated }: { quote: Quote; onUpdated?
               {current || fallback || <span className="font-normal italic text-muted-foreground">Adicione um título</span>}
             </span>
             <Button
+              type="button"
               variant="ghost"
               size="icon"
               className="h-7 w-7"

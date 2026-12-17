@@ -61,11 +61,14 @@ interface PopupRichTextEditorProps {
   onChange: (html: string) => void;
   /** Placeholder shown when editor is empty (visual only, via CSS). */
   placeholder?: string;
+  /** Accessible name for standalone form-field instances. */
+  ariaLabel?: string;
+  silentContentSync?: boolean;
   /** Tailwind class(es) applied to the editable area — used to bump min-height for the activity description. */
   editorClassName?: string;
 }
 
-export function PopupRichTextEditor({ content, onChange, editorClassName }: PopupRichTextEditorProps) {
+export function PopupRichTextEditor({ content, onChange, editorClassName, ariaLabel, silentContentSync }: PopupRichTextEditorProps) {
   const [linkUrl, setLinkUrl] = useState('');
 
   const editor = useEditor({
@@ -82,6 +85,7 @@ export function PopupRichTextEditor({ content, onChange, editorClassName }: Popu
       onChange(editor.getHTML());
     },
     editorProps: {
+      ...(ariaLabel ? { attributes: { role: "textbox", "aria-multiline": "true", "aria-label": ariaLabel } } : {}),
       handlePaste: (view, event) => {
         const items = event.clipboardData?.items;
         if (!items) return false;
@@ -121,7 +125,7 @@ export function PopupRichTextEditor({ content, onChange, editorClassName }: Popu
 
   useEffect(() => {
     if (editor && content !== editor.getHTML()) {
-      editor.commands.setContent(content);
+      editor.commands.setContent(content, silentContentSync ? { emitUpdate: false } : undefined);
     }
   }, [content]);
 

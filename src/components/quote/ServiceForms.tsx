@@ -924,6 +924,7 @@ const hotelRoomSchema = z.object({
   children_ages: z.array(z.number().min(0).max(17)).optional(),
   unit_price: z.number().min(0),
   notes: z.string().optional(),
+  notes_format: z.literal("rich").optional(),
 });
 
 const hotelSchema = z.object({
@@ -964,6 +965,7 @@ function HotelForm({ onSubmit, onCancel, isLoading, showOptionLabel, tripStartDa
         children_ages: Array.isArray(r.children_ages) ? r.children_ages.map(Number) : [],
         unit_price: Number(r.unit_price) || 0,
         notes: r.notes || "",
+        notes_format: r.notes_format === "rich" ? "rich" as const : undefined,
       }))
     : [{
         room_type: legacyLabel,
@@ -1117,6 +1119,7 @@ function HotelForm({ onSubmit, onCancel, isLoading, showOptionLabel, tripStartDa
           unit_price,
           total_price: +(quantity * unit_price).toFixed(2),
           notes: r.notes || "",
+          ...(r.notes && r.notes_format === "rich" ? { notes_format: "rich" } : {}),
         };
       });
       const total = +rooms.reduce((s, r) => s + r.total_price, 0).toFixed(2);
@@ -1359,8 +1362,22 @@ function HotelForm({ onSubmit, onCancel, isLoading, showOptionLabel, tripStartDa
                   </div>
                 )}
                 <FormField control={form.control} name={`rooms.${idx}.notes` as const} render={({ field }) => (
-                  <FormItem><FormLabel className="text-xs">Observações (opcional)</FormLabel>
-                    <FormControl><Input placeholder="Ex: vista mar, andar alto..." {...field} value={field.value ?? ""} /></FormControl>
+                  <FormItem>
+                    <FormLabel className="text-xs">Descrição do quarto <span className="text-muted-foreground">(opcional)</span></FormLabel>
+                    <FormControl>
+                      <div>
+                        <RichTextareaWithTemplate
+                          value={field.value}
+                          ariaLabel="Descrição do quarto"
+                          legacyPlainText={room.notes_format !== "rich"}
+                          silentContentSync
+                          onValueChange={(value) => {
+                            form.setValue(`rooms.${idx}.notes_format`, value ? "rich" : undefined);
+                            field.onChange(value);
+                          }}
+                        />
+                      </div>
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
