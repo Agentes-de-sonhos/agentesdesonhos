@@ -32,15 +32,17 @@ describe("approved RCA agency flight rollout", () => {
   });
 
   it("shares only public fares and preserves FX conversion", () => {
-    expect(catalog).toHaveLength(754);
+    expect(catalog).toHaveLength(673);
     const fields = new Set(["air", "back", "currency", "d", "id", "market", "o", "out", "total", "returnArrival", "returnDeparture"]);
     for (const row of catalog) {
       expect(Object.keys(row).every(key => fields.has(key))).toBe(true);
-      expect(row.out > "2026-12-04" && row.back >= row.out && row.currency === row.market).toBe(true);
+      expect(row.out > "2026-12-15" && row.back >= row.out && row.currency === row.market).toBe(true);
     }
+    expect(new Set(catalog.map(({ id: _id, ...fare }) => JSON.stringify(fare))).size).toBe(catalog.length);
     const rows = parseImmLocalCatalog(catalog, 5.6);
-    expect(rows.filter(row => row.market === "nacional")).toHaveLength(626);
-    expect(rows.filter(row => row.market === "internacional")).toHaveLength(128);
+    expect(rows.filter(row => row.market === "nacional")).toHaveLength(541);
+    expect(rows.filter(row => row.market === "internacional")).toHaveLength(132);
+    expect(rows.at(-1)).toMatchObject({ destination: "Santiago", out: "2027-10-29", back: "2027-11-02" });
     expect(rows.every(row => row.priceBrl != null && !row.sample)).toBe(true);
     expect(rows.find(row => row.destination === "Barcelona")?.priceBrl).toBe(6897.24);
     expect(rows.find(row => row.destination === "Caldas Novas" && row.out === "2027-01-03")?.priceBrl).toBe(1290);

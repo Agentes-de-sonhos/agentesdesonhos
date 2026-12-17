@@ -24,8 +24,8 @@ describe("Bagagem na Mão RCA catalog and Rio de Janeiro origin", () => {
 
   const source = parseImmLocalCatalog(catalog, 5.6);
   it("uses only both Rio airports; falls back to the next verified Rio departures, not another state", () => {
-    expect(source.filter(row => matchesFlightOrigin(row, RIO_FLIGHT_ORIGIN) && row.market === "nacional")).toHaveLength(39);
-    expect(source.filter(row => matchesFlightOrigin(row, RIO_FLIGHT_ORIGIN) && row.market === "internacional")).toHaveLength(19);
+    expect(source.filter(row => matchesFlightOrigin(row, RIO_FLIGHT_ORIGIN) && row.market === "nacional")).toHaveLength(34);
+    expect(source.filter(row => matchesFlightOrigin(row, RIO_FLIGHT_ORIGIN) && row.market === "internacional")).toHaveLength(21);
     const national = pickRioFlightSpotlight(source, "nacional", now);
     expect(national).toHaveLength(6);
     expect(national.every(row => matchesFlightOrigin(row, RIO_FLIGHT_ORIGIN) && row.out < "2027-03-01")).toBe(true);
@@ -52,14 +52,14 @@ describe("Bagagem na Mão RCA catalog and Rio de Janeiro origin", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Passagens aéreas" })).toBeInTheDocument();
     const origin = screen.getByRole("combobox", { name: "Origem" });
     expect(origin).toHaveValue(RIO_FLIGHT_ORIGIN);
-    expect(await screen.findByText("39 saídas nesta seleção")).toBeInTheDocument();
+    expect(await screen.findByText("34 saídas nesta seleção")).toBeInTheDocument();
     expect(screen.getAllByText(/Saída de Galeão/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Saída de Santos Dumont/).length).toBeGreaterThan(0);
     fireEvent.change(origin, { target: { value: "GRU" } });
     expect(await screen.findAllByText(/Saída de Guarulhos/)).not.toHaveLength(0);
     expect(screen.queryByText(/Saída de Santos Dumont/)).not.toBeInTheDocument();
     fireEvent.change(origin, { target: { value: "" } });
-    await waitFor(() => expect(screen.getByText("626 saídas nesta seleção")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("541 saídas nesta seleção")).toBeInTheDocument());
     vi.restoreAllMocks();
   });
 });
