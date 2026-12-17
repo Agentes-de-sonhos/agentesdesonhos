@@ -8,15 +8,18 @@ import { isHtmlDescription, sanitizedDescriptionHtml } from "@/lib/richDescripti
 export function FormattedText({
   children,
   className = "",
+  preserveBlankLines = false,
 }: {
   children: string;
   className?: string;
+  preserveBlankLines?: boolean;
 }) {
   if (isHtmlDescription(children)) {
+    const Wrapper = preserveBlankLines ? "div" : "span";
     return (
-      <span
+      <Wrapper
         className={`block break-words [&_p]:my-1 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_h1]:text-lg [&_h1]:font-semibold [&_h2]:text-base [&_h2]:font-semibold [&_h3]:font-semibold [&_a]:text-primary [&_a]:underline [&_img]:my-2 [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-lg ${className}`}
-        dangerouslySetInnerHTML={{ __html: sanitizedDescriptionHtml(children) }}
+        dangerouslySetInnerHTML={{ __html: sanitizedDescriptionHtml(children, { preserveBlankLines }) }}
       />
     );
   }
