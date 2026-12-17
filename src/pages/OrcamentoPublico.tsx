@@ -2256,7 +2256,9 @@ export default function OrcamentoPublico({ tokenOverride, quoteOverride, agentPr
             </p>
           )}
           {validityDisclaimer && (
-            <p className="text-xs text-muted-foreground"><FormattedText>{validityDisclaimer}</FormattedText></p>
+            <div className="text-xs text-muted-foreground">
+              <FormattedText preserveBlankLines>{validityDisclaimer}</FormattedText>
+            </div>
           )}
           {!validUntil && !validityDisclaimer && (
             <p className="text-xs text-muted-foreground">
