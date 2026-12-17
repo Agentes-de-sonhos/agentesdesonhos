@@ -133,3 +133,23 @@ describe("Observações de pagamento no link da proposta", () => {
     expect(deposit.parentElement).toHaveClass("whitespace-pre-wrap");
   });
 });
+
+
+describe("Termos e condições no link da proposta", () => {
+  beforeEach(() => {
+    vi.spyOn(supabase as any, "rpc").mockResolvedValue({ data: [], error: null });
+  });
+
+  it("apresenta a formatação e não coloca blocos ricos dentro de um parágrafo", () => {
+    mockUsePublicQuote.mockReturnValue({
+      quote: { ...baseQuote, validity_disclaimer: "<p><strong>Condições da proposta</strong></p><p></p><ul><li>Consulte a disponibilidade.</li></ul>" },
+      agentProfile: null,
+      isLoading: false,
+    });
+    render(<OrcamentoPublico tokenOverride="TOKEN" />, { wrapper: Wrapper });
+    const title = screen.getByText("Condições da proposta");
+    expect(title.tagName).toBe("STRONG");
+    expect(screen.getByText("Consulte a disponibilidade.").tagName).toBe("LI");
+    expect(title.closest("p")?.parentElement?.querySelector("p > br")).toBeTruthy();
+  });
+});
