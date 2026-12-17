@@ -2,6 +2,7 @@ import { sanitizePrintDocument } from "@/lib/printHtml";
 import { hotelRefundLabel } from "@/lib/hotelRefundPolicy";
 import { hotelRates, mealPlanLabel } from "@/lib/hotelRates";
 import { sanitizedDescriptionHtml, descriptionToPlainText, isHtmlDescription } from "@/lib/richDescription";
+import { hotelRoomDescriptionToPdfHtml, isRichHotelRoomDescription } from "@/lib/quoteHotelRoomDescription";
 import { format } from "date-fns";
 import { translateQuote } from "@/i18n/publicMaterials/quote";
 import { type PublicLocale, DEFAULT_PUBLIC_LOCALE, formatPublicShortDate, formatPublicLongDate, pluralize } from "@/i18n/publicMaterials/locale";
@@ -589,7 +590,7 @@ export async function generateQuotePDF(quote: Quote & Record<string, any>, profi
               <div style="border:1px solid ${C.border};border-radius:10px;padding:10px 12px;margin-bottom:6px;background:${C.tertiary};">
                 <div style="font-size:13px;font-weight:700;color:${C.textT};">${qty}x ${r.room_type || ""}</div>
                 ${paxParts.length ? `<div style="font-size:11px;color:${C.mutedT};margin-top:2px;">${paxParts.join(" + ")}</div>` : ""}
-                ${r.notes ? `<div style="font-size:11px;color:${C.mutedT};font-style:italic;margin-top:2px;">${r.notes}</div>` : ""}
+                ${r.notes ? `<div style="font-size:11px;color:${C.mutedT};${isRichHotelRoomDescription(r) ? "word-break:break-word;" : "font-style:italic;"}margin-top:2px;">${hotelRoomDescriptionToPdfHtml(r)}</div>` : ""}
                 <div style="border-top:1px solid ${C.border};margin-top:8px;padding-top:6px;">
                   <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:${C.mutedT};">${t("value")}</span><span style="color:${C.textT};font-weight:700;">${formatCurrency(sim.total)}</span></div>
                   ${installmentLine}
@@ -603,6 +604,24 @@ export async function generateQuotePDF(quote: Quote & Record<string, any>, profi
               ${rowsHtml}
             </div>
           `;
+        }
+
+        // Rich room descriptions also belong in PDFs without a per-room price
+        // breakdown; legacy PDFs retain the existing content and layout.
+        if (isHotel && !(hotelHasMultipleRooms && showDetailedPrices)) {
+          const describedRooms = hotelRooms.filter((room): boolean => isRichHotelRoomDescription(room));
+          if (describedRooms.length) {
+            hotelRoomsHtml = `
+              <div class="pdf-block pdf-hotel-rooms" style="margin-top:10px;">
+                <p style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:${C.text};margin:0 0 6px;">${t("accommodations")}</p>
+                ${describedRooms.map((room) => `
+                  <div style="margin-bottom:6px;">
+                    <div style="font-size:12px;font-weight:700;color:${C.textT};">${Number(room.quantity) || 1}x ${hotelRoomDescriptionToPdfHtml({ notes: room.room_type })}</div>
+                    <div style="font-size:11px;color:${C.mutedT};word-break:break-word;">${hotelRoomDescriptionToPdfHtml(room)}</div>
+                  </div>
+                `).join("")}
+              </div>`;
+          }
         }
 
         // Tarifas alternativas do mesmo hotel
@@ -1162,7 +1181,7 @@ export async function generateQuotePDF(quote: Quote & Record<string, any>, profi
         ${quote.show_investment_section !== false && quote.payment_terms ? `
           <div class="pdf-block payment-terms" style="border:1px solid ${C.border};border-radius:20px;padding:22px 24px;margin-bottom:20px;background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,0.04);">
             <p style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:3px;color:${C.primary};margin-bottom:10px;">💳 ${t("paymentConditions")}</p>
-            <div class="pdf-rich" style="font-size:13px;color:${C.muted};line-height:1.6;word-break:break-word;">${sanitizedDescriptionHtml(quote.payment_terms)}</div>
+            <div class="pdf-rich" style="font-size:13px;color:${C.muted};line-height:1.6;word-break:break-word;">${sanitizedDescriptionHtml(quote.payment_terms, { preserveBlankLines: true })}</div>
           </div>
         ` : ""}
 
