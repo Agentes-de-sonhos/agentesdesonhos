@@ -132,6 +132,23 @@ describe("PDF do orçamento — documento final e paleta da agência", () => {
     expect(captured.html).toContain('counter(page) " de " counter(pages)');
   });
 
+  it.each([
+    ["HTML do editor", "<h2>Como pagar</h2><p>Depósito.</p><p></p><p>Saldo.</p><script>OCULTO</script>", 1],
+    ["texto antigo", "Depósito.\r\n\r\nSaldo.", 2],
+  ])("preserva as linhas em branco das condições de pagamento (%s)", async (_name, payment_terms, breaks) => {
+    const { captured } = stubPrintWindow();
+    const result = await generateQuotePDF({ ...quote, payment_terms }, baseProfile);
+    expect(result.printed).toBe(true);
+
+    const doc = new DOMParser().parseFromString(captured.html, "text/html");
+    const notes = doc.querySelector(".payment-terms .pdf-rich");
+    expect(notes).toBeTruthy();
+    expect(notes!.querySelectorAll("br")).toHaveLength(breaks);
+    expect(notes!.textContent).toContain("Depósito.");
+    expect(notes!.textContent).toContain("Saldo.");
+    expect(notes!.querySelector("script")).toBeNull();
+  });
+
   it("não imprime quando o popup foi bloqueado", async () => {
     vi.spyOn(window, "open").mockReturnValue(null as any);
     const result = await generateQuotePDF(quote, baseProfile);
