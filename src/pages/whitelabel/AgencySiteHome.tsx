@@ -1530,7 +1530,7 @@ export default function AgencySiteHome({
                   })}
                 </div>
                 {bagagemOfficial && <BagagemHighlightPhotoCredits images={DESTINATION_IMAGES} />}
-                {profile.key === "jeViagensBriefing30" && (
+                {(profile.key === "jeViagensBriefing30" || profile.key === "jeViagensOfficial") && (
                   <KaribuHighlightPhotoCredits
                     agencyName={name}
                     photos={jePhotoCreditRows(destinations.map(d => ({ key: d.key, image: DESTINATION_IMAGES[d.image], title: d.title })), DESTINATION_IMAGES)}
@@ -2573,7 +2573,7 @@ export default function AgencySiteHome({
         {dreamTrip && <div className="absolute right-4 top-3 z-20 md:right-8">
           <KaribuHighlightPhotoCredits agencyName={name} photos={dreamTripBannerPhotos} showEdits sectionName="banners" onImage />
         </div>}
-        {profile.key === "jeViagensBriefing30" && <div className="absolute right-4 top-3 z-20 md:right-8">
+        {(profile.key === "jeViagensBriefing30" || profile.key === "jeViagensOfficial") && <div className="absolute right-4 top-3 z-20 md:right-8">
           <KaribuHighlightPhotoCredits
             agencyName={name}
             photos={jePhotoCreditRows(slides.map((banner, i) => ({ key: `banner-${i}`, image: banner.image, title: banner.title })), DESTINATION_IMAGES)}
@@ -2760,7 +2760,7 @@ export default function AgencySiteHome({
               {current.subtitle}
             </p>
           </div>
-          {current.imageCredit && profile.key !== "jeViagensBriefing30" && (
+          {current.imageCredit && profile.key !== "jeViagensBriefing30" && profile.key !== "jeViagensOfficial" && (
             <p className="wl-hero-credit mt-3 text-[10px] leading-relaxed text-primary-foreground" title={`${current.imageCredit.source} · ${current.imageCredit.licenseUrl}`}>
               Foto: {current.imageCredit.author} · <a href={current.imageCredit.source} target="_blank" rel="noopener noreferrer" className="underline">Fonte</a> · <a href={current.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{current.imageCredit.license}</a> · recorte/WebP
             </p>
@@ -2928,7 +2928,7 @@ export default function AgencySiteHome({
               style={index === 0 && editorial ? { paddingTop: bottomOverlap } : undefined}>
               {karibuDivider && <hr aria-hidden="true" className="m-0 border-0 border-t border-[#e1e4e4]" data-karibu-divider={karibuDivider} />}
               {node}
-              {profile.key === "jeViagensBriefing30" && section.key === "concierge" && !!profile.partners?.length && (
+              {(profile.key === "jeViagensBriefing30" || profile.key === "jeViagensOfficial") && section.key === "concierge" && !!profile.partners?.length && (
                 <InnovatiPartnersCarousel container={container} partners={profile.partners} agencyName={name} />
               )}
             </div>

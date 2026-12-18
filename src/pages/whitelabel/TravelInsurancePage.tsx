@@ -1,4 +1,4 @@
-import { JE_INSURANCE_PROVIDERS, JE_REVIEW_HOST } from "@/lib/jeViagensReview";
+import { JE_INSURANCE_PROVIDERS, JE_REVIEW_HOST, isJeOfficialHost } from "@/lib/jeViagensReview";
 import { isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
@@ -109,7 +109,7 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const mundo = isMundoServiceLanding(hostname);
   const karibu = isKaribuServiceLanding(hostname);
   const dreamTrip = isDreamTripPreviewHost(hostname);
-  const je = preview && hostname === JE_REVIEW_HOST;
+  const je = (preview && hostname === JE_REVIEW_HOST) || isJeOfficialHost(hostname);
   const providers = je ? JE_INSURANCE_PROVIDERS.map(({ name }) => name) : dreamTrip ? ["Coris", "Universal Assistance"] : karibu ? ["GTA", "SafetyCard"] : [];
   const coris = imm || bagagem || mundo;
   const corisAgency = imm ? "IMM" : "Bagagem na Mão";

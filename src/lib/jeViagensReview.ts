@@ -43,3 +43,9 @@ export function jePhotoCreditRows(entries: readonly { key: string; image: string
     return { ...entry, author, caption, source: url, license, licenseUrl };
   });
 }
+
+export const JE_OFFICIAL_HOST = "jeviagens.tur.br";
+export const JE_OFFICIAL_TENANT = "a6b00d51-2df0-487e-b4af-b03f51b831cb";
+export function isJeOfficialHost(hostname: string) {
+  return hostname.trim().toLowerCase().replace(/\.$/, "").replace(/^www\./, "") === JE_OFFICIAL_HOST;
+}

@@ -75,6 +75,8 @@ const THEME_BY_HOSTNAME: Record<string, AgencySiteThemeKey> = {
   "briefing-28-v1.preview.local": "siteBaseEditorial",
   "briefing-29-v1.preview.local": "siteBaseEditorial",
   "briefing-30-v1.preview.local": "siteBaseEditorial",
+  "jeviagens.tur.br": "siteBaseEditorial",
+  "www.jeviagens.tur.br": "siteBaseEditorial",
   "briefing-31-v1.preview.local": "siteBaseEditorial",
   "shoppingviagens.com.br": "siteBaseEditorial",
   "www.shoppingviagens.com.br": "siteBaseEditorial",
@@ -144,7 +146,7 @@ export function siteThemeRootClass(hostname?: string | null): string {
         ? " wl-mundo wl-bagagem-official wl-std-blessing"
         : h === "briefing-27-v1.preview.local" || h === "viajenamagia.com.br" || h === "www.viajenamagia.com.br"
         ? " wl-mundo wl-bagagem-official wl-std-viajenamagia"
-        : h === "briefing-30-v1.preview.local"
+        : ["briefing-30-v1.preview.local", "jeviagens.tur.br", "www.jeviagens.tur.br"].includes(h)
         ? " wl-mundo wl-bagagem-official wl-std-je"
         : h === "dricaviagens.com.br" || h === "www.dricaviagens.com.br"
         ? " wl-drica wl-drica-official"

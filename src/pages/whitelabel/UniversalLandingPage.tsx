@@ -6,7 +6,7 @@ import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { agencyContextHref } from "@/lib/agencyContextLink";
 import { siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { isJuUniversalProfile } from "@/lib/universalLandingAccess";
-import { JE_REVIEW_HOST } from "@/lib/jeViagensReview";
+import { JE_REVIEW_HOST, isJeOfficialHost } from "@/lib/jeViagensReview";
 import { useAgencySiteThemeOnBody } from "@/lib/agencySitePortalTheme";
 import { resolveAgencyHeaderBrandPreset, resolveAgencyLogoUrl } from "@/lib/agencySiteBrand";
 import { AgencyBrandBar, AgencyFooter } from "@/components/whitelabel/AgencySiteLayout";
@@ -171,7 +171,7 @@ export default function UniversalLandingPage({ info, noindex = false, embedded =
   const agency = info.agency_name ?? "nossa equipe";
   const profile = resolveSiteProfile(info.hostname);
   const shopping = profile.key === "shoppingOfficial";
-  const jePreview = embedded && noindex && info.hostname === JE_REVIEW_HOST;
+  const jePreview = (embedded && noindex && info.hostname === JE_REVIEW_HOST) || isJeOfficialHost(info.hostname);
   return (
     <div className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
       {!noindex && !mundoSeoPage(info.hostname, "/universal") && <SEO exactTitle title={`Universal Orlando Resort | ${info.agency_name ?? "Ingressos e hotéis"}`} description="Ingressos, parques, hotéis, CityWalk e eventos especiais da Universal Orlando Resort com consultoria personalizada." image={UNIVERSAL_HERO[2].image} />}

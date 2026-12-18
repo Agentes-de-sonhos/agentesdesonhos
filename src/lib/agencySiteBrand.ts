@@ -38,6 +38,8 @@ const LOGO_BY_HOSTNAME: Record<string, string> = {
   "viajenamagia.com.br": "/viaje-na-magia/logo.webp",
   "www.viajenamagia.com.br": "/viaje-na-magia/logo.webp",
   "briefing-30-v1.preview.local": "/je-viagens/logo-je-viagens.png",
+  "jeviagens.tur.br": "/je-viagens/logo-je-viagens.png",
+  "www.jeviagens.tur.br": "/je-viagens/logo-je-viagens.png",
   "briefing-22-v1.preview.local": pristurLogo.url,
   "pristur.com.br": pristurLogo.url,
   "www.pristur.com.br": pristurLogo.url,
@@ -82,6 +84,8 @@ const LOGO_BY_HOSTNAME: Record<string, string> = {
 
 const FAVICON_BY_HOSTNAME: Record<string, string> = {
   "briefing-30-v1.preview.local": "/je-viagens/favicon.png",
+  "jeviagens.tur.br": "/je-viagens/favicon.png",
+  "www.jeviagens.tur.br": "/je-viagens/favicon.png",
   "shoppingviagens.com.br": "/shopping-viagens/favicon.svg",
   "www.shoppingviagens.com.br": "/shopping-viagens/favicon.svg",
   "briefing-29-v1.preview.local": "/rb-tour/favicon.png",
@@ -129,6 +133,8 @@ const FAVICON_BY_HOSTNAME: Record<string, string> = {
  */
 const LOGO_WITH_WORDMARK_HOSTS = new Set([
   "briefing-30-v1.preview.local",
+  "jeviagens.tur.br",
+  "www.jeviagens.tur.br",
   "innovati.tur.br",
   "www.innovati.tur.br",
   "briefing-29-v1.preview.local",

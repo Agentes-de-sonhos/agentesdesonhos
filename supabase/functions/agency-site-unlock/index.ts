@@ -8,7 +8,9 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
  */
 const DEFAULT_PASSWORD_SHA256 = "36f46a8c505c94611e1e75ff2d2eddd0a4215ec146e953c867767087538f4a4a";
 const TTL_SECONDS = 7 * 24 * 60 * 60;
+const JE_TENANT = "a6b00d51-2df0-487e-b4af-b03f51b831cb";
 const PROTECTED = new Set([
+  JE_TENANT,
   "9433421c-2252-4030-acab-135c03ab009e",
   "4d028510-034f-4c0f-9a33-4275dca0607a",
   "d14b95d2-7eeb-4717-bfca-b76482ddfb4f",
@@ -79,6 +81,8 @@ Deno.serve(async (req) => {
       if (!password || password.length > 200) return json({ ok: false }, 200);
       // Senha própria por tenant (opcional): SITE_UNLOCK_PASSWORD_SHA256_<uuid sem hífens>.
       const perTenant = Deno.env.get(`SITE_UNLOCK_PASSWORD_SHA256_${tenant.replace(/-/g, "")}`);
+      // Do not accept the shared fallback password for JE Viagens.
+      if (tenant === JE_TENANT && !/^[0-9a-f]{64}$/i.test(perTenant?.trim() ?? "")) return json({ ok: false, error: "Serviço indisponível." }, 503);
       const expected = (perTenant || Deno.env.get("SITE_UNLOCK_PASSWORD_SHA256") || DEFAULT_PASSWORD_SHA256).trim().toLowerCase();
       const provided = hex(await crypto.subtle.digest("SHA-256", enc.encode(password)));
       if (!safeEqual(provided, expected)) return json({ ok: false }, 200);
