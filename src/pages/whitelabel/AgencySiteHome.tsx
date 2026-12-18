@@ -2174,7 +2174,7 @@ export default function AgencySiteHome({
           <section key={key} id="resorts" className="scroll-mt-24 bg-background py-14 md:py-20">
             <div className={container}>
               <AgencyResortsSection
-                title={profile.presentation ? `Explore os resorts do Brasil com a ${name}` : undefined}
+                title={(profile.presentation || jeWhiteHome) ? `Explore os resorts do Brasil com a ${name}` : undefined}
                 allHref={agencySiteHref("/resorts-brasil")}
                 resortHref={(slug) => agencySiteHref(`/resorts-brasil/${slug}`)}
                 curation={resortCuration}
@@ -2343,7 +2343,7 @@ export default function AgencySiteHome({
 
       case "newsletter":
         {
-        const copy = previewNewsletter ? {
+        const copy = (previewNewsletter || jeWhiteHome) ? {
           ...copyFor("newsletter"),
           kicker: `Novidades da ${name}`,
           title: "Inspirações para sua próxima viagem",
