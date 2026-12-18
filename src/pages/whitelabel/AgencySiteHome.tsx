@@ -641,6 +641,7 @@ export default function AgencySiteHome({
   // Padrão compartilhado (modelo Bagagem na Mão) com as cores de cada agência.
   const standardizedBriefingFold = usesBriefingFirstFold(hostname, !!profile.presentation);
   const siteStandard = usesSiteStandard(profile.key);
+  const jeWhiteHome = profile.key === "jeViagensOfficial";
   const sharedRcaHome = usesSharedRcaHome(profile.key);
   const dreamTrip = isDreamTripPreviewHost(hostname);
   const dreamFlights = useMemo(() => dreamTrip ? dreamTripAvailableFlights() : undefined, [dreamTrip]);
@@ -2886,6 +2887,7 @@ export default function AgencySiteHome({
           (previousRenderedKey === "offers" && section.key === "flights") ||
           (previousRenderedKey === "flights" && section.key === "destinations")
         ) ? `${previousRenderedKey}-${section.key}` : undefined;
+        const jeDividerBefore = jeWhiteHome && !!previousRenderedKey;
         previousRenderedKey = section.key;
         let tagged = node;
         if (profile.key === "luxuryCurated") {
@@ -2923,7 +2925,8 @@ export default function AgencySiteHome({
           if (!intro) rendered = cruise ? 0 : rendered + 1;
           return (
             <div key={section.key}
-              className={`wl-alt-surface wl-bagagem-home-surface ${cruise ? "wl-bagagem-season" : gradient ? "wl-bagagem-home-tint" : ""}`}
+              className={`wl-alt-surface wl-bagagem-home-surface ${jeWhiteHome ? "wl-je-white-section" : ""} ${cruise ? "wl-bagagem-season" : gradient && !jeWhiteHome ? "wl-bagagem-home-tint" : ""}`}
+              data-je-home-divider={jeDividerBefore || undefined}
               data-bagagem-section={section.key}
               style={index === 0 && editorial ? { paddingTop: bottomOverlap } : undefined}>
               {karibuDivider && <hr aria-hidden="true" className="m-0 border-0 border-t border-[#e1e4e4]" data-karibu-divider={karibuDivider} />}

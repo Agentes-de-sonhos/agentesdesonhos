@@ -3619,3 +3619,41 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
     background: hsl(0 0% 100% / 0.14);
   }
 }
+
+/* JE public homepage: clean white sections with a fine, inset separator. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section,
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section > section,
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section > .wl-alt-surface,
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #encontre-seu-proximo-voo {
+  background: #fff !important;
+}
+.wl-je-white-section { position: relative; }
+.wl-je-white-section[data-je-home-divider="true"]:has(section)::before {
+  content: "";
+  position: absolute;
+  inset: 0 max(1rem, calc((100% - 76rem) / 2)) auto;
+  height: 1px;
+  background: #e3e8ec;
+  pointer-events: none;
+  z-index: 1;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #autoridade {
+  color: hsl(var(--foreground));
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #autoridade :is(
+  #cruise-home-title,
+  [data-testid="cruise-season-authority"] > div:first-child p,
+  [data-testid="cruise-season-companies"] > p,
+  [data-testid="cruise-season-help"] p, .csi-authority :is(h2, h3, .csi-section-subtitle), .csi-authority
+) {
+  color: hsl(var(--foreground)) !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #autoridade [data-testid="cruise-season-authority"] > div:first-child .wl-kicker {
+  color: hsl(var(--primary)) !important;
+  border-color: #e3e8ec;
+}
+.wl-je-white-section #autoridade [data-testid="cruise-season-help"] > div {
+  background: #fff;
+  border-color: #e3e8ec;
+}
+.wl-je-white-section #novidades .wl-bagagem-newsletter-panel { background: #fff !important; }
