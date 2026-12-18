@@ -3286,7 +3286,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   destinationsFixedOrder: true, visaHome: false,
   partners: JE_PARTNERS,
   featuredExperience: undefined,
-  newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
+  newsletterMedia: { src: "/je-viagens/ione-novidades-disney.png", alt: "Ione, da JE Viagens, entre Minnie e Mickey" },
   heroPresentation: { kicker: "SANTO ANDRÉ · SP · DESDE 1995", overlay: "strongLeft", titleWeight: "regular" },
   hero: [
     { title: "A magia começa em Orlando", subtitle: "Do Castelo da Cinderela aos seus parques favoritos, planeje a Disney no ritmo da sua família.", image: "bagagemCasteloCinderela", imageCredit: JE_PHOTO_CREDITS[0], enabled: true, order: 1 },
