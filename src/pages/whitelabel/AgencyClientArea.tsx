@@ -10,6 +10,7 @@ import {
   readClientAreaToken, validatePasswordInput, writeClientAreaName, writeClientAreaToken,
 } from "@/lib/clientAreaAccess";
 import { ClientAreaSelfService, type SelfServiceMode } from "@/components/whitelabel/clientarea/ClientAreaSelfService";
+import { writeTripCart } from "@/lib/tripCart";
 import { useClientAreaRequests } from "@/hooks/useClientAreaRequests";
 import { agencyDisplayName } from "@/lib/agencyDomains";
 import { type ClientAreaView, viewFromSearch } from "@/lib/clientAreaNav";
@@ -85,7 +86,6 @@ export default function AgencyClientArea({
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [recoveryNotice, setRecoveryNotice] = useState<string | null>(null);
   const [selfService, setSelfService] = useState<SelfServiceMode | null>(null);
   const [view, setView] = useState<ClientAreaView>(() =>
     typeof window === "undefined" ? "inicio" : viewFromSearch(window.location.search));
@@ -169,7 +169,6 @@ export default function AgencyClientArea({
       setClient(result.client as SessionClient);
       writeClientAreaName(hostname, (result.client as SessionClient).name);
       setPassword("");
-      setRecoveryNotice(null);
       setView("inicio");
     } finally {
       setBusy(false);
@@ -180,6 +179,8 @@ export default function AgencyClientArea({
     const stored = readClientAreaToken(hostname);
     writeClientAreaToken(hostname, null);
     writeClientAreaName(hostname, null);
+    // A cesta da conta não fica no aparelho para o próximo visitante.
+    writeTripCart(info.hostname, []);
     setClient(null);
     setShowChange(false);
     setFormError(null);
@@ -224,7 +225,6 @@ export default function AgencyClientArea({
   /** Nova senha (ou primeiro acesso) por código enviado ao e-mail. */
   const recover = () => {
     setFormError(null);
-    setRecoveryNotice(null);
     setSelfService("recovery");
   };
 
@@ -353,7 +353,6 @@ export default function AgencyClientArea({
         showPassword={showPassword}
         busy={busy}
         formError={formError}
-        recoveryNotice={recoveryNotice}
         onEmail={setEmail}
         onPassword={setPassword}
         onToggleShow={() => setShowPassword((v) => !v)}

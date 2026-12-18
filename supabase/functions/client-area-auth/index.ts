@@ -19,7 +19,6 @@ import {
   ACCOUNT_ATTEMPT_POLICY,
   type DomainContext,
   GENERIC_LOGIN_ERROR,
-  GENERIC_RECOVERY_MESSAGE,
   ORIGIN_ATTEMPT_POLICY,
   assertDomainContext,
   assertHostnamePresent,
@@ -711,9 +710,7 @@ Deno.serve(async (req) => {
           .eq('client_id', resolved.account.client_id)
           .order('created_at', { ascending: false })
           .limit(50)
-        const rotated = await touchSession(resolved.session)
         return json({
-          token: rotated ?? undefined,
           requests: (rows ?? []).map((r: any) => ({
             id: r.id,
             created_at: r.created_at,
@@ -826,33 +823,6 @@ Deno.serve(async (req) => {
     }
 
     const email = normalizeEmail(body.email)
-
-    if (action === 'recovery') {
-      if (isValidEmail(email)) {
-        const { data: account } = await admin
-          .from('client_area_accounts')
-          .select('id, client_id')
-          .eq('agency_id', agencyId)
-          .eq('email_normalized', email)
-          .maybeSingle()
-        if (account) {
-          await audit({
-            agencyId,
-            action: 'recovery_requested',
-            accountId: account.id,
-            clientId: account.client_id,
-          })
-        }
-      }
-      // Resposta sempre genérica: nunca revela se o e-mail existe e nunca
-      // promete envio de e-mail (não há disparo automático nesta etapa).
-      return json({
-        ok: true,
-        message: GENERIC_RECOVERY_MESSAGE,
-        whatsapp: domain!.whatsapp ?? null,
-        agency_name: domain!.agency_name ?? null,
-      })
-    }
 
     if (action !== 'login') return json({ error: 'Ação inválida.' }, 400)
 

@@ -11,6 +11,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { clientAreaHostname } from "@/lib/agencyDomains";
 import { TripCartProvider } from "@/components/whitelabel/TripCart";
+import { tenantRequestHostname } from "@/lib/agencySlugRouting";
 import { readClientAreaName } from "@/lib/clientAreaAccess";
 
 /**
@@ -18,11 +19,13 @@ import { readClientAreaName } from "@/lib/clientAreaAccess";
  * espera a seção ser montada e rola até ela, descontando o cabeçalho fixo.
  */
 /** "Área do Cliente" ou a saudação de quem já está com a conta aberta neste site. */
-function ClientAreaNavLabel() {
+function ClientAreaNavLabel({ hostname }: { hostname: string }) {
   const [name] = useState(() =>
     typeof window === "undefined"
       ? ""
-      : readClientAreaName(clientAreaHostname(window.location.hostname, window.location.search)),
+      : readClientAreaName(tenantRequestHostname(
+          window.location.hostname, hostname, clientAreaHostname(window.location.hostname, window.location.search),
+        )),
   );
   return <>{name ? `Olá, ${name}` : "Área do Cliente"}</>;
 }
@@ -282,7 +285,7 @@ export function AgencyBrandBar({
               href={agencySiteHref("/area-do-cliente")}
               className="whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              <ClientAreaNavLabel />
+              <ClientAreaNavLabel hostname={info.hostname} />
             </a>
             {/paraisoviagens\.com$/i.test(info.hostname ?? "") ? (
               <div className="flex items-center gap-2.5">

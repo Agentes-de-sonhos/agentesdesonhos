@@ -199,17 +199,22 @@ export async function handleSelfService(ctx: Ctx): Promise<Response> {
       payload,
     })
 
-    if (delivery === 'code') {
-      // Falha de envio fica só no log: a resposta continua genérica.
-      await sendEmail(agencyName, email, buildCodeEmail({ agencyName, purpose, code }))
-      if (account && purpose === 'recovery') {
-        await audit({ agencyId, action: 'recovery_requested', accountId: account.id, clientId: account.client_id })
+    // Envio e auditoria seguem em segundo plano: todas as respostas voltam após o
+    // mesmo trabalho, para o tempo não revelar se o e-mail tem cadastro.
+    const afterResponse = (async () => {
+      if (delivery === 'code') {
+        await sendEmail(agencyName, email, buildCodeEmail({ agencyName, purpose, code }))
+        if (account && purpose === 'recovery') {
+          await audit({ agencyId, action: 'recovery_requested', accountId: account.id, clientId: account.client_id })
+        }
+      } else if (delivery === 'notice') {
+        await sendEmail(agencyName, email, buildExistingAccountEmail({
+          agencyName, url: `https://${ctx.hostname}/area-do-cliente`,
+        }))
       }
-    } else if (delivery === 'notice') {
-      await sendEmail(agencyName, email, buildExistingAccountEmail({
-        agencyName, url: `https://${ctx.hostname}/area-do-cliente`,
-      }))
-    }
+    })().catch(() => console.error('client-area-auth: envio em segundo plano falhou'))
+    const runtime = (globalThis as any).EdgeRuntime
+    if (runtime?.waitUntil) runtime.waitUntil(afterResponse)
     return json({ ok: true, message, retry_after_seconds: 60 })
   }
 

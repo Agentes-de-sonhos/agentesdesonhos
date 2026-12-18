@@ -39,7 +39,6 @@ describe('logo interno do login da Área do Cliente', () => {
           showPassword={false}
           busy={false}
           formError={null}
-          recoveryNotice={null}
           onEmail={noop}
           onPassword={noop}
           onToggleShow={noop}

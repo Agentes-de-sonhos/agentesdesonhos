@@ -20,7 +20,6 @@ interface LoginProps {
   showPassword: boolean;
   busy: boolean;
   formError: string | null;
-  recoveryNotice: string | null;
   onEmail: (v: string) => void;
   onPassword: (v: string) => void;
   onToggleShow: () => void;
@@ -39,7 +38,7 @@ interface LoginProps {
  * (fundação da Etapa 1.1, preservada).
  */
 export function ClientAreaLogin({
-  info, email, password, showPassword, busy, formError, recoveryNotice,
+  info, email, password, showPassword, busy, formError,
   onEmail, onPassword, onToggleShow, onSubmit, onRecover, canSignup, onSignup, panel,
 }: LoginProps) {
   const name = agencyDisplayName(info);
@@ -173,18 +172,6 @@ export function ClientAreaLogin({
               )}
             </form>
 
-            {recoveryNotice && (
-              <div className="mt-5 rounded-2xl border border-primary/30 bg-primary/5 p-4" role="status">
-                <p className="text-sm text-foreground">{recoveryNotice}</p>
-                {whatsapp && (
-                  <Button asChild variant="outline" size="sm" className="mt-3 min-h-11">
-                    <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" /> Falar com a agência
-                    </a>
-                  </Button>
-                )}
-              </div>
-            )}
           </div>
           )}
 

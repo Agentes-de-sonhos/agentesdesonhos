@@ -247,7 +247,6 @@ export type ClientAreaAuthAction =
   | "session"
   | "logout"
   | "change_password"
-  | "recovery"
   /** Etapa 3 — Minhas viagens (lista e detalhe), sempre com sessão válida. */
   | "trips"
   | "trip"
@@ -282,13 +281,6 @@ export function clientAreaAuthBody(
 ): Record<string, unknown> {
   return { action, hostname: (hostname || "").trim().toLowerCase(), ...payload };
 }
-
-/**
- * Orientação verdadeira da recuperação: nesta etapa não há envio automático de
- * e-mail. A agência gera a nova senha e entrega pelo canal de atendimento.
- */
-export const RECOVERY_GUIDANCE =
-  "Nesta etapa a nova senha é gerada pela própria agência. Fale com o atendimento para receber um novo acesso — nenhum e-mail automático é enviado.";
 
 /** Link de WhatsApp da agência (ou `null` quando não há telefone cadastrado). */
 export function agencyWhatsappLink(
