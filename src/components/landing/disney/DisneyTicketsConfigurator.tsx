@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useDisneyPreviewRequest } from "@/hooks/useDisneyPreviewRequest";
+import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { cn } from "@/lib/utils";
 import {
   DISNEY_THEME_PARKS, DISNEY_WATER_PARKS, RECOMMENDATION_LABEL, THEME_DAYS_MAX, WATER_VISITS_MAX,
@@ -64,6 +65,9 @@ type StepId = "pick" | "period" | "days" | "hopper" | "water" | "summary" | "con
 
 export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
   const { submit, state, error, reset, simulated } = useDisneyPreviewRequest(hostname);
+  /** Quem entrou na conta só adiciona os ingressos à Minha Viagem; o envio é feito na cesta. */
+  const signedInCart = useTripCartAccount();
+  const accountCart = signedInCart && !simulated;
   const isJu = isJuUniversalProfile(hostname);
   const isPristur = ["pristurBriefing22", "pristurOfficial"].includes(resolveSiteProfile(hostname).key);
   const today = useMemo(todayIso, []);
@@ -141,7 +145,33 @@ export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
 
   const periodText = periodMode === "dates" && arrival && departure ? `${fmtDateBR(arrival)} a ${fmtDateBR(departure)}` : periodMode === "months" && months.length ? months.map(monthLabel).join(", ") : "—";
 
+  /** Os ingressos como item da cesta: o mesmo plano, sem contato. */
+  const tripRequest = () => {
+    for (const x of sequence.slice(0, -1)) { const e = validate(x); if (e) { setErrs({ [x]: e }); scrollTo(x); return null; } }
+    const tv = validateTravelers({ tenPlus, kids, infants, ages });
+    if (tv) { setErrs({ contact: tv }); return null; }
+    if (!periodMode) return null;
+    setErrs({});
+    const request = buildDisneyRequest({
+      themes, waters, events: eventIntents,
+      periodMode, arrival, departure, months, themeDays: themes.length && !daysHelp ? themeDays : null, themeDaysHelp: daysHelp,
+      hopper, waterVisits: waters.length ? waterVisits : null, lightningLane, hotelInterest,
+      tenPlus, kids, infants, ages: ages.map(Number), name: "", whatsapp: "", email: "",
+    });
+    return {
+      service_key: request.service_key,
+      service_label: "Ingressos Disney",
+      destination: request.destination,
+      summary: [
+        request.summary.replace(/^Ingressos Walt Disney World \| /, ""),
+        lightningLane ? "Quer orientação sobre Lightning Lane" : "",
+        hotelInterest ? "Interesse em hotel Disney" : "",
+      ].filter(Boolean).join(" | "),
+    };
+  };
+
   const onSubmit = async () => {
+    if (accountCart) return;
     if (sending.current || state === "submitting") return;
     for (const x of sequence.slice(0, -1)) { const e = validate(x); if (e) { setErrs({ [x]: e }); scrollTo(x); return; } }
     const tv = validateTravelers({ tenPlus, kids, infants, ages });
@@ -335,7 +365,7 @@ export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
       )}
 
       {visible.includes("contact") && (
-        <Step label={labelOf("contact")} title="Quem vai e como falamos com você" innerRef={(el) => (refs.current.contact = el)}>
+        <Step label={labelOf("contact")} title={accountCart ? "Quem vai" : "Quem vai e como falamos com você"} innerRef={(el) => (refs.current.contact = el)}>
           <ul className="divide-y divide-border rounded-lg border border-border">
             {([["10 anos ou mais", tenPlus, setTenPlus, 1], ["Crianças de 3 a 9 anos", kids, setKids, 0], ["Menores de 3 anos", infants, setInfants, 0]] as const).map(([l, v, set, min]) => (
               <li key={l} className="flex flex-wrap items-center justify-between gap-3 p-4"><span className="font-medium">{l}</span><Counter label={l} value={v} min={min} max={12} onChange={set} /></li>
@@ -356,16 +386,17 @@ export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
               ))}
             </div>
           )}
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {!simulated && <ClientAccountInvite className="mt-6" />}
+          {!accountCart && <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-semibold">Nome<Input value={contact.name} maxLength={120} onChange={(e) => setContact({ ...contact, name: e.target.value })} className="mt-2 h-12" autoComplete="name" /></label>
             <label className="text-sm font-semibold">WhatsApp<Input value={contact.whatsapp} inputMode="tel" onChange={(e) => setContact({ ...contact, whatsapp: formatPhone(e.target.value) })} className="mt-2 h-12" autoComplete="tel" placeholder="(11) 99999-9999" /></label>
             <label className="text-sm font-semibold sm:col-span-2">E-mail (opcional)<Input type="email" value={contact.email} maxLength={200} onChange={(e) => setContact({ ...contact, email: e.target.value })} className="mt-2 h-12" autoComplete="email" /></label>
-          </div>
+          </div>}
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
-          <label className="mt-6 flex items-start gap-3 text-sm leading-6 text-muted-foreground">
+          {!accountCart && <label className="mt-6 flex items-start gap-3 text-sm leading-6 text-muted-foreground">
             <Checkbox checked={consent} onCheckedChange={(v) => setConsent(v === true)} className="mt-1" aria-label="Autorizo o contato" />
             {isJu ? "Autorizo a Destinos com a Ju a entrar em contato sobre esta cotação." : "Autorizo a agência a entrar em contato sobre esta cotação."}
-          </label>
+          </label>}
           <Err>{errs.contact}</Err>
           {state === "error" && (
             <div role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">
@@ -373,9 +404,10 @@ export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
               <Button type="button" variant="outline" size="sm" className="ml-3 rounded-md" onClick={() => { reset(); void onSubmit(); }} data-testid="disney-retry"><RotateCcw className="mr-1.5 h-4 w-4" />Tentar novamente</Button>
             </div>
           )}
-          <Button className="mt-6 w-full rounded-md sm:w-auto" size="lg" disabled={state === "submitting"} onClick={onSubmit} data-testid="disney-submit">
+          {!accountCart && <Button className="mt-6 w-full rounded-md sm:w-auto" size="lg" disabled={state === "submitting"} onClick={onSubmit} data-testid="disney-submit">
             {state === "submitting" ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />{simulated ? "Simulando…" : "Enviando…"}</> : simulated ? "Simular envio (prévia)" : "Solicitar cotação"}
-          </Button>
+          </Button>}
+          {!simulated && <div className="mt-3 sm:max-w-xs"><AddToTripButton disabled={state === "submitting"} build={tripRequest} /></div>}
         </Step>
       )}
     </div>

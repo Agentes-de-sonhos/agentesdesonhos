@@ -108,3 +108,7 @@
 ## Brasil e detalhes das solicitações
 - [x] Corrigir a apresentação de Brazil para Brasil nas sugestões, cesta e solicitações já enviadas.
 - [x] Permitir abrir uma solicitação na Área do Cliente e conferir os itens enviados; 44 testes e navegador computador/celular com conta simulada, sem criar pedido real; revisão sem achados, não publicado.
+
+## Cesta Minha Viagem em todos os serviços (Karibu)
+- [x] Levar a cesta a ofertas/pacotes, cotação semelhante, visto americano, eventos esportivos e ingressos Disney; oferta conferida no computador e celular com conta simulada.
+- [ ] Migrar a cesta própria da 100 Limites (Portugal) e liberar a cesta em outros sites: aguarda o OK de Fernando.

@@ -9,6 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { validCircuitContact, type CircuitContact } from "@/lib/circuits/presentation";
 import { agencySiteHref } from "@/lib/agencyContextLink";
+import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
 
 export interface SportsEventChoice { key: string; title: string; fixedDate?: string; place?: string; image?: string; includes?: readonly string[]; price?: string; priceNote?: string }
 
@@ -30,6 +31,13 @@ export function AgencySportsRequestDialog({ hostname, event, onClose }: { hostna
   const [honeypot, setHoneypot] = useState("");
   const sending = useRef(false);
   const presentation = hostname.endsWith(".preview.local") || hostname.endsWith(".demo.local");
+  /** Quem entrou na conta só adiciona o evento à Minha Viagem; o envio é feito na cesta. */
+  const signedInCart = useTripCartAccount();
+  const accountCart = signedInCart && !presentation;
+  const tripRequest = () => !event || !date ? null : {
+    service_key: "ingressos", service_label: `Evento esportivo — ${event.title}`, destination: event.place ?? "",
+    summary: [`Data: ${date}`, event.place ? `Local: ${event.place}` : ""].filter(Boolean).join(" | "), notes: contact.notes.trim(),
+  };
   useEffect(() => { if (event) { setStep(1); setDate(event.fixedDate ?? ""); setContact(empty()); setHoneypot(""); reset(); } }, [event, reset]);
   const change = <K extends keyof CircuitContact>(k: K, v: CircuitContact[K]) => setContact(c => ({ ...c, [k]: v }));
   const today = new Date().toISOString().slice(0, 10);
@@ -38,7 +46,7 @@ export function AgencySportsRequestDialog({ hostname, event, onClose }: { hostna
     <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
       <DialogHeader><DialogTitle>Solicitar orçamento</DialogTitle><DialogDescription><span className="block font-semibold text-foreground">{event?.title}</span></DialogDescription></DialogHeader>
       {state === "success" ? <div role="status" className="py-6 text-center"><CheckCircle2 className="mx-auto h-12 w-12 text-primary" /><h3 className="mt-4 text-xl font-semibold">Solicitação enviada com sucesso!</h3><p className="mt-3 text-muted-foreground">Recebemos seu pedido para {event?.title}. Nossa equipe entrará em contato em breve.</p><Button className="mt-6" onClick={onClose}>Fechar</Button></div>
-      : step === 1 ? <form className="space-y-4" onSubmit={e => { e.preventDefault(); if (date) setStep(2); }}>
+      : step === 1 ? <form className="space-y-4" onSubmit={e => { e.preventDefault(); if (date && !accountCart) setStep(2); }}>
           {event?.fixedDate ? <div className="space-y-3">
             {event.image && <img src={event.image} alt={event.title} className="max-h-72 w-full rounded-md object-cover object-top" />}
             <p className="text-sm text-foreground"><strong>{event.fixedDate}</strong>{event.place ? ` · ${event.place}` : ""}</p>
@@ -48,7 +56,7 @@ export function AgencySportsRequestDialog({ hostname, event, onClose }: { hostna
           <div><Label>Evento</Label><Input value={event?.title ?? ""} readOnly className="mt-2 bg-muted/40" /></div>
           <div><Label htmlFor="sport-date">Data do evento</Label><Input id="sport-date" type="date" min={today} required value={date} onChange={e => setDate(e.target.value)} className="mt-2" /></div></>}
           <div><Label htmlFor="sport-notes">Observações (opcional)</Label><Textarea id="sport-notes" maxLength={2000} placeholder={event?.fixedDate ? "Ex.: tipo de quarto, cidade de saída, dúvidas…" : "Ex.: local da corrida ou do jogo, setor preferido, hospedagem…"} value={contact.notes} onChange={e => change("notes", e.target.value)} className="mt-2" /></div>
-          <Button type="submit" size="lg" className="w-full" disabled={!date}>Continuar</Button>
+          {accountCart ? <AddToTripButton disabled={!date} build={tripRequest} onAdded={onClose} /> : <Button type="submit" size="lg" className="w-full" disabled={!date}>Continuar</Button>}
         </form>
       : <form className="space-y-4" onSubmit={async e => {
           e.preventDefault();
@@ -65,6 +73,7 @@ export function AgencySportsRequestDialog({ hostname, event, onClose }: { hostna
             });
           } finally { sending.current = false; }
         }}>
+          {!presentation && <ClientAccountInvite />}
           <fieldset disabled={state === "submitting"} className="space-y-4">
             <div><Label htmlFor="sport-name">Nome completo</Label><Input id="sport-name" autoComplete="name" required maxLength={200} value={contact.name} onChange={e => change("name", e.target.value)} className="mt-2" /></div>
             <p className="text-sm text-muted-foreground">Informe WhatsApp, e-mail ou os dois.</p>
@@ -78,6 +87,7 @@ export function AgencySportsRequestDialog({ hostname, event, onClose }: { hostna
             <Button type="button" variant="outline" size="lg" onClick={() => setStep(1)} disabled={state === "submitting"}><ArrowLeft className="mr-1 h-4 w-4" />Voltar</Button>
             <Button type="submit" size="lg" className="flex-1" disabled={!validCircuitContact(contact) || state === "submitting" || presentation}>{state === "submitting" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Solicitar orçamento</Button>
           </div>
+          {!presentation && <AddToTripButton disabled={state === "submitting"} build={tripRequest} onAdded={onClose} />}
         </form>}
     </DialogContent>
   </Dialog>;

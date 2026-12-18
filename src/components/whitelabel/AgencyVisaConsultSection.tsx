@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { siteContainer } from "@/lib/agencySiteTheme";
+import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(200),
@@ -32,8 +33,11 @@ export function AgencyVisaConsultSection({
   const [honeypot, setHoneypot] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [requestId] = useState(() => crypto.randomUUID());
+  /** Quem entrou na conta só adiciona a consultoria à Minha Viagem; o envio é feito na cesta. */
+  const accountCart = useTripCartAccount();
 
   const send = async () => {
+    if (accountCart) return;
     const parsed = schema.safeParse(form);
     if (!parsed.success) { setFormError(parsed.error.issues[0]?.message ?? "Revise seus dados."); return; }
     if (!consent) { setFormError("Autorize o contato para enviar."); return; }
@@ -75,6 +79,14 @@ export function AgencyVisaConsultSection({
             <p className="flex items-center gap-2 text-sm font-semibold md:col-span-2" role="status">
               <CheckCircle2 className="h-5 w-5 text-primary" aria-hidden="true" /> Recebemos seu pedido. {/100limites/.test(hostname) ? "A Amanda" : "Nossa equipe"} vai entrar em contato.
             </p>
+          ) : open && accountCart ? (
+            <div className="grid gap-3 md:col-span-2 md:grid-cols-[1fr_auto] md:items-center">
+              <p className="text-sm text-muted-foreground">Adicione a consultoria à Minha Viagem e envie junto dos outros serviços.</p>
+              <div className="md:w-72"><AddToTripButton onAdded={() => setOpen(false)} build={() => ({
+                service_key: "pacotes", service_label: "Consultoria de visto americano", destination: "Estados Unidos",
+                summary: "Interesse: consultoria de visto americano (contato inicial)",
+              })} /></div>
+            </div>
           ) : open && (
             <div className="grid gap-3 md:col-span-2 md:grid-cols-3">
               <Input aria-label="Nome" placeholder="Nome" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />

@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { cn } from "@/lib/utils";
+import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
 
 const CONSULADOS = ["Brasília", "São Paulo", "Rio de Janeiro", "Recife", "Porto Alegre", "Ainda não sei"] as const;
 
@@ -29,10 +30,26 @@ export function UsVisaProposalDialog({ hostname, whatsapp, label = "Consulte a p
   const [f, setF] = useState({ name: "", phone: "", email: "", adultos: "1", criancas: "0", consulado: "", notes: "", consent: false });
   const [formError, setFormError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  /** Quem entrou na conta só adiciona a assessoria à Minha Viagem; o envio é feito na cesta. */
+  const signedInCart = useTripCartAccount();
+  const accountCart = signedInCart && !presentation;
+  const tripRequest = () => {
+    const adultos = Math.max(1, Number(f.adultos) || 1);
+    const criancas = Math.max(0, Number(f.criancas) || 0);
+    return {
+      service_key: "pacotes", service_label: "Visto americano B1/B2", destination: "Estados Unidos",
+      summary: [
+        "Proposta de assessoria de visto americano B1/B2",
+        `${adultos} adulto(s), ${criancas} criança(s)`,
+        f.consulado ? `Consulado de preferência: ${f.consulado}` : "",
+      ].filter(Boolean).join(" | "),
+      notes: f.notes.trim(),
+    };
+  };
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (presentation) return;
+    if (presentation || accountCart) return;
     setFormError(null);
     if (f.name.trim().length < 2) return setFormError("Informe seu nome.");
     const digits = f.phone.replace(/\D/g, "");
@@ -105,10 +122,12 @@ export function UsVisaProposalDialog({ hostname, whatsapp, label = "Consulte a p
               <DialogHeader>
                 <DialogTitle>{label}</DialogTitle>
                 <DialogDescription>
-                  {presentation ? "Conte quem viaja para revisar o pedido B1/B2. Formulário ilustrativo, sem envio ou cobrança." : `Conte rapidamente quem viaja e ${who} retorna com a proposta da assessoria B1/B2. Nada é cobrado agora.`}
+                  {presentation ? "Conte quem viaja para revisar o pedido B1/B2. Formulário ilustrativo, sem envio ou cobrança." : accountCart ? "Conte quem viaja e adicione à Minha Viagem para enviar junto dos outros serviços. Nada é cobrado agora." : `Conte rapidamente quem viaja e ${who} retorna com a proposta da assessoria B1/B2. Nada é cobrado agora.`}
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={send} className="grid gap-3 sm:grid-cols-2">
+                {!presentation && <ClientAccountInvite className="sm:col-span-2" />}
+                {!accountCart && <>
                 <div className="sm:col-span-2">
                   <Label htmlFor="visa-n" className="text-xs">Nome completo *</Label>
                   <Input id="visa-n" className="mt-1" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
@@ -121,6 +140,7 @@ export function UsVisaProposalDialog({ hostname, whatsapp, label = "Consulte a p
                   <Label htmlFor="visa-e" className="text-xs">E-mail</Label>
                   <Input id="visa-e" type="email" className="mt-1" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
                 </div>
+                </>}
                 <div>
                   <Label htmlFor="visa-a" className="text-xs">Adultos</Label>
                   <Input id="visa-a" type="number" min={1} max={20} className="mt-1" value={f.adultos} onChange={(e) => setF({ ...f, adultos: e.target.value })} />
@@ -144,14 +164,15 @@ export function UsVisaProposalDialog({ hostname, whatsapp, label = "Consulte a p
                   <Label htmlFor="visa-o" className="text-xs">Observações</Label>
                   <Textarea id="visa-o" rows={3} maxLength={1500} className="mt-1" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
                 </div>
-                <label className="flex items-start gap-2 text-xs text-muted-foreground sm:col-span-2">
+                {!accountCart && <label className="flex items-start gap-2 text-xs text-muted-foreground sm:col-span-2">
                   <input type="checkbox" className="mt-0.5" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} />
                   {presentation ? `Exemplo de consentimento para contato da ${hostname === "briefing-13-v1.preview.local" ? "Dream Trip Viagens" : hostname === "drica-presentation.preview.local" ? "Drica Viagens" : "Bardelli Viagens"} — nenhum dado será enviado nesta apresentação.` : `Autorizo a ${brand} a usar meus dados para retornar com a proposta, conforme a política de privacidade do site.`}
-                </label>
+                </label>}
                 {(formError || error) && <p className="text-sm font-medium text-destructive sm:col-span-2" role="alert">{formError ?? error}</p>}
-                <Button type="submit" size="lg" disabled={state === "submitting"} className="wl-visa-proposal sm:col-span-2">
+                {!accountCart && <Button type="submit" size="lg" disabled={state === "submitting"} className="wl-visa-proposal sm:col-span-2">
                   {state === "submitting" ? "Enviando…" : "Enviar solicitação"}
-                </Button>
+                </Button>}
+                {!presentation && <div className="sm:col-span-2"><AddToTripButton disabled={state === "submitting"} build={tripRequest} onAdded={() => close(false)} /></div>}
               </form>
             </>
           )}

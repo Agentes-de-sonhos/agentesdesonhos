@@ -1,6 +1,7 @@
 import "./agencyOfferRequestDialog.css";
 import { useOfferDetailScroll } from "@/components/offers/useOfferScroll";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
+import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -282,6 +283,24 @@ export function OfferRequestDialog({
 
   const illustrative = offer.slug === IMM_SAMPLE_SLUG && currentImmSample(info.hostname) !== null;
   const idem = useMemo(() => crypto.randomUUID(), [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** Quem entrou na conta só adiciona a oferta à Minha Viagem; o envio é feito na cesta. */
+  const signedInCart = useTripCartAccount();
+  const accountCart = signedInCart && !illustrative;
+
+  /** A oferta como item da cesta: só os dados da viagem, sem contato nem preço. */
+  const tripRequest = () => {
+    const all = validateOfferRequest(form);
+    const errs = { adults: all.adults ?? "", children: all.children ?? "", departure_city: all.departure_city ?? "" };
+    setErrors(errs);
+    if (Object.values(errs).some(Boolean)) return null;
+    return {
+      service_key: "pacotes",
+      service_label: offer.title ?? "Oferta",
+      destination: offer.destination ?? "",
+      summary: `Oferta publicada no site | ${Number(form.adults)} adulto(s), ${Number(form.children)} criança(s) | Cidade de saída: ${form.departure_city.trim()}`,
+      notes: form.notes,
+    };
+  };
 
   const set = <K extends keyof OfferRequestForm>(k: K, v: OfferRequestForm[K]) => {
     setForm((f) => ({ ...f, [k]: v }));
@@ -289,7 +308,7 @@ export function OfferRequestDialog({
   };
 
   const submit = async () => {
-    if (illustrative) return;
+    if (illustrative || accountCart) return;
     if (sending.current) return;
     const errs = validateOfferRequest(form);
     setErrors(errs);
@@ -383,7 +402,7 @@ export function OfferRequestDialog({
           <>
             <DialogHeader className="offer-request-header">
               <DialogTitle tabIndex={-1} data-offer-dialog-heading className="outline-none">Solicitar esta oferta</DialogTitle>
-              <DialogDescription>{offer.title}{illustrative ? " · Demonstração: nenhum pedido será enviado." : ""}</DialogDescription>
+              <DialogDescription>{offer.title}{illustrative ? " · Demonstração: nenhum pedido será enviado." : accountCart ? " · Confira os dados e adicione à Minha Viagem para enviar junto dos outros serviços." : ""}</DialogDescription>
             </DialogHeader>
             <div className="offer-request-body" ref={scrollBody} onKeyDown={(event) => {
               if (event.key !== "Enter" || event.nativeEvent.isComposing || !(event.target instanceof HTMLInputElement) ||
@@ -395,6 +414,8 @@ export function OfferRequestDialog({
               next.focus({ preventScroll: true });
             }}>
               <div className="grid gap-3 sm:grid-cols-2">
+                {!illustrative && <ClientAccountInvite className="sm:col-span-2" />}
+                {!accountCart && <>
                 <div data-offer-field className="sm:col-span-2 space-y-1">
                   <Label htmlFor="of-name">Nome completo</Label>
                   <Input id="of-name" autoComplete="name" enterKeyHint="next" value={form.lead_name} onChange={(e) => set("lead_name", e.target.value)} />
@@ -410,6 +431,7 @@ export function OfferRequestDialog({
                   <Input id="of-email" type="email" autoComplete="email" enterKeyHint="next" value={form.lead_email} onChange={(e) => set("lead_email", e.target.value)} />
                   {err("lead_email")}
                 </div>
+                </>}
                 <div data-offer-field className="space-y-1">
                   <Label htmlFor="of-adults">Adultos</Label>
                   <Input id="of-adults" type="number" inputMode="numeric" min={1} max={30} value={form.adults} onChange={(e) => set("adults", e.target.value)} />
@@ -430,14 +452,14 @@ export function OfferRequestDialog({
                   <Textarea id="of-notes" rows={3} maxLength={2000} value={form.notes} onChange={(e) => set("notes", e.target.value)} />
                 </div>
                 <input tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
-                <label className="sm:col-span-2 flex items-start gap-2 text-sm">
+                {!accountCart && <label className="sm:col-span-2 flex items-start gap-2 text-sm">
                   <Checkbox checked={form.consent} onCheckedChange={(v) => set("consent", v === true)} className="mt-0.5" />
                   <span>
                     Autorizo o uso dos meus dados para contato sobre esta solicitação e li a{" "}
                     <a href="/politicasdeprivacidade" target="_blank" rel="noopener noreferrer" className="underline">Política de Privacidade</a>.
                   </span>
-                </label>
-                <div className="sm:col-span-2">{err("consent")}</div>
+                </label>}
+                {!accountCart && <div className="sm:col-span-2">{err("consent")}</div>}
                 <div className="sm:col-span-2 flex gap-2 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
                   <Info className="h-4 w-4 shrink-0" />
                   <div className="space-y-1">
@@ -449,9 +471,10 @@ export function OfferRequestDialog({
                   </div>
                 </div>
                 {serverError && <p className="sm:col-span-2 text-sm text-destructive">{serverError}</p>}
-                <Button className="sm:col-span-2" size="lg" onClick={submit} disabled={illustrative || state === "sending"}>
+                {!accountCart && <Button className="sm:col-span-2" size="lg" onClick={submit} disabled={illustrative || state === "sending"}>
                   {state === "sending" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Enviar solicitação
-                </Button>
+                </Button>}
+                {!illustrative && <div className="sm:col-span-2"><AddToTripButton disabled={state === "sending"} build={tripRequest} onAdded={() => { setForm(EMPTY_OFFER_REQUEST); setErrors({}); onOpenChange(false); }} /></div>}
               </div>
             </div>
           </>

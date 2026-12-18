@@ -22,6 +22,7 @@ import {
 } from "@/lib/agencySiteRequests";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
+import { AddToTripButton, ClientAccountInvite, useTripCart, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { isImmHostname } from "@/lib/agencyDomains";
 
 const SERVICE_ICONS: Record<string, typeof Plane> = {
@@ -176,6 +177,9 @@ export function AgencyRequestCenter({
   const service = useMemo(() => serviceByKey(activeKey, hostname), [activeKey, hostname]);
   const values = valuesByService[activeKey] ?? initialServiceValues(service);
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
+  /** Quem entrou na conta só adiciona o serviço à Minha Viagem; o envio é feito na cesta. */
+  const tripCart = useTripCart();
+  const accountCart = useTripCartAccount();
 
   const setValue = useCallback(
     (name: string, value: string | boolean) => {
@@ -193,6 +197,7 @@ export function AgencyRequestCenter({
   };
 
   const handleSubmit = async () => {
+    if (accountCart) return;
     const errors = validateContactStep(contact);
     setContactErrors(errors);
     if (Object.keys(errors).length) return;
@@ -299,7 +304,7 @@ export function AgencyRequestCenter({
                     {n}
                   </span>
                   <span className={`text-xs ${step === n ? "font-medium text-foreground" : "text-muted-foreground"}`}>
-                    {n === 1 ? "Dados da viagem" : "Contato"}
+                    {n === 1 ? "Dados da viagem" : accountCart ? "Revisão" : "Contato"}
                   </span>
                   {n === 1 && <span className="mx-1 h-px w-8 bg-border sm:w-16" />}
                 </div>
@@ -346,7 +351,9 @@ export function AgencyRequestCenter({
                   </dl>
                 </div>
 
+                <ClientAccountInvite className="mb-5" />
                 <div className="grid gap-4 sm:grid-cols-2">
+                  {!accountCart && <>
                   <div className="sm:col-span-2">
                     <Label htmlFor="lead_name" className="text-xs font-medium text-muted-foreground">
                       Nome completo <span aria-hidden="true" className="wl-required text-destructive">*</span>
@@ -444,6 +451,7 @@ export function AgencyRequestCenter({
                       </SelectContent>
                     </Select>
                   </div>
+                  </>}
 
                   <div className="sm:col-span-2">
                     <Label htmlFor="notes" className="text-xs font-medium text-muted-foreground">Observação</Label>
@@ -470,7 +478,7 @@ export function AgencyRequestCenter({
                   />
                 </div>
 
-                <div className="mt-5 flex items-start gap-2">
+                {!accountCart && <div className="mt-5 flex items-start gap-2">
                   <Checkbox
                     id="consent"
                     checked={contact.consent}
@@ -490,7 +498,7 @@ export function AgencyRequestCenter({
                       </p>
                     )}
                   </div>
-                </div>
+                </div>}
 
                 {state === "error" && error && (
                   <div
@@ -506,13 +514,28 @@ export function AgencyRequestCenter({
                   <Button variant="ghost" onClick={() => setStep(1)} disabled={state === "submitting"}>
                     <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
                   </Button>
-                  <Button size="lg" onClick={handleSubmit} disabled={state === "submitting"}>
-                    {state === "submitting" ? (
-                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Enviando...</>
-                    ) : (
-                      <><Send className="mr-2 h-4 w-4" /> Enviar solicitação</>
-                    )}
-                  </Button>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    {!accountCart && <Button size="lg" onClick={handleSubmit} disabled={state === "submitting"}>
+                      {state === "submitting" ? (
+                        <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Enviando...</>
+                      ) : (
+                        <><Send className="mr-2 h-4 w-4" /> Enviar solicitação</>
+                      )}
+                    </Button>}
+                    {tripCart && <div className="sm:w-64">
+                      <AddToTripButton
+                        disabled={state === "submitting"}
+                        onAdded={startOver}
+                        build={() => ({
+                          service_key: service.key,
+                          service_label: service.label,
+                          destination: resolveDestination(values),
+                          summary: buildRequestSummary(service, values),
+                          notes: contact.notes,
+                        })}
+                      />
+                    </div>}
+                  </div>
                 </div>
               </div>
             )}
