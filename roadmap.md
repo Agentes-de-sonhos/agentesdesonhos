@@ -92,3 +92,8 @@
 ## Acesso do cliente visível e cesta sem cartão (Karibu)
 - [x] Retirar o cartão de identificação da cesta de quem entrou; visitante vê Entrar, Criar conta ou seguir sem conta.
 - [x] Área do Cliente em destaque no topo e no menu do celular, com saudação que acompanha entrada e saída.
+
+## Cabeçalho e espera silenciosa — Karibu
+- [x] Aumentar logo e selo Cadastur e alinhar com acesso e menu no cabeçalho.
+- [x] Retirar a mensagem de carregamento da cesta mantendo a conferência da conta.
+- [x] Conferir cabeçalho e cesta no celular e computador, com conta simulada, sem publicar.

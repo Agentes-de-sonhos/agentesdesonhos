@@ -83,9 +83,9 @@ function ClientAccountLink({ hostname, variant = "desktop", onNavigate }: {
       aria-label={signedIn ? `${greeting} — Área do Cliente` : "Área do Cliente — entrar ou criar conta"}
       className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
         signedIn ? "border-primary bg-primary text-primary-foreground hover:opacity-90" : "border-primary/40 text-primary hover:bg-primary/5"
-      } ${compact ? "min-h-10 max-w-[8.5rem] px-3 text-xs" : "min-h-10 px-4 text-sm"}`}
+      } ${compact ? "min-h-11 max-w-[6.5rem] px-2 text-xs sm:max-w-[8.5rem]" : "min-h-10 px-4 text-sm"}`}
     >
-      <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <UserRound className={compact && signedIn ? "hidden h-4 w-4 shrink-0 sm:block" : "h-4 w-4 shrink-0"} aria-hidden="true" />
       <span className="truncate">{signedIn ? greeting : compact ? "Entrar" : "Área do Cliente"}</span>
     </a>
   );
@@ -279,7 +279,7 @@ export function AgencyBrandBar({
     return (
       <header className={`sticky top-0 z-40 ${navProfile.key === "luxuryCurated" ? "bg-white" : `backdrop-blur ${navProfile.key === "editorialDmc" ? "bg-card/95" : "bg-background/95"}`}`}>
         <div
-          className={`${siteContainer(true)} flex items-center justify-between ${karibuHeader ? "gap-2 md:gap-6" : "gap-6"} ${headerBrand.headerClassName}`}
+          className={`${siteContainer(true)} flex items-center justify-between ${karibuHeader ? "h-[88px] gap-1.5 md:h-24 md:gap-6" : `gap-6 ${headerBrand.headerClassName}`}`}
         >
           <Link to={resolveSiteProfile(info.hostname).presentation ? agencySiteHref("/") : agencyContextHref("/")} className="flex min-w-0 items-center gap-3">
             {resolveSiteProfile(info.hostname).textualWordmark ? (
@@ -288,7 +288,7 @@ export function AgencyBrandBar({
               <img
                 src={headerLogoUrl}
                 alt={`Logo ${name}`}
-                className={headerBrand.logoClassName}
+                className={karibuHeader ? "h-14 w-auto max-w-[104px] object-contain md:h-16 md:max-w-[160px]" : headerBrand.logoClassName}
               />
             ) : (
               <span className="grid h-12 w-12 place-items-center rounded-lg bg-foreground text-lg font-bold text-background">
@@ -358,14 +358,14 @@ export function AgencyBrandBar({
                 <CadasturSeal hostname={info.hostname} className="h-7 w-auto object-contain" />
               </div>
             ) : (
-              showCadastur(info.hostname) && <CadasturSeal hostname={info.hostname} className="h-7 w-auto object-contain" />
+              showCadastur(info.hostname) && <CadasturSeal hostname={info.hostname} className={karibuHeader ? "block h-9 w-auto object-contain" : "h-7 w-auto object-contain"} />
             )}
           </div>
 
-          <div className={showMobileCadastur ? "flex shrink-0 items-center gap-2 lg:hidden" : "contents"}>
+          <div className={showMobileCadastur ? `flex shrink-0 items-center ${karibuHeader ? "gap-1.5" : "gap-2"} lg:hidden` : "contents"}>
             {showMobileCadastur && showCadastur(info.hostname) && (
-              <div className="md:hidden">
-                <CadasturSeal hostname={info.hostname} className="h-6 w-auto object-contain" />
+              <div className={karibuHeader ? "flex items-center md:hidden" : "md:hidden"}>
+                <CadasturSeal hostname={info.hostname} className={karibuHeader ? "block h-[30px] w-auto object-contain" : "h-6 w-auto object-contain"} />
               </div>
             )}
             {accountHighlight && (
@@ -375,7 +375,7 @@ export function AgencyBrandBar({
             )}
             <button
               type="button"
-              className="-mr-2 rounded-lg p-3 text-foreground lg:hidden"
+              className={karibuHeader ? "-mr-2 flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-foreground lg:hidden" : "-mr-2 rounded-lg p-3 text-foreground lg:hidden"}
               onClick={() => setOpen((v) => !v)}
               aria-label="Abrir menu"
               aria-expanded={open}

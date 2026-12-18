@@ -277,7 +277,6 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
 
             <form onSubmit={send} className="mt-2 grid gap-4 sm:grid-cols-2" noValidate>
               {!logged && <ClientAccountInvite className="sm:col-span-2" />}
-              {logged && profileState === "loading" && <p role="status" className="sm:col-span-2 text-sm text-muted-foreground">Carregando os dados da sua conta…</p>}
               {logged && profileState === "error" && <div role="alert" className="sm:col-span-2 text-sm">
                 Não foi possível confirmar sua conta. Tente novamente ou entre na Área do Cliente.
                 <Button type="button" variant="outline" className="mt-2" onClick={() => setProfileAttempt(n => n + 1)}>Tentar novamente</Button>
