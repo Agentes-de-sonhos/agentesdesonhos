@@ -9,6 +9,7 @@ import certJu from "@/assets/whitelabel/certificado-cadastur-destinos-com-a-ju.j
 import certCurti from "@/assets/whitelabel/certificado-cadastur-curti.jpg.asset.json";
 import certEssya from "@/assets/whitelabel/certificado-cadastur-essyatur.jpg.asset.json";
 import certPristur from "@/assets/whitelabel/certificado-cadastur-pristur.png.asset.json";
+import certJe from "@/assets/whitelabel/certificado-cadastur-je-viagens.webp.asset.json";
 import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
 
 interface CadasturCertificate {
@@ -57,6 +58,8 @@ export function cadasturCertificateFor(hostname?: string | null): CadasturCertif
     agency: "Arena Travel Group",
     validityLabel: "13/11/2026 a 13/11/2028",
   };
+  // JE VIAGENS (somente prévia técnica): documento original enviado por Fernando, exibido integralmente.
+  if (h === "briefing-30-v1.preview.local") return { url: certJe.url, agency: "JE VIAGENS", validityLabel: "09/09/2026 a 09/09/2028" };
   if (/(^|\.)destinoscomaju\.com\.br$/i.test(h)) return { url: certJu.url, agency: "Destinos com a Ju" };
   if (h === "briefing-14-v1.preview.local" || /(^|\.)omundoemcores\.com\.br$/i.test(h)) return { url: certMundo.url, agency: "O Mundo em Cores" };
   if (/(^|\.)paraisoviagens\.com$/i.test(h)) return { url: certParaiso.url, agency: "Paraíso Viagens" };

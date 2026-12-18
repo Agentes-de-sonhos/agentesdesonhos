@@ -121,3 +121,18 @@ describe("JE VIAGENS — briefing-30-v1", () => {
     form.remove(); link.remove(); view.unmount();
   });
 });
+describe("certificado Cadastur da JE VIAGENS", () => {
+  it("abre o documento original só na prévia técnica da JE", async () => {
+    const { CadasturSeal, cadasturCertificateFor } = await import("@/components/whitelabel/CadasturSeal");
+    const { render: r, screen: s, fireEvent: f, cleanup: c } = await import("@testing-library/react");
+    r(<CadasturSeal hostname="briefing-30-v1.preview.local" className="h-7" />);
+    expect(s.getByRole("tooltip")).toHaveTextContent("JE VIAGENS, uma Agência de Viagens licenciada pelo Ministério do Turismo");
+    expect(s.getByRole("tooltip")).not.toHaveTextContent("09/09");
+    f.click(s.getByRole("button", { name: "Ver certificado Cadastur" }));
+    expect(s.getByRole("img", { name: "Certificado Cadastur da JE VIAGENS" }).getAttribute("src")).toMatch(/certificado-cadastur-je-viagens\.webp$/);
+    c();
+    expect(cadasturCertificateFor("jeviagens.tur.br")).toBeNull();
+    expect(cadasturCertificateFor("briefing-30-v1.preview.local.example.com")).toBeNull();
+    expect(cadasturCertificateFor("briefing-26-v1.preview.local")).toBeNull();
+  });
+});
