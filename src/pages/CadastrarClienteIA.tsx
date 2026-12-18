@@ -139,9 +139,11 @@ export default function CadastrarClienteIA() {
       navigate(backTo);
     },
     onError: e => {
-      toast.error(plan.current.created.size
-        ? "Parte do cadastro já foi salva. Clique em Tentar salvar novamente para continuar sem duplicar."
-        : e instanceof Error && e.message.startsWith("Já existe") ? e.message : "Não foi possível salvar. A prévia foi mantida.");
+      const some = plan.current.created.size > 0;
+      toast.error(e instanceof Error && e.message.startsWith("Já existe")
+        ? `${e.message}${some ? " Os clientes anteriores já foram salvos." : ""}`
+        : some ? "Parte do cadastro já foi salva. Clique em Tentar salvar novamente para continuar sem duplicar."
+        : "Não foi possível salvar. A prévia foi mantida.");
       setConfirm(false);
     },
     onSettled: () => { lock.current = false; },
@@ -152,6 +154,8 @@ export default function CadastrarClienteIA() {
   const canSave = !!draft && !issues.length && !emailTaken.length && !pendingFiles && !busy && !failed && !existing.isFetching && !existing.isError;
   const saveClick = () => { if (lock.current) return; lock.current = true; save.mutate(); };
   const locked = busy || savingStarted || save.isPending;
+  /** Clients already saved stay frozen; the others remain editable so a refused one can be fixed or removed. */
+  const frozen = (id: string) => busy || save.isPending || plan.current.created.has(id);
 
   const editClient = (id: string, key: string, value: string) =>
     setDraft(d => d && { ...d, clients: d.clients.map(c => c.id === id ? { ...c, [key]: value } : c) });
@@ -210,8 +214,8 @@ export default function CadastrarClienteIA() {
             return (
               <article key={c.id} aria-label={`Cliente ${i + 1}`} className="space-y-3 rounded-xl border p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant="secondary">Cliente {draft.clients.length > 1 ? i + 1 : ""}</Badge>
-                  <Button size="sm" variant="ghost" disabled={locked} onClick={() => removeClient(c.id)}><Trash2 className="h-4 w-4" />Remover</Button>
+                  <Badge variant="secondary">Cliente {draft.clients.length > 1 ? i + 1 : ""}{plan.current.created.has(c.id) ? " · já salvo" : ""}</Badge>
+                  <Button size="sm" variant="ghost" disabled={frozen(c.id)} onClick={() => removeClient(c.id)}><Trash2 className="h-4 w-4" />Remover</Button>
                 </div>
                 {match && (
                   <p role="alert" className={match.by === "email" ? "text-sm text-destructive" : "text-sm text-amber-700"}>
@@ -220,14 +224,14 @@ export default function CadastrarClienteIA() {
                       : `Este telefone já está no cadastro de ${match.existingName}. Confira se não é a mesma pessoa antes de salvar.`}
                   </p>
                 )}
-                <PersonFields person={c} fields={CLIENT_FIELDS} disabled={locked} onChange={(k, v) => editClient(c.id, k, v)} />
+                <PersonFields person={c} fields={CLIENT_FIELDS} disabled={frozen(c.id)} onChange={(k, v) => editClient(c.id, k, v)} />
                 {c.travelers.map((t, j) => (
                   <div key={t.id} role="group" aria-label={`Acompanhante ${j + 1} de ${c.name || "cliente"}`} className="space-y-3 rounded-lg bg-muted/40 p-3">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-medium">Acompanhante {j + 1}</p>
-                      <Button size="sm" variant="ghost" disabled={locked} onClick={() => removeTraveler(c.id, t.id)}><Trash2 className="h-4 w-4" />Remover</Button>
+                      <Button size="sm" variant="ghost" disabled={frozen(c.id)} onClick={() => removeTraveler(c.id, t.id)}><Trash2 className="h-4 w-4" />Remover</Button>
                     </div>
-                    <PersonFields person={t} fields={PERSON_FIELDS} disabled={locked} onChange={(k, v) => editTraveler(c.id, t.id, k, v)} />
+                    <PersonFields person={t} fields={PERSON_FIELDS} disabled={frozen(c.id)} onChange={(k, v) => editTraveler(c.id, t.id, k, v)} />
                   </div>
                 ))}
               </article>
@@ -242,7 +246,7 @@ export default function CadastrarClienteIA() {
           {!!issues.length && <div className="space-y-1 text-sm text-destructive">{issues.map(m => <p key={m}>{m}</p>)}</div>}
           {existing.isError && <p role="alert" className="text-sm text-destructive">Não foi possível conferir se já existe cadastro com estes contatos. <button type="button" className="underline" onClick={() => existing.refetch()}>Tentar novamente</button></p>}
           {pendingFiles && !busy && <p className="text-sm text-muted-foreground">Remova os arquivos que não foram lidos antes de salvar.</p>}
-          <Button className="w-full" disabled={(!canSave && !savingStarted) || busy || save.isPending} onClick={() => setConfirm(true)}>
+          <Button className="w-full" disabled={!canSave || save.isPending} onClick={() => setConfirm(true)}>
             {save.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
             {savingStarted ? "Tentar salvar novamente" : "Revisar e salvar no CRM"}
           </Button>

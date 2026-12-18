@@ -72,4 +72,22 @@ describe("Cadastrar cliente com IA", () => {
     expect(screen.getByText("Informe o nome do cliente 1.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Revisar e salvar no CRM" })).toBeDisabled();
   });
+
+  it("se um e-mail é recusado depois de salvar parte, o motivo aparece e só o cliente pendente pode ser corrigido", async () => {
+    const two = { questions: [], clients: [draft.clients[0], { ...draft.clients[0], id: "c2", name: "Paula Souza", email: "paula@exemplo.com", phone: "" }] };
+    invoke.mockResolvedValue({ data: { draft: two, reply: "Dois clientes." }, error: null });
+    saveDraft.mockImplementationOnce(async (plan: { created: Set<string> }) => { plan.created.add("c1"); throw new Error("Já existe um cliente com o e-mail paula@exemplo.com. Remova-o da prévia ou troque o e-mail."); });
+    await talk();
+    const review = screen.getByRole("button", { name: "Revisar e salvar no CRM" });
+    await waitFor(() => expect(review).toBeEnabled());
+    fireEvent.click(review); fireEvent.click(screen.getByRole("button", { name: "Confirmar e salvar" }));
+    const retry = await screen.findByRole("button", { name: "Tentar salvar novamente" });
+    const [first, second] = screen.getAllByLabelText("Nome completo");
+    expect(first).toBeDisabled(); expect(second).toBeEnabled();
+    fireEvent.change(screen.getAllByLabelText("E-mail")[1], { target: { value: "" } });
+    fireEvent.click(retry); fireEvent.click(screen.getByRole("button", { name: "Confirmar e salvar" }));
+    await waitFor(() => expect(saveDraft).toHaveBeenCalledTimes(2));
+    expect(saveDraft.mock.calls[1][0]).toBe(saveDraft.mock.calls[0][0]);
+    expect(saveDraft.mock.calls[1][1].clients[1].email).toBe("");
+  });
 });
