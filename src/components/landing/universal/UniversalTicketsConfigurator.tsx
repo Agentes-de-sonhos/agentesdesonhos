@@ -72,7 +72,7 @@ function Choice({ active, onClick, children, className, ...rest }: { active: boo
 
 const ErrorText = ({ children }: { children?: string | null }) => children ? <p role="alert" className="mt-4 text-sm font-medium text-destructive">{children}</p> : null;
 
-export function UniversalTicketsConfigurator({ hostname }: { hostname: string }) {
+export function UniversalTicketsConfigurator({ hostname, jePreview = false }: { hostname: string; jePreview?: boolean }) {
   const accountCart = useTripCartAccount();
   const { submit, state, error, reset } = useAgencySiteRequest(hostname);
   const isJu = isJuUniversalProfile(hostname);
@@ -246,14 +246,20 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
             <img src="/pristur/priscila-universal.webp" alt="Priscila Vasconcelos com o globo da Universal ao fundo" className="h-full w-full object-cover" />
           </span>
         )}
-        <div className={isJu || isMundo || isCurti || isEssya || isPristur ? "text-center sm:text-left" : "w-full text-center"}>
+        {jePreview && (
+          <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
+            <img src="/je-viagens/ione-universal.png" alt="Ione Sperandio Eugenio, da JE Viagens" className="absolute inset-0 h-full w-full object-contain" />
+          </span>
+        )}
+        <div className={jePreview || isJu || isMundo || isCurti || isEssya || isPristur ? "text-center sm:text-left" : "w-full text-center"}>
+          {jePreview && <p className="text-sm font-semibold text-primary">Oi, meu nome é Ione Sperandio Eugenio!</p>}
           {isJu && <p className="text-sm font-semibold text-primary">Oi, eu sou a Ju!</p>}
           {isMundo && <p className="text-sm font-semibold text-primary">Oi, eu sou a Vanessa!</p>}
           {isCurti && <p className="text-sm font-semibold text-primary">Oi, eu sou o Ricardo!</p>}
           {isEssya && <p className="text-sm font-semibold text-primary">Oi, eu sou a Cristiane.</p>}
           {isPristur && <p className="text-sm font-semibold text-primary">Olá, eu sou a Priscila!</p>}
           <h2 className="mt-1 text-balance text-3xl font-semibold leading-tight md:text-4xl">Vamos encontrar o seu ingresso?</h2>
-          <p className="mt-3 text-pretty leading-7 text-muted-foreground">{isJu
+          <p className="mt-3 text-pretty leading-7 text-muted-foreground">{jePreview || isJu
             ? "Me conte quais parques você quer conhecer, quando vai estar em Orlando e quantos dias quer aproveitar. Eu monto a cotação com o ingresso certo para o seu plano."
             : isEssya
               ? "Me conte quais parques você quer conhecer, quando vai estar em Orlando e quantos dias quer aproveitar. Eu monto a cotação com o ingresso certo para o seu plano."

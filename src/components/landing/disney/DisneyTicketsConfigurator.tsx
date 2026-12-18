@@ -63,7 +63,7 @@ const CHOICES: [Choice3, string][] = [["yes", "Sim"], ["no", "Não"], ["guidance
 
 type StepId = "pick" | "period" | "days" | "hopper" | "water" | "summary" | "contact";
 
-export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
+export function DisneyTicketsConfigurator({ hostname, jePreview = false }: { hostname: string; jePreview?: boolean }) {
   const { submit, state, error, reset, simulated } = useDisneyPreviewRequest(hostname);
   /** Quem entrou na conta só adiciona os ingressos à Minha Viagem; o envio é feito na cesta. */
   const signedInCart = useTripCartAccount();
@@ -229,11 +229,17 @@ export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
         {isPristur && <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
           <img src="/pristur/priscila-disney.webp" alt="Priscila Vasconcelos com o Castelo da Cinderela ao fundo" className="h-full w-full object-cover" />
         </span>}
-        <div className={isJu || isPristur ? "text-center sm:text-left" : "w-full text-center"}>
+        {jePreview && (
+          <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
+            <img src="/je-viagens/ione-disney.png" alt="Ione Sperandio Eugenio, da JE Viagens" className="absolute inset-0 h-full w-full object-contain" />
+          </span>
+        )}
+        <div className={jePreview || isJu || isPristur ? "text-center sm:text-left" : "w-full text-center"}>
+          {jePreview && <p className="text-sm font-semibold text-primary">Oi, meu nome é Ione Sperandio Eugenio!</p>}
           {isJu && <p className="text-sm font-semibold text-primary">Oi, eu sou a Ju!</p>}
           {isPristur && <p className="text-sm font-semibold text-primary">Olá, eu sou a Priscila!</p>}
           <h2 className="mt-1 text-balance text-3xl font-semibold leading-tight md:text-4xl">Vamos planejar seus ingressos Disney?</h2>
-          <p className="mt-3 leading-7 text-muted-foreground">{isJu ? "Me conte o que você quer viver no Walt Disney World. Eu indico a opção de ingresso para a cotação e confirmo produto, validade e preço para as suas datas." : isPristur ? "Me conte o que você quer viver no Walt Disney World. Eu ajudo a encontrar a opção de ingresso e confirmo produto, validade e preço para as suas datas." : "Conte o que você quer viver no Walt Disney World. Indicamos a opção de ingresso para a cotação e confirmamos produto, validade e preço para as suas datas."}</p>
+          <p className="mt-3 leading-7 text-muted-foreground">{jePreview || isJu ? "Me conte o que você quer viver no Walt Disney World. Eu indico a opção de ingresso para a cotação e confirmo produto, validade e preço para as suas datas." : isPristur ? "Me conte o que você quer viver no Walt Disney World. Eu ajudo a encontrar a opção de ingresso e confirmo produto, validade e preço para as suas datas." : "Conte o que você quer viver no Walt Disney World. Indicamos a opção de ingresso para a cotação e confirmamos produto, validade e preço para as suas datas."}</p>
         </div>
       </div>
       {simulated && <p className="rounded-md border border-dashed border-border bg-muted/50 p-3 text-center text-xs text-muted-foreground">Prévia: os envios deste formulário são simulados e não chegam ao CRM.</p>}
