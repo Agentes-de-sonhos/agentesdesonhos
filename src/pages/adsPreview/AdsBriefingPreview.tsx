@@ -1,3 +1,4 @@
+import { JE_PHOTO_CREDITS, JE_REVIEW_HOST } from "@/lib/jeViagensReview";
 import { dreamTripAvailableFlights, dreamTripAvailableOffers, isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { DreamTripTestimonials, DREAM_TRIP_TESTIMONIALS_PATH } from "@/components/whitelabel/DreamTripTestimonials";
@@ -84,7 +85,9 @@ export default function AdsBriefingPreview() {
       setNotice(true);
       window.setTimeout(() => setNotice(false), 2200);
     };
+    const jePreview = fixture.info.hostname === JE_REVIEW_HOST;
     const localServiceForm = (form: HTMLFormElement | null | undefined) =>
+      (jePreview && !!form?.closest("[data-je-insurance-preview]") && form.getAttribute("aria-label") === "Cotação de seguro viagem") ||
       jobId === DREAM_TRIP_PREVIEW_JOB_ID && !!form?.closest("[data-dream-trip-service-preview]") &&
       ["Cotação de seguro viagem", "Cotação de locação de carro"].includes(form.getAttribute("aria-label") ?? "");
     const onClick = (e: MouseEvent) => {
@@ -112,6 +115,7 @@ export default function AdsBriefingPreview() {
       if (jobId === DREAM_TRIP_PREVIEW_JOB_ID && (href === DREAM_TRIP_INSTAGRAM_URL || href === DREAM_TRIP_FACEBOOK_URL) && link?.closest(".wl-social-strip") && link.target === "_blank") return;
       if (jobId === DREAM_TRIP_PREVIEW_JOB_ID && link?.hasAttribute("data-highlight-photo-credit") && isDreamTripHighlightCreditLink(href)) return;
       if (link && href.startsWith("#")) return;
+      if (jePreview && link && link.target === "_blank" && JE_PHOTO_CREDITS.some(({ source, licenseUrl }) => href === source || href === licenseUrl)) return;
       if (immFlight && link?.hasAttribute("data-imm-photo-credit") &&
         (/^https:\/\/(commons\.wikimedia\.org\/wiki\/File[:%]|creativecommons\.org\/)/.test(href) ||
           href === "https://www.pexels.com/pt-br/foto/vista-panoramica-da-orla-de-porto-alegre-32635584/" ||
@@ -202,7 +206,7 @@ export default function AdsBriefingPreview() {
     if (immFlight && subPath === "passagens-aereas") body = <ImmFlightSpotlight full key={window.location.search} />;
     else if (standardFlights && subPath === "passagens-aereas") body = <ImmFlightSpotlight agency={standardFlights} ownedCatalog={dreamFlights} full key={window.location.search} />;
     if (dreamTestimonials) body = <DreamTripTestimonials full />;
-    if (serviceLanding) body = <div data-dream-trip-service-preview={dreamTrip || undefined}><ServiceLandingTheme info={info}><Suspense fallback={null}>{subPath === CAR_RENTAL_PATH.slice(1)
+    if (serviceLanding) body = <div data-dream-trip-service-preview={dreamTrip || undefined} data-je-insurance-preview={info.hostname === JE_REVIEW_HOST && subPath === TRAVEL_INSURANCE_PATH.slice(1) || undefined}><ServiceLandingTheme info={info}><Suspense fallback={null}>{subPath === CAR_RENTAL_PATH.slice(1)
       ? <CarRentalPage hostname={info.hostname} info={info} preview />
       : <TravelInsurancePage hostname={info.hostname} info={info} preview />}</Suspense></ServiceLandingTheme></div>;
     if (/^(circuitos|cruzeiros|disney|universal)(\/|$)/.test(subPath)) {

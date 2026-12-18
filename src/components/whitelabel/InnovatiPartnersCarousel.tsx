@@ -5,8 +5,9 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 
 const controls = "static h-10 w-10 shrink-0 translate-y-0 border-[#254F87]/25 text-[#254F87] hover:bg-[#254F87]/10 hover:text-[#254F87]";
 
-export function InnovatiPartnersCarousel({ container, partners }: {
+export function InnovatiPartnersCarousel({ container, partners, agencyName = "Innovati" }: {
   container: string;
+  agencyName?: string;
   partners: { name: string; logo: string }[];
 }) {
   const [api, setApi] = useState<CarouselApi>();
@@ -42,7 +43,7 @@ export function InnovatiPartnersCarousel({ container, partners }: {
       <div className={`${container} grid items-center gap-5 py-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10`}>
         <h2 id="innovati-partners-title" className="text-3xl font-semibold leading-tight text-[#254F87]">Parceiros</h2>
         <Carousel setApi={setApi} opts={{ align: "start", loop: true }}
-          className="min-w-0" aria-label="Galeria dos parceiros da Innovati"
+          className="min-w-0" aria-label={`Galeria dos parceiros de ${agencyName}`}
           onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
           onFocus={() => setFocused(true)}
           onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>

@@ -1,3 +1,4 @@
+import { JE_PHOTO_CREDITS } from "@/lib/jeViagensReview";
 import { usesBriefingFirstFold } from "@/lib/briefingFirstFold";
 import { KaribuVilaGale } from "@/components/whitelabel/KaribuTravelSections";
 import { KARIBU_TRAVEL_PHOTOS, karibuHighlightPhotoRows } from "@/lib/karibuTravelHighlights";
@@ -218,6 +219,8 @@ import {
 /** Image slots referenced by the editorial config (config stays asset-free). */
 const DESTINATION_IMAGES: Record<string, string> = {
   ...KARIBU_TRAVEL_PHOTOS,
+  jeCalifornia: "/je-viagens/destaques/california.webp",
+  jeChina: "/je-viagens/destaques/china.webp",
   innovatiMscSeaview: mscSeaviewExterior,
   innovatiGramadoPortico: "/innovati-travel/gramado-portico.webp",
   innovatiJalapaoFervedouro: "/innovati-travel/jalapao-fervedouro.webp",
@@ -1527,6 +1530,7 @@ export default function AgencySiteHome({
                   })}
                 </div>
                 {bagagemOfficial && <BagagemHighlightPhotoCredits images={DESTINATION_IMAGES} />}
+                {profile.key === "jeViagensBriefing30" && <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Fotos: {JE_PHOTO_CREDITS.map((photo, index) => <Fragment key={photo.title}>{index > 0 && " · "}{photo.title}: {photo.author}, <a data-je-photo-credit href={photo.source} className="underline" target="_blank" rel="noopener noreferrer">fonte</a>, <a data-je-photo-credit href={photo.licenseUrl} className="underline" target="_blank" rel="noopener noreferrer">{photo.license}</a></Fragment>)}. Imagens redimensionadas ou recortadas.</p>}
                 {karibu && <KaribuHighlightPhotoCredits photos={karibuHighlightPhotoRows(destinations, DESTINATION_IMAGES)} />}
                 {profile.key === "dreamTripBriefing13" && <KaribuHighlightPhotoCredits agencyName={name} photos={dreamTripHighlightPhotoRows(destinations, DESTINATION_IMAGES)} showEdits />}
                 {profile.key === "mundoEmCoresBriefing14" && (
@@ -2909,6 +2913,9 @@ export default function AgencySiteHome({
               style={index === 0 && editorial ? { paddingTop: bottomOverlap } : undefined}>
               {karibuDivider && <hr aria-hidden="true" className="m-0 border-0 border-t border-[#e1e4e4]" data-karibu-divider={karibuDivider} />}
               {node}
+              {profile.key === "jeViagensBriefing30" && section.key === "concierge" && !!profile.partners?.length && (
+                <InnovatiPartnersCarousel container={container} partners={profile.partners} agencyName={name} />
+              )}
             </div>
           );
         }

@@ -110,6 +110,7 @@ export function resolveSections(
  * Mapeamento central em `AgencySiteHome` — nunca imports espalhados.
  */
 export type AgencyImageSlot =
+  | "jeCalifornia" | "jeChina"
   | "karibuGuarajuba" | "karibuTurquia" | "karibuValleNevado" | "karibuMarrocos"
   | "innovatiGramadoPortico" | "innovatiJalapaoFervedouro" | "innovatiJalapao" | "innovatiMscSeaview" | "innovatiIguacu" | "innovatiNorthAmerica" | "bagagemOrlandoMarcia" | "praia"
   | "arenaRafaelSnow"

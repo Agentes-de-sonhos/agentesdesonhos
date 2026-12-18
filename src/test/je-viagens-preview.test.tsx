@@ -62,8 +62,8 @@ describe("JE VIAGENS — briefing-30-v1", () => {
     }
   });
   it("retains the authorized founding year", () => {
-    expect(profile.about?.badge?.value).toBe("Desde 2017");
-    expect(profile.about?.facts).toContain("Fundada em 2017");
+    expect(profile.about?.badge?.value).toBe("Desde 1995");
+    expect(profile.about?.facts).toContain("Desde 1995");
   });
   it("retains the authorized location without a street address or legal identity", () => {
     expect(info.city).toBe("Santo André");
@@ -84,7 +84,7 @@ describe("JE VIAGENS — briefing-30-v1", () => {
   });
   it("retains the complete gold-standard inventory and shared product continuities", () => {
     expect(resolveSections(profile.sections).map(s => s.key)).toEqual(resolveSections(resolveSiteProfile("briefing-21-v1.preview.local").sections).map(s => s.key));
-    expect(resolveAdsPreviewFixture(JE_VIAGENS_PREVIEW_JOB_ID)?.pages).toMatchObject({ xcaret: expect.any(Object), resorts: expect.any(Object), orlandoTickets: true, visa: true, dmc: true, editorial: true });
+    expect(resolveAdsPreviewFixture(JE_VIAGENS_PREVIEW_JOB_ID)?.pages).toMatchObject({ xcaret: expect.any(Object), resorts: expect.any(Object), orlandoTickets: true, visa: false, dmc: true, editorial: true });
     expect(profile.modules).toHaveLength(6);
     expect(profile.destinations).toHaveLength(6);
     expect(profile.differentials).toHaveLength(4);
@@ -93,6 +93,16 @@ describe("JE VIAGENS — briefing-30-v1", () => {
   it.each(["agentedesonhoproject.lovable.app", "jeviagens.tur.br", "www.jeviagens.tur.br", "another.lovable.app", "id-preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app.evil.com"])("rejects nontechnical host %s", async host => {
     expect(isCompletePresentationHost(host)).toBe(false);
     mount(host);
+    await screen.findByText("Not found");
+  });
+  it("sets three themed slides, six ordered destinations and nine local partners only in the JE preview", () => {
+    expect(profile.hero?.map(slide => slide.image)).toEqual(["bagagemCasteloCinderela", "heroVarenna", "cruzeiroDisneyWish"]);
+    expect(profile.destinations?.map(card => card.title)).toEqual(["Orlando", "Califórnia", "Europa", "Cruzeiros Disney", "Resorts no Brasil", "Japão e China"]);
+    expect(profile.partners?.map(partner => partner.name)).toEqual(["RCA Turismo", "HotelDO", "Tyller Consolidadora", "MSC Cruzeiros", "R11 Travel", "VIP GSA Consolidadora", "Porto Seguro", "Interep", "Expedia"]);
+    expect(profile.visaHome).toBe(false);
+  });
+  it("does not render the US visa route for JE", async () => {
+    mount("localhost", "/visto-americano");
     await screen.findByText("Not found");
   });
   it("rejects management routes", async () => {

@@ -1,3 +1,4 @@
+import { JE_DISNEY_CRUISE_PATH, JE_PARTNERS, JE_PHOTO_CREDITS, JE_REVIEW_HOST } from "@/lib/jeViagensReview";
 import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
 import { DREAM_TRIP_PREVIEW_JOB_ID, DREAM_TRIP_PREVIEW_INFO, buildDreamTripPreview } from "@/lib/dreamTripBriefingPreview";
 import { KARIBU_DESTINATION_CREDITS, KARIBU_TRAVEL_HIGHLIGHTS } from "@/lib/karibuTravelHighlights";
@@ -3266,7 +3267,7 @@ ADS_PREVIEW_FIXTURES["briefing-29-v1"] = {
 
 /** Briefing 30: local presentation with supplied official logo; no public domain binding. */
 export const JE_VIAGENS_PREVIEW_JOB_ID = "briefing-30-v1";
-export const JE_VIAGENS_PREVIEW_HOST = "briefing-30-v1.preview.local";
+export const JE_VIAGENS_PREVIEW_HOST = JE_REVIEW_HOST;
 export const JE_VIAGENS_PREVIEW_PATH = `/ads-briefing-preview/${JE_VIAGENS_PREVIEW_JOB_ID}`;
 export const JE_VIAGENS_PREVIEW_INFO: AgencyDomainInfo = {
   user_id: "00000000-0000-0000-0000-00000000ad30",
@@ -3282,21 +3283,22 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   textualWordmark: false, navDensity: "compact", cruiseSeasonInNav: false,
   headerNav: STANDARD_HEADER_NAV,
   sections: { ...STANDARD_SECTIONS, signature: false, highlights: false, credentials: false, team: false, dmc: false },
-  destinationsFixedOrder: true,
+  destinationsFixedOrder: true, visaHome: false,
+  partners: JE_PARTNERS,
   featuredExperience: undefined,
   newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
-  heroPresentation: { kicker: "SANTO ANDRÉ · SP · DESDE 2017", overlay: "strongLeft", titleWeight: "regular" },
+  heroPresentation: { kicker: "SANTO ANDRÉ · SP · DESDE 1995", overlay: "strongLeft", titleWeight: "regular" },
   hero: [
-    { title: "JE VIAGENS", subtitle: "Atendimento personalizado para viagens nacionais e internacionais, com experiências escolhidas para o seu momento.", image: "heroVarenna", enabled: true, order: 1 },
-    { title: "JE VIAGENS", subtitle: "Lazer e roteiros personalizados: paisagens e experiências como inspiração para a sua próxima viagem.", image: "litoral", enabled: true, order: 2 },
-    { title: "JE VIAGENS", subtitle: "Viagens em grupo e suporte ao viajante, com atenção aos interesses de quem vai viajar.", image: "brasil", enabled: true, order: 3 },
+    { title: "A magia começa em Orlando", subtitle: "Do Castelo da Cinderela aos seus parques favoritos, planeje a Disney no ritmo da sua família.", image: "bagagemCasteloCinderela", imageCredit: JE_PHOTO_CREDITS[0], enabled: true, order: 1 },
+    { title: "Viaje pela Itália no seu ritmo", subtitle: "De cidades históricas a paisagens que pedem uma parada a mais, descubra a Europa com um roteiro sob medida.", image: "heroVarenna", enabled: true, order: 2 },
+    { title: "A Disney também navega", subtitle: "Descubra a Disney Cruise Line e encontre o navio e o roteiro que combinam com sua família.", image: "cruzeiroDisneyWish", enabled: true, order: 3 },
   ],
   nav: [
     { label: "Início", to: "/" }, { label: "Destinos", to: "/#destinos" },
     { label: "Experiências", to: "/#assinatura", children: [
       { label: "Resorts no Brasil", to: "/resorts-brasil" }, { label: "Club Med e neve", to: "/club-med-neve" },
       { label: "Xcaret", to: "/xcaret" }, { label: "Orlando", to: "/ingressos-orlando" },
-      { label: "Cruzeiros", to: "/#autoridade" }, { label: "Visto americano", to: "/visto-americano" },
+      { label: "Cruzeiros", to: "/#autoridade" },
       { label: "Portugal · inspiração", to: "/dmc-portugal" },
     ] },
     { label: "Sobre", to: "/#sobre" }, { label: "Atendimento", to: "/#atendimento" },
@@ -3304,7 +3306,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   ],
   signature: {
     kicker: "O JEITO JE VIAGENS DE PLANEJAR", title: "A sua viagem começa com os seus planos",
-    text: "A JE VIAGENS atua em Santo André/SP desde 2017, com atendimento personalizado e experiências de viagem. Viagens nacionais e internacionais, lazer, roteiros personalizados e grupos fazem parte de uma proposta que coloca os interesses de quem viaja no centro do planejamento.",
+    text: "A JE VIAGENS atua em Santo André/SP desde 1995, com atendimento personalizado e experiências de viagem. Viagens nacionais e internacionais, lazer, roteiros personalizados e grupos fazem parte de uma proposta que coloca os interesses de quem viaja no centro do planejamento.",
     continuation: { title: "Experiências com a sua personalidade", text: "Compartilhar preferências, datas e o ritmo desejado é o ponto de partida para pensar um roteiro. Do lazer às viagens em grupo, o atendimento personalizado e o suporte ao viajante fazem parte da proposta da JE VIAGENS." },
   },
   modules: [
@@ -3316,12 +3318,12 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     { key: "experiencias", title: "Experiências de viagem", text: "Parques, passeios e descobertas do catálogo compartilhado como inspiração editorial.", service: "ingressos", image: "parques", enabled: true, order: 6 },
   ],
   destinations: [
-    { key: "brasil", title: "Brasil", label: "Inspiração nacional", text: "Paisagens para explorar em viagens nacionais de lazer, com planejamento personalizado.", image: "brasil", service: "pacotes", enabled: true, order: 1 },
-    { key: "europa", title: "Europa", label: "Inspiração internacional", text: "Cidades e culturas como ideias de roteiro, sem afirmar especialização em um destino específico.", image: "heroVarenna", service: "pacotes", enabled: true, order: 2 },
-    { key: "praias", title: "Praias e paisagens", label: "Lazer", text: "Tempo para descansar e descobrir novos cenários no ritmo de quem viaja.", image: "litoral", service: "pacotes", enabled: true, order: 3 },
-    { key: "resorts", title: "Resorts no Brasil", label: "Descanso", text: "Explore o catálogo compartilhado de resorts como inspiração para suas próximas férias.", image: "resort", service: "hospedagem", href: "/resorts-brasil", ctaLabel: "Ver resorts", enabled: true, order: 4 },
-    { key: "orlando", title: "Parques e experiências", label: "Inspiração em Orlando", text: "Possibilidades do catálogo para viagens de lazer; condições a confirmar com a agência.", image: "parques", service: "ingressos", href: "/ingressos-orlando", enabled: true, order: 5 },
-    { key: "caribe", title: "Caribe", label: "Sol e mar", text: "Praias de águas claras e paisagens tropicais para inspirar sua próxima viagem.", image: "caribeMexico", service: "pacotes", enabled: true, order: 6 },
+    { key: "orlando", title: "Orlando", label: "Parques e experiências", text: "Combine Disney, Universal e outras experiências em um roteiro pensado para sua família.", image: "bagagemCasteloCinderela", service: "ingressos", href: "/ingressos-orlando", ctaLabel: "Ver parques e experiências", enabled: true, order: 1 },
+    { key: "california", title: "Califórnia", label: "Estados Unidos", text: "De San Francisco ao litoral do Pacífico, escolha as paradas que combinam com a sua viagem.", image: "jeCalifornia", service: "pacotes", enabled: true, order: 2 },
+    { key: "europa", title: "Europa", label: "Roteiros sob medida", text: "Combine cidades, paisagens e experiências na Itália e em outros países europeus.", image: "bagagemPisa", service: "pacotes", enabled: true, order: 3 },
+    { key: "cruzeiros-disney", title: "Cruzeiros Disney", label: "Disney Cruise Line", text: "Conheça uma viagem em família com espetáculos, personagens e novos destinos a cada escala.", image: "cruzeiroDisneyWish", service: "cruzeiros", href: JE_DISNEY_CRUISE_PATH, ctaLabel: "Conhecer o Disney Wish", enabled: true, order: 4 },
+    { key: "resorts", title: "Resorts no Brasil", label: "Descanso em família", text: "Encontre resorts para descansar, aproveitar a praia e reunir a família.", image: "resort", service: "hospedagem", href: "/resorts-brasil", ctaLabel: "Ver resorts", enabled: true, order: 5 },
+    { key: "japao-china", title: "Japão e China", label: "Ásia", text: "Entre templos japoneses, cidades vibrantes e a Grande Muralha, escolha o seu próximo roteiro pela Ásia.", image: "jeChina", service: "pacotes", enabled: true, order: 6 },
   ],
   highlights: [
     { title: "Viagens de lazer", text: "Experiências que conversam com seus interesses e com o tempo que deseja dedicar à viagem.", service: "pacotes", cta: "Planejar momentos de lazer" },
@@ -3329,10 +3331,10 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     { title: "Viagens em grupo", text: "Compartilhe os planos do grupo para explorar possibilidades de viagem em conjunto.", service: "pacotes", cta: "Planejar em grupo" },
   ],
   about: {
-    kicker: "NOSSA HISTÓRIA", title: "JE VIAGENS, desde 2017", image: "heroVarenna",
-    text: "Fundada em 2017, a JE VIAGENS atua em Santo André/SP com atendimento personalizado e experiências de viagem. A proposta reúne viagens nacionais e internacionais e coloca os interesses de quem viaja como ponto de partida para o planejamento. Cada ideia de viagem é uma oportunidade de conversar sobre preferências e sobre o que faz sentido para aquele momento.\n\nLazer, roteiros personalizados e viagens em grupo estão entre as especialidades da agência. Paisagens, cidades e experiências compõem as inspirações apresentadas aqui, sem estabelecer ofertas ou disponibilidade. O objetivo é reunir possibilidades para construir um roteiro que respeite o perfil dos viajantes e o ritmo desejado, seja para explorar o Brasil ou conhecer destinos internacionais.\n\nO suporte ao viajante faz parte da proposta da JE VIAGENS. Para conhecer o atendimento e conversar sobre seus planos, o contato público informado é jeviagens.tur.br. Os canais, horários e condições específicos são combinados diretamente com a agência; esta apresentação não acrescenta compromissos operacionais ou credenciais não informados.",
-    badge: { value: "Desde 2017", label: "JE VIAGENS" }, showLocation: true,
-    facts: ["Santo André/SP", "Fundada em 2017", "Atendimento personalizado"],
+    kicker: "NOSSA HISTÓRIA", title: "JE VIAGENS, desde 1995", image: "heroVarenna",
+    text: "Desde 1995, a JE VIAGENS atua em Santo André/SP com atendimento personalizado e experiências de viagem. A proposta reúne viagens nacionais e internacionais e coloca os interesses de quem viaja como ponto de partida para o planejamento. Cada ideia de viagem é uma oportunidade de conversar sobre preferências e sobre o que faz sentido para aquele momento.\n\nLazer, roteiros personalizados e viagens em grupo estão entre as especialidades da agência. Paisagens, cidades e experiências compõem as inspirações apresentadas aqui, sem estabelecer ofertas ou disponibilidade. O objetivo é reunir possibilidades para construir um roteiro que respeite o perfil dos viajantes e o ritmo desejado, seja para explorar o Brasil ou conhecer destinos internacionais.\n\nO suporte ao viajante faz parte da proposta da JE VIAGENS. Para conhecer o atendimento e conversar sobre seus planos, o contato público informado é jeviagens.tur.br. Os canais, horários e condições específicos são combinados diretamente com a agência; esta apresentação não acrescenta compromissos operacionais ou credenciais não informados.",
+    badge: { value: "Desde 1995", label: "JE VIAGENS" }, showLocation: true,
+    facts: ["Santo André/SP", "Desde 1995", "Atendimento personalizado"],
   },
   differentials: [
     { title: "Atendimento personalizado", text: "Uma conversa sobre seus interesses orienta as possibilidades de viagem.", icon: "consultivo" },
@@ -3343,7 +3345,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   credentials: {
     kicker: "CONHEÇA A JE VIAGENS", title: "Atendimento e trajetória",
     text: "Informações públicas da agência, sem atribuição de selos, certificados ou avaliações não confirmados.",
-    items: [{ key: "fundacao", name: "Desde 2017", text: "JE VIAGENS, fundada em 2017, com atuação em Santo André/SP." }, { key: "atendimento", name: "Atendimento personalizado", text: "Viagens nacionais e internacionais, lazer, roteiros personalizados, grupos e suporte ao viajante." }],
+    items: [{ key: "fundacao", name: "Desde 1995", text: "JE VIAGENS, fundada em 1995, com atuação em Santo André/SP." }, { key: "atendimento", name: "Atendimento personalizado", text: "Viagens nacionais e internacionais, lazer, roteiros personalizados, grupos e suporte ao viajante." }],
   },
   team: [{ key: "atendimento", name: "Atendimento JE VIAGENS", role: "Atendimento personalizado", text: "Planejamento de experiências de viagem e suporte ao viajante. Contato público informado: jeviagens.tur.br." }],
   hideConciergeWhatsapp: true, hideFaqWhatsapp: true,
@@ -3357,7 +3359,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Conte como você imagina sua próxima experiência.", notice: "Prévia técnica: formulário demonstrativo, sem envio de dados.", submitLabel: "Revisar solicitação", titlePlacement: "above-card" },
   faq: [
     { q: "Onde a JE VIAGENS atua?", a: "A JE VIAGENS atua em Santo André/SP." },
-    { q: "Quando a agência foi fundada?", a: "A JE VIAGENS foi fundada em 2017." },
+    { q: "Desde quando a agência atua?", a: "A JE Viagens atua no turismo desde 1995." },
     { q: "Quais são as especialidades?", a: "Viagens nacionais e internacionais, lazer, roteiros personalizados, grupos e suporte ao viajante." },
     { q: "O atendimento é personalizado?", a: "Sim. Atendimento personalizado e experiências de viagem fazem parte da proposta da JE VIAGENS." },
     { q: "Posso planejar uma viagem em grupo?", a: "Viagens em grupo estão entre as especialidades informadas pela JE VIAGENS. As condições são combinadas diretamente com a agência." },
@@ -3366,7 +3368,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   ],
   copy: {
     modules: { kicker: "EXPERIÊNCIAS E ROTEIROS", title: "Possibilidades para o seu próximo momento", subtitle: "Viagens nacionais e internacionais, lazer, roteiros personalizados e grupos." },
-    destinations: { kicker: "DESTINOS", title: "Inspirações para viajar pelo Brasil e pelo mundo", subtitle: "Imagens do acervo compartilhado como inspiração, sem oferta ou disponibilidade presumidas." },
+    destinations: { kicker: "DESTINOS", title: "Ideias para a sua próxima viagem", subtitle: "Dos parques de Orlando aos roteiros pelo Japão e pela China, escolha por onde quer explorar." },
     highlights: { kicker: "MOMENTOS DE VIAGEM", title: "Experiências que combinam com você", subtitle: "Atendimento personalizado para lazer, roteiros e grupos." },
     differentials: { kicker: "POR QUE VIAJAR CONOSCO", title: "O cuidado da JE VIAGENS", subtitle: "Atendimento personalizado, experiências de viagem e suporte ao viajante." },
     concierge: { kicker: "ATENDIMENTO", title: "Dos seus planos ao roteiro personalizado", subtitle: "Proposta de apresentação do atendimento; condições a combinar pelo site jeviagens.tur.br." },
@@ -3374,8 +3376,8 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     faq: { kicker: "DÚVIDAS FREQUENTES", title: "Conheça a JE VIAGENS" },
     newsletter: { cta: "Quero saber mais", title: "Inspirações da JE VIAGENS", subtitle: "Formulário demonstrativo, sem inscrição ou envio nesta prévia técnica." },
   },
-  footer: { descriptionHidden: true, whatsappLabel: "Falar por WhatsApp", description: "JE VIAGENS · Santo André/SP · desde 2017. Atendimento personalizado e experiências de viagem. Contato público: jeviagens.tur.br.", phoneHidden: true, whatsappHidden: true, showLocation: true, legalLinksDisabled: true },
-  seo: { title: "Prévia — JE VIAGENS", description: "Prévia técnica isolada da JE VIAGENS, em Santo André/SP, fundada em 2017. Sem envios, vínculo de domínio ou publicação." },
+  footer: { descriptionHidden: true, whatsappLabel: "Falar por WhatsApp", description: "JE VIAGENS · Santo André/SP · desde 1995. Atendimento personalizado e experiências de viagem. Contato público: jeviagens.tur.br.", phoneHidden: true, whatsappHidden: true, showLocation: true, legalLinksDisabled: true },
+  seo: { title: "Prévia — JE VIAGENS", description: "Prévia técnica isolada da JE VIAGENS, em Santo André/SP, com atuação desde 1995. Sem envios, vínculo de domínio ou publicação." },
 }, "JE VIAGENS");
 JE_VIAGENS_PREVIEW_PROFILE.nav = STANDARD_HEADER_NAV;
 delete JE_VIAGENS_PREVIEW_PROFILE.dmc;
@@ -3386,7 +3388,7 @@ ADS_PREVIEW_FIXTURES[JE_VIAGENS_PREVIEW_JOB_ID] = {
   realAgency: true, strictBackendBlock: true,
   notice: "JE VIAGENS · prévia técnica · vínculo de domínio pendente · experiências ilustrativas · contatos e envios bloqueados",
   documentTitle: "Prévia — JE VIAGENS",
-  pages: { resorts: { title: "Inspirações em resorts no Brasil" }, orlandoTickets: true, visa: true, xcaret: { slots: GENERIC_XCARET_SLOTS }, dmc: true, editorial: true },
+  pages: { resorts: { title: "Inspirações em resorts no Brasil" }, orlandoTickets: true, visa: false, xcaret: { slots: GENERIC_XCARET_SLOTS }, dmc: true, editorial: true },
 };
 
 /** Briefing 31: local presentation only. The account match stays external and

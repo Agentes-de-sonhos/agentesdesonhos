@@ -1,3 +1,4 @@
+import { JE_INSURANCE_PROVIDERS, JE_REVIEW_HOST } from "@/lib/jeViagensReview";
 import { isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
@@ -108,12 +109,13 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const mundo = isMundoServiceLanding(hostname);
   const karibu = isKaribuServiceLanding(hostname);
   const dreamTrip = isDreamTripPreviewHost(hostname);
-  const providers = dreamTrip ? ["Coris", "Universal Assistance"] : karibu ? ["GTA", "SafetyCard"] : [];
+  const je = preview && hostname === JE_REVIEW_HOST;
+  const providers = je ? JE_INSURANCE_PROVIDERS.map(({ name }) => name) : dreamTrip ? ["Coris", "Universal Assistance"] : karibu ? ["GTA", "SafetyCard"] : [];
   const coris = imm || bagagem || mundo;
   const corisAgency = imm ? "IMM" : "Bagagem na Mão";
   const gtaAgency = curti ? "Curti Viagens" : "Shopping Viagens";
   const homeFaq = shopping || imm || bagagem || curti || mundo || karibu;
-  const softSection = homeFaq || dreamTrip ? "bg-white" : "wl-alt-gradient";
+  const softSection = homeFaq || dreamTrip || je ? "bg-white" : "wl-alt-gradient";
   return <div className="bg-background">
     <SEO title="Seguro viagem no Brasil e no exterior" description="Compare condições de seguro viagem com a orientação da sua agência. Solicite uma cotação para seu roteiro." noindex={preview} />
     {preview && <p className="border-b bg-muted px-4 py-2 text-center text-sm font-medium">Prévia para revisão · Use dados fictícios. O formulário não envia dados.</p>}
@@ -127,7 +129,18 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
       <img className="mx-auto aspect-[4/3] h-auto w-full max-w-md rounded-2xl object-cover" src="/seguro-viagem/capa-seguro.webp" alt="Família observando os aviões enquanto aguarda o embarque no aeroporto" width={960} height={720} fetchPriority="high" />
     </div></section>
     <section className={softSection}><div className={`${siteContainer(true)} py-12 md:py-16`}><h2 className="text-3xl font-bold tracking-tight">O que olhar antes de escolher seu seguro viagem</h2><div className="mt-7 grid gap-4 md:grid-cols-3">{benefits.map(({icon: Icon,title,body}) => <article key={title} className="rounded-2xl border bg-card p-5"><span className="si-benefit-icon mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" aria-hidden="true"/></span><h3 className="text-lg font-bold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{body}</p></article>)}</div></div></section>
-    {dreamTrip ? (
+    {je ? (
+      <section className="bg-white" aria-labelledby="je-insurers">
+        <div className={`${siteContainer(true)} py-12 md:py-16`}>
+          <p className={eyebrow}>Seguro e assistência</p>
+          <h2 id="je-insurers" className="text-3xl font-bold tracking-tight">Porto Seguro e Coris</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">A JE Viagens ajuda você a comparar as coberturas e condições de cada plano para o seu roteiro.</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2" aria-label="Parceiros de seguro viagem">
+            {JE_INSURANCE_PROVIDERS.map(({ name, logo }) => <li key={name} className="grid min-h-28 place-items-center rounded-xl border bg-white p-5"><img src={logo} alt={name} loading="lazy" className="h-16 w-48 object-contain" /></li>)}
+          </ul>
+        </div>
+      </section>
+    ) : dreamTrip ? (
       <section className="bg-white" aria-labelledby="dream-trip-insurers">
         <div className={`${siteContainer(true)} py-12 md:py-16`}>
           <p className={eyebrow}>Parceiros da Dream Trip</p>
