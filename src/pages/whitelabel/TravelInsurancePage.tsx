@@ -7,7 +7,7 @@ import { SEO } from "@/components/seo/SEO";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CircleCheck, Headphones, Plane, ShieldCheck } from "lucide-react";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { siteContainer } from "@/lib/agencySiteTheme";
 import { initialInsuranceQuote, insurancePayload, insuranceValidation, type InsuranceQuote } from "@/components/travelInsurance/insuranceModel";
 
@@ -32,6 +32,8 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 type Transport = { send?: (values: InsuranceQuote) => Promise<unknown>; busy?: boolean; error?: string | null };
 
 function InsuranceForm({ preview, send, busy, error, providers = [] }: Transport & { preview: boolean; providers?: readonly string[] }) {
+ const signedInCart = useTripCartAccount();
+  const accountCart = signedInCart && !preview;
   const [step, setStep] = useState(1);
   const [q, setQ] = useState(initialInsuranceQuote);
   const [issue, setIssue] = useState<string | null>(null);
@@ -44,6 +46,7 @@ function InsuranceForm({ preview, send, busy, error, providers = [] }: Transport
   const finish = () => { setDone(true); setQ(initialInsuranceQuote); focus(); };
   async function next(e: FormEvent) {
     e.preventDefault();
+    if (accountCart && step === 3) return;
     const result = insuranceValidation(q, step, localDate());
     if (result) { setIssue(result); return; }
     if (step < 3) { move(step + 1); return; }
@@ -61,9 +64,9 @@ function InsuranceForm({ preview, send, busy, error, providers = [] }: Transport
   if (done) return <div className="rounded-2xl border bg-card p-6"><CircleCheck className="si-confirm-icon mb-3 text-primary" aria-hidden="true"/><h3 ref={heading} tabIndex={-1} className="text-xl font-bold">{preview ? "Simulação concluída" : "Solicitação enviada"}</h3><p className="mt-2">{preview ? "Nenhum dado foi transmitido ou armazenado." : "A equipe vai analisar seu roteiro e retornar pelo WhatsApp. Nenhuma apólice foi contratada."}</p><button type="button" className={`${btn} mt-5`} onClick={() => { setDone(false); move(1); }}>Começar nova cotação</button></div>;
   return <form noValidate onSubmit={next} className="min-w-0 rounded-2xl border bg-card p-5 sm:p-7" aria-label="Cotação de seguro viagem">
     <ol aria-label="Etapas da cotação" className="mb-5 grid grid-cols-3 gap-1.5 text-center text-xs font-semibold sm:gap-2 sm:text-sm">
-      {["Viagem", "Viajantes", "Contato"].map((label, index) => <li key={label} aria-current={index + 1 === step ? "step" : undefined} className={`si-step rounded-lg px-1 py-2.5 ${index + 1 === step ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"}`}>{index + 1}. {label}</li>)}
+      {["Viagem", "Viajantes", accountCart ? "Confirmar" : "Contato"].map((label, index) => <li key={label} aria-current={index + 1 === step ? "step" : undefined} className={`si-step rounded-lg px-1 py-2.5 ${index + 1 === step ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"}`}>{index + 1}. {label}</li>)}
     </ol>
-    <h3 ref={heading} tabIndex={-1} className="mb-4 text-xl font-bold">{["Para onde você vai?", "Quem vai viajar?", "Como podemos falar com você?"][step-1]}</h3>
+    <h3 ref={heading} tabIndex={-1} className="mb-4 text-xl font-bold">{["Para onde você vai?", "Quem vai viajar?", accountCart ? "Adicione o seguro à sua viagem" : "Como podemos falar com você?"][step-1]}</h3>
     <div className="grid gap-4">
       {step === 1 && <>
         {providers.length > 0 && <Field label="Preferência de fornecedor"><select className={inputClass} value={q.provider} onChange={e => set("provider", e.target.value)}><option value="">Comparar {providers.join(" e ")}</option>{providers.map(name => <option key={name}>{name}</option>)}</select></Field>}
@@ -79,7 +82,7 @@ function InsuranceForm({ preview, send, busy, error, providers = [] }: Transport
         <Field label="Motivo da viagem"><select className={inputClass} value={q.purpose} onChange={e => set("purpose",e.target.value)}>{["Lazer","Negócios","Estudos","Intercâmbio","Esportes"].map(p => <option key={p}>{p}</option>)}</select></Field>
         {q.purpose === "Esportes" && <Field label="Atividade ou modalidade"><input className={inputClass} required maxLength={100} placeholder="Ex.: esqui" value={q.sport} onChange={e => set("sport",e.target.value)}/></Field>}
       </>}
-      {step === 3 && <>
+      {step === 3 && !accountCart && <>
         <Field label="Nome"><input className={inputClass} required maxLength={100} autoComplete="name" value={q.name} onChange={e => set("name",e.target.value)}/></Field>
         <Field label="WhatsApp com DDD"><input className={inputClass} required maxLength={25} autoComplete="tel" type="tel" value={q.phone} onChange={e => set("phone",e.target.value)}/></Field>
         <Field label="E-mail (opcional)"><input className={inputClass} maxLength={140} autoComplete="email" type="email" value={q.email} onChange={e => set("email",e.target.value)}/></Field>
@@ -87,8 +90,8 @@ function InsuranceForm({ preview, send, busy, error, providers = [] }: Transport
       </>}
     </div>
     {(issue || error) && <p role="alert" className="mt-3 text-sm text-destructive">{issue || error}</p>}
-    {!preview && step === 3 && <div className="mt-4"><AddToTripButton disabled={busy} build={() => insurancePayload(q)} onAdded={() => { setQ(initialInsuranceQuote); move(1); }} /></div>}
-    <div className="mt-5 flex justify-end gap-3">{step > 1 && <button type="button" className="si-back min-h-11 rounded-xl border px-4" onClick={() => move(step - 1)}>Voltar</button>}<button type="submit" className={btn} disabled={busy}>{busy ? "Enviando…" : step < 3 ? "Continuar" : preview ? "Simular envio" : "Solicitar cotação"}</button></div>
+    {!preview && step === 3 && <div className="mt-4"><AddToTripButton disabled={busy} build={() => { const request = insurancePayload(q); return { ...request, details: { idades: q.ages, ...(q.purpose === "Esportes" ? { atividade: q.sport.trim() } : {}) } }; }} onAdded={() => { setQ(initialInsuranceQuote); move(1); }} /></div>}
+    <div className="mt-5 flex justify-end gap-3">{step > 1 && <button type="button" className="si-back min-h-11 rounded-xl border px-4" onClick={() => move(step - 1)}>Voltar</button>}{(!accountCart || step < 3) && <button type="submit" className={btn} disabled={busy}>{busy ? "Enviando…" : step < 3 ? "Continuar" : preview ? "Simular envio" : "Solicitar cotação"}</button>}</div>
   </form>;
 }
 

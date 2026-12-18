@@ -113,3 +113,22 @@ describe('cesta Minha Viagem', () => {
     expect(clientRequestStage('novo', false, true)).toBe('sent')
   })
 })
+
+describe('preservação de respostas na cesta', () => {
+  it('leva idades e atividade do seguro até o pedido final', () => {
+    const entry = tripItemFromRequest({ service_key: 'seguro', service_label: 'Seguro viagem', summary: 'Portugal • 2 viajantes • Esportes', details: { idades: '35, 32', atividade: 'esqui' } })!;
+    expect(entry).not.toBeNull();
+    expect(buildTripCartPayload([entry]).details.item_1).toContain('idades: 35, 32');
+    expect(buildTripCartPayload([entry]).details.item_1).toContain('atividade: esqui');
+  });
+  it('leva cadeirinha, condutor, fronteiras e observações da locação', () => {
+    const entry = tripItemFromRequest({ service_key: 'carro', service_label: 'Locação de carro', summary: 'Retirada Porto', details: { cadeirinha: 'Sim', condutor_adicional: 'Sim', travessia_fronteiras: 'Espanha' }, notes: 'Duas cadeirinhas' })!;
+    expect(buildTripCartPayload([entry]).details.item_1).toContain('cadeirinha: Sim');
+    expect(buildTripCartPayload([entry]).details.item_1).toContain('condutor adicional: Sim');
+    expect(buildTripCartPayload([entry]).details.item_1).toContain('Espanha');
+    expect(buildTripCartPayload([entry]).details.item_1).toContain('Duas cadeirinhas');
+  });
+  it('recusa detalhes que seriam cortados pelo limite atual em vez de perder respostas', () => {
+    expect(tripItemFromRequest({service_key: 'ingressos', service_label: 'Ingressos', summary: 'a'.repeat(395)})).toBeNull();
+  });
+});

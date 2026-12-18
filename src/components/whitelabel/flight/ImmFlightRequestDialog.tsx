@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isValidEmail, maskBrazilianPhone, normalizeBrazilianPhone } from "@/lib/agencyInspirationLead";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { canSubmitFlightForAgency, flightAgencyName, type FlightAgency, type FlightSpotlightRow } from "@/lib/immFlightSpotlight";
 
 const hotels = ["Bom custo-benefício", "Conforto", "Luxo", "Quero sugestões da agência"];
@@ -21,6 +21,7 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
   onClose: () => void;
   returnFocus: () => void;
 }) {
+  const accountCart = useTripCartAccount();
   const id = useId();
   const host = window.location.hostname.toLowerCase();
   const preview = !canSubmitFlightForAgency(agency, host, row.sample);
@@ -70,6 +71,7 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
 
   async function handleRequest(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
+    if (accountCart) return;
     if (!form.current || !form.current.reportValidity() || locked.current) return;
     setValidation("");
     const trip = tripRequest();
@@ -142,7 +144,7 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
                 <label className={label}>Forma de pagamento<select className={field} name="payment" defaultValue={payments[0]}>{payments.map(p => <option key={p}>{p}</option>)}</select></label>
               </div>
               <label className={label}>Hotel de preferência ou observações <span className="font-normal text-slate-600">(opcional)</span><textarea className={field + " min-h-20 py-2"} name="notes" maxLength={1000} placeholder="Ex.: perto da praia ou com café da manhã" /></label>
-              {!preview && <>
+              {!preview && !accountCart && <>
                 <label className={label}>Nome completo<input className={field} name="name" autoComplete="name" maxLength={200} required /></label>
                 <p className="text-xs text-slate-600">Informe WhatsApp, e-mail ou os dois.</p>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -158,9 +160,11 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
             </fieldset>
             <p className="text-xs leading-relaxed text-slate-600">O parcelamento em até 10× é uma preferência, sujeita à confirmação. {preview && "Nenhum dado é enviado nesta prévia."}</p>
             {(validation || error) && <p role="alert" className="text-sm text-destructive">{validation || error}</p>}
+            {!accountCart && <>
             {preview ? <Button type="button" className="min-h-11 w-full" onClick={() => void handleRequest()}>Solicitar orçamento de voo com hotel</Button> :
               <Button type="submit" className="min-h-11 w-full" disabled={saving}>{saving ? "Enviando…" : "Solicitar orçamento de voo com hotel"}</Button>}
-            {!preview && <AddToTripButton disabled={saving} onAdded={onClose} build={() => { setValidation(""); return tripRequest()?.request; }} />}
+            </>}
+            {!preview && <AddToTripButton disabled={saving} onAdded={onClose} build={() => { setValidation(""); const trip = tripRequest(); return trip ? { ...trip.request, details: undefined, notes: trip.notes } : null; }} />}
           </form>
         )}
       </DialogContent>

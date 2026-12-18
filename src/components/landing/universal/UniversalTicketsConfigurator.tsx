@@ -7,7 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { TravelersFields } from "@/components/whitelabel/TravelersFields";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { cn } from "@/lib/utils";
 import { isJuUniversalProfile } from "@/lib/universalLandingAccess";
 import {
@@ -73,6 +73,7 @@ function Choice({ active, onClick, children, className, ...rest }: { active: boo
 const ErrorText = ({ children }: { children?: string | null }) => children ? <p role="alert" className="mt-4 text-sm font-medium text-destructive">{children}</p> : null;
 
 export function UniversalTicketsConfigurator({ hostname }: { hostname: string }) {
+  const accountCart = useTripCartAccount();
   const { submit, state, error, reset } = useAgencySiteRequest(hostname);
   const isJu = isJuUniversalProfile(hostname);
   const isMundo = resolveSiteProfile(hostname ?? "").key === "mundoEmCoresBriefing14";
@@ -170,14 +171,16 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
     if (ages.some((a) => a === "")) { setStepError({ 6: "Informe a idade de cada criança na data da viagem." }); return null; }
     if (!periodMode) return null;
     setStepError({});
-    return buildUniversalRequest({
+    const request = buildUniversalRequest({
       selected: ordered, daysMode: daysMode ?? "one_each", days, periodMode, arrival, departure, months,
       parkToPark, extras: activeExtras, adults: nAdults, childAges: ages.map(Number),
       name: "", whatsapp: "", email: "",
     });
+    return { ...request, details: ages.length ? { idades_criancas: ages.join(", ") } : undefined };
   };
 
   const onSubmit = async () => {
+    if (accountCart) return;
     if (sending.current || state === "submitting") return;
     for (const s of sequence.slice(0, -1)) { const err = validate(s); if (err) { setStepError({ [s]: err }); stepRefs.current[s]?.scrollIntoView({ behavior: "smooth", block: "start" }); return; } }
     const parsed = contactSchema.safeParse(contact);
@@ -390,18 +393,22 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
               </Choice>
             ))}
           </div>
+{!accountCart && <>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <label className="text-sm font-semibold">Nome<Input value={contact.name} maxLength={120} onChange={(e) => setContact({ ...contact, name: e.target.value })} className="mt-2 h-12" autoComplete="name" /></label>
             <label className="text-sm font-semibold">WhatsApp<Input value={contact.whatsapp} inputMode="tel" onChange={(e) => setContact({ ...contact, whatsapp: formatPhone(e.target.value) })} className="mt-2 h-12" autoComplete="tel" placeholder="(11) 99999-9999" /></label>
             <label className="text-sm font-semibold sm:col-span-2">E-mail (opcional)<Input type="email" value={contact.email} maxLength={200} onChange={(e) => setContact({ ...contact, email: e.target.value })} className="mt-2 h-12" autoComplete="email" /></label>
           </div>
+</>}
           <TravelersFields idPrefix="universal" adults={adults} children={children} ages={ages} onAdultsChange={setAdults} onChildrenChange={onChildren}
             onAgeChange={(i, v) => setAges((a) => a.map((x, j) => (j === i ? v : x)))} editorial className="mt-6" />
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+{!accountCart && <>
           <label className="mt-6 flex items-start gap-3 text-sm leading-6 text-muted-foreground">
             <Checkbox checked={consent} onCheckedChange={(v) => setConsent(v === true)} className="mt-1" aria-label="Autorizo o contato" />
             Autorizo a Destinos com a Ju a entrar em contato sobre esta cotação.
           </label>
+</>}
           <ErrorText>{stepError[6]}</ErrorText>
           {state === "error" && (
             <div role="alert" className="mt-4 rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">
@@ -409,9 +416,9 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
               <Button type="button" variant="outline" size="sm" className="ml-3 rounded-md" onClick={() => { reset(); void onSubmit(); }}><RotateCcw className="mr-1.5 h-4 w-4" />Tentar novamente</Button>
             </div>
           )}
-          <Button className="mt-6 w-full rounded-md sm:w-auto" size="lg" disabled={state === "submitting"} onClick={onSubmit}>
+          {!accountCart &&           <Button className="mt-6 w-full rounded-md sm:w-auto" size="lg" disabled={state === "submitting"} onClick={onSubmit}>
             {state === "submitting" ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Enviando…</> : "Pedir minha cotação"}
-          </Button>
+          </Button>}
           <div className="mt-3 sm:max-w-xs"><AddToTripButton disabled={state === "submitting"} build={tripRequest} /></div>
         </Step>
       )}

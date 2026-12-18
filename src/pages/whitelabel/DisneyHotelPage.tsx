@@ -82,7 +82,10 @@ export default function DisneyHotelPage({ info }: { info: AgencyDomainInfo }) {
         {g && g.photos.length > 0 && <HotelGallery photos={g.photos.map((p, i) => ({ url: p.url, alt: `${hotel.name} — foto ${i + 1}`, credit: p.credit || undefined }))} hotelName={hotel.name} />}
         {sharedWith && <p className="text-xs text-muted-foreground" data-testid="disney-shared-listing">As fotos e avaliações abaixo são da ficha do Google de <strong>{sharedWith}</strong>, compartilhada com {hotel.name}. Não são avaliações exclusivas desta hospedagem.</p>}
 
-        {hotel.status === "open" && <HotelQuoteBox hotelSlug={hotel.slug} hotelName={hotel.name} onSubmit={onSubmitQuote} previewMode={simulated} />}
+        {hotel.status === "open" && <HotelQuoteBox hotelSlug={hotel.slug} hotelName={hotel.name} onSubmit={onSubmitQuote} previewMode={simulated} tripRequest={req => ({
+          service_key: "hospedagem", service_label: "Hospedagem", destination: `${hotel.name} · Disney`,
+          summary: `${hotel.name} | ${fmt(req.checkIn)} a ${fmt(req.checkOut)} | ${req.adults} adultos${req.childrenAges.length ? ` | Crianças: ${req.childrenAges.join(", ")} anos` : ""}`,
+        })} />}
         {simulated && <p className="text-center text-xs text-muted-foreground">Prévia: os pedidos desta página são simulados e não chegam ao CRM.</p>}
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">

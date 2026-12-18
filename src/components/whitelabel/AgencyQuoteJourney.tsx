@@ -40,7 +40,7 @@ import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { focusNextField, useKeyboardInset, useRevealFocusedField } from "@/hooks/useKeyboardInsets";
 import { agencySiteHref } from "@/lib/agencyContextLink";
-import { notifyTripCartAdded, useTripCart } from "@/components/whitelabel/TripCart";
+import { notifyTripCartAdded, useTripCart, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { newTripItemId } from "@/lib/tripCart";
 
 export const SERVICE_ICONS: Record<string, typeof Plane> = {
@@ -305,6 +305,7 @@ export function AgencyQuoteJourney({
   termsUrl = "/termosdeuso",
   onCompleted,
 }: AgencyQuoteJourneyProps) {
+  const accountCart = useTripCartAccount();
   const editorial = isEditorialTheme(hostname);
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
 
@@ -1057,13 +1058,13 @@ export function AgencyQuoteJourney({
           ) : stage === "pick" ? (
             pickStep
           ) : stage === "contact" ? (
-            contactStep
+            accountCart ? <p className="py-3 text-sm text-muted-foreground">Confira os serviços acima e adicione à sua viagem. Você confirma o pedido pelo botão Minha Viagem.</p> : contactStep
           ) : (
             serviceStep
           )}
         </div>
 
-        {state !== "success" && tripCart && isLastStep && (
+        {state !== "success" && tripCart && isLastStep && !accountCart && (
           <div className="border-t border-border/50 bg-card px-5 pt-3 md:px-8">
             <Button
               type="button" variant="outline" className="min-h-11 w-full rounded-xl"
@@ -1106,14 +1107,14 @@ export function AgencyQuoteJourney({
                   ? handlePickContinue
                   : stage === "additional"
                   ? handleAdditionalContinue
-                  : handleSubmit
+                  : accountCart ? handleAddToTrip : handleSubmit
               }
             >
               {isLastStep ? (
                 state === "submitting" ? (
                   <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Enviando...</>
                 ) : (
-                  <><Send className="mr-2 h-4 w-4" /> Enviar solicitação</>
+                  accountCart ? <><Plus className="mr-2 h-4 w-4" /> Adicionar à minha viagem</> : <><Send className="mr-2 h-4 w-4" /> Enviar solicitação</>
                 )
               ) : (
                 <>Continuar <ArrowRight className="ml-2 h-4 w-4" /></>

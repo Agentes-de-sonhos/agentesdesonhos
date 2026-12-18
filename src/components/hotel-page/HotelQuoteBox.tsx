@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatPhone } from "@/lib/validators";
 import type { HotelQuoteRequest } from "./types";
-import { AddToTripButton } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import type { TripRequestLike } from "@/lib/tripCart";
 
 const contactSchema = z.object({
@@ -72,6 +72,8 @@ export function HotelQuoteBox({
   onSubmit?: (req: HotelQuoteRequest) => Promise<void>;
   previewMode?: boolean;
 }) {
+  const signedInCart = useTripCartAccount();
+  const accountCart = signedInCart && !!tripRequest && !previewMode;
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [adults, setAdults] = useState(2);
@@ -103,6 +105,7 @@ export function HotelQuoteBox({
   }
 
   async function confirm() {
+    if (accountCart) return;
     const parsed = contactSchema.safeParse(contact);
     if (!parsed.success) {
       const errs: Record<string, string> = {};
@@ -227,7 +230,7 @@ export function HotelQuoteBox({
           ) : (
             <>
               <DialogTitle>Quase lá!</DialogTitle>
-              <DialogDescription>Confira sua viagem e informe como podemos falar com você.</DialogDescription>
+              <DialogDescription>{accountCart ? "Confira sua viagem e adicione à Minha Viagem para confirmar o pedido junto dos outros serviços." : "Confira sua viagem e informe como podemos falar com você."}</DialogDescription>
               <div className="rounded-xl bg-muted p-3 text-sm">
                 <p className="font-semibold text-foreground">{hotelName}</p>
                 <p className="text-muted-foreground">
@@ -238,6 +241,7 @@ export function HotelQuoteBox({
                   {ages.length > 0 && ` · ${ages.length} ${ages.length === 1 ? "criança" : "crianças"} (${ages.join(", ")} anos)`}
                 </p>
               </div>
+              {!accountCart && <>
               <div className="space-y-3">
                 <p id="hq-contact-hint" className="text-sm text-muted-foreground">Preencha pelo menos um: WhatsApp ou e-mail.</p>
                 {([
@@ -278,11 +282,12 @@ export function HotelQuoteBox({
                   {contactErrors.consent && <p className="mt-1 text-xs text-destructive">{contactErrors.consent}</p>}
                 </div>
               )}
+              </>}
               {status === "error" && <p className="text-sm text-destructive">{sendError ?? "Não foi possível enviar agora. Tente novamente."}</p>}
-              <Button onClick={confirm} disabled={status === "sending"} size="lg" className="w-full">
+              {!accountCart &&               <Button onClick={confirm} disabled={status === "sending"} size="lg" className="w-full">
                 {status === "sending" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Confirmar solicitação
-              </Button>
+              </Button>}
               {tripRequest && !previewMode && (
                 <AddToTripButton
                   disabled={status === "sending"}

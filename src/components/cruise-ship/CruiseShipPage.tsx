@@ -8,7 +8,7 @@ import type { CruiseShipContent } from "@/lib/cruiseShips/types";
 import { buildItineraryGroups, dateLabel, variantCalls, variantMonths, withCurrentSailingDates, type ItineraryGroup } from "@/lib/cruiseShips/itineraryGroups";
 import { cruiseQuotePayload, HELP_LABEL, validCruiseQuote, type CruiseQuoteForm } from "@/lib/cruiseShips/quoteRequest";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { Input } from "@/components/ui/input";
 import { brazilToday } from "@/lib/cruiseShips/season";
 import { agencySiteHref } from "@/lib/agencyContextLink";
@@ -53,6 +53,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
     validForm: (form: CruiseQuoteForm) => boolean;
   };
 }) {
+  const accountCart = useTripCartAccount();
   const A = ship.assets;
   const img = (k: string) => A[k] ?? "";
   const rootRef = useRef<HTMLDivElement>(null);
@@ -298,6 +299,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (accountCart) return;
     if (!canSubmit || inFlight.current) return;
     if (draft) { setSimulated(true); return; }
     const currentDate = brazilToday();
@@ -548,9 +550,11 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
             <form onSubmit={onSubmit} noValidate={false} aria-label="Solicitar orçamento">
               <fieldset disabled={state === "submitting"} className="csp-fieldset">
                 <div className="form-grid">
+{!accountCart && <>
                   <label>Nome completo<Input name="nome" autoComplete="name" required maxLength={200} placeholder="Digite seu nome completo" value={form.name} onChange={(e) => change("name", e.target.value)} /></label>
                   <label>WhatsApp com DDD<Input name="telefone" type="tel" autoComplete="tel-national" required={!draft} placeholder="(11) 99999-9999" value={form.phone} onChange={(e) => change("phone", maskPhone(e.target.value))} /></label>
                   <label>{draft ? "E-mail (ou WhatsApp)" : "E-mail (opcional)"}<input name="email" type="email" autoComplete="email" maxLength={200} value={form.email} onChange={(e) => change("email", e.target.value)} /></label>
+</>}
                   <div className="csp-travel-period">
                     <span className="csp-field-label">Quando deseja viajar?</span>
                     <div className="csp-period-grid">
@@ -605,10 +609,12 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
                   </div>}
                 </div>
                 <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></div>
+{!accountCart && <>
                 <label className="csp-consent"><input type="checkbox" checked={form.consent} onChange={(e) => change("consent", e.target.checked)} /><span>Concordo com o envio dos meus dados para que a agência entre em contato comigo sobre este orçamento, conforme a <a href={agencySiteHref("/politicasdeprivacidade")}>Política de Privacidade</a>.</span></label>
+</>}
               </fieldset>
-              <button className="button" type="submit" disabled={!canSubmit}>{draft ? "Simular pedido de orçamento" : state === "submitting" ? "Enviando…" : "Solicite o seu orçamento"}</button>
-              {tripReady && <div style={{ marginTop: 12 }}><AddToTripButton disabled={state === "submitting"} build={quotePayload} onAdded={newRequest} /></div>}
+              {!accountCart &&               <button className="button" type="submit" disabled={!canSubmit}>{draft ? "Simular pedido de orçamento" : state === "submitting" ? "Enviando…" : "Solicite o seu orçamento"}</button>}
+              {tripReady && <div style={{ marginTop: 12 }}><AddToTripButton disabled={state === "submitting"} build={() => { const request = quotePayload(); return { ...request, details: undefined }; }} onAdded={newRequest} /></div>}
               {presentation && <p className="note" role="status">Apresentação: nenhum dado será enviado.</p>}
               {state === "error" && error && <p role="alert" className="csp-error">{error} Revise os dados e toque em “Solicite o seu orçamento” para tentar de novo.</p>}
             </form>

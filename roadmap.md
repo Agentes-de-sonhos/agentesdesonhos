@@ -75,7 +75,7 @@
 - [x] Saudação no menu, boas-vindas e "Minhas solicitações" na Área do Cliente.
 - [x] Cesta "Minha Viagem" na Karibu: botão fixo, itens, envio único, guardada na conta de quem entrou.
 - [x] Cesta ligada ao pedido de hospedagem/serviços da Karibu (janela "Cotar hospedagem").
-- [ ] Conferir um cadastro real de ponta a ponta (código no e-mail): depende de Fernando ligar a chave na Karibu e de uma caixa de e-mail real.
+- [x] Cadastro da Karibu ativado; Fernando confirmou cadastro, código por e-mail, senha e acesso no site público.
 - [x] Avisar a agência por e-mail quando um cliente cria conta pelo site (envio real ainda não conferido).
 - [x] Ligar a cesta às demais páginas da Karibu: aéreo, seguro, carro, circuitos, resorts/Club Med, ingressos Orlando e Universal, navios e temporada de cruzeiros; seguro, carro, resort e envio único conferidos no navegador (computador e celular).
 - [ ] Conferir no navegador o botão da cesta em aéreo, circuitos, ingressos e temporada de cruzeiros (usam o mesmo botão; página de navio já conferida).
@@ -83,3 +83,8 @@
 - [ ] Gerar um orçamento real a partir de um pedido do site: depende de um pedido real ou de teste autorizado por Fernando.
 - [ ] Trocar o carrinho de Portugal (100 Limites) pela cesta comum: depende do OK de Fernando para liberar a cesta fora do piloto.
 - [ ] Liberar a cesta para outros sites após o piloto: aguarda o OK de Fernando.
+
+## Simplificação da cesta da Karibu
+- [x] Ocultar contato repetido na cesta de quem entrou e manter identificação, consentimento e recuperação de carregamento.
+- [x] Usar somente adicionar à viagem nos serviços para clientes logados, preservando visitantes e outros sites; hotéis sem ação de cesta mantêm confirmação.
+- [x] Conferir regras (55 testes) e seguro/carro/cesta no computador e celular, com conta e envio simulados; revisão corrigida, nenhum pedido real criado.

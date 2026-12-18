@@ -31,6 +31,7 @@ interface TripCartContextValue {
   /** Devolve quantos itens entraram (0 quando a cesta está cheia). */
   add: (incoming: TripCartItem[]) => number;
   openCart: () => void;
+  signedIn: () => boolean;
 }
 
 const TripCartContext = createContext<TripCartContextValue | null>(null);
@@ -38,6 +39,12 @@ const TripCartContext = createContext<TripCartContextValue | null>(null);
 /** `null` quando a cesta não está liberada para o site atual. */
 export function useTripCart() {
   return useContext(TripCartContext);
+}
+
+/** UI only: the server still validates the session before returning account data. */
+export function useTripCartAccount() {
+  const cart = useTripCart();
+  return cart?.signedIn() ?? false;
 }
 
 export function TripCartProvider({ info, children }: { info: AgencyDomainInfo; children: React.ReactNode }) {
@@ -97,7 +104,7 @@ function EnabledTripCart({ info, children }: { info: AgencyDomainInfo; children:
     return result.added;
   }, [items]);
 
-  const value = useMemo(() => ({ items, add, openCart: () => setOpen(true) }), [items, add]);
+  const value = useMemo(() => ({ items, add, openCart: () => setOpen(true), signedIn: () => !!readClientAreaToken(sessionHost) }), [items, add, sessionHost]);
 
   return (
     <TripCartContext.Provider value={value}>
@@ -136,6 +143,8 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
   const [formError, setFormError] = useState<string | null>(null);
   const [sent, setSent] = useState<number | null>(null);
   const [logged, setLogged] = useState(false);
+  const [profileState, setProfileState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [profileAttempt, setProfileAttempt] = useState(0);
   const agency = agencyDisplayName(info);
 
   // Conta aberta: o contato vem do cadastro e o cliente não redigita nada.
@@ -143,25 +152,32 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
     if (!open) return;
     const isLogged = signedIn();
     setLogged(isLogged);
+    setProfileState(isLogged ? "loading" : "idle");
     if (!isLogged) return;
     let cancelled = false;
     void loadProfile().then((res) => {
       const p = res?.profile;
-      if (cancelled || !p) return;
+      if (cancelled) return;
+      if (!p) { setProfileState("error"); return; }
       setContact((c) => ({
         ...c,
-        name: c.name || p.name || "",
-        phone: c.phone || p.phone || "",
-        email: c.email || p.email || "",
+        name: p.name || "",
+        phone: p.phone || "",
+        email: p.email || "",
       }));
-    });
+      setProfileState("ready");
+    }).catch(() => { if (!cancelled) setProfileState("error"); });
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, profileAttempt]);
+
+  const accountContactReady = logged && profileState === "ready" && contact.name.trim().length >= 2
+    && !!(contact.phone.trim() || contact.email.trim());
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+    if (logged && profileState !== "ready") return;
     if (!items.length) return setFormError("Adicione ao menos um item à sua viagem.");
     if (contact.name.trim().length < 2) return setFormError("Informe seu nome completo.");
     const digits = contact.phone.replace(/\D/g, "");
@@ -179,7 +195,7 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
       consent: true,
       consent_version: "v1",
     });
-    if ("success" in res) {
+    if ("success" in res && res.success === true) {
       setSent(count);
       onClear();
     }
@@ -256,6 +272,17 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
                   para não precisar preencher seus dados.
                 </p>
               )}
+              {logged && profileState === "loading" && <p role="status" className="sm:col-span-2 text-sm text-muted-foreground">Carregando os dados da sua conta…</p>}
+              {logged && profileState === "error" && <div role="alert" className="sm:col-span-2 text-sm">
+                Não foi possível confirmar sua conta. Tente novamente ou entre na Área do Cliente.
+                <Button type="button" variant="outline" className="mt-2" onClick={() => setProfileAttempt(n => n + 1)}>Tentar novamente</Button>
+              </div>}
+              {accountContactReady ? <div className="sm:col-span-2 rounded-xl bg-muted p-3 text-sm break-words">
+                <p className="text-muted-foreground">Solicitação vinculada à sua conta</p>
+                <p className="mt-1 font-medium">{contact.name}</p>
+                <p className="text-muted-foreground">{[contact.email, contact.phone].filter(Boolean).join(" · ")}</p>
+              </div> : (!logged || profileState === "ready") && <>
+                {logged && <p className="sm:col-span-2 text-sm text-muted-foreground">Complete os dados de contato que faltam para enviar sua solicitação.</p>}
               <div className="sm:col-span-2">
                 <Label htmlFor="tc-name">Nome completo</Label>
                 <Input id="tc-name" className="mt-1.5 min-h-11" autoComplete="name" value={contact.name} onChange={(e) => setContact((c) => ({ ...c, name: e.target.value }))} />
@@ -268,6 +295,7 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
                 <Label htmlFor="tc-email">E-mail</Label>
                 <Input id="tc-email" type="email" className="mt-1.5 min-h-11" autoComplete="email" value={contact.email} onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))} />
               </div>
+              </>}
               <div className="sm:col-span-2">
                 <Label htmlFor="tc-notes">Observações</Label>
                 <Textarea id="tc-notes" className="mt-1.5" rows={3} maxLength={2000} placeholder="Ex.: gostaríamos de viajar na primeira quinzena de julho." value={contact.notes} onChange={(e) => setContact((c) => ({ ...c, notes: e.target.value }))} />
@@ -281,7 +309,7 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
               {(formError || error) && (
                 <p role="alert" className="text-sm text-destructive sm:col-span-2">{formError || error}</p>
               )}
-              <Button type="submit" size="lg" className="min-h-12 sm:col-span-2" disabled={state === "submitting" || !items.length}>
+              <Button type="submit" size="lg" className="min-h-12 sm:col-span-2" disabled={state === "submitting" || !items.length || (logged && profileState !== "ready")}>
                 {state === "submitting" && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
                 Solicitar cotação completa
               </Button>
@@ -317,18 +345,19 @@ export function AddToTripButton({ build, onAdded, className, disabled }: {
   disabled?: boolean;
 }) {
   const cart = useTripCart();
+  const logged = useTripCartAccount();
   if (!cart) return null;
   return (
     <button
       type="button"
       data-testid="add-to-trip"
       disabled={disabled}
-      className={className ?? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"}
+      className={logged ? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60" : className ?? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"}
       onClick={() => {
         const request = build();
         if (!request) return;
         const item = tripItemFromRequest(request);
-        if (!item) return;
+        if (!item) { toast.error("Este serviço tem muitos detalhes para um único item. Reduza as observações ou divida a seleção em mais itens, sem perder informações."); return; }
         const added = cart.add([item]);
         notifyTripCartAdded(added, cart.openCart);
         if (added > 0) onAdded?.();

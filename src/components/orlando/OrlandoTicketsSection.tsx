@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { cn } from "@/lib/utils";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { isImmHostname } from "@/lib/agencyDomains";
@@ -113,6 +113,7 @@ function Counter({ label, value, min, max, onChange }: { label: string; value: n
 }
 
 export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }: { hostname: string; phone?: string | null; mode?: "home" | "page" }) {
+  const accountCart = useTripCartAccount();
   const sectionRef = useRef<HTMLElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -214,11 +215,13 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
       service_key: "ingressos",
       service_label: "Ingressos",
       destination: "Orlando, Flórida",
+      notes: [contact.notes, expressInterest ? "Quer orientação sobre Universal Express." : "", !allParticipate ? `Participantes: ${selected.map(id => `${getExperience(id)?.name}: ${participantsFor(id).map(t => travelers.find(x => x.id === t)?.label).join(", ")}`).join(" | ")}` : "Todos participam de todas as experiências"].filter(Boolean).join(" | "),
       summary: `Orlando | Período: ${periodText} | Viajantes: ${paxText} | Experiências: ${names.join(", ")} | Disney: ${dMin ? disneyDays : 0} dia(s) · Universal: ${universalDays} dia(s)`,
     };
   };
 
   const onSubmit = async () => {
+    if (accountCart) return;
     const stepErr = validateStep(2) ?? validateStep(3);
     if (stepErr) { setStepError(stepErr); return; }
     const parsed = contactSchema.safeParse(contact);
@@ -635,16 +638,20 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
                       )}
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
+                      {!accountCart && <>
                       <label className="text-sm font-medium text-foreground">Seu nome<Input value={contact.name} maxLength={120} onChange={(e) => setContact({ ...contact, name: e.target.value })} className="mt-1 bg-card" /></label>
                       <label className="text-sm font-medium text-foreground">WhatsApp<Input type="tel" value={contact.whatsapp} maxLength={30} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} className="mt-1 bg-card" /></label>
                       <label className="text-sm font-medium text-foreground sm:col-span-2">E-mail (opcional)<Input type="email" value={contact.email} maxLength={200} onChange={(e) => setContact({ ...contact, email: e.target.value })} className="mt-1 bg-card" /></label>
+                      </>}
                       <label className="text-sm font-medium text-foreground sm:col-span-2">Quer nos contar mais alguma coisa?<Textarea value={contact.notes} maxLength={1500} onChange={(e) => setContact({ ...contact, notes: e.target.value })} className="mt-1 bg-card" /></label>
                     </div>
                     <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+{!accountCart && <>
                     <label className="flex items-start gap-3 text-sm text-muted-foreground">
                       <Checkbox checked={consent} onCheckedChange={(v) => setConsent(v === true)} className="mt-0.5" />
                       Autorizo a agência a entrar em contato comigo sobre esta solicitação, conforme a política de privacidade.
                     </label>
+</>}
                   </>
                 )}
 
@@ -673,9 +680,9 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
                         disabled={state === "submitting"} build={tripRequest} onAdded={() => go(mode_ === "page" ? 0 : null)}
                         className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
                       />
-                      <Button type="button" onClick={onSubmit} disabled={state === "submitting"}>
+                      {!accountCart &&                       <Button type="button" onClick={onSubmit} disabled={state === "submitting"}>
                         {state === "submitting" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Solicitar meu orçamento de ingressos
-                      </Button>
+                      </Button>}
                     </>)}
                   </div>
                 </div>

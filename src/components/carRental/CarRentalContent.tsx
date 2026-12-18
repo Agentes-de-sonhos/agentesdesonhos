@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CalendarDays, CircleHelp, ClipboardCheck, Headphones, Route, ShieldCheck, WalletCards } from "lucide-react";
 import { rentalDefaults, rentalRequest, validateRentalStep, type RentalInputs } from "./rentalModel";
-import { AddToTripButton } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import "./carRental.css";
 
 const brandsBrasil = [
@@ -40,6 +40,8 @@ type Props = { preview: boolean; submit?: (payload: ReturnType<typeof rentalRequ
 const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 
 function RentalForm({ preview, submit, error, privacyUrl = "/politicasdeprivacidade" }: Props) {
+  const signedInCart = useTripCartAccount();
+  const accountCart = signedInCart && !preview;
   const [step, setStep] = useState(1);
   const [values, setValues] = useState(rentalDefaults);
   const [issue, setIssue] = useState<string | null>(null);
@@ -51,6 +53,7 @@ function RentalForm({ preview, submit, error, privacyUrl = "/politicasdeprivacid
   const changeStep = (next: number) => {setStep(next); setIssue(null); requestAnimationFrame(() => title.current?.focus());};
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (accountCart && step === 3) return;
     if (lock.current) return;
     const problem = validateRentalStep(step, values, localToday());
     if (problem) {setIssue(problem); return;}
@@ -73,8 +76,8 @@ function RentalForm({ preview, submit, error, privacyUrl = "/politicasdeprivacid
   if (done) return <div className="cr-form cr-confirm" aria-live="polite"><ClipboardCheck aria-hidden="true"/><h3 ref={title} tabIndex={-1}>{preview ? "Simulação concluída" : "Solicitação recebida"}</h3><p>{preview ? "Nenhum dado foi enviado ou salvo nesta prévia." : "A agência vai analisar seu pedido e entrar em contato pelo WhatsApp. O envio não confirma uma reserva."}</p><button type="button" className="cr-secondary" onClick={() => {setDone(false);changeStep(1);}}>Começar outra cotação</button></div>;
 
   return <form className="cr-form" onSubmit={onSubmit} aria-label="Cotação de locação de carro">
-    <ol className="cr-progress" aria-label="Etapas da cotação">{["Trajeto", "Perfil", "Contato"].map((label,i) => <li key={label} aria-current={step===i+1 ? "step" : undefined} data-complete={step>i+1}><span>{i+1}</span>{label}</li>)}</ol>
-    <h3 ref={title} tabIndex={-1}>{["Onde e quando?", "O que o carro precisa acomodar?", "Como podemos falar com você?"][step-1]}</h3>
+    <ol className="cr-progress" aria-label="Etapas da cotação">{["Trajeto", "Perfil", accountCart ? "Confirmar" : "Contato"].map((label,i) => <li key={label} aria-current={step===i+1 ? "step" : undefined} data-complete={step>i+1}><span>{i+1}</span>{label}</li>)}</ol>
+    <h3 ref={title} tabIndex={-1}>{["Onde e quando?", "O que o carro precisa acomodar?", accountCart ? "Adicione o carro à sua viagem" : "Como podemos falar com você?"][step-1]}</h3>
     <div className="cr-fields">
     {step===1 && <>
       <fieldset className="cr-wide cr-market"><legend>Onde você vai alugar?</legend>{["Brasil", "Exterior"].map(m => <label key={m}><input type="radio" name="rental-market" value={m} checked={values.market===m} onChange={() => {set("market",m);}}/>{m}</label>)}</fieldset>
@@ -98,7 +101,7 @@ function RentalForm({ preview, submit, error, privacyUrl = "/politicasdeprivacid
       <label className="cr-check"><input type="checkbox" checked={values.childSeat} onChange={e => set("childSeat",e.target.checked)}/>Cadeirinha ou assento infantil</label>
       <Field label="Algo mais? (opcional)" wide><textarea rows={2} maxLength={600} value={values.notes} onChange={e => set("notes",e.target.value)} placeholder="Ex.: bagagem especial, voo noturno ou quantidade de cadeirinhas"/></Field>
     </>}
-    {step===3 && <>
+    {step===3 && !accountCart && <>
       <Field label="Nome" wide><input required maxLength={100} autoComplete="name" value={values.name} onChange={e => set("name",e.target.value)} placeholder={preview ? "Ex.: Pessoa de Teste" : undefined}/></Field>
       <Field label="WhatsApp com DDD" wide><input type="tel" required maxLength={25} autoComplete="tel" value={values.phone} onChange={e => set("phone",e.target.value)} placeholder={preview ? "(11) 90000-0000" : undefined}/></Field>
       <Field label="E-mail (opcional)" wide><input type="email" maxLength={140} autoComplete="email" value={values.email} onChange={e => set("email",e.target.value)} placeholder={preview ? "teste@example.com" : undefined}/></Field>
@@ -107,8 +110,8 @@ function RentalForm({ preview, submit, error, privacyUrl = "/politicasdeprivacid
     </>}
     </div>
     {(issue || error) && <p className="cr-error" role="alert">{error || issue}</p>}
-    {!preview && step===3 && <div className="cr-wide" style={{ marginTop: 12 }}><AddToTripButton disabled={sending} build={() => rentalRequest(values)} onAdded={() => {setValues(rentalDefaults); changeStep(1);}} /></div>}
-    <div className="cr-actions">{step>1 && <button className="cr-secondary" type="button" disabled={sending} onClick={() => changeStep(step-1)}>Voltar</button>}<button type="submit" className="cr-button" disabled={sending}>{sending?"Enviando…":step<3?"Continuar":preview?"Simular envio":"Solicitar cotação"}</button></div>
+    {!preview && step===3 && <div className="cr-wide" style={{ marginTop: 12 }}><AddToTripButton disabled={sending} build={() => { const request = rentalRequest(values); return { ...request, details: { condutor_adicional: request.details.condutor_adicional, cadeirinha: request.details.cadeirinha, ...(request.details.travessia_fronteiras ? { travessia_fronteiras: request.details.travessia_fronteiras } : {}) } }; }} onAdded={() => {setValues(rentalDefaults); changeStep(1);}} /></div>}
+    <div className="cr-actions">{step>1 && <button className="cr-secondary" type="button" disabled={sending} onClick={() => changeStep(step-1)}>Voltar</button>}{(!accountCart || step < 3) && <button type="submit" className="cr-button" disabled={sending}>{sending?"Enviando…":step<3?"Continuar":preview?"Simular envio":"Solicitar cotação"}</button>}</div>
   </form>;
 }
 
