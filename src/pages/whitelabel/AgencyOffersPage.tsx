@@ -1,3 +1,4 @@
+import { isJeOfficialHost } from "@/lib/jeViagensReview";
 import { dreamTripAvailableOffers, isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 import { useOfferCardScroll } from "@/components/offers/useOfferScroll";
 import { isKaribuServiceLanding } from "@/lib/agencyServiceLandings";
@@ -320,7 +321,7 @@ export default function AgencyOffersPage({ info, basePath = "" }: { info: Agency
     ? <section className="mx-auto max-w-6xl px-4 py-12"><h1 className="text-3xl font-semibold">Ofertas</h1><p className="mt-3">Nenhuma oferta vigente.</p></section>
     : legacy();
 
-  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname) || readOnly || isViajeRcaHost(info.hostname);
+  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname) || readOnly || isViajeRcaHost(info.hostname) || isJeOfficialHost(info.hostname);
   const agencyName = info.agency_name || "nossa equipe";
 
   return (

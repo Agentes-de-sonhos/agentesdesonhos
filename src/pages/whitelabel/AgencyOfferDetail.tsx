@@ -1,3 +1,4 @@
+import { isJeOfficialHost } from "@/lib/jeViagensReview";
 import "./agencyOfferRequestDialog.css";
 import { useOfferDetailScroll } from "@/components/offers/useOfferScroll";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
@@ -101,7 +102,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
     return <Unavailable basePath={basePath} title="Oferta temporariamente indisponível" text="Esta oferta está indisponível no momento. Confira outras oportunidades de viagem." />;
   }
 
-  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname) || replica || isViajeRcaHost(info.hostname);
+  const useImmStyle = isImmHostname(info.hostname) || hasReplicatedOffersHome(info.hostname) || replica || isViajeRcaHost(info.hostname) || isJeOfficialHost(info.hostname);
   const closed = offer.status === "expired" || offer.status === "ended";
   const schedule = publicOfferSchedule(offer.description);
   const period = schedule.label ?? (useImmStyle ? formatOfferDeparture : formatOfferPeriod)(offer.travel_start, offer.travel_end);

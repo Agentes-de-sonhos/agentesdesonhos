@@ -1,3 +1,4 @@
+import { isJeOfficialHost } from "@/lib/jeViagensReview";
 import { isSharedRcaPreview, isViajeRcaHost } from "@/lib/agencySharedRcaShowcase";
 import { isMundoSeoHost } from "@/lib/mundoSeo";
 import { ArrowRight } from "lucide-react";
@@ -27,7 +28,7 @@ export function AgencyOffersHomeSection({ hostname, container }: { hostname: str
   // O padrão compartilhado só exibe ofertas publicadas e dentro da validade.
   const standard = usesSiteStandard(resolveSiteProfile(hostname).key);
   const karibu = isKaribuServiceLanding(hostname);
-  const useImmStyle = isImmHostname(hostname) || replica || karibu || isSharedRcaPreview(hostname) || isViajeRcaHost(hostname);
+  const useImmStyle = isImmHostname(hostname) || replica || karibu || isSharedRcaPreview(hostname) || isViajeRcaHost(hostname) || isJeOfficialHost(hostname);
   const eligible = data.filter((offer) => offerInChannel(offer, "ofertas")
     && (!(replica || standard) || (offer.status === "published"
       && (!offer.expires_at || Date.parse(offer.expires_at) > Date.now()))));

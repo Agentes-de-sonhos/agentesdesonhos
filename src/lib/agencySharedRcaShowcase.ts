@@ -2,7 +2,7 @@ import rcaCampaign from "@/data/offers/rca-carnaval-2027-imm-public.json";
 import { offerInChannel, type PublicOffer } from "@/lib/offers";
 
 const PREVIEW_HOSTS = new Set([26, 27, 30].map(n => `briefing-${n}-v1.preview.local`));
-const HOME_PROFILES = new Set(["requinteBriefing26", "viajeNaMagiaBriefing27", "viajeNaMagiaOfficial", "jeViagensBriefing30"]);
+const HOME_PROFILES = new Set(["requinteBriefing26", "viajeNaMagiaBriefing27", "viajeNaMagiaOfficial", "jeViagensBriefing30", "jeViagensOfficial"]);
 const slugs = new Set(rcaCampaign.map(({ slug }) => slug));
 export const RCA_PUBLIC_REFERENCE_HOST = "immturismo.com.br";
 export const RCA_HOME_ORDER = ["offers", "flights", "destinations", "orlando", "authority", "resorts", "about"] as const;
