@@ -3348,13 +3348,8 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     items: [{ key: "fundacao", name: "Desde 1995", text: "JE VIAGENS, fundada em 1995, com atuação em Santo André/SP." }, { key: "atendimento", name: "Atendimento personalizado", text: "Viagens nacionais e internacionais, lazer, roteiros personalizados, grupos e suporte ao viajante." }],
   },
   team: [{ key: "atendimento", name: "Atendimento JE VIAGENS", role: "Atendimento personalizado", text: "Planejamento de experiências de viagem e suporte ao viajante. Contato público informado: jeviagens.tur.br." }],
-  hideConciergeWhatsapp: true, hideFaqWhatsapp: true,
-  conciergePoints: [
-    { key: "planos", title: "1. Compartilhar seus planos", text: "Conte o que espera da viagem, quem vai viajar e quais são os seus interesses." },
-    { key: "possibilidades", title: "2. Explorar possibilidades", text: "Considere destinos e experiências nacionais ou internacionais alinhados às suas preferências." },
-    { key: "roteiro", title: "3. Personalizar o roteiro", text: "Converse sobre o ritmo da viagem e as escolhas importantes para o grupo." },
-    { key: "suporte", title: "4. Combinar o suporte", text: "Alinhe com a JE VIAGENS os canais e as condições de atendimento ao viajante." },
-  ],
+  hideConciergeActions: true, hideConciergeWhatsapp: true, hideFaqWhatsapp: true,
+  conciergePoints: undefined,
   conciergeSteps: ["Compartilhe seus planos pelo contato público jeviagens.tur.br.", "Explore inspirações de viagem com atendimento personalizado.", "Converse sobre o roteiro e as experiências desejadas.", "Combine as condições e o suporte ao viajante com a agência."],
   requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Conte como você imagina sua próxima experiência.", notice: "Prévia técnica: formulário demonstrativo, sem envio de dados.", submitLabel: "Revisar solicitação", titlePlacement: "above-card" },
   faq: [
