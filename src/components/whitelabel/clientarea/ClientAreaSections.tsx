@@ -2,6 +2,8 @@ import {
   FileText, KeyRound, Loader2, LogOut, MapPinned, MessageCircle, Sparkles, UserRound, Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { locationTextPtBr } from "@/lib/locationDisplay";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BrandText } from "@/components/ui/brand-text";
@@ -135,31 +137,46 @@ export function ClientAreaHome({
             </Button>
           </>
         ) : (
-          <ul className="mt-4 divide-y divide-border/60">
+          <Accordion type="multiple" className="mt-4">
             {requests.map((r) => (
-              <li key={r.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="break-words font-medium text-foreground">
-                    {r.items.length > 1
-                      ? `Minha viagem · ${r.items.length} itens`
-                      : r.service_label || "Solicitação"}
-                    {r.destination ? ` · ${r.destination}` : ""}
-                  </p>
-                  <p className="text-sm text-muted-foreground">Enviada em {shortDate(r.created_at)}</p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+              <AccordionItem key={r.id} value={r.id}>
+                <AccordionTrigger className="gap-3 text-left hover:no-underline">
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words font-medium text-foreground">
+                      {r.items.length > 1
+                        ? `Minha viagem · ${r.items.length} itens`
+                        : r.service_label || "Solicitação"}
+                      {r.destination ? ` · ${locationTextPtBr(r.destination)}` : ""}
+                    </span>
+                    <span className="block text-sm font-normal text-muted-foreground">Enviada em {shortDate(r.created_at)}</span>
+                    <span className="mt-1 block text-sm text-primary">Ver solicitação</span>
+                  </span>
+                  <span className="inline-flex shrink-0 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
                     {REQUEST_STAGE_LABEL[r.stage]}
                   </span>
+                </AccordionTrigger>
+                <AccordionContent>
+                  {r.items.length > 0 ? (
+                    <ol className="space-y-3" aria-label="Serviços solicitados">
+                      {r.items.map((item, index) => (
+                        <li key={`${r.id}-${index}`} className="rounded-xl border border-border/60 bg-background p-4">
+                          <p className="mb-1 font-semibold">Item {index + 1}</p>
+                          <p className="whitespace-pre-line break-words leading-relaxed text-foreground">{locationTextPtBr(item)}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className="text-muted-foreground">Não há detalhes de itens disponíveis nesta solicitação.</p>
+                  )}
+                </AccordionContent>
                   {r.stage === "quoted" && r.quote_path && (
-                    <Button asChild size="sm" className="min-h-9">
+                    <Button asChild size="sm" className="mb-4 min-h-9">
                       <a href={agencySiteHref(r.quote_path)}>Ver orçamento</a>
                     </Button>
                   )}
-                </div>
-              </li>
+              </AccordionItem>
             ))}
-          </ul>
+          </Accordion>
         )}
       </section>
 

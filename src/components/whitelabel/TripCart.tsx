@@ -19,6 +19,7 @@ import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { type AgencyDomainInfo, agencyDisplayName, clientAreaHostname } from "@/lib/agencyDomains";
 import { tenantRequestHostname } from "@/lib/agencySlugRouting";
 import { agencySiteHref } from "@/lib/agencyContextLink";
+import { locationTextPtBr } from "@/lib/locationDisplay";
 import { clientAreaAuthBody, readClientAreaToken } from "@/lib/clientAreaAccess";
 import {
   TRIP_CART_MAX_ITEMS, TRIP_CART_SERVICE_LABELS, type TripCartItem, addTripItems, buildTripCartPayload,
@@ -259,9 +260,9 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
                     <div className="min-w-0">
                       <p className="font-medium text-foreground">
                         {TRIP_CART_SERVICE_LABELS[item.service_key] ?? item.title}
-                        {item.destination ? ` · ${item.destination}` : ""}
+                        {item.destination ? ` · ${locationTextPtBr(item.destination)}` : ""}
                       </p>
-                      {item.summary && <p className="mt-0.5 break-words text-sm text-muted-foreground">{item.summary}</p>}
+                      {item.summary && <p className="mt-0.5 break-words text-sm text-muted-foreground">{locationTextPtBr(item.summary)}</p>}
                     </div>
                     <Button
                       type="button" variant="ghost" size="icon" className="shrink-0"

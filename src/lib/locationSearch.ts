@@ -11,6 +11,7 @@
 import { searchCitiesPtBr } from "@/lib/citySearchPtBr";
 import { searchAirports } from "@/lib/airports";
 import { searchCruisePorts } from "@/lib/cruisePorts";
+import { locationTextPtBr } from "@/lib/locationDisplay";
 
 export type LocationKind = "city" | "airport" | "port";
 
@@ -33,7 +34,7 @@ interface CityRow {
 async function searchCities(query: string, limit: number): Promise<LocationSuggestion[]> {
   const data = await searchCitiesPtBr(query, limit);
   return (data as CityRow[]).map((row) => {
-    const secondary = [row.admin_name, row.country].filter(Boolean).join(", ");
+    const secondary = locationTextPtBr([row.admin_name, row.country].filter(Boolean).join(", "));
     return {
       id: `city:${row.id}`,
       value: secondary ? `${row.name}, ${secondary}` : row.name,
@@ -49,7 +50,7 @@ async function searchAirportOptions(query: string, limit: number): Promise<Locat
     id: `airport:${airport.iata}`,
     value: `${airport.city} (${airport.iata}) — ${airport.name}`,
     primary: `${airport.city} (${airport.iata})`,
-    secondary: [airport.name, airport.country].filter(Boolean).join(" · "),
+    secondary: locationTextPtBr([airport.name, airport.country].filter(Boolean).join(" · ")),
   }));
 }
 

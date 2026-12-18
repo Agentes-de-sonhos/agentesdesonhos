@@ -104,3 +104,7 @@
 - [x] Conferir regras (15 testes) e, no navegador, texto livre + foto de passaporte fictício no computador e celular, sem gravar; implantar só client-ai-compose.
 - [ ] Salvar um cliente real pelo chat de ponta a ponta: aguarda Fernando testar com um cliente de verdade (não criei cadastro de teste).
 - [ ] Guardar a foto do documento na ficha do acompanhante: não incluído; aguarda decisão de Fernando.
+
+## Brasil e detalhes das solicitações
+- [x] Corrigir a apresentação de Brazil para Brasil nas sugestões, cesta e solicitações já enviadas.
+- [x] Permitir abrir uma solicitação na Área do Cliente e conferir os itens enviados; 44 testes e navegador computador/celular com conta simulada, sem criar pedido real; revisão sem achados, não publicado.
