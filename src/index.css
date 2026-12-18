@@ -2802,6 +2802,14 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 
 .wl-std-je :is(h1, h2, h3) { font-family: Manrope, sans-serif; }
 .wl-std-je #topo h1 { font-weight: 400; }
+/* JE: centraliza a faixa entre a grade de companhias e o fim da seção azul. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-bagagem-season > #autoridade > :is(
+  [data-testid="cruise-season-companies"],
+  [data-testid="cruise-season-help"]
+) {
+  padding-bottom: 1.25rem;
+}
+
 @media (max-width: 767px) {
   .wl-std-je #topo h1 { font-size: 26px; font-weight: 600; text-shadow: none !important; }
   .wl-std-je #topo h1 + p { display: none; }
