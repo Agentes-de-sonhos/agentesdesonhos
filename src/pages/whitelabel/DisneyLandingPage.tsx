@@ -191,6 +191,26 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
       {!embedded && (profile.headerNav || shopping ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
       <main data-shopping-disney={shopping || undefined}>
         <Hero />
+        {jePreview && (
+          <section className="bg-background py-12 md:py-16">
+            <div className={`${W} text-center`}>
+              <div className="mx-auto max-w-2xl" data-je-disney-intro>
+                <img
+                  src="/je-viagens/ione-disney.png"
+                  alt="Ione, da JE Viagens, diante do Castelo da Cinderela"
+                  width={676}
+                  height={676}
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto mb-6 block h-44 w-44 rounded-full border-4 border-background object-cover object-center shadow-md md:h-56 md:w-56"
+                />
+                <Intro title="Oi, meu nome é Ione!">
+                  <p>Na JE Viagens, eu te ajudo a escolher os parques, os ingressos e a hospedagem para aproveitar o Walt Disney World no seu ritmo.</p>
+                </Intro>
+              </div>
+            </div>
+          </section>
+        )}
         <section id="ingressos" className="scroll-mt-24 wl-alt-gradient py-16 md:py-20"><div className={W}><DisneyTicketsConfigurator hostname={info.hostname} /></div></section>
 
         <section id="parques" className="scroll-mt-24 bg-background py-16 md:py-24">
@@ -270,22 +290,6 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
           <div className={`${W} max-w-3xl`}>
             <Intro kicker={shopping ? "Antes de solicitar" : undefined} title="Dúvidas frequentes" />
             <div className="mt-10 space-y-3">{DISNEY_FAQ.map(([q, a]) => <details key={q} className="rounded-md border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-sm leading-6 text-muted-foreground">{a}</p></details>)}</div>
-            {jePreview && (
-              <div className="mx-auto mt-16 max-w-2xl" data-je-disney-intro>
-                <img
-                  src="/je-viagens/ione-disney.png"
-                  alt="Ione, da JE Viagens, diante do Castelo da Cinderela"
-                  width={676}
-                  height={676}
-                  loading="lazy"
-                  decoding="async"
-                  className="mx-auto mb-6 block h-44 w-44 rounded-full border-4 border-background object-cover object-center shadow-md md:h-56 md:w-56"
-                />
-                <Intro title="Oi, meu nome é Ione!">
-                  <p>Na JE Viagens, eu te ajudo a escolher os parques, os ingressos e a hospedagem para aproveitar o Walt Disney World no seu ritmo.</p>
-                </Intro>
-              </div>
-            )}
             <div className="mt-10 flex justify-center"><Button asChild size="lg" className="wl-disney-quote rounded-md"><a href="#ingressos">Solicitar cotação</a></Button></div>
           </div>
         </section>
