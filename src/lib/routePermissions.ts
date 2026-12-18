@@ -53,6 +53,8 @@ export const ROUTE_PERMISSIONS: RoutePermission[] = [
   { prefix: '/gestao/criar/roteiro-ia', any: ['itineraries.create'] },
   { prefix: '/ferramentas-ia/criar-roteiro', any: ['itineraries.view'] },
   { prefix: '/ferramentas-ia/modelos-roteiros', any: ['itineraries.view'] },
+  { prefix: '/ferramentas-ia/cadastrar-cliente-ia', any: ['clients.create'] },
+  { prefix: '/gestao/criar/cliente-ia', any: ['clients.create'] },
   { prefix: '/ferramentas-ia/criar-carteira-ia', any: ['wallet.create'] },
   { prefix: '/gestao/criar/carteira-ia', any: ['wallet.create'] },
   { prefix: '/ferramentas-ia/trip-wallet', any: ['wallet.view'] },

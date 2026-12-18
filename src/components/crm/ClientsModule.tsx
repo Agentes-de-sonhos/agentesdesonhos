@@ -91,6 +91,8 @@ import { ClientDocumentsPanel } from "@/components/crm/TravelersSection";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { KanbanToolbarSlot } from "@/components/crm/kanban/KanbanToolbarSlot";
 import { CrmSearchField, crmCreateButtonClass } from "./CrmToolbarControls";
+import { AiCreateButton } from "@/components/shared/AiCreateButton";
+import { useAdminNav } from "@/lib/agencyAdminNav";
 
 function ClientStatusBadge({ status }: { status: ClientStatus }) {
   const label = CLIENT_STATUS_LABELS[status] || "Lead";
@@ -169,6 +171,7 @@ type ClientFormData = z.infer<typeof clientSchema>;
 export function ClientsModule() {
   const { createClient, updateClient, deleteClient, isCreating } = useClients();
   const { user } = useAuth();
+  const adminNav = useAdminNav();
   const { can } = usePermissions();
   const canCreate = can('clients.create');
   const canEdit = can('clients.edit');
@@ -470,6 +473,10 @@ export function ClientsModule() {
               <Plus className="h-3.5 w-3.5" />{" "}
               {contactView === "empresas" ? "Nova empresa" : "Novo cliente"}
             </Button>
+          )}
+
+          {canCreate && contactView === "pessoas" && (
+            <AiCreateButton to={adminNav.clientAi()} label="Cadastrar com IA" className="h-[38px]" />
           )}
 
           {canCreate && contactView === "pessoas" && (

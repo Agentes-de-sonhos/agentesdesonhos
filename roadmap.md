@@ -97,3 +97,9 @@
 - [x] Aumentar logo e selo Cadastur e alinhar com acesso e menu no cabeçalho.
 - [x] Retirar a mensagem de carregamento da cesta mantendo a conferência da conta.
 - [x] Conferir cabeçalho e cesta no celular e computador, com conta simulada, sem publicar.
+
+## Cadastrar cliente com IA — Em teste
+- [x] Conversa com leitura de texto e documentos, prévia editável, acompanhantes e confirmação antes de salvar; botão na Gestão de Clientes.
+- [x] Conferir regras (15 testes) e, no navegador, texto livre + foto de passaporte fictício no computador e celular, sem gravar; implantar só client-ai-compose.
+- [ ] Salvar um cliente real pelo chat de ponta a ponta: aguarda Fernando testar com um cliente de verdade (não criei cadastro de teste).
+- [ ] Guardar a foto do documento na ficha do acompanhante: não incluído; aguarda decisão de Fernando.

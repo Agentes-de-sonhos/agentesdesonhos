@@ -1,0 +1,2 @@
+- Client registration by chat is draft-only: Gateway SDK Responses stream after JWT, platform access, `clients.create` and the official AI quota; documents are read in memory and never stored. Why: a conversation must not write CRM records or keep ID scans.
+- `draft.ts` is shared with the app; the agent saves from the reviewed preview through the normal `clients`/`travelers` tables with stable ids (`src/lib/clientAi.ts`). Why: one validated shape and retries that never duplicate a client.
