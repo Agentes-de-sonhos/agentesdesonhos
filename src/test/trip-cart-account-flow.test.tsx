@@ -98,12 +98,23 @@ describe("cesta da Karibu para quem entrou", () => {
     mount(host, <AgencyQuoteJourney hostname={host} agencyName="Karibu" open onOpenChange={close} primaryService="aereo" quickValues={{ ...initialServiceValues(aereo), tipo_viagem: "Ida e volta", origem: "São Paulo", destino: "Lisboa", data_ida: "2027-01-10", data_volta: "2027-01-20", adultos: "2", criancas: "0", flexibilidade: "Datas fixas" }} />);
     fireEvent.click(screen.getByRole("button", { name: /^continuar$/i }));
     fireEvent.click(screen.getByText(/enviar somente aéreo/i));
+    expect(screen.getByRole("heading", { name: /^Adicionar à sua viagem$/ })).toBeVisible();
+    expect(screen.queryByText("Como podemos falar com você?")).toBeNull();
+    const review = screen.getByTestId("wlq-service-review");
+    expect(review).toHaveTextContent("São Paulo");
+    expect(review).toHaveTextContent("Lisboa");
+    expect(review).toHaveTextContent("10/01/2027");
+    expect(review).toHaveTextContent("20/01/2027");
+    expect(review).toHaveTextContent("Adultos: 2");
     expect(screen.queryByRole("button", { name: /enviar solicitação/i })).toBeNull();
     expect(screen.queryByLabelText(/^Nome/)).toBeNull();
+    fireEvent.change(screen.getByLabelText("Observações (opcional)"), { target: { value: "Preferimos voo direto" } });
     fireEvent.click(screen.getByRole("button", { name: "Adicionar à minha viagem" }));
     expect(close).toHaveBeenCalledWith(false);
     expect(submit).not.toHaveBeenCalled();
     await waitFor(() => expect(screen.getByTestId("trip-cart-button")).toHaveTextContent("Minha Viagem (2)"));
+    await openCart();
+    expect(screen.getByRole("dialog")).toHaveTextContent("Preferimos voo direto");
   });
   it("mantém confirmação de hotel sem opção de cesta e usa só adicionar quando disponível", () => {
     localStorage.setItem(clientAreaSessionKey(host), "simulated-session");

@@ -673,7 +673,8 @@ export function AgencyQuoteJourney({
       const summary = buildRequestSummary(service, entry.values).replace(/^Serviço: [^|]*\|?\s*/, "");
       return {
         id: newTripItemId(), service_key: service.key, title: service.label,
-        summary, destination: resolveDestination(entry.values), added_at: now,
+        summary: accountCart && contact.notes.trim() ? `${summary} | Observações: ${contact.notes.trim()}` : summary,
+        destination: resolveDestination(entry.values), added_at: now,
       };
     }));
     notifyTripCartAdded(added, tripCart.openCart);
@@ -978,7 +979,7 @@ export function AgencyQuoteJourney({
       ? "Quais outros serviços você deseja incluir?"
       : stage === "additional"
       ? groupService.label
-      : "Como podemos falar com você?";
+      : accountCart ? "Adicionar à sua viagem" : "Como podemos falar com você?";
 
   const description =
     state === "success"
@@ -989,6 +990,8 @@ export function AgencyQuoteJourney({
       ? null
       : stage === "additional"
       ? `Informe os dados de ${groupService.label.toLowerCase()}.`
+      : accountCart
+      ? "Confira os serviços abaixo. Depois de adicioná-los, envie o pedido pelo botão Minha Viagem."
       : "É só um contato para o consultor retornar. Não é uma compra.";
 
   return (
@@ -1059,7 +1062,29 @@ export function AgencyQuoteJourney({
           ) : stage === "pick" ? (
             pickStep
           ) : stage === "contact" ? (
-            accountCart ? <p className="py-3 text-sm text-muted-foreground">Confira os serviços acima e adicione à sua viagem. Você confirma o pedido pelo botão Minha Viagem.</p> : contactStep
+            accountCart ? (
+              <div className="space-y-4">
+                <div className="space-y-3" data-testid="wlq-service-review">
+                  {entriesForPayload().map((entry, index) => {
+                    const service = serviceByKey(entry.key, hostname);
+                    return (
+                      <div key={index} className="rounded-2xl border border-border/60 p-4">
+                        <h3 className="text-sm font-semibold text-foreground">{service.label}</h3>
+                        <p className="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-muted-foreground">
+                          {buildRequestSummary(service, entry.values).replace(/^Serviço: [^|]*\|?\s*/, "")
+                            .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, "$3/$2/$1").split(" | ").join("\n")}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div>
+                  <Label htmlFor="wlq-trip-notes">Observações (opcional)</Label>
+                  <Textarea id="wlq-trip-notes" className={`${INPUT_CLASS} min-h-20`} value={contact.notes}
+                    onChange={(event) => setContact((previous) => ({ ...previous, notes: event.target.value }))} />
+                </div>
+              </div>
+            ) : contactStep
           ) : (
             serviceStep
           )}

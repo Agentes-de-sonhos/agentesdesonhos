@@ -85,6 +85,7 @@
 - [ ] Liberar a cesta para outros sites após o piloto: aguarda o OK de Fernando.
 
 ## Simplificação da cesta da Karibu
+- [x] Corrigir a etapa final do solicitador para quem entrou: título de adição, resumo dos serviços e observações; 21 testes e navegador desktop/mobile com conta simulada, sem enviar pedido real.
 - [x] Ocultar contato repetido na cesta de quem entrou e manter identificação, consentimento e recuperação de carregamento.
 - [x] Usar somente adicionar à viagem nos serviços para clientes logados, preservando visitantes e outros sites; hotéis sem ação de cesta mantêm confirmação.
 - [x] Conferir regras (55 testes) e seguro/carro/cesta no computador e celular, com conta e envio simulados; revisão corrigida, nenhum pedido real criado.
