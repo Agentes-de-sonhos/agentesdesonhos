@@ -22,3 +22,24 @@ export const JE_PHOTO_CREDITS = [
   { title: "Golden Gate", author: "Miscellaneous contributor", source: "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_in_Fog.jpg", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" },
   { title: "Grande Muralha em Mutianyu", author: "Ningling", source: "https://commons.wikimedia.org/wiki/File:Panorama-Chinesische-Mauer-Mutianyu.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
 ] as const;
+
+type JEPhotoCredit = { author: string; caption?: string; source?: string; license?: string; licenseUrl?: string };
+
+const JE_CREDITS_BY_IMAGE: Record<string, JEPhotoCredit> = {
+  bagagemCasteloCinderela: { ...JE_PHOTO_CREDITS[0], caption: JE_PHOTO_CREDITS[0].title },
+  bagagemPisa: { ...JE_PHOTO_CREDITS[1], caption: JE_PHOTO_CREDITS[1].title },
+  jeCalifornia: { ...JE_PHOTO_CREDITS[2], caption: JE_PHOTO_CREDITS[2].title },
+  jeChina: { ...JE_PHOTO_CREDITS[3], caption: JE_PHOTO_CREDITS[3].title },
+  heroVarenna: { caption: "Varenna, Lago de Como", author: "Crédito ainda não confirmado." },
+  cruzeiroDisneyWish: { caption: "Disney Wish", author: "Crédito ainda não confirmado." },
+  resort: { author: "Crédito ainda não confirmado." },
+};
+
+export function jePhotoCreditRows(entries: readonly { key: string; image: string; title: string }[], assets: Record<string, string>) {
+  return entries.filter(({ image }) => Boolean(image)).map(entry => {
+    const source = Object.entries(JE_CREDITS_BY_IMAGE).find(([key]) => assets[key] === entry.image)?.[1];
+    const attribution: JEPhotoCredit = source ?? { author: "Crédito ainda não confirmado." };
+    const { author, caption, source: url, license, licenseUrl } = attribution;
+    return { ...entry, author, caption, source: url, license, licenseUrl };
+  });
+}

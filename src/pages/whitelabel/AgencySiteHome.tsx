@@ -1,4 +1,4 @@
-import { JE_PHOTO_CREDITS } from "@/lib/jeViagensReview";
+import { jePhotoCreditRows } from "@/lib/jeViagensReview";
 import { usesBriefingFirstFold } from "@/lib/briefingFirstFold";
 import { KaribuVilaGale } from "@/components/whitelabel/KaribuTravelSections";
 import { KARIBU_TRAVEL_PHOTOS, karibuHighlightPhotoRows } from "@/lib/karibuTravelHighlights";
@@ -1530,7 +1530,13 @@ export default function AgencySiteHome({
                   })}
                 </div>
                 {bagagemOfficial && <BagagemHighlightPhotoCredits images={DESTINATION_IMAGES} />}
-                {profile.key === "jeViagensBriefing30" && <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Fotos: {JE_PHOTO_CREDITS.map((photo, index) => <Fragment key={photo.title}>{index > 0 && " · "}{photo.title}: {photo.author}, <a data-je-photo-credit href={photo.source} className="underline" target="_blank" rel="noopener noreferrer">fonte</a>, <a data-je-photo-credit href={photo.licenseUrl} className="underline" target="_blank" rel="noopener noreferrer">{photo.license}</a></Fragment>)}. Imagens redimensionadas ou recortadas.</p>}
+                {profile.key === "jeViagensBriefing30" && (
+                  <KaribuHighlightPhotoCredits
+                    agencyName={name}
+                    photos={jePhotoCreditRows(destinations.map(d => ({ key: d.key, image: DESTINATION_IMAGES[d.image], title: d.title })), DESTINATION_IMAGES)}
+                    showEdits
+                  />
+                )}
                 {karibu && <KaribuHighlightPhotoCredits photos={karibuHighlightPhotoRows(destinations, DESTINATION_IMAGES)} />}
                 {profile.key === "dreamTripBriefing13" && <KaribuHighlightPhotoCredits agencyName={name} photos={dreamTripHighlightPhotoRows(destinations, DESTINATION_IMAGES)} showEdits />}
                 {profile.key === "mundoEmCoresBriefing14" && (
@@ -2567,6 +2573,15 @@ export default function AgencySiteHome({
         {dreamTrip && <div className="absolute right-4 top-3 z-20 md:right-8">
           <KaribuHighlightPhotoCredits agencyName={name} photos={dreamTripBannerPhotos} showEdits sectionName="banners" onImage />
         </div>}
+        {profile.key === "jeViagensBriefing30" && <div className="absolute right-4 top-3 z-20 md:right-8">
+          <KaribuHighlightPhotoCredits
+            agencyName={name}
+            photos={jePhotoCreditRows(slides.map((banner, i) => ({ key: `banner-${i}`, image: banner.image, title: banner.title })), DESTINATION_IMAGES)}
+            sectionName="banners"
+            showEdits
+            onImage
+          />
+        </div>}
         <div className="absolute inset-0">
           {mundoSignpostHero ? (
             <picture data-mundo-signpost-photo className="absolute inset-0 block">
@@ -2745,7 +2760,7 @@ export default function AgencySiteHome({
               {current.subtitle}
             </p>
           </div>
-          {current.imageCredit && (
+          {current.imageCredit && profile.key !== "jeViagensBriefing30" && (
             <p className="wl-hero-credit mt-3 text-[10px] leading-relaxed text-primary-foreground" title={`${current.imageCredit.source} · ${current.imageCredit.licenseUrl}`}>
               Foto: {current.imageCredit.author} · <a href={current.imageCredit.source} target="_blank" rel="noopener noreferrer" className="underline">Fonte</a> · <a href={current.imageCredit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{current.imageCredit.license}</a> · recorte/WebP
             </p>
