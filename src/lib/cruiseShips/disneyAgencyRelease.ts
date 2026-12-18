@@ -7,7 +7,7 @@ const DISNEY_SHIP_HOSTS = [
   "briefing-31-v1.preview.local", "briefing-13-v1.preview.local",
   "briefing-27-v1.preview.local", "viajenamagia.com.br", "www.viajenamagia.com.br",
   "briefing-26-v1.preview.local",
-  "briefing-30-v1.preview.local",
+  "briefing-30-v1.preview.local", "jeviagens.tur.br", "www.jeviagens.tur.br",
   "bagagemnamao.com.br", "www.bagagemnamao.com.br", "briefing-19-v1.preview.local",
   "kaributurismo.com.br", "www.kaributurismo.com.br", "briefing-21-v1.preview.local",
   "bardelliviagens.com.br", "www.bardelliviagens.com.br", "bardelli-mundo.preview.local",

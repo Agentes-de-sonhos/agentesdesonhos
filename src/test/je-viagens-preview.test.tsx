@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { JE_VIAGENS_PREVIEW_JOB_ID, JE_VIAGENS_PREVIEW_PATH, JE_VIAGENS_PREVIEW_INFO as info, JE_VIAGENS_PREVIEW_PROFILE as profile, resolveAdsPreviewFixture, isCompletePresentationHost } from "@/lib/adsBriefingPreview";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteTheme, siteThemeRootClass } from "@/lib/agencySiteTheme";
-import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
+const jeLogo = "/je-viagens/logo-je-viagens.png";
 import { resolveAgencySpinnerMark } from "@/components/whitelabel/AgencyBrandSpinner";
 import { resolveAgencyFaviconUrl, resolveAgencyLogoUrl, resolveAgencyLogoOverride } from "@/lib/agencySiteBrand";
 import { resolveSections } from "@/lib/agencySiteConfig";
@@ -50,20 +50,22 @@ describe("JE VIAGENS — briefing-30-v1", () => {
     expect(resolveSiteTheme(info.hostname)).toBe("siteBaseEditorial");
     expect(siteThemeRootClass(info.hostname)).toContain("wl-std-je");
   });
-  it("uses the supplied official logo only on the JE preview", () => {
-    expect(info.logo_url).toBe(jeLogo.url);
+  it("uses the supplied logo on JE hosts without affecting lookalikes", () => {
+    expect(info.logo_url).toBe(jeLogo);
     expect(profile.textualWordmark).toBe(false);
-    expect(resolveAgencyLogoUrl(info)).toBe(jeLogo.url);
-    expect(resolveAgencySpinnerMark(info.hostname)).toBe(jeLogo.url);
+    expect(resolveAgencyLogoUrl(info)).toBe(jeLogo);
+    expect(resolveAgencySpinnerMark(info.hostname)).toBe(jeLogo);
     expect(resolveAgencyFaviconUrl(info)).toBe("/je-viagens/favicon.png");
-    for (const host of ["jeviagens.tur.br", "www.jeviagens.tur.br", `${info.hostname}.evil.com`]) {
-      expect(resolveAgencyLogoOverride(host)).toBeNull();
-      expect(resolveAgencySpinnerMark(host)).toBeNull();
+    for (const host of ["jeviagens.tur.br", "www.jeviagens.tur.br"]) {
+      expect(resolveAgencyLogoOverride(host)).toBe(jeLogo);
+      expect(resolveAgencySpinnerMark(host)).toBe(jeLogo);
     }
+    expect(resolveAgencyLogoOverride(`${info.hostname}.evil.com`)).toBeNull();
+    expect(resolveAgencySpinnerMark(`${info.hostname}.evil.com`)).toBeNull();
   });
-  it("retains the authorized founding year", () => {
+  it("distinguishes Ione’s tourism experience from the founding of JE", () => {
     expect(profile.about?.badge?.value).toBe("Desde 1995");
-    expect(profile.about?.facts).toContain("Desde 1995");
+    expect(profile.about?.facts).toContain("No turismo desde 1995");
   });
   it("retains the authorized location without a street address or legal identity", () => {
     expect(info.city).toBe("Santo André");
@@ -82,13 +84,13 @@ describe("JE VIAGENS — briefing-30-v1", () => {
     expect(profile.testimonials).toBeUndefined();
     expect(profile.seo?.canonical).toBeUndefined();
   });
-  it("retains the complete gold-standard inventory and shared product continuities", () => {
-    expect(resolveSections(profile.sections).map(s => s.key)).toEqual(resolveSections(resolveSiteProfile("briefing-21-v1.preview.local").sections).map(s => s.key));
+  it("retains the approved homepage sections and shared product continuities", () => {
+    expect(resolveSections(profile.sections).map(s => s.key)).toEqual(["flights", "offers", "blog", "destinations", "orlando", "authority", "resorts", "about", "differentials", "concierge", "faq", "newsletter"]);
     expect(resolveAdsPreviewFixture(JE_VIAGENS_PREVIEW_JOB_ID)?.pages).toMatchObject({ xcaret: expect.any(Object), resorts: expect.any(Object), orlandoTickets: true, visa: false, dmc: true, editorial: true });
     expect(profile.modules).toHaveLength(6);
     expect(profile.destinations).toHaveLength(6);
     expect(profile.differentials).toHaveLength(4);
-    expect(profile.conciergePoints).toHaveLength(4);
+    expect(profile.conciergePoints).toBeUndefined();
   });
   it.each(["agentedesonhoproject.lovable.app", "jeviagens.tur.br", "www.jeviagens.tur.br", "another.lovable.app", "id-preview--dd6dbb29-4840-49e0-a65f-51c17806d3f9.lovable.app.evil.com"])("rejects nontechnical host %s", async host => {
     expect(isCompletePresentationHost(host)).toBe(false);
@@ -132,7 +134,7 @@ describe("JE VIAGENS — briefing-30-v1", () => {
   });
 });
 describe("certificado Cadastur da JE VIAGENS", () => {
-  it("abre o documento original só na prévia técnica da JE", async () => {
+  it("abre o documento original na prévia e nos endereços da JE", async () => {
     const { CadasturSeal, cadasturCertificateFor } = await import("@/components/whitelabel/CadasturSeal");
     const { render: r, screen: s, fireEvent: f, cleanup: c } = await import("@testing-library/react");
     r(<CadasturSeal hostname="briefing-30-v1.preview.local" className="h-7" />);
@@ -141,7 +143,8 @@ describe("certificado Cadastur da JE VIAGENS", () => {
     f.click(s.getByRole("button", { name: "Ver certificado Cadastur" }));
     expect(s.getByRole("img", { name: "Certificado Cadastur da JE VIAGENS" }).getAttribute("src")).toMatch(/certificado-cadastur-je-viagens\.webp$/);
     c();
-    expect(cadasturCertificateFor("jeviagens.tur.br")).toBeNull();
+    expect(cadasturCertificateFor("jeviagens.tur.br")).toEqual(cadasturCertificateFor(info.hostname));
+    expect(cadasturCertificateFor("www.jeviagens.tur.br")).toEqual(cadasturCertificateFor(info.hostname));
     expect(cadasturCertificateFor("briefing-30-v1.preview.local.example.com")).toBeNull();
     expect(cadasturCertificateFor("briefing-26-v1.preview.local")).toBeNull();
   });

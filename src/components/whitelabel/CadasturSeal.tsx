@@ -58,8 +58,8 @@ export function cadasturCertificateFor(hostname?: string | null): CadasturCertif
     agency: "Arena Travel Group",
     validityLabel: "13/11/2026 a 13/11/2028",
   };
-  // JE VIAGENS (somente prévia técnica): documento original enviado por Fernando, exibido integralmente.
-  if (h === "briefing-30-v1.preview.local") return { url: certJe.url, agency: "JE VIAGENS", validityLabel: "09/09/2026 a 09/09/2028" };
+  // JE VIAGENS: documento original, exibido integralmente.
+  if (["briefing-30-v1.preview.local", "jeviagens.tur.br", "www.jeviagens.tur.br"].includes(h)) return { url: certJe.url, agency: "JE VIAGENS", validityLabel: "09/09/2026 a 09/09/2028" };
   if (/(^|\.)destinoscomaju\.com\.br$/i.test(h)) return { url: certJu.url, agency: "Destinos com a Ju" };
   if (h === "briefing-14-v1.preview.local" || /(^|\.)omundoemcores\.com\.br$/i.test(h)) return { url: certMundo.url, agency: "O Mundo em Cores" };
   if (/(^|\.)paraisoviagens\.com$/i.test(h)) return { url: certParaiso.url, agency: "Paraíso Viagens" };

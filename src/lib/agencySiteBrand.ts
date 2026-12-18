@@ -248,6 +248,16 @@ const HEADER_BRAND_BY_HOSTNAME: Record<string, AgencyHeaderBrandPreset> = {
     headerClassName: "h-24 md:h-[112px]",
     logoClassName: "h-20 w-auto max-w-[180px] object-contain md:h-24 md:max-w-[220px]",
   },
+  "jeviagens.tur.br": {
+    logoOnly: true,
+    headerClassName: "h-24 md:h-[112px]",
+    logoClassName: "h-20 w-auto max-w-[180px] object-contain md:h-24 md:max-w-[220px]",
+  },
+  "www.jeviagens.tur.br": {
+    logoOnly: true,
+    headerClassName: "h-24 md:h-[112px]",
+    logoClassName: "h-20 w-auto max-w-[180px] object-contain md:h-24 md:max-w-[220px]",
+  },
   "shoppingviagens.com.br": SHOPPING_HEADER_BRAND_PRESET,
   "www.shoppingviagens.com.br": SHOPPING_HEADER_BRAND_PRESET,
   "briefing-26-v1.preview.local": {

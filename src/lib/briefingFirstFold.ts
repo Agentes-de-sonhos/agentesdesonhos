@@ -1,4 +1,6 @@
-/** Shared first fold: four named preview fixtures and only Viaje’s official domains. */
+import { isJeOfficialHost } from "@/lib/jeViagensReview";
+
+/** Shared first fold: exact preview and released tenant hosts. */
 const SHARED_FIRST_FOLD_HOSTS = new Set([
   "briefing-13-v1.preview.local", // Dream Trip
   "briefing-26-v1.preview.local", // Requinte
@@ -9,11 +11,12 @@ const SHARED_FIRST_FOLD_HOSTS = new Set([
 export const BRIEFING_REQUEST_TITLE = "Por onde você quer começar?";
 export function usesBriefingFirstFold(hostname: string, presentation = true) {
   return presentation ? SHARED_FIRST_FOLD_HOSTS.has(hostname) :
-    hostname === "viajenamagia.com.br" || hostname === "www.viajenamagia.com.br";
+    hostname === "viajenamagia.com.br" || hostname === "www.viajenamagia.com.br" || isJeOfficialHost(hostname);
 }
 
 /** Same CTA as the official Viaje na Magia site, on the other three previews only. */
 export const usesStandardBriefingRequest = (hostname?: string | null) =>
   hostname === "briefing-13-v1.preview.local" ||
   hostname === "briefing-26-v1.preview.local" ||
-  hostname === "briefing-30-v1.preview.local";
+  hostname === "briefing-30-v1.preview.local" ||
+  (typeof hostname === "string" && isJeOfficialHost(hostname));
