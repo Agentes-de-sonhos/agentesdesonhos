@@ -1,10 +1,9 @@
-import { Eye, EyeOff, Loader2, MessageCircle, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BrandText } from "@/components/ui/brand-text";
 import { type AgencyDomainInfo, agencyDisplayName } from "@/lib/agencyDomains";
-import { agencyWhatsappLink } from "@/lib/clientAreaAccess";
 
 /**
  * Flag focal: exibição do logotipo interno (acima do título "Área do Cliente")
@@ -42,10 +41,6 @@ export function ClientAreaLogin({
   onEmail, onPassword, onToggleShow, onSubmit, onRecover, canSignup, onSignup, panel,
 }: LoginProps) {
   const name = agencyDisplayName(info);
-  const whatsapp = agencyWhatsappLink(
-    info.phone,
-    `Olá! Preciso de ajuda com meu acesso à Área do Cliente da ${name}.`,
-  );
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-16">
@@ -91,15 +86,6 @@ export function ClientAreaLogin({
             <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Acesso exclusivo dos clientes
           </p>
 
-          {whatsapp && (
-            <div className="mt-6">
-              <Button asChild size="lg" className="wa-cta min-h-11">
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" /> Falar com a agência
-                </a>
-              </Button>
-            </div>
-          )}
         </div>
 
         {/* Formulário */}
