@@ -265,7 +265,10 @@ export type ClientAreaAuthAction =
   | "signup_complete"
   | "recovery_complete"
   /** Solicitações enviadas pelo site e ligadas ao cliente da sessão. */
-  | "requests";
+  | "requests"
+  /** Cesta "Minha Viagem" guardada na conta. */
+  | "cart_get"
+  | "cart_save";
 
 /**
  * Corpo padrão de qualquer chamada à `client-area-auth`.

@@ -30,6 +30,7 @@
 - Public wallet slug gates accept legacy profile aliases or active domains through the shared agency-owner matcher, without changing password, lockout or team checks. Why: existing wallets remain valid on an agency's own domain without cross-tenant access.
 - Contextual video lessons: `contextual_tutorials` keyed by normalized route (`tutorialContextKey`, ids → `:id`) + per-user `contextual_tutorial_views`; button mounted once in `DashboardLayout`, hidden when a page has no videos. Why: videos without code changes.
 - Quote AI access rules live in `supabase/functions/quote-ai-compose/AGENTS.md`. Why: keep chat and legacy gates consistent.
+- Client self-signup, e-mail code recovery and the "Minha Viagem" basket rules live in `supabase/functions/client-area-auth/AGENTS.md`. Why: one place for the client-account and single-request guarantees.
 
 - Universal `/universal` (editorialRose, shared rules/maps) and Disney `/disney` (editorialRose + technical preview host only, simulated submits, no unlicensed hotel photos/ratings). Why: opt-in, preview-safe.
 - Site requests: `success:true` required, including duplicates; rejections are retryable errors. Why: no false receipts.

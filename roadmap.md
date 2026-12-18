@@ -70,10 +70,14 @@
 - [x] Corrigir o achado da revisão: cancelar a consulta inicial de papel travada antes de reiniciar, preservando o bloqueio durante a recuperação; conferido com teste integrado e navegador.
 
 ## Área do Cliente com cadastro próprio e cesta "Minha Viagem" (piloto: Karibu)
-- [ ] Recuperação de senha e primeiro acesso por código no e-mail.
-- [ ] Criar minha conta (qualquer visitante, chave por agência) + etiqueta "Cadastro pelo site".
-- [ ] Botão Entrar/nome no menu, boas-vindas e "Minhas solicitações".
-- [ ] Cesta "Minha Viagem": botão fixo, itens, envio único e atendimento único no funil.
-- [ ] Ligar a cesta às páginas de produto, uma família por vez.
-- [ ] "Gerar orçamento" a partir do atendimento e status para o cliente.
+- [x] Recuperação de senha e primeiro acesso por código no e-mail (servidor no ar; telas aguardam publicação).
+- [x] Criar minha conta (qualquer visitante, chave por agência, desligada por padrão) + etiqueta "Cadastro pelo site".
+- [x] Saudação no menu, boas-vindas e "Minhas solicitações" na Área do Cliente.
+- [x] Cesta "Minha Viagem" na Karibu: botão fixo, itens, envio único, guardada na conta de quem entrou.
+- [x] Cesta ligada ao pedido de hospedagem/serviços da Karibu (janela "Cotar hospedagem").
+- [ ] Conferir um cadastro real de ponta a ponta (código no e-mail): depende de Fernando ligar a chave na Karibu e de uma caixa de e-mail real.
+- [ ] Avisar a agência por e-mail/WhatsApp quando um cliente cria conta pelo site.
+- [ ] Ligar a cesta às demais páginas de produto (aéreo, ingressos, seguro, cruzeiros, carro, transfer, circuitos, ofertas), uma família por vez.
+- [ ] Atendimento no funil com itens separados por tipo e botão "Gerar orçamento"; status "Orçamento disponível" com link para o cliente.
 - [ ] Trocar o carrinho de Portugal (100 Limites) pela cesta comum.
+- [ ] Liberar a cesta para outros sites após o piloto.

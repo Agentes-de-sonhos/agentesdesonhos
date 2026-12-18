@@ -142,7 +142,7 @@ export function ClientAreaHome({
                   <p className="break-words font-medium text-foreground">
                     {r.items.length > 1
                       ? `Minha viagem · ${r.items.length} itens`
-                      : r.service_label || r.items[0]?.title || "Solicitação"}
+                      : r.service_label || "Solicitação"}
                     {r.destination ? ` · ${r.destination}` : ""}
                   </p>
                   <p className="text-sm text-muted-foreground">Enviada em {shortDate(r.created_at)}</p>

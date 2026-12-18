@@ -11,7 +11,8 @@ export interface ClientAreaRequest {
   service_label: string | null;
   destination: string | null;
   stage: ClientAreaRequestStage;
-  items: { service_key: string; title: string }[];
+  /** Linhas dos itens quando o pedido veio da cesta "Minha Viagem". */
+  items: string[];
 }
 
 export const REQUEST_STAGE_LABEL: Record<ClientAreaRequestStage, string> = {

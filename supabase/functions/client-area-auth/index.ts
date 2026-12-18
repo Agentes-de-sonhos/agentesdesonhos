@@ -52,6 +52,7 @@ import {
 import { checkRateLimit, getClientIP } from '../_shared/rate-limiter.ts'
 import { loadClientProfile } from '../_shared/clientAreaProfile.ts'
 import { SELF_SERVICE_ACTIONS, handleSelfService } from './selfService.ts'
+import { sanitizeTripItems, tripItemsFromDetails } from '../_shared/tripCart.ts'
 
 
 const BASE_HEADERS = {
@@ -438,7 +439,7 @@ Deno.serve(async (req) => {
 
     const SESSION_ACTIONS = [
       'session', 'logout', 'change_password', 'trips', 'trip',
-      'documents', 'document_url', 'access_links', 'wallet_grant', 'profile', 'requests',
+      'documents', 'document_url', 'access_links', 'wallet_grant', 'profile', 'requests', 'cart_get', 'cart_save',
     ]
     if (SESSION_ACTIONS.includes(action)) {
       const resolved = await resolveSession(body.token)
@@ -720,14 +721,24 @@ Deno.serve(async (req) => {
             service_label: r.service_label,
             destination: r.destination,
             stage: r.converted_quote_id ? 'quoted' : r.status === 'novo' ? 'sent' : 'reviewing',
-            items: Array.isArray(r.details?.items)
-              ? r.details.items.slice(0, 20).map((i: any) => ({
-                  service_key: String(i?.service_key ?? '').slice(0, 40),
-                  title: String(i?.title ?? '').slice(0, 200),
-                }))
-              : [],
+            items: tripItemsFromDetails(r.details),
           })),
         })
+      }
+
+      /** Cesta "Minha Viagem" guardada na conta (continua em outro aparelho). */
+      if (action === 'cart_get' || action === 'cart_save') {
+        if (action === 'cart_save') {
+          await admin.from('client_area_carts').upsert({
+            account_id: resolved.account.id,
+            agency_id: agencyId,
+            items: sanitizeTripItems(body.items),
+            updated_at: new Date().toISOString(),
+          }, { onConflict: 'account_id' })
+        }
+        const { data: cart } = await admin.from('client_area_carts')
+          .select('items').eq('account_id', resolved.account.id).maybeSingle()
+        return json({ items: sanitizeTripItems(cart?.items) })
       }
 
       if (action === 'profile') {

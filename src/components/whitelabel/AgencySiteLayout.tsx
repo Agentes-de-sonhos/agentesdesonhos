@@ -10,6 +10,7 @@ import { MessageCircle, MapPin, Menu, X, Phone, UserRound, Mail, Instagram, Chev
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { clientAreaHostname } from "@/lib/agencyDomains";
+import { TripCartProvider } from "@/components/whitelabel/TripCart";
 import { readClientAreaName } from "@/lib/clientAreaAccess";
 
 /**
@@ -853,7 +854,7 @@ export function AgencySiteLayout({
   return (
     <div className={`min-h-screen bg-background ${siteThemeRootClass(info.hostname)}`}>
       <AgencyBrandBar info={info} navOverride={navOverride} />
-      <main>{children}</main>
+      <TripCartProvider info={info}><main>{children}</main></TripCartProvider>
       {!noWhatsapp && isMundoSeoHost(info.hostname) && <AgencyAssistLauncher info={info} />}
       <AgencyFooter info={info} noWhatsapp={noWhatsapp} navOverride={navOverride} />
       {!noWhatsapp && !isMundoSeoHost(info.hostname) && <AgencyAssistLauncher info={info} />}

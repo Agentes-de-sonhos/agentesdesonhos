@@ -3078,6 +3078,36 @@ export type Database = {
         }
         Relationships: []
       }
+      client_area_carts: {
+        Row: {
+          account_id: string
+          agency_id: string
+          items: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          agency_id: string
+          items?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          agency_id?: string
+          items?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_area_carts_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "client_area_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       client_area_email_codes: {
         Row: {
           agency_id: string

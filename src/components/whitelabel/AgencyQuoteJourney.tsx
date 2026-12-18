@@ -22,6 +22,7 @@ import {
   EMPTY_CONTACT, REQUEST_SERVICES,
   mergeServiceValues, isMultiRoute, serviceByKey, validateContactStep,
   type ContactValues, type RequestField, type RequestService, type ServiceValues,
+  buildRequestSummary, resolveDestination,
 } from "@/lib/agencySiteRequests";
 import {
   applyRouteToContext, buildJourneyPayload, contextFromService, describeContext,
@@ -39,6 +40,8 @@ import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { focusNextField, useKeyboardInset, useRevealFocusedField } from "@/hooks/useKeyboardInsets";
 import { agencySiteHref } from "@/lib/agencyContextLink";
+import { notifyTripCartAdded, useTripCart } from "@/components/whitelabel/TripCart";
+import { newTripItemId } from "@/lib/tripCart";
 
 export const SERVICE_ICONS: Record<string, typeof Plane> = {
   aereo: Plane,
@@ -656,6 +659,29 @@ export function AgencyQuoteJourney({
     } catch { /* ignore */ }
   };
 
+  /**
+   * Cesta "Minha Viagem": guarda os serviços desta janela para enviar tudo
+   * junto depois, em vez de mandar agora. Só existe nos sites com a cesta ligada.
+   */
+  const tripCart = useTripCart();
+  const handleAddToTrip = () => {
+    if (!tripCart) return;
+    const now = new Date().toISOString();
+    const added = tripCart.add(entriesForPayload().map((entry) => {
+      const service = serviceByKey(entry.key, hostname);
+      const summary = buildRequestSummary(service, entry.values).replace(/^Serviço: [^|]*\|?\s*/, "");
+      return {
+        id: newTripItemId(), service_key: service.key, title: service.label,
+        summary, destination: resolveDestination(entry.values), added_at: now,
+      };
+    }));
+    notifyTripCartAdded(added, tripCart.openCart);
+    if (added > 0) {
+      resetJourney();
+      onOpenChange(false);
+    }
+  };
+
   /** Fechar a confirmação: limpa tudo, fecha a janela e volta para a home. */
   const handleSuccessClose = () => {
     resetJourney();
@@ -1036,6 +1062,17 @@ export function AgencyQuoteJourney({
             serviceStep
           )}
         </div>
+
+        {state !== "success" && tripCart && isLastStep && (
+          <div className="border-t border-border/50 bg-card px-5 pt-3 md:px-8">
+            <Button
+              type="button" variant="outline" className="min-h-11 w-full rounded-xl"
+              data-testid="wlq-add-to-trip" disabled={state === "submitting"} onClick={handleAddToTrip}
+            >
+              <Plus className="mr-2 h-4 w-4 shrink-0" /> Adicionar à minha viagem
+            </Button>
+          </div>
+        )}
 
         {state !== "success" && (
           <div className="flex items-center justify-between gap-3 border-t border-border/50 bg-card px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-8">

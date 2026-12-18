@@ -687,6 +687,13 @@
       "when": 1797598219129,
       "tag": "0097_client_area_clients_by_email",
       "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1797598644768,
+      "tag": "0098_client_area_carts",
+      "breakpoints": true
     }
   ]
 }
