@@ -88,3 +88,7 @@
 - [x] Ocultar contato repetido na cesta de quem entrou e manter identificação, consentimento e recuperação de carregamento.
 - [x] Usar somente adicionar à viagem nos serviços para clientes logados, preservando visitantes e outros sites; hotéis sem ação de cesta mantêm confirmação.
 - [x] Conferir regras (55 testes) e seguro/carro/cesta no computador e celular, com conta e envio simulados; revisão corrigida, nenhum pedido real criado.
+
+## Acesso do cliente visível e cesta sem cartão (Karibu)
+- [x] Retirar o cartão de identificação da cesta de quem entrou; visitante vê Entrar, Criar conta ou seguir sem conta.
+- [x] Área do Cliente em destaque no topo e no menu do celular, com saudação que acompanha entrada e saída.

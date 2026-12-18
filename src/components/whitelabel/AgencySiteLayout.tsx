@@ -12,22 +12,83 @@ import { useLocation } from "react-router-dom";
 import { clientAreaHostname } from "@/lib/agencyDomains";
 import { TripCartProvider } from "@/components/whitelabel/TripCart";
 import { tenantRequestHostname } from "@/lib/agencySlugRouting";
-import { readClientAreaName } from "@/lib/clientAreaAccess";
+import { CLIENT_AREA_SESSION_EVENT, readClientAreaAccount } from "@/lib/clientAreaAccess";
+import { tripCartEnabled } from "@/lib/tripCart";
 
 /**
  * Ao chegar na Home vinda de outra página com âncora (ex.: /#ingressos-orlando),
  * espera a seção ser montada e rola até ela, descontando o cabeçalho fixo.
  */
+/** Conta do cliente aberta neste site (só para o menu); acompanha entrada e saída sem recarregar. */
+function useClientAreaAccount(hostname: string) {
+  const read = () =>
+    typeof window === "undefined"
+      ? { signedIn: false, name: "" }
+      : readClientAreaAccount(tenantRequestHostname(
+          window.location.hostname, hostname, clientAreaHostname(window.location.hostname, window.location.search),
+        ));
+  const [account, setAccount] = useState(read);
+  useEffect(() => {
+    const update = () => setAccount(read());
+    update();
+    window.addEventListener("storage", update);
+    window.addEventListener(CLIENT_AREA_SESSION_EVENT, update);
+    return () => {
+      window.removeEventListener("storage", update);
+      window.removeEventListener(CLIENT_AREA_SESSION_EVENT, update);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hostname]);
+  return account;
+}
+
 /** "Área do Cliente" ou a saudação de quem já está com a conta aberta neste site. */
 function ClientAreaNavLabel({ hostname }: { hostname: string }) {
-  const [name] = useState(() =>
-    typeof window === "undefined"
-      ? ""
-      : readClientAreaName(tenantRequestHostname(
-          window.location.hostname, hostname, clientAreaHostname(window.location.hostname, window.location.search),
-        )),
-  );
+  const { name } = useClientAreaAccount(hostname);
   return <>{name ? `Olá, ${name}` : "Área do Cliente"}</>;
+}
+
+/**
+ * Acesso do cliente em destaque no topo (sites com a cesta "Minha Viagem").
+ * `compact` = ao lado do menu no celular; `menu` = primeiro item do menu aberto.
+ */
+function ClientAccountLink({ hostname, variant = "desktop", onNavigate }: {
+  hostname: string; variant?: "desktop" | "compact" | "menu"; onNavigate?: () => void;
+}) {
+  const { signedIn, name } = useClientAreaAccount(hostname);
+  const greeting = name ? `Olá, ${name}` : "Minha conta";
+  if (variant === "menu") {
+    return (
+      <a
+        href={agencySiteHref("/area-do-cliente")}
+        onClick={onNavigate}
+        data-testid="client-account-menu"
+        className="mb-1 mt-2 flex min-h-[56px] items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 px-4 py-2 text-foreground"
+      >
+        <UserRound className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+        <span className="min-w-0">
+          <span className="block truncate text-[15px] font-semibold">{signedIn ? greeting : "Área do Cliente"}</span>
+          <span className="block text-xs text-muted-foreground">
+            {signedIn ? "Você está conectado · ver minhas viagens e pedidos" : "Entrar ou criar conta"}
+          </span>
+        </span>
+      </a>
+    );
+  }
+  const compact = variant === "compact";
+  return (
+    <a
+      href={agencySiteHref("/area-do-cliente")}
+      data-testid={compact ? "client-account-compact" : "client-account-link"}
+      aria-label={signedIn ? `${greeting} — Área do Cliente` : "Área do Cliente — entrar ou criar conta"}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+        signedIn ? "border-primary bg-primary text-primary-foreground hover:opacity-90" : "border-primary/40 text-primary hover:bg-primary/5"
+      } ${compact ? "min-h-10 max-w-[8.5rem] px-3 text-xs" : "min-h-10 px-4 text-sm"}`}
+    >
+      <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="truncate">{signedIn ? greeting : compact ? "Entrar" : "Área do Cliente"}</span>
+    </a>
+  );
 }
 
 function useHashScroll() {
@@ -208,6 +269,8 @@ export function AgencyBrandBar({
     navAll.splice(before >= 0 ? before : navAll.length, 0, { label: AGENCY_HIGHLIGHTS_LABEL, to: "/#destinos" });
   }
 
+  /** Acesso do cliente em destaque: só nos sites com a cesta liberada (piloto). */
+  const accountHighlight = tripCartEnabled(info.hostname);
   const karibuHeader = ["karibuBriefing21", "karibuOfficial"].includes(resolveSiteProfile(info.hostname).key);
   const showMobileCadastur = isImmCadasturHostname(info.hostname) || karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial" || navProfile.key === "bagagemNaMaoOfficial";
 
@@ -281,12 +344,14 @@ export function AgencyBrandBar({
           </nav>
 
           <div className="hidden items-center gap-5 md:flex">
+            {accountHighlight ? <ClientAccountLink hostname={info.hostname} /> : (
             <a
               href={agencySiteHref("/area-do-cliente")}
               className="whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <ClientAreaNavLabel hostname={info.hostname} />
             </a>
+            )}
             {/paraisoviagens\.com$/i.test(info.hostname ?? "") ? (
               <div className="flex items-center gap-2.5">
                 <img src={iataTidsSeal.url} alt="Selo IATA TIDS — número 96303771" title="IATA 96303771" className="h-9 w-9 rounded-full object-contain" />
@@ -301,6 +366,11 @@ export function AgencyBrandBar({
             {showMobileCadastur && showCadastur(info.hostname) && (
               <div className="md:hidden">
                 <CadasturSeal hostname={info.hostname} className="h-6 w-auto object-contain" />
+              </div>
+            )}
+            {accountHighlight && (
+              <div className="md:hidden">
+                <ClientAccountLink hostname={info.hostname} variant="compact" />
               </div>
             )}
             <button
@@ -318,6 +388,7 @@ export function AgencyBrandBar({
         {open && (
           <div className={`border-t border-border/60 bg-background lg:hidden ${navAll.some((item) => item.children?.some((child) => child.children?.length)) ? "max-h-[70dvh] overflow-y-auto" : ""}`}>
             <nav className={`${siteContainer(true)} flex flex-col py-2`}>
+              {accountHighlight && <ClientAccountLink hostname={info.hostname} variant="menu" onNavigate={() => setOpen(false)} />}
               {navAll.map((l) => (
                 <div key={l.to} className="flex flex-col">
                   <a

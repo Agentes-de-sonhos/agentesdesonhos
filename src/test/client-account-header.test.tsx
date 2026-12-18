@@ -1,0 +1,61 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { AgencyBrandBar } from "@/components/whitelabel/AgencySiteLayout";
+import { clientAreaSessionKey, writeClientAreaName } from "@/lib/clientAreaAccess";
+import type { AgencyDomainInfo } from "@/lib/agencyDomains";
+
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: { functions: { invoke: vi.fn(async () => ({ data: null })) }, rpc: vi.fn(async () => ({ data: null })) },
+}));
+
+const karibu = "kaributurismo.com.br";
+const info = (hostname: string) => ({ hostname, agency_name: "Agência", user_id: "test", agency_slug: "agencia" }) as AgencyDomainInfo;
+function mount(hostname: string) {
+  return render(
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <MemoryRouter><AgencyBrandBar info={info(hostname)} /></MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
+beforeEach(() => { localStorage.clear(); });
+afterEach(cleanup);
+
+describe("acesso do cliente no topo do site", () => {
+  it("fica em destaque na Karibu, também ao lado do menu do celular e dentro dele", () => {
+    window.history.replaceState(null, "", `/?__agency_host=${karibu}`);
+    mount(karibu);
+    expect(screen.getByTestId("client-account-link")).toHaveTextContent("Área do Cliente");
+    expect(screen.getByTestId("client-account-compact")).toHaveTextContent("Entrar");
+    fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
+    expect(screen.getByTestId("client-account-menu")).toHaveTextContent("Entrar ou criar conta");
+  });
+
+  it("passa a saudar quem entrou e volta ao sair, sem recarregar a página", () => {
+    window.history.replaceState(null, "", `/?__agency_host=${karibu}`);
+    mount(karibu);
+    act(() => {
+      localStorage.setItem(clientAreaSessionKey(karibu), "simulated-session");
+      writeClientAreaName(karibu, "Fernando Nobre");
+    });
+    expect(screen.getByTestId("client-account-compact")).toHaveTextContent("Olá, Fernando");
+    expect(screen.getByTestId("client-account-link")).toHaveTextContent("Olá, Fernando");
+    act(() => {
+      localStorage.removeItem(clientAreaSessionKey(karibu));
+      writeClientAreaName(karibu, null);
+    });
+    expect(screen.getByTestId("client-account-compact")).toHaveTextContent("Entrar");
+  });
+
+  it("não muda o topo dos outros sites", () => {
+    const other = "bagagemnamao.com.br";
+    window.history.replaceState(null, "", `/?__agency_host=${other}`);
+    mount(other);
+    expect(screen.queryByTestId("client-account-link")).toBeNull();
+    expect(screen.queryByTestId("client-account-compact")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
+    expect(screen.queryByTestId("client-account-menu")).toBeNull();
+  });
+});

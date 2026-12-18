@@ -40,7 +40,7 @@ import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { focusNextField, useKeyboardInset, useRevealFocusedField } from "@/hooks/useKeyboardInsets";
 import { agencySiteHref } from "@/lib/agencyContextLink";
-import { notifyTripCartAdded, useTripCart, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { ClientAccountInvite, notifyTripCartAdded, useTripCart, useTripCartAccount } from "@/components/whitelabel/TripCart";
 import { newTripItemId } from "@/lib/tripCart";
 
 export const SERVICE_ICONS: Record<string, typeof Plane> = {
@@ -851,6 +851,7 @@ export function AgencyQuoteJourney({
 
   const contactStep = (
     <div>
+      <ClientAccountInvite className="mb-5" />
       <div className="grid gap-4 md:grid-cols-2">
         <div className="min-w-0 md:col-span-2">
           <Label htmlFor="wlq_lead_name" className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">

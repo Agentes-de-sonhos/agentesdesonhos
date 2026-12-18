@@ -32,7 +32,12 @@ afterEach(cleanup);
 describe("cesta da Karibu para quem entrou", () => {
   it("usa o contato da conta sem campos repetidos e só envia com autorização", async () => {
     localStorage.setItem(clientAreaSessionKey(host), "simulated-session"); mount(); await openCart();
-    await screen.findByText(profile.name);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Solicitar cotação completa" })).toBeEnabled());
+    // Sem cartão de identificação: quem entrou já sabe que está na própria conta.
+    expect(screen.queryByText("Solicitação vinculada à sua conta")).toBeNull();
+    expect(screen.queryByText(profile.name)).toBeNull();
+    expect(screen.queryByText(new RegExp(profile.email))).toBeNull();
+    expect(screen.queryByTestId("client-account-invite")).toBeNull();
     expect(screen.queryByLabelText("Nome completo")).toBeNull();
     expect(screen.queryByLabelText("WhatsApp")).toBeNull();
     expect(screen.queryByLabelText("E-mail")).toBeNull();
@@ -49,6 +54,30 @@ describe("cesta da Karibu para quem entrou", () => {
     expect(screen.getByLabelText("WhatsApp")).toBeVisible();
     expect(screen.getByLabelText("E-mail")).toBeVisible();
   });
+  it("convida o visitante a entrar, criar conta ou seguir sem conta", async () => {
+    invoke.mockImplementation(async (_name, { body }) => ({ data: body.action === "config" ? { self_signup: true } : { items: [] } }));
+    mount("www.kaributurismo.com.br"); await openCart();
+    const invite = screen.getByTestId("client-account-invite");
+    expect(invite).toHaveTextContent("continue como visitante");
+    expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute("href", expect.stringContaining("/area-do-cliente"));
+    expect(await screen.findByRole("link", { name: "Criar conta" })).toHaveAttribute("href", expect.stringContaining("criar=1"));
+    expect(screen.getByLabelText("Nome completo")).toBeVisible();
+  });
+  it("não oferece criar conta quando a agência não permite", async () => {
+    mount(); await openCart();
+    expect(screen.getByRole("link", { name: "Entrar" })).toBeVisible();
+    await waitFor(() => expect(invoke).toHaveBeenCalledWith("client-area-auth", expect.objectContaining({ body: expect.objectContaining({ action: "config" }) })));
+    expect(screen.queryByRole("link", { name: "Criar conta" })).toBeNull();
+  });
+  it("mantém os campos enquanto o cliente logado completa o contato que falta", async () => {
+    localStorage.setItem(clientAreaSessionKey(host), "simulated-session");
+    invoke.mockImplementation(async (_name, { body }) => ({ data: body.action === "profile" ? { profile: { name: "", email: "", phone: "" } } : { items: [] } }));
+    mount(); await openCart();
+    const name = await screen.findByLabelText("Nome completo");
+    fireEvent.change(name, { target: { value: "Cliente de Teste" } });
+    fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: "cliente@example.com" } });
+    expect(screen.getByLabelText("Nome completo")).toBeVisible();
+  });
   it("bloqueia envio se não carregar a conta e permite repetir", async () => {
     localStorage.setItem(clientAreaSessionKey(host), "simulated-session");
     invoke.mockImplementation(async (_name, { body }) => ({ data: body.action === "profile" ? null : { items: [] } }));
@@ -56,8 +85,7 @@ describe("cesta da Karibu para quem entrou", () => {
     expect(screen.getByRole("button", { name: "Solicitar cotação completa" })).toBeDisabled();
     invoke.mockImplementation(async (_name, { body }) => ({ data: body.action === "profile" ? { profile } : { items: [] } }));
     fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
-    await screen.findByText(profile.name);
-    expect(screen.getByRole("button", { name: "Solicitar cotação completa" })).toBeEnabled();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Solicitar cotação completa" })).toBeEnabled());
   });
   it("não libera cesta nem fluxo especial em outro site", () => {
     const other = "destinoscomaju.com.br";

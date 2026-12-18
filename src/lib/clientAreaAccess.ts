@@ -203,6 +203,21 @@ export function writeClientAreaName(hostname: string, name: string | null) {
   } catch {
     /* storage indisponível */
   }
+  // O menu do site acompanha a entrada e a saída sem recarregar a página.
+  try { window.dispatchEvent(new Event(CLIENT_AREA_SESSION_EVENT)); } catch { /* sem window */ }
+}
+
+/** Disparado no navegador quando a conta do cliente abre ou fecha neste site. */
+export const CLIENT_AREA_SESSION_EVENT = "ads-client-area-session";
+
+/** Só para o menu: há conta aberta neste site e qual o primeiro nome. O servidor valida a sessão. */
+export function readClientAreaAccount(hostname: string): { signedIn: boolean; name: string } {
+  try {
+    const signedIn = !!window.localStorage.getItem(clientAreaSessionKey(hostname));
+    return { signedIn, name: signedIn ? readClientAreaName(hostname) : "" };
+  } catch {
+    return { signedIn: false, name: "" };
+  }
 }
 
 /** A sessão é isolada por domínio: nunca compartilhada entre agências. */

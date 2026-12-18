@@ -238,7 +238,13 @@ export default function AgencyClientArea({
         const res = await supabase.functions.invoke("client-area-auth", {
           body: clientAreaAuthBody("config", hostname),
         });
-        if (!cancelled) setCanSignup((res?.data as any)?.self_signup === true);
+        if (cancelled) return;
+        const allowed = (res?.data as any)?.self_signup === true;
+        setCanSignup(allowed);
+        // Link "Criar conta" do site: abre direto o cadastro, só quando a agência permite.
+        if (allowed && new URLSearchParams(window.location.search).get("criar") === "1") {
+          setSelfService((current) => current ?? "signup");
+        }
       } catch {
         /* sem resposta: o cadastro próprio fica oculto */
       }

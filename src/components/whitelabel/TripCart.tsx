@@ -32,6 +32,8 @@ interface TripCartContextValue {
   add: (incoming: TripCartItem[]) => number;
   openCart: () => void;
   signedIn: () => boolean;
+  /** A agência permite criar conta pelo site? Uma consulta por visita. */
+  signupAllowed: () => Promise<boolean>;
 }
 
 const TripCartContext = createContext<TripCartContextValue | null>(null);
@@ -98,13 +100,22 @@ function EnabledTripCart({ info, children }: { info: AgencyDomainInfo; children:
     if (synced.current) void call("cart_save", { items });
   }, [items, hostname, call]);
 
+  const signupCheck = useRef<Promise<boolean> | null>(null);
+  const signupAllowed = useCallback(() => {
+    signupCheck.current ??= supabase.functions
+      .invoke("client-area-auth", { body: clientAreaAuthBody("config", sessionHost) })
+      .then((res) => (res?.data as any)?.self_signup === true)
+      .catch(() => false);
+    return signupCheck.current;
+  }, [sessionHost]);
+
   const add = useCallback((incoming: TripCartItem[]) => {
     const result = addTripItems(items, incoming);
     setItems(result.items);
     return result.added;
   }, [items]);
 
-  const value = useMemo(() => ({ items, add, openCart: () => setOpen(true), signedIn: () => !!readClientAreaToken(sessionHost) }), [items, add, sessionHost]);
+  const value = useMemo(() => ({ items, add, openCart: () => setOpen(true), signedIn: () => !!readClientAreaToken(sessionHost), signupAllowed }), [items, add, sessionHost, signupAllowed]);
 
   return (
     <TripCartContext.Provider value={value}>
@@ -145,6 +156,7 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
   const [logged, setLogged] = useState(false);
   const [profileState, setProfileState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [profileAttempt, setProfileAttempt] = useState(0);
+  const [accountComplete, setAccountComplete] = useState(false);
   const agency = agencyDisplayName(info);
 
   // Conta aberta: o contato vem do cadastro e o cliente não redigita nada.
@@ -165,14 +177,15 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
         phone: p.phone || "",
         email: p.email || "",
       }));
+      setAccountComplete(String(p.name || "").trim().length >= 2 && !!(String(p.phone || "").trim() || String(p.email || "").trim()));
       setProfileState("ready");
     }).catch(() => { if (!cancelled) setProfileState("error"); });
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, profileAttempt]);
 
-  const accountContactReady = logged && profileState === "ready" && contact.name.trim().length >= 2
-    && !!(contact.phone.trim() || contact.email.trim());
+  // Decidido ao carregar a conta: os campos não somem enquanto o cliente completa o que falta.
+  const accountContactReady = logged && profileState === "ready" && accountComplete;
 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -263,25 +276,13 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
             )}
 
             <form onSubmit={send} className="mt-2 grid gap-4 sm:grid-cols-2" noValidate>
-              {!logged && (
-                <p className="text-sm text-muted-foreground sm:col-span-2">
-                  Já tem conta?{" "}
-                  <a className="font-medium text-primary underline-offset-4 hover:underline" href={agencySiteHref("/area-do-cliente")}>
-                    Entre na Área do Cliente
-                  </a>{" "}
-                  para não precisar preencher seus dados.
-                </p>
-              )}
+              {!logged && <ClientAccountInvite className="sm:col-span-2" />}
               {logged && profileState === "loading" && <p role="status" className="sm:col-span-2 text-sm text-muted-foreground">Carregando os dados da sua conta…</p>}
               {logged && profileState === "error" && <div role="alert" className="sm:col-span-2 text-sm">
                 Não foi possível confirmar sua conta. Tente novamente ou entre na Área do Cliente.
                 <Button type="button" variant="outline" className="mt-2" onClick={() => setProfileAttempt(n => n + 1)}>Tentar novamente</Button>
               </div>}
-              {accountContactReady ? <div className="sm:col-span-2 rounded-xl bg-muted p-3 text-sm break-words">
-                <p className="text-muted-foreground">Solicitação vinculada à sua conta</p>
-                <p className="mt-1 font-medium">{contact.name}</p>
-                <p className="text-muted-foreground">{[contact.email, contact.phone].filter(Boolean).join(" · ")}</p>
-              </div> : (!logged || profileState === "ready") && <>
+              {!accountContactReady && (!logged || profileState === "ready") && <>
                 {logged && <p className="sm:col-span-2 text-sm text-muted-foreground">Complete os dados de contato que faltam para enviar sua solicitação.</p>}
               <div className="sm:col-span-2">
                 <Label htmlFor="tc-name">Nome completo</Label>
@@ -318,6 +319,41 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
         )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * Convite a quem ainda não entrou: entrar, criar conta (quando a agência
+ * permite) ou seguir como visitante. Não aparece nos sites sem a cesta nem
+ * para quem já está com a conta aberta.
+ */
+export function ClientAccountInvite({ className = "" }: { className?: string }) {
+  const cart = useTripCart();
+  const [canSignup, setCanSignup] = useState(false);
+  const logged = cart?.signedIn() ?? false;
+  const check = cart?.signupAllowed;
+  useEffect(() => {
+    if (!check || logged) return;
+    let cancelled = false;
+    void check().then((ok) => { if (!cancelled) setCanSignup(ok); });
+    return () => { cancelled = true; };
+  }, [check, logged]);
+  if (!cart || logged) return null;
+  return (
+    <div data-testid="client-account-invite" className={`rounded-xl border border-border bg-muted/40 p-4 ${className}`}>
+      <p className="text-sm font-semibold text-foreground">Já é cliente? Entre para não preencher seus dados.</p>
+      <div className={`mt-3 grid gap-2 ${canSignup ? "grid-cols-2" : ""}`}>
+        <Button asChild variant="outline" className="min-h-11">
+          <a href={agencySiteHref("/area-do-cliente")}>Entrar</a>
+        </Button>
+        {canSignup && (
+          <Button asChild variant="outline" className="min-h-11">
+            <a href={agencySiteHref("/area-do-cliente?criar=1")}>Criar conta</a>
+          </Button>
+        )}
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">Ou continue como visitante, informando seu contato abaixo.</p>
+    </div>
   );
 }
 
