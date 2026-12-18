@@ -7,6 +7,7 @@ import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { agencyContextHref } from "@/lib/agencyContextLink";
 import { siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
+import { JE_REVIEW_HOST } from "@/lib/jeViagensReview";
 import { useAgencySiteThemeOnBody } from "@/lib/agencySitePortalTheme";
 import { resolveAgencyHeaderBrandPreset, resolveAgencyLogoUrl } from "@/lib/agencySiteBrand";
 import { AgencyBrandBar, AgencyFooter } from "@/components/whitelabel/AgencySiteLayout";
@@ -182,6 +183,7 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
   const mundoSeo = !!mundoSeoPage(info.hostname, "/disney");
   const profile = resolveSiteProfile(info.hostname);
   const shopping = profile.key === "shoppingOfficial";
+  const jePreview = embedded && info.hostname === JE_REVIEW_HOST;
   useNoindex(!mundoSeo && profile.key !== "arenaOfficial");
   useEffect(() => { if (mundoSeo) return; document.title = `Walt Disney World Resort | ${info.agency_name ?? "Ingressos e hotéis"}`; }, [info.agency_name, mundoSeo]);
   return (
@@ -268,6 +270,22 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
           <div className={`${W} max-w-3xl`}>
             <Intro kicker={shopping ? "Antes de solicitar" : undefined} title="Dúvidas frequentes" />
             <div className="mt-10 space-y-3">{DISNEY_FAQ.map(([q, a]) => <details key={q} className="rounded-md border border-border bg-card p-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-sm leading-6 text-muted-foreground">{a}</p></details>)}</div>
+            {jePreview && (
+              <div className="mx-auto mt-16 max-w-2xl" data-je-disney-intro>
+                <img
+                  src="/je-viagens/ione-disney.png"
+                  alt="Ione, da JE Viagens, diante do Castelo da Cinderela"
+                  width={676}
+                  height={676}
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto mb-6 block h-44 w-44 rounded-full border-4 border-background object-cover object-center shadow-md md:h-56 md:w-56"
+                />
+                <Intro title="Oi, meu nome é Ione!">
+                  <p>Na JE Viagens, eu te ajudo a escolher os parques, os ingressos e a hospedagem para aproveitar o Walt Disney World no seu ritmo.</p>
+                </Intro>
+              </div>
+            )}
             <div className="mt-10 flex justify-center"><Button asChild size="lg" className="wl-disney-quote rounded-md"><a href="#ingressos">Solicitar cotação</a></Button></div>
           </div>
         </section>
