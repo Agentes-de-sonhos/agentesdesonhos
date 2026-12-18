@@ -152,21 +152,29 @@ export function DisneyTicketsConfigurator({ hostname }: { hostname: string }) {
     if (tv) { setErrs({ contact: tv }); return null; }
     if (!periodMode) return null;
     setErrs({});
-    const request = buildDisneyRequest({
-      themes, waters, events: eventIntents,
-      periodMode, arrival, departure, months, themeDays: themes.length && !daysHelp ? themeDays : null, themeDaysHelp: daysHelp,
-      hopper, waterVisits: waters.length ? waterVisits : null, lightningLane, hotelInterest,
-      tenPlus, kids, infants, ages: ages.map(Number), name: "", whatsapp: "", email: "",
-    });
+    // Resumo curto: cada item da cesta cabe em uma linha de 400 caracteres no pedido.
+    const choice: Record<Choice3, string> = { yes: "sim", no: "não", guidance: "quer orientação" };
+    const themeList = themes.length === DISNEY_THEME_PARKS.length ? `os ${themes.length} parques temáticos` : DISNEY_THEME_PARKS.filter((p) => themes.includes(p.id)).map((p) => p.name).join(", ");
+    const waterList = waters.length > 1 && waters.length === DISNEY_WATER_PARKS.length ? `os ${waters.length} parques aquáticos` : DISNEY_WATER_PARKS.filter((p) => waters.includes(p.id)).map((p) => p.name).join(", ");
+    const extras = [lightningLane ? "Lightning Lane: quer orientação" : "", hotelInterest ? "Interesse em hotel Disney" : ""].filter(Boolean);
+    const parts = (eventsText: string, extrasText: string[]) => [
+      `Período: ${periodText}`,
+      themes.length ? `Parques: ${themeList} (${daysHelp ? "dias a definir" : `${themeDays} ${themeDays === 1 ? "dia" : "dias"}`})` : "",
+      themes.length && hopper && hopperApplies(themes) ? `Troca no mesmo dia: ${choice[hopper]}` : "",
+      waters.length ? `Aquáticos: ${waterList} (${waterVisits} ${waterVisits === 1 ? "visita" : "visitas"})` : "",
+      eventsText,
+      `Viajantes: ${tenPlus} com 10+, ${kids} de 3 a 9, ${infants} menores de 3${ages.length ? ` (idades: ${ages.join(", ")})` : ""}`,
+      ...extrasText,
+    ].filter(Boolean).join(" | ");
+    const eventNames = eventIntents.length ? `Eventos: ${eventIntents.map((e) => e.name).join(", ")}` : "";
+    const eventCount = eventIntents.length ? `Eventos de interesse: ${eventIntents.length}` : "";
+    // Do mais completo ao mais compacto; o primeiro que cabe na linha do pedido vale.
+    const options = [parts(eventNames, extras), parts(eventCount, extras), parts(eventCount, extras.length ? ["Extras a combinar"] : [])];
     return {
-      service_key: request.service_key,
+      service_key: "ingressos",
       service_label: "Ingressos Disney",
-      destination: request.destination,
-      summary: [
-        request.summary.replace(/^Ingressos Walt Disney World \| /, ""),
-        lightningLane ? "Quer orientação sobre Lightning Lane" : "",
-        hotelInterest ? "Interesse em hotel Disney" : "",
-      ].filter(Boolean).join(" | "),
+      destination: "Orlando, Flórida",
+      summary: options.find((text) => text.length <= 360) ?? options[options.length - 1],
     };
   };
 

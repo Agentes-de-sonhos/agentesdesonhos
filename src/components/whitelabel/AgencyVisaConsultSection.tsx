@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { siteContainer } from "@/lib/agencySiteTheme";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(200),
@@ -35,6 +35,10 @@ export function AgencyVisaConsultSection({
   const [requestId] = useState(() => crypto.randomUUID());
   /** Quem entrou na conta só adiciona a consultoria à Minha Viagem; o envio é feito na cesta. */
   const accountCart = useTripCartAccount();
+  const tripRequest = () => ({
+    service_key: "pacotes", service_label: "Consultoria de visto americano", destination: "Estados Unidos",
+    summary: "Interesse: consultoria de visto americano (contato inicial)",
+  });
 
   const send = async () => {
     if (accountCart) return;
@@ -82,13 +86,11 @@ export function AgencyVisaConsultSection({
           ) : open && accountCart ? (
             <div className="grid gap-3 md:col-span-2 md:grid-cols-[1fr_auto] md:items-center">
               <p className="text-sm text-muted-foreground">Adicione a consultoria à Minha Viagem e envie junto dos outros serviços.</p>
-              <div className="md:w-72"><AddToTripButton onAdded={() => setOpen(false)} build={() => ({
-                service_key: "pacotes", service_label: "Consultoria de visto americano", destination: "Estados Unidos",
-                summary: "Interesse: consultoria de visto americano (contato inicial)",
-              })} /></div>
+              <div className="md:w-72"><AddToTripButton onAdded={() => setOpen(false)} build={tripRequest} /></div>
             </div>
           ) : open && (
             <div className="grid gap-3 md:col-span-2 md:grid-cols-3">
+              <ClientAccountInvite className="md:col-span-3" />
               <Input aria-label="Nome" placeholder="Nome" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               <Input aria-label="WhatsApp" placeholder="WhatsApp" inputMode="tel" value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} />
               <Input aria-label="E-mail (opcional)" placeholder="E-mail (opcional)" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
@@ -100,6 +102,7 @@ export function AgencyVisaConsultSection({
               <Button size="lg" onClick={send} disabled={state === "submitting"} className="w-full">
                 {state === "submitting" ? "Enviando..." : content.cta}
               </Button>
+              <div className="md:col-span-3 md:max-w-xs"><AddToTripButton disabled={state === "submitting"} onAdded={() => setOpen(false)} build={tripRequest} /></div>
               {(formError || error) && <p className="text-sm text-destructive md:col-span-3" role="alert">{formError ?? error}</p>}
             </div>
           )}

@@ -297,7 +297,7 @@ export function OfferRequestDialog({
       service_key: "pacotes",
       service_label: offer.title ?? "Oferta",
       destination: offer.destination ?? "",
-      summary: `Oferta publicada no site | ${Number(form.adults)} adulto(s), ${Number(form.children)} criança(s) | Cidade de saída: ${form.departure_city.trim()}`,
+      summary: `Oferta: ${offer.title ?? ""} | ${Number(form.adults)} adulto(s), ${Number(form.children)} criança(s) | Cidade de saída: ${form.departure_city.trim()}`,
       notes: form.notes,
     };
   };

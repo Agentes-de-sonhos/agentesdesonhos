@@ -530,7 +530,7 @@ export function AgencyRequestCenter({
                           service_key: service.key,
                           service_label: service.label,
                           destination: resolveDestination(values),
-                          summary: buildRequestSummary(service, values),
+                          summary: buildRequestSummary(service, values).replace(/^Serviço: [^|]*\|?\s*/, ""),
                           notes: contact.notes,
                         })}
                       />

@@ -36,7 +36,7 @@ export function AgencySportsRequestDialog({ hostname, event, onClose }: { hostna
   const accountCart = signedInCart && !presentation;
   const tripRequest = () => !event || !date ? null : {
     service_key: "ingressos", service_label: `Evento esportivo — ${event.title}`, destination: event.place ?? "",
-    summary: [`Data: ${date}`, event.place ? `Local: ${event.place}` : ""].filter(Boolean).join(" | "), notes: contact.notes.trim(),
+    summary: [`Evento: ${event.title}`, `Data: ${date}`, event.place ? `Local: ${event.place}` : ""].filter(Boolean).join(" | "), notes: contact.notes.trim(),
   };
   useEffect(() => { if (event) { setStep(1); setDate(event.fixedDate ?? ""); setContact(empty()); setHoneypot(""); reset(); } }, [event, reset]);
   const change = <K extends keyof CircuitContact>(k: K, v: CircuitContact[K]) => setContact(c => ({ ...c, [k]: v }));
