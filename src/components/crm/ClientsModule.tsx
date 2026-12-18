@@ -85,6 +85,7 @@ import { ImportContactsDialog } from "./ImportContactsDialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { AgencyCompaniesPanel } from "@/components/crm/AgencyCompaniesPanel";
 import { DocumentExpiryRadar } from "@/components/crm/DocumentExpiryRadar";
+import { Badge } from "@/components/ui/badge";
 import { ClientAreaAccessSection } from "@/components/crm/ClientAreaAccessSection";
 import { ClientDocumentsPanel } from "@/components/crm/TravelersSection";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -914,6 +915,11 @@ export function ClientsModule() {
 
                   <div className="md:justify-self-start">
                     <ClientStatusBadge status={client.status as ClientStatus} />
+                    {client.signup_source === "site" && (
+                      <Badge variant="outline" className="ml-2 whitespace-nowrap" data-testid="client-site-signup-badge">
+                        Cadastro pelo site
+                      </Badge>
+                    )}
                   </div>
 
                   <div

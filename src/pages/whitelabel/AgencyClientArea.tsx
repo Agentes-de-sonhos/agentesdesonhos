@@ -6,9 +6,12 @@ import { type AgencyDomainInfo } from "@/lib/agencyDomains";
 import { getWalletBrandStyle } from "@/lib/agencyColor";
 import { useNoindex } from "@/hooks/useNoindex";
 import {
-  RECOVERY_GUIDANCE, clientAreaAuthBody, isValidClientEmail, prefilledEmailFromSearch,
-  readClientAreaToken, validatePasswordInput, writeClientAreaToken,
+  clientAreaAuthBody, isValidClientEmail, prefilledEmailFromSearch,
+  readClientAreaToken, validatePasswordInput, writeClientAreaName, writeClientAreaToken,
 } from "@/lib/clientAreaAccess";
+import { ClientAreaSelfService, type SelfServiceMode } from "@/components/whitelabel/clientarea/ClientAreaSelfService";
+import { useClientAreaRequests } from "@/hooks/useClientAreaRequests";
+import { agencyDisplayName } from "@/lib/agencyDomains";
 import { type ClientAreaView, viewFromSearch } from "@/lib/clientAreaNav";
 import { ClientAreaLogin } from "@/components/whitelabel/clientarea/ClientAreaLogin";
 import { ClientAreaShell } from "@/components/whitelabel/clientarea/ClientAreaShell";
@@ -83,6 +86,7 @@ export default function AgencyClientArea({
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [recoveryNotice, setRecoveryNotice] = useState<string | null>(null);
+  const [selfService, setSelfService] = useState<SelfServiceMode | null>(null);
   const [view, setView] = useState<ClientAreaView>(() =>
     typeof window === "undefined" ? "inicio" : viewFromSearch(window.location.search));
   const [tripId, setTripId] = useState<string | null>(() =>
@@ -124,6 +128,7 @@ export default function AgencyClientArea({
       if (result?.client) {
         storeToken(result.token);
         setClient(result.client as SessionClient);
+        writeClientAreaName(hostname, (result.client as SessionClient).name);
       } else if (error && !result) {
         // Erro temporário (rede/função indisponível): NÃO descarta um token válido.
         setFormError("Não foi possível validar seu acesso agora. Tente novamente em instantes.");
@@ -162,6 +167,7 @@ export default function AgencyClientArea({
       }
       storeToken(result.token);
       setClient(result.client as SessionClient);
+      writeClientAreaName(hostname, (result.client as SessionClient).name);
       setPassword("");
       setRecoveryNotice(null);
       setView("inicio");
@@ -173,6 +179,7 @@ export default function AgencyClientArea({
   const logout = async () => {
     const stored = readClientAreaToken(hostname);
     writeClientAreaToken(hostname, null);
+    writeClientAreaName(hostname, null);
     setClient(null);
     setShowChange(false);
     setFormError(null);
@@ -214,25 +221,30 @@ export default function AgencyClientArea({
     }
   };
 
-  const recover = async () => {
-    if (!isValidClientEmail(email)) {
-      setFormError("Informe seu e-mail para solicitarmos o acesso.");
-      return;
-    }
+  /** Nova senha (ou primeiro acesso) por código enviado ao e-mail. */
+  const recover = () => {
     setFormError(null);
-    setBusy(true);
-    try {
-      const { data } = await supabase.functions.invoke("client-area-auth", {
-        body: clientAreaAuthBody("recovery", hostname, {
-          email: email.trim().toLowerCase(),
-        }),
-      });
-      // Nunca prometemos envio de e-mail: a orientação é falar com a agência.
-      setRecoveryNotice((data as any)?.message || RECOVERY_GUIDANCE);
-    } finally {
-      setBusy(false);
-    }
+    setRecoveryNotice(null);
+    setSelfService("recovery");
   };
+
+  /** A agência decide se visitantes podem criar a própria conta. */
+  const [canSignup, setCanSignup] = useState(false);
+  useEffect(() => {
+    if (!hostname || checking || client) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await supabase.functions.invoke("client-area-auth", {
+          body: clientAreaAuthBody("config", hostname),
+        });
+        if (!cancelled) setCanSignup((res?.data as any)?.self_signup === true);
+      } catch {
+        /* sem resposta: o cadastro próprio fica oculto */
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [hostname, checking, client]);
 
   /**
    * Minhas viagens (Etapa 3): uma única fonte segura alimenta a lista e o
@@ -273,6 +285,7 @@ export default function AgencyClientArea({
     },
   });
   const profile = useClientAreaProfile({ hostname, enabled: authenticated });
+  const requests = useClientAreaRequests({ hostname, enabled: authenticated });
   const opener = useClientAreaOpener(hostname);
 
   const openTrip = (id: string) => {
@@ -346,6 +359,26 @@ export default function AgencyClientArea({
         onToggleShow={() => setShowPassword((v) => !v)}
         onSubmit={login}
         onRecover={recover}
+        canSignup={canSignup}
+        onSignup={() => { setFormError(null); setSelfService("signup"); }}
+        panel={selfService ? (
+          <ClientAreaSelfService
+            key={selfService}
+            hostname={hostname}
+            mode={selfService}
+            initialEmail={email}
+            agencyName={agencyDisplayName(info)}
+            onBack={() => setSelfService(null)}
+            onAuthenticated={(token, next) => {
+              storeToken(token);
+              setClient(next);
+              writeClientAreaName(hostname, next.name);
+              setSelfService(null);
+              setPassword("");
+              setView("inicio");
+            }}
+          />
+        ) : undefined}
       />
       </div>
     );
@@ -369,6 +402,8 @@ export default function AgencyClientArea({
           tripsStatus={trips.status}
           highlight={highlight}
           onOpenTrip={openTrip}
+          requests={requests.requests}
+          requestsStatus={requests.status}
         />
       )}
       {view === "viagens" && (tripId ? (

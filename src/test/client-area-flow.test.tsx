@@ -7,9 +7,11 @@ import { readFileSync } from 'node:fs'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import type { AgencyDomainInfo } from '@/lib/agencyDomains'
-import { clientAreaAuthBody, agencyWhatsappLink, RECOVERY_GUIDANCE } from '@/lib/clientAreaAccess'
+import { clientAreaAuthBody, agencyWhatsappLink } from '@/lib/clientAreaAccess'
 
 const invoke = vi.fn()
+/** Chamada de uma ação específica (a tela também consulta a configuração do site). */
+const callFor = (action: string) => invoke.mock.calls.find((c) => c[1]?.body?.action === action)
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { functions: { invoke: (...args: unknown[]) => invoke(...args) } },
@@ -75,9 +77,9 @@ describe('login público', () => {
     fireEvent.change(screen.getByLabelText('Senha'), { target: { value: 'Sol-Coral-Norte-482731' } })
     fireEvent.click(screen.getByRole('button', { name: /Entrar/i }))
 
-    await waitFor(() => expect(invoke).toHaveBeenCalled())
-    const body = invoke.mock.calls[0][1].body
-    expect(invoke.mock.calls[0][0]).toBe('client-area-auth')
+    await waitFor(() => expect(callFor('login')).toBeTruthy())
+    const body = callFor('login')![1].body
+    expect(callFor('login')![0]).toBe('client-area-auth')
     expect(body.action).toBe('login')
     expect(body.hostname).toBe('localhost')
     expect(body.email).toBe('p@ex.com')
@@ -89,7 +91,8 @@ describe('login público', () => {
   it('não revalida sessão quando não há token guardado', async () => {
     renderPage()
     await waitFor(() => expect(screen.getByLabelText('E-mail')).toBeTruthy())
-    expect(invoke).not.toHaveBeenCalled()
+    expect(callFor('session')).toBeUndefined()
+    expect(callFor('login')).toBeUndefined()
   })
 
   it('revalida a sessão guardada enviando o hostname e aceita rotação de token', async () => {
@@ -98,8 +101,8 @@ describe('login público', () => {
       data: { client: { id: 'c1', name: 'Passageiro', email: 'p@ex.com' }, token: 'c'.repeat(64) },
     })
     renderPage()
-    await waitFor(() => expect(invoke).toHaveBeenCalled())
-    const body = invoke.mock.calls[0][1].body
+    await waitFor(() => expect(callFor('session')).toBeTruthy())
+    const body = callFor('session')![1].body
     expect(body.action).toBe('session')
     expect(body.hostname).toBe('localhost')
     await waitFor(() =>
@@ -108,23 +111,24 @@ describe('login público', () => {
 })
 
 describe('esqueci minha senha', () => {
-  it('envia hostname e mostra orientação real, sem prometer e-mail', async () => {
-    invoke.mockResolvedValue({ data: { ok: true, message: RECOVERY_GUIDANCE } })
+  it('abre a criação de nova senha por código e envia o hostname', async () => {
+    invoke.mockImplementation(async (_fn: string, opts: any) =>
+      opts.body.action === 'recovery_start' ? { data: { ok: true, message: 'Código enviado.' } } : { data: {} })
     renderPage()
     await waitFor(() => expect(screen.getByLabelText('E-mail')).toBeTruthy())
 
     fireEvent.change(screen.getByLabelText('E-mail'), { target: { value: 'p@ex.com' } })
     fireEvent.click(screen.getByRole('button', { name: /Esqueci minha senha/i }))
 
-    await waitFor(() => expect(invoke).toHaveBeenCalled())
-    const body = invoke.mock.calls[0][1].body
-    expect(body.action).toBe('recovery')
-    expect(body.hostname).toBe('localhost')
+    expect(await screen.findByRole('heading', { name: 'Criar nova senha' })).toBeTruthy()
+    expect((screen.getByLabelText('Seu e-mail') as HTMLInputElement).value).toBe('p@ex.com')
+    fireEvent.click(screen.getByRole('button', { name: /Enviar código/i }))
 
-    const notice = await screen.findByText(RECOVERY_GUIDANCE)
-    expect(notice).toBeTruthy()
-    expect(RECOVERY_GUIDANCE).not.toMatch(/enviamos|você receberá|verifique (sua|seu) (caixa|e-mail)/i)
-    expect(screen.getAllByRole('link', { name: /Falar com a agência/i }).length).toBeGreaterThan(0)
+    await waitFor(() => expect(invoke.mock.calls.some((c) => c[1].body.action === 'recovery_start')).toBe(true))
+    const body = invoke.mock.calls.find((c) => c[1].body.action === 'recovery_start')![1].body
+    expect(body.hostname).toBe('localhost')
+    expect(body.email).toBe('p@ex.com')
+    expect(await screen.findByLabelText('Código de verificação')).toBeTruthy()
   })
 })
 

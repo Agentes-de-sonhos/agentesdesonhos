@@ -452,6 +452,28 @@ export type Database = {
         }
         Relationships: []
       }
+      agency_client_area_settings: {
+        Row: {
+          agency_id: string
+          created_at: string
+          self_signup_enabled: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          agency_id: string
+          created_at?: string
+          self_signup_enabled?: boolean
+          updated_at?: string
+        }
+        Update: {
+          agency_id?: string
+          created_at?: string
+          self_signup_enabled?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       agency_community_settings: {
         Row: {
           agency_id: string
@@ -2962,6 +2984,7 @@ export type Database = {
           last_login_at: string | null
           login_count: number
           must_change_password: boolean
+          origin: string
           password_hash: string
           password_set_by: string
           password_updated_at: string
@@ -2980,6 +3003,7 @@ export type Database = {
           last_login_at?: string | null
           login_count?: number
           must_change_password?: boolean
+          origin?: string
           password_hash: string
           password_set_by?: string
           password_updated_at?: string
@@ -2997,6 +3021,7 @@ export type Database = {
           last_login_at?: string | null
           login_count?: number
           must_change_password?: boolean
+          origin?: string
           password_hash?: string
           password_set_by?: string
           password_updated_at?: string
@@ -3050,6 +3075,55 @@ export type Database = {
           details?: NonNullable<Json>
           id?: string
           user_agent?: string | null
+        }
+        Relationships: []
+      }
+      client_area_email_codes: {
+        Row: {
+          agency_id: string
+          attempts: number
+          code_hash: string | null
+          consumed_at: string | null
+          created_at: string
+          email_normalized: string
+          expires_at: string
+          id: string
+          payload: NonNullable<Json>
+          purpose: string
+          ticket_expires_at: string | null
+          ticket_hash: string | null
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          agency_id: string
+          attempts?: number
+          code_hash?: string | null
+          consumed_at?: string | null
+          created_at?: string
+          email_normalized: string
+          expires_at: string
+          id?: string
+          payload?: NonNullable<Json>
+          purpose: string
+          ticket_expires_at?: string | null
+          ticket_hash?: string | null
+          verified_at?: string | null
+        }
+        Update: {
+          agency_id?: string
+          attempts?: number
+          code_hash?: string | null
+          consumed_at?: string | null
+          created_at?: string
+          email_normalized?: string
+          expires_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          purpose?: string
+          ticket_expires_at?: string | null
+          ticket_hash?: string | null
+          verified_at?: string | null
         }
         Relationships: []
       }
@@ -3339,6 +3413,7 @@ export type Database = {
           phone: string | null
           phone_normalized: string | null
           referred_by: string | null
+          signup_source: string | null
           status: string | null
           subcategory_id: string | null
           travel_preferences: string | null
@@ -3366,6 +3441,7 @@ export type Database = {
           phone?: string | null
           phone_normalized?: never
           referred_by?: string | null
+          signup_source?: string | null
           status?: string | null
           subcategory_id?: string | null
           travel_preferences?: string | null
@@ -3392,6 +3468,7 @@ export type Database = {
           phone?: string | null
           phone_normalized?: never
           referred_by?: string | null
+          signup_source?: string | null
           status?: string | null
           subcategory_id?: string | null
           travel_preferences?: string | null
@@ -18390,7 +18467,22 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      client_area_clients_by_email: {
+        Args: { p_agency: string; p_email: string }
+        Returns: string[]
+      }
       client_area_domain_context: { Args: { _hostname: string }; Returns: Json }
+      client_area_self_signup: {
+        Args: {
+          p_agency: string
+          p_allow_create: boolean
+          p_email: string
+          p_name: string
+          p_password_hash: string
+          p_phone: string
+        }
+        Returns: Json
+      }
       clone_itinerary_for_trip: {
         Args: { p_source_itinerary_id: string; p_trip_id: string }
         Returns: string

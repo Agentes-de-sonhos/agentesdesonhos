@@ -15,6 +15,14 @@ import {
 } from "@/lib/clientAreaDocuments";
 import type { ClientAreaProfileData } from "@/hooks/useClientAreaDocuments";
 import { DocumentTripGroups } from "./ClientAreaDocumentList";
+import { agencySiteHref } from "@/lib/agencyContextLink";
+import { REQUEST_STAGE_LABEL, type ClientAreaRequest } from "@/hooks/useClientAreaRequests";
+
+/** Data curta (dd/mm/aaaa) de um instante salvo pelo servidor. */
+function shortDate(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("pt-BR");
+}
 import { ClientAreaSupportCard } from "./ClientAreaSupportCard";
 
 function SectionCard({
@@ -44,8 +52,11 @@ function highlightHeading(trip: ClientAreaTrip): string {
 
 /** Página inicial autenticada: acolhedora, verdadeira e sem dados fictícios. */
 export function ClientAreaHome({
-  info, clientName, onChangeView, tripsStatus, highlight, onOpenTrip,
+  info, clientName, onChangeView, tripsStatus, highlight, onOpenTrip, requests = [], requestsStatus = "ready",
 }: {
+  /** Pedidos enviados pelo site e ligados a este cliente. */
+  requests?: ClientAreaRequest[];
+  requestsStatus?: "loading" | "ready" | "error";
   info: AgencyDomainInfo;
   clientName: string | null;
   onChangeView: (v: ClientAreaView) => void;
@@ -105,6 +116,43 @@ export function ClientAreaHome({
               <MapPinned className="mr-2 h-4 w-4" aria-hidden="true" /> Minhas viagens
             </Button>
           </>
+        )}
+      </section>
+
+      <section aria-labelledby="ca-solicitacoes" className="rounded-3xl border border-border/60 bg-card p-6 shadow-sm md:p-8">
+        <h2 id="ca-solicitacoes" className="text-lg font-semibold text-foreground">Minhas solicitações</h2>
+        {requestsStatus === "loading" ? (
+          <p className="mt-2 text-sm text-muted-foreground">Carregando suas solicitações.</p>
+        ) : requestsStatus === "error" ? (
+          <p className="mt-2 text-sm text-muted-foreground">Não foi possível carregar suas solicitações agora.</p>
+        ) : requests.length === 0 ? (
+          <>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
+              Você ainda não enviou nenhum pedido. Navegue pelo site e solicite um orçamento: ele aparecerá aqui.
+            </p>
+            <Button asChild className="mt-4 min-h-11">
+              <a href={agencySiteHref("/")}>Pedir um orçamento</a>
+            </Button>
+          </>
+        ) : (
+          <ul className="mt-4 divide-y divide-border/60">
+            {requests.map((r) => (
+              <li key={r.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="break-words font-medium text-foreground">
+                    {r.items.length > 1
+                      ? `Minha viagem · ${r.items.length} itens`
+                      : r.service_label || r.items[0]?.title || "Solicitação"}
+                    {r.destination ? ` · ${r.destination}` : ""}
+                  </p>
+                  <p className="text-sm text-muted-foreground">Enviada em {shortDate(r.created_at)}</p>
+                </div>
+                <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                  {REQUEST_STAGE_LABEL[r.stage]}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 

@@ -673,6 +673,20 @@
       "when": 1797451165284,
       "tag": "0095_quotes_created_at_read_index",
       "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1797598099671,
+      "tag": "0096_client_area_self_service",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1797598219129,
+      "tag": "0097_client_area_clients_by_email",
+      "breakpoints": true
     }
   ]
 }

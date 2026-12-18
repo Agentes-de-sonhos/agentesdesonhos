@@ -26,6 +26,11 @@ interface LoginProps {
   onToggleShow: () => void;
   onSubmit: (e: React.FormEvent) => void;
   onRecover: () => void;
+  /** Quando a agência permite, mostra o caminho "Criar minha conta". */
+  canSignup?: boolean;
+  onSignup?: () => void;
+  /** Substitui o formulário de login (cadastro ou nova senha por código). */
+  panel?: React.ReactNode;
 }
 
 /**
@@ -35,7 +40,7 @@ interface LoginProps {
  */
 export function ClientAreaLogin({
   info, email, password, showPassword, busy, formError, recoveryNotice,
-  onEmail, onPassword, onToggleShow, onSubmit, onRecover,
+  onEmail, onPassword, onToggleShow, onSubmit, onRecover, canSignup, onSignup, panel,
 }: LoginProps) {
   const name = agencyDisplayName(info);
   const whatsapp = agencyWhatsappLink(
@@ -100,6 +105,7 @@ export function ClientAreaLogin({
 
         {/* Formulário */}
         <div className="order-2">
+          {panel ?? (
           <div className="rounded-3xl border border-border/60 bg-card p-6 shadow-sm md:p-8">
             <form onSubmit={onSubmit} className="space-y-5" noValidate>
               <div className="space-y-2">
@@ -156,6 +162,15 @@ export function ClientAreaLogin({
                   Esqueci minha senha
                 </Button>
               </div>
+
+              {canSignup && onSignup && (
+                <div className="border-t border-border/60 pt-5 text-center">
+                  <p className="text-sm text-muted-foreground">Ainda não tem acesso?</p>
+                  <Button type="button" variant="outline" size="lg" onClick={onSignup} disabled={busy} className="mt-3 min-h-12 w-full">
+                    Criar minha conta
+                  </Button>
+                </div>
+              )}
             </form>
 
             {recoveryNotice && (
@@ -171,6 +186,7 @@ export function ClientAreaLogin({
               </div>
             )}
           </div>
+          )}
 
         </div>
       </div>

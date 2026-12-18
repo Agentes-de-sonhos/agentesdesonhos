@@ -15,6 +15,8 @@ export interface ClientSubcategory {
 
 export interface Client {
   id: string;
+  /** 'site' quando o próprio cliente criou a conta na Área do Cliente do site. */
+  signup_source?: string | null;
   user_id: string;
   name: string;
   email: string | null;

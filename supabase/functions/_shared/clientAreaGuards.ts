@@ -445,6 +445,7 @@ export const AUDIT_ACTIONS = [
   'account_created', 'password_reset_by_agency', 'account_blocked', 'account_unblocked',
   'first_login', 'login_success', 'login_throttled', 'password_changed_by_client',
   'logout', 'recovery_requested', 'origin_throttled', 'session_rotated',
+  'account_self_created', 'account_self_linked', 'password_recovered_by_client', 'self_signup_needs_review',
 ] as const
 
 const FORBIDDEN_AUDIT_KEYS = [

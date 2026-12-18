@@ -114,7 +114,7 @@ describe('tela de login', () => {
     const error = await screen.findByRole('alert')
     expect(error.textContent).toMatch(/Informe seu e-mail e sua senha/i)
     expect(screen.getByLabelText('E-mail').getAttribute('aria-describedby')).toBe('ca-login-error')
-    expect(invoke).not.toHaveBeenCalled()
+    expect(invoke.mock.calls.some((c) => c[1]?.body?.action === 'login')).toBe(false)
   })
 })
 

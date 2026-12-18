@@ -51,6 +51,7 @@ import {
 } from '../_shared/clientAreaDocs.ts'
 import { checkRateLimit, getClientIP } from '../_shared/rate-limiter.ts'
 import { loadClientProfile } from '../_shared/clientAreaProfile.ts'
+import { SELF_SERVICE_ACTIONS, handleSelfService } from './selfService.ts'
 
 
 const BASE_HEADERS = {
@@ -428,9 +429,16 @@ Deno.serve(async (req) => {
       return json({ error: 'Muitas tentativas. Aguarde alguns segundos e tente novamente.' }, 429)
     }
 
+    // Cadastro próprio e recuperação por código (sem sessão).
+    if (SELF_SERVICE_ACTIONS.includes(action)) {
+      return await handleSelfService({
+        action, body, admin, agencyId, hostname, domain: domain!, originHash, userAgent, json, audit,
+      })
+    }
+
     const SESSION_ACTIONS = [
       'session', 'logout', 'change_password', 'trips', 'trip',
-      'documents', 'document_url', 'access_links', 'wallet_grant', 'profile',
+      'documents', 'document_url', 'access_links', 'wallet_grant', 'profile', 'requests',
     ]
     if (SESSION_ACTIONS.includes(action)) {
       const resolved = await resolveSession(body.token)
@@ -691,6 +699,37 @@ Deno.serve(async (req) => {
       }
 
       /** Perfil em modo consulta — a atualização é sempre pedida à agência. */
+      /**
+       * Minhas solicitações: pedidos enviados pelo site e ligados ao cliente da
+       * sessão. Só rótulos e itens informados pelo próprio cliente; nada do CRM.
+       */
+      if (action === 'requests') {
+        const { data: rows } = await admin
+          .from('agency_site_requests')
+          .select('id, created_at, service_key, service_label, destination, status, converted_quote_id, details')
+          .eq('client_id', resolved.account.client_id)
+          .order('created_at', { ascending: false })
+          .limit(50)
+        const rotated = await touchSession(resolved.session)
+        return json({
+          token: rotated ?? undefined,
+          requests: (rows ?? []).map((r: any) => ({
+            id: r.id,
+            created_at: r.created_at,
+            service_key: r.service_key,
+            service_label: r.service_label,
+            destination: r.destination,
+            stage: r.converted_quote_id ? 'quoted' : r.status === 'novo' ? 'sent' : 'reviewing',
+            items: Array.isArray(r.details?.items)
+              ? r.details.items.slice(0, 20).map((i: any) => ({
+                  service_key: String(i?.service_key ?? '').slice(0, 40),
+                  title: String(i?.title ?? '').slice(0, 200),
+                }))
+              : [],
+          })),
+        })
+      }
+
       if (action === 'profile') {
         const clientId = resolved.account.client_id
         if (!clientId) return json({ profile: null })

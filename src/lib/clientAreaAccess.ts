@@ -132,6 +132,10 @@ export const AUDIT_LABELS: Record<string, string> = {
   logout: "Saída do cliente",
   recovery_requested: "Recuperação de acesso solicitada",
   session_rotated: "Sessão renovada",
+  account_self_created: "Conta criada pelo cliente no site",
+  account_self_linked: "Primeiro acesso criado pelo cliente no site",
+  password_recovered_by_client: "Nova senha criada pelo cliente por código no e-mail",
+  self_signup_needs_review: "Cadastro pelo site aguardando conferência",
 };
 
 
@@ -176,6 +180,30 @@ export function buildAccessMessage(input: AccessMessageInput): string {
 // ─────────────────────────────────────────────────────────────
 // Sessão do cliente final (navegador)
 // ─────────────────────────────────────────────────────────────
+
+/** Primeiro nome de quem está com a conta aberta, só para saudação no menu do site. */
+export function clientAreaNameKey(hostname: string): string {
+  return `ads_client_area_name:${(hostname || "").trim().toLowerCase()}`;
+}
+
+export function readClientAreaName(hostname: string): string {
+  try {
+    if (!window.localStorage.getItem(clientAreaSessionKey(hostname))) return "";
+    return (window.localStorage.getItem(clientAreaNameKey(hostname)) || "").slice(0, 40);
+  } catch {
+    return "";
+  }
+}
+
+export function writeClientAreaName(hostname: string, name: string | null) {
+  try {
+    const first = (name || "").trim().split(/\s+/)[0] || "";
+    if (first) window.localStorage.setItem(clientAreaNameKey(hostname), first.slice(0, 40));
+    else window.localStorage.removeItem(clientAreaNameKey(hostname));
+  } catch {
+    /* storage indisponível */
+  }
+}
 
 /** A sessão é isolada por domínio: nunca compartilhada entre agências. */
 export function clientAreaSessionKey(hostname: string): string {
@@ -228,7 +256,16 @@ export type ClientAreaAuthAction =
   | "document_url"
   | "access_links"
   | "wallet_grant"
-  | "profile";
+  | "profile"
+  /** Cadastro próprio e nova senha por código enviado ao e-mail. */
+  | "config"
+  | "signup_start"
+  | "recovery_start"
+  | "code_verify"
+  | "signup_complete"
+  | "recovery_complete"
+  /** Solicitações enviadas pelo site e ligadas ao cliente da sessão. */
+  | "requests";
 
 /**
  * Corpo padrão de qualquer chamada à `client-area-auth`.

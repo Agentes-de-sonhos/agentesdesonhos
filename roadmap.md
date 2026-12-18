@@ -68,3 +68,12 @@
 - [x] Acelerar a ordenação de orçamentos e conferir o plano de leitura após a alteração (12,092 ms → 0,476 ms no teste de 100 linhas; não mede a página inteira).
 - [x] Conferir espera, recuperação e entrada normal com 17 testes e navegador na conta de Fernando, sem publicar.
 - [x] Corrigir o achado da revisão: cancelar a consulta inicial de papel travada antes de reiniciar, preservando o bloqueio durante a recuperação; conferido com teste integrado e navegador.
+
+## Área do Cliente com cadastro próprio e cesta "Minha Viagem" (piloto: Karibu)
+- [ ] Recuperação de senha e primeiro acesso por código no e-mail.
+- [ ] Criar minha conta (qualquer visitante, chave por agência) + etiqueta "Cadastro pelo site".
+- [ ] Botão Entrar/nome no menu, boas-vindas e "Minhas solicitações".
+- [ ] Cesta "Minha Viagem": botão fixo, itens, envio único e atendimento único no funil.
+- [ ] Ligar a cesta às páginas de produto, uma família por vez.
+- [ ] "Gerar orçamento" a partir do atendimento e status para o cliente.
+- [ ] Trocar o carrinho de Portugal (100 Limites) pela cesta comum.

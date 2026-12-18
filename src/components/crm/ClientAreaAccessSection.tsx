@@ -14,6 +14,7 @@ import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
+import { ClientAreaSignupToggle } from "@/components/crm/ClientAreaSignupToggle";
 import { useAgencyOwnerId } from "@/hooks/useAgencyOwnerId";
 import {
   AUDIT_LABELS, buildAccessMessage, clientAreaUrl, describeAccountStatus, formatDateTime,
@@ -418,6 +419,7 @@ export function ClientAreaAccessSection({ clientId, clientName, clientEmail }: P
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <ClientAreaSignupToggle agencyOwnerId={agencyOwnerId ?? null} />
     </div>
   );
 }

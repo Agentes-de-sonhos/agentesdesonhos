@@ -9,11 +9,23 @@ import { usePublicBlogStatus } from "@/hooks/usePublicBlog";
 import { MessageCircle, MapPin, Menu, X, Phone, UserRound, Mail, Instagram, ChevronDown, ChevronRight, Clock } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { clientAreaHostname } from "@/lib/agencyDomains";
+import { readClientAreaName } from "@/lib/clientAreaAccess";
 
 /**
  * Ao chegar na Home vinda de outra página com âncora (ex.: /#ingressos-orlando),
  * espera a seção ser montada e rola até ela, descontando o cabeçalho fixo.
  */
+/** "Área do Cliente" ou a saudação de quem já está com a conta aberta neste site. */
+function ClientAreaNavLabel() {
+  const [name] = useState(() =>
+    typeof window === "undefined"
+      ? ""
+      : readClientAreaName(clientAreaHostname(window.location.hostname, window.location.search)),
+  );
+  return <>{name ? `Olá, ${name}` : "Área do Cliente"}</>;
+}
+
 function useHashScroll() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -269,7 +281,7 @@ export function AgencyBrandBar({
               href={agencySiteHref("/area-do-cliente")}
               className="whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              Área do Cliente
+              <ClientAreaNavLabel />
             </a>
             {/paraisoviagens\.com$/i.test(info.hostname ?? "") ? (
               <div className="flex items-center gap-2.5">
