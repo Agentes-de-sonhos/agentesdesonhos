@@ -2,7 +2,6 @@ import { JE_DISNEY_CRUISE_PATH, JE_PARTNERS, JE_PHOTO_CREDITS, JE_REVIEW_HOST } 
 import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
 import { DREAM_TRIP_PREVIEW_JOB_ID, DREAM_TRIP_PREVIEW_INFO, buildDreamTripPreview } from "@/lib/dreamTripBriefingPreview";
 import { KARIBU_DESTINATION_CREDITS, KARIBU_TRAVEL_HIGHLIGHTS } from "@/lib/karibuTravelHighlights";
-import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import { STANDARD_HEADER_NAV, STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { MUNDO_NOVEMBER_CAMPAIGN_PATH, MUNDO_NOVEMBER_CAMPAIGN_PUBLIC } from "@/lib/mundoNovemberCampaign";
 import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
@@ -3273,7 +3272,7 @@ export const JE_VIAGENS_PREVIEW_INFO: AgencyDomainInfo = {
   user_id: "00000000-0000-0000-0000-00000000ad30",
   agency_slug: "", public_slug: null, hostname: JE_VIAGENS_PREVIEW_HOST, is_primary: false,
   agency_name: "JE VIAGENS", owner_name: "JE VIAGENS",
-  logo_url: jeLogo.url, cover_image_url: null,
+  logo_url: "/je-viagens/logo-je-viagens.png", cover_image_url: null,
   primary_color: "#164f76", secondary_color: "#39b7d4",
   tertiary_color: deriveTertiaryColor("#164f76"), secondary_auto: false, tertiary_auto: false,
   on_secondary_color: null, phone: null, city: "Santo André", state: "SP",
