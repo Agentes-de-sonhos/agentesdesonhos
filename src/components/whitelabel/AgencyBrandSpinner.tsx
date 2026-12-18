@@ -21,7 +21,6 @@ import dricaLogo from "@/assets/ads-preview/briefing-16-v1-logo.png.asset.json";
 import innovatiLogo from "@/assets/ads-preview/briefing-24-v1-logo.png.asset.json";
 import immLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
 import bardelliLogo from "@/assets/ads-preview/briefing-18-v1-logo.jpg.asset.json";
-import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import arenaOpeningLogo from "@/assets/whitelabel/arena-travel-opening-white.png.asset.json";
 
 const KARIBU_PREVIEW_HOST = "briefing-21-v1.preview.local";
@@ -48,7 +47,7 @@ const SPINNER_MARK_BY_HOSTNAME: Record<string, string> = {
   "briefing-27-v1.preview.local": "/viaje-na-magia/logo.webp",
   "viajenamagia.com.br": "/viaje-na-magia/logo.webp",
   "www.viajenamagia.com.br": "/viaje-na-magia/logo.webp",
-  "briefing-30-v1.preview.local": jeLogo.url,
+  "briefing-30-v1.preview.local": "/je-viagens/logo-je-viagens.png",
   "briefing-22-v1.preview.local": pristurLogo.url,
   "pristur.com.br": pristurLogo.url,
   "www.pristur.com.br": pristurLogo.url,

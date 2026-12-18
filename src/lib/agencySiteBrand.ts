@@ -31,14 +31,13 @@ import dricaFavicon from "@/assets/whitelabel/favicon-drica-viagens-2.png.asset.
 import bardelliFavicon from "@/assets/whitelabel/favicon-bardelli-viagens.png.asset.json";
 import immLogo from "@/assets/whitelabel/logo-imm-viagens.png.asset.json";
 import pristurLogo from "@/assets/whitelabel/logo-pristur.png.asset.json";
-import jeLogo from "@/assets/whitelabel/je-viagens-logo.png.asset.json";
 import arenaLogo from "@/assets/ads-preview/briefing-23-v1-logo.jpeg.asset.json";
 
 const LOGO_BY_HOSTNAME: Record<string, string> = {
   /** Viaje na Magia — logotipo aprovado na prévia (briefing 27). */
   "viajenamagia.com.br": "/viaje-na-magia/logo.webp",
   "www.viajenamagia.com.br": "/viaje-na-magia/logo.webp",
-  "briefing-30-v1.preview.local": jeLogo.url,
+  "briefing-30-v1.preview.local": "/je-viagens/logo-je-viagens.png",
   "briefing-22-v1.preview.local": pristurLogo.url,
   "pristur.com.br": pristurLogo.url,
   "www.pristur.com.br": pristurLogo.url,
