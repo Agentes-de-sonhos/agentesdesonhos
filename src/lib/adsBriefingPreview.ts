@@ -3382,6 +3382,8 @@ export const JE_VIAGENS_OFFICIAL_PROFILE: AgencySiteProfile = {
   ...JE_VIAGENS_PREVIEW_PROFILE,
   key: "jeViagensOfficial",
   presentation: false,
+  hideHeaderBlog: true,
+  headerNav: STANDARD_HEADER_NAV.filter(({ to }) => to !== "/blog"),
   faq: JE_VIAGENS_PREVIEW_PROFILE.faq?.filter(({ q }) => !q.startsWith("Posso reservar")).map((entry) => entry.q === "Como entrar em contato?" ? { ...entry, a: "Fale com a JE Viagens pelo WhatsApp ou envie uma solicitação pelo site." } : entry),
   seo: { title: "JE Viagens | Roteiros, Orlando e cruzeiros", description: "Atendimento personalizado com Ione Sperandio Eugênio em Santo André, SP. Planeje viagens, cruzeiros e roteiros sob medida." },
 };
