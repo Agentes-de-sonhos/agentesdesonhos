@@ -6,6 +6,7 @@ import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { agencyContextHref } from "@/lib/agencyContextLink";
 import { siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { isJuUniversalProfile } from "@/lib/universalLandingAccess";
+import { JE_REVIEW_HOST } from "@/lib/jeViagensReview";
 import { useAgencySiteThemeOnBody } from "@/lib/agencySitePortalTheme";
 import { resolveAgencyHeaderBrandPreset, resolveAgencyLogoUrl } from "@/lib/agencySiteBrand";
 import { AgencyBrandBar, AgencyFooter } from "@/components/whitelabel/AgencySiteLayout";
@@ -170,6 +171,7 @@ export default function UniversalLandingPage({ info, noindex = false, embedded =
   const agency = info.agency_name ?? "nossa equipe";
   const profile = resolveSiteProfile(info.hostname);
   const shopping = profile.key === "shoppingOfficial";
+  const jePreview = embedded && noindex && info.hostname === JE_REVIEW_HOST;
   return (
     <div className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
       {!noindex && !mundoSeoPage(info.hostname, "/universal") && <SEO exactTitle title={`Universal Orlando Resort | ${info.agency_name ?? "Ingressos e hotéis"}`} description="Ingressos, parques, hotéis, CityWalk e eventos especiais da Universal Orlando Resort com consultoria personalizada." image={UNIVERSAL_HERO[2].image} />}
@@ -256,8 +258,26 @@ export default function UniversalLandingPage({ info, noindex = false, embedded =
         <section className="bg-background py-16 md:py-24">
           <div className={`${contentWidth} max-w-3xl text-center`}>
             {shopping && <p data-universal-kicker className="mb-3 text-xs font-bold uppercase tracking-[0.18em]">Planeje sua visita</p>}
-            <h2 className={heading}>Universal com quem conhece cada detalhe</h2>
-            <p className={`mt-5 ${body}`}>Quantos dias reservar, quais parques combinar, quando vale o Express Pass e qual hotel faz sentido para o seu grupo: {agency} ajuda você a planejar a Universal no seu ritmo.</p>
+            {jePreview ? (
+              <div className="mx-auto max-w-2xl" data-je-universal-intro>
+                <img
+                  src="/je-viagens/ione-universal.png"
+                  alt="Ione, da JE Viagens, na entrada do Universal Epic Universe"
+                  width={467}
+                  height={467}
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto mb-6 block h-44 w-44 rounded-full border-4 border-background object-cover object-center shadow-md md:h-56 md:w-56"
+                />
+                <h2 className={heading}>Oi, meu nome é Ione!</h2>
+                <p className={`mt-5 ${body}`}>Na JE Viagens, eu te ajudo a montar sua viagem à Universal Orlando. Vamos escolher os parques, os ingressos e a hospedagem que fazem sentido para o seu grupo, no seu ritmo.</p>
+              </div>
+            ) : (
+              <>
+                <h2 className={heading}>Universal com quem conhece cada detalhe</h2>
+                <p className={`mt-5 ${body}`}>Quantos dias reservar, quais parques combinar, quando vale o Express Pass e qual hotel faz sentido para o seu grupo: {agency} ajuda você a planejar a Universal no seu ritmo.</p>
+              </>
+            )}
             {(() => {
               const msg = "Olá! Quero planejar minha viagem para a Universal Orlando Resort.";
               if (isJuUniversalProfile(info.hostname)) return <div className="mt-8 flex justify-center"><WaButton label="Planejar minha Universal" message={msg} /></div>;
