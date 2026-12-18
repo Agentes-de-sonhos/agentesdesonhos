@@ -85,17 +85,28 @@ export default function ClubMedSnowResortPage({ info, slugOverride }: { info: Ag
     location: g?.lat != null && g?.lng != null ? { lat: g.lat, lng: g.lng, mapsUrl: g.mapsUrl ?? "" } : undefined,
   }), [r, g]);
 
-  const onSubmitQuote = useCallback(async (req: HotelQuoteRequest) => {
-    if (!r) return;
+  const describeQuote = useCallback((req: HotelQuoteRequest) => {
     const kids = req.childrenAges.length;
     const pax = `${req.adults} adulto(s)` + (kids ? ` e ${kids} criança(s) (${req.childrenAges.join(", ")} anos)` : "");
     const period = `${fmt(req.checkIn)} a ${fmt(req.checkOut)}`;
     const nivel = req.extras?.nivel_esqui || "não informado";
     const interesse = req.extras?.interesse_neve || "não informado";
-    const destination = [r.name, r.village, r.country].filter(Boolean).join(" · ");
+    const destination = r ? [r.name, r.village, r.country].filter(Boolean).join(" · ") : "";
+    return {
+      kids, nivel, interesse, destination,
+      request: {
+        service_key: "hospedagem", service_label: "Hospedagem", destination,
+        summary: `Serviços solicitados: Hospedagem | Club Med na neve: ${r?.name ?? ""} | Período: ${period} | Viajantes: ${pax} | Nível: ${nivel} | Interesse: ${interesse}`,
+      },
+    };
+  }, [r]);
+  const tripRequest = useCallback((req: HotelQuoteRequest) => describeQuote(req).request, [describeQuote]);
+
+  const onSubmitQuote = useCallback(async (req: HotelQuoteRequest) => {
+    if (!r) return;
+    const { kids, nivel, interesse, destination, request } = describeQuote(req);
     const res = await submit({
-      service_key: "hospedagem", service_label: "Hospedagem", destination,
-      summary: `Serviços solicitados: Hospedagem | Club Med na neve: ${r.name} | Período: ${period} | Viajantes: ${pax} | Nível: ${nivel} | Interesse: ${interesse}`,
+      ...request,
       notes: `Solicitação pela página Club Med na neve — ${r.name}.`,
       lead_name: req.contact.name, lead_phone: req.contact.whatsapp, lead_email: req.contact.email,
       preferred_channel: "WhatsApp", best_time: "Qualquer horário", consent: true, consent_version: "v1",
@@ -107,7 +118,7 @@ export default function ClubMedSnowResortPage({ info, slugOverride }: { info: Ag
       },
     });
     if ("error" in res) throw new Error("Não foi possível enviar agora. Tente novamente.");
-  }, [r, submit]);
+  }, [r, submit, describeQuote]);
 
   return (
     <div className="bg-background px-4 py-8 md:py-12">
@@ -116,7 +127,7 @@ export default function ClubMedSnowResortPage({ info, slugOverride }: { info: Ag
         {hotel && r ? (
           <div className="mt-4">
             {r.status !== "confirmado" && <p className="mb-4 rounded-xl bg-muted p-3 text-sm">Disponibilidade a confirmar com a agência{r.statusNote ? `: ${r.statusNote}` : "."}</p>}
-            <HotelDetailsView hotel={hotel} onSubmitQuote={onSubmitQuote} quoteExtras={SNOW_QUOTE_EXTRAS}>
+            <HotelDetailsView hotel={hotel} onSubmitQuote={onSubmitQuote} quoteExtras={SNOW_QUOTE_EXTRAS} quoteTripRequest={tripRequest}>
               <ResortSections r={r} />
             </HotelDetailsView>
           </div>

@@ -10,6 +10,7 @@ import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { circuitRequestPayload, validCircuitContact, type CircuitContact } from "@/lib/circuits/presentation";
 import type { CircuitTour } from "@/lib/circuits";
 import { agencySiteHref } from "@/lib/agencyContextLink";
+import { AddToTripButton } from "@/components/whitelabel/TripCart";
 
 const emptyContact = (): CircuitContact => ({ name: "", phone: "", email: "", adults: 1, children: 0, notes: "", consent: false });
 const maskPhone = (raw: string) => {
@@ -62,6 +63,7 @@ export function CircuitQuoteDialog({ hostname, circuit, departure, onClose }: { 
         {presentation && <p role="status" className="text-sm text-muted-foreground">Apresentação: nenhum dado será enviado.</p>}
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <Button type="submit" size="lg" className="circuit-quote-action w-full" disabled={!validCircuitContact(contact) || state === "submitting" || presentation}>{state === "submitting" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Solicitar orçamento</Button>
+        {!presentation && <AddToTripButton disabled={state === "submitting"} onAdded={onClose} build={() => departure ? circuitRequestPayload(circuit, departure.date, contact, "") : null} />}
       </form>}
     </DialogContent>
   </Dialog>;

@@ -155,8 +155,9 @@ export function ReviewsCarousel({ reviews }: { reviews: HotelReview[] }) {
 }
 
 export function HotelDetailsView({
-  hotel, onSubmitQuote, previewMode, quoteWhatsappUrl, quoteExtras, children,
+  hotel, onSubmitQuote, previewMode, quoteWhatsappUrl, quoteExtras, quoteTripRequest, children,
 }: {
+  quoteTripRequest?: (req: HotelQuoteRequest) => { service_key: string; service_label: string; destination: string; summary: string };
   quoteExtras?: { key: string; label: string; options: string[] }[];
   /** Seções adicionais na coluna principal (ex.: benefícios de neve). */
   children?: React.ReactNode;
@@ -181,7 +182,7 @@ export function HotelDetailsView({
 
       <HotelGallery photos={hotel.photos} hotelName={hotel.name} credit={hotel.galleryCredit} />
 
-      <HotelQuoteBox hotelSlug={hotel.slug} hotelName={hotel.name} onSubmit={onSubmitQuote} previewMode={previewMode} whatsappUrl={quoteWhatsappUrl} extras={quoteExtras} />
+      <HotelQuoteBox hotelSlug={hotel.slug} hotelName={hotel.name} onSubmit={onSubmitQuote} previewMode={previewMode} whatsappUrl={quoteWhatsappUrl} extras={quoteExtras} tripRequest={quoteTripRequest} />
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0 flex flex-col gap-8">

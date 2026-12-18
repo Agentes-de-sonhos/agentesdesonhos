@@ -115,3 +115,31 @@ export function tripItemsFromDetails(details: unknown): string[] {
     .map(([, v]) => String(v).slice(0, 400))
     .slice(0, TRIP_CART_MAX_ITEMS)
 }
+
+/**
+ * Agrupa as linhas `item_N` de um pedido por tipo de serviço, na ordem em que
+ * chegaram, para o atendimento da agência ler um bloco por tipo.
+ */
+export function groupTripItemLines(lines: string[]): { label: string; items: string[] }[] {
+  const labels = Object.values(TRIP_CART_SERVICE_LABELS)
+  const groups: { label: string; items: string[] }[] = []
+  for (const raw of lines) {
+    const line = String(raw ?? '').trim()
+    if (!line) continue
+    const label = labels.find((l) => line === l || line.startsWith(`${l}: `) || line.startsWith(`${l} — `)) ?? 'Outros'
+    const rest = label === 'Outros' ? line : line.slice(label.length).replace(/^(: | — )/, '').trim()
+    let group = groups.find((g) => g.label === label)
+    if (!group) { group = { label, items: [] }; groups.push(group) }
+    group.items.push(rest || label)
+  }
+  return groups
+}
+
+/**
+ * Etapa mostrada ao cliente em "Minhas solicitações". "Orçamento disponível"
+ * só vale com o orçamento publicado pela agência; rascunho segue "em análise".
+ */
+export function clientRequestStage(status: unknown, hasQuote: boolean, quotePublished: boolean): 'sent' | 'reviewing' | 'quoted' {
+  if (hasQuote && quotePublished) return 'quoted'
+  return hasQuote || status !== 'novo' ? 'reviewing' : 'sent'
+}

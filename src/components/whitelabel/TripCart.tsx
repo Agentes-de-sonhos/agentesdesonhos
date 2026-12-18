@@ -6,7 +6,7 @@
  * Liberada por site em `tripCartEnabled` (lista exata de hosts).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Loader2, ShoppingBag, Trash2 } from "lucide-react";
+import { Check, Loader2, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -22,7 +22,8 @@ import { agencySiteHref } from "@/lib/agencyContextLink";
 import { clientAreaAuthBody, readClientAreaToken } from "@/lib/clientAreaAccess";
 import {
   TRIP_CART_MAX_ITEMS, TRIP_CART_SERVICE_LABELS, type TripCartItem, addTripItems, buildTripCartPayload,
-  mergeTripCarts, readTripCart, sanitizeTripItems, tripCartEnabled, writeTripCart,
+  mergeTripCarts, readTripCart, sanitizeTripItems, tripCartEnabled, tripItemFromRequest, writeTripCart,
+  type TripRequestLike,
 } from "@/lib/tripCart";
 
 interface TripCartContextValue {
@@ -301,4 +302,39 @@ export function notifyTripCartAdded(added: number, openCart: () => void) {
   } else {
     toast.error(`Sua viagem já tem ${TRIP_CART_MAX_ITEMS} itens. Envie a cotação ou remova algum item.`);
   }
+}
+
+/**
+ * Botão "Adicionar à minha viagem" das janelas de pedido. Não aparece nos
+ * sites sem a cesta. `build` devolve o mesmo pedido que a página enviaria
+ * (sem contato) ou `null` quando ainda falta algum dado da viagem — nesse
+ * caso a própria página mostra o que falta.
+ */
+export function AddToTripButton({ build, onAdded, className, disabled }: {
+  build: () => TripRequestLike | null | undefined;
+  onAdded?: () => void;
+  className?: string;
+  disabled?: boolean;
+}) {
+  const cart = useTripCart();
+  if (!cart) return null;
+  return (
+    <button
+      type="button"
+      data-testid="add-to-trip"
+      disabled={disabled}
+      className={className ?? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"}
+      onClick={() => {
+        const request = build();
+        if (!request) return;
+        const item = tripItemFromRequest(request);
+        if (!item) return;
+        const added = cart.add([item]);
+        notifyTripCartAdded(added, cart.openCart);
+        if (added > 0) onAdded?.();
+      }}
+    >
+      <Plus className="h-4 w-4 shrink-0" aria-hidden="true" /> Adicionar à minha viagem
+    </button>
+  );
 }

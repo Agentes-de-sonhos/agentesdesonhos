@@ -51,7 +51,7 @@ import {
 import { checkRateLimit, getClientIP } from '../_shared/rate-limiter.ts'
 import { loadClientProfile } from '../_shared/clientAreaProfile.ts'
 import { SELF_SERVICE_ACTIONS, handleSelfService } from './selfService.ts'
-import { sanitizeTripItems, tripItemsFromDetails } from '../_shared/tripCart.ts'
+import { clientRequestStage, sanitizeTripItems, tripItemsFromDetails } from '../_shared/tripCart.ts'
 
 
 const BASE_HEADERS = {
@@ -710,16 +710,35 @@ Deno.serve(async (req) => {
           .eq('client_id', resolved.account.client_id)
           .order('created_at', { ascending: false })
           .limit(50)
+        // "Orçamento disponível" só depois que a agência publica o orçamento;
+        // rascunho continua como "em análise" e nunca expõe link.
+        const quoteIds = [...new Set((rows ?? []).map((r: any) => r.converted_quote_id).filter(Boolean))]
+        const published = new Map<string, string | null>()
+        if (quoteIds.length) {
+          const { data: quotes } = await admin
+            .from('quotes')
+            .select('id, status, public_access_code, user_id')
+            .in('id', quoteIds)
+            .eq('user_id', agencyId)
+          for (const q of quotes ?? []) {
+            if (q.status === 'published') published.set(q.id, q.public_access_code || null)
+          }
+        }
         return json({
-          requests: (rows ?? []).map((r: any) => ({
-            id: r.id,
-            created_at: r.created_at,
-            service_key: r.service_key,
-            service_label: r.service_label,
-            destination: r.destination,
-            stage: r.converted_quote_id ? 'quoted' : r.status === 'novo' ? 'sent' : 'reviewing',
-            items: tripItemsFromDetails(r.details),
-          })),
+          requests: (rows ?? []).map((r: any) => {
+            const quoted = !!r.converted_quote_id && published.has(r.converted_quote_id)
+            const code = quoted ? published.get(r.converted_quote_id) : null
+            return {
+              id: r.id,
+              created_at: r.created_at,
+              service_key: r.service_key,
+              service_label: r.service_label,
+              destination: r.destination,
+              stage: clientRequestStage(r.status, !!r.converted_quote_id, quoted),
+              quote_path: code && /^[A-Za-z0-9_-]{4,64}$/.test(code) ? `/orcamento/${code}` : null,
+              items: tripItemsFromDetails(r.details),
+            }
+          }),
         })
       }
 

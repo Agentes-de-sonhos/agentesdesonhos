@@ -8,6 +8,7 @@ import type { CruiseShipContent } from "@/lib/cruiseShips/types";
 import { buildItineraryGroups, dateLabel, variantCalls, variantMonths, withCurrentSailingDates, type ItineraryGroup } from "@/lib/cruiseShips/itineraryGroups";
 import { cruiseQuotePayload, HELP_LABEL, validCruiseQuote, type CruiseQuoteForm } from "@/lib/cruiseShips/quoteRequest";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
+import { AddToTripButton } from "@/components/whitelabel/TripCart";
 import { Input } from "@/components/ui/input";
 import { brazilToday } from "@/lib/cruiseShips/season";
 import { agencySiteHref } from "@/lib/agencyContextLink";
@@ -309,6 +310,12 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
     setExpiredSelection(false);
     inFlight.current = true;
     try {
+      await submit(quotePayload());
+    } finally { inFlight.current = false; }
+  };
+  /** Pedido deste navio com o roteiro escolhido: usado no envio e na cesta "Minha Viagem". */
+  const quotePayload = () => {
+    {
       const payload = cruiseQuotePayload(ship, { group: chosenGroup, variantIndex: chosenGroup ? routeVariant : null, date: routeDate || null }, form, honeypot);
       const seasonalRoute = ship.routes.summaries?.find(r => `seasonal:${r.title}` === routeChoice);
       if (seasonalRoute) {
@@ -325,9 +332,12 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
         payload.summary += `\nInteresse em roteiro anunciado: ${advertised.title} · ${advertised.n} noites. Itinerário completo a confirmar.`;
         payload.details.roteiro = `${advertised.title} · ${advertised.n} noites (itinerário a confirmar)`;
       }
-      await submit(payload);
-    } finally { inFlight.current = false; }
+      return payload;
+    }
   };
+  /** Para a cesta bastam os passageiros e o período; o contato vai no envio da cesta. */
+  const tripReady = !draft && !presentation && (undecided || (!travelMonth && !travelYear) || (!!travelMonth && !!travelYear))
+    && validCruiseQuote({ ...form, name: "Minha viagem", phone: "11999999999", email: "", consent: true });
   const newRequest = () => { setSimulated(false); setForm(emptyForm()); setTravelMonth(""); setTravelYear(""); setUndecided(false); setRouteChoice(""); setRouteVariant(null); setRouteDate(""); reset(); };
 
   const cur = pic >= 0 ? photos[pic] : null;
@@ -598,6 +608,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
                 <label className="csp-consent"><input type="checkbox" checked={form.consent} onChange={(e) => change("consent", e.target.checked)} /><span>Concordo com o envio dos meus dados para que a agência entre em contato comigo sobre este orçamento, conforme a <a href={agencySiteHref("/politicasdeprivacidade")}>Política de Privacidade</a>.</span></label>
               </fieldset>
               <button className="button" type="submit" disabled={!canSubmit}>{draft ? "Simular pedido de orçamento" : state === "submitting" ? "Enviando…" : "Solicite o seu orçamento"}</button>
+              {tripReady && <div style={{ marginTop: 12 }}><AddToTripButton disabled={state === "submitting"} build={quotePayload} onAdded={newRequest} /></div>}
               {presentation && <p className="note" role="status">Apresentação: nenhum dado será enviado.</p>}
               {state === "error" && error && <p role="alert" className="csp-error">{error} Revise os dados e toque em “Solicite o seu orçamento” para tentar de novo.</p>}
             </form>

@@ -7,6 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { TravelersFields } from "@/components/whitelabel/TravelersFields";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
+import { AddToTripButton } from "@/components/whitelabel/TripCart";
 import { cn } from "@/lib/utils";
 import { isJuUniversalProfile } from "@/lib/universalLandingAccess";
 import {
@@ -160,6 +161,21 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
 
   const periodText = periodMode === "dates" && arrival && departure ? `${fmtDateBR(arrival)} a ${fmtDateBR(departure)}, em Orlando`
     : periodMode === "months" && months.length ? months.map(monthLabel).join(", ") : "";
+
+  /** Item da cesta "Minha Viagem": mesmo plano do pedido, sem contato. */
+  const tripRequest = () => {
+    for (const s of sequence.slice(0, -1)) { const err = validate(s); if (err) { setStepError({ [s]: err }); stepRefs.current[s]?.scrollIntoView({ behavior: "smooth", block: "start" }); return null; } }
+    const nAdults = Number(adults) || 0;
+    if (nAdults < 1) { setStepError({ 6: "Informe ao menos um adulto." }); return null; }
+    if (ages.some((a) => a === "")) { setStepError({ 6: "Informe a idade de cada criança na data da viagem." }); return null; }
+    if (!periodMode) return null;
+    setStepError({});
+    return buildUniversalRequest({
+      selected: ordered, daysMode: daysMode ?? "one_each", days, periodMode, arrival, departure, months,
+      parkToPark, extras: activeExtras, adults: nAdults, childAges: ages.map(Number),
+      name: "", whatsapp: "", email: "",
+    });
+  };
 
   const onSubmit = async () => {
     if (sending.current || state === "submitting") return;
@@ -396,6 +412,7 @@ export function UniversalTicketsConfigurator({ hostname }: { hostname: string })
           <Button className="mt-6 w-full rounded-md sm:w-auto" size="lg" disabled={state === "submitting"} onClick={onSubmit}>
             {state === "submitting" ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Enviando…</> : "Pedir minha cotação"}
           </Button>
+          <div className="mt-3 sm:max-w-xs"><AddToTripButton disabled={state === "submitting"} build={tripRequest} /></div>
         </Step>
       )}
     </div>

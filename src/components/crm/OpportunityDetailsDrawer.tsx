@@ -31,6 +31,7 @@ import { usePermissions } from "@/hooks/usePermissions";
 import { Separator } from "@/components/ui/separator";
 import { OpportunityNotesTimeline } from "./OpportunityNotesTimeline";
 import { OpportunityBookingRequests } from "./OpportunityBookingRequests";
+import { OpportunitySiteRequests } from "./OpportunitySiteRequests";
 import { OpportunityLabelPicker } from "./OpportunityLabelPicker";
 import {
   useOpportunityLabelAssignments,
@@ -461,6 +462,9 @@ export function OpportunityDetailsDrawer({
           </section>
 
           <Separator />
+
+          {/* Pedidos recebidos pelo site (inclui a cesta "Minha Viagem") */}
+          <OpportunitySiteRequests opportunityId={opportunity.id} onNavigate={() => onOpenChange(false)} />
 
           {/* SECTION 5 — Solicitações de reserva (orçamento web) */}
           <section>

@@ -147,9 +147,16 @@ export function ClientAreaHome({
                   </p>
                   <p className="text-sm text-muted-foreground">Enviada em {shortDate(r.created_at)}</p>
                 </div>
-                <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                  {REQUEST_STAGE_LABEL[r.stage]}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                    {REQUEST_STAGE_LABEL[r.stage]}
+                  </span>
+                  {r.stage === "quoted" && r.quote_path && (
+                    <Button asChild size="sm" className="min-h-9">
+                      <a href={agencySiteHref(r.quote_path)}>Ver orçamento</a>
+                    </Button>
+                  )}
+                </div>
               </li>
             ))}
           </ul>

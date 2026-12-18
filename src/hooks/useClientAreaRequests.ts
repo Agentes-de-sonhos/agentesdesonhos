@@ -11,6 +11,8 @@ export interface ClientAreaRequest {
   service_label: string | null;
   destination: string | null;
   stage: ClientAreaRequestStage;
+  /** Caminho do orçamento publicado pela agência, no próprio site. */
+  quote_path?: string | null;
   /** Linhas dos itens quando o pedido veio da cesta "Minha Viagem". */
   items: string[];
 }

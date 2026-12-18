@@ -18627,6 +18627,10 @@ export type Database = {
         Args: { p_form?: Json; p_opportunity_id: string }
         Returns: Json
       }
+      create_quote_from_site_request: {
+        Args: { p_request_id: string }
+        Returns: Json
+      }
       current_agency_can_use_booking_requests: {
         Args: Record<PropertyKey, never>
         Returns: boolean

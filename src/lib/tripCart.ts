@@ -3,7 +3,7 @@
  * corpo do pedido único) vêm do módulo compartilhado com o servidor; aqui ficam
  * apenas a liberação por site e o armazenamento no navegador do visitante.
  */
-import { sanitizeTripItems, type TripCartItem } from "../../supabase/functions/_shared/tripCart";
+import { sanitizeTripItems, TRIP_CART_SERVICE_KEYS, type TripCartItem } from "../../supabase/functions/_shared/tripCart";
 
 export * from "../../supabase/functions/_shared/tripCart";
 
@@ -38,4 +38,34 @@ export function writeTripCart(hostname: string, items: TripCartItem[]) {
 
 export function newTripItemId(): string {
   return crypto.randomUUID();
+}
+
+/** Campos do pedido avulso de uma página que interessam à cesta. */
+export interface TripRequestLike {
+  service_key?: unknown;
+  service_label?: unknown;
+  destination?: unknown;
+  summary?: unknown;
+}
+
+/**
+ * Converte o pedido avulso de uma página (o mesmo corpo enviado por
+ * `useAgencySiteRequest`) em um item da cesta. Só leva o serviço, o destino e
+ * o resumo: contato, consentimento e observações ficam para o envio da cesta.
+ */
+export function tripItemFromRequest(request: TripRequestLike): TripCartItem | null {
+  const str = (v: unknown) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim() : "");
+  const rawKey = str(request.service_key).toLowerCase();
+  const service_key = (TRIP_CART_SERVICE_KEYS as readonly string[]).includes(rawKey) ? rawKey : "pacotes";
+  const title = str(request.service_label);
+  if (!title) return null;
+  const summary = str(request.summary)
+    .replace(/^Serviços solicitados: [^|]*\|\s*/, "")
+    .replace(/\s*[·|]\s*Origem: Site[^|·]*$/, "");
+  const destination = str(request.destination);
+  const [item] = sanitizeTripItems([{
+    id: newTripItemId(), service_key, title, summary,
+    ...(destination ? { destination } : {}), added_at: new Date().toISOString(),
+  }]);
+  return item ?? null;
 }

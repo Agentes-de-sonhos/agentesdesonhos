@@ -694,6 +694,20 @@
       "when": 1797598644768,
       "tag": "0098_client_area_carts",
       "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1797600991599,
+      "tag": "0099_create_quote_from_site_request",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1797601689050,
+      "tag": "0100_site_request_quote_requires_create_permission",
+      "breakpoints": true
     }
   ]
 }

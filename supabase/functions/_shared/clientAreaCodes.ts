@@ -133,3 +133,29 @@ export function buildExistingAccountEmail(input: { agencyName: string; url: stri
     html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#111;font-size:14px;line-height:1.6">${esc(text).replace(/\n/g, '<br>')}</div>`,
   }
 }
+
+/**
+ * Aviso à agência quando um cliente cria a própria conta pelo site. Leva só o
+ * que o cliente informou no cadastro; nunca senha, código ou dados do CRM.
+ */
+export function buildAgencySignupNoticeEmail(input: {
+  agencyName: string; clientName: string; clientEmail: string; clientPhone?: string | null; linked: boolean; hostname: string
+}) {
+  const name = input.clientName.trim() || 'Cliente sem nome informado'
+  const lines = [
+    `${name} criou uma conta na Área do Cliente do site ${input.hostname}.`,
+    '',
+    `E-mail: ${input.clientEmail}`,
+    ...(input.clientPhone ? [`WhatsApp: ${input.clientPhone}`] : []),
+    '',
+    input.linked
+      ? 'O e-mail já pertencia a um cliente da sua agência: a conta foi ligada a esse cadastro, sem duplicar.'
+      : 'Um novo cliente foi criado em Gestão de Clientes com a etiqueta "Cadastro pelo site".',
+  ]
+  const text = lines.join('\n')
+  return {
+    subject: `Novo cadastro pelo site — ${name}`.slice(0, 150),
+    text,
+    html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#111;font-size:14px;line-height:1.6">${esc(text).replace(/\n/g, '<br>')}</div>`,
+  }
+}

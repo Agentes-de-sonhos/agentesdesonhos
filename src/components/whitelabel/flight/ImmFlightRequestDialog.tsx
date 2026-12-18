@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isValidEmail, maskBrazilianPhone, normalizeBrazilianPhone } from "@/lib/agencyInspirationLead";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
+import { AddToTripButton } from "@/components/whitelabel/TripCart";
 import { canSubmitFlightForAgency, flightAgencyName, type FlightAgency, type FlightSpotlightRow } from "@/lib/immFlightSpotlight";
 
 const hotels = ["Bom custo-benefício", "Conforto", "Luxo", "Quero sugestões da agência"];
@@ -38,18 +39,42 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
   const saving = state === "submitting";
   const completed = simulation || state === "success";
 
-  async function handleRequest(event?: FormEvent<HTMLFormElement>) {
-    event?.preventDefault();
-    if (!form.current || !form.current.reportValidity() || locked.current) return;
-    setValidation("");
+  /** Dados da viagem (sem contato): os mesmos do pedido avulso e do item da cesta. */
+  function tripRequest() {
+    if (!form.current) return null;
     const values = new FormData(form.current);
     const get = (key: string) => String(values.get(key) ?? "").trim();
     const adults = Number(get("adults")), children = Number(get("children"));
     const hotel = get("hotel"), payment = get("payment"), notes = get("notes");
     if (!Number.isInteger(adults) || adults < 1 || adults > 30 || !Number.isInteger(children) || children < 0 || children > 20 || !hotels.includes(hotel) || !payments.includes(payment)) {
       setValidation("Revise a quantidade de viajantes, o perfil de hospedagem e a forma de pagamento.");
-      return;
+      return null;
     }
+    return {
+      get, notes,
+      request: {
+        service_key: "aereo",
+        service_label: "Cotação de voo + hotel",
+        destination: row.destination,
+        summary: route + " · Ida " + fmtDate(row.out) + " · Volta " + fmtDate(row.back) +
+          (returnRoute ? " (" + returnRoute + ")" : "") + " · " + adults + " adulto(s) e " + children + " criança(s) · Hospedagem: " + hotel + " · Pagamento: " + payment,
+        details: {
+          tipo_viagem: "Ida e volta", origem: origin, destino: row.destination, data_ida: row.out, data_volta: row.back,
+          ...(returnRoute ? { rota_volta: returnRoute } : {}),
+          adultos: adults, criancas: children, companhia: row.airline ?? "", hospedagem: hotel, pagamento: payment,
+          modalidade: "Voo + hospedagem e traslados", referencia_saida: row.id,
+        },
+      },
+    };
+  }
+
+  async function handleRequest(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
+    if (!form.current || !form.current.reportValidity() || locked.current) return;
+    setValidation("");
+    const trip = tripRequest();
+    if (!trip) return;
+    const { get, notes, request } = trip;
     if (preview) { setSimulation(true); return; }
     const name = get("name"), phone = normalizeBrazilianPhone(get("phone")), email = get("email");
     if (name.length < 2 || (!phone && !email) || (phone && !/^[1-9]{2}\d{8,9}$/.test(phone)) || (email && !isValidEmail(email)) || get("consent") !== "on") {
@@ -59,22 +84,12 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
     locked.current = true;
     try {
       await submit({
-        service_key: "aereo",
-        service_label: "Cotação de voo + hotel",
+        ...request,
         lead_name: name,
         lead_phone: phone,
         lead_email: email,
         preferred_channel: phone ? "whatsapp" : "email",
-        destination: row.destination,
-        summary: route + " · Ida " + fmtDate(row.out) + " · Volta " + fmtDate(row.back) +
-          (returnRoute ? " (" + returnRoute + ")" : "") + " · " + adults + " adulto(s) e " + children + " criança(s) · Hospedagem: " + hotel + " · Pagamento: " + payment,
         notes,
-        details: {
-          tipo_viagem: "Ida e volta", origem: origin, destino: row.destination, data_ida: row.out, data_volta: row.back,
-          ...(returnRoute ? { rota_volta: returnRoute } : {}),
-          adultos: adults, criancas: children, companhia: row.airline ?? "", hospedagem: hotel, pagamento: payment,
-          modalidade: "Voo + hospedagem e traslados", referencia_saida: row.id,
-        },
         consent: true,
         consent_version: "v1",
         honeypot: get("website"),
@@ -145,6 +160,7 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
             {(validation || error) && <p role="alert" className="text-sm text-destructive">{validation || error}</p>}
             {preview ? <Button type="button" className="min-h-11 w-full" onClick={() => void handleRequest()}>Solicitar orçamento de voo com hotel</Button> :
               <Button type="submit" className="min-h-11 w-full" disabled={saving}>{saving ? "Enviando…" : "Solicitar orçamento de voo com hotel"}</Button>}
+            {!preview && <AddToTripButton disabled={saving} onAdded={onClose} build={() => { setValidation(""); return tripRequest()?.request; }} />}
           </form>
         )}
       </DialogContent>

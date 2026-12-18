@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CalendarDays, CircleHelp, ClipboardCheck, Headphones, Route, ShieldCheck, WalletCards } from "lucide-react";
 import { rentalDefaults, rentalRequest, validateRentalStep, type RentalInputs } from "./rentalModel";
+import { AddToTripButton } from "@/components/whitelabel/TripCart";
 import "./carRental.css";
 
 const brandsBrasil = [
@@ -106,6 +107,7 @@ function RentalForm({ preview, submit, error, privacyUrl = "/politicasdeprivacid
     </>}
     </div>
     {(issue || error) && <p className="cr-error" role="alert">{error || issue}</p>}
+    {!preview && step===3 && <div className="cr-wide" style={{ marginTop: 12 }}><AddToTripButton disabled={sending} build={() => rentalRequest(values)} onAdded={() => {setValues(rentalDefaults); changeStep(1);}} /></div>}
     <div className="cr-actions">{step>1 && <button className="cr-secondary" type="button" disabled={sending} onClick={() => changeStep(step-1)}>Voltar</button>}<button type="submit" className="cr-button" disabled={sending}>{sending?"Enviando…":step<3?"Continuar":preview?"Simular envio":"Solicitar cotação"}</button></div>
   </form>;
 }

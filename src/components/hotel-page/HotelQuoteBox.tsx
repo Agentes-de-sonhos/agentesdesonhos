@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatPhone } from "@/lib/validators";
 import type { HotelQuoteRequest } from "./types";
+import { AddToTripButton } from "@/components/whitelabel/TripCart";
+import type { TripRequestLike } from "@/lib/tripCart";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(100),
@@ -56,8 +58,10 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
 }
 
 export function HotelQuoteBox({
-  hotelSlug, hotelName, onSubmit, previewMode, whatsappUrl, extras,
+  hotelSlug, hotelName, onSubmit, previewMode, whatsappUrl, extras, tripRequest,
 }: {
+  /** Pedido desta hospedagem para a cesta "Minha Viagem" (só nos sites com a cesta). */
+  tripRequest?: (req: HotelQuoteRequest) => TripRequestLike;
   /** Campos opcionais de contexto (ex.: nível de esqui). Valores seguem em `req.extras`. */
   extras?: { key: string; label: string; options: string[] }[];
   /** Link opcional para o cliente continuar a conversa no WhatsApp da agência. */
@@ -279,6 +283,18 @@ export function HotelQuoteBox({
                 {status === "sending" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Confirmar solicitação
               </Button>
+              {tripRequest && !previewMode && (
+                <AddToTripButton
+                  disabled={status === "sending"}
+                  onAdded={() => setOpen(false)}
+                  build={() => tripRequest({
+                    hotelSlug, hotelName, checkIn, checkOut, adults,
+                    childrenAges: ages as number[],
+                    ...(extras?.length ? { extras: extraVals } : {}),
+                    contact: { name: "", whatsapp: "", email: "" },
+                  })}
+                />
+              )}
             </>
           )}
         </DialogContent>

@@ -24,6 +24,7 @@ import {
   INVALID_CODE_ERROR,
   SIGNUP_DISABLED_ERROR,
   TICKET_TTL_MS,
+  buildAgencySignupNoticeEmail,
   buildCodeEmail,
   buildExistingAccountEmail,
   cleanSignupName,
@@ -312,6 +313,22 @@ export async function handleSelfService(ctx: Ctx): Promise<Response> {
   }
   if (status === 'created' || status === 'linked') {
     const r = result as { account_id: string; client_id: string }
+    // Aviso à agência depois da resposta: uma falha no envio nunca desfaz o cadastro.
+    const notice = (async () => {
+      const { data: owner } = await admin.auth.admin.getUserById(agencyId)
+      const to = owner?.user?.email
+      if (!to) return
+      await sendEmail('Área do Cliente', to, buildAgencySignupNoticeEmail({
+        agencyName,
+        clientName: typeof payload.name === 'string' ? payload.name : '',
+        clientEmail: email,
+        clientPhone: typeof payload.phone === 'string' ? payload.phone : null,
+        linked: status === 'linked',
+        hostname: ctx.hostname,
+      }))
+    })().catch(() => console.error('client-area-auth: aviso de cadastro à agência falhou'))
+    const runtime = (globalThis as any).EdgeRuntime
+    if (runtime?.waitUntil) runtime.waitUntil(notice)
     return openSession(r.account_id, r.client_id, [
       status === 'created' ? 'account_self_created' : 'account_self_linked', 'first_login', 'login_success',
     ])

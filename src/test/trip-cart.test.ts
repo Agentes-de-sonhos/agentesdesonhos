@@ -3,6 +3,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import {
   TRIP_CART_MAX_ITEMS, addTripItems, buildTripCartPayload, mergeTripCarts, readTripCart,
   sanitizeTripItems, tripCartEnabled, tripCartStorageKey, tripItemsFromDetails, writeTripCart,
+  clientRequestStage, groupTripItemLines, tripItemFromRequest,
   type TripCartItem,
 } from '@/lib/tripCart'
 
@@ -70,5 +71,45 @@ describe('cesta Minha Viagem', () => {
     expect(tripCartStorageKey('KaribuTurismo.com.br')).toBe('ads_trip_cart:kaributurismo.com.br')
     writeTripCart('kaributurismo.com.br', [])
     expect(window.localStorage.getItem(tripCartStorageKey('kaributurismo.com.br'))).toBeNull()
+  })
+
+  it('transforma o pedido de uma página em item da cesta, sem contato nem preço', () => {
+    const flight = tripItemFromRequest({
+      service_key: 'aereo', service_label: 'Cotação de voo + hotel', destination: 'Dubai',
+      summary: 'Guarulhos (GRU) → Dubai · 2 adulto(s)', lead_name: 'Renato', lead_phone: '11999990000', consent: true,
+    } as never)
+    expect(flight).toMatchObject({ service_key: 'aereo', title: 'Cotação de voo + hotel', destination: 'Dubai' })
+    expect(JSON.stringify(flight)).not.toMatch(/Renato|11999990000|consent|price|valor/i)
+
+    // Circuitos chegam como "pacotes"; serviço fora da lista também vira pacote.
+    expect(tripItemFromRequest({ service_key: 'visto', service_label: 'Circuito — Itália', summary: 'Saída: 2027-05-10 · Origem: Site / Roteiro / Saídas garantidas' }))
+      .toMatchObject({ service_key: 'pacotes', summary: 'Saída: 2027-05-10' })
+    expect(tripItemFromRequest({ service_key: 'hospedagem', service_label: 'Hospedagem', summary: 'Serviços solicitados: Hospedagem | Resort: Iberostar | Período: 01/05/2027 a 08/05/2027' })?.summary)
+      .toBe('Resort: Iberostar | Período: 01/05/2027 a 08/05/2027')
+    expect(tripItemFromRequest({ service_key: 'aereo', service_label: '' })).toBeNull()
+  })
+
+  it('separa os itens do pedido por tipo para o atendimento da agência', () => {
+    const payload = buildTripCartPayload([
+      item(1, { summary: 'Hotel A' }),
+      item(2, { service_key: 'aereo', title: 'Cotação de voo + hotel', summary: 'GRU → DXB' }),
+      item(3, { summary: 'Hotel B' }),
+      item(4, { service_key: 'ingressos', title: 'Ingressos', summary: 'Orlando | 4 dias' }),
+    ])
+    expect(groupTripItemLines(tripItemsFromDetails(payload.details))).toEqual([
+      { label: 'Passagem aérea', items: ['Cotação de voo + hotel: GRU → DXB'] },
+      { label: 'Hospedagem', items: ['Hotel A', 'Hotel B'] },
+      { label: 'Ingressos', items: ['Orlando | 4 dias'] },
+    ])
+    expect(groupTripItemLines(['Texto livre antigo'])).toEqual([{ label: 'Outros', items: ['Texto livre antigo'] }])
+  })
+
+  it('só mostra "Orçamento disponível" ao cliente depois que a agência publica', () => {
+    expect(clientRequestStage('novo', false, false)).toBe('sent')
+    expect(clientRequestStage('em_atendimento', false, false)).toBe('reviewing')
+    // Orçamento criado mas ainda em rascunho: o cliente continua vendo "em análise".
+    expect(clientRequestStage('novo', true, false)).toBe('reviewing')
+    expect(clientRequestStage('novo', true, true)).toBe('quoted')
+    expect(clientRequestStage('novo', false, true)).toBe('sent')
   })
 })

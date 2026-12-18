@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
+import { AddToTripButton } from "@/components/whitelabel/TripCart";
 import { cn } from "@/lib/utils";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { isImmHostname } from "@/lib/agencyDomains";
@@ -202,6 +203,20 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
     : mode === "month_options" ? `Meses possíveis: ${months.map(monthLabel).join(", ")}` : "Ainda não definido";
   const paxText = `${adults} ${adults === 1 ? "adulto" : "adultos"}` +
     (childAges.length ? ` e ${childAges.length} ${childAges.length === 1 ? "criança" : "crianças"} (${childAges.join(", ")} anos)` : "");
+
+  /** Item da cesta "Minha Viagem": mesma seleção do pedido, sem contato. */
+  const tripRequest = () => {
+    const stepErr = validateStep(0) ?? validateStep(2) ?? validateStep(3);
+    if (stepErr) { setStepError(stepErr); return null; }
+    setStepError(null);
+    const names = selected.map((id) => getExperience(id)?.name ?? id);
+    return {
+      service_key: "ingressos",
+      service_label: "Ingressos",
+      destination: "Orlando, Flórida",
+      summary: `Orlando | Período: ${periodText} | Viajantes: ${paxText} | Experiências: ${names.join(", ")} | Disney: ${dMin ? disneyDays : 0} dia(s) · Universal: ${universalDays} dia(s)`,
+    };
+  };
 
   const onSubmit = async () => {
     const stepErr = validateStep(2) ?? validateStep(3);
@@ -647,17 +662,21 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
                       <Button type="button" variant="outline" onClick={() => go(step === 0 ? null : step - 1)}>{step === 0 ? "Voltar a explorar as experiências" : "Voltar"}</Button>
                     )}
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap justify-end gap-2">
                     {step === 2 && selected.every((id) => { const c = getExperience(id)?.category; return c === "theme_park" || c === "day_experience"; }) && selected.length > 0 && (
                       <Button type="button" variant="ghost" onClick={next}>Continuar sem outras experiências</Button>
                     )}
                     {step < 3 ? (
                       <Button type="button" onClick={next}>Continuar</Button>
-                    ) : (
+                    ) : (<>
+                      <AddToTripButton
+                        disabled={state === "submitting"} build={tripRequest} onAdded={() => go(mode_ === "page" ? 0 : null)}
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                      />
                       <Button type="button" onClick={onSubmit} disabled={state === "submitting"}>
                         {state === "submitting" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Solicitar meu orçamento de ingressos
                       </Button>
-                    )}
+                    </>)}
                   </div>
                 </div>
               </div>

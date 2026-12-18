@@ -8,7 +8,7 @@ import { MemoryRouter } from 'react-router-dom'
 import type { AgencyDomainInfo } from '@/lib/agencyDomains'
 import {
   CODE_TTL_MS, GENERIC_RECOVERY_CODE_MESSAGE, GENERIC_SIGNUP_MESSAGE, MAX_CODE_ATTEMPTS,
-  buildCodeEmail, cleanSignupPhone, codeDelivery, codeState, isTicketUsable, resendWaitSeconds,
+  buildAgencySignupNoticeEmail, buildCodeEmail, cleanSignupPhone, codeDelivery, codeState, isTicketUsable, resendWaitSeconds,
 } from '../../supabase/functions/_shared/clientAreaCodes'
 
 const invoke = vi.fn()
@@ -71,6 +71,24 @@ describe('regras do código por e-mail', () => {
     expect(d('recovery', null, true, true)).toBe('code')
     expect(d('recovery', null, true, false)).toBe('none')
     expect(d('recovery', null, false, true)).toBe('none')
+  })
+
+  it('avisa a agência do novo cadastro só com os dados informados pelo cliente', () => {
+    const created = buildAgencySignupNoticeEmail({
+      agencyName: 'Karibu Viagens', clientName: 'Renato Gonçalves', clientEmail: 'renato@example.com',
+      clientPhone: '(11) 90000-0000', linked: false, hostname: 'kaributurismo.com.br',
+    })
+    expect(created.subject).toBe('Novo cadastro pelo site — Renato Gonçalves')
+    expect(created.text).toContain('renato@example.com')
+    expect(created.text).toContain('(11) 90000-0000')
+    expect(created.text).toContain('Cadastro pelo site')
+    expect(created.text).not.toMatch(/senha|código/i)
+    const linked = buildAgencySignupNoticeEmail({
+      agencyName: 'Karibu Viagens', clientName: '<b>Ana</b>', clientEmail: 'ana@example.com', linked: true, hostname: 'kaributurismo.com.br',
+    })
+    expect(linked.text).toContain('sem duplicar')
+    expect(linked.text).not.toContain('WhatsApp')
+    expect(linked.html).not.toContain('<b>')
   })
 
   it('o e-mail leva o nome da agência e não cita a plataforma', () => {

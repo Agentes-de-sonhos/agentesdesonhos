@@ -35,15 +35,23 @@ export default function AgencyResortPage({ info, slug: slugProp, resolve = getRe
     window.scrollTo(0, 0);
   }, [hotel, info.agency_name]);
 
-  const onSubmitQuote = useCallback(async (req: HotelQuoteRequest) => {
-    if (!hotel) return;
+  /** Serviço, destino e resumo: iguais no pedido avulso e no item da cesta. */
+  const tripRequest = useCallback((req: HotelQuoteRequest) => {
     const { pax, period } = describe(req);
-    const destination = [hotel.name, hotel.city, hotel.state].filter(Boolean).join(" · ");
-    const res = await submit({
+    return {
       service_key: "hospedagem",
       service_label: "Hospedagem",
-      destination,
-      summary: `Serviços solicitados: Hospedagem | ${kind}: ${hotel.name} | Período: ${period} | Viajantes: ${pax}`,
+      destination: hotel ? [hotel.name, hotel.city, hotel.state].filter(Boolean).join(" · ") : "",
+      summary: `Serviços solicitados: Hospedagem | ${kind}: ${hotel?.name ?? ""} | Período: ${period} | Viajantes: ${pax}`,
+    };
+  }, [hotel, kind]);
+
+  const onSubmitQuote = useCallback(async (req: HotelQuoteRequest) => {
+    if (!hotel) return;
+    const base = tripRequest(req);
+    const destination = base.destination;
+    const res = await submit({
+      ...base,
       notes: `Solicitação pela página do ${kind.toLowerCase()} ${hotel.name}.`,
       lead_name: req.contact.name,
       lead_phone: req.contact.whatsapp,
@@ -67,7 +75,7 @@ export default function AgencyResortPage({ info, slug: slugProp, resolve = getRe
       },
     });
     if ("error" in res) throw new Error("Não foi possível enviar agora. Tente novamente.");
-  }, [hotel, submit, kind]);
+  }, [hotel, submit, kind, tripRequest]);
 
   const whatsappUrl = useCallback((req: HotelQuoteRequest) => {
     const digits = (info.phone ?? "").replace(/\D/g, "");
@@ -82,7 +90,7 @@ export default function AgencyResortPage({ info, slug: slugProp, resolve = getRe
     <div className="bg-background px-4 py-8 md:py-12">
       <div className="mx-auto max-w-6xl">
         {hotel ? (
-          <HotelDetailsView hotel={hotel} onSubmitQuote={onSubmitQuote} quoteWhatsappUrl={whatsappUrl} />
+          <HotelDetailsView hotel={hotel} onSubmitQuote={onSubmitQuote} quoteWhatsappUrl={whatsappUrl} quoteTripRequest={tripRequest} />
         ) : (
           <p className="py-20 text-center text-muted-foreground">
             {kind} não encontrado. <a href={agencySiteHref(backHref)} className="text-primary underline">Ver todos</a>

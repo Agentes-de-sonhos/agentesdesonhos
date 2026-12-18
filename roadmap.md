@@ -76,8 +76,10 @@
 - [x] Cesta "Minha Viagem" na Karibu: botão fixo, itens, envio único, guardada na conta de quem entrou.
 - [x] Cesta ligada ao pedido de hospedagem/serviços da Karibu (janela "Cotar hospedagem").
 - [ ] Conferir um cadastro real de ponta a ponta (código no e-mail): depende de Fernando ligar a chave na Karibu e de uma caixa de e-mail real.
-- [ ] Avisar a agência por e-mail/WhatsApp quando um cliente cria conta pelo site.
-- [ ] Ligar a cesta às demais páginas de produto (aéreo, ingressos, seguro, cruzeiros, carro, transfer, circuitos, ofertas), uma família por vez.
-- [ ] Atendimento no funil com itens separados por tipo e botão "Gerar orçamento"; status "Orçamento disponível" com link para o cliente.
-- [ ] Trocar o carrinho de Portugal (100 Limites) pela cesta comum.
-- [ ] Liberar a cesta para outros sites após o piloto.
+- [x] Avisar a agência por e-mail quando um cliente cria conta pelo site (envio real ainda não conferido).
+- [x] Ligar a cesta às demais páginas da Karibu: aéreo, seguro, carro, circuitos, resorts/Club Med, ingressos Orlando e Universal, navios e temporada de cruzeiros; seguro, carro, resort e envio único conferidos no navegador (computador e celular).
+- [ ] Conferir no navegador o botão da cesta em aéreo, circuitos, ingressos e temporada de cruzeiros (usam o mesmo botão; página de navio já conferida).
+- [x] Atendimento no funil com itens separados por tipo e botão "Gerar orçamento"; "Orçamento disponível" com link só após a publicação (tela conferida com dados simulados).
+- [ ] Gerar um orçamento real a partir de um pedido do site: depende de um pedido real ou de teste autorizado por Fernando.
+- [ ] Trocar o carrinho de Portugal (100 Limites) pela cesta comum: depende do OK de Fernando para liberar a cesta fora do piloto.
+- [ ] Liberar a cesta para outros sites após o piloto: aguarda o OK de Fernando.

@@ -7,6 +7,7 @@ import { SEO } from "@/components/seo/SEO";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CircleCheck, Headphones, Plane, ShieldCheck } from "lucide-react";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
+import { AddToTripButton } from "@/components/whitelabel/TripCart";
 import { siteContainer } from "@/lib/agencySiteTheme";
 import { initialInsuranceQuote, insurancePayload, insuranceValidation, type InsuranceQuote } from "@/components/travelInsurance/insuranceModel";
 
@@ -86,6 +87,7 @@ function InsuranceForm({ preview, send, busy, error, providers = [] }: Transport
       </>}
     </div>
     {(issue || error) && <p role="alert" className="mt-3 text-sm text-destructive">{issue || error}</p>}
+    {!preview && step === 3 && <div className="mt-4"><AddToTripButton disabled={busy} build={() => insurancePayload(q)} onAdded={() => { setQ(initialInsuranceQuote); move(1); }} /></div>}
     <div className="mt-5 flex justify-end gap-3">{step > 1 && <button type="button" className="si-back min-h-11 rounded-xl border px-4" onClick={() => move(step - 1)}>Voltar</button>}<button type="submit" className={btn} disabled={busy}>{busy ? "Enviando…" : step < 3 ? "Continuar" : preview ? "Simular envio" : "Solicitar cotação"}</button></div>
   </form>;
 }
