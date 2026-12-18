@@ -3330,11 +3330,11 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     { title: "Viagens em grupo", text: "Compartilhe os planos do grupo para explorar possibilidades de viagem em conjunto.", service: "pacotes", cta: "Planejar em grupo" },
   ],
   about: {
-    kicker: "NOSSA HISTÓRIA", title: "JE VIAGENS, desde 1995", image: "heroVarenna",
+    kicker: "NOSSA HISTÓRIA", title: "Quem somos", image: "heroVarenna",
     mural: { src: "/je-viagens/mural-ione-quem-somos.png", alt: "Mural de fotos da Ione, da JE Viagens, em experiências na Disney e na Universal" },
-    text: "Desde 1995, a JE VIAGENS atua em Santo André/SP com atendimento personalizado e experiências de viagem. A proposta reúne viagens nacionais e internacionais e coloca os interesses de quem viaja como ponto de partida para o planejamento. Cada ideia de viagem é uma oportunidade de conversar sobre preferências e sobre o que faz sentido para aquele momento.\n\nLazer, roteiros personalizados e viagens em grupo estão entre as especialidades da agência. Paisagens, cidades e experiências compõem as inspirações apresentadas aqui, sem estabelecer ofertas ou disponibilidade. O objetivo é reunir possibilidades para construir um roteiro que respeite o perfil dos viajantes e o ritmo desejado, seja para explorar o Brasil ou conhecer destinos internacionais.\n\nO suporte ao viajante faz parte da proposta da JE VIAGENS. Para conhecer o atendimento e conversar sobre seus planos, o contato público informado é jeviagens.tur.br. Os canais, horários e condições específicos são combinados diretamente com a agência; esta apresentação não acrescenta compromissos operacionais ou credenciais não informados.",
-    badge: { value: "Desde 1995", label: "JE VIAGENS" }, showLocation: true,
-    facts: ["Santo André/SP", "Desde 1995", "Atendimento personalizado"],
+    text: "Minha história no turismo começou em Orlando. Depois das primeiras viagens, amigos passaram a me procurar para conhecer os parques da Disney e aproveitar o que eu já tinha aprendido na prática. Acompanhei grupos para Orlando por 11 anos consecutivos, uma experiência que até hoje orienta meu jeito de planejar cada viagem.\n\nSou Ione Sperandio Eugênio, fundadora da JE Viagens, em Santo André (SP). Trabalho com turismo desde 1995 e atendo pessoalmente famílias, grupos de amigos e viajantes que querem conhecer melhor cada destino. Além de Orlando, planejo cruzeiros e viagens pelo Brasil e pelo mundo, com roteiros, passagens, hospedagem e ingressos de acordo com os planos de cada cliente.\n\nDa primeira conversa ao acompanhamento durante a viagem, ajudo você a escolher o que vale a pena, organizar as reservas e cuidar dos detalhes com antecedência. A ideia é simples: você viaja com tranquilidade e aproveita melhor o destino.",
+    badge: { value: "Desde 1995", label: "No turismo" }, showLocation: true,
+    facts: ["Santo André/SP", "No turismo desde 1995", "Atendimento direto com a Ione"],
   },
   differentials: [
     { title: "Atendimento personalizado", text: "Uma conversa sobre seus interesses orienta as possibilidades de viagem.", icon: "consultivo" },
@@ -3345,7 +3345,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   credentials: {
     kicker: "CONHEÇA A JE VIAGENS", title: "Atendimento e trajetória",
     text: "Informações públicas da agência, sem atribuição de selos, certificados ou avaliações não confirmados.",
-    items: [{ key: "fundacao", name: "Desde 1995", text: "JE VIAGENS, fundada em 1995, com atuação em Santo André/SP." }, { key: "atendimento", name: "Atendimento personalizado", text: "Viagens nacionais e internacionais, lazer, roteiros personalizados, grupos e suporte ao viajante." }],
+    items: [{ key: "fundacao", name: "Desde 1995", text: "Ione atua no turismo desde 1995 e atende pela JE Viagens, em Santo André/SP." }, { key: "atendimento", name: "Atendimento personalizado", text: "Viagens nacionais e internacionais, lazer, roteiros personalizados, grupos e suporte ao viajante." }],
   },
   team: [{ key: "atendimento", name: "Atendimento JE VIAGENS", role: "Atendimento personalizado", text: "Planejamento de experiências de viagem e suporte ao viajante. Contato público informado: jeviagens.tur.br." }],
   hideConciergeActions: true, hideConciergeWhatsapp: true, hideFaqWhatsapp: true,
@@ -3354,7 +3354,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Conte como você imagina sua próxima experiência.", notice: "Prévia técnica: formulário demonstrativo, sem envio de dados.", submitLabel: "Revisar solicitação", titlePlacement: "above-card" },
   faq: [
     { q: "Onde a JE VIAGENS atua?", a: "A JE VIAGENS atua em Santo André/SP." },
-    { q: "Desde quando a agência atua?", a: "A JE Viagens atua no turismo desde 1995." },
+    { q: "Desde quando a agência atua?", a: "Ione Sperandio Eugênio, fundadora da JE Viagens, atua no turismo desde 1995." },
     { q: "Quais são as especialidades?", a: "Viagens nacionais e internacionais, lazer, roteiros personalizados, grupos e suporte ao viajante." },
     { q: "O atendimento é personalizado?", a: "Sim. Atendimento personalizado e experiências de viagem fazem parte da proposta da JE VIAGENS." },
     { q: "Posso planejar uma viagem em grupo?", a: "Viagens em grupo estão entre as especialidades informadas pela JE VIAGENS. As condições são combinadas diretamente com a agência." },

@@ -248,11 +248,11 @@ export function UniversalTicketsConfigurator({ hostname, jePreview = false }: { 
         )}
         {jePreview && (
           <span className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full md:h-32 md:w-32">
-            <img src="/je-viagens/ione-universal.png" alt="Ione Sperandio Eugenio, da JE Viagens" className="absolute inset-0 h-full w-full object-contain" />
+            <img src="/je-viagens/ione-universal.png" alt="Ione Sperandio Eugênio, da JE Viagens" className="absolute inset-0 h-full w-full object-contain" />
           </span>
         )}
         <div className={jePreview || isJu || isMundo || isCurti || isEssya || isPristur ? "text-center sm:text-left" : "w-full text-center"}>
-          {jePreview && <p className="text-sm font-semibold text-primary">Oi, meu nome é Ione Sperandio Eugenio!</p>}
+          {jePreview && <p className="text-sm font-semibold text-primary">Oi, meu nome é Ione Sperandio Eugênio!</p>}
           {isJu && <p className="text-sm font-semibold text-primary">Oi, eu sou a Ju!</p>}
           {isMundo && <p className="text-sm font-semibold text-primary">Oi, eu sou a Vanessa!</p>}
           {isCurti && <p className="text-sm font-semibold text-primary">Oi, eu sou o Ricardo!</p>}
