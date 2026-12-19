@@ -13,7 +13,8 @@ import { isAgencyPublicToolPath } from "@/lib/agencyPublicToolRoutes";
 import { isAgencyAdminPath } from "@/lib/agencyAdmin";
 
 /** Ativar/desativar aqui. owner user_id → rótulo interno. */
-export const PASSWORD_PROTECTED_TENANTS: Record<string, string> = {};
+const JE_TENANT = "a6b00d51-2df0-487e-b4af-b03f51b831cb";
+export const PASSWORD_PROTECTED_TENANTS: Record<string, string> = { [JE_TENANT]: "JE Viagens" };
 
 export const SITE_UNLOCK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const PRISTUR_TENANT = "0c61893e-0e8c-4d98-a1f5-4d2fd3c357ab";
@@ -32,7 +33,8 @@ export function isPasswordExemptPath(pathname: string): boolean {
 }
 
 export function unlockStorageKey(userId: string): string {
-  return `ads.site-unlock.${userId}`;
+  // A new key forces a fresh unlock after re-enabling JE's visitor gate.
+  return userId === JE_TENANT ? `ads.site-unlock.${userId}.v2` : `ads.site-unlock.${userId}`;
 }
 
 interface StoredUnlock {
