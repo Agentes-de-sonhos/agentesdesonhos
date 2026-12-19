@@ -272,7 +272,8 @@ export function AgencyBrandBar({
   /** Acesso do cliente em destaque: só nos sites com a cesta liberada (piloto). */
   const accountHighlight = tripCartEnabled(info.hostname);
   const karibuHeader = ["karibuBriefing21", "karibuOfficial"].includes(resolveSiteProfile(info.hostname).key);
-  const showMobileCadastur = isImmCadasturHostname(info.hostname) || karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial" || navProfile.key === "bagagemNaMaoOfficial";
+  const jeHeader = navProfile.key === "jeViagensOfficial" || navProfile.key === "jeViagensBriefing30";
+  const showMobileCadastur = jeHeader || isImmCadasturHostname(info.hostname) || karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial" || navProfile.key === "bagagemNaMaoOfficial";
 
   if (editorial) {
     const mainLinks = navAll.filter((l) => l.to !== "/area-do-cliente");
