@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { AgencyQuoteJourney } from "@/components/whitelabel/AgencyQuoteJourney";
 import { RouteLegsEditor } from "@/components/whitelabel/RouteLegsEditor";
 import { isMundoSeoHost } from "@/lib/mundoSeo";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { isJeOfficialHost, JE_REVIEW_HOST } from "@/lib/jeViagensReview";
 import { ServiceInitialFields } from "@/components/whitelabel/ServiceInitialFields";
 import { isEditorialTheme } from "@/lib/agencySiteTheme";
 import { initialGridClass } from "@/lib/agencyInitialGrid";
@@ -70,7 +72,9 @@ export function AgencyQuickQuote({
   const service = useMemo(() => serviceByKey(activeKey, hostname), [activeKey, hostname]);
   const standardBriefingRequest = usesStandardBriefingRequest(hostname);
   const editorial = isEditorialTheme(hostname);
-  const compactLabels = isMundoSeoHost(hostname);
+  const mobile = useIsMobile();
+  const je = isJeOfficialHost(hostname) || hostname === JE_REVIEW_HOST;
+  const compactLabels = isMundoSeoHost(hostname) || (je && mobile);
   const railWrapRef = useRef<HTMLDivElement | null>(null);
   const [quickErrors, setQuickErrors] = useState<Record<string, string>>({});
   /** Revela os demais campos assim que a pessoa interage com o formulário. */

@@ -3644,44 +3644,12 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   padding-bottom: calc(1.25rem + 15px);
 }
 
-/* JE mobile: keep the hero headline clear of the quote card, even as tabs expand it. */
+/* JE mobile follows the shared IMM hero/card overlap. Let the photo section
+   reserve the same dynamic space as the common layout instead of clipping it
+   to the briefing preview's fixed height. Desktop keeps its original frame. */
 @media (max-width: 767px) {
   .wl-std-je #topo {
     height: auto;
-    min-height: 320px;
-    padding-bottom: 1.25rem !important;
-  }
-
-  .wl-std-je #cotacao {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding-top: 1rem;
-  }
-
-  .wl-std-je #cotacao .wl-qq-heading {
-    position: relative;
-    inset: auto;
-    transform: none;
-    translate: none;
-    width: fit-content;
-    max-width: 100%;
-    margin-inline-start: 0.25rem;
-    padding-bottom: 0.625rem;
-    white-space: normal;
-  }
-
-  .wl-std-je #central-solicitacoes + .wl-je-white-section {
-    padding-top: 0 !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .wl-std-je #cotacao [data-testid="wl-initial-grid"] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .wl-std-je #cotacao [data-testid="wl-initial-grid"] > * {
-    grid-column: 1 / -1;
-    min-width: 0;
+    min-height: 0;
   }
 }
