@@ -3353,13 +3353,12 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   conciergeSteps: ["Compartilhe seus planos pelo contato público jeviagens.tur.br.", "Explore inspirações de viagem com atendimento personalizado.", "Converse sobre o roteiro e as experiências desejadas.", "Combine as condições e o suporte ao viajante com a agência."],
   requestCenter: { title: BRIEFING_REQUEST_TITLE, support: "Conte como você imagina sua próxima experiência.", notice: "Prévia técnica: formulário demonstrativo, sem envio de dados.", submitLabel: "Revisar solicitação", titlePlacement: "above-card" },
   faq: [
-    { q: "Onde a JE VIAGENS atua?", a: "A JE VIAGENS atua em Santo André/SP." },
-    { q: "Desde quando a agência atua?", a: "Ione Sperandio Eugênio, fundadora da JE Viagens, atua no turismo desde 1995." },
-    { q: "Quais são as especialidades?", a: "Viagens nacionais e internacionais, lazer, roteiros personalizados, grupos e suporte ao viajante." },
-    { q: "O atendimento é personalizado?", a: "Sim. Atendimento personalizado e experiências de viagem fazem parte da proposta da JE VIAGENS." },
-    { q: "Posso planejar uma viagem em grupo?", a: "Viagens em grupo estão entre as especialidades informadas pela JE VIAGENS. As condições são combinadas diretamente com a agência." },
-    { q: "Como entrar em contato?", a: "O contato público informado é o site jeviagens.tur.br. Nesta prévia técnica, contatos, formulários e submissões estão bloqueados, sem vínculo de domínio." },
-    { q: "Posso reservar os produtos desta apresentação?", a: "Não nesta prévia. Os catálogos e as imagens compartilhadas são inspirações, sem preços ou disponibilidade presumidos; nenhuma solicitação é enviada." },
+    { q: "Quais são as especialidades da JE Viagens?", a: "Orlando é uma das nossas principais especialidades: ajudamos a planejar visitas aos parques da Disney e da Universal, além de passeios e outras experiências. Também organizamos cruzeiros, com destaque para a Disney Cruise Line, estadias em resorts no Brasil e roteiros personalizados pelo Brasil e pelo mundo." },
+    { q: "Vocês ajudam a montar um roteiro para os parques de Orlando?", a: "Sim. Ajudamos a escolher os parques, distribuir os dias entre Disney e Universal e cotar os ingressos de acordo com as datas, a idade dos viajantes e o ritmo da família. Se quiser, também podemos incluir passagens e hospedagem na cotação." },
+    { q: "Vocês trabalham com cruzeiros Disney e a temporada brasileira?", a: "Sim. Ajudamos a comparar navios, roteiros, datas e cabines, tanto na Disney Cruise Line quanto na temporada brasileira de cruzeiros. A cotação considera o perfil dos viajantes e a disponibilidade na data da consulta." },
+    { q: "Vocês organizam viagens em grupo e roteiros sob medida?", a: "Sim. Planejamos viagens para famílias, grupos de amigos e outros grupos. Conte as datas, os interesses e quem vai viajar para montarmos um roteiro que faça sentido para todos." },
+    { q: "Como posso pedir uma cotação?", a: "Use o formulário do site e informe o destino, as datas e quantas pessoas vão viajar. A Ione entra em contato para entender os detalhes, conferir disponibilidade e apresentar as opções." },
+    { q: "Onde fica a JE Viagens e quem faz o atendimento?", a: "A JE Viagens fica em Santo André (SP). O atendimento é feito pela fundadora, Ione Sperandio Eugênio, que trabalha com turismo desde 1995 e acompanhou grupos para Orlando por 11 anos consecutivos." },
   ],
   copy: {
     modules: { kicker: "EXPERIÊNCIAS E ROTEIROS", title: "Possibilidades para o seu próximo momento", subtitle: "Viagens nacionais e internacionais, lazer, roteiros personalizados e grupos." },
@@ -3368,7 +3367,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     differentials: { kicker: "POR QUE VIAJAR CONOSCO", title: "O cuidado da JE VIAGENS", subtitle: "Atendimento personalizado, experiências de viagem e suporte ao viajante." },
     concierge: { kicker: "ATENDIMENTO", title: "Dos seus planos ao roteiro personalizado", subtitle: "Proposta de apresentação do atendimento; condições a combinar pelo site jeviagens.tur.br." },
     avaliacoes: { kicker: "EXEMPLO DE APRESENTAÇÃO", title: "Experiências de quem viaja", subtitle: "Avaliações ilustrativas de demonstração, não são depoimentos reais nem avaliações do Google." },
-    faq: { kicker: "DÚVIDAS FREQUENTES", title: "Conheça a JE VIAGENS" },
+    faq: { kicker: "DÚVIDAS FREQUENTES", title: "Antes de planejar sua viagem" },
     newsletter: { cta: "Quero saber mais", title: "Inspirações da JE VIAGENS", subtitle: "Formulário demonstrativo, sem inscrição ou envio nesta prévia técnica." },
   },
   footer: { descriptionHidden: true, whatsappLabel: "Falar por WhatsApp", description: "JE VIAGENS · Santo André/SP · desde 1995. Atendimento personalizado e experiências de viagem. Contato público: jeviagens.tur.br.", phoneHidden: true, whatsappHidden: true, showLocation: true, legalLinksDisabled: true },
@@ -3384,7 +3383,7 @@ export const JE_VIAGENS_OFFICIAL_PROFILE: AgencySiteProfile = {
   presentation: false,
   hideHeaderBlog: true,
   headerNav: STANDARD_HEADER_NAV.filter(({ to }) => to !== "/blog"),
-  faq: JE_VIAGENS_PREVIEW_PROFILE.faq?.filter(({ q }) => !q.startsWith("Posso reservar")).map((entry) => entry.q === "Como entrar em contato?" ? { ...entry, a: "Fale com a JE Viagens pelo WhatsApp ou envie uma solicitação pelo site." } : entry),
+  hideFaqWhatsapp: false,
   seo: { title: "JE Viagens | Roteiros, Orlando e cruzeiros", description: "Atendimento personalizado com Ione Sperandio Eugênio em Santo André, SP. Planeje viagens, cruzeiros e roteiros sob medida." },
 };
 
