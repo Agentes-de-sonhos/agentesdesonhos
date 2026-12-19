@@ -2888,7 +2888,14 @@ export default function AgencySiteHome({
           (previousRenderedKey === "offers" && section.key === "flights") ||
           (previousRenderedKey === "flights" && section.key === "destinations")
         ) ? `${previousRenderedKey}-${section.key}` : undefined;
-        const jeDividerBefore = jeWhiteHome && !!previousRenderedKey;
+        // Partners render at the end of the concierge wrapper, immediately before FAQ.
+        const jeDividerOmitted =
+          (previousRenderedKey === "flights" && section.key === BAGAGEM_FLIGHT_SEARCH_KEY) ||
+          (previousRenderedKey === "about" && section.key === "differentials") ||
+          (previousRenderedKey === "differentials" && section.key === "concierge") ||
+          (previousRenderedKey === "concierge" && section.key === "faq" && !!profile.partners?.length) ||
+          (previousRenderedKey === "faq" && section.key === "newsletter");
+        const jeDividerBefore = jeWhiteHome && !!previousRenderedKey && !jeDividerOmitted;
         previousRenderedKey = section.key;
         let tagged = node;
         if (profile.key === "luxuryCurated") {
