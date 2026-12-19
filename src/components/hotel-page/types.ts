@@ -7,9 +7,12 @@ export type HotelAmenityIcon =
   | "wifi" | "parking" | "kids" | "beach" | "bar" | "all-inclusive" | "leisure" | "mountain" | "snow" | "view" | "home" | "cable-car";
 
 export interface HotelPhoto {
+  sourceUrl?: string;
+  sourceLabel?: string;
+  preserveFraming?: boolean;
   url: string;
   alt: string;
-  /** Autoria exigida pela fonte (ex.: Google). Exibida em cada foto quando presente. */
+  /** Autoria exigida pela fonte (ex.: Google). Exibição por galeria depende do modo de créditos. */
   credit?: string;
   creditUrl?: string;
 }
@@ -47,6 +50,7 @@ export interface HotelPageData {
   photos: HotelPhoto[];
   /** Crédito único exibido abaixo da galeria quando todas as fotos têm a mesma fonte. */
   galleryCredit?: string;
+  galleryCreditMode?: "dialog";
   descriptionTitle?: string;
   description: string[];
   amenities: HotelAmenity[];

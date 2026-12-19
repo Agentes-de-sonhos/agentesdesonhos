@@ -180,7 +180,7 @@ export function HotelDetailsView({
         </p>
       </div>
 
-      <HotelGallery photos={hotel.photos} hotelName={hotel.name} credit={hotel.galleryCredit} />
+      <HotelGallery photos={hotel.photos} hotelName={hotel.name} credit={hotel.galleryCredit} creditMode={hotel.galleryCreditMode} />
 
       <HotelQuoteBox hotelSlug={hotel.slug} hotelName={hotel.name} onSubmit={onSubmitQuote} previewMode={previewMode} whatsappUrl={quoteWhatsappUrl} extras={quoteExtras} tripRequest={quoteTripRequest} />
 

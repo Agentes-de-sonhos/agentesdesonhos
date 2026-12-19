@@ -2,7 +2,8 @@ import { BRAZIL_RESORTS } from "@/components/resorts-brasil/resortsData";
 import { NANNAI_MURO_ALTO } from "./nannaiFixture";
 import googleData from "./resortsGoogleData.json";
 import resortsTexts from "./resortsTexts.json";
-import type { HotelPageData } from "./types";
+import officialPhotos from "./resortsOfficialPhotos.json";
+import type { HotelPageData, HotelPhoto } from "./types";
 import { getVilaGaleResort } from "./vilaGaleBrasil";
 
 /**
@@ -31,7 +32,17 @@ export const RESORT_TEXTS: Partial<Record<string, Partial<Pick<HotelPageData, "d
 
 const DATA = googleData as Record<string, GoogleSnapshot>;
 
+const OFFICIAL_PHOTOS = officialPhotos as Record<string, Array<HotelPhoto & { sourceUrl: string }>>;
+
 export function getResortPage(slug: string): HotelPageData | null {
+  const resort = getBaseResortPage(slug);
+  const photos = Object.prototype.hasOwnProperty.call(OFFICIAL_PHOTOS, slug) ? OFFICIAL_PHOTOS[slug] : undefined;
+  return resort && photos?.length
+    ? { ...resort, photos, galleryCredit: undefined, galleryCreditMode: "dialog" }
+    : resort;
+}
+
+function getBaseResortPage(slug: string): HotelPageData | null {
   if (slug === NANNAI_MURO_ALTO.slug) return NANNAI_MURO_ALTO;
   const vilaGale = getVilaGaleResort(slug);
   if (vilaGale) return vilaGale;
