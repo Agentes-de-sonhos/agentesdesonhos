@@ -3620,9 +3620,9 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   }
 }
 
-/* JE public homepage: clean white sections with a fine, inset separator. */
+/* JE homepage: white editorial sections, retaining the shared blue cruise skin. */
 .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section,
-.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section > section,
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section > section:not(#autoridade),
 .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section > .wl-alt-surface,
 .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #encontre-seu-proximo-voo {
   background: #fff !important;
@@ -3637,32 +3637,4 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   pointer-events: none;
   z-index: 1;
 }
-.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #autoridade {
-  color: hsl(var(--foreground));
-}
-.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #autoridade :is(
-  #cruise-home-title,
-  [data-testid="cruise-season-authority"] > div:first-child p,
-  [data-testid="cruise-season-companies"] > p,
-  [data-testid="cruise-season-help"] p, .csi-authority :is(h2, h3, .csi-section-subtitle), .csi-authority
-) {
-  color: hsl(var(--foreground)) !important;
-}
-.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #autoridade [data-testid="cruise-season-authority"] > div:first-child .wl-kicker {
-  color: hsl(var(--primary)) !important;
-  border-color: #e3e8ec;
-}
-.wl-je-white-section #autoridade [data-testid="cruise-season-help"] > div {
-  background: #fff;
-  border-color: #e3e8ec;
-}
 .wl-je-white-section #novidades .wl-bagagem-newsletter-panel { background: #fff !important; }
-
-/* Match the specificity of the shared cruise skin, without changing other homes. */
-.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section.wl-bagagem-season > #autoridade {
-  background: #fff !important;
-}
-.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #autoridade .csi-authority {
-  --csi-ink: hsl(var(--foreground));
-  --csi-muted: hsl(var(--muted-foreground));
-}
