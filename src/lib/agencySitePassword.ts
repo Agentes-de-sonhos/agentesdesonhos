@@ -103,10 +103,10 @@ async function call(body: Record<string, unknown>): Promise<UnlockResult> {
   }
 }
 
-/** The Pristur gate is an isolated database RPC; other tenants keep their Edge Function. */
-async function callPristur(action: "unlock" | "verify", value: string): Promise<UnlockResult> {
+/** These agencies use separate database verifiers; all others keep their Edge Function. */
+async function callTenantRpc(functionName: "pristur_site_unlock" | "je_site_unlock", action: "unlock" | "verify", value: string): Promise<UnlockResult> {
   try {
-    const { data, error } = await supabase.rpc("pristur_site_unlock" as any, {
+    const { data, error } = await supabase.rpc(functionName as any, {
       p_action: action,
       p_password: action === "unlock" ? value : null,
       p_token: action === "verify" ? value : null,
@@ -123,11 +123,13 @@ async function callPristur(action: "unlock" | "verify", value: string): Promise<
 }
 
 export function unlockWithPassword(userId: string, password: string): Promise<UnlockResult> {
-  if (userId === PRISTUR_TENANT) return callPristur("unlock", password);
+  if (userId === JE_TENANT) return callTenantRpc("je_site_unlock", "unlock", password);
+  if (userId === PRISTUR_TENANT) return callTenantRpc("pristur_site_unlock", "unlock", password);
   return call({ action: "unlock", tenant: userId, password });
 }
 
 export function verifyUnlockToken(userId: string, token: string): Promise<UnlockResult> {
-  if (userId === PRISTUR_TENANT) return callPristur("verify", token);
+  if (userId === JE_TENANT) return callTenantRpc("je_site_unlock", "verify", token);
+  if (userId === PRISTUR_TENANT) return callTenantRpc("pristur_site_unlock", "verify", token);
   return call({ action: "verify", tenant: userId, token });
 }
