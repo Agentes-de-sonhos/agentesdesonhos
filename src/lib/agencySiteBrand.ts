@@ -225,6 +225,9 @@ const BARDELLI_SITE_LOGO = "/bardelli-viagens/logo-transparente.png";
 
 export function resolveAgencySiteLogoOverride(hostname?: string | null): string | null {
   const host = normalizeBrandHost(hostname);
+  if (host === "jeviagens.tur.br" || host === "www.jeviagens.tur.br" || host === "briefing-30-v1.preview.local") {
+    return "/je-viagens/logo-je-viagens-transparente.png";
+  }
   return host === "shoppingviagens.com.br" || host === "www.shoppingviagens.com.br" ? SHOPPING_SITE_LOGO : null;
 }
 
