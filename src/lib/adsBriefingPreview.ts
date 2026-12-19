@@ -3330,11 +3330,11 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
     { title: "Viagens em grupo", text: "Compartilhe os planos do grupo para explorar possibilidades de viagem em conjunto.", service: "pacotes", cta: "Planejar em grupo" },
   ],
   about: {
-    kicker: "NOSSA HISTÓRIA", title: "Quem somos", image: "heroVarenna",
+    kicker: "Quem somos", title: "De Orlando para o mundo", image: "heroVarenna",
     mural: { src: "/je-viagens/mural-ione-quem-somos.png", alt: "Mural de fotos da Ione, da JE Viagens, em experiências na Disney e na Universal" },
-    text: "Minha história no turismo começou em Orlando. Depois das primeiras viagens, amigos passaram a me procurar para conhecer os parques da Disney e aproveitar o que eu já tinha aprendido na prática. Acompanhei grupos para Orlando por 11 anos consecutivos, uma experiência que até hoje orienta meu jeito de planejar cada viagem.\n\nSou Ione Sperandio Eugênio, fundadora da JE Viagens, em Santo André (SP). Trabalho com turismo desde 1995 e atendo pessoalmente famílias, grupos de amigos e viajantes que querem conhecer melhor cada destino. Além de Orlando, planejo cruzeiros e viagens pelo Brasil e pelo mundo, com roteiros, passagens, hospedagem e ingressos de acordo com os planos de cada cliente.\n\nDa primeira conversa ao acompanhamento durante a viagem, ajudo você a escolher o que vale a pena, organizar as reservas e cuidar dos detalhes com antecedência. A ideia é simples: você viaja com tranquilidade e aproveita melhor o destino.",
-    badge: { value: "Desde 1995", label: "No turismo" }, showLocation: true,
-    facts: ["Santo André/SP", "No turismo desde 1995", "Atendimento direto com a Ione"],
+    text: "Sou Ione Sperandio Eugênio, fundadora da JE Viagens, em Santo André (SP). Minhas primeiras viagens a Orlando fizeram amigos me procurarem para conhecer os parques da Disney. Depois, acompanhei grupos para Orlando por 11 anos consecutivos. É dessa experiência na prática que vem meu jeito de planejar viagens.\n\nHoje ajudo famílias e grupos de amigos a organizar viagens pelo Brasil e pelo mundo, de férias nos parques a cruzeiros e roteiros sob medida. Converso com você sobre o que vale a pena para o seu perfil, ajudo com os detalhes das reservas e acompanho a viagem quando você precisa.",
+    badge: { value: "No turismo desde 1995" },
+    ownerName: "Ione Sperandio Eugênio", showLocation: true,
   },
   differentials: [
     { title: "Atendimento personalizado", text: "Uma conversa sobre seus interesses orienta as possibilidades de viagem.", icon: "consultivo" },
