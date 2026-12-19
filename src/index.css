@@ -3657,3 +3657,12 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   border-color: #e3e8ec;
 }
 .wl-je-white-section #novidades .wl-bagagem-newsletter-panel { background: #fff !important; }
+
+/* Match the specificity of the shared cruise skin, without changing other homes. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section.wl-bagagem-season > #autoridade {
+  background: #fff !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-je-white-section #autoridade .csi-authority {
+  --csi-ink: hsl(var(--foreground));
+  --csi-muted: hsl(var(--muted-foreground));
+}
