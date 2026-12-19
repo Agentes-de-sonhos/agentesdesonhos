@@ -3288,7 +3288,7 @@ export const JE_VIAGENS_PREVIEW_PROFILE = buildGoldStandardProfile("jeViagensBri
   newsletterMedia: { src: "/je-viagens/ione-novidades-disney.png", alt: "Ione, da JE Viagens, entre Minnie e Mickey" },
   heroPresentation: { kicker: "SANTO ANDRÉ · SP · DESDE 1995", overlay: "strongLeft", titleWeight: "regular" },
   hero: [
-    { title: "A magia começa em Orlando", subtitle: "Do Castelo da Cinderela aos seus parques favoritos, planeje a Disney no ritmo da sua família.", image: "bagagemCasteloCinderela", imageCredit: JE_PHOTO_CREDITS[0], enabled: true, order: 1 },
+    { title: "A magia começa em Orlando", subtitle: "Do Castelo da Cinderela aos seus parques favoritos, planeje a Disney no ritmo da sua família.", image: "immDisneyCastle", enabled: true, order: 1 },
     { title: "Viaje pela Itália no seu ritmo", subtitle: "De cidades históricas a paisagens que pedem uma parada a mais, descubra a Europa com um roteiro sob medida.", image: "heroVarenna", enabled: true, order: 2 },
     { title: "A Disney também navega", subtitle: "Descubra a Disney Cruise Line e encontre o navio e o roteiro que combinam com sua família.", image: "cruzeiroDisneyWish", enabled: true, order: 3 },
   ],
@@ -3381,6 +3381,7 @@ export const JE_VIAGENS_OFFICIAL_PROFILE: AgencySiteProfile = {
   ...JE_VIAGENS_PREVIEW_PROFILE,
   key: "jeViagensOfficial",
   presentation: false,
+  requestCenter: { title: BRIEFING_REQUEST_TITLE, titlePlacement: "above-card" },
   hideHeaderBlog: true,
   headerNav: STANDARD_HEADER_NAV.filter(({ to }) => to !== "/blog"),
   hideFaqWhatsapp: false,

@@ -26,6 +26,7 @@ export const JE_PHOTO_CREDITS = [
 type JEPhotoCredit = { author: string; caption?: string; source?: string; license?: string; licenseUrl?: string };
 
 const JE_CREDITS_BY_IMAGE: Record<string, JEPhotoCredit> = {
+  immDisneyCastle: { author: "Disney", caption: "Castelo da Cinderela, Magic Kingdom" },
   bagagemCasteloCinderela: { ...JE_PHOTO_CREDITS[0], caption: JE_PHOTO_CREDITS[0].title },
   bagagemPisa: { ...JE_PHOTO_CREDITS[1], caption: JE_PHOTO_CREDITS[1].title },
   jeCalifornia: { ...JE_PHOTO_CREDITS[2], caption: JE_PHOTO_CREDITS[2].title },

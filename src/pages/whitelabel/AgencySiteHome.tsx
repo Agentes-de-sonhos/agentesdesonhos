@@ -922,7 +922,8 @@ export default function AgencySiteHome({
   const innovatiCruiseHeadline = innovatiOfficial && current?.title === "Seu próximo destino pode começar no mar";
   // Keep the Belvedere roof in frame on wide screens while revealing the gardens below.
   const immViennaHero = profile.key === "immOfficial" && current?.image === DESTINATION_IMAGES.immViennaNight;
-  const immDisneyHero = profile.key === "immOfficial" && current?.image === DESTINATION_IMAGES.immDisneyCastle;
+  const jeDisneyHero = (jeWhiteHome || profile.key === "jeViagensBriefing30") && current?.image === DESTINATION_IMAGES.immDisneyCastle;
+  const immDisneyHero = (profile.key === "immOfficial" || jeDisneyHero) && current?.image === DESTINATION_IMAGES.immDisneyCastle;
   const heroImagePositionClass = immViennaHero
     ? "object-[50%_58%] md:object-[50%_62%] xl:object-[50%_59%] 2xl:object-[50%_55%] min-[2000px]:object-[50%_50%]"
     : immDisneyHero
@@ -2639,7 +2640,7 @@ export default function AgencySiteHome({
           ) : current.image ? (
             <img
               src={current.image}
-              alt={dreamTrip ? (dreamTripBannerPhotos.find(photo => photo.image === current.image)?.caption ?? "") : current.image === DESTINATION_IMAGES.bagagemPisaHero ? "Imagem ilustrativa da Torre de Pisa, na Itália" : `${name} — ${(current.title ?? "").replace(/\s*\n\s*/g, " ")}`}
+              alt={jeDisneyHero ? "Castelo da Cinderela no Magic Kingdom, em Orlando" : dreamTrip ? (dreamTripBannerPhotos.find(photo => photo.image === current.image)?.caption ?? "") : current.image === DESTINATION_IMAGES.bagagemPisaHero ? "Imagem ilustrativa da Torre de Pisa, na Itália" : `${name} — ${(current.title ?? "").replace(/\s*\n\s*/g, " ")}`}
               className={`h-full w-full object-cover ${heroImagePositionClass}`}
             />
           ) : (
