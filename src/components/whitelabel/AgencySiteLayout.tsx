@@ -484,10 +484,11 @@ export function AgencyFooter({
   noWhatsapp?: boolean;
   navOverride?: AgencySiteNavItem[];
 }) {
-  const name = agencyDisplayName(info);
+  const jeFooter = resolveSiteProfile(info.hostname).key === "jeViagensOfficial";
+  const name = jeFooter ? "JE VIAGENS" : agencyDisplayName(info);
   /* Páginas de oferta: nenhum atalho para WhatsApp (contato só pelo formulário). */
   const wa = noWhatsapp ? null : agencyWhatsappNumber(info);
-  const location = [info.city, info.state].filter(Boolean).join(" · ");
+  const location = jeFooter ? "Santo André · SP" : [info.city, info.state].filter(Boolean).join(" · ");
   const editorial = isEditorialTheme(info.hostname);
   const luxury = isLuxuryTheme(info.hostname);
   const logoUrl = resolveAgencySiteLogoUrl(info);
