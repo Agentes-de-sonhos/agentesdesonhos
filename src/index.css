@@ -3637,3 +3637,9 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   pointer-events: none;
   z-index: 1;
 }
+
+/* Give the JE season's final help row room without changing the shared layout. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
+  padding-top: 15px;
+  padding-bottom: calc(1.25rem + 15px);
+}
