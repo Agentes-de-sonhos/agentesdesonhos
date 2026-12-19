@@ -3653,3 +3653,12 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
     min-height: 0;
   }
 }
+
+/* JE: no celular, a foto antecede o texto e a borda inferior se funde ao painel. */
+@media (max-width: 767px) {
+  .wl-je-newsletter-photo { grid-row: 1; }
+  .wl-editorial.wl-mundo.wl-bagagem-official #novidades .wl-bagagem-newsletter-panel + .wl-je-newsletter-photo::after {
+    inset: auto 0 0;
+    transform: rotate(180deg);
+  }
+}

@@ -2385,7 +2385,7 @@ export default function AgencySiteHome({
                         {copy.cta ?? "Quero entrar no grupo"} <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                       </Button>
                     </div>
-                    <div className="relative min-h-[240px] md:min-h-full">
+                    <div className={`relative min-h-[240px] md:min-h-full ${jeWhiteHome || profile.key === "jeViagensBriefing30" ? "wl-je-newsletter-photo" : ""}`}>
                       <img src={media.src} alt={media.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                     </div>
                   </div>
