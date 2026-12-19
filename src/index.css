@@ -3637,4 +3637,3 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   pointer-events: none;
   z-index: 1;
 }
-.wl-je-white-section #novidades .wl-bagagem-newsletter-panel { background: #fff !important; }
