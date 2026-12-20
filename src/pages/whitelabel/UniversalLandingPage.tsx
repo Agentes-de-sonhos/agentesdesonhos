@@ -176,7 +176,7 @@ export default function UniversalLandingPage({ info, noindex = false, embedded =
     <div className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
       {!noindex && !mundoSeoPage(info.hostname, "/universal") && <SEO exactTitle title={`Universal Orlando Resort | ${info.agency_name ?? "Ingressos e hotéis"}`} description="Ingressos, parques, hotéis, CityWalk e eventos especiais da Universal Orlando Resort com consultoria personalizada." image={UNIVERSAL_HERO[2].image} />}
       {!embedded && (profile.headerNav || shopping ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
-      <main data-shopping-universal={shopping || undefined}>
+      <main data-shopping-universal={shopping || undefined} data-je-park-sections={jePreview || undefined}>
         <Hero />
         <section id="ingressos" className="scroll-mt-24 wl-alt-gradient py-16 md:py-20">
           <div className={contentWidth}>

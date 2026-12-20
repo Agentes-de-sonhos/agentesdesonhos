@@ -189,7 +189,7 @@ export default function DisneyLandingPage({ info, embedded = false }: { info: Ag
   return (
     <div className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
       {!embedded && (profile.headerNav || shopping ? <AgencyBrandBar info={info} /> : <Header info={info} />)}
-      <main data-shopping-disney={shopping || undefined}>
+      <main data-shopping-disney={shopping || undefined} data-je-park-sections={jePreview || undefined}>
         <Hero />
         <section id="ingressos" className="scroll-mt-24 wl-alt-gradient py-16 md:py-20"><div className={W}><DisneyTicketsConfigurator hostname={info.hostname} jePreview={jePreview} /></div></section>
 

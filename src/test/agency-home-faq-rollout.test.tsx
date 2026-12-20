@@ -360,3 +360,25 @@ it.each(["E-mail", "WhatsApp"] as const)("cadastra novidades da Shopping por %s,
   }));
   expect(dialog.queryByRole("link", { name: /grupo/ })).toBeNull();
 });
+
+it("remove o botão de créditos apenas da primeira dobra da JE", () => {
+  const info = { ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname: "jeviagens.tur.br", agency_name: "JE Viagens" };
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const { container } = render(<HelmetProvider><QueryClientProvider client={client}><MemoryRouter><AgencySiteLayout info={info}><AgencySiteHome info={info} noindex /></AgencySiteLayout></MemoryRouter></QueryClientProvider></HelmetProvider>);
+  const banner = within(container.querySelector<HTMLElement>("#topo")!);
+  expect(banner.getByRole("heading", { name: "A magia começa em Orlando" })).toBeInTheDocument();
+  expect(banner.queryByRole("button", { name: "Créditos das fotos" })).toBeNull();
+  expect(within(container.querySelector<HTMLElement>("#destinos")!).getByRole("button", { name: "Créditos das fotos" })).toBeInTheDocument();
+});
+
+it.each([["Disney", DisneyLandingPage], ["Universal", UniversalLandingPage]] as const)("aplica o tratamento de seções de %s só à JE", (_name, Page) => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const renderFor = (hostname: string, embedded = false) => <HelmetProvider><QueryClientProvider client={client}><MemoryRouter><Page info={{ ...BAGAGEM_NA_MAO_PREVIEW_INFO, hostname }} embedded={embedded} noindex /></MemoryRouter></QueryClientProvider></HelmetProvider>;
+  const { container, rerender } = render(renderFor("www.jeviagens.tur.br"));
+  expect(container.querySelectorAll("main[data-je-park-sections] > section")).toHaveLength(7);
+  expect(container.querySelectorAll("main[data-je-park-sections] > section + section")).toHaveLength(6);
+  rerender(renderFor("briefing-30-v1.preview.local", true));
+  expect(container.querySelector("main[data-je-park-sections]")).not.toBeNull();
+  rerender(renderFor("www.curtiviagens.com.br"));
+  expect(container.querySelector("main[data-je-park-sections]")).toBeNull();
+});

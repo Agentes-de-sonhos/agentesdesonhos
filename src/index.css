@@ -3638,6 +3638,21 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   z-index: 1;
 }
 
+/* JE's Disney and Universal landing pages use the same divider as its homepage. */
+[data-je-park-sections] > section {
+  position: relative;
+  background: #fff !important;
+}
+[data-je-park-sections] > section + section::before {
+  content: "";
+  position: absolute;
+  inset: 0 max(1rem, calc((100% - 76rem) / 2)) auto;
+  height: 1px;
+  background: #e3e8ec;
+  pointer-events: none;
+  z-index: 1;
+}
+
 /* Give the JE season's final help row room without changing the shared layout. */
 .wl-editorial.wl-mundo.wl-bagagem-official.wl-std-je .wl-bagagem-season > #autoridade > [data-testid="cruise-season-help"] {
   padding-top: 15px;
