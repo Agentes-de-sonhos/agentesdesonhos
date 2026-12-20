@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotlight";
@@ -43,6 +43,7 @@ describe("Bagagem na Mão RCA catalog and Rio de Janeiro origin", () => {
         <Route path="/passagens-aereas" element={<ImmFlightSpotlight agency="bagagem" full />} />
       </Routes>
     </MemoryRouter>);
+    expect(screen.getByRole("group", { name: "Tipo de voo" }).closest("[aria-label=\"Busca de passagens\"]")).toBeNull();
     const link = screen.getByRole("link", { name: /ver todos os bloqueios/i });
     expect(link).toHaveAttribute("href", "/passagens-aereas?tipo=nacional&origem=RIO");
     await waitFor(() => expect(screen.getAllByRole("listitem")).toHaveLength(6));
@@ -50,6 +51,10 @@ describe("Bagagem na Mão RCA catalog and Rio de Janeiro origin", () => {
     vi.spyOn(window, "scrollTo").mockImplementation(() => {});
     fireEvent.click(link);
     expect(screen.getByRole("heading", { level: 1, name: "Passagens aéreas" })).toBeInTheDocument();
+    const search = screen.getByLabelText("Busca de passagens");
+    expect(within(search).getByRole("heading", { name: "Encontre voos com bons preços" })).toBeInTheDocument();
+    const market = within(search).getByRole("group", { name: "Tipo de voo" });
+    expect(screen.getAllByRole("group", { name: "Tipo de voo" })).toHaveLength(1);
     const origin = screen.getByRole("combobox", { name: "Origem" });
     expect(origin).toHaveValue(RIO_FLIGHT_ORIGIN);
     expect(await screen.findByText("39 saídas nesta seleção")).toBeInTheDocument();
@@ -60,6 +65,9 @@ describe("Bagagem na Mão RCA catalog and Rio de Janeiro origin", () => {
     expect(screen.queryByText(/Saída de Santos Dumont/)).not.toBeInTheDocument();
     fireEvent.change(origin, { target: { value: "" } });
     await waitFor(() => expect(screen.getByText("626 saídas nesta seleção")).toBeInTheDocument());
+    fireEvent.click(within(market).getByRole("button", { name: "Internacionais" }));
+    expect(within(market).getByRole("button", { name: "Internacionais" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByText("626 saídas nesta seleção")).not.toBeInTheDocument();
     vi.restoreAllMocks();
   });
 });

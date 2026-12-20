@@ -2580,15 +2580,6 @@ export default function AgencySiteHome({
         {dreamTrip && <div className="absolute right-4 top-3 z-20 md:right-8">
           <KaribuHighlightPhotoCredits agencyName={name} photos={dreamTripBannerPhotos} showEdits sectionName="banners" onImage />
         </div>}
-        {(profile.key === "jeViagensBriefing30" || profile.key === "jeViagensOfficial") && <div className="absolute right-4 top-3 z-20 md:right-8">
-          <KaribuHighlightPhotoCredits
-            agencyName={name}
-            photos={jePhotoCreditRows(slides.map((banner, i) => ({ key: `banner-${i}`, image: banner.image, title: banner.title })), DESTINATION_IMAGES)}
-            sectionName="banners"
-            showEdits
-            onImage
-          />
-        </div>}
         <div className="absolute inset-0">
           {mundoSignpostHero ? (
             <picture data-mundo-signpost-photo className="absolute inset-0 block">

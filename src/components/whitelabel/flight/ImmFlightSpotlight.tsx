@@ -258,7 +258,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   }
 
   const marketToggle = (
-    <div role="group" aria-label="Tipo de voo" className="mx-auto inline-flex shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm md:ml-auto md:mr-0">
+    <div role="group" aria-label="Tipo de voo" className={`inline-flex max-w-full shrink-0 gap-1 rounded-full border border-slate-200 bg-white p-1 text-sm ${full ? "" : "mx-auto md:ml-auto md:mr-0"}`}>
       {(["nacional", "internacional"] as const).map(type => <button type="button" key={type} aria-pressed={market === type}
         onClick={()=>selectMarket(type)}
         className={"rounded-full px-4 py-2.5 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary " + (type === market ? "!bg-primary !text-primary-foreground" : "!bg-white !text-slate-800 hover:!bg-slate-100")}>
@@ -268,12 +268,12 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
   );
   const searchBox = (
     <div aria-label="Busca de passagens" className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 ${splitSearch ? "" : "mt-7"}`}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className={`mb-4 flex flex-wrap items-center gap-3 ${full ? "justify-start sm:gap-5" : "justify-between"}`}>
         <div className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><SearchHeadingIcon size={19} aria-hidden /></span>
           <SearchTitle id={splitSearch ? "bagagem-flight-search-title" : undefined} className="text-lg font-semibold tracking-tight sm:text-xl">{splitSearch && agency === "karibu" ? "Seu próximo voo começa aqui" : (rioDefault || splitSearch) && !full ? "Encontre seu próximo voo" : "Encontre voos com bons preços"}</SearchTitle>
         </div>
-        {splitSearch && marketToggle}
+        {(full || splitSearch) && marketToggle}
       </div>
       <div className={"grid items-end gap-3 " + (full ? "md:grid-cols-3" : "md:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]")}>
         <FlightSearchSelect label="Origem" icon={<Plane size={15} />} allLabel="Qualquer origem" value={origin} onChange={value=>{setOrigin(value);setDest("");setMonth("");}}>
@@ -306,7 +306,7 @@ export default function ImmFlightSpotlight({ agency = "imm", full = false, conta
         <FlightTitle id="imm-flights-title" className="mt-1 text-3xl font-semibold tracking-tight md:text-4xl">Passagens aéreas</FlightTitle>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:flex-nowrap">
           <p className="min-w-0 basis-full text-sm text-slate-600 md:basis-auto md:text-base">Aéreo por pessoa, com taxas. Hospedagem e traslados são obrigatórios e cotados à parte pela {agencyName}.</p>
-          {marketToggle}
+          {!full && marketToggle}
         </div>
         {!full && <p className="mt-2 text-xs text-slate-600">Valores e disponibilidade sujeitos à confirmação. As parcelas podem variar alguns centavos por arredondamento.</p>}
         {!full && rioDefault && <p className="mt-3 text-sm font-medium text-slate-700">{laterRioDepartures ? "Próximas saídas disponíveis do Rio de Janeiro" : "Saídas do Rio de Janeiro"}</p>}
