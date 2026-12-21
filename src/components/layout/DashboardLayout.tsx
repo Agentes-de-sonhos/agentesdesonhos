@@ -1,4 +1,5 @@
 import { ReactNode, createContext, useContext } from "react";
+import { useMatch } from "react-router-dom";
 import { AppSidebar } from "./AppSidebar";
 import { MobileBottomNav } from "./MobileBottomNav";
 import { Footer } from "./Footer";
@@ -32,6 +33,7 @@ export const DashboardLayoutContext = createContext(false);
 
 export function DashboardLayout({ children, flushHorizontal = false }: DashboardLayoutProps) {
   const alreadyMounted = useContext(DashboardLayoutContext);
+  const isDashboardHome = Boolean(useMatch({ path: "/dashboard", end: true }));
   const { user } = useAuth();
   const { isFornecedor, loading: roleLoading } = useUserRole();
   const impersonating = isActiveImpersonatingUser(user?.id);
@@ -83,7 +85,7 @@ export function DashboardLayout({ children, flushHorizontal = false }: Dashboard
           }
         >
           <div className={`flex flex-wrap items-center justify-end gap-2 empty:hidden mb-2 ${flushHorizontal ? "px-4 sm:px-6 xl:px-12" : ""}`}>
-            <TrialCountdownBadge />
+            {!isDashboardHome && <TrialCountdownBadge />}
             <ContextualTutorialsButton />
           </div>
           {children}
