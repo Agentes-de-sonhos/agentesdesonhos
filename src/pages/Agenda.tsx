@@ -28,8 +28,10 @@ export default function Agenda({ portalHostname }: { portalHostname?: string } =
     setViewMode(mode);
     localStorage.setItem("agenda-view-mode", mode);
   }, []);
-  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
   const [currentDate, setCurrentDate] = useState(new Date());
+  // O ano consultado é sempre o da data exibida: avançar de dezembro para
+  // janeiro passa a carregar o ano seguinte.
+  const currentYear = currentDate.getFullYear();
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<CalendarEvent | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -142,11 +144,13 @@ export default function Agenda({ portalHostname }: { portalHostname?: string } =
 
   const goToToday = useCallback(() => {
     setCurrentDate(new Date());
-    setCurrentYear(new Date().getFullYear());
   }, []);
 
   const handleYearChange = useCallback((year: number) => {
-    setCurrentYear(year);
+    setCurrentDate((prev) => {
+      const lastDay = new Date(year, prev.getMonth() + 1, 0).getDate();
+      return new Date(year, prev.getMonth(), Math.min(prev.getDate(), lastDay));
+    });
   }, []);
 
   return (

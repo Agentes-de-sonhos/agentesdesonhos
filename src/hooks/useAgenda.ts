@@ -1,10 +1,10 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useAgencyOwnerId } from "@/hooks/useAgencyOwnerId";
 import { toast } from "sonner";
 import { followupCivilDate, followupEventTime } from "@/lib/followupTime";
-import { reminderDates, formatBrDate } from "@/lib/documentExpiry";
+import { agendaWindow, birthdayEvents, documentExpiryEvents, tripEvents, type AgendaBirthdayClient } from "@/lib/agendaProjection";
 import { useDocumentExpiryRadar } from "@/hooks/useTravelerVisas";
 
 // Debounced fire-and-forget Google Calendar sync trigger.
@@ -51,6 +51,10 @@ export interface EventTypeOption {
 
 const sharedWalletHosts = new Set(["destinoscomaju.com.br", "www.destinoscomaju.com.br"]);
 
+/** "YYYY-MM-DD" no fuso local (à noite, a data em UTC já seria a do dia seguinte). */
+const localIsoDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
 export function useAgenda(year?: number, portalHostname?: string) {
   const normalizedHost = portalHostname?.toLowerCase().trim();
   const teamTripsHost = normalizedHost && sharedWalletHosts.has(normalizedHost) ? normalizedHost : null;
@@ -58,15 +62,14 @@ export function useAgenda(year?: number, portalHostname?: string) {
   const { agencyOwnerId } = useAgencyOwnerId();
   const queryClient = useQueryClient();
   const currentYear = year || new Date().getFullYear();
+  // Período carregado: o ano consultado mais a vizinhança da virada do ano.
+  const { start: startDate, end: endDate } = agendaWindow(currentYear);
 
   // Fetch agency events for the user
   const { data: agencyEvents = [], isLoading: agencyLoading } = useQuery({
     queryKey: ["agency-events", user?.id, agencyOwnerId, currentYear],
     queryFn: async () => {
       if (!user?.id) return [];
-      const startDate = `${currentYear}-01-01`;
-      const endDate = `${currentYear}-12-31`;
-      
       const { data, error } = await supabase
         .from("agency_events")
         .select("*")
@@ -88,15 +91,14 @@ export function useAgenda(year?: number, portalHostname?: string) {
       return data as AgencyEvent[];
     },
     enabled: !!user?.id,
+    // Ao mudar de ano, o calendário continua na tela enquanto o novo período carrega.
+    placeholderData: keepPreviousData,
   });
 
   // Fetch preset events (holidays, trade events)
   const { data: presetEvents = [], isLoading: presetLoading } = useQuery({
     queryKey: ["preset-events", currentYear],
     queryFn: async () => {
-      const startDate = `${currentYear}-01-01`;
-      const endDate = `${currentYear}-12-31`;
-      
       const { data, error } = await supabase
         .from("preset_events")
         .select("*")
@@ -108,6 +110,7 @@ export function useAgenda(year?: number, portalHostname?: string) {
       if (error) throw error;
       return data as PresetEvent[];
     },
+    placeholderData: keepPreviousData,
   });
 
   // Fetch hidden preset events for the user
@@ -191,14 +194,12 @@ export function useAgenda(year?: number, portalHostname?: string) {
         if (error) throw error;
         return data ?? [];
       }
-      const startDate = `${currentYear}-01-01`;
-      const endDate = `${currentYear}-12-31`;
-      
       const { data, error } = await supabase
         .from("trips")
         .select("id, client_name, destination, start_date, end_date")
-        .gte("start_date", startDate)
+        // Viagem que começou antes do período e ainda está em andamento também entra.
         .lte("start_date", endDate)
+        .or(`start_date.gte.${startDate},end_date.gte.${startDate}`)
         .order("start_date", { ascending: true });
 
       if (error) throw error;
@@ -206,6 +207,34 @@ export function useAgenda(year?: number, portalHostname?: string) {
     },
     enabled: !!user?.id,
     refetchInterval: teamTripsHost ? 30_000 : false,
+    placeholderData: keepPreviousData,
+  });
+
+  // Aniversários vêm do cadastro de clientes da agência e valem para qualquer ano,
+  // inclusive de clientes importados ou cadastrados em anos anteriores.
+  const { data: birthdayClients = [] } = useQuery({
+    queryKey: ["agenda-birthday-clients", user?.id, agencyOwnerId],
+    queryFn: async (): Promise<AgendaBirthdayClient[]> => {
+      const pageSize = 1000;
+      const all: AgendaBirthdayClient[] = [];
+      for (let from = 0; ; ) {
+        const { data, error } = await supabase
+          .from("clients")
+          .select("id, name, birthday_day, birthday_month, birthday_year")
+          .eq("user_id", agencyOwnerId!)
+          .not("birthday_day", "is", null)
+          .not("birthday_month", "is", null)
+          .order("id", { ascending: true })
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        if (!data?.length) break;
+        all.push(...(data as AgendaBirthdayClient[]));
+        from += data.length;
+      }
+      return all;
+    },
+    enabled: !!user?.id && !!agencyOwnerId,
+    staleTime: 5 * 60 * 1000,
   });
 
   // Fetch CRM opportunity follow-ups for the current user (personal Agenda).
@@ -215,8 +244,6 @@ export function useAgenda(year?: number, portalHostname?: string) {
     queryKey: ["agenda-followups", user?.id, currentYear],
     queryFn: async () => {
       if (!user?.id) return [];
-      const startDate = `${currentYear}-01-01`;
-      const endDate = `${currentYear}-12-31`;
       const { data, error } = await supabase
         .from("opportunity_followups" as any)
         .select("id, follow_up_date, follow_up_at, time_zone, note, opportunity_id, created_by, opportunity:opportunities(destination, client:clients(name))")
@@ -606,17 +633,14 @@ export function useAgenda(year?: number, portalHostname?: string) {
         color: event.color || eventTypeColors[event.event_type] || '#6b7280',
         isPreset: true,
       })),
-    // Trips as virtual calendar events
-    ...userTrips.map((trip): CalendarEvent => ({
-      id: `trip_${trip.id}`,
-      title: `✈️ ${trip.client_name} — ${trip.destination}`,
-      description: `Viagem: ${trip.destination}${trip.end_date ? ` (até ${trip.end_date})` : ''}`,
-      event_type: 'viagem',
-      event_date: trip.start_date,
-      event_time: null,
-      color: eventTypeColors['viagem'] || '#14b8a6',
-      isPreset: false,
-    })),
+    // Viagens das carteiras, em todos os dias do período de cada uma
+    ...tripEvents(userTrips as any[], { start: startDate, end: endDate }),
+    // Aniversários do cadastro de clientes (sem repetir os já gravados na agenda)
+    ...birthdayEvents(
+      birthdayClients,
+      { start: startDate, end: endDate },
+      agencyEvents.filter((e) => e.event_type === "aniversario"),
+    ),
     // Follow-ups as virtual calendar events
     ...opportunityFollowups.map((fu: any): CalendarEvent => {
       const clientName = fu.opportunity?.client?.name || "Cliente";
@@ -635,22 +659,8 @@ export function useAgenda(year?: number, portalHostname?: string) {
         opportunity_id: fu.opportunity_id,
       };
     }),
-    // Vencimentos de documentos: avisos projetados 6 e 3 meses antes
-    ...expiringDocuments.flatMap((doc): CalendarEvent[] =>
-      reminderDates(doc.data_vencimento, doc.kind)
-        .filter((r) => r.date.startsWith(String(currentYear)))
-        .map((r) => ({
-          id: `docexp_${doc.id}_${r.label}`,
-          title: `🛂 ${doc.documentLabel} de ${doc.travelerName} vence em ${formatBrDate(doc.data_vencimento)}`,
-          description: `Avisar ${doc.clientName} com ${r.label} de antecedência sobre a renovação.`,
-          event_type: 'vencimento_documento',
-          event_date: r.date,
-          event_time: null,
-          color: eventTypeColors['vencimento_documento'],
-          isPreset: false,
-          client_id: doc.clientId,
-        }))
-    ),
+    // Vencimentos de documentos: avisos antecipados e o próprio dia do vencimento
+    ...documentExpiryEvents(expiringDocuments, { start: startDate, end: endDate }),
   ];
 
   // Filter events by hidden types (but always keep highlighted events)
@@ -677,9 +687,15 @@ export function useAgenda(year?: number, portalHostname?: string) {
 
   // Get upcoming events (next 10)
   const getUpcomingEvents = (limit: number = 10): CalendarEvent[] => {
-    const today = new Date().toISOString().split('T')[0];
+    const now = new Date();
+    const today = localIsoDate(now);
+    // Aniversários vindos do cadastro só entram na lista quando estão próximos,
+    // para não tomar o lugar dos compromissos em agências com muitos clientes.
+    const birthdayLimit = localIsoDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 30));
     return filteredEvents
-      .filter(event => event.event_date >= today)
+      // Dias seguintes de uma mesma viagem não contam como novos compromissos.
+      .filter(event => event.event_date >= today && !event.isContinuation)
+      .filter(event => !event.id.startsWith("birthday_") || event.event_date <= birthdayLimit)
       .sort((a, b) => a.event_date.localeCompare(b.event_date))
       .slice(0, limit);
   };

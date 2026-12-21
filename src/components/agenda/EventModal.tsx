@@ -32,6 +32,7 @@ import { CreateCustomTypeDialog } from "./CreateCustomTypeDialog";
 import { Switch } from "@/components/ui/switch";
 import { useNavigate } from "react-router-dom";
 import { eventTimeRangeError } from "@/lib/agendaTime";
+import { isProjectedAgendaEvent } from "@/lib/agendaProjection";
 
 interface EventModalProps {
   open: boolean;
@@ -239,6 +240,8 @@ export function EventModal({
   ];
 
   const isTeamTrip = readOnlyTripEvents && event?.id.startsWith("trip_");
+  // Viagens, aniversários e vencimentos vêm de outros cadastros: só leitura aqui.
+  const isProjected = !!event && !isTeamTrip && isProjectedAgendaEvent(event.id);
 
   return (
     <>
@@ -246,7 +249,7 @@ export function EventModal({
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle>
-              {isPresetEvent || isTeamTrip
+              {isPresetEvent || isTeamTrip || isProjected
                 ? event?.title
                 : isEditing
                 ? "Editar Evento"
@@ -291,6 +294,28 @@ export function EventModal({
                 <Button variant="outline" size="sm" className="text-xs px-2.5 h-8" onClick={handleHide}>
                   <EyeOff className="h-3.5 w-3.5 mr-1" />
                   Ocultar
+                </Button>
+              </div>
+            </div>
+          ) : isProjected ? (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <div className="w-4 h-4 rounded-full" style={{ backgroundColor: event?.color }} />
+                <span className="text-sm text-muted-foreground">
+                  {eventTypeLabels[event?.event_type || ""] || event?.event_type}
+                </span>
+              </div>
+              {event?.description && <p className="text-sm text-muted-foreground">{event.description}</p>}
+              <p className="text-xs text-muted-foreground">
+                {event?.event_type === "viagem"
+                  ? "Exibida a partir da Carteira Digital. Para alterar as datas, edite a viagem."
+                  : event?.event_type === "aniversario"
+                  ? "Exibido a partir do cadastro do cliente. Para alterar, edite a data de nascimento."
+                  : "Exibido a partir do documento do viajante. Para alterar, edite a validade no cadastro."}
+              </p>
+              <div className="flex justify-end pt-2 border-t">
+                <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>
+                  Fechar
                 </Button>
               </div>
             </div>

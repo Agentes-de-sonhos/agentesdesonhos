@@ -66,6 +66,8 @@ export interface CalendarEvent {
   color: string;
   isPreset: boolean;
   isHidden?: boolean;
+  /** Dia seguinte de uma viagem de vários dias (o primeiro dia não leva a marca). */
+  isContinuation?: boolean;
   client_id?: string | null;
   opportunity_id?: string | null;
   location_city?: string | null;
