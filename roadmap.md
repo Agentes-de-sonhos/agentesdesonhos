@@ -112,3 +112,7 @@
 ## Cesta Minha Viagem em todos os serviços (Karibu)
 - [x] Levar a cesta a ofertas/pacotes, cotação semelhante, visto americano, eventos esportivos e ingressos Disney; oferta conferida no computador e celular com conta simulada.
 - [ ] Migrar a cesta própria da 100 Limites (Portugal) e liberar a cesta em outros sites: aguarda o OK de Fernando.
+
+## Biatour — homepage de apresentação
+- [x] Montar homepage personalizada inspirada em Viagens & Cia, sem páginas secundárias ou publicação.
+- [x] Conferir desktop/mobile, imagens e controles locais.

@@ -48,8 +48,8 @@ describe("Bagagem na Mão RCA catalog and Rio de Janeiro origin", () => {
     expect(link).toHaveAttribute("href", "/passagens-aereas?tipo=nacional&origem=RIO");
     await waitFor(() => expect(screen.getAllByRole("listitem")).toHaveLength(6));
     expect(screen.queryByText(/Saída de Guarulhos/)).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Crédito da foto", exact: true })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Créditos das fotos", exact: true }));
+    expect(screen.queryByRole("button", { name: /^Crédito da foto$/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Créditos das fotos$/ }));
     const credits = screen.getByRole("dialog", { name: "Créditos das fotos" });
     expect(within(credits).getAllByRole("link", { name: "Ver original" }).length).toBeGreaterThan(0);
     fireEvent.click(within(credits).getByRole("button", { name: "Fechar créditos das fotos" }));
@@ -63,7 +63,7 @@ describe("Bagagem na Mão RCA catalog and Rio de Janeiro origin", () => {
     const origin = screen.getByRole("combobox", { name: "Origem" });
     expect(origin).toHaveValue(RIO_FLIGHT_ORIGIN);
     expect(await screen.findByText("39 saídas nesta seleção")).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: "Crédito da foto", exact: true }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: /^Crédito da foto$/ }).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Saída de Galeão/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Saída de Santos Dumont/).length).toBeGreaterThan(0);
     fireEvent.change(origin, { target: { value: "GRU" } });

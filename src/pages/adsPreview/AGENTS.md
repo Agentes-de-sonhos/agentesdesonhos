@@ -1,0 +1,1 @@
+- Biatour homepage review uses one exact technical-only path and a static page without tenant/auth providers or backend calls. Why: homepage-only approval must not activate a real agency or create requests.

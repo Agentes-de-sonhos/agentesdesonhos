@@ -182,6 +182,7 @@ const DashboardFornecedor = lazy(() => import("./pages/DashboardFornecedor"));
 const AgendaTrade = lazy(() => import("./pages/AgendaTrade"));
 const FaturaPublica = lazy(() => import("./pages/FaturaPublica"));
 const AdsBriefingPreview = lazy(() => import("./pages/adsPreview/AdsBriefingPreview"));
+const BiatourHomePreview = lazy(() => import("./pages/adsPreview/BiatourHomePreview"));
 import { FLIGHT_SEARCH_PILOT_PATH, flightSearchPilotEnabled } from "@/lib/flightSearchPilot";
 const FlightSearchPilotPage = lazy(() => import("@/pages/whitelabel/FlightSearchPilotPage"));
 const SiteLabRoot = lazy(() => import("./pages/sitelab/SiteLabRoot"));
@@ -214,6 +215,10 @@ const queryClient = new QueryClient({
 });
 
 const App = () => {
+  // Exact homepage-only Biatour review bypasses all live tenant and auth providers.
+  if (/^\/ads-briefing-preview\/briefing-32-v1\/?$/.test(window.location.pathname)) {
+    return <ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><BiatourHomePreview /></Suspense></BrowserRouter></ErrorBoundary>;
+  }
   if (/^\/preview\/roteiros\/elas-viajam(?:\/|$)/.test(window.location.pathname)) {
     return <QueryClientProvider client={queryClient}><TooltipProvider><ErrorBoundary><BrowserRouter><Suspense fallback={<PageFallback />}><Routes><Route path="/preview/roteiros/elas-viajam/:slug?" element={<ElasViajamPreview />} /></Routes></Suspense></BrowserRouter></ErrorBoundary></TooltipProvider></QueryClientProvider>;
   }
