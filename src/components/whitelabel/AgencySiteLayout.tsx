@@ -269,8 +269,8 @@ export function AgencyBrandBar({
     navAll.splice(before >= 0 ? before : navAll.length, 0, { label: AGENCY_HIGHLIGHTS_LABEL, to: "/#destinos" });
   }
 
-  /** Acesso do cliente em destaque: só nos sites com a cesta liberada (piloto). */
-  const accountHighlight = tripCartEnabled(info.hostname);
+  /** Acesso do cliente em destaque: nos sites com a cesta (todos, menos os excluídos). */
+  const accountHighlight = tripCartEnabled(info);
   const karibuHeader = ["karibuBriefing21", "karibuOfficial"].includes(resolveSiteProfile(info.hostname).key);
   const jeHeader = navProfile.key === "jeViagensOfficial" || navProfile.key === "jeViagensBriefing30";
   const showMobileCadastur = jeHeader || isImmCadasturHostname(info.hostname) || karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial" || navProfile.key === "bagagemNaMaoOfficial";

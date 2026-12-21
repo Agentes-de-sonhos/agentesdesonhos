@@ -22,6 +22,57 @@ export const TRIP_CART_SERVICE_LABELS: Record<string, string> = {
   pacotes: 'Pacote',
 }
 
+/**
+ * Agências que mantêm o próprio fluxo de pedidos e ficam FORA da cesta.
+ * A identidade estável é o id do titular (igual no site, na conta do cliente e
+ * no CRM); domínios e slug entram só como reforço para os mesmos endereços.
+ * 100 Limites Viagens: carrinho Portugal próprio, nunca migrado.
+ */
+export const TRIP_CART_EXCLUDED_AGENCY_IDS: readonly string[] = ['9433421c-2252-4030-acab-135c03ab009e']
+export const TRIP_CART_EXCLUDED_HOSTS: readonly string[] = ['100limites.tur.br']
+export const TRIP_CART_EXCLUDED_SLUGS: readonly string[] = ['100-limites-viagens']
+
+const lower = (raw: unknown): string => (typeof raw === 'string' ? raw.trim().toLowerCase() : '')
+const bareHost = (raw: unknown): string => lower(raw).replace(/:\d+$/, '').replace(/\.$/, '').replace(/^www\./, '')
+
+export function tripCartAgencyExcluded(agencyId: unknown): boolean {
+  return TRIP_CART_EXCLUDED_AGENCY_IDS.includes(lower(agencyId))
+}
+
+export interface TripCartAgencyContext {
+  /** Id do titular da agência, devolvido pelo servidor ao resolver o site. */
+  user_id?: string | null
+  hostname?: string | null
+  agency_slug?: string | null
+  public_slug?: string | null
+}
+
+/**
+ * Regra ÚNICA de liberação da cesta: toda agência com site ativo resolvido pelo
+ * servidor (domínio próprio ou endereço compartilhado por slug), sem lista de
+ * sites. Ficam fora as agências excluídas e os endereços sintéticos de prévia
+ * (`*.local`), que nunca enviam pedidos.
+ */
+export function tripCartEligible(agency: TripCartAgencyContext | null | undefined): boolean {
+  if (!agency) return false
+  const id = lower(agency.user_id)
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) return false
+  const host = bareHost(agency.hostname)
+  if (!host || !host.includes('.') || host.endsWith('.local')) return false
+  if (tripCartAgencyExcluded(id) || TRIP_CART_EXCLUDED_HOSTS.includes(host)) return false
+  return ![agency.agency_slug, agency.public_slug].some((slug) => TRIP_CART_EXCLUDED_SLUGS.includes(lower(slug)))
+}
+
+/**
+ * Criação de conta pelo site. A escolha gravada pelo titular sempre vale
+ * (ligada ou desligada). Sem escolha gravada, vale o padrão: ligado nas
+ * agências com a cesta e desligado nas agências excluídas.
+ */
+export function effectiveSelfSignup(agencyId: unknown, stored: boolean | null | undefined): boolean {
+  if (stored === true || stored === false) return stored
+  return !tripCartAgencyExcluded(agencyId)
+}
+
 export interface TripCartItem {
   id: string
   service_key: string
@@ -75,10 +126,22 @@ export function mergeTripCarts(local: TripCartItem[], remote: TripCartItem[]): T
   return sanitizeTripItems([...remote, ...local])
 }
 
-export function describeTripItem(item: TripCartItem): string {
+/** Tamanho máximo da linha de um item no pedido (limite do servidor por campo). */
+export const TRIP_CART_ITEM_LINE_MAX = 400
+
+function tripItemLine(item: Pick<TripCartItem, 'service_key' | 'title' | 'summary'>): string {
   const label = TRIP_CART_SERVICE_LABELS[item.service_key] ?? item.title
   const head = item.title && item.title !== label ? `${label} — ${item.title}` : label
-  return [head, item.summary].filter(Boolean).join(': ').slice(0, 400)
+  return [head, item.summary].filter(Boolean).join(': ')
+}
+
+/** O item cabe inteiro na linha do pedido? Quem não cabe é recusado, nunca cortado. */
+export function tripItemFits(item: Pick<TripCartItem, 'service_key' | 'title' | 'summary'>): boolean {
+  return tripItemLine(item).length <= TRIP_CART_ITEM_LINE_MAX
+}
+
+export function describeTripItem(item: TripCartItem): string {
+  return tripItemLine(item).slice(0, TRIP_CART_ITEM_LINE_MAX)
 }
 
 /**

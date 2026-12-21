@@ -15,7 +15,7 @@ vi.mock("@/hooks/useAgencySiteRequest", () => ({ useAgencySiteRequest: () => ({ 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 const host = "kaributurismo.com.br";
 const profile = { name: "Cliente de Teste", email: "cliente@example.com", phone: "11900000000" };
-const info = (hostname = host) => ({ hostname, agency_name: "Karibu", user_id: "test", agency_slug: "karibu-viagens" }) as AgencyDomainInfo;
+const info = (hostname = host) => ({ hostname, agency_name: "Karibu", user_id: "45af6989-0000-4000-8000-000000000001", agency_slug: "karibu-viagens" }) as AgencyDomainInfo;
 const item = { id: "item-0001", service_key: "hospedagem", title: "Hospedagem", summary: "Hotel teste | 2 adultos", destination: "Recife", added_at: "2026-12-18T12:00:00Z" };
 function mount(hostname = host, child: React.ReactNode = null) {
   return render(<MemoryRouter><TripCartProvider info={info(hostname)}>{child}</TripCartProvider></MemoryRouter>);

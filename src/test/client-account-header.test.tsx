@@ -11,7 +11,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 }));
 
 const karibu = "kaributurismo.com.br";
-const info = (hostname: string) => ({ hostname, agency_name: "Agência", user_id: "test", agency_slug: "agencia" }) as AgencyDomainInfo;
+const info = (hostname: string) => ({ hostname, agency_name: "Agência", user_id: "45af6989-0000-4000-8000-000000000001", agency_slug: "agencia" }) as AgencyDomainInfo;
 function mount(hostname: string) {
   return render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
@@ -49,13 +49,23 @@ describe("acesso do cliente no topo do site", () => {
     expect(screen.getByTestId("client-account-compact")).toHaveTextContent("Entrar");
   });
 
-  it("não muda o topo dos outros sites", () => {
+  it("vale também para os outros sites com a cesta", () => {
     const other = "bagagemnamao.com.br";
     window.history.replaceState(null, "", `/?__agency_host=${other}`);
     mount(other);
-    expect(screen.queryByTestId("client-account-link")).toBeNull();
-    expect(screen.queryByTestId("client-account-compact")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
-    expect(screen.queryByTestId("client-account-menu")).toBeNull();
+    expect(screen.getByTestId("client-account-link")).toHaveTextContent("Área do Cliente");
+    expect(screen.getByTestId("client-account-compact")).toHaveTextContent("Entrar");
+  });
+
+  it("não muda o topo da 100 Limites nem das prévias técnicas", () => {
+    for (const other of ["100limites.tur.br", "www.100limites.tur.br", "briefing-21-v1.preview.local"]) {
+      window.history.replaceState(null, "", `/?__agency_host=${other}`);
+      const view = mount(other);
+      expect(screen.queryByTestId("client-account-link")).toBeNull();
+      expect(screen.queryByTestId("client-account-compact")).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Abrir menu" }));
+      expect(screen.queryByTestId("client-account-menu")).toBeNull();
+      view.unmount();
+    }
   });
 });

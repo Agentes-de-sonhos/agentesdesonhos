@@ -1,17 +1,19 @@
 /**
  * Cesta "Minha Viagem" no site da agência. As regras (limite, validação e o
  * corpo do pedido único) vêm do módulo compartilhado com o servidor; aqui ficam
- * apenas a liberação por site e o armazenamento no navegador do visitante.
+ * apenas a ponte para a regra de liberação e o armazenamento no navegador do visitante.
  */
-import { sanitizeTripItems, TRIP_CART_SERVICE_KEYS, TRIP_CART_SERVICE_LABELS, type TripCartItem } from "../../supabase/functions/_shared/tripCart";
+import { sanitizeTripItems, tripCartEligible, tripItemFits, TRIP_CART_SERVICE_KEYS, TRIP_CART_SERVICE_LABELS, type TripCartAgencyContext, type TripCartItem } from "../../supabase/functions/_shared/tripCart";
 
 export * from "../../supabase/functions/_shared/tripCart";
 
-/** Sites com a cesta liberada (lista exata; piloto: Karibu). */
-const TRIP_CART_HOSTS = new Set(["kaributurismo.com.br", "www.kaributurismo.com.br"]);
-
-export function tripCartEnabled(hostname?: string | null): boolean {
-  return TRIP_CART_HOSTS.has((hostname || "").trim().toLowerCase());
+/**
+ * A cesta vale para toda agência com site ativo, menos as excluídas (regra
+ * única em `tripCartEligible`, compartilhada com o servidor). Recebe o contexto
+ * da agência resolvido pelo servidor — nunca só o endereço digitado.
+ */
+export function tripCartEnabled(agency: TripCartAgencyContext | null | undefined): boolean {
+  return tripCartEligible(agency);
 }
 
 /** A cesta é isolada por site: nunca compartilhada entre agências. */
@@ -71,9 +73,7 @@ export function tripItemFromRequest(request: TripRequestLike): TripCartItem | nu
   const summary = [summaryBase, ...detailLines, str(request.notes) ? `Observações: ${str(request.notes)}` : ""].filter(Boolean).join(" | ");
   // The existing server stores each complete item in a 400-character line.
   // Never silently discard an answer when the combined item exceeds that bound.
-  const label = TRIP_CART_SERVICE_LABELS[service_key] ?? title;
-  const head = title && title !== label ? `${label} — ${title}` : label;
-  if ([head, summary].filter(Boolean).join(": ").length > 400) return null;
+  if (!tripItemFits({ service_key, title, summary })) return null;
   const destination = str(request.destination);
   const [item] = sanitizeTripItems([{
     id: newTripItemId(), service_key, title, summary,

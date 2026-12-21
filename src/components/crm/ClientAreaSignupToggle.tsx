@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { effectiveSelfSignup } from "@/lib/tripCart";
 
 /**
  * Chave da agência: permitir que visitantes criem a própria conta na Área do
@@ -25,7 +26,8 @@ export function ClientAreaSignupToggle({ agencyOwnerId }: { agencyOwnerId: strin
         .eq("agency_id", agencyOwnerId as string)
         .maybeSingle();
       if (error) throw error;
-      return data?.self_signup_enabled === true;
+      // Sem escolha gravada vale o padrão da agência (o mesmo do servidor).
+      return effectiveSelfSignup(agencyOwnerId, data ? data.self_signup_enabled : null);
     },
   });
 

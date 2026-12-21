@@ -17,7 +17,7 @@ vi.mock("@/hooks/useAgencySiteRequest", () => ({ useAgencySiteRequest: () => ({ 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 const host = "kaributurismo.com.br";
-const info = (hostname = host) => ({ hostname, agency_name: "Karibu", user_id: "test", agency_slug: "karibu-viagens" }) as AgencyDomainInfo;
+const info = (hostname = host) => ({ hostname, agency_name: "Karibu", user_id: "45af6989-0000-4000-8000-000000000001", agency_slug: "karibu-viagens" }) as AgencyDomainInfo;
 const offer = { status: "published", slug: "punta-cana", title: "Férias de julho em Punta Cana", destination: "Punta Cana" } as PublicOffer;
 const sportsEvent = { key: "f1", title: "GP de São Paulo" };
 const mount = (child: React.ReactNode, hostname = host) =>
@@ -62,8 +62,15 @@ describe("cesta Minha Viagem nos demais serviços", () => {
     expect(screen.getByTestId("client-account-invite")).toBeVisible();
   });
 
-  it("oferta: site sem a cesta continua igual", () => {
+  it("oferta: outra agência com a cesta ganha as mesmas opções", () => {
     mount(<OfferRequestDialog open onOpenChange={() => {}} info={info("www.immturismo.com.br")} offer={offer} />, "www.immturismo.com.br");
+    expect(screen.getByLabelText("Nome completo")).toBeVisible();
+    expect(screen.getByTestId("add-to-trip")).toBeVisible();
+    expect(screen.getByTestId("client-account-invite")).toBeVisible();
+  });
+
+  it("oferta: a 100 Limites continua igual, sem cesta nem convite", () => {
+    mount(<OfferRequestDialog open onOpenChange={() => {}} info={info("www.100limites.tur.br")} offer={offer} />, "www.100limites.tur.br");
     expect(screen.getByLabelText("Nome completo")).toBeVisible();
     expect(screen.queryByTestId("add-to-trip")).toBeNull();
     expect(screen.queryByTestId("client-account-invite")).toBeNull();

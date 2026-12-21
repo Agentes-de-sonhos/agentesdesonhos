@@ -2,7 +2,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
   TRIP_CART_MAX_ITEMS, addTripItems, buildTripCartPayload, mergeTripCarts, readTripCart,
-  sanitizeTripItems, tripCartEnabled, tripCartStorageKey, tripItemsFromDetails, writeTripCart,
+  sanitizeTripItems, tripCartStorageKey, tripItemsFromDetails, writeTripCart,
   clientRequestStage, groupTripItemLines, tripItemFromRequest,
   type TripCartItem,
 } from '@/lib/tripCart'
@@ -14,13 +14,6 @@ const item = (n: number, over: Partial<TripCartItem> = {}): TripCartItem => ({
 
 describe('cesta Minha Viagem', () => {
   beforeEach(() => window.localStorage.clear())
-
-  it('só está liberada no site piloto (Karibu)', () => {
-    expect(tripCartEnabled('kaributurismo.com.br')).toBe(true)
-    expect(tripCartEnabled('www.kaributurismo.com.br')).toBe(true)
-    expect(tripCartEnabled('destinoscomaju.com.br')).toBe(false)
-    expect(tripCartEnabled('briefing-21-v1.preview.local')).toBe(false)
-  })
 
   it('aceita no máximo 20 itens por solicitação', () => {
     const full = Array.from({ length: TRIP_CART_MAX_ITEMS }, (_, i) => item(i))

@@ -3,7 +3,8 @@
  * envia UMA cotação completa pelo fluxo público existente
  * (`useAgencySiteRequest`, serviço "pacotes"). Com a conta da Área do Cliente
  * aberta, a cesta fica guardada na conta e o contato já vem preenchido.
- * Liberada por site em `tripCartEnabled` (lista exata de hosts).
+ * Liberada pela regra única `tripCartEnabled` (toda agência com site ativo,
+ * menos as excluídas), a partir do contexto da agência vindo do servidor.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Loader2, Plus, ShoppingBag, Trash2 } from "lucide-react";
@@ -51,7 +52,7 @@ export function useTripCartAccount() {
 }
 
 export function TripCartProvider({ info, children }: { info: AgencyDomainInfo; children: React.ReactNode }) {
-  if (!tripCartEnabled(info.hostname)) return <>{children}</>;
+  if (!tripCartEnabled(info)) return <>{children}</>;
   return <EnabledTripCart info={info}>{children}</EnabledTripCart>;
 }
 

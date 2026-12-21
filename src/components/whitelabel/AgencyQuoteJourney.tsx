@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
 import {
   Plane, BedDouble, Car, Bus, Ticket, ShieldCheck, Ship, Compass,
   ArrowLeft, ArrowRight, CheckCircle2, Loader2, Send, AlertCircle, Plus, Trash2, Check,
@@ -41,7 +42,7 @@ import { isImmHostname } from "@/lib/agencyDomains";
 import { focusNextField, useKeyboardInset, useRevealFocusedField } from "@/hooks/useKeyboardInsets";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { ClientAccountInvite, notifyTripCartAdded, useTripCart, useTripCartAccount } from "@/components/whitelabel/TripCart";
-import { newTripItemId } from "@/lib/tripCart";
+import { newTripItemId, tripItemFits } from "@/lib/tripCart";
 
 export const SERVICE_ICONS: Record<string, typeof Plane> = {
   aereo: Plane,
@@ -668,7 +669,7 @@ export function AgencyQuoteJourney({
   const handleAddToTrip = () => {
     if (!tripCart) return;
     const now = new Date().toISOString();
-    const added = tripCart.add(entriesForPayload().map((entry) => {
+    const pending = entriesForPayload().map((entry) => {
       const service = serviceByKey(entry.key, hostname);
       const summary = buildRequestSummary(service, entry.values).replace(/^Serviço: [^|]*\|?\s*/, "");
       return {
@@ -676,7 +677,13 @@ export function AgencyQuoteJourney({
         summary: accountCart && contact.notes.trim() ? `${summary} | Observações: ${contact.notes.trim()}` : summary,
         destination: resolveDestination(entry.values), added_at: now,
       };
-    }));
+    });
+    // Nenhum detalhe é cortado em silêncio: o item que não cabe é devolvido ao cliente.
+    if (pending.some((item) => !tripItemFits(item))) {
+      toast.error("Este serviço tem muitos detalhes para um único item. Reduza as observações ou divida a seleção em mais itens, sem perder informações.");
+      return;
+    }
+    const added = tripCart.add(pending);
     notifyTripCartAdded(added, tripCart.openCart);
     if (added > 0) {
       resetJourney();

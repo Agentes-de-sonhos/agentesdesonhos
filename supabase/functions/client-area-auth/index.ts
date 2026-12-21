@@ -51,7 +51,9 @@ import {
 import { checkRateLimit, getClientIP } from '../_shared/rate-limiter.ts'
 import { loadClientProfile } from '../_shared/clientAreaProfile.ts'
 import { SELF_SERVICE_ACTIONS, handleSelfService } from './selfService.ts'
-import { clientRequestStage, sanitizeTripItems, tripItemsFromDetails } from '../_shared/tripCart.ts'
+import {
+  clientRequestStage, effectiveSelfSignup, sanitizeTripItems, tripCartAgencyExcluded, tripItemsFromDetails,
+} from '../_shared/tripCart.ts'
 
 
 const BASE_HEADERS = {
@@ -431,8 +433,16 @@ Deno.serve(async (req) => {
 
     // Cadastro próprio e recuperação por código (sem sessão).
     if (SELF_SERVICE_ACTIONS.includes(action)) {
+      // A escolha gravada pelo titular sempre vale; sem linha gravada vale o
+      // padrão da agência. Falha na leitura mantém o cadastro desligado.
+      const { data: signupRow, error: signupError } = await admin.from('agency_client_area_settings')
+        .select('self_signup_enabled').eq('agency_id', agencyId).maybeSingle()
+      const selfSignup = signupError
+        ? false
+        : effectiveSelfSignup(agencyId, signupRow ? signupRow.self_signup_enabled === true : null)
       return await handleSelfService({
-        action, body, admin, agencyId, hostname, domain: domain!, originHash, userAgent, json, audit,
+        action, body, admin, agencyId, hostname, domain: { ...domain!, self_signup_enabled: selfSignup },
+        originHash, userAgent, json, audit,
       })
     }
 
@@ -744,6 +754,8 @@ Deno.serve(async (req) => {
 
       /** Cesta "Minha Viagem" guardada na conta (continua em outro aparelho). */
       if (action === 'cart_get' || action === 'cart_save') {
+        // Agência fora da cesta: nada é lido nem gravado.
+        if (tripCartAgencyExcluded(agencyId)) return json({ items: [] })
         if (action === 'cart_save') {
           await admin.from('client_area_carts').upsert({
             account_id: resolved.account.id,
