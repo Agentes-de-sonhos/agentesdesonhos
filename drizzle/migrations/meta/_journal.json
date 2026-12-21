@@ -610,6 +610,13 @@
       "when": 1797259490787,
       "tag": "0086_retire_card_reader_access",
       "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1797284600000,
+      "tag": "0087_site_offer_opportunity_quote",
+      "breakpoints": true
     }
   ]
 }

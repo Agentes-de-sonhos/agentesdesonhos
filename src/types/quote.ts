@@ -23,6 +23,7 @@ export interface Quote {
   booking_requests_enabled?: boolean;
   booking_disclaimer?: string;
   booking_deadline?: string | null;
+  created_from_site_offer?: boolean;
   created_at: string;
   updated_at: string;
   services?: QuoteService[];
