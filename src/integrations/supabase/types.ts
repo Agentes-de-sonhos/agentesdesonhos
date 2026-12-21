@@ -19210,6 +19210,10 @@ export type Database = {
         Args: { p_at?: string; p_hours: Json; p_tz: string }
         Returns: boolean
       }
+      je_site_unlock: {
+        Args: { p_action: string; p_password?: string; p_token?: string }
+        Returns: Json
+      }
       list_award_history: {
         Args: { _limit?: number }
         Returns: {
