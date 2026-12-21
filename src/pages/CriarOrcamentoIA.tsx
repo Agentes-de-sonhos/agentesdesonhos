@@ -215,7 +215,7 @@ export default function CriarOrcamentoIA() {
         destination: draft.destination || undefined, start_date: draft.start_date || undefined, end_date: draft.end_date || undefined,
         adults_count: draft.adults ?? undefined, children_count: draft.children ?? undefined, n: services.length,
       }));
-      navigate("/ferramentas-ia/gerar-orcamento");
+      navigate(nav.quote());
     } catch {
       createdRef.current = false; setCreating(false);
       toast.error("Não foi possível preparar o orçamento. A prévia foi mantida.");
@@ -380,7 +380,7 @@ export default function CriarOrcamentoIA() {
             <h1 className="text-2xl font-semibold">Criar orçamento com IA <Badge variant="outline" className="ml-2 align-middle">Em teste</Badge></h1>
             <p className="text-sm text-muted-foreground">Recurso em teste: revise os serviços e valores antes de confirmar. Nada é gravado até você clicar em Criar orçamento.</p>
           </div>
-          <Button variant="ghost" onClick={() => navigate("/ferramentas-ia/gerar-orcamento")}>Cancelar</Button>
+          <Button variant="ghost" onClick={() => navigate(nav.quote())}>Cancelar</Button>
         </div>
         <Tabs value={tab} onValueChange={(v) => setTab(v as any)} className="md:hidden">
           <TabsList className="grid w-full grid-cols-2"><TabsTrigger value="chat">Conversa</TabsTrigger><TabsTrigger value="preview">Prévia</TabsTrigger></TabsList>

@@ -41,6 +41,7 @@ const Agenda = lazy(() => import("@/pages/Agenda"));
 const GestaoClientes = lazy(() => import("@/pages/GestaoClientes"));
 const Financeiro = lazy(() => import("@/pages/Financeiro"));
 const GerarOrcamento = lazy(() => import("@/pages/GerarOrcamento"));
+const CriarOrcamentoIA = lazy(() => import("@/pages/CriarOrcamentoIA"));
 const CriarCarteiraIA = lazy(() => import("@/pages/CriarCarteiraIA"));
 const CadastrarClienteIA = lazy(() => import("@/pages/CadastrarClienteIA"));
 const CriarRoteiroIA = lazy(() => import("@/pages/CriarRoteiroIA"));
@@ -120,6 +121,7 @@ function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalIn
     ["reservas", AgencyReservas],
     ["reservas/:id", ProcessoReserva],
     ["financeiro", Financeiro],
+    ["criar/orcamento-ia", CriarOrcamentoIA],
     ["criar/orcamento", GerarOrcamento],
     ["criar/orcamento/:id", GerarOrcamento],
     ["criar/carteira-ia", CriarCarteiraIA],
@@ -153,6 +155,7 @@ function AgencyAdminPages({ info, siteLab = false }: { info: AgencyAdminPortalIn
     ["/suporte", Suporte],
     ["/assinaturas-comerciais", AssinaturasComerciais],
     ["/configuracoes/carteira", ConfiguracoesCarteira],
+    ["/ferramentas-ia/criar-orcamento-ia", CriarOrcamentoIA],
     ["/ferramentas-ia/gerar-orcamento", GerarOrcamento],
     ["/ferramentas-ia/gerar-orcamento/:id", GerarOrcamento],
     ["/ferramentas-ia/criar-carteira-ia", CriarCarteiraIA],

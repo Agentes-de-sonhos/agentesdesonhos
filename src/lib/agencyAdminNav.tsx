@@ -36,6 +36,7 @@ export interface AdminNavPaths {
   suporte: string;
   projects: (tab?: ProjectsTab) => string;
   quote: (id?: string) => string;
+  quoteAi: () => string;
   wallet: (id?: string) => string;
   walletAi: () => string;
   clientAi: () => string;
@@ -61,6 +62,7 @@ function build(wl: boolean): AdminNavPaths {
       return tab ? `${base}?tab=${tab}` : base;
     },
     quote: (id) => withId(wl ? "/gestao/criar/orcamento" : "/ferramentas-ia/gerar-orcamento", id),
+    quoteAi: () => wl ? "/gestao/criar/orcamento-ia" : "/ferramentas-ia/criar-orcamento-ia",
     wallet: (id) => withId(wl ? "/gestao/criar/carteira" : "/ferramentas-ia/trip-wallet", id),
     walletAi: () => wl ? "/gestao/criar/carteira-ia" : "/ferramentas-ia/criar-carteira-ia",
     clientAi: () => wl ? "/gestao/criar/cliente-ia" : "/ferramentas-ia/cadastrar-cliente-ia",

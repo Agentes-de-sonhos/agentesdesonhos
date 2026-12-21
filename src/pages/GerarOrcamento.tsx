@@ -1362,7 +1362,7 @@ export default function GerarOrcamento() {
                       </p>
                     </div>
                     <div className="flex shrink-0 flex-wrap items-center gap-2">
-                      {aiBetaOn && <AiCreateButton to="/ferramentas-ia/criar-orcamento-ia" label="Criar orçamento com IA" />}
+                      {aiBetaOn && <AiCreateButton to={nav.quoteAi()} label="Criar orçamento com IA" />}
                       <Button
                         type="button"
                         variant="outline"
