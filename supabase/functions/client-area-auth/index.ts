@@ -52,7 +52,7 @@ import { checkRateLimit, getClientIP } from '../_shared/rate-limiter.ts'
 import { loadClientProfile } from '../_shared/clientAreaProfile.ts'
 import { SELF_SERVICE_ACTIONS, handleSelfService } from './selfService.ts'
 import {
-  clientRequestStage, effectiveSelfSignup, sanitizeTripItems, tripCartAgencyExcluded, tripItemsFromDetails,
+  buildAuthenticatedTripCartPayload, clientRequestStage, effectiveSelfSignup, sanitizeTripItems, tripCartAgencyExcluded, tripItemsFromDetails,
 } from '../_shared/tripCart.ts'
 
 
@@ -448,7 +448,7 @@ Deno.serve(async (req) => {
 
     const SESSION_ACTIONS = [
       'session', 'logout', 'change_password', 'trips', 'trip',
-      'documents', 'document_url', 'access_links', 'wallet_grant', 'profile', 'requests', 'cart_get', 'cart_save',
+      'documents', 'document_url', 'access_links', 'wallet_grant', 'profile', 'requests', 'cart_get', 'cart_save', 'cart_submit',
     ]
     if (SESSION_ACTIONS.includes(action)) {
       const resolved = await resolveSession(body.token)
@@ -714,12 +714,14 @@ Deno.serve(async (req) => {
        * sessão. Só rótulos e itens informados pelo próprio cliente; nada do CRM.
        */
       if (action === 'requests') {
-        const { data: rows } = await admin
+        const { data: rows, error: readError } = await admin
           .from('agency_site_requests')
           .select('id, created_at, service_key, service_label, destination, status, converted_quote_id, details')
           .eq('client_id', resolved.account.client_id)
+          .eq('agency_user_id', agencyId)
           .order('created_at', { ascending: false })
           .limit(50)
+        if (readError) return json({ error: 'Não foi possível carregar suas solicitações.' }, 500)
         // "Orçamento disponível" só depois que a agência publica o orçamento;
         // rascunho continua como "em análise" e nunca expõe link.
         const quoteIds = [...new Set((rows ?? []).map((r: any) => r.converted_quote_id).filter(Boolean))]
@@ -750,6 +752,24 @@ Deno.serve(async (req) => {
             }
           }),
         })
+      }
+
+      if (action === 'cart_submit') {
+        if (tripCartAgencyExcluded(agencyId)) return json({ error: 'Cesta indisponível.' }, 404)
+        const payload = buildAuthenticatedTripCartPayload(body)
+        if (!payload.ok) return json({ error: payload.error }, 400)
+
+        const { data, error } = await admin.rpc('submit_authenticated_trip_cart', {
+          p_agency_id: agencyId,
+          p_account_id: resolved.account.id,
+          p_hostname: hostname,
+          p_payload: payload.value,
+        })
+        if (error || !data?.request_id) {
+          console.error('[client-area-auth] cart submit failed', error?.code ?? 'no request')
+          return json({ error: 'Não foi possível registrar seu pedido. Seus itens foram mantidos.' }, 500)
+        }
+        return json({ success: true, request_id: data.request_id, duplicate: data.duplicate === true })
       }
 
       /** Cesta "Minha Viagem" guardada na conta (continua em outro aparelho). */

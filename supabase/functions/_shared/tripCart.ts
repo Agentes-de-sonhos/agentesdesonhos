@@ -206,3 +206,22 @@ export function clientRequestStage(status: unknown, hasQuote: boolean, quotePubl
   if (hasQuote && quotePublished) return 'quoted'
   return hasQuote || status !== 'novo' ? 'reviewing' : 'sent'
 }
+
+// Derive item details server-side. Contact and customer identity are never
+// accepted from a browser that is submitting as an authenticated account.
+export function buildAuthenticatedTripCartPayload(body: Record<string, unknown>) {
+  if (body.consent !== true) return { ok: false, error: 'É necessário aceitar o uso dos seus dados para contato.' } as const
+  const items = sanitizeTripItems(body.items)
+  if (!items.length || items.some((item) => !tripItemFits(item))) {
+    return { ok: false, error: 'Confira os itens da sua cesta antes de enviar.' } as const
+  }
+  const key = typeof body.idempotency_key === 'string' ? body.idempotency_key : ''
+  if (!/^[a-z0-9-]{8,80}:[a-z0-9]{5,20}$/i.test(key)) {
+    return { ok: false, error: 'Não foi possível validar este pedido. Tente novamente.' } as const
+  }
+  return { ok: true, value: {
+    ...buildTripCartPayload(items),
+    notes: text(body.notes, 2000),
+    idempotency_key: key,
+  } } as const
+}

@@ -141,15 +141,16 @@ function EnabledTripCart({ info, children }: { info: AgencyDomainInfo; children:
         onClear={() => setItems([])}
         loadProfile={() => call("profile")}
         signedIn={() => !!readClientAreaToken(sessionHost)}
+        sessionHost={sessionHost}
       />
     </TripCartContext.Provider>
   );
 }
 
-function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, loadProfile, signedIn }: {
+function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, loadProfile, signedIn, sessionHost }: {
   open: boolean; onOpenChange: (o: boolean) => void; info: AgencyDomainInfo; items: TripCartItem[];
   onRemove: (id: string) => void; onClear: () => void;
-  loadProfile: () => Promise<any>; signedIn: () => boolean;
+  loadProfile: () => Promise<any>; signedIn: () => boolean; sessionHost: string;
 }) {
   const { state, error, submit, reset } = useAgencySiteRequest(info.hostname);
   const [contact, setContact] = useState({ name: "", phone: "", email: "", notes: "", consent: false });
@@ -199,6 +200,8 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
     if (!digits && !contact.email.trim()) return setFormError("Informe um WhatsApp ou e-mail para contato.");
     if (digits && (digits.length < 10 || digits.length > 15)) return setFormError("Informe um WhatsApp válido com DDD.");
     if (!contact.consent) return setFormError("É necessário aceitar o uso dos seus dados para contato.");
+    const token = readClientAreaToken(sessionHost);
+    if (logged && !token) return setFormError("Sessão expirada. Entre novamente sem perder os itens da cesta.");
     const count = items.length;
     const res = await submit({
       ...buildTripCartPayload(items),
@@ -209,7 +212,7 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
       notes: contact.notes.trim().slice(0, 2000),
       consent: true,
       consent_version: "v1",
-    });
+    }, token ? { signedInCart: { hostname: sessionHost, token, items } } : undefined);
     if ("success" in res && res.success === true) {
       setSent(count);
       onClear();

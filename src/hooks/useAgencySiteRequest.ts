@@ -38,11 +38,12 @@ function readUtm(): Record<string, string> {
 export function useAgencySiteRequest(hostname: string) {
   const [state, setState] = useState<RequestState>("idle");
   const [error, setError] = useState<string | null>(null);
+  const cartAttempt = useRef<{ fingerprint: string; key: string } | null>(null);
   const openedAt = useRef<number>(Date.now());
   const session = useMemo(() => sessionHash(hostname), [hostname]);
 
   const submit = useCallback(
-    async (payload: Record<string, unknown>, options?: { confirmBagagemGroup?: boolean; confirmInnovatiGroup?: boolean }) => {
+    async (payload: Record<string, unknown>, options?: { confirmBagagemGroup?: boolean; confirmInnovatiGroup?: boolean; signedInCart?: { hostname: string; token: string; items: unknown[] } }) => {
       if (hostname.endsWith(".preview.local") || (
         options?.confirmInnovatiGroup &&
         (typeof window === "undefined" || !["innovati.tur.br", "www.innovati.tur.br"].includes(window.location.hostname)
@@ -55,9 +56,18 @@ export function useAgencySiteRequest(hostname: string) {
       setState("submitting");
       setError(null);
       try {
-        const idempotencyKey = `${session}:${Date.now().toString(36)}`;
-        const { data, error: fnError } = await supabase.functions.invoke("submit-agency-site-request", {
-          body: {
+        const cart = options?.signedInCart;
+        const fingerprint = cart ? JSON.stringify([cart.hostname, cart.items, payload.notes]) : null;
+        if (fingerprint !== null && cartAttempt.current?.fingerprint !== fingerprint) {
+          cartAttempt.current = { fingerprint, key: `${crypto.randomUUID()}:${Date.now().toString(36)}` };
+        }
+        const idempotencyKey = cart ? cartAttempt.current!.key : `${session}:${Date.now().toString(36)}`;
+        const { data, error: fnError } = await supabase.functions.invoke(cart ? "client-area-auth" : "submit-agency-site-request", {
+          body: cart ? {
+            action: "cart_submit", hostname: cart.hostname, token: cart.token, items: cart.items,
+            notes: payload.notes, consent: payload.consent,
+            idempotency_key: idempotencyKey,
+          } : {
             ...payload,
             hostname,
             session_id: session,
