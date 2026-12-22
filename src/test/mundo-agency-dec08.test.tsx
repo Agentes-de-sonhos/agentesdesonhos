@@ -35,7 +35,7 @@ describe("O Mundo em Cores: rodada de 8 de dezembro", () => {
     const { container } = page(<AgencySiteLayout info={info}><AgencySiteHome info={info} /></AgencySiteLayout>);
     const ids = ["ofertas", "destinos", "experiencia-xcaret", "ingressos-orlando", "resorts", "passagens-aereas", "encontre-seu-proximo-voo", "autoridade", "campanhas", "sobre"];
     expect([...container.querySelectorAll(ids.map(id => "#" + id).join(","))].map(el => el.id)).toEqual(ids);
-    expect(screen.getAllByRole("heading", { name: "Encontre seu próximo voo" })).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { name: "O seu próximo voo começa aqui" })).toHaveLength(1);
     const search = within(container.querySelector<HTMLElement>("#encontre-seu-proximo-voo")!);
     expect(search.getByRole("link", { name: /Ver todos os bloqueios/ })).toHaveAttribute("href", expect.stringMatching(/^\/passagens-aereas/));
     expect(container.querySelector("#passagens-aereas")).not.toContainElement(search.getByRole("heading"));

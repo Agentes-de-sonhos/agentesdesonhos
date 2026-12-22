@@ -769,7 +769,7 @@ export default function AgencySiteHome({
       });
       const searchIndex = flightsIndex >= 0 ? flightsIndex + 1 : seasonIndex;
       if (searchIndex >= 0) resolved.splice(searchIndex, 0, {
-        key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "Encontre seu próximo voo", enabled: true, order: 4.5,
+        key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "O seu próximo voo começa aqui", enabled: true, order: 4.5,
       });
     }
     if ((siteStandard || sharedRcaHome || hasDreamFlights) && !mundoOfficial) {
@@ -777,7 +777,7 @@ export default function AgencySiteHome({
       const anchorIndex = resolved.findIndex(({ key }) => key === anchorKey);
       if (anchorIndex >= 0) {
         resolved.splice(anchorIndex + 1, 0, {
-          key: BAGAGEM_FLIGHT_SEARCH_KEY, label: karibu ? "Seu próximo voo começa aqui" : "Encontre seu próximo voo", enabled: true, order: resolved[anchorIndex].order + 0.1,
+          key: BAGAGEM_FLIGHT_SEARCH_KEY, label: "O seu próximo voo começa aqui", enabled: true, order: resolved[anchorIndex].order + 0.1,
         });
       }
     }

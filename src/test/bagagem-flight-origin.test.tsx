@@ -57,7 +57,7 @@ describe("Bagagem na Mão RCA catalog and Rio de Janeiro origin", () => {
     fireEvent.click(link);
     expect(screen.getByRole("heading", { level: 1, name: "Passagens aéreas" })).toBeInTheDocument();
     const search = screen.getByLabelText("Busca de passagens");
-    expect(within(search).getByRole("heading", { name: "Encontre voos com bons preços" })).toBeInTheDocument();
+    expect(within(search).getByRole("heading", { name: "O seu próximo voo começa aqui" })).toBeInTheDocument();
     const market = within(search).getByRole("group", { name: "Tipo de voo" });
     expect(screen.getAllByRole("group", { name: "Tipo de voo" })).toHaveLength(1);
     const origin = screen.getByRole("combobox", { name: "Origem" });

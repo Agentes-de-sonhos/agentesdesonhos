@@ -130,7 +130,7 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(surfaces.slice(0, 7).map((item) => item.dataset.bagagemSection)).toEqual(["flights", "destinations", "orlando", "modules", "authority", "resorts", "bagagemFlightSearch"]);
     expect(screen.queryByText("Novos artigos em breve.")).not.toBeInTheDocument();
     const showcase = within(surfaces[0]);
-    const search = within(screen.getByRole("region", { name: "Encontre seu próximo voo" }));
+    const search = within(screen.getByRole("region", { name: "O seu próximo voo começa aqui" }));
     expect(showcase.queryByRole("combobox", { name: "Origem" })).not.toBeInTheDocument();
     expect(search.getByRole("combobox", { name: "Origem" })).toHaveValue("RIO");
     expect(search.getByRole("link", { name: "Ver todos os bloqueios" })).toHaveAttribute("href", "/passagens-aereas?tipo=nacional&origem=RIO");
