@@ -27,6 +27,7 @@ import logoIoa from "@/assets/orlando/parks/park-islands-of-adventure.asset.json
 import logoEpic from "@/assets/orlando/parks/park-epic-universe.asset.json";
 import logoVb from "@/assets/orlando/parks/park-volcano-bay.asset.json";
 import logoUniversal from "@/assets/orlando/universal.asset.json";
+import { UNIVERSAL_HOTEL_TEXTS } from "./universalHotelsCatalog";
 
 export const UNIVERSAL_PHOTO_CREDIT = "Fotos: Universal Orlando Resort (divulgação oficial).";
 
@@ -67,16 +68,21 @@ export const UNIVERSAL_EVENTS = [
   { title: "Universal Mardi Gras", period: "Fevereiro a abril", image: evMardiGras.url, alt: "Desfile do Universal Mardi Gras com artistas e carros alegóricos coloridos", description: "Desfile com carros alegóricos, colares, gastronomia inspirada em Nova Orleans e shows em noites selecionadas.", separateTicket: false },
 ];
 
+// A listagem usa a categoria e o nome da mesma fonte que as páginas individuais.
 export const UNIVERSAL_HOTELS = [
-  { name: "Loews Portofino Bay Hotel", category: "Signature Collection", image: hPortofino.url, description: "Inspirado em uma vila costeira italiana, com Universal Express Unlimited incluído." },
-  { name: "Hard Rock Hotel", category: "Signature Collection", image: hHardrock.url, description: "Estilo rock'n'roll a poucos passos dos parques, com Universal Express Unlimited incluído." },
-  { name: "Loews Royal Pacific Resort", category: "Signature Collection", image: hRoyal.url, description: "Atmosfera tropical do Pacífico Sul, com Universal Express Unlimited incluído." },
-  { name: "Universal Helios Grand Hotel", category: "Premium", image: hHelios.url, description: "Conectado ao Universal Epic Universe, com acesso exclusivo ao parque." },
-  { name: "Loews Sapphire Falls Resort", category: "Premium", image: hSapphire.url, description: "Inspirado no Caribe, com piscina ampla e cascatas." },
-  { name: "Universal Aventura Hotel", category: "Prime Value", image: hAventura.url, description: "Moderno, com rooftop e vista para os parques." },
-  { name: "Universal Cabana Bay Beach Resort", category: "Prime Value", image: hCabana.url, description: "Clima retrô dos anos 50 e 60, ótimo para famílias." },
-  { name: "Universal Stella Nova Resort", category: "Econômica", image: hStella.url, description: "Visual moderno e próximo ao Epic Universe." },
-  { name: "Universal Terra Luna Resort", category: "Econômica", image: hTerra.url, description: "Opção econômica com design contemporâneo." },
-  { name: "Universal Endless Summer Resort – Surfside Inn and Suites", category: "Econômica", image: hSurfside.url, description: "Tema de praia com suítes para famílias." },
-  { name: "Universal Endless Summer Resort – Dockside Inn and Suites", category: "Econômica", image: hDockside.url, description: "Clima de verão, piscinas e ótimo custo-benefício." },
-];
+  { slug: "loews-portofino-bay", image: hPortofino.url, description: "Inspirado em uma vila costeira italiana, com Universal Express Unlimited incluído." },
+  { slug: "hard-rock-hotel", image: hHardrock.url, description: "Estilo rock'n'roll a poucos passos dos parques, com Universal Express Unlimited incluído." },
+  { slug: "loews-royal-pacific", image: hRoyal.url, description: "Atmosfera tropical do Pacífico Sul, com Universal Express Unlimited incluído." },
+  { slug: "helios-grand", image: hHelios.url, description: "Conectado ao Universal Epic Universe, com entrada exclusiva para hóspedes com ingresso válido. Express Unlimited não incluído." },
+  { slug: "loews-sapphire-falls", image: hSapphire.url, description: "Inspirado no Caribe, com piscina ampla e cascatas. Express Unlimited não incluído." },
+  { slug: "aventura", image: hAventura.url, description: "Moderno, com rooftop e vista para os parques." },
+  { slug: "cabana-bay", image: hCabana.url, description: "Clima retrô dos anos 50 e 60, ótimo para famílias." },
+  { slug: "stella-nova", image: hStella.url, description: "Visual moderno e próximo ao Epic Universe." },
+  { slug: "terra-luna", image: hTerra.url, description: "Opção econômica com design contemporâneo." },
+  { slug: "endless-summer-surfside", image: hSurfside.url, description: "Tema de praia com suítes para famílias." },
+  { slug: "endless-summer-dockside", image: hDockside.url, description: "Clima de verão, piscinas e ótimo custo-benefício." },
+].map((hotel) => ({
+  ...hotel,
+  name: UNIVERSAL_HOTEL_TEXTS[hotel.slug].name,
+  category: UNIVERSAL_HOTEL_TEXTS[hotel.slug].category,
+}));

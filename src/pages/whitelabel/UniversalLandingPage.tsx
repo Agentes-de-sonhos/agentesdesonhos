@@ -13,7 +13,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { mundoSeoPage } from "@/lib/mundoSeo";
 import { SEO } from "@/components/seo/SEO";
 import { DisneyParkMapTrigger, type UniversalMapId } from "@/components/orlando/DisneyParkMapDialog";
-import { universalHotelSlugByName } from "@/components/landing/universal/universalHotelsCatalog";
+import { UNIVERSAL_HOTEL_CATEGORIES } from "@/components/landing/universal/universalHotelsCatalog";
 import { UniversalTicketsConfigurator } from "@/components/landing/universal/UniversalTicketsConfigurator";
 import { xcaretWhatsappUrl } from "@/components/landing/xcaret/content";
 import {
@@ -49,7 +49,7 @@ function SectionIntro({ kicker, title, children }: { kicker?: string; title: str
   );
 }
 
-const HOTEL_TABS = ["Todos", "Signature Collection", "Premium", "Prime Value", "Econômica"] as const;
+const HOTEL_TABS = ["Todos", ...UNIVERSAL_HOTEL_CATEGORIES] as const;
 const HOTELS_STEP = 6;
 
 function HotelsGallery() {
@@ -76,7 +76,7 @@ function HotelsGallery() {
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">{h.category}</p>
               <h3 className="mt-2 text-xl font-semibold">{h.name}</h3>
               <p className="mt-2 flex-1 text-pretty text-sm leading-6 text-muted-foreground">{h.description}</p>
-              <Link to={agencyContextHref(`/universal/hoteis/${universalHotelSlugByName(h.name) ?? ""}`)} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+              <Link to={agencyContextHref(`/universal/hoteis/${h.slug}`)} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                 Conhecer hotel e cotar <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
@@ -243,7 +243,8 @@ export default function UniversalLandingPage({ info, noindex = false, embedded =
         <section id="hoteis" className="scroll-mt-24 wl-alt-gradient py-16 md:py-24">
           <div className={contentWidth}>
             <SectionIntro kicker="Hospedagem" title="Conheça os hotéis da Universal Orlando Resort">
-              <p>Hospedar-se no complexo traz vantagens como entrada antecipada nos parques (Early Park Admission, conforme regras vigentes) e transporte gratuito até os parques. Nos hotéis Signature, o Universal Express Unlimited está incluído nos parques participantes.</p>
+              <p>Hospedar-se no complexo traz vantagens como entrada antecipada em parques e atrações selecionados (Early Park Admission, com ingresso válido e conforme regras vigentes) e transporte gratuito até os parques.</p>
+              <p>O Universal Express Unlimited está incluído apenas nas hospedagens do Loews Portofino Bay Hotel, Hard Rock Hotel e Loews Royal Pacific Resort. Com ingresso válido para os parques, o benefício é válido nas atrações participantes de Universal Studios Florida e Islands of Adventure, não no Epic Universe nem no Volcano Bay.</p>
             </SectionIntro>
             <HotelsGallery />
           </div>
