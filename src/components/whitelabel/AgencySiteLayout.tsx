@@ -148,7 +148,7 @@ import { AGENCY_HIGHLIGHTS_LABEL, sectionOverrideEnabled } from "@/lib/agencySit
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 import { useAgencyBrowserTitle } from "@/hooks/useAgencyBrowserTitle";
 import { AgencyAssistLauncher } from "@/components/whitelabel/AgencyAssistLauncher";
-import { CadasturSeal, cadasturCertificateFor, isImmCadasturHostname } from "@/components/whitelabel/CadasturSeal";
+import { CadasturSeal, cadasturCertificateFor } from "@/components/whitelabel/CadasturSeal";
 
 /** Selo Cadastur: somente agências com certificado cadastrado no componente compartilhado. */
 const showCadastur = (hostname?: string | null) => cadasturCertificateFor(hostname) !== null;
@@ -272,15 +272,15 @@ export function AgencyBrandBar({
   /** Acesso do cliente em destaque: nos sites com a cesta (todos, menos os excluídos). */
   const accountHighlight = tripCartEnabled(info);
   const karibuHeader = ["karibuBriefing21", "karibuOfficial"].includes(resolveSiteProfile(info.hostname).key);
-  const jeHeader = navProfile.key === "jeViagensOfficial" || navProfile.key === "jeViagensBriefing30";
-  const showMobileCadastur = jeHeader || isImmCadasturHostname(info.hostname) || karibuHeader || navProfile.key === "innovatiOfficial" || navProfile.key === "shoppingOfficial" || navProfile.key === "bagagemNaMaoOfficial";
+  /** Celular: todo site com certificado mostra o selo ao lado de "Entrar" e do menu (padrão Karibu). */
+  const showMobileCadastur = showCadastur(info.hostname);
 
   if (editorial) {
     const mainLinks = navAll.filter((l) => l.to !== "/area-do-cliente");
     return (
       <header className={`sticky top-0 z-40 ${navProfile.key === "luxuryCurated" ? "bg-white" : `backdrop-blur ${navProfile.key === "editorialDmc" ? "bg-card/95" : "bg-background/95"}`}`}>
         <div
-          className={`${siteContainer(true)} flex items-center justify-between ${karibuHeader ? "h-[88px] gap-1.5 md:h-24 md:gap-6" : `gap-6 ${headerBrand.headerClassName}`}`}
+          className={`${siteContainer(true)} flex items-center justify-between gap-1.5 md:gap-6 ${karibuHeader ? "h-[88px] md:h-24" : headerBrand.headerClassName}`}
         >
           <Link to={resolveSiteProfile(info.hostname).presentation ? agencySiteHref("/") : agencyContextHref("/")} className="flex min-w-0 items-center gap-3">
             {resolveSiteProfile(info.hostname).textualWordmark ? (
@@ -289,7 +289,7 @@ export function AgencyBrandBar({
               <img
                 src={headerLogoUrl}
                 alt={`Logo ${name}`}
-                className={karibuHeader ? "h-14 w-auto max-w-[104px] object-contain md:h-16 md:max-w-[160px]" : headerBrand.logoClassName}
+                className={karibuHeader ? "h-14 w-auto max-w-[104px] object-contain md:h-16 md:max-w-[160px]" : `${headerBrand.logoClassName} min-w-0 max-md:object-left`}
               />
             ) : (
               <span className="grid h-12 w-12 place-items-center rounded-lg bg-foreground text-lg font-bold text-background">
@@ -363,10 +363,10 @@ export function AgencyBrandBar({
             )}
           </div>
 
-          <div className={showMobileCadastur ? `flex shrink-0 items-center ${karibuHeader ? "gap-1.5" : "gap-2"} lg:hidden` : "contents"}>
-            {showMobileCadastur && showCadastur(info.hostname) && (
-              <div className={karibuHeader ? "flex items-center md:hidden" : "md:hidden"}>
-                <CadasturSeal hostname={info.hostname} className={karibuHeader ? "block h-[30px] w-auto object-contain" : "h-6 w-auto object-contain"} />
+          <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+            {showMobileCadastur && (
+              <div data-testid="mobile-cadastur" className="flex items-center md:hidden">
+                <CadasturSeal hostname={info.hostname} className="block h-[30px] w-auto object-contain" />
               </div>
             )}
             {accountHighlight && (
@@ -376,7 +376,7 @@ export function AgencyBrandBar({
             )}
             <button
               type="button"
-              className={karibuHeader ? "-mr-2 flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-foreground lg:hidden" : "-mr-2 rounded-lg p-3 text-foreground lg:hidden"}
+              className="-mr-2 flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-foreground lg:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-label="Abrir menu"
               aria-expanded={open}

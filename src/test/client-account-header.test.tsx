@@ -69,3 +69,22 @@ describe("acesso do cliente no topo do site", () => {
     }
   });
 });
+
+describe("selo Cadastur no topo do celular", () => {
+  it("aparece no mesmo tamanho em todos os sites com certificado, ao lado do Entrar e do menu", () => {
+    for (const host of [karibu, "immturismo.com.br", "curtiviagens.com.br", "omundoemcores.com.br", "destinoscomaju.com.br", "paraisoviagens.com", "100limites.tur.br"]) {
+      window.history.replaceState(null, "", `/?__agency_host=${host}`);
+      const view = mount(host);
+      const seal = screen.getByTestId("mobile-cadastur");
+      expect(seal.querySelector("img")?.className).toContain("h-[30px]");
+      expect(seal.parentElement).toContainElement(screen.getByRole("button", { name: "Abrir menu" }));
+      view.unmount();
+    }
+  });
+
+  it("não aparece em site sem certificado enviado", () => {
+    window.history.replaceState(null, "", "/?__agency_host=bardelliviagens.com.br");
+    mount("bardelliviagens.com.br");
+    expect(screen.queryByTestId("mobile-cadastur")).toBeNull();
+  });
+});
