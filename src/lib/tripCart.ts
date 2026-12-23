@@ -71,7 +71,7 @@ export function tripItemFromRequest(request: TripRequestLike): TripCartItem | nu
       && (typeof value === "string" || typeof value === "number" || typeof value === "boolean") && String(value).trim())
     .map(([key, value]) => `${key.replace(/_/g, " ")}: ${str(String(value))}`);
   const summary = [summaryBase, ...detailLines, str(request.notes) ? `Observações: ${str(request.notes)}` : ""].filter(Boolean).join(" | ");
-  // The existing server stores each complete item in a 400-character line.
+  // The server stores each complete item in one bounded line (TRIP_CART_ITEM_LINE_MAX).
   // Never silently discard an answer when the combined item exceeds that bound.
   if (!tripItemFits({ service_key, title, summary })) return null;
   const destination = str(request.destination);

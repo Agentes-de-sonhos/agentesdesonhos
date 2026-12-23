@@ -123,11 +123,11 @@ describe("isolamento entre agências", () => {
   });
 });
 
-describe("limite de 400 caracteres por item", () => {
+describe("limite de 1.000 caracteres por item", () => {
   it("recusa o item que não cabe em vez de cortar detalhes", () => {
-    expect(tripItemFits({ service_key: "aereo", title: "Passagem aérea", summary: "a".repeat(384) })).toBe(true);
-    expect(tripItemFits({ service_key: "aereo", title: "Passagem aérea", summary: "a".repeat(385) })).toBe(false);
-    expect(tripItemFromRequest({ service_key: "aereo", service_label: "Passagem aérea", summary: "a".repeat(385) })).toBeNull();
-    expect(tripItemFromRequest({ service_key: "aereo", service_label: "Passagem aérea", summary: "a".repeat(384) })?.summary).toHaveLength(384);
+    expect(tripItemFits({ service_key: "aereo", title: "Passagem aérea", summary: "a".repeat(984) })).toBe(true);
+    expect(tripItemFits({ service_key: "aereo", title: "Passagem aérea", summary: "a".repeat(985) })).toBe(false);
+    expect(tripItemFromRequest({ service_key: "aereo", service_label: "Passagem aérea", summary: "a".repeat(985) })).toBeNull();
+    expect(tripItemFromRequest({ service_key: "aereo", service_label: "Passagem aérea", summary: "a".repeat(984) })?.summary).toHaveLength(984);
   });
 });

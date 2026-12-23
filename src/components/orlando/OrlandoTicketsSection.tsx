@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { orlandoTripNotes, orlandoTripSummary } from "./orlandoTripSummary";
 import { cn } from "@/lib/utils";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { isImmHostname } from "@/lib/agencyDomains";
@@ -215,8 +216,11 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
       service_key: "ingressos",
       service_label: "Ingressos",
       destination: "Orlando, Flórida",
-      notes: [contact.notes, expressInterest ? "Quer orientação sobre Universal Express." : "", !allParticipate ? `Participantes: ${selected.map(id => `${getExperience(id)?.name}: ${participantsFor(id).map(t => travelers.find(x => x.id === t)?.label).join(", ")}`).join(" | ")}` : "Todos participam de todas as experiências"].filter(Boolean).join(" | "),
-      summary: `Orlando | Período: ${periodText} | Viajantes: ${paxText} | Experiências: ${names.join(", ")} | Disney: ${dMin ? disneyDays : 0} dia(s) · Universal: ${universalDays} dia(s)`,
+      notes: orlandoTripNotes({
+        notes: contact.notes, expressInterest,
+        participants: allParticipate ? null : selected.map((id) => `${getExperience(id)?.name}: ${participantsFor(id).map((t) => travelers.find((x) => x.id === t)?.label).join(", ")}`).join(" | "),
+      }),
+      summary: orlandoTripSummary({ periodText, paxText, experiences: names, disneyDays: dMin ? disneyDays : 0, universalDays }),
     };
   };
 

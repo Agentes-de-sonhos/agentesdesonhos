@@ -106,7 +106,7 @@ export function sanitizeTripItems(raw: unknown): TripCartItem[] {
     const added = text(e.added_at, 40)
     out.push({
       id, service_key, title,
-      summary: text(e.summary, 600),
+      summary: text(e.summary, TRIP_CART_ITEM_LINE_MAX),
       ...(destination ? { destination } : {}),
       added_at: Number.isNaN(Date.parse(added)) ? new Date(0).toISOString() : added,
     })
@@ -126,8 +126,11 @@ export function mergeTripCarts(local: TripCartItem[], remote: TripCartItem[]): T
   return sanitizeTripItems([...remote, ...local])
 }
 
-/** Tamanho máximo da linha de um item no pedido (limite do servidor por campo). */
-export const TRIP_CART_ITEM_LINE_MAX = 400
+/**
+ * Tamanho máximo da linha de um item no pedido. O recebimento público
+ * (`submit-agency-site-request`) aceita este mesmo teto nas linhas `item_N`.
+ */
+export const TRIP_CART_ITEM_LINE_MAX = 1000
 
 function tripItemLine(item: Pick<TripCartItem, 'service_key' | 'title' | 'summary'>): string {
   const label = TRIP_CART_SERVICE_LABELS[item.service_key] ?? item.title
@@ -175,7 +178,7 @@ export function tripItemsFromDetails(details: unknown): string[] {
   return Object.entries(details as Record<string, unknown>)
     .filter(([k, v]) => /^item_\d+$/.test(k) && typeof v === 'string')
     .sort((a, b) => Number(a[0].slice(5)) - Number(b[0].slice(5)))
-    .map(([, v]) => String(v).slice(0, 400))
+    .map(([, v]) => String(v).slice(0, TRIP_CART_ITEM_LINE_MAX))
     .slice(0, TRIP_CART_MAX_ITEMS)
 }
 

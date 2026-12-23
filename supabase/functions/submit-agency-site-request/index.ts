@@ -6,6 +6,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkRateLimit, getClientIP, rateLimitResponse } from "../_shared/rate-limiter.ts";
 import { sanitizeText } from "../_shared/input-validator.ts";
 import { isAllowedServiceKey, originAllowed } from "./validation.ts";
+import { TRIP_CART_ITEM_LINE_MAX } from "../_shared/tripCart.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -41,7 +42,8 @@ function cleanDetails(value: unknown): Record<string, string> {
     const key = rawKey.trim().toLowerCase();
     if (!DETAIL_KEY_RE.test(key)) continue;
     let text: string | null = null;
-    if (typeof rawValue === "string") text = clean(rawValue, 400);
+    // Linhas da cesta "Minha Viagem" (item_N) levam o item inteiro; os demais campos seguem em 400.
+    if (typeof rawValue === "string") text = clean(rawValue, /^item_\d+$/.test(key) ? TRIP_CART_ITEM_LINE_MAX : 400);
     else if (typeof rawValue === "number" && Number.isFinite(rawValue)) text = String(rawValue);
     else if (typeof rawValue === "boolean") text = rawValue ? "true" : "false";
     if (text) out[key] = text;

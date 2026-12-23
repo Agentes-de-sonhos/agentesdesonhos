@@ -122,6 +122,6 @@ describe('preservação de respostas na cesta', () => {
     expect(buildTripCartPayload([entry]).details.item_1).toContain('Duas cadeirinhas');
   });
   it('recusa detalhes que seriam cortados pelo limite atual em vez de perder respostas', () => {
-    expect(tripItemFromRequest({service_key: 'ingressos', service_label: 'Ingressos', summary: 'a'.repeat(395)})).toBeNull();
+    expect(tripItemFromRequest({service_key: 'ingressos', service_label: 'Ingressos', summary: 'a'.repeat(995)})).toBeNull();
   });
 });

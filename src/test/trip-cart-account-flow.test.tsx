@@ -46,7 +46,7 @@ describe("cesta da Karibu para quem entrou", () => {
     fireEvent.click(screen.getByLabelText(/Autorizo a Karibu/));
     fireEvent.click(screen.getByRole("button", { name: "Solicitar cotação completa" }));
     await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
-    expect(submit).toHaveBeenCalledWith(expect.objectContaining({ lead_name: profile.name, lead_email: profile.email, lead_phone: profile.phone, service_key: "pacotes" }));
+    expect(submit).toHaveBeenCalledWith(expect.objectContaining({ lead_name: profile.name, lead_email: profile.email, lead_phone: profile.phone, service_key: "pacotes" }), expect.objectContaining({ signedInCart: expect.objectContaining({ hostname: host }) }));
   });
   it("mantém contato editável para visitante", async () => {
     mount(); await openCart();
