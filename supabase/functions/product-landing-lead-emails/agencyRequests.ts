@@ -47,6 +47,15 @@ export function opportunityDeepLink(opportunityId: string | null, agencyHost?: s
 }
 
 /** Só domínios públicos reais; prévias/testes técnicos caem no app principal. */
+/** Pares "hostname|dono" liberados: domínio ativo e com gestão habilitada. */
+export function allowedAgencyHostKeys(
+  domains: Array<{ hostname: string; user_id: string; is_active: boolean; admin_portal_enabled: boolean }>,
+): Set<string> {
+  return new Set(
+    domains.filter((d) => d.is_active && d.admin_portal_enabled).map((d) => `${d.hostname.toLowerCase()}|${d.user_id}`),
+  );
+}
+
 export function normalizeAgencyHost(raw?: string | null): string | null {
   const host = (raw || "").trim().toLowerCase().replace(/:\d+$/, "");
   if (!host || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) return null;
@@ -77,11 +86,7 @@ async function resolveAgencyHosts(supabase: any, requestIds: string[]): Promise<
       .from("agency_public_domains")
       .select("hostname, user_id, is_active, admin_portal_enabled")
       .in("hostname", [...new Set(list.map((r) => r.host as string))]);
-    const ok = new Set(
-      ((domains ?? []) as Array<{ hostname: string; user_id: string; is_active: boolean; admin_portal_enabled: boolean }>)
-        .filter((d) => d.is_active && d.admin_portal_enabled)
-        .map((d) => `${d.hostname.toLowerCase()}|${d.user_id}`),
-    );
+    const ok = allowedAgencyHostKeys(domains ?? []);
     for (const r of list) {
       if (ok.has(`${r.host}|${r.agency_user_id}`)) out.set(r.id, r.host as string);
     }
@@ -152,9 +157,12 @@ export function renderClientEmail(row: AgencyRequestRow): { subject: string; htm
 }
 
 /** E-mail para a agência: contato, serviços, datas, preferências e link do CRM. */
-export function renderAgencyEmail(row: AgencyRequestRow): { subject: string; html: string; text: string } {
+export function renderAgencyEmail(
+  row: AgencyRequestRow,
+  agencyHost?: string | null,
+): { subject: string; html: string; text: string } {
   const when = formatInTz(row.created_at, TZ);
-  const link = opportunityDeepLink(row.opportunity_id);
+  const link = opportunityDeepLink(row.opportunity_id, agencyHost);
   const wa = toE164Br(row.lead_phone);
   const subject = `Nova solicitação pelo site: ${row.lead_name}${row.destination ? ` — ${row.destination}` : ""}`;
   const rows: Array<[string, string | null]> = [
@@ -187,8 +195,8 @@ export function renderAgencyEmail(row: AgencyRequestRow): { subject: string; htm
   return { subject, html, text };
 }
 
-export function renderRequestEmail(row: AgencyRequestRow) {
-  return row.channel === "email_client" ? renderClientEmail(row) : renderAgencyEmail(row);
+export function renderRequestEmail(row: AgencyRequestRow, agencyHost?: string | null) {
+  return row.channel === "email_client" ? renderClientEmail(row) : renderAgencyEmail(row, agencyHost);
 }
 
 export async function drainAgencyRequestQueue(
@@ -205,6 +213,8 @@ export async function drainAgencyRequestQueue(
   }
 
   const rows = (data ?? []) as AgencyRequestRow[];
+  // Domínio próprio de cada agência (validado) para o link do CRM nos avisos.
+  const agencyHosts = await resolveAgencyHosts(supabase, [...new Set(rows.map((r) => r.request_id))]);
   let sent = 0;
   let failed = 0;
 
@@ -217,7 +227,7 @@ export async function drainAgencyRequestQueue(
       const message = whatsappRequestMessage(
         row.agency_name,
         row,
-        opportunityDeepLink(row.opportunity_id),
+        opportunityDeepLink(row.opportunity_id, agencyHosts.get(row.request_id)),
         whatsappConfigFromEnv((k) => Deno.env.get(k)),
       );
       const outcome = await sendWhatsappTemplate(
@@ -261,7 +271,7 @@ export async function drainAgencyRequestQueue(
       continue;
     }
     try {
-      const mail = renderRequestEmail(row);
+      const mail = renderRequestEmail(row, agencyHosts.get(row.request_id));
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendKey}` },
