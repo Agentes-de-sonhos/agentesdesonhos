@@ -7,6 +7,11 @@
 // Variáveis de ambiente necessárias para ativar:
 //   WHATSAPP_REQUEST_TEMPLATE_SID  Content SID do template aprovado (HX...)
 //   WHATSAPP_FROM                  número remetente aprovado (whatsapp:+55...)
+//   WHATSAPP_REQUEST_DETAILS_TEMPLATE_SID  (opcional) Content SID do template
+//       "nova_solicitacao_site_detalhes": {{1}} agência, {{2}} dados da
+//       solicitação em um único campo, {{3}} link do CRM. Só deve ser definido
+//       DEPOIS da aprovação no WhatsApp; enquanto não existir, o template
+//       anterior ({{1}} agência, {{2}} link) continua sendo usado sem mudança.
 // Credenciais da Twilio: pelo conector Twilio (gateway), nunca em código.
 
 export type WhatsappNotifyStatus = "sent" | "awaiting_template" | "skipped" | "failed";
@@ -19,6 +24,8 @@ export interface WhatsappNotifyResult {
 export interface WhatsappNotifyConfig {
   contentSid?: string | null;
   from?: string | null;
+  /** Content SID do template com detalhes ({{1}} agência, {{2}} dados, {{3}} link). */
+  detailsContentSid?: string | null;
 }
 
 /** Só E.164 válido é aceito como destinatário. */
@@ -60,6 +67,7 @@ export function whatsappConfigFromEnv(env: (key: string) => string | undefined):
   return {
     contentSid: env("WHATSAPP_REQUEST_TEMPLATE_SID") ?? null,
     from: env("WHATSAPP_FROM") ?? null,
+    detailsContentSid: env("WHATSAPP_REQUEST_DETAILS_TEMPLATE_SID") ?? null,
   };
 }
 
@@ -127,4 +135,187 @@ export async function sendWhatsappTemplate(
     console.error("[whatsapp-notify] send-exception");
     return { ok: false, status: "failed", reason: "Falha temporária no envio do WhatsApp." };
   }
+}
+
+// ---------------------------------------------------------------------------
+// Template com detalhes: todos os dados da solicitação em um único campo.
+// ---------------------------------------------------------------------------
+
+/** Dados da solicitação usados para montar o campo único {{2}}. */
+export interface WhatsappRequestData {
+  lead_name: string | null;
+  lead_phone: string | null;
+  lead_email: string | null;
+  service_label: string | null;
+  destination: string | null;
+  summary: string | null;
+  notes: string | null;
+  details: Record<string, unknown> | null;
+}
+
+/**
+ * Limite do campo {{2}}. O corpo inteiro de um template do WhatsApp aceita até
+ * 1024 caracteres; a folga cobre o texto fixo, o nome da agência e o link.
+ */
+export const WHATSAPP_DETAILS_MAX = 700;
+const TRUNCATED_SUFFIX = "… (completo no CRM)";
+
+/**
+ * O WhatsApp recusa variáveis com quebra de linha, tabulação ou mais de quatro
+ * espaços seguidos: tudo vira uma linha só, com espaços simples.
+ */
+export function singleLine(value: unknown): string {
+  return String(value ?? "")
+    // deno-lint-ignore no-control-regex
+    .replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Datas ISO (2027-01-12) em formato brasileiro e "Brazil" como "Brasil". */
+function humanize(value: unknown): string {
+  return singleLine(value)
+    .replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, "$3/$2/$1")
+    .replace(/, Brazil\b/g, ", Brasil");
+}
+
+/** Telefone em formato internacional, que o WhatsApp transforma em link. */
+export function clickablePhone(raw: string | null | undefined): string {
+  const digits = String(raw ?? "").replace(/\D/g, "");
+  if (digits.length < 8) return singleLine(raw);
+  return `+${digits.startsWith("55") && digits.length >= 12 ? digits : `55${digits}`}`;
+}
+
+function pick(details: Record<string, string>, keys: string[], used: Set<string>): string {
+  for (const k of keys) {
+    const v = details[k];
+    if (v) {
+      keys.forEach((x) => used.add(x));
+      return v;
+    }
+  }
+  return "";
+}
+
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+const START_KEYS = ["ctx_data_inicio", "data_inicio", "data_ida", "check_in", "data_retirada", "data_embarque", "data"];
+const END_KEYS = ["ctx_data_fim", "data_fim", "data_volta", "check_out", "data_devolucao", "data_desembarque"];
+const ADULT_KEYS = ["ctx_adultos", "adultos"];
+const CHILD_KEYS = ["ctx_criancas", "criancas"];
+const AGE_KEYS = ["ctx_idades_criancas", "idades_criancas"];
+const DEST_KEYS = ["ctx_destino", "destino"];
+/** Chaves técnicas, sem valor para quem lê a mensagem. */
+const HIDDEN_KEY = /(_keys|_slug|_id|_link|_url)$|^(origem_pagina|total_itens|servicos)$/;
+
+function labelOf(key: string): string {
+  const text = key.replace(/^ctx_/, "").replace(/_/g, " ").trim();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/**
+ * Monta o campo único do aviso: cliente, telefone, e-mail, serviço, destino,
+ * período, viajantes, demais detalhes e observações — nessa ordem de
+ * prioridade, em uma linha só e dentro do limite do template. Nunca inventa
+ * dado: só entra o que veio na solicitação.
+ */
+export function buildRequestDetailsText(row: WhatsappRequestData, max = WHATSAPP_DETAILS_MAX): string {
+  const details: Record<string, string> = {};
+  for (const [k, v] of Object.entries(row.details ?? {})) {
+    if (v === null || v === undefined || typeof v === "object") continue;
+    const text = humanize(v);
+    if (text) details[k] = text;
+  }
+  const used = new Set<string>();
+  const parts: string[] = [];
+  const add = (label: string, value: string) => {
+    if (value) parts.push(`*${label}:* ${value}`);
+  };
+
+  add("Cliente", singleLine(row.lead_name));
+  add("WhatsApp", clickablePhone(row.lead_phone));
+  add("E-mail", singleLine(row.lead_email));
+  add("Serviço", humanize(row.service_label));
+
+  const destination = humanize(row.destination) || pick(details, DEST_KEYS, used);
+  DEST_KEYS.forEach((k) => used.add(k));
+  add("Destino", destination);
+
+  const start = pick(details, START_KEYS, used);
+  const end = pick(details, END_KEYS, used);
+  [...START_KEYS, ...END_KEYS].forEach((k) => used.add(k));
+  add("Período", start && end ? `${start} a ${end}` : start ? `a partir de ${start}` : end ? `até ${end}` : "");
+
+  const adults = Number.parseInt(pick(details, ADULT_KEYS, used), 10);
+  const children = Number.parseInt(pick(details, CHILD_KEYS, used), 10);
+  const ages = pick(details, AGE_KEYS, used);
+  [...ADULT_KEYS, ...CHILD_KEYS, ...AGE_KEYS].forEach((k) => used.add(k));
+  const travellers: string[] = [];
+  if (adults > 0) travellers.push(plural(adults, "adulto", "adultos"));
+  if (children > 0) {
+    travellers.push(plural(children, "criança", "crianças") + (ages ? ` (${/an/i.test(ages) ? ages : `${ages} anos`})` : ""));
+  }
+  add("Viajantes", travellers.join(", "));
+
+  // Itens da cesta "Minha Viagem" (item_1, item_2…), na ordem em que vieram.
+  const itemKeys = Object.keys(details)
+    .filter((k) => /^item_\d+$/.test(k))
+    .sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
+  itemKeys.forEach((k, i) => {
+    used.add(k);
+    add(`Item ${i + 1}`, details[k]);
+  });
+
+  const shown = new Set(parts.map((p) => p.replace(/^\*[^*]+\* /, "").toLowerCase()));
+  for (const [k, v] of Object.entries(details)) {
+    if (used.has(k) || HIDDEN_KEY.test(k)) continue;
+    // Repetições do mesmo dado (ex.: destino de cada serviço) não entram de novo.
+    if (shown.has(v.toLowerCase()) || /_(adultos|criancas)$/.test(k)) continue;
+    add(labelOf(k), v);
+  }
+
+  // Sem detalhes estruturados, o resumo gravado na solicitação cobre o conteúdo.
+  if (Object.keys(details).length === 0) add("Pedido", humanize(row.summary));
+  add("Observações", humanize(row.notes));
+
+  const text = parts.join(" • ");
+  if (text.length <= max) return text;
+  return text.slice(0, Math.max(0, max - TRUNCATED_SUFFIX.length)).trimEnd() + TRUNCATED_SUFFIX;
+}
+
+/** Variáveis do template com detalhes: {{1}} agência, {{2}} dados, {{3}} link do CRM. */
+export function detailsTemplateVariables(
+  agencyName: string,
+  row: WhatsappRequestData,
+  opportunityUrl: string,
+): Record<string, string> {
+  return {
+    "1": singleLine(agencyName) || "sua agência",
+    "2": buildRequestDetailsText(row) || "Solicitação recebida pelo site.",
+    "3": opportunityUrl,
+  };
+}
+
+/**
+ * Escolhe o template do aviso. Com o Content SID do template com detalhes
+ * configurado (após a aprovação), manda os dados da solicitação; sem ele,
+ * mantém exatamente o aviso anterior, só com o link.
+ */
+export function whatsappRequestMessage(
+  agencyName: string,
+  row: WhatsappRequestData,
+  opportunityUrl: string,
+  config: WhatsappNotifyConfig,
+): { config: WhatsappNotifyConfig; variables: Record<string, string>; template: "details" | "link" } {
+  const detailsSid = (config.detailsContentSid ?? "").trim();
+  if (detailsSid.startsWith("HX")) {
+    return {
+      config: { ...config, contentSid: detailsSid },
+      variables: detailsTemplateVariables(agencyName, row, opportunityUrl),
+      template: "details",
+    };
+  }
+  return { config, variables: templateVariables(agencyName, opportunityUrl), template: "link" };
 }

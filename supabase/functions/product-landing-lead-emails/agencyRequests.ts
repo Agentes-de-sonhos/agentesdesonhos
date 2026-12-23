@@ -6,8 +6,8 @@
 import { escapeHtml, formatInTz, toE164Br } from "./template.ts";
 import {
   sendWhatsappTemplate,
-  templateVariables,
   whatsappConfigFromEnv,
+  whatsappRequestMessage,
 } from "../_shared/whatsapp-request-notify.ts";
 
 const APP_BASE = "https://app.agentesdesonhos.com.br";
@@ -212,10 +212,18 @@ export async function drainAgencyRequestQueue(
     // WhatsApp: envia o template aprovado (Utility) pela Twilio. Quando a
     // configuração estiver incompleta, a linha volta para pending/skipped.
     if (row.channel === "whatsapp_agency") {
+      // Com o template de detalhes ativo, {{2}} leva todos os dados da
+      // solicitação em um único campo; sem ele, segue o aviso só com o link.
+      const message = whatsappRequestMessage(
+        row.agency_name,
+        row,
+        opportunityDeepLink(row.opportunity_id),
+        whatsappConfigFromEnv((k) => Deno.env.get(k)),
+      );
       const outcome = await sendWhatsappTemplate(
         row.recipient,
-        templateVariables(row.agency_name, opportunityDeepLink(row.opportunity_id)),
-        whatsappConfigFromEnv((k) => Deno.env.get(k)),
+        message.variables,
+        message.config,
         (k) => Deno.env.get(k),
       );
       if (outcome.ok) {
