@@ -121,3 +121,8 @@
 ## Biatour — homepage de apresentação
 - [x] Montar homepage personalizada inspirada em Viagens & Cia, sem páginas secundárias ou publicação.
 - [x] Conferir desktop/mobile, imagens e controles locais.
+
+## Agenda — embarque e lembretes
+- [x] Exibir viagens apenas no embarque em todas as agências, preservando o período na descrição e priorizando horários.
+- [x] Reativar e verificar somente o filtro Lembrete da Aide (Shopping Viagens), preservando outros filtros e contas.
+- [x] Conferir 15 testes e calendário no navegador com dados simulados, sem publicar nem acessar a conta real da Aide.

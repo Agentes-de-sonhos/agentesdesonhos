@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   agendaWindow,
+  agendaEventOrder,
   birthdayDate,
   birthdayEvents,
   documentExpiryEvents,
@@ -37,25 +38,32 @@ describe("itens calculados da agenda", () => {
     expect(birthdayDate(10, 13, 2027)).toBeNull();
   });
 
-  it("viagem aparece em todos os dias do período, inclusive atravessando a virada do ano", () => {
+  it("viagem aparece apenas no embarque, inclusive atravessando a virada do ano", () => {
     const events = tripEvents(
       [{ id: "t1", client_name: "Família Souza", destination: "Lisboa", start_date: "2026-12-29", end_date: "2027-01-02" }],
       w2027,
     );
-    expect(events.map((e) => e.event_date)).toEqual(["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"]);
+    expect(events.map((e) => e.event_date)).toEqual(["2026-12-29"]);
     expect(events[0]).toMatchObject({ id: "trip_t1", isContinuation: false });
-    expect(events[3]).toMatchObject({ id: "trip_t1_2027-01-01", isContinuation: true });
     expect(events[0].description).toBe("Viagem: Lisboa (29/12/2026 a 02/01/2027)");
   });
 
-  it("viagem sem data de volta ocupa um dia e a que começou antes do período entra só pelos dias dentro dele", () => {
+  it("viagem sem volta ocupa um dia e embarque fora do período não aparece", () => {
     expect(tripEvents([{ id: "t2", client_name: "Ana", destination: "Paris", start_date: "2027-05-10", end_date: null }], w2027)).toHaveLength(1);
     const ongoing = tripEvents(
       [{ id: "t3", client_name: "Ana", destination: "Volta ao mundo", start_date: "2026-11-20", end_date: "2026-12-02" }],
       w2027,
     );
-    expect(ongoing.map((e) => e.event_date)).toEqual(["2026-12-01", "2026-12-02"]);
-    expect(ongoing.every((e) => e.isContinuation)).toBe(true);
+    expect(ongoing).toEqual([]);
+  });
+
+  it("viagem longa gera um único evento e compromissos com horário aparecem antes", () => {
+    const trips = tripEvents([{ id: "long", client_name: "Cliente", destination: "Gold Coast", start_date: "2026-12-14", end_date: "2027-02-08" }], agendaWindow(2026));
+    expect(trips).toHaveLength(1);
+    expect(trips[0].description).toBe("Viagem: Gold Coast (14/12/2026 a 08/02/2027)");
+    const early = { ...trips[0], id: "early", event_type: "lembrete", event_time: "11:00:00" };
+    const late = { ...early, id: "late", event_time: "14:00:00" };
+    expect([trips[0], late, early].sort(agendaEventOrder).map(e => e.id)).toEqual(["early", "late", "trip_long"]);
   });
 
   it("passaporte mostra os avisos de 8, 6 e 3 meses e também o dia do vencimento", () => {

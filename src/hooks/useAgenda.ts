@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useAgencyOwnerId } from "@/hooks/useAgencyOwnerId";
 import { toast } from "sonner";
 import { followupCivilDate, followupEventTime } from "@/lib/followupTime";
-import { agendaWindow, birthdayEvents, documentExpiryEvents, tripEvents, type AgendaBirthdayClient } from "@/lib/agendaProjection";
+import { agendaEventOrder, agendaWindow, birthdayEvents, documentExpiryEvents, tripEvents, type AgendaBirthdayClient } from "@/lib/agendaProjection";
 import { useDocumentExpiryRadar } from "@/hooks/useTravelerVisas";
 
 // Debounced fire-and-forget Google Calendar sync trigger.
@@ -197,9 +197,9 @@ export function useAgenda(year?: number, portalHostname?: string) {
       const { data, error } = await supabase
         .from("trips")
         .select("id, client_name, destination, start_date, end_date")
-        // Viagem que começou antes do período e ainda está em andamento também entra.
+        // A agenda exibe apenas o embarque dentro do período carregado.
+        .gte("start_date", startDate)
         .lte("start_date", endDate)
-        .or(`start_date.gte.${startDate},end_date.gte.${startDate}`)
         .order("start_date", { ascending: true });
 
       if (error) throw error;
@@ -633,7 +633,7 @@ export function useAgenda(year?: number, portalHostname?: string) {
         color: event.color || eventTypeColors[event.event_type] || '#6b7280',
         isPreset: true,
       })),
-    // Viagens das carteiras, em todos os dias do período de cada uma
+    // Viagens das carteiras, apenas no dia do embarque
     ...tripEvents(userTrips as any[], { start: startDate, end: endDate }),
     // Aniversários do cadastro de clientes (sem repetir os já gravados na agenda)
     ...birthdayEvents(
@@ -678,7 +678,7 @@ export function useAgenda(year?: number, portalHostname?: string) {
     const isCustomTypeHidden = customType && hiddenTypes.includes(`custom_${customType.id}`);
     
     return !isTypeHidden && !isCustomTypeHidden;
-  });
+  }).sort(agendaEventOrder);
 
   // Get events for a specific date
   const getEventsForDate = (date: string): CalendarEvent[] => {

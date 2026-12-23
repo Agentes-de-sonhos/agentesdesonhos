@@ -84,35 +84,37 @@ export interface AgendaTrip {
   end_date: string | null;
 }
 
-/** A viagem aparece em todos os dias do período dela; o primeiro dia mantém o id `trip_<id>`. */
+/** Apenas o embarque aparece na agenda; o período completo fica na descrição. */
 export function tripEvents(trips: AgendaTrip[], window: AgendaWindow): CalendarEvent[] {
   const events: CalendarEvent[] = [];
   for (const trip of trips) {
     const start = parseLocalDate(trip.start_date);
     if (!start) continue;
     const startIso = isoOf(start);
+    if (!inAgendaWindow(startIso, window)) continue;
     const endParsed = trip.end_date ? parseLocalDate(trip.end_date) : null;
     const end = endParsed && endParsed.getTime() > start.getTime() ? endParsed : start;
     const period = end === start ? formatBrDate(startIso) : `${formatBrDate(startIso)} a ${formatBrDate(isoOf(end))}`;
-    const from = startIso < window.start ? parseLocalDate(window.start)! : start;
-    for (let d = new Date(from); d.getTime() <= end.getTime(); d.setDate(d.getDate() + 1)) {
-      const date = isoOf(d);
-      if (date > window.end) break;
-      const first = date === startIso;
       events.push({
-        id: first ? `trip_${trip.id}` : `trip_${trip.id}_${date}`,
+        id: `trip_${trip.id}`,
         title: `✈️ ${trip.client_name || "Cliente"} — ${trip.destination || "Viagem"}`,
         description: `Viagem: ${trip.destination || "destino a definir"} (${period})`,
         event_type: "viagem",
-        event_date: date,
+        event_date: startIso,
         event_time: null,
         color: eventTypeColors.viagem || "#14b8a6",
         isPreset: false,
-        isContinuation: !first,
+        isContinuation: false,
       });
-    }
   }
   return events;
+}
+
+/** Horários marcados têm prioridade sobre eventos de dia inteiro. */
+export function agendaEventOrder(a: CalendarEvent, b: CalendarEvent): number {
+  return a.event_date.localeCompare(b.event_date)
+    || Number(!a.event_time) - Number(!b.event_time)
+    || (a.event_time || "").localeCompare(b.event_time || "");
 }
 
 export interface AgendaExpiringDocument {
