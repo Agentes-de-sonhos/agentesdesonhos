@@ -70,7 +70,9 @@ describe("aviso por WhatsApp com os dados da solicitação em um único campo", 
       },
     });
     expect(text).toContain("*Destino:* Salvador, Bahia, Brasil");
-    expect(text.indexOf("*Item 1:* Passagem aérea")).toBeLessThan(text.indexOf("*Item 2:* Hospedagem"));
+    expect(text).toContain("🔹 *1. Passagem aérea — Aéreo:* Origem: São Paulo, São Paulo, Brasil; Data de ida: 12/01/2027");
+    expect(text).toContain("🔹 *2. Hospedagem:* Check-in: 12/01/2027; Check-out: 19/01/2027");
+    expect(text).not.toContain(" | ");
     expect(text).toContain("Data de ida: 12/01/2027");
     expect(text).not.toContain("Brazil");
     expect(text).not.toContain("E-mail");
@@ -156,5 +158,44 @@ describe("envio pela Twilio (simulado, nenhuma mensagem real)", () => {
     const outcome = await sendWhatsappTemplate("11977776666", { "1": "a" }, { contentSid: DETAILS_SID, from: "+551130000000" }, () => "x");
     expect(outcome.ok).toBe(false);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  describe("cesta com vários serviços", () => {
+    const cart = {
+      lead_name: "Fernando Nobre", lead_phone: "11982853937", lead_email: "cliente@example.com",
+      service_label: "Minha viagem (3 itens)", destination: "Orlando, Flórida · Lisboa, Portugal · Cancún, México",
+      summary: null, notes: null,
+      details: {
+        item_1: "Ingressos: Orlando | Período: Ainda não definido | Viajantes: 2 adultos e 2 crianças (12, 8 anos) | Experiências: Magic Kingdom Park, Universal Studios Florida, LEGOLAND Florida Theme Park, Kennedy Space Center Visitor Complex | Disney: 1 dia(s) · Universal: 0 dia(s) | Observações: Todos participam de todas as experiências",
+        item_2: "Pacote — Férias de julho 2027 em Lisboa: Oferta: Férias de julho 2027 em Lisboa | 2 adulto(s), 2 criança(s) | Cidade de saída: São Paulo",
+        item_3: "Pacote — Réveillon em Cancún: Oferta: Réveillon em Cancún | 2 adulto(s), 1 criança(s) | Cidade de saída: São Paulo | Observações: " + "preferência por resort all inclusive pé na areia ".repeat(8),
+        total_itens: "3",
+      },
+    };
+
+    it("enxuga cada serviço sem frases automáticas, repetições nem contadores zerados", () => {
+      const text = buildRequestDetailsText({ ...cart, details: { ...cart.details, item_3: "Seguro viagem: Destino: Europa" } });
+      expect(text).toContain("🔹 *1. Ingressos:* Orlando; Viajantes: 2 adultos e 2 crianças (12, 8 anos); Experiências: Magic Kingdom Park");
+      expect(text).toContain("Disney: 1 dia 🔹");
+      expect(text).toContain("🔹 *2. Pacote — Férias de julho 2027 em Lisboa:* 2 adultos, 2 crianças; Cidade de saída: São Paulo");
+      expect(text).not.toMatch(/Todos participam|Ainda não definido|Oferta:|\(s\)|Universal: 0/);
+    });
+
+    it("mostra todos os serviços mesmo quando o aviso não cabe inteiro", () => {
+      const text = buildRequestDetailsText(cart);
+      expect(text.length).toBeLessThanOrEqual(WHATSAPP_DETAILS_MAX);
+      expect(text.endsWith("… (completo no CRM)")).toBe(true);
+      for (const head of ["*1. Ingressos:*", "*2. Pacote — Férias de julho 2027 em Lisboa:*", "*3. Pacote — Réveillon em Cancún:*"]) expect(text).toContain(head);
+      expect((text.match(/\*/g) ?? []).length % 2).toBe(0);
+    });
+
+    it("resume os itens excedentes de uma cesta muito grande sem quebrar o negrito", () => {
+      const details: Record<string, string> = {};
+      for (let i = 1; i <= 20; i++) details[`item_${i}`] = `Hospedagem — Hotel ${i}: Check-in: 2027-01-12 | Check-out: 2027-01-19 | ${"detalhe ".repeat(20)}`;
+      const text = buildRequestDetailsText({ ...cart, details });
+      expect(text.length).toBeLessThanOrEqual(WHATSAPP_DETAILS_MAX);
+      expect(text).toMatch(/e mais \d+ itens/);
+      expect((text.match(/\*/g) ?? []).length % 2).toBe(0);
+    });
   });
 });

@@ -215,6 +215,60 @@ function labelOf(key: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+const AUTO_PHRASE = /^(Observações: )?Todos participam de todas as experiências$/i;
+const ITEM_MARK = " 🔹 ";
+/** Espaço mínimo para um item da cesta continuar legível quando o aviso aperta. */
+const ITEM_MIN = 70;
+
+/**
+ * Item da cesta "Minha Viagem" pronto para leitura: título em destaque e
+ * detalhes separados por "; ", sem frases automáticas, contadores zerados nem
+ * o nome da oferta repetido. Nada é reescrito além disso.
+ */
+export function compactTripItem(line: string): { head: string; body: string } {
+  const text = humanize(line);
+  const cut = text.indexOf(": ");
+  const head = cut > 0 && cut <= 160 ? text.slice(0, cut) : "";
+  const rest = head ? text.slice(cut + 2) : text;
+  const segments = rest.split(" | ")
+    .map((seg) => seg
+      .split(" · ").filter((part) => !/: 0 \S+\(s\)$/.test(part.trim())).join(" · ")
+      .replace(/\b(\d+) ([\p{L}]+)\(s\)/gu, (_m, n: string, word: string) => `${n} ${Number(n) === 1 ? word : `${word}s`}`)
+      .trim())
+    .filter((seg) => seg
+      && !AUTO_PHRASE.test(seg)
+      && !/^Período: Ainda não definido$/i.test(seg)
+      && !(head && /^Oferta: /i.test(seg) && head.toLowerCase().includes(seg.slice(8).toLowerCase())));
+  return { head, body: segments.join("; ") };
+}
+
+function renderTripItem(index: number, item: { head: string; body: string }, room: number): string {
+  const title = `${index + 1}. ${item.head || "Item"}`;
+  const full = item.body ? `*${title}:* ${item.body}` : `*${title}*`;
+  if (full.length <= room) return full;
+  // O corte nunca cai dentro do negrito: título inteiro ou título encurtado e fechado.
+  if (room <= title.length + 8) return `*${title.slice(0, Math.max(4, room - 3)).trimEnd()}…*`;
+  return `*${title}:* ${item.body.slice(0, room - title.length - 5).trimEnd()}…`;
+}
+
+/** Reparte o espaço entre os itens: os curtos cedem a sobra aos longos. */
+function fitTripItems(items: { head: string; body: string }[], room: number): string {
+  const shown = items.slice(0, Math.max(1, Math.min(items.length, Math.floor(room / ITEM_MIN))));
+  const hidden = items.length - shown.length;
+  const tail = hidden > 0 ? `${ITEM_MARK}e mais ${plural(hidden, "item", "itens")}` : "";
+  let left = room - tail.length - shown.length * ITEM_MARK.length;
+  const full = shown.map((item, i) => renderTripItem(i, item, Number.MAX_SAFE_INTEGER));
+  const out: string[] = new Array(shown.length);
+  // Do menor para o maior, cada item recebe a sua parte do que ainda sobra.
+  const order = full.map((_, i) => i).sort((a, b) => full[a].length - full[b].length);
+  order.forEach((i, pos) => {
+    const share = Math.floor(left / (order.length - pos));
+    out[i] = full[i].length <= share ? full[i] : renderTripItem(i, shown[i], Math.max(12, share));
+    left -= out[i].length;
+  });
+  return out.map((text) => ITEM_MARK + text).join("") + tail;
+}
+
 /**
  * Monta o campo único do aviso: cliente, telefone, e-mail, serviço, destino,
  * período, viajantes, demais detalhes e observações — nessa ordem de
@@ -263,10 +317,9 @@ export function buildRequestDetailsText(row: WhatsappRequestData, max = WHATSAPP
   const itemKeys = Object.keys(details)
     .filter((k) => /^item_\d+$/.test(k))
     .sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
-  itemKeys.forEach((k, i) => {
-    used.add(k);
-    add(`Item ${i + 1}`, details[k]);
-  });
+  itemKeys.forEach((k) => used.add(k));
+  const items = itemKeys.map((k) => compactTripItem(details[k]));
+  const headCount = parts.length;
 
   const shown = new Set(parts.map((p) => p.replace(/^\*[^*]+\* /, "").toLowerCase()));
   for (const [k, v] of Object.entries(details)) {
@@ -280,9 +333,30 @@ export function buildRequestDetailsText(row: WhatsappRequestData, max = WHATSAPP
   if (Object.keys(details).length === 0) add("Pedido", humanize(row.summary));
   add("Observações", humanize(row.notes));
 
-  const text = parts.join(" • ");
-  if (text.length <= max) return text;
-  return text.slice(0, Math.max(0, max - TRUNCATED_SUFFIX.length)).trimEnd() + TRUNCATED_SUFFIX;
+  if (!items.length) {
+    const text = parts.join(" • ");
+    return text.length <= max ? text : closeBold(text.slice(0, Math.max(0, max - TRUNCATED_SUFFIX.length)).trimEnd()) + TRUNCATED_SUFFIX;
+  }
+
+  // Cesta: contato primeiro, um bloco por serviço e, por fim, as observações.
+  const before = parts.slice(0, headCount).join(" • ");
+  const after = parts.slice(headCount).join(" • ");
+  const whole = before + fitTripItems(items, Number.MAX_SAFE_INTEGER) + (after ? ` • ${after}` : "");
+  if (whole.length <= max) return whole;
+  // Não coube: todos os serviços continuam visíveis, cada um resumido na sua parte.
+  const tail = after ? ` • ${after.length > 160 ? `${closeBold(after.slice(0, 159).trimEnd())}…` : after}` : "";
+  const room = max - before.length - tail.length - TRUNCATED_SUFFIX.length;
+  const text = before + fitTripItems(items, Math.max(ITEM_MIN, room)) + tail;
+  return (text.length + TRUNCATED_SUFFIX.length <= max
+    ? text
+    : closeBold(text.slice(0, Math.max(0, max - TRUNCATED_SUFFIX.length)).trimEnd())) + TRUNCATED_SUFFIX;
+}
+
+/** Um corte nunca deixa um asterisco de negrito aberto. */
+function closeBold(text: string): string {
+  if ((text.match(/\*/g)?.length ?? 0) % 2 === 0) return text;
+  const at = text.lastIndexOf("*");
+  return text.slice(0, at) + text.slice(at + 1);
 }
 
 /** Variáveis do template com detalhes: {{1}} agência, {{2}} dados, {{3}} link do CRM. */
