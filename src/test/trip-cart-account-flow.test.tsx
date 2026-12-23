@@ -87,6 +87,35 @@ describe("cesta da Karibu para quem entrou", () => {
     fireEvent.click(screen.getByRole("button", { name: "Tentar novamente" }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Solicitar cotação completa" })).toBeEnabled());
   });
+  it("libera o fluxo de visitante automaticamente quando a sessão expirou", async () => {
+    localStorage.setItem(clientAreaSessionKey(host), "expired-session");
+    invoke.mockImplementation(async (_name, { body }) => {
+      if (body.action === "config") return { data: { self_signup: true }, error: null };
+      return { data: null, error: { context: { status: 401, json: async () => ({ error: "Sessão expirada." }) } } };
+    });
+    mount(); await openCart();
+    expect(await screen.findByLabelText("Nome completo")).toBeVisible();
+    expect(screen.getByLabelText("WhatsApp")).toBeVisible();
+    expect(screen.getByLabelText("E-mail")).toBeVisible();
+    expect(screen.getByTestId("client-account-invite")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Solicitar cotação completa" })).toBeEnabled();
+    expect(localStorage.getItem(clientAreaSessionKey(host))).toBeNull();
+  });
+  it("permite continuar como visitante se houver erro temporário ao validar a conta", async () => {
+    localStorage.setItem(clientAreaSessionKey(host), "simulated-session");
+    invoke.mockImplementation(async (_name, { body }) => ({ data: body.action === "profile" ? null : { items: [] } }));
+    mount(); await openCart();
+    fireEvent.click(await screen.findByRole("button", { name: "Continuar como visitante" }));
+    expect(screen.getByLabelText("Nome completo")).toBeVisible();
+    expect(screen.getByTestId("client-account-invite")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Solicitar cotação completa" })).toBeEnabled();
+    fireEvent.change(screen.getByLabelText("Nome completo"), { target: { value: "Visitante Teste" } });
+    fireEvent.change(screen.getByLabelText("WhatsApp"), { target: { value: "11999990000" } });
+    fireEvent.click(screen.getByLabelText(/Autorizo a Karibu/));
+    fireEvent.click(screen.getByRole("button", { name: "Solicitar cotação completa" }));
+    await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
+    expect(submit).toHaveBeenCalledWith(expect.objectContaining({ lead_name: "Visitante Teste", lead_phone: "11999990000", service_key: "pacotes" }), undefined);
+  });
   it("não libera cesta nem fluxo especial em outro site", () => {
     const other = "destinoscomaju.com.br";
     localStorage.setItem(clientAreaSessionKey(other), "simulated-session");

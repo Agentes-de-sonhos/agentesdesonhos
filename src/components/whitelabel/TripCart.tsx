@@ -21,7 +21,7 @@ import { type AgencyDomainInfo, agencyDisplayName, clientAreaHostname } from "@/
 import { tenantRequestHostname } from "@/lib/agencySlugRouting";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { locationTextPtBr } from "@/lib/locationDisplay";
-import { clientAreaAuthBody, readClientAreaToken } from "@/lib/clientAreaAccess";
+import { clientAreaAuthBody, readClientAreaToken, writeClientAreaName, writeClientAreaToken } from "@/lib/clientAreaAccess";
 import {
   TRIP_CART_MAX_ITEMS, TRIP_CART_SERVICE_LABELS, type TripCartItem, addTripItems, buildTripCartPayload,
   mergeTripCarts, readTripCart, sanitizeTripItems, tripCartEnabled, tripItemFromRequest, writeTripCart,
@@ -56,6 +56,22 @@ export function TripCartProvider({ info, children }: { info: AgencyDomainInfo; c
   return <EnabledTripCart info={info}>{children}</EnabledTripCart>;
 }
 
+async function isExpiredSessionResponse(data: unknown, error: unknown): Promise<boolean> {
+  const isExpiredMsg = (v: unknown) => typeof v === "string" && /sess(ã|a)o|bloquead|expirad/i.test(v);
+  if (isExpiredMsg((data as any)?.error)) return true;
+  const ctx = (error as any)?.context;
+  if (ctx?.status === 401 || ctx?.status === 403) return true;
+  if (ctx && typeof ctx.json === "function") {
+    try {
+      const payload = await ctx.json();
+      if (isExpiredMsg(payload?.error)) return true;
+    } catch {
+      /* resposta sem JSON */
+    }
+  }
+  return false;
+}
+
 function EnabledTripCart({ info, children }: { info: AgencyDomainInfo; children: React.ReactNode }) {
   const hostname = info.hostname;
   /** Mesmo host usado pela Área do Cliente para guardar a sessão. */
@@ -70,24 +86,34 @@ function EnabledTripCart({ info, children }: { info: AgencyDomainInfo; children:
   /** Só grava na conta depois de ler o que já estava guardado nela. */
   const synced = useRef(false);
 
+  const clearSession = useCallback(() => {
+    synced.current = false;
+    writeClientAreaToken(sessionHost, null);
+    writeClientAreaName(sessionHost, null);
+  }, [sessionHost]);
+
   const call = useCallback(async (action: "cart_get" | "cart_save" | "profile", payload: Record<string, unknown> = {}) => {
     const token = readClientAreaToken(sessionHost);
-    if (!token) return null;
+    if (!token) return { data: null, expired: false };
     try {
-      const { data } = await supabase.functions.invoke("client-area-auth", {
+      const { data, error } = await supabase.functions.invoke("client-area-auth", {
         body: clientAreaAuthBody(action, sessionHost, { token, ...payload }),
       });
-      return (data ?? null) as any;
+      if (await isExpiredSessionResponse(data, error)) {
+        clearSession();
+        return { data: null, expired: true };
+      }
+      return { data: (data ?? null) as any, expired: false };
     } catch {
-      return null;
+      return { data: null, expired: false };
     }
-  }, [sessionHost]);
+  }, [sessionHost, clearSession]);
 
   // Ao abrir o site com a conta aberta: une a cesta do aparelho com a da conta.
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const remote = await call("cart_get");
+      const { data: remote } = await call("cart_get");
       if (cancelled) return;
       if (remote && Array.isArray(remote.items)) {
         setItems((local) => mergeTripCarts(local, sanitizeTripItems(remote.items)));
@@ -150,7 +176,7 @@ function EnabledTripCart({ info, children }: { info: AgencyDomainInfo; children:
 function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, loadProfile, signedIn, sessionHost }: {
   open: boolean; onOpenChange: (o: boolean) => void; info: AgencyDomainInfo; items: TripCartItem[];
   onRemove: (id: string) => void; onClear: () => void;
-  loadProfile: () => Promise<any>; signedIn: () => boolean; sessionHost: string;
+  loadProfile: () => Promise<{ data: any; expired: boolean }>; signedIn: () => boolean; sessionHost: string;
 }) {
   const { state, error, submit, reset } = useAgencySiteRequest(info.hostname);
   const [contact, setContact] = useState({ name: "", phone: "", email: "", notes: "", consent: false });
@@ -171,8 +197,14 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
     if (!isLogged) return;
     let cancelled = false;
     void loadProfile().then((res) => {
-      const p = res?.profile;
+      const p = res?.data?.profile;
       if (cancelled) return;
+      if (res?.expired) {
+        setLogged(false);
+        setAccountComplete(false);
+        setProfileState("idle");
+        return;
+      }
       if (!p) { setProfileState("error"); return; }
       setContact((c) => ({
         ...c,
@@ -200,7 +232,7 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
     if (!digits && !contact.email.trim()) return setFormError("Informe um WhatsApp ou e-mail para contato.");
     if (digits && (digits.length < 10 || digits.length > 15)) return setFormError("Informe um WhatsApp válido com DDD.");
     if (!contact.consent) return setFormError("É necessário aceitar o uso dos seus dados para contato.");
-    const token = readClientAreaToken(sessionHost);
+    const token = logged ? readClientAreaToken(sessionHost) : null;
     if (logged && !token) return setFormError("Sessão expirada. Entre novamente sem perder os itens da cesta.");
     const count = items.length;
     const res = await submit({
@@ -212,7 +244,7 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
       notes: contact.notes.trim().slice(0, 2000),
       consent: true,
       consent_version: "v1",
-    }, token ? { signedInCart: { hostname: sessionHost, token, items } } : undefined);
+    }, logged && token ? { signedInCart: { hostname: sessionHost, token, items } } : undefined);
     if ("success" in res && res.success === true) {
       setSent(count);
       onClear();
@@ -281,10 +313,18 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
             )}
 
             <form onSubmit={send} className="mt-2 grid gap-4 sm:grid-cols-2" noValidate>
-              {!logged && <ClientAccountInvite className="sm:col-span-2" />}
+              {!logged && <ClientAccountInvite className="sm:col-span-2" forceVisible />}
               {logged && profileState === "error" && <div role="alert" className="sm:col-span-2 text-sm">
-                Não foi possível confirmar sua conta. Tente novamente ou entre na Área do Cliente.
-                <Button type="button" variant="outline" className="mt-2" onClick={() => setProfileAttempt(n => n + 1)}>Tentar novamente</Button>
+                <p>Não foi possível confirmar sua conta. Tente novamente ou continue como visitante.</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <Button type="button" variant="outline" onClick={() => setProfileAttempt(n => n + 1)}>Tentar novamente</Button>
+                  <Button type="button" variant="secondary" onClick={() => {
+                    setLogged(false);
+                    setAccountComplete(false);
+                    setProfileState("idle");
+                    setFormError(null);
+                  }}>Continuar como visitante</Button>
+                </div>
               </div>}
               {!accountContactReady && (!logged || profileState === "ready") && <>
                 {logged && <p className="sm:col-span-2 text-sm text-muted-foreground">Complete os dados de contato que faltam para enviar sua solicitação.</p>}
@@ -331,10 +371,10 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
  * permite) ou seguir como visitante. Não aparece nos sites sem a cesta nem
  * para quem já está com a conta aberta.
  */
-export function ClientAccountInvite({ className = "" }: { className?: string }) {
+export function ClientAccountInvite({ className = "", forceVisible = false }: { className?: string; forceVisible?: boolean }) {
   const cart = useTripCart();
   const [canSignup, setCanSignup] = useState(false);
-  const logged = cart?.signedIn() ?? false;
+  const logged = forceVisible ? false : (cart?.signedIn() ?? false);
   const check = cart?.signupAllowed;
   useEffect(() => {
     if (!check || logged) return;
