@@ -1227,7 +1227,7 @@ export default function GerarOrcamento() {
         service_type: svc.service_type,
         service_data: JSON.parse(JSON.stringify(svc.service_data || {})),
         amount: Number(svc.amount) || 0,
-        option_label: svc.option_label ? `${svc.option_label} (cópia)` : "Cópia",
+        option_label: svc.option_label ?? null,
         description: svc.description ?? undefined,
         image_url: svc.image_url ?? undefined,
         image_urls: svc.image_urls ?? undefined,
