@@ -7,7 +7,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { TravelersFields } from "@/components/whitelabel/TravelersFields";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { cn } from "@/lib/utils";
 import { isJuUniversalProfile } from "@/lib/universalLandingAccess";
 import {
@@ -73,7 +73,7 @@ function Choice({ active, onClick, children, className, ...rest }: { active: boo
 const ErrorText = ({ children }: { children?: string | null }) => children ? <p role="alert" className="mt-4 text-sm font-medium text-destructive">{children}</p> : null;
 
 export function UniversalTicketsConfigurator({ hostname, jePreview = false }: { hostname: string; jePreview?: boolean }) {
-  const accountCart = useTripCartAccount();
+  const accountCart = useTripCartFirst();
   const { submit, state, error, reset } = useAgencySiteRequest(hostname);
   const isJu = isJuUniversalProfile(hostname);
   const isMundo = resolveSiteProfile(hostname ?? "").key === "mundoEmCoresBriefing14";

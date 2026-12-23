@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { siteContainer } from "@/lib/agencySiteTheme";
-import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, ClientAccountInvite, useTripCartFirst } from "@/components/whitelabel/TripCart";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Informe seu nome.").max(200),
@@ -34,7 +34,7 @@ export function AgencyVisaConsultSection({
   const [formError, setFormError] = useState<string | null>(null);
   const [requestId] = useState(() => crypto.randomUUID());
   /** Quem entrou na conta só adiciona a consultoria à Minha Viagem; o envio é feito na cesta. */
-  const accountCart = useTripCartAccount();
+  const accountCart = useTripCartFirst();
   const tripRequest = () => ({
     service_key: "pacotes", service_label: "Consultoria de visto americano", destination: "Estados Unidos",
     summary: "Interesse: consultoria de visto americano (contato inicial)",

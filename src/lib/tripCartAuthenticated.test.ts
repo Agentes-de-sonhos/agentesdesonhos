@@ -26,7 +26,7 @@ describe("authenticated trip basket payload", () => {
     for (const input of [
       { ...body, consent: false },
       { ...body, items: [] },
-      { ...body, items: [{ ...item, summary: "x".repeat(450) }] },
+      { ...body, items: [{ ...item, summary: "x".repeat(1100) }] },
       { ...body, idempotency_key: "../not-a-retry-key" },
     ]) expect(buildAuthenticatedTripCartPayload(input).ok).toBe(false);
   });

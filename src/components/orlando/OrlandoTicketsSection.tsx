@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { orlandoTripNotes, orlandoTripSummary } from "./orlandoTripSummary";
 import { cn } from "@/lib/utils";
 import { agencySiteHref } from "@/lib/agencyContextLink";
@@ -114,7 +114,7 @@ function Counter({ label, value, min, max, onChange }: { label: string; value: n
 }
 
 export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }: { hostname: string; phone?: string | null; mode?: "home" | "page" }) {
-  const accountCart = useTripCartAccount();
+  const accountCart = useTripCartFirst();
   const sectionRef = useRef<HTMLElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -682,7 +682,7 @@ export function OrlandoTicketsSection({ hostname, phone, mode: mode_ = "home" }:
                     ) : (<>
                       <AddToTripButton
                         disabled={state === "submitting"} build={tripRequest} onAdded={() => go(mode_ === "page" ? 0 : null)}
-                        className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
                       />
                       {!accountCart &&                       <Button type="button" onClick={onSubmit} disabled={state === "submitting"}>
                         {state === "submitting" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Solicitar meu orçamento de ingressos

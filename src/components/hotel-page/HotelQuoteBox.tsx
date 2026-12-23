@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { formatPhone } from "@/lib/validators";
 import type { HotelQuoteRequest } from "./types";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import type { TripRequestLike } from "@/lib/tripCart";
 
 const contactSchema = z.object({
@@ -72,7 +72,7 @@ export function HotelQuoteBox({
   onSubmit?: (req: HotelQuoteRequest) => Promise<void>;
   previewMode?: boolean;
 }) {
-  const signedInCart = useTripCartAccount();
+  const signedInCart = useTripCartFirst();
   const accountCart = signedInCart && !!tripRequest && !previewMode;
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");

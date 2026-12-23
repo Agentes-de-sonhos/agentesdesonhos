@@ -10,7 +10,7 @@ import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { circuitRequestPayload, validCircuitContact, type CircuitContact } from "@/lib/circuits/presentation";
 import type { CircuitTour } from "@/lib/circuits";
 import { agencySiteHref } from "@/lib/agencyContextLink";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripCart";
 
 const emptyContact = (): CircuitContact => ({ name: "", phone: "", email: "", adults: 1, children: 0, notes: "", consent: false });
 const maskPhone = (raw: string) => {
@@ -30,7 +30,7 @@ function PassengerStepper({ label, value, min, max, onChange }: { label: string;
 }
 
 export function CircuitQuoteDialog({ hostname, circuit, departure, onClose }: { hostname: string; circuit: CircuitTour; departure: { date: string; label: string } | null; onClose: () => void }) {
-  const accountCart = useTripCartAccount();
+  const accountCart = useTripCartFirst();
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
   const [contact, setContact] = useState<CircuitContact>(emptyContact);
   const [honeypot, setHoneypot] = useState("");

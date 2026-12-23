@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { validCircuitContact, type CircuitContact } from "@/lib/circuits/presentation";
 import { agencySiteHref } from "@/lib/agencyContextLink";
-import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, ClientAccountInvite, useTripCartFirst } from "@/components/whitelabel/TripCart";
 
 export interface SportsEventChoice { key: string; title: string; fixedDate?: string; place?: string; image?: string; includes?: readonly string[]; price?: string; priceNote?: string }
 
@@ -32,7 +32,7 @@ export function AgencySportsRequestDialog({ hostname, event, onClose }: { hostna
   const sending = useRef(false);
   const presentation = hostname.endsWith(".preview.local") || hostname.endsWith(".demo.local");
   /** Quem entrou na conta só adiciona o evento à Minha Viagem; o envio é feito na cesta. */
-  const signedInCart = useTripCartAccount();
+  const signedInCart = useTripCartFirst();
   const accountCart = signedInCart && !presentation;
   const tripRequest = () => !event || !date ? null : {
     service_key: "ingressos", service_label: `Evento esportivo — ${event.title}`, destination: event.place ?? "",

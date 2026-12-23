@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CalendarDays, CircleHelp, ClipboardCheck, Headphones, Route, ShieldCheck, WalletCards } from "lucide-react";
 import { rentalDefaults, rentalRequest, validateRentalStep, type RentalInputs } from "./rentalModel";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import "./carRental.css";
 
 const brandsBrasil = [
@@ -40,7 +40,7 @@ type Props = { preview: boolean; submit?: (payload: ReturnType<typeof rentalRequ
 const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 
 function RentalForm({ preview, submit, error, privacyUrl = "/politicasdeprivacidade" }: Props) {
-  const signedInCart = useTripCartAccount();
+  const signedInCart = useTripCartFirst();
   const accountCart = signedInCart && !preview;
   const [step, setStep] = useState(1);
   const [values, setValues] = useState(rentalDefaults);

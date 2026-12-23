@@ -7,7 +7,7 @@ import { seasonCardPhoto } from '@/lib/cruiseShips/seasonCardPhotos';
 import { SEASON_SHIPS, INTERESTS, availableSailings, recommendSeason, type SeasonPreferences } from '@/lib/cruiseShips/season';
 import { validCruiseQuote } from '@/lib/cruiseShips/quoteRequest';
 import { useAgencySiteRequest } from '@/hooks/useAgencySiteRequest';
-import { AddToTripButton, useTripCartAccount } from '@/components/whitelabel/TripCart';
+import { AddToTripButton, useTripCartFirst } from '@/components/whitelabel/TripCart';
 import { SeasonGalleries } from '@/components/cruise-season/SeasonGalleries';
 import './CruiseSeasonPage.css';
 const steps = ['Quando viajar', 'Embarque', 'Duração', 'Viajantes', 'Preferências'];
@@ -15,7 +15,7 @@ const initial: SeasonPreferences = { month:'', port:'', duration:'', interests:[
 const periodLabel = (v:string) => v ? new Date(v+'-01T12:00:00Z').toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'}) : 'Tenho flexibilidade';
 const dateLabel = (v:string) => v.split('-').reverse().join('/');
 export default function CruiseSeasonPage({info, assistantOnly = false}:{info:AgencyDomainInfo; assistantOnly?:boolean}) {
- const accountCart = useTripCartAccount();
+ const accountCart = useTripCartFirst();
  const href = (path:string) => agencyContextHref(path);
  const [prefs,setPrefs] = useState(initial); const [step,setStep] = useState(0);
  const [adults,setAdults] = useState(2); const [ages,setAges] = useState<string[]>([]);

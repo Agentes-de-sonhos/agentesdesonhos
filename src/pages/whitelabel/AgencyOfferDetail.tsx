@@ -2,7 +2,7 @@ import { isJeOfficialHost } from "@/lib/jeViagensReview";
 import "./agencyOfferRequestDialog.css";
 import { useOfferDetailScroll } from "@/components/offers/useOfferScroll";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
-import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, ClientAccountInvite, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -285,7 +285,7 @@ export function OfferRequestDialog({
   const illustrative = offer.slug === IMM_SAMPLE_SLUG && currentImmSample(info.hostname) !== null;
   const idem = useMemo(() => crypto.randomUUID(), [open]); // eslint-disable-line react-hooks/exhaustive-deps
   /** Quem entrou na conta só adiciona a oferta à Minha Viagem; o envio é feito na cesta. */
-  const signedInCart = useTripCartAccount();
+  const signedInCart = useTripCartFirst();
   const accountCart = signedInCart && !illustrative;
 
   /** A oferta como item da cesta: só os dados da viagem, sem contato nem preço. */

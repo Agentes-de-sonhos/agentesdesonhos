@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { isValidEmail, maskBrazilianPhone, normalizeBrazilianPhone } from "@/lib/agencyInspirationLead";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { canSubmitFlightForAgency, flightAgencyName, type FlightAgency, type FlightSpotlightRow } from "@/lib/immFlightSpotlight";
 
 const hotels = ["Bom custo-benefício", "Conforto", "Luxo", "Quero sugestões da agência"];
@@ -21,7 +21,7 @@ export default function ImmFlightRequestDialog({ row, agency = "imm", onClose, r
   onClose: () => void;
   returnFocus: () => void;
 }) {
-  const accountCart = useTripCartAccount();
+  const accountCart = useTripCartFirst();
   const id = useId();
   const host = window.location.hostname.toLowerCase();
   const preview = !canSubmitFlightForAgency(agency, host, row.sample);

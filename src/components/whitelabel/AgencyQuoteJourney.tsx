@@ -41,7 +41,7 @@ import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { isImmHostname } from "@/lib/agencyDomains";
 import { focusNextField, useKeyboardInset, useRevealFocusedField } from "@/hooks/useKeyboardInsets";
 import { agencySiteHref } from "@/lib/agencyContextLink";
-import { ClientAccountInvite, notifyTripCartAdded, useTripCart, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { ClientAccountInvite, notifyTripCartAdded, useTripCart, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { newTripItemId, tripItemFits } from "@/lib/tripCart";
 
 export const SERVICE_ICONS: Record<string, typeof Plane> = {
@@ -306,7 +306,7 @@ export function AgencyQuoteJourney({
   termsUrl = "/termosdeuso",
   onCompleted,
 }: AgencyQuoteJourneyProps) {
-  const accountCart = useTripCartAccount();
+  const accountCart = useTripCartFirst();
   const editorial = isEditorialTheme(hostname);
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
 

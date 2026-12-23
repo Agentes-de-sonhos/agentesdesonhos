@@ -8,7 +8,7 @@ import { SEO } from "@/components/seo/SEO";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CircleCheck, Headphones, Plane, ShieldCheck } from "lucide-react";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { siteContainer } from "@/lib/agencySiteTheme";
 import { initialInsuranceQuote, insurancePayload, insuranceValidation, type InsuranceQuote } from "@/components/travelInsurance/insuranceModel";
 
@@ -33,7 +33,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 type Transport = { send?: (values: InsuranceQuote) => Promise<unknown>; busy?: boolean; error?: string | null };
 
 function InsuranceForm({ preview, send, busy, error, providers = [] }: Transport & { preview: boolean; providers?: readonly string[] }) {
- const signedInCart = useTripCartAccount();
+ const signedInCart = useTripCartFirst();
   const accountCart = signedInCart && !preview;
   const [step, setStep] = useState(1);
   const [q, setQ] = useState(initialInsuranceQuote);

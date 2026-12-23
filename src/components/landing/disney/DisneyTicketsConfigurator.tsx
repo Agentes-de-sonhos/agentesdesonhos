@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useDisneyPreviewRequest } from "@/hooks/useDisneyPreviewRequest";
-import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, ClientAccountInvite, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { cn } from "@/lib/utils";
 import {
   DISNEY_THEME_PARKS, DISNEY_WATER_PARKS, RECOMMENDATION_LABEL, THEME_DAYS_MAX, WATER_VISITS_MAX,
@@ -66,7 +66,7 @@ type StepId = "pick" | "period" | "days" | "hopper" | "water" | "summary" | "con
 export function DisneyTicketsConfigurator({ hostname, jePreview = false }: { hostname: string; jePreview?: boolean }) {
   const { submit, state, error, reset, simulated } = useDisneyPreviewRequest(hostname);
   /** Quem entrou na conta só adiciona os ingressos à Minha Viagem; o envio é feito na cesta. */
-  const signedInCart = useTripCartAccount();
+  const signedInCart = useTripCartFirst();
   const accountCart = signedInCart && !simulated;
   const isJu = isJuUniversalProfile(hostname);
   const isPristur = ["pristurBriefing22", "pristurOfficial"].includes(resolveSiteProfile(hostname).key);

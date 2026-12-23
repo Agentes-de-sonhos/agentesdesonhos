@@ -8,7 +8,7 @@ import type { CruiseShipContent } from "@/lib/cruiseShips/types";
 import { buildItineraryGroups, dateLabel, variantCalls, variantMonths, withCurrentSailingDates, type ItineraryGroup } from "@/lib/cruiseShips/itineraryGroups";
 import { cruiseQuotePayload, HELP_LABEL, validCruiseQuote, type CruiseQuoteForm } from "@/lib/cruiseShips/quoteRequest";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { Input } from "@/components/ui/input";
 import { brazilToday } from "@/lib/cruiseShips/season";
 import { agencySiteHref } from "@/lib/agencyContextLink";
@@ -53,7 +53,7 @@ export function CruiseShipPage({ ship, hostname, previewVideo, previewRouteStyle
     validForm: (form: CruiseQuoteForm) => boolean;
   };
 }) {
-  const accountCart = useTripCartAccount();
+  const accountCart = useTripCartFirst();
   const A = ship.assets;
   const img = (k: string) => A[k] ?? "";
   const rootRef = useRef<HTMLDivElement>(null);

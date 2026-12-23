@@ -51,6 +51,14 @@ export function useTripCartAccount() {
   return cart?.signedIn() ?? false;
 }
 
+/**
+ * Sites com a cesta: cada serviço só adiciona à Minha Viagem (com ou sem
+ * conta); contato e envio acontecem uma única vez, na cesta.
+ */
+export function useTripCartFirst() {
+  return useTripCart() !== null;
+}
+
 export function TripCartProvider({ info, children }: { info: AgencyDomainInfo; children: React.ReactNode }) {
   if (!tripCartEnabled(info)) return <>{children}</>;
   return <EnabledTripCart info={info}>{children}</EnabledTripCart>;
@@ -368,13 +376,13 @@ function TripCartDialog({ open, onOpenChange, info, items, onRemove, onClear, lo
 
 /**
  * Convite a quem ainda não entrou: entrar, criar conta (quando a agência
- * permite) ou seguir como visitante. Não aparece nos sites sem a cesta nem
- * para quem já está com a conta aberta.
+ * permite) ou seguir como visitante. Só aparece na cesta (`forceVisible`),
+ * onde o contato é pedido; as janelas de serviço não pedem contato.
  */
 export function ClientAccountInvite({ className = "", forceVisible = false }: { className?: string; forceVisible?: boolean }) {
   const cart = useTripCart();
   const [canSignup, setCanSignup] = useState(false);
-  const logged = forceVisible ? false : (cart?.signedIn() ?? false);
+  const logged = !forceVisible;
   const check = cart?.signupAllowed;
   useEffect(() => {
     if (!check || logged) return;
@@ -425,14 +433,13 @@ export function AddToTripButton({ build, onAdded, className, disabled }: {
   disabled?: boolean;
 }) {
   const cart = useTripCart();
-  const logged = useTripCartAccount();
   if (!cart) return null;
   return (
     <button
       type="button"
       data-testid="add-to-trip"
       disabled={disabled}
-      className={logged ? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60" : className ?? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"}
+      className={className ?? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"}
       onClick={() => {
         const request = build();
         if (!request) return;

@@ -22,7 +22,7 @@ import {
 } from "@/lib/agencySiteRequests";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
-import { AddToTripButton, ClientAccountInvite, useTripCart, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, ClientAccountInvite, useTripCart, useTripCartFirst } from "@/components/whitelabel/TripCart";
 import { isImmHostname } from "@/lib/agencyDomains";
 
 const SERVICE_ICONS: Record<string, typeof Plane> = {
@@ -179,7 +179,7 @@ export function AgencyRequestCenter({
   const { state, error, submit, reset } = useAgencySiteRequest(hostname);
   /** Quem entrou na conta só adiciona o serviço à Minha Viagem; o envio é feito na cesta. */
   const tripCart = useTripCart();
-  const accountCart = useTripCartAccount();
+  const accountCart = useTripCartFirst();
 
   const setValue = useCallback(
     (name: string, value: string | boolean) => {

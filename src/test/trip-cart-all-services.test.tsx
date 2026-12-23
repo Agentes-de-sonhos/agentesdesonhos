@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { TripCartProvider } from "@/components/whitelabel/TripCart";
+import { HotelQuoteBox } from "@/components/hotel-page/HotelQuoteBox";
 import { OfferRequestDialog } from "@/pages/whitelabel/AgencyOfferDetail";
 import { UsVisaProposalDialog } from "@/components/whitelabel/UsVisaProposalDialog";
 import { AgencySportsRequestDialog } from "@/components/whitelabel/AgencySportsRequestDialog";
@@ -54,19 +55,36 @@ describe("cesta Minha Viagem nos demais serviços", () => {
     expect(invoke).not.toHaveBeenCalledWith("submit-agency-site-request", expect.anything());
   });
 
-  it("oferta: visitante mantém o pedido avulso com contato e também pode usar a cesta", () => {
+  it("oferta: visitante também só adiciona à cesta, sem contato nem envio avulso", async () => {
     mount(<OfferRequestDialog open onOpenChange={() => {}} info={info()} offer={offer} />);
-    expect(screen.getByLabelText("Nome completo")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Enviar solicitação" })).toBeVisible();
-    expect(screen.getByTestId("add-to-trip")).toBeVisible();
-    expect(screen.getByTestId("client-account-invite")).toBeVisible();
+    expect(screen.queryByLabelText("Nome completo")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Enviar solicitação" })).toBeNull();
+    expect(screen.queryByTestId("client-account-invite")).toBeNull();
+    fireEvent.change(screen.getByLabelText("Cidade de saída"), { target: { value: "São Paulo" } });
+    add();
+    await waitFor(() => expect(readTripCart(host)).toHaveLength(1));
+    expect(submit).not.toHaveBeenCalled();
   });
 
-  it("oferta: outra agência com a cesta ganha as mesmas opções", () => {
+  it("oferta: outra agência com a cesta segue a mesma regra", () => {
     mount(<OfferRequestDialog open onOpenChange={() => {}} info={info("www.immturismo.com.br")} offer={offer} />, "www.immturismo.com.br");
-    expect(screen.getByLabelText("Nome completo")).toBeVisible();
+    expect(screen.queryByLabelText("Nome completo")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Enviar solicitação" })).toBeNull();
     expect(screen.getByTestId("add-to-trip")).toBeVisible();
-    expect(screen.getByTestId("client-account-invite")).toBeVisible();
+  });
+
+  it("hotel: visitante não vê contato nem 'Confirmar solicitação'; o hotel vai para a cesta", async () => {
+    const direct = vi.fn();
+    mount(<HotelQuoteBox hotelSlug="all-star-movies" hotelName="Disney's All-Star Movies Resort" onSubmit={direct}
+      tripRequest={() => ({ service_key: "hospedagem", service_label: "Hospedagem", summary: "Disney's All-Star Movies Resort | 2 adultos" })} />);
+    fireEvent.change(screen.getByLabelText("Entrada"), { target: { value: "2099-01-01" } });
+    fireEvent.change(screen.getByLabelText("Saída"), { target: { value: "2099-01-10" } });
+    fireEvent.click(screen.getByRole("button", { name: "Solicitar orçamento" }));
+    expect(screen.queryByLabelText("Nome completo")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Confirmar solicitação" })).toBeNull();
+    add();
+    await waitFor(() => expect(readTripCart(host)).toHaveLength(1));
+    expect(direct).not.toHaveBeenCalled();
   });
 
   it("oferta: a 100 Limites continua igual, sem cesta nem convite", () => {

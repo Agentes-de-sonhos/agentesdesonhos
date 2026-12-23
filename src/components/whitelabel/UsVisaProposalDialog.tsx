@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAgencySiteRequest } from "@/hooks/useAgencySiteRequest";
 import { cn } from "@/lib/utils";
-import { AddToTripButton, ClientAccountInvite, useTripCartAccount } from "@/components/whitelabel/TripCart";
+import { AddToTripButton, ClientAccountInvite, useTripCartFirst } from "@/components/whitelabel/TripCart";
 
 const CONSULADOS = ["Brasília", "São Paulo", "Rio de Janeiro", "Recife", "Porto Alegre", "Ainda não sei"] as const;
 
@@ -31,7 +31,7 @@ export function UsVisaProposalDialog({ hostname, whatsapp, label = "Consulte a p
   const [formError, setFormError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   /** Quem entrou na conta só adiciona a assessoria à Minha Viagem; o envio é feito na cesta. */
-  const signedInCart = useTripCartAccount();
+  const signedInCart = useTripCartFirst();
   const accountCart = signedInCart && !presentation;
   const tripRequest = () => {
     const adultos = Math.max(1, Number(f.adultos) || 1);
