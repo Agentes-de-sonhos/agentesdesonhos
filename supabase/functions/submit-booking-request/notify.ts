@@ -8,14 +8,53 @@ import { planWhatsappNotify, whatsappConfigFromEnv } from "../_shared/whatsapp-r
 const APP_BASE_URL = "https://app.agentesdesonhos.com.br";
 const APP_CRM_URL = `${APP_BASE_URL}/crm`;
 
-/** Deep link da ficha do pedido na Central de Reservas (fallback: funil). */
+/** Só domínios públicos reais; prévias/testes técnicos caem no app principal. */
+export function agencyPortalHost(raw?: string | null): string | null {
+  const host = (raw || "").trim().toLowerCase();
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) return null;
+  if (/(\.local|\.lovable\.app|\.lovableproject\.com|agentesdesonhos\.com\.br)$/.test(host)) return null;
+  return host;
+}
+
+/**
+ * Deep link da ficha do pedido na Central de Reservas (fallback: funil). Com
+ * `agencyHost` (domínio ativo da própria agência, com gestão habilitada), abre
+ * a gestão no site dela; caso contrário, o app principal.
+ */
 export function bookingRequestDeepLink(row: {
   travel_file_id?: string | null;
   opportunity_id?: string | null;
-}): string {
-  if (row.travel_file_id) return `${APP_BASE_URL}/reservas/${row.travel_file_id}`;
-  if (row.opportunity_id) return `${APP_CRM_URL}?opportunity=${row.opportunity_id}`;
-  return APP_CRM_URL;
+}, agencyHost?: string | null): string {
+  const host = agencyPortalHost(agencyHost);
+  const base = host ? `https://${host}/gestao` : APP_BASE_URL;
+  const crm = host ? `${base}/crm/funil` : APP_CRM_URL;
+  if (row.travel_file_id) return `${base}/reservas/${row.travel_file_id}`;
+  if (row.opportunity_id) return `${crm}?opportunity=${row.opportunity_id}`;
+  return crm;
+}
+
+/** Domínio de gestão de cada destinatário: só o que pertence ao próprio usuário. */
+// deno-lint-ignore no-explicit-any
+async function resolvePortalHosts(supabase: any, userIds: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  if (userIds.length === 0) return out;
+  try {
+    const { data } = await supabase
+      .from("agency_public_domains")
+      .select("hostname, user_id, is_primary")
+      .in("user_id", userIds)
+      .eq("is_active", true)
+      .eq("admin_portal_enabled", true)
+      .order("is_primary", { ascending: false })
+      .order("hostname", { ascending: true });
+    for (const d of (data ?? []) as Array<{ hostname: string; user_id: string }>) {
+      const host = agencyPortalHost(d.hostname);
+      if (host && !out.has(d.user_id)) out.set(d.user_id, host);
+    }
+  } catch {
+    console.error("[submit-booking-request] host-resolve-error");
+  }
+  return out;
 }
 
 const esc = (v: unknown) =>
@@ -58,10 +97,10 @@ export interface DeliveryRow {
   agency_whatsapp?: string | null;
 }
 
-export function renderAgencyEmail(row: DeliveryRow) {
+export function renderAgencyEmail(row: DeliveryRow, agencyHost?: string | null) {
   const trip = row.trip_title || row.destination || "Orçamento";
   const contact = [row.client_whatsapp, row.client_email].filter(Boolean).join(" · ");
-  const link = bookingRequestDeepLink(row);
+  const link = bookingRequestDeepLink(row, agencyHost);
   const fileLabel = row.travel_file_number ? `Ficha: ${row.travel_file_number}` : "";
   return {
     subject: `Nova solicitação de reserva ${row.protocol} — ${trip}`,
@@ -153,6 +192,10 @@ export async function deliverBookingNotifications(
     if (rows.length === 0) return out;
 
     const resendKey = Deno.env.get("RESEND_API_KEY") ?? "";
+    const portalHosts = await resolvePortalHosts(
+      supabase,
+      [...new Set(rows.filter((r) => r.recipient_kind !== "client" && r.agency_user_id).map((r) => r.agency_user_id))],
+    );
 
     for (const row of rows) {
       let to = row.recipient_email ?? "";
@@ -190,7 +233,7 @@ export async function deliverBookingNotifications(
 
       const mail = row.recipient_kind === "client"
         ? renderClientEmail(row)
-        : renderAgencyEmail(row);
+        : renderAgencyEmail(row, portalHosts.get(row.agency_user_id));
 
       try {
         const res = await fetch("https://api.resend.com/emails", {
