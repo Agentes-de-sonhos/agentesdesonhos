@@ -126,3 +126,8 @@
 - [x] Exibir viagens apenas no embarque em todas as agências, preservando o período na descrição e priorizando horários.
 - [x] Reativar e verificar somente o filtro Lembrete da Aide (Shopping Viagens), preservando outros filtros e contas.
 - [x] Conferir 15 testes e calendário no navegador com dados simulados, sem publicar nem acessar a conta real da Aide.
+
+## Página de cruzeiros
+- [x] Criar a página /cruzeiros (6 armadoras, pedido em 3 etapas pela cesta) em todos os sites, menos a 100 Limites; conferida no computador e celular, 7 testes.
+- [x] Incluir "Cruzeiros" no menu principal, ao lado de Locação de carro e Seguro viagem.
+- [ ] Publicar a página de cruzeiros: aguarda autorização de Fernando.

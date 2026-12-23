@@ -1,6 +1,6 @@
 import { JE_PHOTO_CREDITS, JE_REVIEW_HOST } from "@/lib/jeViagensReview";
 import { dreamTripAvailableFlights, dreamTripAvailableOffers, isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
-import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { CAR_RENTAL_PATH, CRUISES_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 import { DreamTripTestimonials, DREAM_TRIP_TESTIMONIALS_PATH } from "@/components/whitelabel/DreamTripTestimonials";
 import { isDreamTripHighlightCreditLink } from "@/lib/dreamTripHighlightPhotos";
 import { DREAM_TRIP_FACEBOOK_URL, DREAM_TRIP_INSTAGRAM_URL, DREAM_TRIP_PREVIEW_JOB_ID } from "@/lib/dreamTripBriefingPreview";
@@ -12,6 +12,7 @@ import ImmFlightSpotlight from "@/components/whitelabel/flight/ImmFlightSpotligh
 import { Suspense, lazy, useEffect, useState } from "react";
 const CarRentalPage = lazy(() => import("@/pages/whitelabel/CarRentalPage"));
 const TravelInsurancePage = lazy(() => import("@/pages/whitelabel/TravelInsurancePage"));
+const CruisesLandingPage = lazy(() => import("@/pages/whitelabel/CruisesLandingPage"));
 import { Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { agencySiteHref } from "@/lib/agencyContextLink";
 import { AgencySiteLayout } from "@/components/whitelabel/AgencySiteLayout";
@@ -174,7 +175,7 @@ export default function AdsBriefingPreview() {
   const resortSlug = /^resorts-brasil\/([a-z0-9-]+)$/.exec(subPath)?.[1];
   const snowSlug = /^club-med-neve\/([a-z0-9-]+)$/.exec(subPath)?.[1];
   // Páginas do padrão compartilhado: sempre em modo de revisão, sem envio.
-  const serviceLanding = subPath === CAR_RENTAL_PATH.slice(1) || subPath === TRAVEL_INSURANCE_PATH.slice(1);
+  const serviceLanding = subPath === CAR_RENTAL_PATH.slice(1) || subPath === TRAVEL_INSURANCE_PATH.slice(1) || subPath === CRUISES_PATH.slice(1);
   const dreamTrip = isDreamTripPreviewHost(fixture?.info.hostname);
   const dreamFlights = dreamTrip ? dreamTripAvailableFlights() : undefined;
   const standardFlights = fixture && (!dreamTrip || dreamFlights?.length) ? standardFlightAgency(fixture.profile.key) : undefined;
@@ -208,8 +209,9 @@ export default function AdsBriefingPreview() {
     if (dreamTestimonials) body = <DreamTripTestimonials full />;
     if (serviceLanding) body = <div data-dream-trip-service-preview={dreamTrip || undefined} data-je-insurance-preview={info.hostname === JE_REVIEW_HOST && subPath === TRAVEL_INSURANCE_PATH.slice(1) || undefined}><ServiceLandingTheme info={info}><Suspense fallback={null}>{subPath === CAR_RENTAL_PATH.slice(1)
       ? <CarRentalPage hostname={info.hostname} info={info} preview />
+      : subPath === CRUISES_PATH.slice(1) ? <CruisesLandingPage hostname={info.hostname} info={info} preview />
       : <TravelInsurancePage hostname={info.hostname} info={info} preview />}</Suspense></ServiceLandingTheme></div>;
-    if (/^(circuitos|cruzeiros|disney|universal)(\/|$)/.test(subPath)) {
+    if (!serviceLanding && /^(circuitos|cruzeiros|disney|universal)(\/|$)/.test(subPath)) {
       body = <Routes>
         <Route path="circuitos/:slug" element={<CircuitTourPage info={info} />} />
         <Route path="cruzeiros/temporada-brasileira-2026-2027/roteiros" element={<CruiseItinerariesPage info={info} />} />

@@ -84,7 +84,7 @@ describe("O Mundo em Cores approved isolated presentation", () => {
 
   it("agrupa os cruzeiros e mantém o Grupo Japão depois de Grupos Elas Viajam 2027", () => {
     const links = siteNavLinks("www.omundoemcores.com.br");
-    expect(links.map(l => l.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de Carro", "Seguro Viagem", "Sobre"]);
+    expect(links.map(l => l.label)).toEqual(["Início", "Destaques", "Especialidades", "Cruzeiros", "Locação de Carro", "Seguro Viagem", "Sobre"]);
     const specialties = links[2].children!;
     expect(specialties.map(c => c.label)).toEqual([
       "Orlando", "Cruzeiros", "Resorts no Brasil", "Club Med na Neve",

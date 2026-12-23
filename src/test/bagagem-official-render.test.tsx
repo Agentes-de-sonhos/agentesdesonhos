@@ -79,7 +79,7 @@ describe("home oficial da Bagagem na Mão", () => {
     expect(within(creditDialog).getAllByRole("listitem")).toHaveLength(6);
     fireEvent.keyDown(creditDialog, { key: "Escape" });
     const headerNav = container.querySelector<HTMLElement>("header nav")!;
-    expect(Array.from(headerNav.children).map((el) => el.matches("a") ? el.textContent?.trim() : el.firstElementChild?.textContent?.trim())).toEqual(["Início", "Destaques", "Especialidades", "Locação de carro", "Seguro viagem", "Sobre"]);
+    expect(Array.from(headerNav.children).map((el) => el.matches("a") ? el.textContent?.trim() : el.firstElementChild?.textContent?.trim())).toEqual(["Início", "Destaques", "Especialidades", "Cruzeiros", "Locação de carro", "Seguro viagem", "Sobre"]);
     const desktopNav = within(headerNav);
     expect(desktopNav.queryByRole("link", { name: "Blog" })).not.toBeInTheDocument();
     const orlandoFlyout = desktopNav.getByRole("button", { name: "Orlando" });

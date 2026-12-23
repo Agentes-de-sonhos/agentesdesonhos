@@ -76,7 +76,8 @@ const AgencyContentPage = lazy(() => import("@/pages/whitelabel/AgencyContentPag
 const BagagemDisneyGuidingPage = lazy(() => import("@/pages/whitelabel/BagagemDisneyGuidingPage"));
 const CarRentalPage = lazy(() => import("@/pages/whitelabel/CarRentalPage"));
 const TravelInsurancePage = lazy(() => import("@/pages/whitelabel/TravelInsurancePage"));
-import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH, agencyServiceLandingMode, isBagagemServiceLanding } from "@/lib/agencyServiceLandings";
+const CruisesLandingPage = lazy(() => import("@/pages/whitelabel/CruisesLandingPage"));
+import { CAR_RENTAL_PATH, CRUISES_PATH, TRAVEL_INSURANCE_PATH, agencyServiceLandingMode, cruisesLandingMode, isBagagemServiceLanding } from "@/lib/agencyServiceLandings";
 import { ServiceLandingTheme } from "@/components/agencyServiceLandings/ServiceLandingTheme";
 const UsVisaLandingPage = lazy(() => import("@/pages/whitelabel/UsVisaLandingPage"));
 const DmcPortugalLandingPage = lazy(() => import("@/pages/whitelabel/DmcPortugalLandingPage"));
@@ -247,6 +248,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
    */
   const { pathname } = useLocation();
   const serviceMode = typeof window === "undefined" ? null : agencyServiceLandingMode(info.hostname, window.location.hostname);
+  const cruisesMode = typeof window === "undefined" ? null : cruisesLandingMode(info, window.location.hostname);
   const arena = resolveSiteProfile(info.hostname).key === "arenaOfficial";
   const pinkFriday = typeof window === "undefined" ? null : pinkFridayMode(info.hostname, window.location.hostname, window.location.search);
   /** Curti: endereços do site antigo ficam rastreáveis (noindex, follow) para saírem da busca. */
@@ -374,6 +376,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             {!construction && additionalFlightAgencyForHost(info.hostname) && <Route path="/passagens-aereas" element={<ImmFlightSpotlight agency={additionalFlightAgencyForHost(info.hostname)} full />} />}
             {serviceMode && <Route path={CAR_RENTAL_PATH} element={<ServiceLandingTheme info={info}><CarRentalPage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
             {serviceMode && <Route path={TRAVEL_INSURANCE_PATH} element={<ServiceLandingTheme info={info}><TravelInsurancePage hostname={info.hostname} info={info} preview={serviceMode === "preview"} /></ServiceLandingTheme>} />}
+            {cruisesMode && <Route path={CRUISES_PATH} element={<ServiceLandingTheme info={info}><CruisesLandingPage hostname={info.hostname} info={info} preview={cruisesMode === "preview"} /></ServiceLandingTheme>} />}
             <Route path="/area-do-cliente" element={<AgencyClientArea info={info} />} />
             {/* Detalhe da viagem: mesma tela autenticada, resolvida pelo path. */}
             <Route path="/area-do-cliente/viagens/:id" element={<AgencyClientArea info={info} />} />

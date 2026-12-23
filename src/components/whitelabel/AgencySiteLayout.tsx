@@ -1,4 +1,5 @@
 import { usesSiteStandard } from "@/lib/siteStandard";
+import { CAR_RENTAL_PATH, CRUISES_PATH, TRAVEL_INSURANCE_PATH, cruisesLandingExcluded } from "@/lib/agencyServiceLandings";
 import { withLunaSpecialty } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { isMundoSeoHost } from "@/lib/mundoSeo";
 import { Link } from "react-router-dom";
@@ -186,12 +187,28 @@ export function withCruiseSeasonLink(nav: AgencySiteNavItem[], show = true): Age
   return i >= 0 ? [...nav.slice(0,i), link, ...nav.slice(i)] : [...nav,link];
 }
 
+/**
+ * Página geral de cruzeiros (/cruzeiros) no menu principal de todos os sites
+ * reais: ao lado de Locação de carro e Seguro viagem quando existem, senão antes
+ * de Ofertas/Sobre. Fora: agências com fluxo próprio (100 Limites) e endereços
+ * sintéticos de prévia, cujo menu é declarado no próprio perfil.
+ */
+export function withCruisesLink(nav: AgencySiteNavItem[], hostname?: string | null): AgencySiteNavItem[] {
+  const host = (hostname ?? "").trim().toLowerCase();
+  if (!host.includes(".") || host.endsWith(".local") || cruisesLandingExcluded({ hostname: host }) || resolveSiteProfile(host).key === "editorialDmc") return nav;
+  if (nav.some(item => item.to === CRUISES_PATH)) return nav;
+  const beside = nav.findIndex(item => item.to === CAR_RENTAL_PATH || item.to === TRAVEL_INSURANCE_PATH);
+  const i = beside >= 0 ? beside : nav.findIndex(item => /ofertas|sobre|atendimento|area-do-cliente/.test(item.to));
+  const link = { label: "Cruzeiros", to: CRUISES_PATH };
+  return i >= 0 ? [...nav.slice(0, i), link, ...nav.slice(i)] : [...nav, link];
+}
+
 export function siteNavLinks(hostname?: string | null): AgencySiteNavItem[] {
   const profile = resolveSiteProfile(hostname);
   const showSeason = profile.cruiseSeasonInNav !== false;
-  if (profile.nav?.length) return withLunaSpecialty(withCruiseSeasonLink(profile.nav, showSeason), hostname);
+  if (profile.nav?.length) return withCruisesLink(withLunaSpecialty(withCruiseSeasonLink(profile.nav, showSeason), hostname), hostname);
   const offersEnabled = sectionOverrideEnabled(profile.sections?.offers);
-  return withCruiseSeasonLink(NAV_LINKS.filter((l) => offersEnabled || l.to !== "/ofertas"), showSeason);
+  return withCruisesLink(withCruiseSeasonLink(NAV_LINKS.filter((l) => offersEnabled || l.to !== "/ofertas"), showSeason), hostname);
 }
 
 /** Segundo nível à direita no desktop; acessível também por foco e Enter. */
@@ -261,7 +278,7 @@ export function AgencyBrandBar({
   const headerLogoUrl = headerBrand.logoUrl ?? logoUrl;
   const blogStatus = usePublicBlogStatus(navOverride || resolveSiteProfile(info.hostname).presentation ? null : info.hostname).data;
   const navProfile = resolveSiteProfile(info.hostname);
-  const headerLinks = navOverride ?? withBlogLink((navProfile.headerNav ? withLunaSpecialty(navProfile.headerNav, info.hostname) : siteNavLinks(info.hostname)), !navProfile.hideHeaderBlog && !!(blogStatus?.enabled && blogStatus?.has_posts), usesSiteStandard(navProfile.key));
+  const headerLinks = navOverride ?? withBlogLink((navProfile.headerNav ? withCruisesLink(withLunaSpecialty(navProfile.headerNav, info.hostname), info.hostname) : siteNavLinks(info.hostname)), !navProfile.hideHeaderBlog && !!(blogStatus?.enabled && blogStatus?.has_posts), usesSiteStandard(navProfile.key));
   const isHighlightsLink = (item: AgencySiteNavItem) => /^\/?#destinos$/.test(item.to) && !item.children?.length;
   const navAll = headerLinks.map((item) => isHighlightsLink(item) ? { ...item, label: AGENCY_HIGHLIGHTS_LABEL } : item);
   if (!navOverride && sectionOverrideEnabled(navProfile.sections?.destinations) && !navAll.some(isHighlightsLink)) {

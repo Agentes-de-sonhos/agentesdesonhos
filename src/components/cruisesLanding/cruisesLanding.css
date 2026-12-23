@@ -1,0 +1,5 @@
+/* Complementa o modelo de locação de carro (.cr-*) só no que a página de cruzeiros tem a mais. */
+.cz-shelf img{width:10rem;height:3.4rem}.cz-shelf li{min-height:6rem}
+.cz-lines{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .9rem}.cz-lines legend{font-weight:650;font-size:.875rem;margin-bottom:.3rem}
+.cz-review{margin:0;display:grid;gap:.5rem;font-size:.95rem}.cz-review div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:.75rem;padding-bottom:.5rem;border-bottom:1px solid var(--cr-border)}.cz-review dt{color:var(--cr-muted)}.cz-review dd{margin:0;font-weight:650}
+@media(max-width:29rem){.cz-lines{grid-template-columns:1fr}.cz-review div{grid-template-columns:1fr;gap:.1rem}}

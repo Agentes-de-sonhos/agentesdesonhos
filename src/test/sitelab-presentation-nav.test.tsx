@@ -8,7 +8,7 @@ import { resolve } from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { DEFAULT_SECTIONS, type AgencySectionKey } from "@/lib/agencySiteConfig";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
-import { NAV_LINKS, siteNavLinks, withCruiseSeasonLink } from "@/components/whitelabel/AgencySiteLayout";
+import { NAV_LINKS, siteNavLinks, withCruiseSeasonLink, withCruisesLink } from "@/components/whitelabel/AgencySiteLayout";
 import { SITELAB_DEMO_HOSTNAME as HOST } from "@/lib/sitelabModels";
 import {
   EMPTY_PRESENTATION,
@@ -91,8 +91,8 @@ describe("menu da demonstração", () => {
 
 describe("isolamento dos clientes", () => {
   it("menus de tenants reais seguem inalterados (sem override)", () => {
-    expect(siteNavLinks("outra-agencia.com.br")).toEqual(withCruiseSeasonLink(NAV_LINKS));
-    expect(siteNavLinks("destinoscomaju.com.br")).toEqual(resolveSiteProfile("destinoscomaju.com.br").nav);
+    expect(siteNavLinks("outra-agencia.com.br")).toEqual(withCruisesLink(withCruiseSeasonLink(NAV_LINKS), "outra-agencia.com.br"));
+    expect(siteNavLinks("destinoscomaju.com.br")).toEqual(withCruisesLink(resolveSiteProfile("destinoscomaju.com.br").nav!, "destinoscomaju.com.br"));
   });
 
   it("override de menu só é passado pelo SiteLab", () => {

@@ -6,7 +6,7 @@
  */
 import type { FlightAgency } from "@/lib/immFlightSpotlight";
 import { BAGAGEM_DISNEY_MENU } from "@/lib/cruiseShips/disneyAgencyRelease";
-import { CAR_RENTAL_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
+import { CAR_RENTAL_PATH, CRUISES_PATH, TRAVEL_INSURANCE_PATH } from "@/lib/agencyServiceLandings";
 
 const STANDARD_FLIGHT_AGENCY: Record<string, FlightAgency> = {
   bagagemNaMaoOfficial: "bagagem",
@@ -36,6 +36,7 @@ export const STANDARD_HEADER_NAV = [
     { label: "Resorts no Brasil", to: "/#resorts" },
     { label: "Cruzeiros Temporada Brasileira 26/27", to: "/#autoridade" },
   ] },
+  { label: "Cruzeiros", to: CRUISES_PATH },
   { label: "Locação de carro", to: CAR_RENTAL_PATH },
   { label: "Seguro viagem", to: TRAVEL_INSURANCE_PATH },
   { label: "Blog", to: "/blog" },

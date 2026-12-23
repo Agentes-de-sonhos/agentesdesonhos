@@ -21,7 +21,7 @@ describe.each(hosts)("padrão compartilhado (%s)", (host, flights) => {
 
   it("segue o menu aprovado, com Blog oculto até o primeiro artigo", () => {
     expect(usesSiteStandard(profile.key)).toBe(true);
-    expect(nav.map((item) => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de carro", "Seguro viagem", "Blog", "Sobre"]);
+    expect(nav.map((item) => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Cruzeiros", "Locação de carro", "Seguro viagem", "Blog", "Sobre"]);
     expect(specialties.map((item) => item.label)).toEqual(flights === "bardelli"
       ? ["Orlando", "Cruzeiros", "Resorts no Brasil", "Club Med na Neve", "Grupos Elas Viajam 2027", "Grupo Japão 2027"]
       : ["Orlando", "Disney Cruise Line", "Resorts no Brasil", "Cruzeiros Temporada Brasileira 26/27", ...(flights === "karibu" ? ["Club Med na neve"] : [])]);

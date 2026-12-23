@@ -10,7 +10,7 @@ export function ShoppingServiceFaq({ hostname, info, questions, topic, preview, 
   hostname: string;
   info?: AgencyDomainInfo;
   questions: ReadonlyArray<readonly [string, string]>;
-  topic: "locação de carro" | "seguro viagem";
+  topic: "locação de carro" | "seguro viagem" | "cruzeiros";
   preview: boolean;
   agencyName?: string;
 }) {

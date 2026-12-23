@@ -1,5 +1,9 @@
 export const CAR_RENTAL_PATH = "/locacao-de-carro";
 export const TRAVEL_INSURANCE_PATH = "/seguro-viagem";
+/** Página geral de cruzeiros: vale para todos os sites, menos as agências com fluxo próprio (100 Limites). */
+export const CRUISES_PATH = "/cruzeiros";
+const CRUISES_EXCLUDED_AGENCY_IDS = ["9433421c-2252-4030-acab-135c03ab009e"];
+const CRUISES_EXCLUDED_HOSTS = ["100limites.tur.br"];
 export const CURTI_GTA_QUOTE_URL = "https://seguro.gtawlabel.com.br/CURTIVIAGENS";
 
 // Model ready to reuse, but public activation must be explicit for each agency.
@@ -36,4 +40,16 @@ export function agencyServiceLandingMode(agencyHost: string, browserHost: string
   const host = normalizedHost(browserHost);
   if (/^id-preview--[a-f0-9-]+\.lovable\.app$/.test(host) || host === "localhost" || host === "127.0.0.1") return "preview";
   return enabledServiceLandingHosts.has(host) && normalizedHost(agencyHost) === host ? "live" : null;
+}
+
+const technicalHost = (host: string) => /^id-preview--[a-f0-9-]+\.lovable\.app$/.test(host) || host === "localhost" || host === "127.0.0.1";
+
+export function cruisesLandingExcluded(agency: { hostname?: string | null; user_id?: string | null }) {
+  return CRUISES_EXCLUDED_HOSTS.includes(normalizedHost(agency.hostname ?? "")) || CRUISES_EXCLUDED_AGENCY_IDS.includes((agency.user_id ?? "").trim().toLowerCase());
+}
+
+/** "preview" simula o envio nos endereços técnicos; "live" envia ao CRM da agência do site. */
+export function cruisesLandingMode(agency: { hostname?: string | null; user_id?: string | null }, browserHost: string) {
+  if (cruisesLandingExcluded(agency)) return null;
+  return technicalHost(normalizedHost(browserHost)) ? "preview" : "live";
 }

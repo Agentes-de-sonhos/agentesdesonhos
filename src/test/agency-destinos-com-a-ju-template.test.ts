@@ -132,6 +132,7 @@ describe("Destinos com a Ju — perfil editorial completo e isolado", () => {
         ],
       },
       { label: "Inspirações", to: "/#destinos" },
+      { label: "Cruzeiros", to: "/cruzeiros" },
       {
         label: "Quem somos",
         to: "/#sobre",

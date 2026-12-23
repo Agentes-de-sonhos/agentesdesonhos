@@ -58,7 +58,7 @@ describe("Shopping Viagens official site", () => {
     const profile = resolveSiteProfile("shoppingviagens.com.br");
     expect(profile.sections).toEqual({ ...SHOPPING_PREVIEW_PROFILE.sections, modules: { enabled: false }, orlando: { enabled: true, order: 2.5 }, newsletter: { enabled: true, order: 100 } });
     expect(profile.nav?.map(item => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de Carro", "Seguro Viagem", "Sobre"]);
-    expect(siteNavLinks("www.shoppingviagens.com.br").map(item => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Locação de Carro", "Seguro Viagem", "Sobre"]);
+    expect(siteNavLinks("www.shoppingviagens.com.br").map(item => item.label)).toEqual(["Início", "Destaques", "Especialidades", "Cruzeiros", "Locação de Carro", "Seguro Viagem", "Sobre"]);
     expect(siteNavLinks("www.shoppingviagens.com.br")[2].children?.find(item => item.label === "Cruzeiros 26/27")?.to).toBe("/#autoridade");
     expect(profile.nav?.[2].children?.map(item => item.label)).toEqual(["Orlando", "Resorts no Brasil", "Cruzeiros 26/27"]);
     expect(profile.nav?.[2].children?.[0].children?.map(item => [item.label, item.to])).toEqual([
