@@ -18,13 +18,14 @@ function CuratedResortsMap({ hostname, ...rest }: { hostname: string } & import(
   return <BrazilResortsMap {...rest} curation={data} mapPalette={resortsMapPaletteForProfile(resolveSiteProfile(hostname).key)} enableMapZoom={isImmHostname(hostname)} />;
 }
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation, useParams } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Navigate, Link, useLocation, useParams } from "react-router-dom";
 import { isImmHostname, type AgencyDomainInfo } from "@/lib/agencyDomains";
 import { isAgencyAdminPath } from "@/lib/agencyAdmin";
 import { shouldRenderUnderConstruction, resolveConstructionVariant } from "@/lib/agencySiteStatus";
 import { AgencySiteLayout } from "@/components/whitelabel/AgencySiteLayout";
 import { AGENCY_PUBLIC_TOOL_ROUTES } from "@/lib/agencyPublicToolRoutes";
 import { shouldNoindexAgencyPath } from "@/lib/agencySlugRouting";
+import { CURTI_DISCONTINUED_PATHS, CURTI_LEGACY_REDIRECT_FROM, CURTI_LEGACY_REDIRECT_TO, curtiLegacyPathKind } from "@/lib/curtiLegacyPaths";
 import { useNoindex } from "@/hooks/useNoindex";
 import { AgencySitePasswordGate } from "@/components/whitelabel/AgencySitePasswordGate";
 import { CHICAGO_LEGACY_PATH, CHICAGO_PILOT_PATH, isChicagoInnovatiHost } from "@/lib/broadway/chicagoRequest";
@@ -135,6 +136,29 @@ function LinkUnavailable() {
   );
 }
 
+/** /orlando do site antigo → página atual de ingressos, mantendo parâmetros do link. */
+function CurtiLegacyRedirect() {
+  const { search } = useLocation();
+  return <Navigate replace to={{ pathname: CURTI_LEGACY_REDIRECT_TO, search }} />;
+}
+
+/** Conteúdo do site antigo que não existe mais: aviso + retorno à página inicial. */
+function DiscontinuedContent() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center p-6 text-center">
+      <div className="max-w-md space-y-4">
+        <h1 className="text-xl font-semibold text-foreground">Conteúdo descontinuado</h1>
+        <p className="text-sm text-muted-foreground">
+          Esta página fazia parte do nosso site antigo e não está mais disponível. Conheça as viagens e os serviços atuais na página inicial.
+        </p>
+        <Link to="/" className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90">
+          Ir para a página inicial
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 function PreviewAdminRedirect() {
   if (typeof window !== "undefined") {
     const { pathname, search } = window.location;
@@ -225,9 +249,12 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
   const serviceMode = typeof window === "undefined" ? null : agencyServiceLandingMode(info.hostname, window.location.hostname);
   const arena = resolveSiteProfile(info.hostname).key === "arenaOfficial";
   const pinkFriday = typeof window === "undefined" ? null : pinkFridayMode(info.hostname, window.location.hostname, window.location.search);
+  /** Curti: endereços do site antigo ficam rastreáveis (noindex, follow) para saírem da busca. */
+  const curtiLegacy = curtiLegacyPathKind(info.hostname, pathname);
   useNoindex(
-    typeof window !== "undefined" &&
-      shouldNoindexAgencyPath(window.location.hostname, pathname),
+    curtiLegacy === "discontinued" ||
+      (typeof window !== "undefined" && shouldNoindexAgencyPath(window.location.hostname, pathname)),
+    curtiLegacy === "discontinued" ? "noindex, follow" : undefined,
   );
 
   /**
@@ -392,6 +419,14 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
             {/* 100 Limites: rascunho jurídico só em host técnico de prévia; produção mantém o texto atual. */}
             <Route path="/politicasdeprivacidade" element={isLimites100LegalPreviewActive(info.hostname) ? <Limites100LegalPreviewPage kind="privacy" /> : <PoliticasPrivacidade />} />
             <Route path="/termosdeuso" element={isLimites100LegalPreviewActive(info.hostname) ? <Limites100LegalPreviewPage kind="terms" /> : <TermosDeUso />} />
+            {/* Curti Viagens: endereços do site antigo (lista exata, só neste domínio). */}
+            {curtiLegacyPathKind(info.hostname, CURTI_LEGACY_REDIRECT_FROM) === "redirect" && (
+              <Route path={CURTI_LEGACY_REDIRECT_FROM} element={<CurtiLegacyRedirect />} />
+            )}
+            {curtiLegacyPathKind(info.hostname, CURTI_LEGACY_REDIRECT_FROM) === "redirect" &&
+              CURTI_DISCONTINUED_PATHS.map((path) => (
+                <Route key={path} path={path} element={<DiscontinuedContent />} />
+              ))}
             <Route path="*" element={<LinkUnavailable />} />
           </Route>
           {/* Cartão virtual individual da agência (ex.: /juliana); senão, indisponível. */}

@@ -6,7 +6,7 @@ import { useEffect } from "react";
  * client-shared page (tokenized links, invoices, wallets, cards, etc.)
  * that must not be indexed by search engines.
  */
-export function useNoindex(enabled: boolean = true) {
+export function useNoindex(enabled: boolean = true, content: string = "noindex, nofollow") {
   useEffect(() => {
     if (!enabled) return;
     let meta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
@@ -17,7 +17,7 @@ export function useNoindex(enabled: boolean = true) {
       meta.setAttribute("name", "robots");
       document.head.appendChild(meta);
     }
-    meta.setAttribute("content", "noindex, nofollow");
+    meta.setAttribute("content", content);
     return () => {
       if (!meta) return;
       if (created) {
@@ -26,5 +26,5 @@ export function useNoindex(enabled: boolean = true) {
         meta.setAttribute("content", previous);
       }
     };
-  }, [enabled]);
+  }, [enabled, content]);
 }
