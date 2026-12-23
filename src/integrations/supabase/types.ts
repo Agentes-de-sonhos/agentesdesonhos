@@ -19565,6 +19565,15 @@ export type Database = {
         Args: { p_hostname: string; p_payload: Json }
         Returns: Json
       }
+      submit_authenticated_trip_cart: {
+        Args: {
+          p_account_id: string
+          p_agency_id: string
+          p_hostname: string
+          p_payload: Json
+        }
+        Returns: Json
+      }
       submit_conversational_lead: {
         Args: { p_payload: Json; p_token: string }
         Returns: Json

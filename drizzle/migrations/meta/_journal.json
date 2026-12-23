@@ -708,6 +708,13 @@
       "when": 1797601689050,
       "tag": "0100_site_request_quote_requires_create_permission",
       "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1798043217489,
+      "tag": "0101_submit_authenticated_trip_cart",
+      "breakpoints": true
     }
   ]
 }

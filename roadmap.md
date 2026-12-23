@@ -113,6 +113,11 @@
 - [x] Levar a cesta a ofertas/pacotes, cotação semelhante, visto americano, eventos esportivos e ingressos Disney; oferta conferida no computador e celular com conta simulada.
 - [ ] Migrar a cesta própria da 100 Limites (Portugal) e liberar a cesta em outros sites: aguarda o OK de Fernando.
 
+## Correção do envio autenticado — IMM
+- [x] Aplicar a rotina privada de pedido único e atualizar somente o serviço de acesso do cliente.
+- [x] Conferir envio simulado de dois produtos no computador/celular, novas tentativas e validação de sessão no serviço ativo; 68 testes passaram e revisão sem achados críticos/altos.
+- [ ] Conferir um envio real na IMM: aguarda Fernando testar com sua conta; nenhum pedido ou e-mail fictício será criado.
+
 ## Biatour — homepage de apresentação
 - [x] Montar homepage personalizada inspirada em Viagens & Cia, sem páginas secundárias ou publicação.
 - [x] Conferir desktop/mobile, imagens e controles locais.
