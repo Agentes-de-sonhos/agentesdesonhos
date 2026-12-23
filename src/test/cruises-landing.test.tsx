@@ -31,25 +31,34 @@ describe("página de cruzeiros", () => {
     expect(siteNavLinks("100limites.tur.br").some(item => item.to === CRUISES_PATH)).toBe(false);
   });
 
-  it("mostra as seis armadoras: três no Brasil e três no exterior", () => {
+  it("repete MSC e Costa no exterior e identifica Grand Amazon sem Iberostar", () => {
     render(<CruisesContent preview />);
-    const names = (list: string) => Array.from(screen.getByRole("list", { name: list }).querySelectorAll("img")).map(img => img.getAttribute("alt"));
-    expect(names("No Brasil")).toEqual(["MSC Cruzeiros", "Costa Cruzeiros", "Iberostar Grand Amazon"]);
-    expect(names("No exterior")).toEqual(["Disney Cruise Line", "Royal Caribbean", "Norwegian Cruise Line"]);
+    const names = (list: string) => Array.from(screen.getByRole("list", { name: list }).querySelectorAll("li")).map(li => li.getAttribute("data-brand"));
+    expect(names("No Brasil")).toEqual(["MSC Cruzeiros", "Costa Cruzeiros", "Grand Amazon"]);
+    expect(names("No exterior")).toEqual(["MSC Cruzeiros", "Costa Cruzeiros", "Princess Cruises", "Royal Caribbean", "Norwegian Cruise Line", "Disney Cruise Line"]);
+    expect(screen.queryByRole("img", { name: /Iberostar/ })).not.toBeInTheDocument();
   });
 
   it("exige a idade de cada criança e recusa mês passado", () => {
-    expect(validateCruiseStep(1, { ...cruiseDefaults, region: "Caribe e Bahamas", period: "2020-01" }, "2026-12")).toMatch(/mês passado/);
+    expect(validateCruiseStep(1, { ...cruiseDefaults, region: "Caribe e Bahamas", periods: ["2027-03", "2020-01"] }, "2026-12")).toMatch(/mês passado/);
+    expect(validateCruiseStep(1, { ...cruiseDefaults, region: "Caribe e Bahamas", periods: ["2027-13"] }, "2026-12")).toMatch(/válidos/);
+    expect(validateCruiseStep(1, { ...cruiseDefaults, region: "Caribe e Bahamas", periods: [] }, "2026-12")).toBeNull();
     expect(validateCruiseStep(2, { ...cruiseDefaults, children: "2", ages: "4" }, "2026-12")).toMatch(/idade de cada criança/);
     expect(validateCruiseStep(2, { ...cruiseDefaults, children: "2", ages: "4, 9" }, "2026-12")).toBeNull();
   });
 
   it("leva o pedido completo para a cesta em um único item, sem dados de contato", () => {
-    const request = cruiseRequest({ ...cruiseDefaults, region: "Caribe e Bahamas", period: "2099-07", duration: "6 a 8 noites", children: "1", ages: "9", cabin: "Com varanda", lines: ["Royal Caribbean", "Disney Cruise Line"], notes: "Aniversário", name: "Fulana", phone: "11900000000" });
+    const request = cruiseRequest({ ...cruiseDefaults, region: "Caribe e Bahamas", periods: ["2099-07"], duration: "6 a 8 noites", children: "1", ages: "9", cabin: "Com varanda", lines: ["Royal Caribbean", "Disney Cruise Line"], notes: "Aniversário", name: "Fulana", phone: "11900000000" });
     const item = tripItemFromRequest({ ...request, details: {} });
     expect(item).toMatchObject({ service_key: "cruzeiros", title: "Cruzeiro", destination: "Caribe e Bahamas" });
     expect(item?.summary).toBe("Destino: Caribe e Bahamas | Embarque: julho de 2099 | Duração: 6 a 8 noites | Passageiros: 2 adulto(s), 1 criança(s) (9 anos) | Cabine: Com varanda | Companhias de interesse: Royal Caribbean, Disney Cruise Line | Observações: Aniversário");
     expect(item?.summary).not.toMatch(/Fulana|11900000000/);
+  });
+
+  it("preserva todos os meses de anos diferentes, ordenados e sem duplicação", () => {
+    const request = cruiseRequest({ ...cruiseDefaults, region: "Alasca", periods: ["2028-01", "2027-07", "2027-07"] });
+    expect(request.details.periodo_desejado).toBe("julho de 2027, janeiro de 2028");
+    expect(tripItemFromRequest({ ...request, details: {} })?.summary).toContain("Embarque: julho de 2027, janeiro de 2028");
   });
 
   it("só confirma o envio direto depois do recebimento no CRM", async () => {

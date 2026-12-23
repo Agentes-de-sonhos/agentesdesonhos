@@ -131,3 +131,9 @@
 - [x] Criar a página /cruzeiros (6 armadoras, pedido em 3 etapas pela cesta) em todos os sites, menos a 100 Limites; conferida no computador e celular, 7 testes.
 - [x] Incluir "Cruzeiros" no menu principal, ao lado de Locação de carro e Seguro viagem.
 - [ ] Publicar a página de cruzeiros: aguarda autorização de Fernando.
+
+## Ajustes da página de cruzeiros
+- [x] Atualizar armadoras por região e identificação Grand Amazon (texto, sem logo Iberostar).
+- [x] Seletor de múltiplos meses e anos, preservando todos no pedido; 8 testes aprovados.
+- [x] Seções brancas com divisores recuados; computador e celular conferidos.
+- [x] Fernando confirmou a Disney no exterior, junto das cinco companhias citadas.

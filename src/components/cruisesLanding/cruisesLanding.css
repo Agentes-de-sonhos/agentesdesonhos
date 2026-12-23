@@ -1,4 +1,21 @@
 /* Complementa o modelo de locação de carro (.cr-*) só no que a página de cruzeiros tem a mais. */
+.cz-page > section{position:relative;background:#fff!important;border-bottom:0}
+.cz-page > section + section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(calc(100vw - 3rem),72rem);height:1px;background:linear-gradient(90deg,transparent,var(--cr-border) 15%,var(--cr-border) 85%,transparent);pointer-events:none}
+.cz-brand-name{font:inherit;font-size:1.25rem;font-weight:600;text-align:center;color:var(--cr-ink)}
+.cz-month-field{display:grid;gap:.35rem;font-size:.875rem;font-weight:650;min-width:0}
+.cz-month-trigger{display:flex;align-items:center;gap:.65rem;width:100%;min-height:46px;background:white;color:var(--cr-ink);border:1px solid var(--cr-border);border-radius:.5rem;padding:.65rem;font:inherit;text-align:left;cursor:pointer}
+.cz-month-trigger svg{width:1.2rem;height:1.2rem}.cz-month-help{font-size:.82rem;font-weight:400;color:var(--cr-muted);margin:0}
+.cz-month-panel{padding:.75rem;border:1px solid var(--cr-border);border-radius:.65rem;background:white}
+.cz-month-year{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;font-size:1rem}
+.cz-month-year button,.cz-month-chips button{display:grid;place-items:center;background:white;color:var(--cr-ink);border:0;border-radius:.4rem;min-width:40px;min-height:40px;cursor:pointer}
+.cz-month-year svg{width:1.2rem;height:1.2rem}.cz-month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.cz-month-grid button{min-height:42px;font:inherit;font-size:.84rem;padding:.4rem .1rem;border:1px solid var(--cr-border);border-radius:.45rem;background:white;color:var(--cr-ink);cursor:pointer}
+.cz-month-grid button[aria-pressed=true]{background:var(--cr-accent);color:var(--cr-on);border-color:var(--cr-accent)}
+.cz-month-grid button:disabled,.cz-month-year button:disabled{opacity:.4;cursor:not-allowed}
+.cz-month-done{display:block;margin:.75rem 0 0 auto;border:0;border-radius:.45rem;min-height:40px;padding:.4rem .8rem;font:inherit;background:var(--cr-accent);color:var(--cr-on);cursor:pointer}
+.cz-month-chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.25rem 0 0;font-weight:400}
+.cz-month-chips li{display:flex;align-items:center;gap:.2rem;padding-left:.65rem;border:1px solid var(--cr-border);border-radius:.5rem;background:white}
+.cz-month-chips svg{width:1rem;height:1rem}
 .cz-shelf img{width:10rem;height:3.4rem}.cz-shelf li{min-height:6rem}
 .cz-lines{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .9rem}.cz-lines legend{font-weight:650;font-size:.875rem;margin-bottom:.3rem}
 .cz-review{margin:0;display:grid;gap:.5rem;font-size:.95rem}.cz-review div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:.75rem;padding-bottom:.5rem;border-bottom:1px solid var(--cr-border)}.cz-review dt{color:var(--cr-muted)}.cz-review dd{margin:0;font-weight:650}

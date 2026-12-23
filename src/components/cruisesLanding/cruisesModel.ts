@@ -5,12 +5,12 @@ export const CRUISE_REGIONS = [
 ] as const;
 export const CRUISE_DURATIONS = ["Ainda não sei", "3 a 5 noites", "6 a 8 noites", "9 noites ou mais"] as const;
 export const CRUISE_CABINS = ["Quero ajuda para escolher", "Interna", "Externa (vista para o mar)", "Com varanda", "Suíte"] as const;
-export const CRUISE_LINES_BRASIL = ["MSC Cruzeiros", "Costa Cruzeiros", "Iberostar Grand Amazon"] as const;
-export const CRUISE_LINES_EXTERIOR = ["Disney Cruise Line", "Royal Caribbean", "Norwegian Cruise Line"] as const;
-export const CRUISE_LINES = [...CRUISE_LINES_BRASIL, ...CRUISE_LINES_EXTERIOR] as const;
+export const CRUISE_LINES_BRASIL = ["MSC Cruzeiros", "Costa Cruzeiros", "Grand Amazon"] as const;
+export const CRUISE_LINES_EXTERIOR = ["MSC Cruzeiros", "Costa Cruzeiros", "Princess Cruises", "Royal Caribbean", "Norwegian Cruise Line", "Disney Cruise Line"] as const;
+export const CRUISE_LINES = [...new Set([...CRUISE_LINES_BRASIL, ...CRUISE_LINES_EXTERIOR])] as const;
 
 export const cruiseDefaults = {
-  region: "", otherRegion: "", period: "", duration: "Ainda não sei" as string,
+  region: "", otherRegion: "", periods: [] as string[], duration: "Ainda não sei" as string,
   adults: "2", children: "0", ages: "", cabin: "Quero ajuda para escolher" as string, lines: [] as string[], notes: "",
   name: "", phone: "", email: "", consent: false, honeypot: "",
 };
@@ -22,7 +22,8 @@ export function validateCruiseStep(step: number, form: CruiseInputs, thisMonth: 
   if (step === 1) {
     if (!form.region) return "Escolha a região do cruzeiro ou peça uma recomendação.";
     if (form.region === "Outro destino" && !form.otherRegion.trim()) return "Informe o destino desejado.";
-    if (form.period && form.period < thisMonth) return "O embarque não pode ser em um mês passado.";
+    if (form.periods.some(month => !/^\d{4}-(0[1-9]|1[0-2])$/.test(month))) return "Escolha um mês e ano válidos para o embarque.";
+    if (form.periods.some(month => month < thisMonth)) return "O embarque não pode ser em um mês passado.";
   }
   if (step === 2) {
     const adults = Number(form.adults), children = Number(form.children);
@@ -41,7 +42,8 @@ export function validateCruiseStep(step: number, form: CruiseInputs, thisMonth: 
   return null;
 }
 
-const monthLabel = (ym: string) => { const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }); };
+export const monthLabel = (ym: string) => { const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }); };
+export const cruisePeriodLabel = (periods: string[]) => [...new Set(periods)].sort().map(monthLabel).join(", ") || "Ainda não definido";
 
 /** Linhas da revisão (etapa final) e do resumo enviado; uma única fonte para os dois. */
 export function cruiseSummaryLines(form: CruiseInputs): [string, string][] {
@@ -49,7 +51,7 @@ export function cruiseSummaryLines(form: CruiseInputs): [string, string][] {
   const ages = agesList(form).map(a => a === "0" ? "menos de 1 ano" : `${a} anos`).join(", ");
   return [
     ["Destino", form.region === "Outro destino" ? form.otherRegion.trim() : form.region],
-    ["Embarque", form.period ? monthLabel(form.period) : "Ainda não definido"],
+    ["Embarque", cruisePeriodLabel(form.periods)],
     ["Duração", form.duration],
     ["Passageiros", `${form.adults} adulto(s)${children ? `, ${children} criança(s) (${ages})` : ""}`],
     ["Cabine", form.cabin],
@@ -67,7 +69,7 @@ export function cruiseRequest(form: CruiseInputs) {
     destination,
     summary: lines.map(([label, value]) => `${label}: ${value}`).join(" | "),
     details: {
-      regiao: destination, periodo_desejado: form.period || "Ainda não definido", duracao: form.duration,
+      regiao: destination, periodo_desejado: cruisePeriodLabel(form.periods), duracao: form.duration,
       adultos: Number(form.adults), criancas: children, idades_criancas: children ? agesList(form).join(", ") : "",
       cabine: form.cabin, companhia: form.lines.length ? form.lines.join(", ") : "Sem preferência",
       origem: "Site / Página de cruzeiros",

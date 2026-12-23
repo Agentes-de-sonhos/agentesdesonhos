@@ -5,15 +5,16 @@ import { AddToTripButton, useTripCartFirst } from "@/components/whitelabel/TripC
 import capa from "@/assets/cruises-landing/capa-cruzeiros.webp.asset.json";
 import msc from "@/assets/cruises-landing/msc.png.asset.json";
 import costa from "@/assets/cruises-landing/costa.png.asset.json";
-import iberostar from "@/assets/cruises-landing/iberostar.svg.asset.json";
+import princess from "@/assets/cruises-landing/princess.png.asset.json";
 import disney from "@/assets/cruises-landing/disney-cruise-line.webp.asset.json";
 import royal from "@/assets/cruises-landing/royal-caribbean.svg.asset.json";
 import ncl from "@/assets/cruises-landing/ncl.svg.asset.json";
 import "@/components/carRental/carRental.css";
 import "./cruisesLanding.css";
+import CruiseMonthPicker from "./CruiseMonthPicker";
 
-const logos: Record<(typeof CRUISE_LINES)[number], string> = {
-  "MSC Cruzeiros": msc.url, "Costa Cruzeiros": costa.url, "Iberostar Grand Amazon": iberostar.url,
+const logos: Partial<Record<(typeof CRUISE_LINES)[number], string>> = {
+  "MSC Cruzeiros": msc.url, "Costa Cruzeiros": costa.url, "Princess Cruises": princess.url,
   "Disney Cruise Line": disney.url, "Royal Caribbean": royal.url, "Norwegian Cruise Line": ncl.url,
 };
 
@@ -33,7 +34,7 @@ export const cruiseQuestions = [
 
 function BrandShelf({ title, brands }: { title: string; brands: readonly (typeof CRUISE_LINES)[number][] }) {
   return <div className="cr-shelf cz-shelf"><h3>{title}</h3><ul aria-label={title}>{brands.map(name =>
-    <li key={name} data-brand={name}><img src={logos[name]} alt={name} loading="lazy" width="160" height="54" /></li>
+    <li key={name} data-brand={name}>{logos[name] ? <img src={logos[name]} alt={name} loading="lazy" width="160" height="54" /> : <span className="cz-brand-name">{name}</span>}</li>
   )}</ul></div>;
 }
 
@@ -88,7 +89,7 @@ function CruiseForm({ preview, submit, error, privacyUrl = "/politicasdeprivacid
       {step === 1 && <>
         <Field label="Região do cruzeiro" wide><select required value={values.region} onChange={e => set("region", e.target.value)}><option value="">Selecione uma região</option>{CRUISE_REGIONS.map(r => <option key={r}>{r}</option>)}</select></Field>
         {values.region === "Outro destino" && <Field label="Qual destino?" wide><input maxLength={120} required value={values.otherRegion} onChange={e => set("otherRegion", e.target.value)} placeholder="Ex.: Fiordes da Noruega" /></Field>}
-        <Field label="Mês de embarque (opcional)"><input type="month" min={thisMonth()} value={values.period} onChange={e => set("period", e.target.value)} /></Field>
+        <CruiseMonthPicker min={thisMonth()} value={values.periods} onChange={months => set("periods", months)} />
         <Field label="Duração"><select value={values.duration} onChange={e => set("duration", e.target.value)}>{CRUISE_DURATIONS.map(d => <option key={d}>{d}</option>)}</select></Field>
       </>}
       {step === 2 && <>
@@ -115,7 +116,7 @@ function CruiseForm({ preview, submit, error, privacyUrl = "/politicasdeprivacid
 }
 
 export default function CruisesContent(props: Props) {
-  return <div className="cr-page">
+  return <div className="cr-page cz-page">
     {props.preview && <div className="cr-preview">Prévia para revisão · Formulário sem envio de dados</div>}
     <section className="cr-hero" aria-labelledby="cz-headline">
       <div className="cr-bound cr-hero-layout">
