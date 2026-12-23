@@ -28,7 +28,7 @@ vi.mock("@/lib/agencySitePassword", async (orig) => {
 // A Essyatur (4d5a7157-…) saiu do ar protegido ao publicar o site oficial (02/11/2026);
 // o teste usa um tenant sintético injetado em PASSWORD_PROTECTED_TENANTS.
 const FAE_LIKE = "00000000-0000-0000-0000-000000000001";
-const OWNERS = [FAE_LIKE, "a6b00d51-2df0-487e-b4af-b03f51b831cb"];
+const OWNERS = [FAE_LIKE];
 const IMM_OWNER = "2119703a-e00e-4b85-a6b0-e912479eb99a";
 const SHOPPING_OWNER = "dd79ad45-c06b-4196-9ef6-53da902f1996";
 const INNOVATI_OWNER = "f6a304ca-5f0f-4d3d-8c1b-0cf7e5f9ab77";
@@ -206,21 +206,19 @@ describe("senha fora do frontend", () => {
   });
 });
 
-describe("JE protected launch", () => {
+describe("JE public access", () => {
   const tenant = "a6b00d51-2df0-487e-b4af-b03f51b831cb";
-  it.each(["/", "/disney", "/universal"])("locks direct access to %s and unlocks only on success", async (path) => {
-    const trial = "unit-test-credential";
-    unlockMock.mockResolvedValueOnce({ status: "invalid" }).mockResolvedValueOnce({
-      status: "ok", token: "je-unit-test-token", exp: Date.now() + 60_000,
-    });
+  it.each(["/", "/disney", "/universal", "/ofertas"])("opens %s without a visitor password or token", async (path) => {
     await renderGate(tenant, path);
-    expect(screen.queryByTestId("site")).not.toBeInTheDocument();
-    const field = screen.getByLabelText("Senha", { exact: true });
-    fireEvent.change(field, { target: { value: trial } });
-    await act(async () => { fireEvent.submit(field.closest("form")!); });
-    expect(unlockMock).toHaveBeenCalledWith(tenant, trial);
-    expect(screen.queryByTestId("site")).not.toBeInTheDocument();
-    await act(async () => { fireEvent.submit(field.closest("form")!); });
     expect(screen.getByTestId("site")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Senha", { exact: true })).not.toBeInTheDocument();
+    expect(unlockMock).not.toHaveBeenCalled();
+    expect(verifyMock).not.toHaveBeenCalled();
+  });
+  it("ignores an old visitor unlock token", async () => {
+    saveUnlock(tenant, "old-je-token", Date.now() + 60_000);
+    await renderGate(tenant);
+    expect(screen.getByTestId("site")).toBeInTheDocument();
+    expect(verifyMock).not.toHaveBeenCalled();
   });
 });

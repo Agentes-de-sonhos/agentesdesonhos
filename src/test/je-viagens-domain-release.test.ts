@@ -5,7 +5,7 @@ import { resolveAgencyLogoOverride } from "@/lib/agencySiteBrand";
 import { JE_OFFICIAL_TENANT, isJeOfficialHost } from "@/lib/jeViagensReview";
 import { isTenantPasswordProtected } from "@/lib/agencySitePassword";
 
-describe("JE Viagens protected domain", () => {
+describe("JE Viagens public domain", () => {
   it.each(["jeviagens.tur.br", "www.jeviagens.tur.br"])("uses the approved presentation on %s", (host) => {
     expect(isJeOfficialHost(host)).toBe(true);
     expect(resolveSiteProfile(host).key).toBe("jeViagensOfficial");
@@ -16,6 +16,6 @@ describe("JE Viagens protected domain", () => {
     expect(isJeOfficialHost("jeviagens.tur.br.example.com")).toBe(false);
     expect(resolveSiteProfile("briefing-30-v1.preview.local").key).toBe("jeViagensBriefing30");
     expect(isTenantPasswordProtected("00000000-0000-0000-0000-00000000ad30")).toBe(false);
-    expect(isTenantPasswordProtected(JE_OFFICIAL_TENANT)).toBe(true);
+    expect(isTenantPasswordProtected(JE_OFFICIAL_TENANT)).toBe(false);
   });
 });

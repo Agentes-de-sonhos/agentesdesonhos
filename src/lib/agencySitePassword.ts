@@ -14,7 +14,7 @@ import { isAgencyAdminPath } from "@/lib/agencyAdmin";
 
 /** Ativar/desativar aqui. owner user_id → rótulo interno. */
 const JE_TENANT = "a6b00d51-2df0-487e-b4af-b03f51b831cb";
-export const PASSWORD_PROTECTED_TENANTS: Record<string, string> = { [JE_TENANT]: "JE Viagens" };
+export const PASSWORD_PROTECTED_TENANTS: Record<string, string> = {};
 
 export const SITE_UNLOCK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const PRISTUR_TENANT = "0c61893e-0e8c-4d98-a1f5-4d2fd3c357ab";
