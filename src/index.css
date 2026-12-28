@@ -3329,6 +3329,17 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
 
 .wl-std-requinte :is(h1, h2, h3) { font-family: Manrope, sans-serif; }
 .wl-std-requinte #topo h1 { font-weight: 400; }
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-requinte > header {
+  background: #1565af;
+}
+.wl-std-requinte > header > div:first-child {
+  --foreground: 0 0% 100%;
+  --muted-foreground: 0 0% 100%;
+}
+.wl-std-requinte > header .wl-nav-submenu {
+  --foreground: 0 0% 12%;
+  --muted-foreground: 0 0% 38%;
+}
 @media (max-width: 767px) {
   .wl-std-requinte #topo h1 { font-size: 26px; font-weight: 600; text-shadow: none !important; }
   .wl-std-requinte #topo h1 + p { display: none; }

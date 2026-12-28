@@ -9,6 +9,7 @@ import { isCompletePresentationHost, resolveAdsPreviewFixture } from "@/lib/adsB
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteTheme } from "@/lib/agencySiteTheme";
 import { REQUINTE_PREVIEW_INFO as info, REQUINTE_PREVIEW_PROFILE as profile } from "@/lib/requinteBriefingPreview";
+import { cadasturCertificateFor } from "@/components/whitelabel/CadasturSeal";
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { rpc: vi.fn(async () => ({ data: [], error: null })), auth: { getSession: vi.fn(async () => ({ data: { session: null } })) } },
@@ -19,6 +20,12 @@ vi.mock("@/lib/resortCuration", async (original) => ({
 afterEach(cleanup);
 
 describe("Prévia Requinte Turismo", () => {
+  it("vincula o certificado enviado somente à prévia da Requinte", () => {
+    expect(cadasturCertificateFor(info.hostname)).toMatchObject({ agency: "Requinte Turismo", validityLabel: "26/11/2026 a 26/11/2028" });
+    expect(cadasturCertificateFor("requinteturismo.com.br")).toBeNull();
+    expect(cadasturCertificateFor("www.requinteturismo.com.br")).toBeNull();
+    expect(cadasturCertificateFor("briefing-27-v1.preview.local")).toBeNull();
+  });
   it("isola o briefing, sem vincular domínio, identidade fiscal ou conta real", () => {
     const fixture = resolveAdsPreviewFixture("briefing-26-v1");
     expect(fixture?.strictBackendBlock).toBe(true);

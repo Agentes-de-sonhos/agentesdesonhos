@@ -10,6 +10,7 @@ import certCurti from "@/assets/whitelabel/certificado-cadastur-curti.jpg.asset.
 import certEssya from "@/assets/whitelabel/certificado-cadastur-essyatur.jpg.asset.json";
 import certPristur from "@/assets/whitelabel/certificado-cadastur-pristur.png.asset.json";
 import certJe from "@/assets/whitelabel/certificado-cadastur-je-viagens.webp.asset.json";
+import certRequinte from "@/assets/requinte/certificado-cadastur.png.asset.json";
 import { generatorPreviewContext } from "@/lib/siteGeneratorPreviewRegistry";
 
 interface CadasturCertificate {
@@ -26,6 +27,11 @@ export function cadasturCertificateFor(hostname?: string | null): CadasturCertif
   const generator = generatorPreviewContext(hostname);
   if (generator) return generator.draft.navigation.cadastur && (generator.draft.institutional.cadastur || generator.draft.institutional.certificate) ? { url: generator.draft.institutional.certificate || "", agency: generator.profile.about?.title || "Agência" } : null;
   const h = hostname ?? "";
+  if (h === "briefing-26-v1.preview.local") return {
+    url: certRequinte.url,
+    agency: "Requinte Turismo",
+    validityLabel: "26/11/2026 a 26/11/2028",
+  };
   if (isImmCadasturHostname(h)) return {
     url: "/imm-turismo/certificado-cadastur-2026-2028.webp",
     agency: "IMM Turismo",
