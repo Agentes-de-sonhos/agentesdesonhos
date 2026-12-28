@@ -1676,7 +1676,7 @@ export default function AgencySiteHome({
                         {aboutCopy.badge.value}{aboutCopy.badge.label && ` ${aboutCopy.badge.label.toLowerCase()}`}
                       </p>
                     ) : <div className={`${compactSpacing ? "mt-5" : "mt-8"} wl-about-badge inline-flex items-center gap-4 border-y-2 border-[hsl(var(--wl-green))] py-4 pr-6`}>
-                      <span className="text-4xl font-extrabold uppercase leading-none tracking-tight text-primary md:text-5xl">
+                      <span className={`text-4xl ${aboutCopy.badge.weight === "medium" ? "font-medium" : "font-extrabold"} uppercase leading-none tracking-tight text-primary md:text-5xl`}>
                         {aboutCopy.badge.value}
                       </span>
                       {aboutCopy.badge.label && (
@@ -1686,7 +1686,10 @@ export default function AgencySiteHome({
                       )}
                     </div>
                   )}
-                  <p className={`${compactSpacing ? "mt-5" : "mt-8"} whitespace-pre-line text-[15px] leading-relaxed text-muted-foreground md:text-base`}>
+                  {aboutCopy?.lead && (
+                    <p className="mt-5 text-base font-semibold leading-relaxed text-foreground md:text-lg">{aboutCopy.lead}</p>
+                  )}
+                  <p className={`${aboutCopy?.lead ? "mt-3" : compactSpacing ? "mt-5" : "mt-8"} whitespace-pre-line text-[15px] leading-relaxed text-muted-foreground md:text-base`}>
                     {bio}
                   </p>
                   {aboutCopy?.tagline && (

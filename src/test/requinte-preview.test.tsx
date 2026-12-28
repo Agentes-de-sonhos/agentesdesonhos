@@ -89,6 +89,14 @@ describe("Prévia Requinte Turismo", () => {
     expect(sections[sections.indexOf("modules") + 1]).toBe("orlando");
     expect(screen.getByTestId("club-med-snow-home")).toBeInTheDocument();
     expect(screen.getByAltText("Asa de avião sobre as nuvens ao pôr do sol")).toHaveAttribute("src", "/requinte-turismo/novidades-asa-aviao.webp");
+    const about = view.container.querySelector<HTMLElement>("#sobre")!;
+    expect(within(about).getByRole("heading", { name: "Requinte Turismo" })).toBeVisible();
+    expect(within(about).getByText("Desde 1996")).toHaveClass("font-medium");
+    expect(within(about).getByText("Experiência para planejar. Cuidado para acompanhar.")).toBeVisible();
+    expect(within(about).getByText(/Há três décadas, a Requinte Turismo/)).toBeVisible();
+    expect(within(about).getByText("Viajar com a Requinte é contar com quem conhece o caminho e cuida de cada detalhe.")).toBeVisible();
+    expect(within(about).getByText("Fernanda Petratti")).toBeVisible();
+    expect(within(about).queryByRole("heading", { name: /Fernanda/ })).not.toBeInTheDocument();
     const faq = view.container.querySelector<HTMLElement>("#faq")!;
     const box = within(faq).getByRole("textbox", { name: "Sua dúvida" });
     const contact = within(faq).getByRole("region", { name: "Ainda tem alguma dúvida?" });

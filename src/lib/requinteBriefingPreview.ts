@@ -76,9 +76,11 @@ export const REQUINTE_PREVIEW_PROFILE = buildGoldStandardProfile("requinteBriefi
     { key: "resorts", label: "Descanso", title: "Resorts e all inclusive", text: "Compare estrutura, refeições e lazer para escolher um resort que encaixe no seu jeito de viajar.", image: "resort", service: "hospedagem", enabled: true, order: 6 },
   ],
   about: {
-    kicker: "QUEM CUIDA DA SUA VIAGEM", title: "Fernanda Petratti e a história da Requinte", media: "hidden",
-    ownerName: "Fernanda Petratti", showLocation: true, badge: { value: "Desde 1996", label: "Requinte Turismo" },
-    text: "A Requinte Turismo nasceu em 1996, fundada pela mãe da Fernanda. Em 1999, Fernanda começou a trabalhar na agência e fez do turismo sua profissão.\n\nHoje ela atende diretamente e ajuda cada cliente a escolher destinos, hotéis e experiências com atenção ao que importa para aquela viagem.",
+    kicker: "QUEM CUIDA DA SUA VIAGEM", title: "Requinte Turismo", media: "hidden",
+    ownerName: "Fernanda Petratti", showLocation: true, badge: { value: "Desde 1996", label: "Requinte Turismo", weight: "medium" },
+    lead: "Experiência para planejar. Cuidado para acompanhar.",
+    text: "Há três décadas, a Requinte Turismo transforma o desejo de viajar em experiências cuidadosamente planejadas. Nascida como uma agência familiar, construiu sua trajetória com atendimento próximo, conhecimento dos destinos e atenção aos detalhes.\n\nEspecializada em viagens sob medida, a Requinte desenvolve roteiros que respeitam o perfil, os interesses e as expectativas de cada viajante. Seja uma viagem em família, uma lua de mel, férias na neve ou uma experiência exclusiva, cada escolha é feita com uma curadoria criteriosa de destinos, hotéis e serviços.\n\nCom vivência nos destinos e atendimento personalizado, a agência acompanha seus clientes em todas as etapas: da inspiração e do planejamento às orientações antes do embarque, durante a viagem e após o retorno.",
+    tagline: "Viajar com a Requinte é contar com quem conhece o caminho e cuida de cada detalhe.",
   },
   differentials: [
     { title: "Atendimento direto com a Fernanda", text: "A pessoa que conhece seu roteiro acompanha o planejamento e atende quando surgem dúvidas.", icon: "consultivo" },

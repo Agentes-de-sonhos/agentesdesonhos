@@ -315,6 +315,8 @@ export interface AgencySiteProfile {
   about?: {
     kicker?: string;
     title?: string;
+    /** Linha de apoio opcional, entre o selo e o texto institucional. */
+    lead?: string;
     text?: string;
     image?: AgencyImageSlot;
     images?: { src: string; alt: string; position?: string; aspect?: "square" | "landscape" }[];
@@ -330,7 +332,7 @@ export interface AgencySiteProfile {
     /** Opt-in: mural panorâmico navegável (arrastar/setas, em loop) no lugar das fotos. */
     mural?: { src: string; alt: string };
     /** Selo tipográfico factual (ex.: "Desde 1997") com apoio curto. */
-    badge?: { value: string; label?: string };
+    badge?: { value: string; label?: string; weight?: "medium" };
     /** Fatos institucionais confirmados, apresentados separadamente. */
     facts?: string[];
     /** Opt-in: bloco editorial sobre a origem do nome da agência, logo abaixo dos fatos; ausente não renderiza nada. */
