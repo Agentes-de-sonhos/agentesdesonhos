@@ -2,6 +2,7 @@ import { BRIEFING_REQUEST_TITLE } from "@/lib/briefingFirstFold";
 import { STANDARD_HEADER_NAV, STANDARD_SECTIONS } from "@/lib/siteStandard";
 import { deriveTertiaryColor } from "@/lib/brandTheme";
 import { buildGoldStandardProfile } from "@/lib/goldStandardSiteTemplate";
+import clubMedVideo from "@/assets/whitelabel/club-med-all-inclusive-ski-vacations.mp4.asset.json";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 
 export const REQUINTE_PREVIEW_JOB_ID = "briefing-26-v1";
@@ -33,10 +34,11 @@ export const REQUINTE_PREVIEW_PROFILE = buildGoldStandardProfile("requinteBriefi
   alternateSurfaces: true, compactSectionSpacing: true, destinationsFixedOrder: true,
   visaHome: false, cruiseSeasonInNav: false, navDensity: "compact",
   headerNav: REQUINTE_HEADER_NAV,
-  newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
+  newsletterMedia: { src: "/requinte-turismo/novidades-asa-aviao.webp", alt: "Asa de avião sobre as nuvens ao pôr do sol" },
+  clubMedSnowHome: { enabled: true, videoUrl: clubMedVideo.url },
   featuredExperience: undefined, dmc: undefined, credentials: undefined,
   team: undefined, testimonials: undefined,
-  sections: { ...STANDARD_SECTIONS, signature: false, highlights: false, credentials: false, team: false, dmc: false },
+  sections: { ...STANDARD_SECTIONS, modules: { enabled: true, order: 2.5 }, signature: false, highlights: false, credentials: false, team: false, dmc: false },
   heroImage: "requinteSafari",
   heroPresentation: { overlay: "strongLeft", titleWeight: "regular" },
   hero: [

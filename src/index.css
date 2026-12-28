@@ -3340,6 +3340,32 @@ main:has([data-testid="kanban-scroll-area"]) > footer { display: none; }
   --foreground: 0 0% 12%;
   --muted-foreground: 0 0% 38%;
 }
+/* Requinte: contraste sólido apenas na barra azul, sem alterar os submenus claros. */
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-requinte > header > div:first-child :is(nav > a, nav > div > a, [data-testid="client-account-link"], [data-testid="client-account-compact"], button[aria-label="Abrir menu"]) {
+  color: #fff !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-requinte > header > div:first-child :is(nav > div > a, [data-testid="client-account-link"], [data-testid="client-account-compact"]) svg {
+  color: #fff !important;
+  opacity: 1;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-requinte > header > div:first-child :is([data-testid="client-account-link"], [data-testid="client-account-compact"]) {
+  border-color: #fff !important;
+  background: transparent !important;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-requinte > header > div:first-child :is([data-testid="client-account-link"], [data-testid="client-account-compact"]):is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 12%) !important;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-requinte #rodape {
+  background-color: #f6fbff !important;
+  background-image: linear-gradient(180deg, #f8fcff 0%, #e7f3fc 100%) !important;
+  border-top-color: #d9eaf5;
+}
+.wl-editorial.wl-mundo.wl-bagagem-official.wl-std-requinte #rodape > div:last-child {
+  background: transparent !important;
+  border-top-color: #d9eaf5 !important;
+}
 @media (max-width: 767px) {
   .wl-std-requinte #topo h1 { font-size: 26px; font-weight: 600; text-shadow: none !important; }
   .wl-std-requinte #topo h1 + p { display: none; }

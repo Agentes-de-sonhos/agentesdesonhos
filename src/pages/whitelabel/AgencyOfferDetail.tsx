@@ -24,7 +24,7 @@ import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
 import { SEO } from "@/components/seo/SEO";
 import { AgencyRequestCenter } from "@/components/whitelabel/AgencyRequestCenter";
 import { serviceIcon, serviceLabel } from "@/pages/whitelabel/AgencyOffersPage";
-import { activeRcaOffers, isSharedRcaOfferSlug, isSharedRcaPreview, isViajeRcaHost, rcaPreviewOffers, RCA_PUBLIC_REFERENCE_HOST } from "@/lib/agencySharedRcaShowcase";
+import { activeRcaOffers, activeRequinteReferenceOffers, isRequinteRcaHost, isRequinteRcaPreview, isRequinteRcaSlug, requintePreviewOffers, isSharedRcaOfferSlug, isSharedRcaPreview, isViajeRcaHost, rcaPreviewOffers, RCA_PUBLIC_REFERENCE_HOST } from "@/lib/agencySharedRcaShowcase";
 import { currentImmSample, IMM_SAMPLE_SLUG } from "@/lib/immOfferPreview";
 import { CheckCircle2, Info, Loader2, X } from "lucide-react";
 import {
@@ -77,13 +77,15 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
     staleTime: 60 * 1000,
     refetchOnWindowFocus: false,
     queryFn: async () => {
-      if (readOnly) return { offer: rcaPreviewOffers().find(o => o.slug === slug), replica: true };
+      if (readOnly) return { offer: (isRequinteRcaPreview(info.hostname) ? requintePreviewOffers() : rcaPreviewOffers()).find(o => o.slug === slug), replica: true };
       const sample = currentImmSample(info.hostname);
       if (sample && slug === IMM_SAMPLE_SLUG) return { offer: sample, replica: false };
       const { data: owned, error } = await (supabase as any).rpc("get_public_offer_by_slug", { p_hostname: info.hostname, p_slug: slug });
-      if (!error && (!owned || owned.status === "not_found") && isViajeRcaHost(info.hostname) && isSharedRcaOfferSlug(slug)) {
+      const requinteReference = isRequinteRcaHost(info.hostname) && isRequinteRcaSlug(slug);
+      if (!error && (!owned || owned.status === "not_found") && (requinteReference || (isViajeRcaHost(info.hostname) && isSharedRcaOfferSlug(slug)))) {
         const reference = await (supabase as any).rpc("get_public_offer_by_slug", { p_hostname: RCA_PUBLIC_REFERENCE_HOST, p_slug: slug });
-        return { offer: activeRcaOffers(reference.data ? [reference.data] : [])[0], replica: true };
+        const eligibleReference = requinteReference ? activeRequinteReferenceOffers : activeRcaOffers;
+        return { offer: eligibleReference(reference.data ? [reference.data] : [])[0], replica: true };
       }
       return { offer: error ? undefined : owned as PublicOffer, replica: false };
     },

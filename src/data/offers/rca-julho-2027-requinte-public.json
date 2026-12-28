@@ -1,0 +1,309 @@
+[
+  {
+    "slug": "ferias-julho-2027-cancun",
+    "title": "Férias de julho 2027 em Cancún",
+    "nights": 7,
+    "status": "published",
+    "gallery": [],
+    "base_pax": null,
+    "category": "Férias de julho 2027",
+    "channels": [
+      "ofertas"
+    ],
+    "currency": "BRL",
+    "cover_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cancunplaya.jpg/1280px-Cancunplaya.jpg",
+    "expires_at": "2027-01-16T14:03:30.935423+00:00",
+    "image_only": false,
+    "price_from": 8687.81,
+    "price_mode": "fixed",
+    "price_note": "Por pessoa em apartamento duplo. Preço de referência calculado pela PTAX de venda de 28/12/2026 (US$ 1 = R$ 5,6691), a partir da base de 08/12/2026. Taxas de embarque não incluídas. Tarifa e disponibilidade sujeitas à reconfirmação.",
+    "publish_at": "2026-12-17T14:03:30.935423+00:00",
+    "travel_end": null,
+    "description": "Sete noites all inclusive no Occidental Costa Cancún, com tempo para aproveitar a praia e a estrutura do hotel.\n\nSaídas de São Paulo nos dias 3, 4, 10, 11, 17, 18 e 24 de julho de 2027.",
+    "destination": "Cancún, México",
+    "travel_start": null,
+    "price_is_cash": true,
+    "service_types": [
+      "Aéreo",
+      "Hospedagem",
+      "Alimentação",
+      "Transfer",
+      "Seguro"
+    ],
+    "compare_at_price": null,
+    "max_installments": 10,
+    "campaign_category": null,
+    "included_services": [
+      {
+        "name": "Aéreo saindo de São Paulo",
+        "type": "Aéreo"
+      },
+      {
+        "name": "Occidental Costa Cancún",
+        "type": "Hospedagem",
+        "detail": "7 noites"
+      },
+      {
+        "name": "All inclusive",
+        "type": "Alimentação"
+      },
+      {
+        "name": "Traslados",
+        "type": "Transfer"
+      },
+      {
+        "name": "Seguro viagem",
+        "type": "Seguro"
+      }
+    ],
+    "destination_photos": [
+      {
+        "id": "ferias-julho-2027-cancun-capa",
+        "alt": "Praia em Cancún",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Cancunplaya.jpg/1280px-Cancunplaya.jpg",
+        "author": "Irving Huertas",
+        "source": "commons",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cancunplaya.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "installment_amount": 895.65,
+    "payment_conditions": "3% de desconto para pagamento à vista sobre o total parcelado. Valores em reais recalculados pela última PTAX de venda disponível; condições de pagamento, tarifa e disponibilidade sujeitas à confirmação.",
+    "installments_use_cash_price": false
+  },
+  {
+    "slug": "ferias-julho-2027-punta-cana",
+    "title": "Férias de julho 2027 em Punta Cana",
+    "nights": 7,
+    "status": "published",
+    "gallery": [],
+    "base_pax": null,
+    "category": "Férias de julho 2027",
+    "channels": [
+      "ofertas"
+    ],
+    "currency": "BRL",
+    "cover_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Playa_Bavaro_Punta_Cana_-_01.jpg/1280px-Playa_Bavaro_Punta_Cana_-_01.jpg",
+    "expires_at": "2027-01-16T14:03:30.935423+00:00",
+    "image_only": false,
+    "price_from": 8011.42,
+    "price_mode": "fixed",
+    "price_note": "Por pessoa em apartamento duplo. Preço de referência calculado pela PTAX de venda de 28/12/2026 (US$ 1 = R$ 5,6691), a partir da base de 08/12/2026. Taxas de embarque não incluídas. Tarifa e disponibilidade sujeitas à reconfirmação.",
+    "publish_at": "2026-12-17T14:03:30.935423+00:00",
+    "travel_end": null,
+    "description": "Sete noites all inclusive no Occidental Caribe, com viagem em voo direto saindo de São Paulo.\n\nSaídas de São Paulo nos dias 3, 4, 10, 11, 17, 18 e 24 de julho de 2027.",
+    "destination": "Punta Cana, República Dominicana",
+    "travel_start": null,
+    "price_is_cash": true,
+    "service_types": [
+      "Aéreo",
+      "Hospedagem",
+      "Alimentação",
+      "Transfer",
+      "Seguro"
+    ],
+    "compare_at_price": null,
+    "max_installments": 10,
+    "campaign_category": null,
+    "included_services": [
+      {
+        "name": "Voo direto saindo de São Paulo",
+        "type": "Aéreo"
+      },
+      {
+        "name": "Occidental Caribe",
+        "type": "Hospedagem",
+        "detail": "7 noites"
+      },
+      {
+        "name": "All inclusive",
+        "type": "Alimentação"
+      },
+      {
+        "name": "Traslados",
+        "type": "Transfer"
+      },
+      {
+        "name": "Seguro viagem",
+        "type": "Seguro"
+      }
+    ],
+    "destination_photos": [
+      {
+        "id": "ferias-julho-2027-punta-cana-capa",
+        "alt": "Praia Bávaro, em Punta Cana",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Playa_Bavaro_Punta_Cana_-_01.jpg/1280px-Playa_Bavaro_Punta_Cana_-_01.jpg",
+        "author": "Oleg Yunakov",
+        "source": "commons",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playa_Bavaro_Punta_Cana_-_01.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "installment_amount": 825.92,
+    "payment_conditions": "3% de desconto para pagamento à vista sobre o total parcelado. Valores em reais recalculados pela última PTAX de venda disponível; condições de pagamento, tarifa e disponibilidade sujeitas à confirmação.",
+    "installments_use_cash_price": false
+  },
+  {
+    "slug": "ferias-julho-2027-lisboa",
+    "title": "Férias de julho 2027 em Lisboa",
+    "nights": 7,
+    "status": "published",
+    "gallery": [],
+    "base_pax": null,
+    "category": "Férias de julho 2027",
+    "channels": [
+      "ofertas"
+    ],
+    "currency": "BRL",
+    "cover_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Sunset_at_Belem_tower.jpg/1280px-Sunset_at_Belem_tower.jpg",
+    "expires_at": "2027-01-16T14:03:30.935423+00:00",
+    "image_only": false,
+    "price_from": 10783.49,
+    "price_mode": "fixed",
+    "price_note": "Por pessoa em apartamento duplo. Preço de referência calculado pela PTAX de venda de 28/12/2026 (US$ 1 = R$ 5,6691), a partir da base de 08/12/2026. Taxas de embarque não incluídas. Tarifa e disponibilidade sujeitas à reconfirmação.",
+    "publish_at": "2026-12-17T14:03:30.935423+00:00",
+    "travel_end": null,
+    "description": "Sete noites no HF Fénix Garden, com café da manhã. O pacote inclui visita guiada por Lisboa e um passeio a Sintra, Cascais e Estoril.\n\nSaída de São Paulo em 3 de julho de 2027.",
+    "destination": "Lisboa, Portugal",
+    "travel_start": "2027-07-03",
+    "price_is_cash": true,
+    "service_types": [
+      "Aéreo",
+      "Hospedagem",
+      "Alimentação",
+      "Transfer",
+      "Seguro",
+      "Passeio"
+    ],
+    "compare_at_price": null,
+    "max_installments": 10,
+    "campaign_category": null,
+    "included_services": [
+      {
+        "name": "Aéreo saindo de São Paulo",
+        "type": "Aéreo"
+      },
+      {
+        "name": "HF Fénix Garden",
+        "type": "Hospedagem",
+        "detail": "7 noites"
+      },
+      {
+        "name": "Café da manhã",
+        "type": "Alimentação"
+      },
+      {
+        "name": "Traslados",
+        "type": "Transfer"
+      },
+      {
+        "name": "Seguro viagem",
+        "type": "Seguro"
+      },
+      {
+        "name": "Visita guiada por Lisboa",
+        "type": "Passeio"
+      },
+      {
+        "name": "Passeio a Sintra, Cascais e Estoril",
+        "type": "Passeio"
+      }
+    ],
+    "destination_photos": [
+      {
+        "id": "ferias-julho-2027-lisboa-capa",
+        "alt": "Torre de Belém ao entardecer",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Sunset_at_Belem_tower.jpg/1280px-Sunset_at_Belem_tower.jpg",
+        "author": "Marina Guedes",
+        "source": "commons",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_at_Belem_tower.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "installment_amount": 1111.7,
+    "payment_conditions": "3% de desconto para pagamento à vista sobre o total parcelado. Valores em reais recalculados pela última PTAX de venda disponível; condições de pagamento, tarifa e disponibilidade sujeitas à confirmação.",
+    "installments_use_cash_price": false
+  },
+  {
+    "slug": "ferias-julho-2027-peru",
+    "title": "Férias de julho 2027 no Peru",
+    "nights": 6,
+    "status": "published",
+    "gallery": [],
+    "base_pax": null,
+    "category": "Férias de julho 2027",
+    "channels": [
+      "ofertas"
+    ],
+    "currency": "BRL",
+    "cover_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Machu_Picchu_panorama.jpg/1280px-Machu_Picchu_panorama.jpg",
+    "expires_at": "2027-01-16T14:03:30.935423+00:00",
+    "image_only": false,
+    "price_from": 11002.61,
+    "price_mode": "fixed",
+    "price_note": "Por pessoa em apartamento duplo. Preço de referência calculado pela PTAX de venda de 28/12/2026 (US$ 1 = R$ 5,6691), a partir da base de 08/12/2026. Taxas de embarque não incluídas. Tarifa e disponibilidade sujeitas à reconfirmação.",
+    "publish_at": "2026-12-17T14:03:30.935423+00:00",
+    "travel_end": null,
+    "description": "São seis noites no Peru: duas em Lima, três em Cusco e uma em Machu Picchu, conforme o roteiro divulgado. O pacote inclui café da manhã, traslados, passeios e seguro viagem. Consulte os detalhes dos passeios e ingressos na cotação.\n\nSaída de São Paulo em 4 de julho de 2027.",
+    "destination": "Lima, Cusco e Machu Picchu, Peru",
+    "travel_start": "2027-07-04",
+    "price_is_cash": true,
+    "service_types": [
+      "Aéreo",
+      "Hospedagem",
+      "Alimentação",
+      "Transfer",
+      "Seguro",
+      "Passeio"
+    ],
+    "compare_at_price": null,
+    "max_installments": 10,
+    "campaign_category": null,
+    "included_services": [
+      {
+        "name": "Aéreo saindo de São Paulo",
+        "type": "Aéreo"
+      },
+      {
+        "name": "Lima (2 noites), Cusco (3 noites) e Machu Picchu (1 noite)",
+        "type": "Hospedagem",
+        "detail": "6 noites"
+      },
+      {
+        "name": "Café da manhã",
+        "type": "Alimentação"
+      },
+      {
+        "name": "Traslados",
+        "type": "Transfer"
+      },
+      {
+        "name": "Seguro viagem",
+        "type": "Seguro"
+      },
+      {
+        "name": "Passeios do roteiro",
+        "type": "Passeio",
+        "detail": "Consulte o detalhamento na cotação"
+      }
+    ],
+    "destination_photos": [
+      {
+        "id": "ferias-julho-2027-peru-capa",
+        "alt": "Vista panorâmica de Machu Picchu",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Machu_Picchu_panorama.jpg/1280px-Machu_Picchu_panorama.jpg",
+        "author": "Brian Jeffery Beggerly",
+        "source": "commons",
+        "license": "CC BY 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Machu_Picchu_panorama.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "installment_amount": 1134.29,
+    "payment_conditions": "3% de desconto para pagamento à vista sobre o total parcelado. Valores em reais recalculados pela última PTAX de venda disponível; condições de pagamento, tarifa e disponibilidade sujeitas à confirmação.",
+    "installments_use_cash_price": false
+  }
+]

@@ -81,6 +81,14 @@ describe("Prévia Requinte Turismo", () => {
     expect(view.container.querySelector("header img")).toHaveAttribute("src", "/requinte-turismo/logo.png");
     expect(view.container.querySelector(".wl-std-requinte #destinos")?.parentElement).toHaveClass("wl-bagagem-home-surface");
     expect(view.container.querySelector(".wl-std-requinte #novidades")?.parentElement).not.toHaveClass("wl-alt-gradient");
+    const sections = Array.from(view.container.querySelectorAll("[data-bagagem-section]")).map(el => el.getAttribute("data-bagagem-section"));
+    const flight = sections.indexOf("flights");
+    expect(flight).toBeGreaterThanOrEqual(0);
+    expect(sections[flight + 1]).toBe("bagagemFlightSearch");
+    expect(sections[sections.indexOf("destinations") + 1]).toBe("modules");
+    expect(sections[sections.indexOf("modules") + 1]).toBe("orlando");
+    expect(screen.getByTestId("club-med-snow-home")).toBeInTheDocument();
+    expect(screen.getByAltText("Asa de avião sobre as nuvens ao pôr do sol")).toHaveAttribute("src", "/requinte-turismo/novidades-asa-aviao.webp");
     const faq = view.container.querySelector<HTMLElement>("#faq")!;
     const box = within(faq).getByRole("textbox", { name: "Sua dúvida" });
     const contact = within(faq).getByRole("region", { name: "Ainda tem alguma dúvida?" });

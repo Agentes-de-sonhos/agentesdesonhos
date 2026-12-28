@@ -642,6 +642,7 @@ export default function AgencySiteHome({
   const standardizedBriefingFold = usesBriefingFirstFold(hostname, !!profile.presentation);
   const siteStandard = usesSiteStandard(profile.key);
   const jeWhiteHome = profile.key === "jeViagensOfficial";
+  const requinteHome = profile.key === "requinteOfficial" || profile.key === "requinteBriefing26";
   const sharedRcaHome = usesSharedRcaHome(profile.key);
   const dreamTrip = isDreamTripPreviewHost(hostname);
   const dreamFlights = useMemo(() => dreamTrip ? dreamTripAvailableFlights() : undefined, [dreamTrip]);
@@ -754,6 +755,14 @@ export default function AgencySiteHome({
       });
     }
     const resolved = resolveSections(overrides);
+    if (requinteHome && profile.clubMedSnowHome?.enabled) {
+      const clubIndex = resolved.findIndex(({ key }) => key === "modules");
+      if (clubIndex >= 0) {
+        const [club] = resolved.splice(clubIndex, 1);
+        const highlightsIndex = resolved.findIndex(({ key }) => key === "destinations");
+        if (highlightsIndex >= 0) resolved.splice(highlightsIndex + 1, 0, { ...club, order: resolved[highlightsIndex].order + 0.1 });
+      }
+    }
     if (generatorPreview) {
       for (const key of ["visa", "social"]) {
         const index = generatorPreview.draft.sections.findIndex((s) => s.key === key && s.enabled);
@@ -773,7 +782,7 @@ export default function AgencySiteHome({
       });
     }
     if ((siteStandard || sharedRcaHome || hasDreamFlights) && !mundoOfficial) {
-      const anchorKey: AgencySectionKey = jeWhiteHome ? "flights" : "resorts";
+      const anchorKey: AgencySectionKey = jeWhiteHome || requinteHome ? "flights" : "resorts";
       const anchorIndex = resolved.findIndex(({ key }) => key === anchorKey);
       if (anchorIndex >= 0) {
         resolved.splice(anchorIndex + 1, 0, {
@@ -807,7 +816,7 @@ export default function AgencySiteHome({
       else resolved.splice(at, 0, { ...resolved[at], key: PINK_FRIDAY_TEASER_KEY, label: "Pink Friday" });
     }
     return resolved;
-  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, jeWhiteHome, mundoOfficial, karibu, sharedRcaHome, dreamTrip, hasDreamFlights, hasDreamOffers]);
+  }, [dmc, profile, labPresentation?.sections, hasRealBlog, pinkFriday, hasReplicaOffers, destinosJuFlightHome, siteStandard, jeWhiteHome, requinteHome, mundoOfficial, karibu, sharedRcaHome, dreamTrip, hasDreamFlights, hasDreamOffers]);
   const modules = useMemo(() => {
     const list = resolveModules(undefined, profile.modules);
     const pick = profile.demo ? labPresentation?.modules : undefined;
@@ -1294,7 +1303,7 @@ export default function AgencySiteHome({
           return <AgencyOffersHomeSection key={key} hostname={info.hostname} container={container} />;
         }
         if (!mundoOfficial && profile.clubMedSnowHome?.enabled) {
-          return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle={bagagemOfficial || profile.key === "bagagemNaMaoBriefing19"} desktopVideoRight={bagagemOfficial} />;
+          return <ClubMedSnowHomeSection key={key} config={profile.clubMedSnowHome} container={container} agencyName={name} videoAfterTitle={bagagemOfficial || requinteHome || profile.key === "bagagemNaMaoBriefing19"} desktopVideoRight={bagagemOfficial || requinteHome} />;
         }
         {
         if (profile.featuredExperience?.enabled) {

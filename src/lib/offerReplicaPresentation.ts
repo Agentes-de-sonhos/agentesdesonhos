@@ -2,6 +2,7 @@
 // alias: every offer and request continues to belong to the current domain.
 const REPLICA_HOSTS = new Set([
   "curtiviagens.com.br",
+  "requinteturismo.com.br",
   "pristur.com.br",
   "shoppingviagens.com.br",
   "innovati.tur.br",

@@ -17,7 +17,7 @@ import { hasReplicatedOffersHome } from "@/lib/offerReplicaPresentation";
 import { offerDestinationPhotos } from "@/lib/offerDestinationPhotos";
 import { OfferPublicPrice } from "@/components/offers/OfferPublicPrice";
 import { SEO } from "@/components/seo/SEO";
-import { activeRcaOffers, isSharedRcaPreview, isViajeRcaHost, rcaPreviewOffers, RCA_PUBLIC_REFERENCE_HOST } from "@/lib/agencySharedRcaShowcase";
+import { activeRcaOffers, activeRequinteReferenceOffers, isRequinteRcaHost, isRequinteRcaPreview, requintePreviewOffers, isSharedRcaPreview, isViajeRcaHost, rcaPreviewOffers, RCA_PUBLIC_REFERENCE_HOST } from "@/lib/agencySharedRcaShowcase";
 import { currentImmSample } from "@/lib/immOfferPreview";
 import { agencyContextHref } from "@/lib/agencyContextLink";
 import { Plane, Hotel, Car, Bus, Ticket, ShieldCheck, Ship, Train, Route, Package, type LucideIcon } from "lucide-react";
@@ -127,15 +127,17 @@ export function usePublicOffers(hostname: string, enabled = true) {
     refetchOnWindowFocus: false,
     queryFn: async () => {
       if (isDreamTripPreviewHost(hostname)) return dreamTripAvailableOffers();
+      if (isRequinteRcaPreview(hostname)) return requintePreviewOffers();
       if (isSharedRcaPreview(hostname)) return rcaPreviewOffers();
       const localRequest = (supabase as any).rpc("get_public_offers", { p_hostname: hostname });
-      if (isViajeRcaHost(hostname)) {
+      if (isViajeRcaHost(hostname) || isRequinteRcaHost(hostname)) {
         const [local, reference] = await Promise.all([
           localRequest,
           (supabase as any).rpc("get_public_offers", { p_hostname: RCA_PUBLIC_REFERENCE_HOST }),
         ]);
         const owned: PublicOffer[] = Array.isArray(local.data) ? local.data : [];
-        const shared = activeRcaOffers(Array.isArray(reference.data) ? reference.data : []);
+        const eligibleReference = isRequinteRcaHost(hostname) ? activeRequinteReferenceOffers : activeRcaOffers;
+        const shared = eligibleReference(Array.isArray(reference.data) ? reference.data : []);
         const ownedSlugs = new Set(owned.map(o => o.slug));
         return [...owned, ...shared.filter(o => !ownedSlugs.has(o.slug))];
       }
