@@ -491,7 +491,7 @@ var admin_active_agencies_default = defineTool10({
 });
 
 // src/lib/mcp/index.ts
-var projectRef = "";
+var projectRef = "mlwwpckahhfsixplxwif";
 var mcp_default = defineMcp({
   name: "agentes-de-sonhos-mcp",
   title: "Agentes de Sonhos",
