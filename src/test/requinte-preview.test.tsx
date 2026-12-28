@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { AgencySiteLayout } from "@/components/whitelabel/AgencySiteLayout";
 import AgencySiteHome from "@/pages/whitelabel/AgencySiteHome";
+import TravelInsurancePage from "@/pages/whitelabel/TravelInsurancePage";
 import { isCompletePresentationHost, resolveAdsPreviewFixture } from "@/lib/adsBriefingPreview";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteTheme } from "@/lib/agencySiteTheme";
@@ -48,6 +49,22 @@ describe("Prévia Requinte Turismo", () => {
     expect(profile.about?.ownerName).toBe("Fernanda Petratti");
     expect(profile.about?.badge?.value).toBe("Desde 1996");
     expect(JSON.stringify(profile)).not.toMatch(/Ivete|Xcaret|Mundo em Cores|Pristur/i);
+  });
+
+  it("adiciona Club Med na neve ao menu Especialidades da Requinte", () => {
+    const expected = { label: "Club Med na neve", to: "/club-med-neve" };
+    expect(profile.headerNav?.find((item) => item.label === "Especialidades")?.children).toContainEqual(expected);
+    expect(profile.nav?.find((item) => item.label === "Especialidades")?.children).toContainEqual(expected);
+  });
+
+  it("apresenta Coris e GTA no seguro viagem da prévia Requinte", () => {
+    render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname={info.hostname} info={info} preview /></MemoryRouter></HelmetProvider>);
+    expect(screen.getByRole("heading", { name: "Coris e GTA" })).toBeVisible();
+    expect(screen.getByRole("img", { name: "Coris Seguro Viagem" })).toHaveAttribute("src", "/seguro-viagem/coris-imm.png");
+    expect(screen.getByRole("img", { name: "GTA — Global Travel Assistance" })).toBeVisible();
+    expect(screen.getByRole("option", { name: "Comparar Coris e GTA" })).toBeVisible();
+    expect(screen.queryByRole("img", { name: "Allianz Travel" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Affinity Seguro Viagem" })).not.toBeInTheDocument();
   });
 
   it("renderiza a identidade, superfícies alternadas e o WhatsApp compacto ao fim do FAQ", () => {

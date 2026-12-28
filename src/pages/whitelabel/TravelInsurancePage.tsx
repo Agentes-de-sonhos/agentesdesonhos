@@ -1,4 +1,5 @@
 import { JE_INSURANCE_PROVIDERS, JE_REVIEW_HOST, isJeOfficialHost } from "@/lib/jeViagensReview";
+import { REQUINTE_PREVIEW_HOST } from "@/lib/requinteBriefingPreview";
 import { isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
@@ -110,7 +111,8 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const karibu = isKaribuServiceLanding(hostname);
   const dreamTrip = isDreamTripPreviewHost(hostname);
   const je = (preview && hostname === JE_REVIEW_HOST) || isJeOfficialHost(hostname);
-  const providers = je ? JE_INSURANCE_PROVIDERS.map(({ name }) => name) : dreamTrip ? ["Coris", "Universal Assistance"] : karibu ? ["GTA", "SafetyCard"] : [];
+  const requinte = hostname === REQUINTE_PREVIEW_HOST;
+  const providers = requinte ? ["Coris", "GTA"] : je ? JE_INSURANCE_PROVIDERS.map(({ name }) => name) : dreamTrip ? ["Coris", "Universal Assistance"] : karibu ? ["GTA", "SafetyCard"] : [];
   const coris = imm || bagagem || mundo;
   const corisAgency = imm ? "IMM" : "Bagagem na Mão";
   const gtaAgency = curti ? "Curti Viagens" : "Shopping Viagens";
@@ -150,6 +152,18 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
             {providers.map(name => <li className="flex items-center gap-3 rounded-2xl border bg-white p-5 text-lg font-semibold" key={name}>
               <ShieldCheck className="size-6 text-primary" aria-hidden="true" /> {name}
             </li>)}
+          </ul>
+        </div>
+      </section>
+    ) : requinte ? (
+      <section className="bg-white" aria-labelledby="requinte-insurers">
+        <div className={`${siteContainer(true)} py-12 md:py-16`}>
+          <p className={eyebrow}>Seguro e assistência</p>
+          <h2 id="requinte-insurers" className="text-3xl font-bold tracking-tight">Coris e GTA</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">A Requinte ajuda você a comparar as opções de seguro e assistência para o seu roteiro, explicando coberturas, limites e condições antes da contratação.</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2" aria-label="Fornecedores de seguro e assistência">
+            <li className="grid min-h-28 place-items-center rounded-xl border bg-white p-5"><img src="/seguro-viagem/coris-imm.png" alt="Coris Seguro Viagem" width={172} height={35} loading="lazy" className="h-auto max-w-full" /></li>
+            <li className="grid min-h-28 place-items-center rounded-xl border bg-white p-5"><img src={gtaLogo.url} alt="GTA — Global Travel Assistance" loading="lazy" className="h-16 w-48 object-contain" /></li>
           </ul>
         </div>
       </section>

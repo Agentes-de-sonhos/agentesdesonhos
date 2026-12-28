@@ -19,11 +19,17 @@ export const REQUINTE_PREVIEW_INFO: AgencyDomainInfo = {
   bio: null, cnpj: null, whatsapp_group_url: null,
 };
 
+const REQUINTE_CLUB_MED_NAV = { label: "Club Med na neve", to: "/club-med-neve" };
+const REQUINTE_HEADER_NAV = STANDARD_HEADER_NAV.map((item) => item.label === "Especialidades" ? {
+  ...item,
+  children: [...(item.children ?? []), REQUINTE_CLUB_MED_NAV],
+} : item);
+
 export const REQUINTE_PREVIEW_PROFILE = buildGoldStandardProfile("requinteBriefing26", {
   textualWordmark: false, presentation: true, demo: false,
   alternateSurfaces: true, compactSectionSpacing: true, destinationsFixedOrder: true,
   visaHome: false, cruiseSeasonInNav: false, navDensity: "compact",
-  headerNav: STANDARD_HEADER_NAV,
+  headerNav: REQUINTE_HEADER_NAV,
   newsletterMedia: { src: "/__l5e/assets-v1/f5bbda41-24d6-4e85-b8f0-c560981f6624/mundo-newsletter-wing.jpg", alt: "Asa de avião vista da janela durante o voo" },
   featuredExperience: undefined, dmc: undefined, credentials: undefined,
   team: undefined, testimonials: undefined,
@@ -42,6 +48,7 @@ export const REQUINTE_PREVIEW_PROFILE = buildGoldStandardProfile("requinteBriefi
       { label: "Viagens sob medida e lua de mel", to: "/#assinatura" },
       { label: "Parques em Orlando", to: "/#ingressos-orlando" },
       { label: "Resorts no Brasil", to: "/#resorts" },
+      REQUINTE_CLUB_MED_NAV,
     ] },
     { label: "Sobre", to: "/#sobre", children: [
       { label: "Quem somos", to: "/#sobre" },
