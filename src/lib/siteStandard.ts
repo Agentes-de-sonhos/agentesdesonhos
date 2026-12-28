@@ -17,6 +17,7 @@ const STANDARD_FLIGHT_AGENCY: Record<string, FlightAgency> = {
   jeViagensBriefing30: "je",
   jeViagensOfficial: "je",
   requinteBriefing26: "requinte",
+  requinteOfficial: "requinte",
   blessingBriefing31: "blessing",
   viajeNaMagiaBriefing27: "viajeNaMagia",
   viajeNaMagiaOfficial: "viajeNaMagia",

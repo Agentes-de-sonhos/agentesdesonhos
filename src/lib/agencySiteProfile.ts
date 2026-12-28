@@ -39,7 +39,7 @@ import {
 } from "@/lib/agencySiteConfig";
 import { sitelabSectionOverrides } from "@/lib/agencySiteCatalog";
 import { EDITORIAL_DMC, EDITORIAL_ROSE } from "@/lib/agencyReferenceProfiles";
-import { REQUINTE_PREVIEW_PROFILE } from "@/lib/requinteBriefingPreview";
+import { REQUINTE_PREVIEW_PROFILE, REQUINTE_OFFICIAL_PROFILE } from "@/lib/requinteBriefingPreview";
 import { VIAJE_NA_MAGIA_PREVIEW_PROFILE, VIAJE_NA_MAGIA_OFFICIAL_PROFILE, ROTEIROS_DA_TERRA_PREVIEW_PROFILE, RB_TOUR_PREVIEW_PROFILE, JE_VIAGENS_PREVIEW_PROFILE, JE_VIAGENS_OFFICIAL_PROFILE, BLESSING_PREVIEW_PROFILE } from "@/lib/adsBriefingPreview";
 import { CHICAGO_PILOT_PATH } from "@/lib/broadway/chicagoRequest";
 import { ADS_PREVIEW_PROFILE, DRICA_VIAGENS_PREVIEW_PROFILE, MUNDO_EM_CORES_PREVIEW_PROFILE, VIAJAR_TIRISMO_PREVIEW_PROFILE, BARDELLI_MUNDO_PREVIEW_PROFILE, BARDELLI_IMM_PREVIEW_PROFILE, BARDELLI_PRESENTATION_PROFILE, BARDELLI_OFFICIAL_PROFILE, DRICA_PRESENTATION_PROFILE, DRICA_OFFICIAL_PROFILE, BAGAGEM_NA_MAO_PREVIEW_PROFILE, CURTI_VIAGENS_PREVIEW_PROFILE, CURTI_VIAGENS_OFFICIAL_PROFILE, KARIBU_PREVIEW_PROFILE, ESSYA_CURTI_PREVIEW_PROFILE, ESSYA_OFFICIAL_PROFILE, PRISTUR_PREVIEW_PROFILE, ARENA_PREVIEW_PROFILE, INNOVATI_PREVIEW_PROFILE, SHOPPING_PREVIEW_PROFILE, IMM_OFFICIAL_PROFILE, DREAM_TRIP_PREVIEW_PROFILE } from "@/lib/adsBriefingPreview";
@@ -85,6 +85,8 @@ export type AgencySiteProfileKey =
   | "pristurOfficial"
   | "shoppingBriefing25"
   | "requinteBriefing26"
+  /** Requinte Turismo — site oficial em requinteturismo.com.br (modelo padrão). */
+  | "requinteOfficial"
   | "dreamTripBriefing13"
   | "viajeNaMagiaBriefing27"
   /** Viaje na Magia — site oficial em viajenamagia.com.br (modelo padrão). */
@@ -1336,6 +1338,8 @@ const PROFILE_BY_HOSTNAME: Record<string, AgencySiteProfileKey> = {
   "www.innovati.tur.br": "innovatiOfficial",
   "briefing-25-v1.preview.local": "shoppingBriefing25",
   "briefing-26-v1.preview.local": "requinteBriefing26",
+  "requinteturismo.com.br": "requinteOfficial",
+  "www.requinteturismo.com.br": "requinteOfficial",
   "briefing-13-v1.preview.local": "dreamTripBriefing13",
   "briefing-27-v1.preview.local": "viajeNaMagiaBriefing27",
   "viajenamagia.com.br": "viajeNaMagiaOfficial",
@@ -1675,6 +1679,7 @@ const PROFILES: Record<AgencySiteProfileKey, AgencySiteProfile> = {
   },
   shoppingBriefing25: SHOPPING_PREVIEW_PROFILE,
   requinteBriefing26: REQUINTE_PREVIEW_PROFILE,
+  requinteOfficial: REQUINTE_OFFICIAL_PROFILE,
   dreamTripBriefing13: DREAM_TRIP_PREVIEW_PROFILE,
   viajeNaMagiaBriefing27: VIAJE_NA_MAGIA_PREVIEW_PROFILE,
   viajeNaMagiaOfficial: VIAJE_NA_MAGIA_OFFICIAL_PROFILE,

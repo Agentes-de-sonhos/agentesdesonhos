@@ -7,6 +7,9 @@ import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 export const REQUINTE_PREVIEW_JOB_ID = "briefing-26-v1";
 export const REQUINTE_PREVIEW_HOST = "briefing-26-v1.preview.local";
 export const REQUINTE_PREVIEW_PATH = `/ads-briefing-preview/${REQUINTE_PREVIEW_JOB_ID}`;
+export const REQUINTE_OFFICIAL_HOSTS = ["requinteturismo.com.br", "www.requinteturismo.com.br"] as const;
+export const isRequinteOfficialHost = (hostname?: string | null) =>
+  REQUINTE_OFFICIAL_HOSTS.includes((hostname ?? "").trim().toLowerCase().replace(/\.$/, "") as (typeof REQUINTE_OFFICIAL_HOSTS)[number]);
 
 export const REQUINTE_PREVIEW_INFO: AgencyDomainInfo = {
   user_id: "00000000-0000-0000-0000-00000000ad26",
@@ -109,3 +112,16 @@ export const REQUINTE_PREVIEW_PROFILE = buildGoldStandardProfile("requinteBriefi
   socialStrip: { title: "Acompanhe a Requinte", links: [{ network: "instagram", url: "https://www.instagram.com/requinteturismo/" }] },
   seo: { title: "Prévia — Requinte Turismo", description: "Consultoria de viagens sob medida da Requinte Turismo. Prévia para revisão." },
 }, "Requinte Turismo");
+
+/** Site oficial (requinteturismo.com.br): conteúdo aprovado na prévia, sem avisos de teste e com envios ativos. */
+export const REQUINTE_OFFICIAL_PROFILE = {
+  ...REQUINTE_PREVIEW_PROFILE,
+  key: "requinteOfficial" as const,
+  demo: false,
+  presentation: false,
+  hideConciergeWhatsapp: false,
+  hideFaqWhatsapp: false,
+  requestCenter: { ...REQUINTE_PREVIEW_PROFILE.requestCenter, notice: undefined, submitLabel: undefined },
+  footer: { ...REQUINTE_PREVIEW_PROFILE.footer, legalLinksDisabled: false },
+  seo: { title: "Requinte Turismo", description: "Consultoria de viagens sob medida da Requinte Turismo, em Santana de Parnaíba (SP), desde 1996." },
+};

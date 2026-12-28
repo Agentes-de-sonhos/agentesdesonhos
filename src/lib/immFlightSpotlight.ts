@@ -13,7 +13,7 @@ const NEW_FLIGHT_AGENCIES = {
   dreamTrip: { name: "Dream Trip Viagens", hosts: [] },
   blessing: { name: "Blessingtravel", hosts: [] },
   viajeNaMagia: { name: "Viaje na Magia Turismo", hosts: ["viajenamagia.com.br", "www.viajenamagia.com.br"] },
-  requinte: { name: "Requinte Turismo", hosts: [] },
+  requinte: { name: "Requinte Turismo", hosts: ["requinteturismo.com.br", "www.requinteturismo.com.br"] },
   je: { name: "JE VIAGENS", hosts: ["jeviagens.tur.br", "www.jeviagens.tur.br"] },
   curti: { name: "Curti Viagens", hosts: ["curtiviagens.com.br", "www.curtiviagens.com.br"] },
   innovati: { name: "Innovati Travel", hosts: ["innovati.tur.br", "www.innovati.tur.br"] },

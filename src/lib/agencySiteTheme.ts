@@ -68,6 +68,8 @@ const THEME_BY_HOSTNAME: Record<string, AgencySiteThemeKey> = {
   "briefing-24-v1.preview.local": "siteBaseEditorial",
   "briefing-25-v1.preview.local": "siteBaseEditorial",
   "briefing-26-v1.preview.local": "siteBaseEditorial",
+  "requinteturismo.com.br": "siteBaseEditorial",
+  "www.requinteturismo.com.br": "siteBaseEditorial",
   "briefing-13-v1.preview.local": "siteBaseEditorial",
   "briefing-27-v1.preview.local": "siteBaseEditorial",
   "viajenamagia.com.br": "siteBaseEditorial",
@@ -156,7 +158,7 @@ export function siteThemeRootClass(hostname?: string | null): string {
         ? " wl-mundo wl-pristur-mundo"
         : h === "immturismo.com.br" || h === "www.immturismo.com.br" || h === "imm-passagens-v1.preview.local"
         ? " wl-mundo wl-shopping-mundo wl-imm"
-        : h === "briefing-26-v1.preview.local"
+        : h === "briefing-26-v1.preview.local" || h === "requinteturismo.com.br" || h === "www.requinteturismo.com.br"
         ? " wl-mundo wl-bagagem-official wl-std-requinte"
         : h === "shoppingviagens.com.br" || h === "www.shoppingviagens.com.br"
         ? " wl-mundo wl-shopping-mundo wl-shopping-official"

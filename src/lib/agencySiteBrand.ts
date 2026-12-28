@@ -34,6 +34,9 @@ import pristurLogo from "@/assets/whitelabel/logo-pristur.png.asset.json";
 import arenaLogo from "@/assets/ads-preview/briefing-23-v1-logo.jpeg.asset.json";
 
 const LOGO_BY_HOSTNAME: Record<string, string> = {
+  /** Requinte Turismo — logotipo aprovado na prévia (briefing 26). */
+  "requinteturismo.com.br": "/requinte-turismo/logo.png",
+  "www.requinteturismo.com.br": "/requinte-turismo/logo.png",
   /** Viaje na Magia — logotipo aprovado na prévia (briefing 27). */
   "viajenamagia.com.br": "/viaje-na-magia/logo.webp",
   "www.viajenamagia.com.br": "/viaje-na-magia/logo.webp",
@@ -91,6 +94,8 @@ const FAVICON_BY_HOSTNAME: Record<string, string> = {
   "briefing-29-v1.preview.local": "/rb-tour/favicon.png",
   "briefing-28-v1.preview.local": "/roteiros-da-terra/favicon.png",
   "briefing-26-v1.preview.local": "/requinte-turismo/favicon.png",
+  "requinteturismo.com.br": "/requinte-turismo/favicon.png",
+  "www.requinteturismo.com.br": "/requinte-turismo/favicon.png",
   "briefing-27-v1.preview.local": "/viaje-na-magia/favicon.png",
   "viajenamagia.com.br": "/viaje-na-magia/favicon.png",
   "www.viajenamagia.com.br": "/viaje-na-magia/favicon.png",
@@ -264,6 +269,16 @@ const HEADER_BRAND_BY_HOSTNAME: Record<string, AgencyHeaderBrandPreset> = {
   "shoppingviagens.com.br": SHOPPING_HEADER_BRAND_PRESET,
   "www.shoppingviagens.com.br": SHOPPING_HEADER_BRAND_PRESET,
   "briefing-26-v1.preview.local": {
+    logoOnly: true,
+    headerClassName: "h-[94px] md:h-[116px]",
+    logoClassName: "h-[78px] w-auto max-w-[170px] object-contain md:h-[100px]",
+  },
+  "requinteturismo.com.br": {
+    logoOnly: true,
+    headerClassName: "h-[94px] md:h-[116px]",
+    logoClassName: "h-[78px] w-auto max-w-[170px] object-contain md:h-[100px]",
+  },
+  "www.requinteturismo.com.br": {
     logoOnly: true,
     headerClassName: "h-[94px] md:h-[116px]",
     logoClassName: "h-[78px] w-auto max-w-[170px] object-contain md:h-[100px]",

@@ -27,7 +27,7 @@ export function cadasturCertificateFor(hostname?: string | null): CadasturCertif
   const generator = generatorPreviewContext(hostname);
   if (generator) return generator.draft.navigation.cadastur && (generator.draft.institutional.cadastur || generator.draft.institutional.certificate) ? { url: generator.draft.institutional.certificate || "", agency: generator.profile.about?.title || "Agência" } : null;
   const h = hostname ?? "";
-  if (h === "briefing-26-v1.preview.local") return {
+  if (h === "briefing-26-v1.preview.local" || h === "requinteturismo.com.br" || h === "www.requinteturismo.com.br") return {
     url: certRequinte.url,
     agency: "Requinte Turismo",
     validityLabel: "26/11/2026 a 26/11/2028",

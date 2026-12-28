@@ -18,6 +18,8 @@ const BROWSER_TITLE_BY_HOSTNAME: Record<string, string> = {
   "www.curtiviagens.com.br": "Curti Viagens",
   "viajenamagia.com.br": "Viaje na Magia Turismo",
   "www.viajenamagia.com.br": "Viaje na Magia Turismo",
+  "requinteturismo.com.br": "Requinte Turismo",
+  "www.requinteturismo.com.br": "Requinte Turismo",
   "dricaviagens.com.br": "Drica Viagens",
   "www.dricaviagens.com.br": "Drica Viagens",
 };

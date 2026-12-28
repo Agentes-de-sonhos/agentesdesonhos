@@ -8,7 +8,7 @@ import { canShowBagagemDisney, BAGAGEM_DISNEY_SHIPS } from "@/lib/cruiseShips/di
 const hosts: [string, string][] = [
   ["briefing-21-v1.preview.local", "karibu"], ["kaributurismo.com.br", "karibu"],
   ["briefing-30-v1.preview.local", "je"],
-  ["briefing-26-v1.preview.local", "requinte"],
+  ["briefing-26-v1.preview.local", "requinte"], ["requinteturismo.com.br", "requinte"],
   ["briefing-31-v1.preview.local", "blessing"],
   ["briefing-27-v1.preview.local", "viajeNaMagia"],
   ["bardelli-mundo.preview.local", "bardelli"], ["bardelliviagens.com.br", "bardelli"],
@@ -77,8 +77,20 @@ it("a JE permite navegação técnica sem liberar envios nem domínios oficiais"
   expect(profile.newsletterMedia).toBeDefined();
 });
 
-it("a Requinte mantém a prévia isolada sem liberar domínio nem envios", () => {
-  expect(usesSiteStandard(resolveSiteProfile("requinteturismo.com.br").key)).toBe(false);
+it("liga requinteturismo.com.br ao site oficial no modelo padrão, sem avisos de prévia", () => {
+  for (const host of ["requinteturismo.com.br", "www.requinteturismo.com.br"]) {
+    const profile = resolveSiteProfile(host);
+    expect(profile.key).toBe("requinteOfficial");
+    expect(profile.demo).toBe(false);
+    expect(profile.presentation).toBe(false);
+    expect(usesSiteStandard(profile.key)).toBe(true);
+    expect(standardFlightAgency(profile.key)).toBe("requinte");
+    expect(canSubmitFlightForAgency("requinte", host, false)).toBe(true);
+    expect(isUniversalLandingEnabled(host)).toBe(true);
+    expect(profile.hideConciergeWhatsapp).toBe(false);
+    expect(profile.footer?.legalLinksDisabled).toBe(false);
+    expect(JSON.stringify(profile)).not.toMatch(/pr[ée]via/i);
+  }
   expect(canSubmitFlightForAgency("requinte", "briefing-26-v1.preview.local", false)).toBe(false);
   expect(isUniversalLandingEnabled("briefing-26-v1.preview.local")).toBe(true);
   expect(resolveSiteProfile("briefing-26-v1.preview.local").newsletterMedia).toBeDefined();

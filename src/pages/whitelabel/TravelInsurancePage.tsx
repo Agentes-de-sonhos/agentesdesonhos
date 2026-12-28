@@ -1,5 +1,5 @@
 import { JE_INSURANCE_PROVIDERS, JE_REVIEW_HOST, isJeOfficialHost } from "@/lib/jeViagensReview";
-import { REQUINTE_PREVIEW_HOST } from "@/lib/requinteBriefingPreview";
+import { REQUINTE_PREVIEW_HOST, isRequinteOfficialHost } from "@/lib/requinteBriefingPreview";
 import { isDreamTripPreviewHost } from "@/lib/dreamTripCatalog";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 import { ShoppingServiceFaq } from "@/components/agencyServiceLandings/ShoppingServiceFaq";
@@ -111,7 +111,7 @@ export default function TravelInsurancePage({ hostname, preview, info }: { hostn
   const karibu = isKaribuServiceLanding(hostname);
   const dreamTrip = isDreamTripPreviewHost(hostname);
   const je = (preview && hostname === JE_REVIEW_HOST) || isJeOfficialHost(hostname);
-  const requinte = hostname === REQUINTE_PREVIEW_HOST;
+  const requinte = hostname === REQUINTE_PREVIEW_HOST || isRequinteOfficialHost(hostname);
   const providers = requinte ? ["Coris", "GTA"] : je ? JE_INSURANCE_PROVIDERS.map(({ name }) => name) : dreamTrip ? ["Coris", "Universal Assistance"] : karibu ? ["GTA", "SafetyCard"] : [];
   const coris = imm || bagagem || mundo;
   const corisAgency = imm ? "IMM" : "Bagagem na Mão";

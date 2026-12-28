@@ -9,7 +9,7 @@ import TravelInsurancePage from "@/pages/whitelabel/TravelInsurancePage";
 import { isCompletePresentationHost, resolveAdsPreviewFixture } from "@/lib/adsBriefingPreview";
 import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteTheme } from "@/lib/agencySiteTheme";
-import { REQUINTE_PREVIEW_INFO as info, REQUINTE_PREVIEW_PROFILE as profile } from "@/lib/requinteBriefingPreview";
+import { REQUINTE_PREVIEW_INFO as info, REQUINTE_PREVIEW_PROFILE as profile, REQUINTE_OFFICIAL_PROFILE } from "@/lib/requinteBriefingPreview";
 import { cadasturCertificateFor } from "@/components/whitelabel/CadasturSeal";
 
 vi.mock("@/integrations/supabase/client", () => ({
@@ -21,10 +21,10 @@ vi.mock("@/lib/resortCuration", async (original) => ({
 afterEach(cleanup);
 
 describe("Prévia Requinte Turismo", () => {
-  it("vincula o certificado enviado somente à prévia da Requinte", () => {
+  it("vincula o certificado enviado à prévia e aos domínios oficiais da Requinte", () => {
     expect(cadasturCertificateFor(info.hostname)).toMatchObject({ agency: "Requinte Turismo", validityLabel: "26/11/2026 a 26/11/2028" });
-    expect(cadasturCertificateFor("requinteturismo.com.br")).toBeNull();
-    expect(cadasturCertificateFor("www.requinteturismo.com.br")).toBeNull();
+    expect(cadasturCertificateFor("requinteturismo.com.br")).toMatchObject({ agency: "Requinte Turismo", validityLabel: "26/11/2026 a 26/11/2028" });
+    expect(cadasturCertificateFor("www.requinteturismo.com.br")).toMatchObject({ agency: "Requinte Turismo", validityLabel: "26/11/2026 a 26/11/2028" });
     expect(cadasturCertificateFor("briefing-27-v1.preview.local")).toBeNull();
   });
   it("isola o briefing, sem vincular domínio, identidade fiscal ou conta real", () => {
@@ -33,6 +33,8 @@ describe("Prévia Requinte Turismo", () => {
     expect(fixture?.pages).toMatchObject({ orlandoTickets: true, visa: false, dmc: false, xcaret: null });
     expect(resolveSiteProfile(info.hostname)).toBe(profile);
     expect(resolveSiteProfile("requinteturismo.com.br")).not.toBe(profile);
+    expect(resolveSiteProfile("requinteturismo.com.br")).toBe(REQUINTE_OFFICIAL_PROFILE);
+    expect(resolveSiteProfile("www.requinteturismo.com.br")).toBe(REQUINTE_OFFICIAL_PROFILE);
     expect(isCompletePresentationHost("agentedesonhoproject.lovable.app")).toBe(false);
     expect(info).toMatchObject({ agency_slug: "", public_slug: null, logo_url: "/requinte-turismo/logo.png", phone: null, cnpj: null, is_primary: false });
     expect(profile).toMatchObject({ presentation: true, textualWordmark: false, alternateSurfaces: true });
@@ -57,14 +59,17 @@ describe("Prévia Requinte Turismo", () => {
     expect(profile.nav?.find((item) => item.label === "Especialidades")?.children).toContainEqual(expected);
   });
 
-  it("apresenta Coris e GTA no seguro viagem da prévia Requinte", () => {
-    render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname={info.hostname} info={info} preview /></MemoryRouter></HelmetProvider>);
-    expect(screen.getByRole("heading", { name: "Coris e GTA" })).toBeVisible();
-    expect(screen.getByRole("img", { name: "Coris Seguro Viagem" })).toHaveAttribute("src", "/seguro-viagem/coris-imm.png");
-    expect(screen.getByRole("img", { name: "GTA — Global Travel Assistance" })).toBeVisible();
-    expect(screen.getByRole("option", { name: "Comparar Coris e GTA" })).toBeVisible();
-    expect(screen.queryByRole("img", { name: "Allianz Travel" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("img", { name: "Affinity Seguro Viagem" })).not.toBeInTheDocument();
+  it("apresenta Coris e GTA no seguro viagem da prévia e do site oficial da Requinte", () => {
+    for (const host of [info.hostname, "requinteturismo.com.br", "www.requinteturismo.com.br"]) {
+      render(<HelmetProvider><MemoryRouter><TravelInsurancePage hostname={host} info={{ ...info, hostname: host }} preview={host === info.hostname} /></MemoryRouter></HelmetProvider>);
+      expect(screen.getByRole("heading", { name: "Coris e GTA" })).toBeVisible();
+      expect(screen.getByRole("img", { name: "Coris Seguro Viagem" })).toHaveAttribute("src", "/seguro-viagem/coris-imm.png");
+      expect(screen.getByRole("img", { name: "GTA — Global Travel Assistance" })).toBeVisible();
+      expect(screen.getByRole("option", { name: "Comparar Coris e GTA" })).toBeVisible();
+      expect(screen.queryByRole("img", { name: "Allianz Travel" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("img", { name: "Affinity Seguro Viagem" })).not.toBeInTheDocument();
+      cleanup();
+    }
   });
 
   it("renderiza a identidade, superfícies alternadas e o WhatsApp compacto ao fim do FAQ", () => {

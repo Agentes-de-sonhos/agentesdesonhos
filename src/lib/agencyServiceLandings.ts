@@ -7,7 +7,7 @@ const CRUISES_EXCLUDED_HOSTS = ["100limites.tur.br"];
 export const CURTI_GTA_QUOTE_URL = "https://seguro.gtawlabel.com.br/CURTIVIAGENS";
 
 // Model ready to reuse, but public activation must be explicit for each agency.
-const enabledServiceLandingHosts = new Set(["shoppingviagens.com.br", "immturismo.com.br", "bagagemnamao.com.br", "curtiviagens.com.br", "kaributurismo.com.br", "bardelliviagens.com.br", "omundoemcores.com.br", "viajenamagia.com.br", "jeviagens.tur.br"]);
+const enabledServiceLandingHosts = new Set(["shoppingviagens.com.br", "immturismo.com.br", "bagagemnamao.com.br", "curtiviagens.com.br", "kaributurismo.com.br", "bardelliviagens.com.br", "omundoemcores.com.br", "viajenamagia.com.br", "jeviagens.tur.br", "requinteturismo.com.br"]);
 
 const normalizedHost = (value: string) => value.trim().toLowerCase().replace(/\.$/, "").replace(/^www\./, "");
 
