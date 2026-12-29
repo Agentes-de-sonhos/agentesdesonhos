@@ -93,7 +93,9 @@ describe("Prévia Requinte Turismo", () => {
     expect(within(about).getByRole("heading", { name: "Requinte Turismo" })).toBeVisible();
     expect(within(about).getByText("Desde 1996")).toHaveClass("font-medium");
     expect(within(about).getByText("Experiência para planejar. Cuidado para acompanhar.")).toBeVisible();
-    expect(within(about).getByText(/Há três décadas, a Requinte Turismo/)).toBeVisible();
+    expect(within(about).getByText("QUEM SOMOS")).toBeVisible();
+    expect(within(about).getAllByText("Requinte Turismo", { exact: true })).toHaveLength(1);
+    expect(within(about).getByText(/Em 1999, Fernanda passou a integrar a agência/)).toBeVisible();
     expect(within(about).getByText("Viajar com a Requinte é contar com quem conhece o caminho e cuida de cada detalhe.")).toBeVisible();
     expect(within(about).getByText("Fernanda Petratti")).toBeVisible();
     expect(within(about).queryByRole("heading", { name: /Fernanda/ })).not.toBeInTheDocument();
