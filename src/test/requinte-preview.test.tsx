@@ -11,6 +11,8 @@ import { resolveSiteProfile } from "@/lib/agencySiteProfile";
 import { resolveSiteTheme } from "@/lib/agencySiteTheme";
 import { REQUINTE_PREVIEW_INFO as info, REQUINTE_PREVIEW_PROFILE as profile, REQUINTE_OFFICIAL_PROFILE } from "@/lib/requinteBriefingPreview";
 import { cadasturCertificateFor } from "@/components/whitelabel/CadasturSeal";
+import { AgencyBrandSpinner } from "@/components/whitelabel/AgencyBrandSpinner";
+import { AgencyStartupBoundary } from "@/components/public/PublicAgencyStartup";
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: { rpc: vi.fn(async () => ({ data: [], error: null })), auth: { getSession: vi.fn(async () => ({ data: { session: null } })) } },
@@ -21,6 +23,21 @@ vi.mock("@/lib/resortCuration", async (original) => ({
 afterEach(cleanup);
 
 describe("Prévia Requinte Turismo", () => {
+  it("dá respiro e cantos suaves somente ao logo de carregamento da Requinte", () => {
+    for (const hostname of [info.hostname, "requinteturismo.com.br", "www.requinteturismo.com.br"]) {
+      const view = render(<AgencyBrandSpinner hostname={hostname} size="lg" />);
+      const logo = view.container.querySelector("img");
+      expect(logo).toHaveAttribute("src", "/requinte-turismo/logo.png");
+      expect(logo).toHaveClass("wl-requinte-spinner-mark", "animate-brand-breathe");
+      cleanup();
+    }
+    const other = render(<AgencyBrandSpinner hostname="briefing-27-v1.preview.local" size="lg" />);
+    expect(other.container.querySelector("img")).not.toHaveClass("wl-requinte-spinner-mark");
+    cleanup();
+    const real = render(<AgencyStartupBoundary cacheKey="requinte-startup-test" initialLogo="/requinte-turismo/logo.png"><div>Conteúdo</div></AgencyStartupBoundary>);
+    expect(real.container.querySelector(".agency-startup-logo-anchor")).toHaveClass("agency-startup-logo-anchor--requinte");
+    expect(real.container.querySelector("img")).toHaveClass("wl-requinte-spinner-mark", "animate-brand-breathe");
+  });
   it("vincula o certificado enviado à prévia e aos domínios oficiais da Requinte", () => {
     expect(cadasturCertificateFor(info.hostname)).toMatchObject({ agency: "Requinte Turismo", validityLabel: "26/11/2026 a 26/11/2028" });
     expect(cadasturCertificateFor("requinteturismo.com.br")).toMatchObject({ agency: "Requinte Turismo", validityLabel: "26/11/2026 a 26/11/2028" });

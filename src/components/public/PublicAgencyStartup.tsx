@@ -58,6 +58,7 @@ export function AgencyStartupBoundary({ children, initialLogo, cacheKey, enabled
   const [imageFailed, setImageFailed] = useState(false);
   const [cachedLogo] = useState(() => enabled ? readLoaderBrand(cacheKey)?.logoUrl ?? null : null);
   const logo = resolvedLogo || initialLogo || cachedLogo;
+  const requinteLogo = logo === "/requinte-turismo/logo.png";
   const controller = useMemo<StartupController>(() => ({
     registerLogo: (value) => { if (value) setLogo((existing) => existing ?? value); },
     finish: () => setDone(true),
@@ -82,9 +83,9 @@ export function AgencyStartupBoundary({ children, initialLogo, cacheKey, enabled
         <div data-agency-public-startup role="status" aria-label="Carregando"
              className="fixed inset-0 z-[110] bg-white">
           {logo && !imageFailed && (
-            <div className={`agency-startup-logo-anchor${enlargedOpening ? " agency-startup-logo-anchor--enlarged" : ""}`}>
+            <div className={`agency-startup-logo-anchor${enlargedOpening ? " agency-startup-logo-anchor--enlarged" : ""}${requinteLogo ? " agency-startup-logo-anchor--requinte" : ""}`}>
               <img src={logo} alt="" width={220} height={80} decoding="async" onError={() => setImageFailed(true)}
-                className="block h-full w-full object-contain animate-brand-breathe motion-reduce:animate-none" />
+                className={`block ${requinteLogo ? "wl-requinte-spinner-mark" : "h-full w-full"} object-contain animate-brand-breathe motion-reduce:animate-none`} />
             </div>
           )}
         </div>

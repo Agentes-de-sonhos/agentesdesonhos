@@ -689,6 +689,17 @@ img {
   }
 }
 
+/* Requinte: margem uniforme na mesma cor do arquivo oficial, sem alterar
+   nem recortar a imagem institucional usada no cabeçalho ou rodapé. */
+.wl-requinte-spinner-mark {
+  width: 104px;
+  height: 94px;
+  padding: 8px;
+  border-radius: 6px;
+  background-color: #1565af;
+  box-sizing: border-box;
+}
+
 /* Botão de conversa no WhatsApp: verde do WhatsApp com texto branco.
    Classe utilitária reaproveitada pelo site e pela Área do Cliente. */
 .wa-cta {

@@ -217,10 +217,13 @@ export function AgencyBrandSpinner({
 
   if (BREATHE_HOSTNAMES.has(ctxHost)) {
     const innovatiOpening = size === "lg" && INNOVATI_HOSTS.has(ctxHost);
+    const requinteOpening = size === "lg" && mark === "/requinte-turismo/logo.png";
+    const markSize = innovatiOpening ? "h-20 w-[min(13.75rem,80vw)]"
+      : requinteOpening ? "wl-requinte-spinner-mark" : `${MARK_SIZE[size]} w-auto max-w-[220px]`;
     return (
       <span className="relative inline-flex items-center justify-center" role="status" aria-label="Carregando">
         <span aria-hidden className="absolute h-24 w-24 rounded-full bg-primary/20 blur-3xl animate-brand-halo motion-reduce:animate-none" />
-        <img src={mark} alt="" aria-hidden="true" {...(innovatiOpening ? { fetchpriority: "high" } : {})} className={`relative ${innovatiOpening ? "h-20 w-[min(13.75rem,80vw)]" : `${MARK_SIZE[size]} w-auto max-w-[220px]`} object-contain animate-brand-breathe motion-reduce:animate-none`} />
+        <img src={mark} alt="" aria-hidden="true" {...(innovatiOpening ? { fetchpriority: "high" } : {})} className={`relative ${markSize} object-contain animate-brand-breathe motion-reduce:animate-none`} />
       </span>
     );
   }

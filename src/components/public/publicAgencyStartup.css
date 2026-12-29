@@ -17,3 +17,9 @@ html:has([data-agency-public-startup]) {
   width: min(440px, 80vw);
   height: 160px;
 }
+
+/* Mantém o logo da Requinte centralizado com o respiro de abertura. */
+.agency-startup-logo-anchor--requinte {
+  width: 104px;
+  height: 94px;
+}
