@@ -2564,7 +2564,13 @@ export default function AgencySiteHome({
         id="topo"
         className={
           standardizedBriefingFold
-            ? (dreamTrip ? "relative h-[480px] min-h-[calc(var(--dream-trip-quote-overlap)+21rem)] overflow-hidden md:h-[500px] md:min-h-[500px]" : "relative h-[360px] min-h-[360px] overflow-hidden md:h-[500px]")
+            ? (dreamTrip
+              ? "relative h-[480px] min-h-[calc(var(--dream-trip-quote-overlap)+21rem)] overflow-hidden md:h-[500px] md:min-h-[500px]"
+              // Like IMM, Requinte must grow with the hero copy + measured quote overlap on mobile.
+              // The fixed 360px height clips long headlines and puts the quote heading over the controls.
+              : requinteHome
+              ? "relative h-auto min-h-[360px] overflow-hidden md:h-[500px]"
+              : "relative h-[360px] min-h-[360px] overflow-hidden md:h-[500px]")
             : editorial
             ? profile.key === "innovatiOfficial" || shoppingHero
               ? "relative min-h-[330px] overflow-hidden md:min-h-[500px]"

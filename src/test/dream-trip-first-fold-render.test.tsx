@@ -42,7 +42,12 @@ describe("primeira dobra no ponto de entrada de cada prévia", () => {
         return node!;
       }, { timeout: 3500 });
       expect(hero).toHaveAttribute("data-briefing-first-fold", "true");
-      expect(hero).toHaveClass("h-[360px]", "md:h-[500px]");
+      if (n === 26) {
+        expect(hero).toHaveClass("h-auto", "min-h-[360px]", "md:h-[500px]");
+        expect(hero).not.toHaveClass("h-[360px]");
+      } else {
+        expect(hero).toHaveClass("h-[360px]", "md:h-[500px]");
+      }
       expect(within(hero).queryByRole("button", { name: /planejar minha viagem/i })).not.toBeInTheDocument();
       const request = r.container.querySelector<HTMLElement>("#cotacao")!;
       expect(within(request).getByRole("heading", { name: "Por onde você quer começar?" })).toBeVisible();
@@ -83,7 +88,7 @@ describe("primeira dobra no ponto de entrada de cada prévia", () => {
       expectCruiseSeason(r.container);
       const news = within(r.container.querySelector<HTMLElement>("#novidades")!);
       const cta = news.getByRole("button", { name: "Quero receber novidades" });
-      expect(news.getByRole("img", { name: "Asa de avião vista da janela durante o voo" })).toBeVisible();
+      expect(news.getByRole("img", { name: n === 26 ? "Asa de avião sobre as nuvens ao pôr do sol" : "Asa de avião vista da janela durante o voo" })).toBeVisible();
       if (n === 13) {
         const social = within(r.container).getByRole("region", { name: "Siga-nos nas redes" });
         expect(social.previousElementSibling?.id).toBe("novidades");

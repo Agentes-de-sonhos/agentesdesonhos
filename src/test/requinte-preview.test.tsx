@@ -95,6 +95,13 @@ describe("Prévia Requinte Turismo", () => {
       <AgencySiteLayout info={info} noWhatsapp><AgencySiteHome info={info} noindex /></AgencySiteLayout>
     </MemoryRouter></QueryClientProvider></HelmetProvider>);
     expect(screen.getByRole("heading", { name: "Da savana à Cidade do Cabo" })).toBeVisible();
+    // Natural mobile hero height reserves the measured overlap below the slide text and navigation.
+    // Keep the 500px desktop framing and the existing floating quote layout.
+    const hero = view.container.querySelector("#topo");
+    expect(hero).toHaveClass("h-auto", "min-h-[360px]", "md:h-[500px]");
+    expect(hero).not.toHaveClass("h-[360px]");
+    expect(hero).toHaveAttribute("data-briefing-first-fold", "true");
+    expect(view.container.querySelector("#cotacao h2")).toHaveTextContent("Por onde você quer começar?");
     expect(view.container.querySelector("header img")).toHaveAttribute("src", "/requinte-turismo/logo.png");
     expect(view.container.querySelector(".wl-std-requinte #destinos")?.parentElement).toHaveClass("wl-bagagem-home-surface");
     expect(view.container.querySelector(".wl-std-requinte #novidades")?.parentElement).not.toHaveClass("wl-alt-gradient");
