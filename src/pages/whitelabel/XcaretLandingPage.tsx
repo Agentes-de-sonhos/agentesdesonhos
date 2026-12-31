@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ChevronDown, MessageCircle, Play } from "lucide-react";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
+import { agencyWhatsappNumber } from "@/lib/agencyDomains";
 import { agencyContextHref, agencySiteHref } from "@/lib/agencyContextLink";
 import { siteThemeRootClass } from "@/lib/agencySiteTheme";
 import { useAgencySiteThemeOnBody } from "@/lib/agencySitePortalTheme";
@@ -33,10 +34,10 @@ function Photo({ image, className = "", priority = false }: { image: XcaretImage
   return <img src={image.src} alt={image.alt} className={className} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} sizes="(max-width: 768px) 100vw, 50vw" />;
 }
 
-function WaButton({ label, message, className = "" }: { label: string; message: string; className?: string }) {
+function WaButton({ label, message, className = "", whatsappNumber }: { label: string; message: string; className?: string; whatsappNumber?: string | null }) {
   return (
     <Button asChild size="lg" className={`h-auto min-h-12 max-w-full whitespace-normal rounded-md px-6 py-3 text-center text-sm leading-5 ${className}`}>
-      <a href={xcaretWhatsappUrl(message)} target="_blank" rel="noopener noreferrer">
+      <a href={whatsappNumber === undefined ? xcaretWhatsappUrl(message) : whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}` : undefined} target="_blank" rel="noopener noreferrer" aria-disabled={whatsappNumber === null || undefined}>
         <MessageCircle className="mr-2 h-4 w-4 shrink-0" aria-hidden /> <span>{label}</span>
       </a>
     </Button>
@@ -241,7 +242,7 @@ export function Specialist({ slots = XCARET_MEDIA_SLOTS }: { slots?: Slots }) {
 }
 
 
-export function Closing({ slots = XCARET_MEDIA_SLOTS }: { slots?: Slots }) {
+export function Closing({ slots = XCARET_MEDIA_SLOTS, whatsappNumber }: { slots?: Slots; whatsappNumber?: string | null }) {
   return (
     <section id="contato" className="scroll-mt-24 bg-foreground py-16 text-background md:py-24"><div className={`${contentWidth} text-center`}><div className="mx-auto max-w-3xl">
       {slots.julianaAtDestination && (
@@ -260,7 +261,7 @@ export function Closing({ slots = XCARET_MEDIA_SLOTS }: { slots?: Slots }) {
       <h2 className="text-balance text-3xl font-semibold leading-tight md:text-5xl">Seu próximo destino pode ser Xcaret. Vamos planejar juntos?</h2>
       <div className="mt-6 space-y-4 text-pretty text-[16px] leading-7 text-background/80 md:text-[17px]"><p>Você já imaginou quais dessas experiências gostaria de viver? Agora, vamos combinar suas favoritas com a hospedagem e o ritmo que fazem sentido para você.</p><p>Conte quando pretende viajar, com quem e o que espera dessas férias. Eu ajudo você a transformar essa ideia em uma proposta personalizada.</p></div>
       <p className="mt-6 font-semibold">Juliana<br/><span className="font-normal text-background/70">Destinos com a Ju</span></p>
-      <WaButton label="Quero planejar minha viagem com a Ju" message="Oi, Ju! Vi a página sobre Xcaret e quero planejar minha viagem. Gostaria de conversar sobre hotéis, experiências e valores." className="mt-7 w-full sm:w-auto"/>
+      <WaButton label="Quero planejar minha viagem com a Ju" message={`${whatsappNumber !== undefined ? "Oi, Vanessa!" : "Oi, Ju!"} Vi a página sobre Xcaret e quero planejar minha viagem. Gostaria de conversar sobre hotéis, experiências e valores.`} whatsappNumber={whatsappNumber} className="mt-7 w-full sm:w-auto"/>
       <p className="mt-4 text-sm text-background/70">Ainda não definiu as datas? Podemos começar pelas suas ideias.</p>
     </div></div></section>
   );
@@ -348,12 +349,16 @@ function useTextRewrite(ref: React.RefObject<HTMLElement>, rules?: [string, stri
 export default function XcaretLandingPage({ info, slots = XCARET_MEDIA_SLOTS, textRewrites, cardImages, noindex = false, showHeroMascot = false }: { info: AgencyDomainInfo; slots?: Slots; textRewrites?: [string, string][]; cardImages?: Record<string, { image: XcaretImage; position?: string }>; noindex?: boolean; showHeroMascot?: boolean }) {
   useAgencySiteThemeOnBody(info.hostname);
   const isMundo = isMundoSeoHost(info.hostname);
+  const whatsappNumber = isMundo ? agencyWhatsappNumber(info) : undefined;
+  const mundoJsonLd = MUNDO_XCARET_JSON_LD.map(entry => entry["@type"] === "Service" && whatsappNumber
+    ? { ...entry, provider: { ...(entry.provider as Record<string, unknown>), telephone: `+${whatsappNumber}` } }
+    : entry);
   const rootRef = useRef<HTMLDivElement>(null);
   useTextRewrite(rootRef, textRewrites);
   return (
     <div ref={rootRef} className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
       {!noindex && (isMundo
-        ? <SEO exactTitle title="Xcaret: parques, hotéis e viagem personalizada | O Mundo em Cores" description="Descubra parques, hotéis e experiências Xcaret na Riviera Maya. Planeje sua viagem ao México com atendimento personalizado da O Mundo em Cores." canonical={`${MUNDO_ORIGIN}/xcaret`} siteName={MUNDO_SITE_NAME} image={XCARET_IMAGES.xcaret.src} imageAlt="Parque Xcaret na Riviera Maya, México" jsonLd={MUNDO_XCARET_JSON_LD} />
+        ? <SEO exactTitle title="Xcaret: parques, hotéis e viagem personalizada | O Mundo em Cores" description="Descubra parques, hotéis e experiências Xcaret na Riviera Maya. Planeje sua viagem ao México com atendimento personalizado da O Mundo em Cores." canonical={`${MUNDO_ORIGIN}/xcaret`} siteName={MUNDO_SITE_NAME} image={XCARET_IMAGES.xcaret.src} imageAlt="Parque Xcaret na Riviera Maya, México" jsonLd={mundoJsonLd} />
         : <SEO exactTitle title="Xcaret com a Ju | Parques, Hotéis e Viagem Personalizada" description="Descubra parques, hotéis e experiências Xcaret na Riviera Maya com uma viagem personalizada pela Destinos com a Ju." canonical="https://www.destinoscomaju.com.br/xcaret" image={XCARET_IMAGES.xcaret.src} jsonLd={XCARET_JSON_LD} />)}
       <XcaretHeader info={info} />
       <main>
@@ -401,7 +406,7 @@ export default function XcaretLandingPage({ info, slots = XCARET_MEDIA_SLOTS, te
 
         <section id="duvidas" className="scroll-mt-24 bg-background py-16 md:py-24"><div className={`${contentWidth} max-w-4xl`}><SectionIntro title="Pensando em conhecer o Xcaret? Tire suas primeiras dúvidas."/><Accordion type="single" collapsible className="mt-10 rounded-md border border-border bg-card px-5 md:px-7">{XCARET_FAQ.map(([q,a],index)=><AccordionItem value={`faq-${index}`} key={q}><AccordionTrigger className="min-h-14 text-left text-base hover:no-underline">{q}</AccordionTrigger><AccordionContent className="pr-8 text-[15px] leading-7 text-muted-foreground">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>
 
-        <Closing slots={slots} />
+        <Closing slots={slots} whatsappNumber={whatsappNumber} />
       </main>
       <AgencyFooter info={info} />
       <a href={agencySiteHref("/#destinos")} className="sr-only">Voltar aos destinos</a>
