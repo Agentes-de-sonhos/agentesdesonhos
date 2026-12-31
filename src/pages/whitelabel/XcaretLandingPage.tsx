@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { SEO } from "@/components/seo/SEO";
+import { isMundoSeoHost, MUNDO_ORIGIN, MUNDO_SITE_NAME } from "@/lib/mundoSeo";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import {
   XCARET_EXPERIENCES,
@@ -292,6 +293,28 @@ const XCARET_JSON_LD: Record<string, unknown>[] = [
   },
 ];
 
+const MUNDO_XCARET_JSON_LD: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${MUNDO_ORIGIN}/xcaret#service`,
+    name: "Planejamento de viagem para o Xcaret com a O Mundo em Cores",
+    serviceType: "Consultoria de viagens para o universo Xcaret",
+    description: "Planejamento personalizado de viagens para conhecer parques, hotéis e experiências Xcaret na Riviera Maya com a O Mundo em Cores.",
+    url: `${MUNDO_ORIGIN}/xcaret`,
+    provider: { "@type": "TravelAgency", name: MUNDO_SITE_NAME, url: `${MUNDO_ORIGIN}/` },
+    areaServed: { "@type": "Place", name: "Riviera Maya, México" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${MUNDO_ORIGIN}/` },
+      { "@type": "ListItem", position: 2, name: "Xcaret", item: `${MUNDO_ORIGIN}/xcaret` },
+    ],
+  },
+];
+
 
 /**
  * Reescrita textual opcional (somente prévias técnicas): troca menções da
@@ -324,11 +347,14 @@ function useTextRewrite(ref: React.RefObject<HTMLElement>, rules?: [string, stri
 
 export default function XcaretLandingPage({ info, slots = XCARET_MEDIA_SLOTS, textRewrites, cardImages, noindex = false, showHeroMascot = false }: { info: AgencyDomainInfo; slots?: Slots; textRewrites?: [string, string][]; cardImages?: Record<string, { image: XcaretImage; position?: string }>; noindex?: boolean; showHeroMascot?: boolean }) {
   useAgencySiteThemeOnBody(info.hostname);
+  const isMundo = isMundoSeoHost(info.hostname);
   const rootRef = useRef<HTMLDivElement>(null);
   useTextRewrite(rootRef, textRewrites);
   return (
     <div ref={rootRef} className={`min-h-screen overflow-x-clip bg-background text-foreground ${siteThemeRootClass(info.hostname)}`}>
-      {!noindex && <SEO exactTitle title="Xcaret com a Ju | Parques, Hotéis e Viagem Personalizada" description="Descubra parques, hotéis e experiências Xcaret na Riviera Maya com uma viagem personalizada pela Destinos com a Ju." canonical="https://www.destinoscomaju.com.br/xcaret" image={XCARET_IMAGES.xcaret.src} jsonLd={XCARET_JSON_LD} />}
+      {!noindex && (isMundo
+        ? <SEO exactTitle title="Xcaret: parques, hotéis e viagem personalizada | O Mundo em Cores" description="Descubra parques, hotéis e experiências Xcaret na Riviera Maya. Planeje sua viagem ao México com atendimento personalizado da O Mundo em Cores." canonical={`${MUNDO_ORIGIN}/xcaret`} siteName={MUNDO_SITE_NAME} image={XCARET_IMAGES.xcaret.src} imageAlt="Parque Xcaret na Riviera Maya, México" jsonLd={MUNDO_XCARET_JSON_LD} />
+        : <SEO exactTitle title="Xcaret com a Ju | Parques, Hotéis e Viagem Personalizada" description="Descubra parques, hotéis e experiências Xcaret na Riviera Maya com uma viagem personalizada pela Destinos com a Ju." canonical="https://www.destinoscomaju.com.br/xcaret" image={XCARET_IMAGES.xcaret.src} jsonLd={XCARET_JSON_LD} />)}
       <XcaretHeader info={info} />
       <main>
         <Hero slots={slots} showMascot={showHeroMascot} />
