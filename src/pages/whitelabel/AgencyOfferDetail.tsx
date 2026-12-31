@@ -1,4 +1,5 @@
 import { isJeOfficialHost } from "@/lib/jeViagensReview";
+import { isMundoSeoHost, MUNDO_ORIGIN, MUNDO_SITE_NAME } from "@/lib/mundoSeo";
 import "./agencyOfferRequestDialog.css";
 import { useOfferDetailScroll } from "@/components/offers/useOfferScroll";
 import { WhatsappGroupInvite } from "@/components/whitelabel/WhatsappGroupInvite";
@@ -59,6 +60,7 @@ function readUtm(): Record<string, string> {
 function Unavailable({ title, text, basePath }: { title: string; text: string; basePath: string }) {
   return (
     <div className="flex min-h-[60vh] items-center justify-center p-6 text-center">
+      {isMundoSeoHost(window.location.hostname) && <SEO title={title} exactTitle noindex />}
       <div className="max-w-md space-y-3">
         <h1 className="text-xl font-semibold text-foreground">{title}</h1>
         <p className="text-sm text-muted-foreground">{text}</p>
@@ -96,7 +98,7 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
   const [formOpen, setFormOpen] = useState(false);
   const [similarOpen, setSimilarOpen] = useState(false);
 
-  if (isLoading) return <div className="flex min-h-[60vh] items-center justify-center"><AgencyBrandSpinner size="lg" /></div>;
+  if (isLoading) return <div className="flex min-h-[60vh] items-center justify-center">{isMundoSeoHost(info.hostname) && <SEO noindex />}<AgencyBrandSpinner size="lg" /></div>;
   if (!offer || offer.status === "not_found") {
     return <Unavailable basePath={basePath} title="Oferta não encontrada" text="Este endereço não está disponível. Confira as ofertas vigentes." />;
   }
@@ -121,9 +123,10 @@ export default function AgencyOfferDetail({ info, basePath = "" }: { info: Agenc
           exactTitle
           title={`${offer.title ?? "Oferta"} | ${info.agency_name || "Ofertas"}`}
           description={offer.description?.slice(0, 160) || `Oferta de viagem para ${offer.destination ?? "destinos selecionados"}.`}
-          canonical={`https://${info.hostname}/ofertas/${offer.slug}`}
+          canonical={`${isMundoSeoHost(info.hostname) ? MUNDO_ORIGIN : `https://${info.hostname}`}/ofertas/${offer.slug}`}
           noindex={closed}
           image={offer.cover_url || photos[0]?.url}
+          {...(isMundoSeoHost(info.hostname) ? { siteName: MUNDO_SITE_NAME, imageAlt: offer.title ?? MUNDO_SITE_NAME, jsonLd: { "@context": "https://schema.org", "@type": "WebPage", name: offer.title, description: offer.description?.slice(0, 160), url: `${MUNDO_ORIGIN}/ofertas/${offer.slug}`, publisher: { "@type": "TravelAgency", name: MUNDO_SITE_NAME, url: `${MUNDO_ORIGIN}/` } } } : {})}
         />
       )}
       <OfferPhotoGallery coverUrl={offer.cover_url} title={offer.title} destination={offer.destination} photos={photos} grayscale={closed} creditOnPhoto={useImmStyle} />

@@ -137,3 +137,9 @@
 - [x] Seletor de múltiplos meses e anos, preservando todos no pedido; 8 testes aprovados.
 - [x] Seções brancas com divisores recuados; computador e celular conferidos.
 - [x] Fernando confirmou a Disney no exterior, junto das cinco companhias citadas.
+
+## SEO — piloto O Mundo em Cores
+- [x] Gerar inventário de páginas reais e sitemap exclusivo (197 URLs), incluindo os três resorts e quatro ofertas publicadas.
+- [x] Aplicar metadados e indexação isolados; preservar páginas privadas e outras agências.
+- [x] Testar inventário, navegação e metadados no navegador com respostas simuladas, sem publicar ou enviar solicitações.
+- [ ] Publicar e acompanhar descoberta no Google: aguarda autorização e acesso ao Search Console.

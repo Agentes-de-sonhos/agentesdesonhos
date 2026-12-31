@@ -8,11 +8,8 @@ import { isAgencySearchExcluded } from "@/lib/agencySearchExclusions";
 import { shouldNoindexAgencyPath } from "@/lib/agencySlugRouting";
 
 const paths = [
-  "/resorts-brasil/sofitel-jequitimar-guaruja",
   "/politicasdeprivacidade",
   "/termosdeuso",
-  "/resorts-brasil/cyan-resort",
-  "/resorts-brasil/blue-tree-thermas-de-lins-resort",
 ];
 afterEach(cleanup);
 describe("explicit Mundo search exclusions", () => {

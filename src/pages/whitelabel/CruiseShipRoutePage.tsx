@@ -3,6 +3,7 @@ import { withLunaPreviewMedia } from "@/lib/cruiseShips/norwegianLunaPreviewMedi
 import { canShowAgencyLuna, isLunaShip } from "@/lib/cruiseShips/lunaAgencyRelease";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { mundoSeoPage } from "@/lib/mundoSeo";
 import { CruiseShipPage } from "@/components/cruise-ship/CruiseShipPage";
 import { findCruiseShip } from "@/lib/cruiseShips";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
@@ -19,9 +20,9 @@ export default function CruiseShipRoutePage({ info }: { info: AgencyDomainInfo }
   const ship = disney ? withDisneyFleetEditorial(withDisneyPreviewMedia(adaptDisneyDraft(disney, agencyName), true), agencyName)
     : isLuna && !canShowAgencyLuna(info.hostname) ? null : findCruiseShip(line, shipSlug);
   useEffect(() => {
-    if (ship) document.title = `${ship.shipName} · ${info.agency_name ?? "Cruzeiros"}`;
+    if (ship && !mundoSeoPage(info.hostname, `/cruzeiros/${line}/${shipSlug}`)) document.title = `${ship.shipName} · ${info.agency_name ?? "Cruzeiros"}`;
     window.scrollTo(0, 0);
-  }, [ship, info.agency_name]);
+  }, [ship, info.agency_name, info.hostname, line, shipSlug]);
   if (!ship) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center p-6 text-center">

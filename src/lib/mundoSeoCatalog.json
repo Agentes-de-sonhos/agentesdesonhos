@@ -1,0 +1,1224 @@
+{
+  "/resorts-brasil/almenat": {
+    "name": "Almenat Embu das Artes, Tapestry Collection by Hilton",
+    "title": "Almenat Embu das Artes, Tapestry Collection by Hilton | O Mundo em Cores",
+    "description": "Conheça Almenat Embu das Artes, Tapestry Collection by Hilton em Embu das Artes. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rua Águas Marinhas, 553 - Chácaras Ana Lúcia, Embu das Artes - SP, 06840-295, Brasil"
+  },
+  "/resorts-brasil/blue-tree-thermas-de-lins-resort": {
+    "name": "Blue Tree Thermas de Lins Resort",
+    "title": "Blue Tree Thermas de Lins Resort | O Mundo em Cores",
+    "description": "Conheça Blue Tree Thermas de Lins Resort em Lins. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod.Mal.Rondon, Km. 444 3, s/n - Zona Rural, Lins - SP, 16400-970, Brasil"
+  },
+  "/resorts-brasil/bourbon-atibaia-resort": {
+    "name": "Bourbon Resort Atibaia",
+    "title": "Bourbon Resort Atibaia | O Mundo em Cores",
+    "description": "Conheça Bourbon Resort Atibaia em Atibaia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. Fernão Dias, Km 37,5 - Jardim Boa Vista, Atibaia - SP, 12954-904, Brasil"
+  },
+  "/resorts-brasil/casa-grande-hotel-resort-spa": {
+    "name": "Casa Grande Hotel Resort & Spa",
+    "title": "Casa Grande Hotel Resort & Spa | O Mundo em Cores",
+    "description": "Conheça Casa Grande Hotel Resort & Spa em Guarujá. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Miguel Estefno, 1001 - Enseada, Guarujá - SP, 11440-530, Brasil"
+  },
+  "/resorts-brasil/clara-resorts": {
+    "name": "Clara Ibiúna Resort",
+    "title": "Clara Ibiúna Resort | O Mundo em Cores",
+    "description": "Conheça Clara Ibiúna Resort em Ibiúna. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Estrada da Cachoeira - Estr. Vicinal Campo Verde de Baixo, km 12 - Ibiúna, SP, 18150-000, Brasil"
+  },
+  "/resorts-brasil/clubmed": {
+    "name": "Club Med Lake Paradise",
+    "title": "Club Med Lake Paradise | O Mundo em Cores",
+    "description": "Conheça Club Med Lake Paradise em Mogi das Cruzes. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. Eng. Cândido do Rego Chaves, 4500 - Jundiapeba, Mogi das Cruzes - SP, 08751-001, Brasil"
+  },
+  "/resorts-brasil/japy-golf-resort-hotel": {
+    "name": "Japy Golf Resort Hotel",
+    "title": "Japy Golf Resort Hotel | O Mundo em Cores",
+    "description": "Conheça Japy Golf Resort Hotel em Cabreúva. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Alameda Algarve, 425, Loteamento Portal Da Concórdia II - Portaria 2 - Jacaré, Cabreúva - SP, 13318-292, Brasil"
+  },
+  "/resorts-brasil/cyan-resort": {
+    "name": "Cyan Resort by Atlantica",
+    "title": "Cyan Resort by Atlantica | O Mundo em Cores",
+    "description": "Conheça Cyan Resort by Atlantica em Itupeva. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia dos Bandeirantes - Km 72 Sentido São Paulo), s - nº - Região Metropolitana de Jundiaí, Itupeva - SP, 13295-000, Brasil"
+  },
+  "/resorts-brasil/fazenda-dona-carolina": {
+    "name": "Hotel Histórico Fazenda Dona Carolina",
+    "title": "Hotel Histórico Fazenda Dona Carolina | O Mundo em Cores",
+    "description": "Conheça Hotel Histórico Fazenda Dona Carolina em Itatiba. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. Alkindar Monteiro Junqueira, s/n, Itatiba - SP, 13252-670, Brasil"
+  },
+  "/resorts-brasil/resort-fazenda-sao-joao": {
+    "name": "Resort Fazenda São João",
+    "title": "Resort Fazenda São João | O Mundo em Cores",
+    "description": "Conheça Resort Fazenda São João em São Pedro. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Paschoal Antonelli, 800 - São João, São Pedro - SP, 13524-040, Brasil"
+  },
+  "/resorts-brasil/grand-hotel-campos-do-jordao": {
+    "name": "Grande Hotel Campos do Jordão",
+    "title": "Grande Hotel Campos do Jordão | O Mundo em Cores",
+    "description": "Conheça Grande Hotel Campos do Jordão em Campos do Jordão. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Frei Orestes Girardi, 3549 - Capivari, Campos do Jordão - SP, 12475-020, Brasil"
+  },
+  "/resorts-brasil/grand-hotel-sao-pedro": {
+    "name": "Grande Hotel São Pedro",
+    "title": "Grande Hotel São Pedro | O Mundo em Cores",
+    "description": "Conheça Grande Hotel São Pedro em Águas de São Pedro. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Parque Doutor Otávio - R. Guiomar Soares de Moura Andrade, S/N - Centro, Águas de São Pedro - SP, 13528-900, Brasil"
+  },
+  "/resorts-brasil/hot-beach-resort": {
+    "name": "Hot Beach Resort",
+    "title": "Hot Beach Resort | O Mundo em Cores",
+    "description": "Conheça Hot Beach Resort em Olímpia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rua Edson Jesus de Abreu, 606 - Jardim Alfredo Zuca, Olímpia - SP, 15405-197, Brasil"
+  },
+  "/resorts-brasil/hot-beach-celebration": {
+    "name": "Hot Beach Celebration",
+    "title": "Hot Beach Celebration | O Mundo em Cores",
+    "description": "Conheça Hot Beach Celebration em Olímpia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "R. Francisco Vicente Blanco, 365 - Jardim Santa Efigênia, Olímpia - SP, 15405-034, Brasil"
+  },
+  "/resorts-brasil/hot-beach-raizes": {
+    "name": "Hot Beach Raízes",
+    "title": "Hot Beach Raízes | O Mundo em Cores",
+    "description": "Conheça Hot Beach Raízes em Olímpia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. do Folclore, 1480 - Jardim Santa Efigênia, Olímpia - SP, 15405-014, Brasil"
+  },
+  "/resorts-brasil/hot-beach-suites": {
+    "name": "Hot Beach Suites",
+    "title": "Hot Beach Suites | O Mundo em Cores",
+    "description": "Conheça Hot Beach Suites em Olímpia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Ferrasa, 150 - Olímpia, SP, 15405-197, Brasil"
+  },
+  "/resorts-brasil/hotel-jp": {
+    "name": "Hotel JP Ribeirão Preto - Resort & Convenções",
+    "title": "Hotel JP Ribeirão Preto - Resort & Convenções | O Mundo em Cores",
+    "description": "Conheça Hotel JP Ribeirão Preto - Resort & Convenções em Ribeirão Preto. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Via Dr. Jeremias de Paula Martins, 101 - Jardim Zinato, Ribeirão Preto - SP, 14097-142, Brasil"
+  },
+  "/resorts-brasil/mavsa": {
+    "name": "Mavsa Resort",
+    "title": "Mavsa Resort | O Mundo em Cores",
+    "description": "Conheça Mavsa Resort em Cesário Lange. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. 3 de Maio, 2500 - Vila Nova, Cesário Lange - SP, 18286-212, Brasil"
+  },
+  "/resorts-brasil/novotel-itu": {
+    "name": "Hotel Novotel Itu Golf & Resort",
+    "title": "Hotel Novotel Itu Golf & Resort | O Mundo em Cores",
+    "description": "Conheça Hotel Novotel Itu Golf & Resort em Itu. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Al. São Paulo Golf Sem Número - Condomínio Terras de São José I, Itu - SP, 13306-440, Brasil"
+  },
+  "/resorts-brasil/royal-palm-plaza-resort-campinas": {
+    "name": "Royal Palm Plaza Resort Campinas",
+    "title": "Royal Palm Plaza Resort Campinas | O Mundo em Cores",
+    "description": "Conheça Royal Palm Plaza Resort Campinas em Campinas. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Royal Palm Plaza, 277 - Jardim Nova California, Campinas - SP, 13051-092, Brasil"
+  },
+  "/resorts-brasil/sofitel-jequitimar-guaruja": {
+    "name": "Hotel Jequitimar Guarujá Resort & Spa By Accor",
+    "title": "Hotel Jequitimar Guarujá Resort & Spa By Accor | O Mundo em Cores",
+    "description": "Conheça Hotel Jequitimar Guarujá Resort & Spa By Accor em Guarujá. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Marjory da Silva Prado, 1100 - Balneario Praia do Pernambuco, Guarujá - SP, 11444-000, Brasil"
+  },
+  "/resorts-brasil/taua-resort-atibaia": {
+    "name": "Tauá Resort & Convention Atibaia",
+    "title": "Tauá Resort & Convention Atibaia | O Mundo em Cores",
+    "description": "Conheça Tauá Resort & Convention Atibaia em Atibaia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. Dom Pedro I, Km 86 - Rio Abaixo, Atibaia - SP, 12952-729, Brasil"
+  },
+  "/resorts-brasil/villa-rossa": {
+    "name": "Hotel Villa Rossa",
+    "title": "Hotel Villa Rossa | O Mundo em Cores",
+    "description": "Conheça Hotel Villa Rossa em São Roque. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "R. Cora coralina, 350 - Vila Darcy Penteado, São Roque - SP, 18143-862, Brasil"
+  },
+  "/resorts-brasil/clubmed-rj": {
+    "name": "Club Med Rio Das Pedras",
+    "title": "Club Med Rio Das Pedras | O Mundo em Cores",
+    "description": "Conheça Club Med Rio Das Pedras em Mangaratiba. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia BR-101, Km 445.5 s/n - Conceição de Jacareí, Mangaratiba - RJ, 23860-000, Brasil"
+  },
+  "/resorts-brasil/le-canton": {
+    "name": "Le Canton",
+    "title": "Le Canton | O Mundo em Cores",
+    "description": "Conheça Le Canton em Teresópolis. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "R. Antônio da Silva, 300 - Vargem Grande, Teresópolis - RJ, 25990-150, Brasil"
+  },
+  "/resorts-brasil/clara-arte-resort": {
+    "name": "Clara Arte Resort",
+    "title": "Clara Arte Resort | O Mundo em Cores",
+    "description": "Conheça Clara Arte Resort em Brumadinho. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "R B, 20 - Conceição de Itaguá, Brumadinho - MG, 35460-000, Brasil"
+  },
+  "/resorts-brasil/santissimo-resort": {
+    "name": "Santíssimo Resort",
+    "title": "Santíssimo Resort | O Mundo em Cores",
+    "description": "Conheça Santíssimo Resort em Tiradentes. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "R. dos Inconfidentes, 140 - Centro Histórico, Tiradentes - MG, 36325-000, Brasil"
+  },
+  "/resorts-brasil/taua-resort-caete": {
+    "name": "Taua Hotel & Convention Caete",
+    "title": "Taua Hotel & Convention Caete | O Mundo em Cores",
+    "description": "Conheça Taua Hotel & Convention Caete em Caeté. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "BR-381, 12000 - Zona Rural, Caeté - MG, 34800-000, Brasil"
+  },
+  "/resorts-brasil/thermas-all-inclusive": {
+    "name": "Thermas Resort All Inclusive By Nacional Inn",
+    "title": "Thermas Resort All Inclusive By Nacional Inn | O Mundo em Cores",
+    "description": "Conheça Thermas Resort All Inclusive By Nacional Inn em Poços de Caldas. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Ver. Edmundo Cardilo, 3131 - Jardim Del Rey, Poços de Caldas - MG, 37706-106, Brasil"
+  },
+  "/resorts-brasil/vale-suico-resort": {
+    "name": "Vale Suíço Resort",
+    "title": "Vale Suíço Resort | O Mundo em Cores",
+    "description": "Conheça Vale Suíço Resort em Itapeva. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia Fernão Dias, km 931 s/n - Bairro Monjolinho, Itapeva - MG, 37655-000, Brasil"
+  },
+  "/resorts-brasil/china-park-eco-resort": {
+    "name": "China Park Eco Resort",
+    "title": "China Park Eco Resort | O Mundo em Cores",
+    "description": "Conheça China Park Eco Resort em Domingos Martins. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia BR 262, Km 72, s/n Victor Hugo - Paraju, Domingos Martins - ES, 29260-000, Brasil"
+  },
+  "/resorts-brasil/blue-tree-daj": {
+    "name": "Blue Tree Daj Resort & Marina",
+    "title": "Blue Tree Daj Resort & Marina | O Mundo em Cores",
+    "description": "Conheça Blue Tree Daj Resort & Marina em Ribeirão Claro. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia Bernardino Teodoro Ribeiro, km 0,3 - Cachoeira do Espírito Santo, Ribeirão Claro - PR, 86410-000, Brasil"
+  },
+  "/resorts-brasil/bourbon-cataratas-do-iguacu-thermas-eco-resort": {
+    "name": "Bourbon Thermas Eco Resort Cataratas do Iguaçu",
+    "title": "Bourbon Thermas Eco Resort Cataratas do Iguaçu | O Mundo em Cores",
+    "description": "Conheça Bourbon Thermas Eco Resort Cataratas do Iguaçu em Foz do Iguaçu. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. das Cataratas, 2345 - Yolanda, Foz do Iguaçu - PR, 85853-000, Brasil"
+  },
+  "/resorts-brasil/jurema-aguas-quentes": {
+    "name": "Jurema Águas Quentes",
+    "title": "Jurema Águas Quentes | O Mundo em Cores",
+    "description": "Conheça Jurema Águas Quentes em Iretama. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "BR-487, s/n - Águas de Jurema, Iretama - PR, 87280-000, Brasil"
+  },
+  "/resorts-brasil/mabu-hoteis-resorts": {
+    "name": "Mabu Thermas Grand Resort",
+    "title": "Mabu Thermas Grand Resort | O Mundo em Cores",
+    "description": "Conheça Mabu Thermas Grand Resort em Foz do Iguaçu. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Avenida das Cataratas, Foz do Iguaçu - PR, Brasil"
+  },
+  "/resorts-brasil/recanto-cataratas-thermas-resort": {
+    "name": "Recanto Cataratas Thermas Resort & Convention",
+    "title": "Recanto Cataratas Thermas Resort & Convention | O Mundo em Cores",
+    "description": "Conheça Recanto Cataratas Thermas Resort & Convention em Foz do Iguaçu. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Costa e Silva, 3500 - Campos Do Iguaçu, Foz do Iguaçu - PR, 85863-000, Brasil"
+  },
+  "/resorts-brasil/wish-foz-do-iguacu": {
+    "name": "Wish Foz do Iguaçu",
+    "title": "Wish Foz do Iguaçu | O Mundo em Cores",
+    "description": "Conheça Wish Foz do Iguaçu em Foz do Iguaçu. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. das Cataratas, 6845 - Tamandua, Foz do Iguaçu - PR, 85853-000, Brasil"
+  },
+  "/resorts-brasil/machadinho-thermas-resort-spa": {
+    "name": "Machadinho Thermas Resort SPA",
+    "title": "Machadinho Thermas Resort SPA | O Mundo em Cores",
+    "description": "Conheça Machadinho Thermas Resort SPA em Machadinho. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "RS-442, KM 1 - 2, 1.210 - Balneário, Machadinho - RS, 99880-000, Brasil"
+  },
+  "/resorts-brasil/wish-serrano": {
+    "name": "Wish Serrano Resort",
+    "title": "Wish Serrano Resort | O Mundo em Cores",
+    "description": "Conheça Wish Serrano Resort em Gramado. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. das Hortênsias, 1480 - Centro, Gramado - RS, 95670-138, Brasil"
+  },
+  "/resorts-brasil/costao-do-santinho": {
+    "name": "Costão do Santinho Resort",
+    "title": "Costão do Santinho Resort | O Mundo em Cores",
+    "description": "Conheça Costão do Santinho Resort em Florianópolis. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Praia do - Estr. Ver. Onildo Lemos, 2505 - Santinho, Florianópolis - SC, 88058-700, Brasil"
+  },
+  "/resorts-brasil/fazzenda-park-hotel": {
+    "name": "Fazzenda Park Resort",
+    "title": "Fazzenda Park Resort | O Mundo em Cores",
+    "description": "Conheça Fazzenda Park Resort em Gaspar. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "R. João Mathias Zimmermann, 2299 - Gasparinho, Gaspar - SC, 89112-900, Brasil"
+  },
+  "/resorts-brasil/monthez": {
+    "name": "Monthez Hotel",
+    "title": "Monthez Hotel | O Mundo em Cores",
+    "description": "Conheça Monthez Hotel em Brusque. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. Antônio Heil, 370 - KM 29 - Centro 1, Brusque - SC, 88352-500, Brasil"
+  },
+  "/resorts-brasil/iberostar-grand-amazon": {
+    "name": "Iberostar Grande Expedição Amazônia",
+    "title": "Iberostar Grande Expedição Amazônia | O Mundo em Cores",
+    "description": "Conheça Iberostar Grande Expedição Amazônia em Manaus. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Marquês de Santa Cruz, 69 - Centro, Manaus - AM, 69005-050, Brasil"
+  },
+  "/resorts-brasil/arcobaleno": {
+    "name": "Resort Arcobaleno All Inclusive",
+    "title": "Resort Arcobaleno All Inclusive | O Mundo em Cores",
+    "description": "Conheça Resort Arcobaleno All Inclusive em Porto Seguro. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "BR-367, Km 67 - s/n - Praia de Taperapuan, Porto Seguro - BA, 45810-000, Brasil"
+  },
+  "/resorts-brasil/catussaba-resort-hotel": {
+    "name": "Catussaba Resort Hotel",
+    "title": "Catussaba Resort Hotel | O Mundo em Cores",
+    "description": "Conheça Catussaba Resort Hotel em Salvador. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Alamedas - Alameda Praia de Guaritá, 101 - Stella Maris, Salvador - BA, 41600-460, Brasil"
+  },
+  "/resorts-brasil/cana-brava-all-inclusive-resort": {
+    "name": "Cana Brava All Inclusive Resort",
+    "title": "Cana Brava All Inclusive Resort | O Mundo em Cores",
+    "description": "Conheça Cana Brava All Inclusive Resort em Ilhéus. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia Ilhéus, Canavieiras, Km 24 - s/n - Águas de Olivença, Ilhéus - BA, 45660-704, Brasil"
+  },
+  "/resorts-brasil/clubmed-ba": {
+    "name": "Club Med Trancoso",
+    "title": "Club Med Trancoso | O Mundo em Cores",
+    "description": "Conheça Club Med Trancoso em Porto Seguro. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Estrada Municipal , Km 18, s/n Avenida Minas Gerais Fazenda Taípe - FW57+2G - Arraial d'Ajuda, Porto Seguro - BA, 45810-000, Brasil"
+  },
+  "/resorts-brasil/costa-do-sauipe-resorts": {
+    "name": "Terra Resort - Costa do Sauípe",
+    "title": "Terra Resort - Costa do Sauípe | O Mundo em Cores",
+    "description": "Conheça Terra Resort - Costa do Sauípe em Mata de São João. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "BA-099, Km 76 - s/n - Resorts, Mata de São João - BA, 48282-970, Brasil"
+  },
+  "/resorts-brasil/jardim-atlantico": {
+    "name": "Jardim Atlântico Beach Resort",
+    "title": "Jardim Atlântico Beach Resort | O Mundo em Cores",
+    "description": "Conheça Jardim Atlântico Beach Resort em Ilhéus. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Tancredo Neves, 1355 - Lote 10 - Jardim Atlântico, Ilhéus - BA, 45655-000, Brasil"
+  },
+  "/resorts-brasil/grand-palladium-imbassai": {
+    "name": "Grand Palladium Imbassaí Resort & Spa - All Inclusive",
+    "title": "Grand Palladium Imbassaí Resort & Spa - All Inclusive | O Mundo em Cores",
+    "description": "Conheça Grand Palladium Imbassaí Resort & Spa - All Inclusive em Mata de São João. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "BA-099, Km 65 - Imbassai, Mata de São João - BA, 48280-000, Brasil"
+  },
+  "/resorts-brasil/iberostar-bahia": {
+    "name": "Iberostar Waves Bahia",
+    "title": "Iberostar Waves Bahia | O Mundo em Cores",
+    "description": "Conheça Iberostar Waves Bahia em Mata de São João. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "BA-099, Km 56 - Açu da Torre, Mata de São João - BA, 48280-700, Brasil"
+  },
+  "/resorts-brasil/iberostar-praia-do-forte": {
+    "name": "Iberostar Selection Praia do Forte",
+    "title": "Iberostar Selection Praia do Forte | O Mundo em Cores",
+    "description": "Conheça Iberostar Selection Praia do Forte em Mata de São João. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "BA-099, Km 57 - Açu da Torre, Mata de São João - BA, 48280-700, Brasil"
+  },
+  "/resorts-brasil/la-torre-resort": {
+    "name": "Resort La Torre All Inclusive",
+    "title": "Resort La Torre All Inclusive | O Mundo em Cores",
+    "description": "Conheça Resort La Torre All Inclusive em Porto Seguro. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Beira Mar, 9999 - Praia do Mutá, Porto Seguro - BA, 45810-000, Brasil"
+  },
+  "/resorts-brasil/tivoli-bahia-ecoresort": {
+    "name": "Tivoli Ecoresort Praia do Forte",
+    "title": "Tivoli Ecoresort Praia do Forte | O Mundo em Cores",
+    "description": "Conheça Tivoli Ecoresort Praia do Forte em Mata de São João. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. do Farol, 39 - Açu da Torre, Mata de São João - BA, 48280-000, Brasil"
+  },
+  "/resorts-brasil/toromba": {
+    "name": "Tororomba Resort",
+    "title": "Tororomba Resort | O Mundo em Cores",
+    "description": "Conheça Tororomba Resort em Ilhéus. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia Ba-001 Ou Ilhéus Una - 2252+HP - KM 21 Dist. Águas de - Olivença, Ilhéus - BA, 45653-970, Brasil"
+  },
+  "/resorts-brasil/transamerica-resort-comandatuba": {
+    "name": "Transamerica Comandatuba",
+    "title": "Transamerica Comandatuba | O Mundo em Cores",
+    "description": "Conheça Transamerica Comandatuba em Una. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Ilha de Comandatuba, s/n - Comandatuba, Una - BA, 45690-000, Brasil"
+  },
+  "/resorts-brasil/ipioca-beach": {
+    "name": "Ipioca Beach Residence",
+    "title": "Ipioca Beach Residence | O Mundo em Cores",
+    "description": "Conheça Ipioca Beach Residence em Maceió. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "AL-101, 649 - Residence - Ipioca, Maceió - AL, 57039-700, Brasil"
+  },
+  "/resorts-brasil/japaratinga-louge-resort": {
+    "name": "Japaratinga Lounge Resort",
+    "title": "Japaratinga Lounge Resort | O Mundo em Cores",
+    "description": "Conheça Japaratinga Lounge Resort em Japaratinga. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia AL-101 Norte - km 120,300 - Praia de, Japaratinga - AL, 57950-000, Brasil"
+  },
+  "/resorts-brasil/jatiuca-hotel-resort": {
+    "name": "Jatiúca Hotel & Resort",
+    "title": "Jatiúca Hotel & Resort | O Mundo em Cores",
+    "description": "Conheça Jatiúca Hotel & Resort em Maceió. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Álvaro Otacílio, 5500 - Jatiúca, Maceió - AL, 57036-850, Brasil"
+  },
+  "/resorts-brasil/maceio-mar": {
+    "name": "Maceió Mar Resort",
+    "title": "Maceió Mar Resort | O Mundo em Cores",
+    "description": "Conheça Maceió Mar Resort em Maceió. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. Gunther Frans de Oliveira, S/N - Ipioca, Maceió - AL, 57039-700, Brasil"
+  },
+  "/resorts-brasil/salinas-maceio-resort": {
+    "name": "Salinas Maceió All Inclusive Resort",
+    "title": "Salinas Maceió All Inclusive Resort | O Mundo em Cores",
+    "description": "Conheça Salinas Maceió All Inclusive Resort em Maceió. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. AL-101 Norte, km 20 - Ipioca, Maceió - AL, 57039-700, Brasil"
+  },
+  "/resorts-brasil/salinas-maragogi-resort": {
+    "name": "Salinas Maragogi All Inclusive Resort",
+    "title": "Salinas Maragogi All Inclusive Resort | O Mundo em Cores",
+    "description": "Conheça Salinas Maragogi All Inclusive Resort em Maragogi. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. AL-101 Norte, Km 124 - S/N - Maragogi, AL, 57955-000, Brasil"
+  },
+  "/resorts-brasil/pratagy-beach-resort": {
+    "name": "Pratagy Beach All Inclusive Resort",
+    "title": "Pratagy Beach All Inclusive Resort | O Mundo em Cores",
+    "description": "Conheça Pratagy Beach All Inclusive Resort em Maceió. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "AL-101, KM 10 - 10202 - Pescaria, Maceió - AL, 57039-600, Brasil"
+  },
+  "/resorts-brasil/armacao-resort-porto-de-galinhas": {
+    "name": "Armação Resort",
+    "title": "Armação Resort | O Mundo em Cores",
+    "description": "Conheça Armação Resort em Ipojuca. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Loteamento Merepe II s/n - Porto de Galinhas, Ipojuca - PE, 55590-000, Brasil"
+  },
+  "/resorts-brasil/enotel-porto-de-galinhas": {
+    "name": "Enotel Porto de Galinhas",
+    "title": "Enotel Porto de Galinhas | O Mundo em Cores",
+    "description": "Conheça Enotel Porto de Galinhas em Ipojuca. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "G2G2+HW - PE-009, S/N - Porto de Galinhas, Ipojuca - PE, 55590-000, Brasil"
+  },
+  "/resorts-brasil/nannai": {
+    "name": "Nannai Muro Alto",
+    "title": "Nannai Muro Alto | O Mundo em Cores",
+    "description": "Conheça Nannai Muro Alto em Ipojuca. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia PE-09, Muro Alto"
+  },
+  "/resorts-brasil/samoa-villa-resort": {
+    "name": "Samoa Villa Resort",
+    "title": "Samoa Villa Resort | O Mundo em Cores",
+    "description": "Conheça Samoa Villa Resort em Ipojuca. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "PORTO DE GALINHAS - Rod. MA, 01 - N. Sra. do Ó, Ipojuca - PE, 55590-000, Brasil"
+  },
+  "/resorts-brasil/serrambi-resort": {
+    "name": "Serrambi Resort",
+    "title": "Serrambi Resort | O Mundo em Cores",
+    "description": "Conheça Serrambi Resort em Ipojuca. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Praia de Serrambi, s/n - Serrambi, Ipojuca - PE, 55590-000, Brasil"
+  },
+  "/resorts-brasil/summerville-all-inclusive-resort": {
+    "name": "Summerville All Inclusive Resort",
+    "title": "Summerville All Inclusive Resort | O Mundo em Cores",
+    "description": "Conheça Summerville All Inclusive Resort em Ipojuca. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Praia de Muro Alto - Estr. Ac. p/ Praia de Muro Alto e Camboa, s/n - N. Sra. do Ó, Ipojuca - PE, 55590-000, Brasil"
+  },
+  "/resorts-brasil/ocean-palace": {
+    "name": "Ocean Palace Beach Resort & Bungalows",
+    "title": "Ocean Palace Beach Resort & Bungalows | O Mundo em Cores",
+    "description": "Conheça Ocean Palace Beach Resort & Bungalows em Natal. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Via Costeira Sen. Dinarte Medeiros Mariz, 7829 - Ponta Negra, Natal - RN, 59090-002, Brasil"
+  },
+  "/resorts-brasil/wish-natal": {
+    "name": "Wish Natal Resort",
+    "title": "Wish Natal Resort | O Mundo em Cores",
+    "description": "Conheça Wish Natal Resort em Natal. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Via Costeira, 5525 - Parque das Dunas, Natal - RN, 59090-002, Brasil"
+  },
+  "/resorts-brasil/acqua-beach-park-resort": {
+    "name": "Acqua Beach Park Resort",
+    "title": "Acqua Beach Park Resort | O Mundo em Cores",
+    "description": "Conheça Acqua Beach Park Resort em Aquiraz. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "R. Antônio Alençar, S/n - Porto das Dunas, Aquiraz - CE, 61700-000, Brasil"
+  },
+  "/resorts-brasil/suites-beach-park-resort": {
+    "name": "Suites Beach Park Resort",
+    "title": "Suites Beach Park Resort | O Mundo em Cores",
+    "description": "Conheça Suites Beach Park Resort em Aquiraz. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rua Porto das Dunas 2734 - Porto das Dunas, Aquiraz - CE, 61700-000, Brasil"
+  },
+  "/resorts-brasil/wellness-beach-park-resort": {
+    "name": "Wellness Beach Park Resort",
+    "title": "Wellness Beach Park Resort | O Mundo em Cores",
+    "description": "Conheça Wellness Beach Park Resort em Aquiraz. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "R. Medusa, 1001 - Porto das Dunas, Aquiraz - CE, 61700-976, Brasil"
+  },
+  "/resorts-brasil/carmel-taiba": {
+    "name": "Carmel Taíba Exclusive Resort",
+    "title": "Carmel Taíba Exclusive Resort | O Mundo em Cores",
+    "description": "Conheça Carmel Taíba Exclusive Resort em São Gonçalo do Amarante. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Praia da Taíba, São Gonçalo do Amarante - CE, Brasil"
+  },
+  "/resorts-brasil/carmel-cumbuco": {
+    "name": "Carmel Cumbuco Resort",
+    "title": "Carmel Cumbuco Resort | O Mundo em Cores",
+    "description": "Conheça Carmel Cumbuco Resort em Caucaia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Praia do Cumbuco, Caucaia - CE, Brasil"
+  },
+  "/resorts-brasil/carmel-charme": {
+    "name": "Carmel Charme Resort",
+    "title": "Carmel Charme Resort | O Mundo em Cores",
+    "description": "Conheça Carmel Charme Resort em Aquiraz. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Praia do Barro Preto, Aquiraz - CE, Brasil"
+  },
+  "/resorts-brasil/dom-pedro-laguna": {
+    "name": "Dom Pedro Laguna",
+    "title": "Dom Pedro Laguna | O Mundo em Cores",
+    "description": "Conheça Dom Pedro Laguna em Aquiraz. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Av. Marginal do Empreendimento Riviera, s/n - Riviera, Aquiraz - CE, 61700-000, Brasil"
+  },
+  "/resorts-brasil/rio-quente-resorts": {
+    "name": "Rio Quente Resorts - Hotel Pousada",
+    "title": "Rio Quente Resorts - Hotel Pousada | O Mundo em Cores",
+    "description": "Conheça Rio Quente Resorts - Hotel Pousada em Rio Quente. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Esplanada - Rua Particular - Complexo Turistico, Rio Quente - GO, 75690-000, Brasil"
+  },
+  "/resorts-brasil/taua-resort-alexania": {
+    "name": "Tauá Resort & Convention Alexânia",
+    "title": "Tauá Resort & Convention Alexânia | O Mundo em Cores",
+    "description": "Conheça Tauá Resort & Convention Alexânia em Alexânia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "BR-060, KM 23 - S/N - Alexânia, GO, 72920-000, Brasil"
+  },
+  "/resorts-brasil/malai-manso-resort": {
+    "name": "Malai Manso Resort Yacht Convention & Spa",
+    "title": "Malai Manso Resort Yacht Convention & Spa | O Mundo em Cores",
+    "description": "Conheça Malai Manso Resort Yacht Convention & Spa em Chapada dos Guimarães. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rod. MT 351, km 67 - Lago do Manso, Chapada dos Guimarães - MT, 78195-000, Brasil"
+  },
+  "/resorts-brasil/zagaia-eco-resort": {
+    "name": "Zagaia Eco Resort",
+    "title": "Zagaia Eco Resort | O Mundo em Cores",
+    "description": "Conheça Zagaia Eco Resort em Bonito. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rodovia Bonito Três Morros, Km 0 - Bonito, MS, 79290-000, Brasil"
+  },
+  "/resorts-brasil/vila-gale-angra": {
+    "name": "Vila Galé Angra",
+    "title": "Vila Galé Angra | O Mundo em Cores",
+    "description": "Conheça Vila Galé Angra em Angra dos Reis. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Estrada Vereador Benedito Adelino, 8413, Fazenda Tanguá, Angra dos Reis, RJ"
+  },
+  "/resorts-brasil/vila-gale-cabo": {
+    "name": "Vila Galé Cabo",
+    "title": "Vila Galé Cabo | O Mundo em Cores",
+    "description": "Conheça Vila Galé Cabo em Cabo de Santo Agostinho. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Avenida Beira Mar, 750, Vila Suape, Cabo de Santo Agostinho, PE"
+  },
+  "/resorts-brasil/vila-gale-cumbuco": {
+    "name": "Vila Galé Cumbuco",
+    "title": "Vila Galé Cumbuco | O Mundo em Cores",
+    "description": "Conheça Vila Galé Cumbuco em Caucaia. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rua Lagoa das Rosas, 5, Cumbuco, Caucaia, CE"
+  },
+  "/resorts-brasil/vila-gale-mares": {
+    "name": "Vila Galé Marés",
+    "title": "Vila Galé Marés | O Mundo em Cores",
+    "description": "Conheça Vila Galé Marés em Guarajuba, Camaçari. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Rua da Alegria, s/n, Guarajuba, Camaçari, BA"
+  },
+  "/resorts-brasil/vila-gale-touros": {
+    "name": "Vila Galé Touros",
+    "title": "Vila Galé Touros | O Mundo em Cores",
+    "description": "Conheça Vila Galé Touros em Touros. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Fazenda das Garças, s/n, Gameleira, zona rural de Touros, RN"
+  },
+  "/resorts-brasil/vila-gale-alagoas": {
+    "name": "Vila Galé Alagoas",
+    "title": "Vila Galé Alagoas | O Mundo em Cores",
+    "description": "Conheça Vila Galé Alagoas em Barra de Santo Antônio. Veja informações de hospedagem e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Sítio Riacho das Varas, s/n, Ilha da Croa, Barra de Santo Antônio, AL"
+  },
+  "/disney/hoteis/all-star-movies": {
+    "name": "Disney's All-Star Movies Resort",
+    "title": "Disney's All-Star Movies Resort | O Mundo em Cores",
+    "description": "Conheça Disney's All-Star Movies Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1901 West Buena Vista Drive, Lake Buena Vista, FL 32830-8412"
+  },
+  "/disney/hoteis/all-star-music": {
+    "name": "Disney's All-Star Music Resort",
+    "title": "Disney's All-Star Music Resort | O Mundo em Cores",
+    "description": "Conheça Disney's All-Star Music Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1801 West Buena Vista Drive, Lake Buena Vista, FL 32830-8436"
+  },
+  "/disney/hoteis/all-star-sports": {
+    "name": "Disney's All-Star Sports Resort",
+    "title": "Disney's All-Star Sports Resort | O Mundo em Cores",
+    "description": "Conheça Disney's All-Star Sports Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1701 West Buena Vista Drive, Lake Buena Vista, FL 32830-8401"
+  },
+  "/disney/hoteis/art-of-animation": {
+    "name": "Disney's Art of Animation Resort",
+    "title": "Disney's Art of Animation Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Art of Animation Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1850 Animation Way, Lake Buena Vista, FL 32830-8400"
+  },
+  "/disney/hoteis/pop-century": {
+    "name": "Disney's Pop Century Resort",
+    "title": "Disney's Pop Century Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Pop Century Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1050 Century Drive, Lake Buena Vista, FL 32830-8433"
+  },
+  "/disney/hoteis/caribbean-beach": {
+    "name": "Disney's Caribbean Beach Resort",
+    "title": "Disney's Caribbean Beach Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Caribbean Beach Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1114 Cayman Way, Lake Buena Vista, FL 32830-8411"
+  },
+  "/disney/hoteis/coronado-springs": {
+    "name": "Disney's Coronado Springs Resort",
+    "title": "Disney's Coronado Springs Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Coronado Springs Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1001 West Buena Vista Drive, Lake Buena Vista, FL 32830-8403"
+  },
+  "/disney/hoteis/port-orleans-french-quarter": {
+    "name": "Disney's Port Orleans Resort - French Quarter",
+    "title": "Disney's Port Orleans Resort - French Quarter | O Mundo em Cores",
+    "description": "Conheça Disney's Port Orleans Resort - French Quarter no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "2201 Orleans Drive, Lake Buena Vista, FL 32830-8424"
+  },
+  "/disney/hoteis/port-orleans-riverside": {
+    "name": "Disney's Port Orleans Resort - Riverside",
+    "title": "Disney's Port Orleans Resort - Riverside | O Mundo em Cores",
+    "description": "Conheça Disney's Port Orleans Resort - Riverside no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1251 Riverside Drive, Lake Buena Vista, FL 32830-8514"
+  },
+  "/disney/hoteis/animal-kingdom-lodge": {
+    "name": "Disney's Animal Kingdom Lodge",
+    "title": "Disney's Animal Kingdom Lodge | O Mundo em Cores",
+    "description": "Conheça Disney's Animal Kingdom Lodge no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "2901 Osceola Parkway, Lake Buena Vista, FL 32830-8410"
+  },
+  "/disney/hoteis/beach-club": {
+    "name": "Disney's Beach Club Resort",
+    "title": "Disney's Beach Club Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Beach Club Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1800 Epcot Resorts Boulevard, Lake Buena Vista, FL 32830-8443"
+  },
+  "/disney/hoteis/boardwalk-inn": {
+    "name": "Disney's BoardWalk Inn",
+    "title": "Disney's BoardWalk Inn | O Mundo em Cores",
+    "description": "Conheça Disney's BoardWalk Inn no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "2100 Epcot Resorts Blvd, Lake Buena Vista, FL 32830-8442"
+  },
+  "/disney/hoteis/contemporary": {
+    "name": "Disney's Contemporary Resort",
+    "title": "Disney's Contemporary Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Contemporary Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "4600 North World Drive, Lake Buena Vista, FL 32830-8413"
+  },
+  "/disney/hoteis/grand-floridian": {
+    "name": "Disney's Grand Floridian Resort & Spa",
+    "title": "Disney's Grand Floridian Resort & Spa | O Mundo em Cores",
+    "description": "Conheça Disney's Grand Floridian Resort & Spa no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "4401 Floridian Way, Lake Buena Vista, FL 32830-8451"
+  },
+  "/disney/hoteis/polynesian-village": {
+    "name": "Disney's Polynesian Village Resort",
+    "title": "Disney's Polynesian Village Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Polynesian Village Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1600 Seven Seas Drive, Lake Buena Vista, FL 32830-8423"
+  },
+  "/disney/hoteis/wilderness-lodge": {
+    "name": "Disney's Wilderness Lodge",
+    "title": "Disney's Wilderness Lodge | O Mundo em Cores",
+    "description": "Conheça Disney's Wilderness Lodge no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "901 Timberline Drive, Lake Buena Vista, FL 32830-8426"
+  },
+  "/disney/hoteis/yacht-club": {
+    "name": "Disney's Yacht Club Resort",
+    "title": "Disney's Yacht Club Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Yacht Club Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1700 Epcot Resorts Boulevard, Lake Buena Vista, FL 32830-8407"
+  },
+  "/disney/hoteis/bay-lake-tower": {
+    "name": "Bay Lake Tower at Disney's Contemporary Resort",
+    "title": "Bay Lake Tower at Disney's Contemporary Resort | O Mundo em Cores",
+    "description": "Conheça Bay Lake Tower at Disney's Contemporary Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "4600 North World Drive, Lake Buena Vista, FL 32830-8413"
+  },
+  "/disney/hoteis/boulder-ridge-villas": {
+    "name": "Boulder Ridge Villas at Disney's Wilderness Lodge",
+    "title": "Boulder Ridge Villas at Disney's Wilderness Lodge | O Mundo em Cores",
+    "description": "Conheça Boulder Ridge Villas at Disney's Wilderness Lodge no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "901 Timberline Drive, Lake Buena Vista, FL 32830-8426"
+  },
+  "/disney/hoteis/copper-creek-villas": {
+    "name": "Copper Creek Villas & Cabins at Disney's Wilderness Lodge",
+    "title": "Copper Creek Villas & Cabins at Disney's Wilderness Lodge | O Mundo em Cores",
+    "description": "Conheça Copper Creek Villas & Cabins at Disney's Wilderness Lodge no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "901 Timberline Drive, Lake Buena Vista, FL 32830-8426"
+  },
+  "/disney/hoteis/animal-kingdom-villas-jambo": {
+    "name": "Disney's Animal Kingdom Villas - Jambo House",
+    "title": "Disney's Animal Kingdom Villas - Jambo House | O Mundo em Cores",
+    "description": "Conheça Disney's Animal Kingdom Villas - Jambo House no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "2901 Osceola Parkway, Lake Buena Vista, FL 32830-8410"
+  },
+  "/disney/hoteis/animal-kingdom-villas-kidani": {
+    "name": "Disney's Animal Kingdom Villas - Kidani Village",
+    "title": "Disney's Animal Kingdom Villas - Kidani Village | O Mundo em Cores",
+    "description": "Conheça Disney's Animal Kingdom Villas - Kidani Village no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "3701 Osceola Parkway, Lake Buena Vista, FL 32830-8445"
+  },
+  "/disney/hoteis/beach-club-villas": {
+    "name": "Disney's Beach Club Villas",
+    "title": "Disney's Beach Club Villas | O Mundo em Cores",
+    "description": "Conheça Disney's Beach Club Villas no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1800 Epcot Resorts Boulevard, Lake Buena Vista, FL 32830-8443"
+  },
+  "/disney/hoteis/boardwalk-villas": {
+    "name": "Disney's BoardWalk Villas",
+    "title": "Disney's BoardWalk Villas | O Mundo em Cores",
+    "description": "Conheça Disney's BoardWalk Villas no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "2100 Epcot Resorts Blvd, Lake Buena Vista, FL 32830-8442"
+  },
+  "/disney/hoteis/old-key-west": {
+    "name": "Disney's Old Key West Resort",
+    "title": "Disney's Old Key West Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Old Key West Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1510 North Cove Road, Lake Buena Vista, FL 32830-8421"
+  },
+  "/disney/hoteis/polynesian-villas": {
+    "name": "Disney's Polynesian Villas & Bungalows",
+    "title": "Disney's Polynesian Villas & Bungalows | O Mundo em Cores",
+    "description": "Conheça Disney's Polynesian Villas & Bungalows no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1600 Seven Seas Drive, Lake Buena Vista, FL 32830-8423"
+  },
+  "/disney/hoteis/riviera": {
+    "name": "Disney's Riviera Resort",
+    "title": "Disney's Riviera Resort | O Mundo em Cores",
+    "description": "Conheça Disney's Riviera Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1080 Esplanade Avenue, Lake Buena Vista, FL 32830"
+  },
+  "/disney/hoteis/saratoga-springs": {
+    "name": "Disney's Saratoga Springs Resort & Spa",
+    "title": "Disney's Saratoga Springs Resort & Spa | O Mundo em Cores",
+    "description": "Conheça Disney's Saratoga Springs Resort & Spa no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "1960 Broadway, Lake Buena Vista, FL 32830-8446"
+  },
+  "/disney/hoteis/cabins-fort-wilderness": {
+    "name": "The Cabins at Disney's Fort Wilderness Resort - A Disney Vacation Club Resort",
+    "title": "The Cabins at Disney's Fort Wilderness Resort - A Disney Vacation Club Resort | O Mundo em Cores",
+    "description": "Conheça The Cabins at Disney's Fort Wilderness Resort - A Disney Vacation Club Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "4510 North Fort Wilderness Trail, Lake Buena Vista, FL 32830"
+  },
+  "/disney/hoteis/villas-grand-floridian": {
+    "name": "The Villas at Disney's Grand Floridian Resort & Spa",
+    "title": "The Villas at Disney's Grand Floridian Resort & Spa | O Mundo em Cores",
+    "description": "Conheça The Villas at Disney's Grand Floridian Resort & Spa no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "4401 Floridian Way, Lake Buena Vista, FL 32830-8451"
+  },
+  "/disney/hoteis/campsites-fort-wilderness": {
+    "name": "The Campsites at Disney's Fort Wilderness Resort",
+    "title": "The Campsites at Disney's Fort Wilderness Resort | O Mundo em Cores",
+    "description": "Conheça The Campsites at Disney's Fort Wilderness Resort no Walt Disney World. Confira a apresentação desta hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Campground",
+    "address": "4510 North Fort Wilderness Trail, Lake Buena Vista, FL 32830-8415"
+  },
+  "/universal/hoteis/loews-portofino-bay": {
+    "name": "Loews Portofino Bay Hotel",
+    "title": "Loews Portofino Bay Hotel | O Mundo em Cores",
+    "description": "Conheça Loews Portofino Bay Hotel na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "5601 Universal Blvd, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/hard-rock-hotel": {
+    "name": "Hard Rock Hotel",
+    "title": "Hard Rock Hotel | O Mundo em Cores",
+    "description": "Conheça Hard Rock Hotel na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "5800 Universal Blvd, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/loews-royal-pacific": {
+    "name": "Loews Royal Pacific Resort",
+    "title": "Loews Royal Pacific Resort | O Mundo em Cores",
+    "description": "Conheça Loews Royal Pacific Resort na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "6300 Hollywood Wy, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/helios-grand": {
+    "name": "Universal Helios Grand Hotel",
+    "title": "Universal Helios Grand Hotel | O Mundo em Cores",
+    "description": "Conheça Universal Helios Grand Hotel na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "8505 S Kirkman Rd, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/loews-sapphire-falls": {
+    "name": "Loews Sapphire Falls Resort",
+    "title": "Loews Sapphire Falls Resort | O Mundo em Cores",
+    "description": "Conheça Loews Sapphire Falls Resort na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "6601 Adventure Wy, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/aventura": {
+    "name": "Universal Aventura Hotel",
+    "title": "Universal Aventura Hotel | O Mundo em Cores",
+    "description": "Conheça Universal Aventura Hotel na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "6725 Adventure Wy, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/cabana-bay": {
+    "name": "Universal Cabana Bay Beach Resort",
+    "title": "Universal Cabana Bay Beach Resort | O Mundo em Cores",
+    "description": "Conheça Universal Cabana Bay Beach Resort na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "6550 Adventure Wy, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/stella-nova": {
+    "name": "Universal Stella Nova Resort",
+    "title": "Universal Stella Nova Resort | O Mundo em Cores",
+    "description": "Conheça Universal Stella Nova Resort na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "4500 Epic Blvd, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/terra-luna": {
+    "name": "Universal Terra Luna Resort",
+    "title": "Universal Terra Luna Resort | O Mundo em Cores",
+    "description": "Conheça Universal Terra Luna Resort na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "5500 Epic Blvd, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/endless-summer-surfside": {
+    "name": "Universal Endless Summer Resort – Surfside Inn and Suites",
+    "title": "Universal Endless Summer Resort – Surfside Inn and Suites | O Mundo em Cores",
+    "description": "Conheça Universal Endless Summer Resort – Surfside Inn and Suites na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "7000 Universal Blvd, Orlando, FL 32819, EUA"
+  },
+  "/universal/hoteis/endless-summer-dockside": {
+    "name": "Universal Endless Summer Resort – Dockside Inn and Suites",
+    "title": "Universal Endless Summer Resort – Dockside Inn and Suites | O Mundo em Cores",
+    "description": "Conheça Universal Endless Summer Resort – Dockside Inn and Suites na Universal Orlando. Veja informações de hospedagem e planeje sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "7125 Universal Blvd, Orlando, FL 32819, EUA"
+  },
+  "/club-med-neve/tomamu-hokkaido": {
+    "name": "Club Med Tomamu Hokkaido",
+    "title": "Club Med Tomamu Hokkaido | O Mundo em Cores",
+    "description": "Conheça Club Med Tomamu Hokkaido em Japão. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Tomamu, Hokkaido, Japão"
+  },
+  "/club-med-neve/hokkaido-sahoro": {
+    "name": "Club Med Hokkaido Sahoro",
+    "title": "Club Med Hokkaido Sahoro | O Mundo em Cores",
+    "description": "Conheça Club Med Hokkaido Sahoro em Japão. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Sahoro, Hokkaido, Japão"
+  },
+  "/club-med-neve/kiroro-grand": {
+    "name": "Club Med Kiroro Grand",
+    "title": "Club Med Kiroro Grand | O Mundo em Cores",
+    "description": "Conheça Club Med Kiroro Grand em Japão. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Kiroro, Hokkaido, Japão"
+  },
+  "/club-med-neve/kiroro-peak": {
+    "name": "Club Med Kiroro Peak",
+    "title": "Club Med Kiroro Peak | O Mundo em Cores",
+    "description": "Conheça Club Med Kiroro Peak em Japão. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Kiroro, Hokkaido, Japão"
+  },
+  "/club-med-neve/yabuli": {
+    "name": "Club Med Yabuli",
+    "title": "Club Med Yabuli | O Mundo em Cores",
+    "description": "Conheça Club Med Yabuli em China. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Yabuli, Heilongjiang, China"
+  },
+  "/club-med-neve/beidahu": {
+    "name": "Club Med Beidahu",
+    "title": "Club Med Beidahu | O Mundo em Cores",
+    "description": "Conheça Club Med Beidahu em China. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Beidahu, Jilin, China"
+  },
+  "/club-med-neve/changbaishan": {
+    "name": "Club Med Changbaishan",
+    "title": "Club Med Changbaishan | O Mundo em Cores",
+    "description": "Conheça Club Med Changbaishan em China. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Changbaishan, Jilin, região de Changbaishan, China"
+  },
+  "/club-med-neve/pragelato-sestriere": {
+    "name": "Club Med Pragelato Sestriere",
+    "title": "Club Med Pragelato Sestriere | O Mundo em Cores",
+    "description": "Conheça Club Med Pragelato Sestriere em Itália. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Pragelato, Piemonte, Alpes italianos, Itália"
+  },
+  "/club-med-neve/saint-moritz-roi-soleil": {
+    "name": "Club Med Saint-Moritz Roi Soleil",
+    "title": "Club Med Saint-Moritz Roi Soleil | O Mundo em Cores",
+    "description": "Conheça Club Med Saint-Moritz Roi Soleil em Suíça. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Saint-Moritz, Engadina, Alpes suíços, Suíça"
+  },
+  "/club-med-neve/quebec-charlevoix": {
+    "name": "Club Med Québec Charlevoix",
+    "title": "Club Med Québec Charlevoix | O Mundo em Cores",
+    "description": "Conheça Club Med Québec Charlevoix em Canadá. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Petite-Rivière-Saint-François, Charlevoix, Québec, Canadá"
+  },
+  "/club-med-neve/alpe-d-huez": {
+    "name": "Club Med Alpe d'Huez",
+    "title": "Club Med Alpe d'Huez | O Mundo em Cores",
+    "description": "Conheça Club Med Alpe d'Huez em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Alpe d'Huez, Isère, Alpes franceses, França"
+  },
+  "/club-med-neve/grand-massif-samoens-morillon": {
+    "name": "Club Med Grand Massif Samoëns Morillon",
+    "title": "Club Med Grand Massif Samoëns Morillon | O Mundo em Cores",
+    "description": "Conheça Club Med Grand Massif Samoëns Morillon em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Samoëns, Haute-Savoie, Alpes franceses, França"
+  },
+  "/club-med-neve/la-plagne-2100": {
+    "name": "Club Med La Plagne 2100",
+    "title": "Club Med La Plagne 2100 | O Mundo em Cores",
+    "description": "Conheça Club Med La Plagne 2100 em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "La Plagne, Savoie, Alpes franceses, França"
+  },
+  "/club-med-neve/la-rosiere": {
+    "name": "Club Med La Rosière",
+    "title": "Club Med La Rosière | O Mundo em Cores",
+    "description": "Conheça Club Med La Rosière em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "La Rosière, Savoie, Alpes franceses, França"
+  },
+  "/club-med-neve/les-arcs-panorama": {
+    "name": "Club Med Les Arcs Panorama",
+    "title": "Club Med Les Arcs Panorama | O Mundo em Cores",
+    "description": "Conheça Club Med Les Arcs Panorama em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Les Arcs, Savoie, Alpes franceses, França"
+  },
+  "/club-med-neve/peisey-vallandry": {
+    "name": "Club Med Peisey-Vallandry",
+    "title": "Club Med Peisey-Vallandry | O Mundo em Cores",
+    "description": "Conheça Club Med Peisey-Vallandry em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Peisey-Vallandry, Savoie, Alpes franceses, França"
+  },
+  "/club-med-neve/les-chalets-de-grand-massif-samoens-morillon": {
+    "name": "Apartamentos-Chalés de Grand Massif Samoëns Morillon",
+    "title": "Apartamentos-Chalés de Grand Massif Samoëns Morillon | O Mundo em Cores",
+    "description": "Conheça Apartamentos-Chalés de Grand Massif Samoëns Morillon em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Samoëns, Haute-Savoie, Alpes franceses, França"
+  },
+  "/club-med-neve/serre-chevalier": {
+    "name": "Club Med Serre Chevalier",
+    "title": "Club Med Serre Chevalier | O Mundo em Cores",
+    "description": "Conheça Club Med Serre Chevalier em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Serre Chevalier, Alpes do Sul, França"
+  },
+  "/club-med-neve/tignes": {
+    "name": "Club Med Tignes",
+    "title": "Club Med Tignes | O Mundo em Cores",
+    "description": "Conheça Club Med Tignes em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Tignes Val Claret, Savoia, Alpes franceses, França"
+  },
+  "/club-med-neve/val-d-isere": {
+    "name": "Club Med Val d'Isère",
+    "title": "Club Med Val d'Isère | O Mundo em Cores",
+    "description": "Conheça Club Med Val d'Isère em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Val d'Isère, Savoia, Alpes franceses, França"
+  },
+  "/club-med-neve/val-thorens-sensations": {
+    "name": "Club Med Val Thorens Sensations",
+    "title": "Club Med Val Thorens Sensations | O Mundo em Cores",
+    "description": "Conheça Club Med Val Thorens Sensations em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Val Thorens, Savoia, Alpes franceses, França"
+  },
+  "/club-med-neve/valmorel": {
+    "name": "Club Med Valmorel",
+    "title": "Club Med Valmorel | O Mundo em Cores",
+    "description": "Conheça Club Med Valmorel em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Valmorel, Tarentaise, Savoia, França"
+  },
+  "/club-med-neve/les-chalets-de-valmorel": {
+    "name": "Apartamentos-Chalés de Valmorel",
+    "title": "Apartamentos-Chalés de Valmorel | O Mundo em Cores",
+    "description": "Conheça Apartamentos-Chalés de Valmorel em França. Confira informações sobre férias na neve e solicite sua viagem com a O Mundo em Cores.",
+    "type": "Hotel",
+    "address": "Valmorel, Tarentaise, Savoia, França"
+  },
+  "/circuitos/leste-europeu-premium-2026": {
+    "name": "Leste Europeu Premium",
+    "title": "Leste Europeu Premium | O Mundo em Cores",
+    "description": "Explore Leste Europeu Premium. Conheça o roteiro, os serviços apresentados e solicite uma viagem personalizada com a O Mundo em Cores.",
+    "type": "TouristTrip"
+  },
+  "/circuitos/grupo-japao-2027": {
+    "name": "Grupo Japão 2027",
+    "title": "Grupo Japão 2027 | O Mundo em Cores",
+    "description": "Explore Grupo Japão 2027. Conheça o roteiro, os serviços apresentados e solicite uma viagem personalizada com a O Mundo em Cores.",
+    "type": "TouristTrip"
+  },
+  "/circuitos/orlando-magica-janeiro-2027": {
+    "name": "Orlando Mágica · Janeiro 2027",
+    "title": "Orlando Mágica · Janeiro 2027 | O Mundo em Cores",
+    "description": "Explore Orlando Mágica · Janeiro 2027. Conheça o roteiro, os serviços apresentados e solicite uma viagem personalizada com a O Mundo em Cores.",
+    "type": "TouristTrip"
+  },
+  "/circuitos/orlando-teen-janeiro-2027": {
+    "name": "Orlando Mágica Teen · Janeiro 2027",
+    "title": "Orlando Mágica Teen · Janeiro 2027 | O Mundo em Cores",
+    "description": "Explore Orlando Mágica Teen · Janeiro 2027. Conheça o roteiro, os serviços apresentados e solicite uma viagem personalizada com a O Mundo em Cores.",
+    "type": "TouristTrip"
+  },
+  "/circuitos/orlando-teen-julho-2027": {
+    "name": "Orlando Mágica Teen · Julho 2027",
+    "title": "Orlando Mágica Teen · Julho 2027 | O Mundo em Cores",
+    "description": "Explore Orlando Mágica Teen · Julho 2027. Conheça o roteiro, os serviços apresentados e solicite uma viagem personalizada com a O Mundo em Cores.",
+    "type": "TouristTrip"
+  },
+  "/circuitos/orlando-magica-janeiro-2028": {
+    "name": "Orlando Mágica · Janeiro 2028",
+    "title": "Orlando Mágica · Janeiro 2028 | O Mundo em Cores",
+    "description": "Explore Orlando Mágica · Janeiro 2028. Conheça o roteiro, os serviços apresentados e solicite uma viagem personalizada com a O Mundo em Cores.",
+    "type": "TouristTrip"
+  },
+  "/circuitos/orlando-teen-janeiro-2028": {
+    "name": "Orlando Mágica Teen · Janeiro 2028",
+    "title": "Orlando Mágica Teen · Janeiro 2028 | O Mundo em Cores",
+    "description": "Explore Orlando Mágica Teen · Janeiro 2028. Conheça o roteiro, os serviços apresentados e solicite uma viagem personalizada com a O Mundo em Cores.",
+    "type": "TouristTrip"
+  },
+  "/circuitos/orlando-teen-julho-2028": {
+    "name": "Orlando Mágica Teen · Julho 2028",
+    "title": "Orlando Mágica Teen · Julho 2028 | O Mundo em Cores",
+    "description": "Explore Orlando Mágica Teen · Julho 2028. Conheça o roteiro, os serviços apresentados e solicite uma viagem personalizada com a O Mundo em Cores.",
+    "type": "TouristTrip"
+  },
+  "/cruzeiros/royal-caribbean/harmony-of-the-seas": {
+    "name": "Harmony of the Seas",
+    "title": "Harmony of the Seas | O Mundo em Cores",
+    "description": "Conheça Harmony of the Seas, da Royal Caribbean International. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/msc/msc-virtuosa": {
+    "name": "MSC Virtuosa",
+    "title": "MSC Virtuosa | O Mundo em Cores",
+    "description": "Conheça MSC Virtuosa, da MSC Cruzeiros. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/msc/msc-divina": {
+    "name": "MSC Divina",
+    "title": "MSC Divina | O Mundo em Cores",
+    "description": "Conheça MSC Divina, da MSC Cruzeiros. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/msc/msc-musica": {
+    "name": "MSC Musica",
+    "title": "MSC Musica | O Mundo em Cores",
+    "description": "Conheça MSC Musica, da MSC Cruzeiros. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/msc/msc-splendida": {
+    "name": "MSC Splendida",
+    "title": "MSC Splendida | O Mundo em Cores",
+    "description": "Conheça MSC Splendida, da MSC Cruzeiros. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/msc/msc-seaview": {
+    "name": "MSC Seaview",
+    "title": "MSC Seaview | O Mundo em Cores",
+    "description": "Conheça MSC Seaview, da MSC Cruzeiros. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/costa/costa-diadema": {
+    "name": "Costa Diadema",
+    "title": "Costa Diadema | O Mundo em Cores",
+    "description": "Conheça Costa Diadema, da Costa Cruzeiros. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/costa/costa-serena": {
+    "name": "Costa Serena",
+    "title": "Costa Serena | O Mundo em Cores",
+    "description": "Conheça Costa Serena, da Costa Cruzeiros. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/ncl/norwegian-luna": {
+    "name": "Norwegian Luna",
+    "title": "Norwegian Luna | O Mundo em Cores",
+    "description": "Conheça Norwegian Luna, da Norwegian Cruise Line. Explore as informações do navio e solicite seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service",
+    "sitemap": false
+  },
+  "/cruzeiros/disney-cruise-line/disney-magic": {
+    "name": "Disney Magic",
+    "title": "Disney Magic | O Mundo em Cores",
+    "description": "Conheça Disney Magic, da Disney Cruise Line. Explore as informações do navio e planeje seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/disney-cruise-line/disney-wonder": {
+    "name": "Disney Wonder",
+    "title": "Disney Wonder | O Mundo em Cores",
+    "description": "Conheça Disney Wonder, da Disney Cruise Line. Explore as informações do navio e planeje seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/disney-cruise-line/disney-dream": {
+    "name": "Disney Dream",
+    "title": "Disney Dream | O Mundo em Cores",
+    "description": "Conheça Disney Dream, da Disney Cruise Line. Explore as informações do navio e planeje seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/disney-cruise-line/disney-fantasy": {
+    "name": "Disney Fantasy",
+    "title": "Disney Fantasy | O Mundo em Cores",
+    "description": "Conheça Disney Fantasy, da Disney Cruise Line. Explore as informações do navio e planeje seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/disney-cruise-line/disney-wish": {
+    "name": "Disney Wish",
+    "title": "Disney Wish | O Mundo em Cores",
+    "description": "Conheça Disney Wish, da Disney Cruise Line. Explore as informações do navio e planeje seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/disney-cruise-line/disney-treasure": {
+    "name": "Disney Treasure",
+    "title": "Disney Treasure | O Mundo em Cores",
+    "description": "Conheça Disney Treasure, da Disney Cruise Line. Explore as informações do navio e planeje seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/disney-cruise-line/disney-destiny": {
+    "name": "Disney Destiny",
+    "title": "Disney Destiny | O Mundo em Cores",
+    "description": "Conheça Disney Destiny, da Disney Cruise Line. Explore as informações do navio e planeje seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  },
+  "/cruzeiros/disney-cruise-line/disney-adventure": {
+    "name": "Disney Adventure",
+    "title": "Disney Adventure | O Mundo em Cores",
+    "description": "Conheça Disney Adventure, da Disney Cruise Line. Explore as informações do navio e planeje seu cruzeiro com a O Mundo em Cores.",
+    "type": "Service"
+  }
+}

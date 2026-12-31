@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MUNDO_ORIGIN, isMundoSeoHost } from "@/lib/mundoSeo";
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Search } from "lucide-react";
@@ -21,7 +22,8 @@ export default function AgencyBlogPage({ info }: { info: AgencyDomainInfo }) {
   const name = agencyDisplayName(info);
   const comingSoon = resolveSiteProfile(info.hostname).key === "bagagemNaMaoOfficial" &&
     !q && !category && page === 1 && data?.total === 0 && !data.featured && data.items.length === 0;
-  const canonical = `https://${info.hostname}/blog${page > 1 ? `?pagina=${page}` : ""}`;
+  const mundo = isMundoSeoHost(info.hostname);
+  const canonical = `${mundo ? MUNDO_ORIGIN : `https://${info.hostname}`}/blog${page > 1 ? `?pagina=${page}` : ""}`;
 
   const href = (p: Record<string, string | number | null>) => {
     const next = new URLSearchParams(params);
@@ -40,6 +42,8 @@ export default function AgencyBlogPage({ info }: { info: AgencyDomainInfo }) {
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         {(q || category) && <meta name="robots" content="noindex,follow" />}
+        {mundo && !q && !category && <meta name="robots" content={data ? "index, follow" : "noindex, follow"} />}
+        {mundo && <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: `Blog | ${name}`, url: canonical, publisher: { "@type": "TravelAgency", name, url: `${MUNDO_ORIGIN}/` } })}</script>}
       </Helmet>
       <header className="max-w-2xl space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Blog</p>

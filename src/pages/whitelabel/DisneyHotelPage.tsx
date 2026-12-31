@@ -10,6 +10,7 @@ import { getDisneyHotel, KIND_LABEL, OFFICIAL_CATEGORY_LABEL } from "@/component
 import { DISNEY_HOTEL_BENEFITS } from "@/components/landing/disney/content";
 import { useDisneyPreviewRequest } from "@/hooks/useDisneyPreviewRequest";
 import { useNoindex } from "@/hooks/useNoindex";
+import { mundoSeoPage } from "@/lib/mundoSeo";
 import { agencyContextHref } from "@/lib/agencyContextLink";
 import type { AgencyDomainInfo } from "@/lib/agencyDomains";
 
@@ -25,14 +26,15 @@ export default function DisneyHotelPage({ info }: { info: AgencyDomainInfo }) {
   const { slug = "" } = useParams();
   const hotel = useMemo(() => getDisneyHotel(slug), [slug]);
   const { submit, simulated } = useDisneyPreviewRequest(info.hostname);
-  useNoindex();
+  const pilot = !!mundoSeoPage(info.hostname, `/disney/hoteis/${slug}`);
+  useNoindex(!pilot);
   // O título da agência é aplicado pelo layout pai depois deste efeito; adiamos para o nome do hotel prevalecer.
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (!hotel) return;
+    if (!hotel || pilot) return;
     const t = window.setTimeout(() => { document.title = `${hotel.name} · ${info.agency_name ?? "Disney"}`; }, 0);
     return () => window.clearTimeout(t);
-  }, [hotel, info.agency_name]);
+  }, [hotel, info.agency_name, pilot]);
 
   const onSubmitQuote = useCallback(async (req: HotelQuoteRequest) => {
     if (!hotel) return;

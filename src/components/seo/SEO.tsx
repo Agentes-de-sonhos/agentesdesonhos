@@ -8,6 +8,7 @@ import {
   absoluteUrl,
 } from "@/lib/seo";
 import { canonicalAgencyHost } from "@/lib/agencySharePreview";
+import { mundoSeoPage, MUNDO_ORIGIN, MUNDO_SITE_NAME, mundoPageJsonLd } from "@/lib/mundoSeo";
 
 function isPlatformHost(host: string): boolean {
   return host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")
@@ -38,6 +39,8 @@ interface SEOProps {
   imageAlt?: string;
   /** MIME type of the share image. */
   imageType?: string;
+  /** The tenant router owns metadata for registered pilot routes. */
+  pilotOwner?: boolean;
 }
 
 /**
@@ -58,9 +61,26 @@ export function SEO({
   siteName = SITE_NAME,
   imageAlt = "Agentes de Sonhos — Plataforma para agentes de viagens",
   imageType = "image/png",
+  pilotOwner = false,
 }: SEOProps) {
   const location = useLocation();
   const pathname = location?.pathname ?? "/";
+  // Existing page-level SEO must agree with the pilot owner, not overwrite it.
+  const pilot = typeof window !== "undefined" ? mundoSeoPage(window.location.hostname, pathname) : null;
+  if (pilot && !pilotOwner && pathname.replace(/\/+$/, "") !== "/xcaret") return null;
+  if (pilot) {
+    title = pilot.title;
+    description = pilot.description;
+    canonical = pilot.canonical;
+    exactTitle = true;
+    siteName = MUNDO_SITE_NAME;
+    if (pathname.replace(/\/+$/, "") !== "/xcaret") {
+      jsonLd = jsonLd ?? mundoPageJsonLd(pathname);
+      image = `${MUNDO_ORIGIN}/og/share-mundo.jpg`;
+      imageAlt = "Logotipo O Mundo em Cores";
+      imageType = "image/jpeg";
+    }
+  }
   const finalTitle = title && exactTitle
     ? title
     : title

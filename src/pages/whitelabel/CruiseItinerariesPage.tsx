@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { mundoSeoPage } from '@/lib/mundoSeo';
 import type { AgencyDomainInfo } from '@/lib/agencyDomains';
 import { seasonItineraries, seasonMonthLabel } from '@/lib/cruiseShips/seasonItineraries';
 import { emptyItineraryFilters, filterSeasonItineraries, type ItineraryFilters } from '@/lib/cruiseShips/seasonItineraryFilters';
@@ -10,7 +11,7 @@ export default function CruiseItinerariesPage({ info }: { info: AgencyDomainInfo
   const [filters, setFilters] = useState<ItineraryFilters>(emptyItineraryFilters);
   const [limit, setLimit] = useState(12);
   const results = useMemo(() => filterSeasonItineraries(options, filters), [options, filters]);
-  useEffect(() => { document.title = `Roteiros de cruzeiros 2026/2027 · ${info.agency_name || 'Sua agência'}`; window.scrollTo(0, 0); }, [info.agency_name]);
+  useEffect(() => { if (!mundoSeoPage(info.hostname, '/cruzeiros/temporada-brasileira-2026-2027/roteiros')) document.title = `Roteiros de cruzeiros 2026/2027 · ${info.agency_name || 'Sua agência'}`; window.scrollTo(0, 0); }, [info.agency_name, info.hostname]);
   const unique = (values: string[]) => [...new Set(values)].sort((a,b) => a.localeCompare(b, 'pt-BR', { numeric: true }));
   const fields: { key: keyof ItineraryFilters; label: string; values: string[]; labelFor?: (value: string) => string }[] = [
     { key: 'company', label: 'Companhia', values: unique(options.map(o => o.ship.lineSlug)), labelFor: v => options.find(o => o.ship.lineSlug === v)!.ship.lineName },

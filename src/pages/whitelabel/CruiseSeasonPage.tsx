@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { mundoSeoPage } from '@/lib/mundoSeo';
 import { Link } from 'react-router-dom';
 import type { AgencyDomainInfo } from '@/lib/agencyDomains';
 import { agencyContextHref } from '@/lib/agencyContextLink';
@@ -29,7 +30,7 @@ export default function CruiseSeasonPage({info, assistantOnly = false}:{info:Age
  const chosen=choice?.sailings[0];
  const travelersValid=Number.isInteger(adults)&&adults>=1&&adults<=20&&ages.every(a=>/^(?:[0-9]|1[0-7])$/.test(a));
  const valid=validCruiseQuote({name,phone,email:'',period:prefs.month,adults,children:ages.length,ages:ages.join(','),cabin:'',consent});
- useEffect(()=>{document.title=`${assistantOnly ? 'Qual cruzeiro combina com você?' : 'Cruzeiros Brasil 2026–2027'} · ${info.agency_name || 'Sua agência'}`;window.scrollTo(0,0);},[info.agency_name,assistantOnly]);
+ useEffect(()=>{if(!mundoSeoPage(info.hostname, assistantOnly ? '/cruzeiros/encontre-seu-cruzeiro' : '/cruzeiros/temporada-brasileira-2026-2027')) document.title=`${assistantOnly ? 'Qual cruzeiro combina com você?' : 'Cruzeiros Brasil 2026–2027'} · ${info.agency_name || 'Sua agência'}`;window.scrollTo(0,0);},[info.agency_name,info.hostname,assistantOnly]);
  const advance=(n:number)=>{setStep(n);setSelected('');reset();requestAnimationFrame(()=>heading.current?.focus());};
  const seasonLabel='Cruzeiros · Temporada brasileira 2026/2027'; const seasonDestination=choice?.ship.shipName||'Temporada brasileira 2026/2027';
  const seasonSummary=[`Temporada brasileira 2026/2027`, `Período: ${periodLabel(prefs.month)}`,`Embarque: ${prefs.port||'Flexível'}`,`Duração: ${prefs.duration==='short'?'3 a 5 noites':prefs.duration==='week'?'6 a 7 noites':prefs.duration==='long'?'8 noites ou mais':'Flexível'}`,`Passageiros: ${adults} adultos e ${ages.length} crianças${ages.length?' (idades na viagem: '+ages.join(', ')+')':''}`,`Preferências: ${prefs.interests.join(', ')||'Quero orientação'}`,`Interesse: ${choice?.ship.shipName||'Ajuda para escolher'}`,chosen?`Exemplo apresentado: ${dateLabel(chosen.date)} · ${chosen.n} noites · ${chosen.ports.join(' → ')} (disponibilidade a confirmar)`:''].filter(Boolean).join(' | ');

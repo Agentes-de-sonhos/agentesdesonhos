@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { MUNDO_ORIGIN, isMundoSeoHost } from "@/lib/mundoSeo";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { toast } from "sonner";
@@ -20,7 +21,7 @@ export default function AgencyBlogPostPage({ info }: { info: AgencyDomainInfo })
   const { slug } = useParams<{ slug: string }>();
   const { data, isLoading } = usePublicBlogPost(info.hostname, slug);
 
-  if (isLoading) return <div className="flex min-h-[60vh] items-center justify-center"><AgencyBrandSpinner size="lg" /></div>;
+  if (isLoading) return <div className="flex min-h-[60vh] items-center justify-center">{isMundoSeoHost(info.hostname) && <Helmet><meta name="robots" content="noindex, follow" /></Helmet>}<AgencyBrandSpinner size="lg" /></div>;
   if (!data) {
     return (
       <div className="min-h-[60vh] p-10 text-center">
@@ -36,7 +37,8 @@ export default function AgencyBlogPostPage({ info }: { info: AgencyDomainInfo })
 function Article({ info, data }: { info: AgencyDomainInfo; data: PublicBlogPost }) {
   const { post, related, settings } = data;
   const name = agencyDisplayName(info);
-  const url = `https://${info.hostname}/blog/${post.slug}`;
+  const mundo = isMundoSeoHost(info.hostname);
+  const url = `${mundo ? MUNDO_ORIGIN : `https://${info.hostname}`}/blog/${post.slug}`;
   const title = post.seo_title || post.title;
   const description = post.seo_description || post.excerpt;
   const jsonLd = useMemo(
@@ -67,6 +69,7 @@ function Article({ info, data }: { info: AgencyDomainInfo; data: PublicBlogPost 
   return (
     <>
       <Helmet>
+        {mundo && <meta name="robots" content="index, follow" />}
         <title>{`${title} | ${name}`}</title>
         {description && <meta name="description" content={description} />}
         <link rel="canonical" href={url} />

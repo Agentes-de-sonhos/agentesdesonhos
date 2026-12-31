@@ -1,5 +1,5 @@
 import { isAgencySearchExcluded } from "./agencySearchExclusions";
-import { mundoSeoPage } from "./mundoSeo";
+import { mundoSeoPage, isMundoSeoHost } from "./mundoSeo";
 /**
  * Etapa 4 — URLs amigáveis por slug no host COMPARTILHADO de sites.
  *
@@ -235,5 +235,8 @@ export function shouldNoindexAgencyPath(
   const clean = (internalPath || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
   if (isAgencySearchExcluded(browserHostname, clean)) return true;
   if (mundoSeoPage(browserHostname, clean)) return false;
+  // Dynamic pages own their final robots decision after the public lookup;
+  // unknown, expired and unpublished records still render noindex.
+  if (isMundoSeoHost(browserHostname) && (clean === "/blog" || /^\/(?:ofertas|blog)\/[^/]+$/.test(clean))) return false;
   return !INDEXABLE_INTERNAL_PATHS.includes(clean);
 }

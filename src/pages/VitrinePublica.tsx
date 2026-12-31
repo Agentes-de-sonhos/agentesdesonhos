@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { mundoSeoPage } from "@/lib/mundoSeo";
 import { BrandText } from "@/components/ui/brand-text";
 import { setOgMeta, GENERIC_PUBLIC_META } from "@/lib/ogMeta";
 import { useParams } from "react-router-dom";
@@ -35,7 +36,7 @@ export default function VitrinePublica({
   const [tracked, setTracked] = useState(false);
 
   useEffect(() => {
-    if (!secondary) setOgMeta(GENERIC_PUBLIC_META.showcase);
+    if (!secondary && !mundoSeoPage(window.location.hostname, window.location.pathname)) setOgMeta(GENERIC_PUBLIC_META.showcase);
     if (showcase && !tracked && (!secondary || items.length > 0)) {
       trackEvent(showcase.id, "page_view");
       setTracked(true);

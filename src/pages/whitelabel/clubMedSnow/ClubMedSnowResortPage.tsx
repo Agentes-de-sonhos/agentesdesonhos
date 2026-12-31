@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
+import { mundoSeoPage } from "@/lib/mundoSeo";
 import { CalendarDays, CableCar, Check, Mountain, Plus, Snowflake, Star } from "lucide-react";
 import { HotelDetailsView } from "@/components/hotel-page/HotelDetailsView";
 import type { HotelPageData, HotelQuoteRequest } from "@/components/hotel-page/types";
@@ -70,7 +71,7 @@ export default function ClubMedSnowResortPage({ info, slugOverride }: { info: Ag
   const { data: g } = useClubMedSnowPlaces(r?.slug);
   const { submit } = useAgencySiteRequest(info.hostname);
 
-  useEffect(() => { if (r) document.title = `${r.name} · ${info.agency_name ?? "Club Med na neve"}`; window.scrollTo(0, 0); }, [r, info.agency_name]);
+  useEffect(() => { if (r && !mundoSeoPage(info.hostname, `${CLUB_MED_SNOW_BASE}/${slug}`)) document.title = `${r.name} · ${info.agency_name ?? "Club Med na neve"}`; window.scrollTo(0, 0); }, [r, info.agency_name, info.hostname, slug]);
 
   const hotel: HotelPageData | null = useMemo(() => r && ({
     slug: r.slug,

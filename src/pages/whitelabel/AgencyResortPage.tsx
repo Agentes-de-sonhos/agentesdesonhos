@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
+import { mundoSeoPage } from "@/lib/mundoSeo";
 import { HotelDetailsView } from "@/components/hotel-page/HotelDetailsView";
 import { getResortPage } from "@/components/hotel-page/resortsCatalog";
 import type { HotelPageData, HotelQuoteRequest } from "@/components/hotel-page/types";
@@ -31,9 +32,10 @@ export default function AgencyResortPage({ info, slug: slugProp, resolve = getRe
   const { submit } = useAgencySiteRequest(info.hostname);
 
   useEffect(() => {
-    if (hotel) document.title = `${hotel.name} · ${info.agency_name ?? "Resorts"}`;
+    const hotelPath = backHref === "/universal" ? `/universal/hoteis/${slug}` : `${backHref}/${slug}`;
+    if (hotel && !mundoSeoPage(info.hostname, hotelPath)) document.title = `${hotel.name} · ${info.agency_name ?? "Resorts"}`;
     window.scrollTo(0, 0);
-  }, [hotel, info.agency_name]);
+  }, [hotel, info.agency_name, info.hostname, backHref, slug]);
 
   /** Serviço, destino e resumo: iguais no pedido avulso e no item da cesta. */
   const tripRequest = useCallback((req: HotelQuoteRequest) => {

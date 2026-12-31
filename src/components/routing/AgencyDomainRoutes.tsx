@@ -275,7 +275,7 @@ function AgencyDomainRoutesInner({ info, onStartupReady }: { info: AgencyDomainI
 
   return (
       <AgencySitePasswordGate info={info} onPasswordScreenReady={onStartupReady}>
-        <MundoSEO hostname={info.hostname} />
+        <MundoSEO hostname={info.hostname} phone={info.phone} />
         <Routes>
           {/* Home em construção: página isolada, SEM cabeçalho/menu/rodapé do site. */}
           {construction && (
