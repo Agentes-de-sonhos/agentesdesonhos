@@ -7,7 +7,7 @@ const q = [
   { id: "b", trip_title: "Orlando", destination: "EUA", client_name: "Bruno" },
 ] as any[];
 
-describe("gerar / vincular orçamento", () => {
+describe("inserir / vincular orçamento", () => {
   it("busca por título, cliente, destino e número", () => {
     expect(searchLinkableQuotes(q, "paris").map((x) => x.id)).toEqual(["a"]);
     expect(searchLinkableQuotes(q, "bruno").map((x) => x.id)).toEqual(["b"]);
@@ -17,7 +17,6 @@ describe("gerar / vincular orçamento", () => {
   it("menu renomeado e vínculo por quotes.opportunity_id restrito à agência", () => {
     const card = readFileSync("src/components/crm/OpportunityCard.tsx", "utf-8");
     const dlg = readFileSync("src/components/crm/LinkQuoteToOpportunityDialog.tsx", "utf-8");
-    expect(card).toContain("Gerar / vincular orçamento");
     expect(card).toContain("onGenerateNew={handleCreateQuote}");
     expect(dlg).toContain('.eq("user_id", agencyOwnerId)');
     expect(dlg).toContain('.is("opportunity_id", null)');

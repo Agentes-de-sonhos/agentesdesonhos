@@ -1,5 +1,5 @@
 /**
- * "Gerar / vincular orçamento" do card de Oportunidades.
+ * "Inserir / vincular orçamento" do card de Oportunidades.
  * Vínculo usa a relação existente `quotes.opportunity_id`; a lista vem de
  * useImportableQuotes (filtrada pelo titular da agência + RLS).
  */
@@ -93,6 +93,7 @@ export function LinkQuoteToOpportunityDialog({ open, onOpenChange, opportunityId
       } as any);
       qc.invalidateQueries({ queryKey: ["opportunities"] });
       qc.invalidateQueries({ queryKey: ["importable-quotes"] });
+      qc.invalidateQueries({ queryKey: ["quotes"] });
       qc.invalidateQueries({ queryKey: ["opportunity-history"] });
       toast.success("Orçamento vinculado à oportunidade");
       close(false);
@@ -107,7 +108,7 @@ export function LinkQuoteToOpportunityDialog({ open, onOpenChange, opportunityId
     <Dialog open={open} onOpenChange={close}>
       <DialogContent className="flex max-h-[90dvh] w-[calc(100vw-1.5rem)] max-w-lg flex-col rounded-lg">
         <DialogHeader>
-          <DialogTitle>{mode === "choose" ? "Gerar / vincular orçamento" : "Vincular orçamento existente"}</DialogTitle>
+          <DialogTitle>{mode === "choose" ? "Inserir / vincular orçamento" : "Vincular orçamento existente"}</DialogTitle>
           <DialogDescription>
             {mode === "choose"
               ? "Escolha como deseja associar um orçamento a esta oportunidade."
@@ -119,7 +120,7 @@ export function LinkQuoteToOpportunityDialog({ open, onOpenChange, opportunityId
           <div className="grid gap-3">
             <Button variant="outline" className="h-auto justify-start gap-3 py-3"
               onClick={() => { close(false); onGenerateNew(); }}>
-              <FilePlus2 className="h-5 w-5" /> Gerar novo orçamento
+              <FilePlus2 className="h-5 w-5" /> Inserir novo orçamento
             </Button>
             <Button variant="outline" className="h-auto justify-start gap-3 py-3" onClick={() => setMode("link")}>
               <Link2 className="h-5 w-5" /> Vincular orçamento existente

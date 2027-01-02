@@ -31,6 +31,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useOpportunityFollowups, type FollowupDraft } from "@/hooks/useOpportunityFollowups";
 import type { Opportunity } from "@/types/crm";
 import { ClientSelector } from "@/components/shared/ClientSelector";
+import { OpportunityDestinations } from "./OpportunityDestinations";
 import { OpportunityRequestedServices } from "./OpportunityRequestedServices";
 import { TripDatePicker, parseYMD, toYMD } from "@/components/whitelabel/TripDatePicker";
 
@@ -83,7 +84,7 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
   const { isMaster } = usePermissions();
   const { data: teamMembers = [] } = useTeamMembers();
   const { createOpportunity, updateOpportunity, updateStage, isCreating } = useOpportunities();
-  const { followups: existingFollowups, syncFollowups, isSyncing } =
+  const { followups: existingFollowups, syncFollowups, isSyncing, isLoading: remindersLoading, loadError: remindersError } =
     useOpportunityFollowups(opportunity?.id);
   const bookingSectionRef = useRef<HTMLDivElement | null>(null);
 
@@ -96,11 +97,13 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
     return () => window.clearTimeout(t);
   }, [focusSection, opportunity?.id]);
 
+  const [pendingDestination, setPendingDestination] = useState(!!prefill?.destination && !opportunity);
+  const [periodMode, setPeriodMode] = useState<"range" | "outbound" | "return">(opportunity?.end_date && !opportunity?.start_date ? "return" : "range");
   const [followupDrafts, setFollowupDrafts] = useState<FollowupDraft[]>([]);
   const hydratedForIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!opportunity?.id) return;
+    if (!opportunity?.id || remindersLoading || remindersError) return;
     // Hydrate drafts only once per opportunity id. Otherwise, after the user
     // deletes a follow-up locally, a refetch that returns fewer rows would
     // re-run this effect and — via the legacy fallback below — reinsert a
@@ -119,20 +122,22 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
       // Legacy single follow-up date — preload as first draft (no id, will be created)
       setFollowupDrafts([{ follow_up_date: opportunity.follow_up_date, note: "" }]);
       hydratedForIdRef.current = opportunity.id;
+    } else {
+      hydratedForIdRef.current = opportunity.id;
     }
-  }, [opportunity?.id, existingFollowups]);
+  }, [opportunity?.id, existingFollowups, remindersLoading, remindersError]);
 
   const form = useForm<FormData>({
     resolver: zodResolver(opportunitySchema),
     defaultValues: {
       client_id: opportunity?.client_id || "",
-      destination: opportunity?.destination || prefill?.destination || "",
+      destination: opportunity?.destination || "",
       start_date: parseLocalDateSafe(opportunity?.start_date ?? prefill?.start_date ?? undefined) || undefined,
       end_date: parseLocalDateSafe(opportunity?.end_date ?? prefill?.end_date ?? undefined) || undefined,
       adults_count: opportunity?.adults_count ?? opportunity?.passengers_count ?? prefill?.adults_count ?? 1,
       children_count: opportunity?.children_count ?? prefill?.children_count ?? 0,
       children_ages: opportunity?.children_ages ?? [],
-      estimated_value: opportunity?.estimated_value || prefill?.estimated_value || 0,
+      estimated_value: opportunity?.manual_estimated_value ?? opportunity?.estimated_value ?? prefill?.estimated_value ?? 0,
       notes: opportunity?.notes || prefill?.notes || "",
       assigned_team_member_id: opportunity?.assigned_team_member_id || "__owner__",
     },
@@ -150,14 +155,18 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
   }, [clients, prefill, opportunity]);
 
   const handleSubmit = async (data: FormData) => {
+    if (pendingDestination) {
+      form.setError("destination", { message: "Selecione a cidade digitada na lista ou limpe a busca." });
+      return;
+    }
     const totalPassengers = (data.adults_count || 0) + (data.children_count || 0);
     const validDrafts = followupDrafts.filter((d) => d.follow_up_date);
-    const firstDate = validDrafts[0]?.follow_up_date;
+    const firstDate = validDrafts.map((d) => d.follow_up_date).sort()[0];
     const payload = {
       client_id: data.client_id,
       destination: data.destination,
-      start_date: data.start_date ? format(data.start_date, "yyyy-MM-dd") : undefined,
-      end_date: data.end_date ? format(data.end_date, "yyyy-MM-dd") : undefined,
+      start_date: data.start_date ? format(data.start_date, "yyyy-MM-dd") : null,
+      end_date: data.end_date ? format(data.end_date, "yyyy-MM-dd") : null,
       adults_count: data.adults_count,
       children_count: data.children_count,
       children_ages: (data.children_ages || [])
@@ -171,7 +180,7 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
       // undefined) when all drafts were removed, otherwise the key is stripped
       // from the JSON payload and the column keeps its stale value — causing
       // the deleted follow-up to reappear on reopen.
-      follow_up_date: firstDate ?? null,
+      ...(opportunity && !remindersLoading && hydratedForIdRef.current === opportunity.id ? { follow_up_date: firstDate ?? null } : {}),
     };
 
     // Somente a conta proprietária pode definir/alterar o responsável.
@@ -184,7 +193,8 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
 
     let opportunityId = opportunity?.id;
     if (opportunity) {
-      await updateOpportunity({ id: opportunity.id, ...payload });
+      const { estimated_value, ...rest } = payload;
+      await updateOpportunity({ id: opportunity.id, ...rest, ...(opportunity.linked_quote_id ? {} : { estimated_value }) });
     } else {
       const created: any = await new Promise((resolve, reject) => {
         createOpportunity(payload, {
@@ -207,7 +217,7 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
       }
     }
 
-    if (opportunityId) {
+    if (opportunity && opportunityId && !remindersLoading && hydratedForIdRef.current === opportunity.id) {
       await syncFollowups({ opportunity_id: opportunityId, drafts: validDrafts });
     }
     onSuccess();
@@ -276,7 +286,7 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
               <FormItem className="md:col-span-2">
                 <FormLabel>Destino *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Paris, França" {...field} />
+                  <OpportunityDestinations value={field.value} onChange={field.onChange} onPendingChange={setPendingDestination} initialSearch={!opportunity ? prefill?.destination || "" : ""} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -320,21 +330,32 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
             render={({ field }) => (
               <FormItem className="flex flex-col md:col-span-2">
                 <FormControl>
+                  <div className="space-y-3">
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Tipo de período">
+                    {([['range', 'Ida e volta'], ['outbound', 'Só ida'], ['return', 'Só volta']] as const).map(([mode, label]) =>
+                      <Button key={mode} type="button" size="sm" variant={periodMode === mode ? "default" : "outline"} aria-pressed={periodMode === mode}
+                        onClick={() => {
+                          setPeriodMode(mode);
+                          if (mode === "outbound") form.setValue("end_date", undefined, { shouldDirty: true });
+                          if (mode === "return") form.setValue("start_date", undefined, { shouldDirty: true });
+                        }}>{label}</Button>)}
+                  </div>
                   <TripDatePicker
                     id="opportunity-trip-period"
                     label="Período da viagem"
-                    mode="range"
+                    mode={periodMode === "range" ? "range" : "single"}
                     labelVariant="form"
                     dateFormat="short"
                     allowClear
-                    placeholder="Selecione ida e volta"
-                    start={toYMD(field.value)}
+                    placeholder={periodMode === "range" ? "Selecione ida e volta" : periodMode === "return" ? "Selecione a volta" : "Selecione a ida"}
+                    start={toYMD(periodMode === "return" ? form.watch("end_date") : field.value)}
                     end={toYMD(form.watch("end_date"))}
                     onChange={({ start, end }) => {
-                      field.onChange(parseYMD(start));
-                      form.setValue("end_date", parseYMD(end), { shouldDirty: true });
+                      field.onChange(periodMode === "return" ? undefined : parseYMD(start));
+                      form.setValue("end_date", parseYMD(periodMode === "return" ? start : periodMode === "range" ? end : ""), { shouldDirty: true });
                     }}
                   />
+                  </div>
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -411,14 +432,15 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
             name="estimated_value"
             render={({ field }) => (
               <FormItem className="md:col-span-2">
-                <FormLabel>Valor Estimado (R$)</FormLabel>
+                <FormLabel>Valor do orçamento ({opportunity?.site_offer_currency || "R$"})</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
                     min={0}
                     step="0.01"
                     placeholder="0"
-                    value={field.value === 0 || field.value === undefined ? "" : field.value}
+                    readOnly={!!opportunity?.linked_quote_id || opportunity?.quote_value_unavailable}
+                    value={opportunity?.linked_quote_id ? opportunity.estimated_value : field.value === 0 || field.value === undefined ? "" : field.value}
                     onChange={(e) => {
                       const v = e.target.value;
                       field.onChange(v === "" ? 0 : parseFloat(v) || 0);
@@ -426,23 +448,24 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
                     onFocus={(e) => e.target.select()}
                   />
                 </FormControl>
+                <p className="text-xs text-muted-foreground">{opportunity?.linked_quote_id ? "Valor do orçamento vinculado mais recente. Altere o valor no próprio orçamento." : opportunity?.quote_value_unavailable ? "Não foi possível consultar o orçamento vinculado. Feche e abra novamente para tentar." : "Opcional. Preencha quando houver um valor disponível."}</p>
                 <FormMessage />
               </FormItem>
             )}
           />
         </div>
 
-        <div className="space-y-3 rounded-lg border border-border/50 bg-muted/20 p-3">
+        {opportunity && <div className="space-y-3 rounded-lg border border-border/50 bg-muted/20 p-3">
           <div className="flex items-center justify-between">
-            <FormLabel className="text-sm">Follow-ups</FormLabel>
+            <FormLabel className="text-sm">Lembretes</FormLabel>
             <Button type="button" variant="outline" size="sm" onClick={addFollowup}>
               <Plus className="h-3.5 w-3.5 mr-1" /> Adicionar
             </Button>
           </div>
 
-          {followupDrafts.length === 0 ? (
+          {remindersError ? <p role="alert" className="text-sm text-destructive">Não foi possível carregar os lembretes. Feche e abra a oportunidade para tentar novamente.</p> : followupDrafts.length === 0 ? (
             <p className="text-xs text-muted-foreground">
-              Nenhum follow-up. Clique em "Adicionar" para programar lembretes para este cliente.
+              Nenhum lembrete. Clique em "Adicionar" para programar lembretes para este cliente.
             </p>
           ) : (
             followupDrafts.map((draft, index) => {
@@ -489,13 +512,13 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
                       variant="ghost"
                       size="icon"
                       onClick={() => removeDraft(index)}
-                      aria-label="Remover follow-up"
+                      aria-label="Remover lembrete"
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </div>
                   <Textarea
-                    placeholder="O que será feito neste follow-up?"
+                    placeholder="O que deseja lembrar?"
                     value={draft.note}
                     onChange={(e) => updateDraft(index, { note: e.target.value })}
                     rows={2}
@@ -504,7 +527,7 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
               );
             })
           )}
-        </div>
+        </div>}
 
         <FormField
           control={form.control}
@@ -526,7 +549,7 @@ export function OpportunityForm({ opportunity, onSuccess, onCancel, focusSection
           <Button type="button" variant="outline" onClick={onCancel}>
             Cancelar
           </Button>
-          <Button type="submit" disabled={isCreating || isSyncing}>
+          <Button type="submit" disabled={isCreating || isSyncing || (!!opportunity && (!!remindersError || remindersLoading || opportunity.quote_value_unavailable))}>
             {opportunity ? "Salvar" : "Criar"}
           </Button>
         </div>

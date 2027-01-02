@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import { awardGamificationPoints, POINTS_CONFIG } from "@/lib/gamification";
 import type { Client, Opportunity, OpportunityStage, SalesGoal, ClientStatus } from "@/types/crm";
 import { ensurePermission, ensureStagePermission, denyAction } from "@/hooks/usePermissions";
+import { withOpportunityQuoteValue, type OpportunityQuoteValue } from "@/lib/opportunityQuoteValue";
 import { logTeamAction } from "@/lib/audit";
 
 export function useClients() {
@@ -373,12 +374,35 @@ export function useOpportunities() {
     enabled: !!user && !!agencyOwnerId,
   });
 
+  const { data: linkedQuotes = [], isLoading: quotesLoading, error: quoteValuesError } = useQuery({
+    queryKey: ["quotes", "opportunity-values", agencyOwnerId, user?.id],
+    enabled: !!user && !!agencyOwnerId,
+    staleTime: 2 * 60 * 1000,
+    refetchOnWindowFocus: false,
+    queryFn: async () => {
+      const rows: OpportunityQuoteValue[] = [];
+      let offset = 0;
+      while (true) {
+        const { data, error } = await supabase.from("quotes")
+          .select("id, opportunity_id, total_amount, currency, created_at")
+          .eq("user_id", agencyOwnerId!).not("opportunity_id", "is", null)
+          .order("created_at", { ascending: false }).order("id", { ascending: false })
+          .range(offset, offset + 499);
+        if (error) throw error;
+        if (!data?.length) break;
+        rows.push(...data as OpportunityQuoteValue[]);
+        offset += data.length;
+      }
+      return rows;
+    },
+  });
+
   const createOpportunityMutation = useMutation({
     mutationFn: async (data: {
       client_id: string;
       destination: string;
-      start_date?: string;
-      end_date?: string;
+      start_date?: string | null;
+      end_date?: string | null;
       passengers_count: number;
       adults_count: number;
       children_count: number;
@@ -641,8 +665,9 @@ export function useOpportunities() {
   });
 
   return {
-    opportunities,
-    isLoading,
+    opportunities: opportunities.map((o) => ({ ...withOpportunityQuoteValue(o, linkedQuotes), quote_value_unavailable: !!quoteValuesError })),
+    isLoading: isLoading || quotesLoading,
+    quoteValuesError,
     createOpportunity: createOpportunityMutation.mutateAsync,
     updateOpportunity: updateOpportunityMutation.mutateAsync,
     updateStage: updateStageMutation.mutateAsync,

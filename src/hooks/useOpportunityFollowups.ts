@@ -42,7 +42,7 @@ export function useOpportunityFollowups(opportunityId?: string) {
   const { agencyOwnerId } = useAgencyOwnerId();
   const queryClient = useQueryClient();
 
-  const { data: followups = [], isLoading } = useQuery({
+  const { data: followups = [], isLoading, error: loadError } = useQuery({
     queryKey: ["opportunity-followups", opportunityId, agencyOwnerId, user?.id],
     queryFn: async () => {
       if (!opportunityId) return [];
@@ -187,14 +187,44 @@ export function useOpportunityFollowups(opportunityId?: string) {
       triggerGoogleCalendarSync();
     },
     onError: (err: any) => {
-      console.error("Erro ao salvar follow-ups:", err);
-      toast.error("Erro ao salvar follow-ups");
+      console.error("Erro ao salvar lembretes:", err);
+      toast.error("Erro ao salvar lembretes");
     },
   });
 
+  const createMutation = useMutation({
+    mutationFn: async (draft: { id: string; opportunity_id: string; follow_up_date: string; note: string }) => {
+      if (!user || !agencyOwnerId) throw new Error("Sessão indisponível");
+      const current = await supabase.from("opportunities").select("follow_up_date")
+        .eq("id", draft.opportunity_id).eq("user_id", agencyOwnerId).single();
+      if (current.error) throw current.error;
+      const { error } = await supabase.from("opportunity_followups" as any).upsert({
+        ...draft, user_id: agencyOwnerId, note: draft.note || null,
+      }, { onConflict: "id" });
+      if (error) throw error;
+      // Keep the existing card's reminder badge synchronized, without replacing any other reminders.
+      const earliest = await supabase.from("opportunity_followups" as any).select("follow_up_date")
+        .eq("opportunity_id", draft.opportunity_id).order("follow_up_date", { ascending: true }).limit(1).single();
+      if (earliest.error) throw earliest.error;
+      const update = await supabase.from("opportunities").update({ follow_up_date: [current.data.follow_up_date, (earliest.data as any).follow_up_date].filter(Boolean).sort()[0] })
+        .eq("id", draft.opportunity_id).eq("user_id", agencyOwnerId);
+      if (update.error) throw update.error;
+    },
+    onSuccess: (_, draft) => {
+      for (const key of ["opportunity-followups", "all-followups", "agenda-followups", "agency-events", "opportunities"]) {
+        queryClient.invalidateQueries({ queryKey: key === "opportunity-followups" ? [key, draft.opportunity_id] : [key] });
+      }
+      triggerGoogleCalendarSync();
+    },
+    onError: () => toast.error("Não foi possível salvar o lembrete. Tente novamente."),
+  });
+
   return {
+    createFollowup: createMutation.mutateAsync,
+    isCreatingFollowup: createMutation.isPending,
     followups,
     isLoading,
+    loadError,
     syncFollowups: syncMutation.mutateAsync,
     isSyncing: syncMutation.isPending,
   };

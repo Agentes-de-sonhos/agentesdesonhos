@@ -71,6 +71,10 @@ export interface Opportunity {
   children_count: number;
   children_ages?: number[] | null;
   estimated_value: number;
+  /** Read-only quote projection; never persisted into the opportunity row. */
+  manual_estimated_value?: number;
+  linked_quote_id?: string;
+  quote_value_unavailable?: boolean;
   site_offer_booking_id?: string | null;
   site_package_next_action?: string | null;
   site_offer_booking_status?: import("./travelFile").TravelFileStatus | null;

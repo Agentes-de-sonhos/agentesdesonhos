@@ -78,6 +78,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { CreateOpportunityReminderDialog } from "./CreateOpportunityReminderDialog";
 import { OpportunityForm } from "./OpportunityForm";
 import { LinkQuoteToOpportunityDialog } from "./LinkQuoteToOpportunityDialog";
 import { OpportunityHistoryDialog } from "./OpportunityHistoryDialog";
@@ -174,6 +175,7 @@ export function OpportunityCard({
   const [showHistory, setShowHistory] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [showQuickNote, setShowQuickNote] = useState(false);
+  const [showReminder, setShowReminder] = useState(false);
   const [showLabels, setShowLabels] = useState(false);
   const [showEditClient, setShowEditClient] = useState(false);
 
@@ -500,12 +502,16 @@ export function OpportunityCard({
                 <DropdownMenuItem onClick={() => setShowLabels(true)}>
                   <Tag className="mr-2 h-4 w-4" /> Etiquetas
                 </DropdownMenuItem>
+                {canEditOpp && <DropdownMenuItem onClick={() => setShowReminder(true)}>
+                  <Calendar className="mr-2 h-4 w-4" /> Criar lembrete
+                </DropdownMenuItem>}
+                <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => setShowHistory(true)}>
                   <History className="mr-2 h-4 w-4" /> Histórico
                 </DropdownMenuItem>
                 {showGenerateQuote && (
                   <DropdownMenuItem onClick={() => setShowQuoteChoice(true)} disabled={isCheckingLink}>
-                    <FileText className="mr-2 h-4 w-4" /> Gerar / vincular orçamento
+                    <FileText className="mr-2 h-4 w-4" /> Inserir / vincular orçamento
                   </DropdownMenuItem>
                 )}
                 {showGenerateWallet && (
@@ -551,6 +557,8 @@ export function OpportunityCard({
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Calendar className="h-3.5 w-3.5" />
                 <span>
+                  {opportunity.start_date && !opportunity.end_date && "Ida: "}
+                  {opportunity.end_date && !opportunity.start_date && "Volta: "}
                   {opportunity.start_date &&
                     format(parseLocalDate(opportunity.start_date), "dd/MM", { locale: ptBR })}
                   {opportunity.start_date && opportunity.end_date && " → "}
@@ -585,12 +593,12 @@ export function OpportunityCard({
                     <TooltipTrigger>
                       <AlertTriangle className="h-3.5 w-3.5 text-destructive" />
                     </TooltipTrigger>
-                    <TooltipContent>Follow-up atrasado!</TooltipContent>
+                    <TooltipContent>Lembrete atrasado!</TooltipContent>
                   </Tooltip>
                 )}
               </div>
               <span className="text-sm font-bold text-foreground">
-                {formatCurrency(opportunity.estimated_value, opportunity.site_offer_currency ?? "BRL")}
+                {opportunity.quote_value_unavailable ? "Valor indisponível" : opportunity.estimated_value > 0 || opportunity.linked_quote_id ? formatCurrency(opportunity.estimated_value, opportunity.site_offer_currency ?? "BRL") : "Valor não informado"}
               </span>
             </div>
 
@@ -621,6 +629,8 @@ export function OpportunityCard({
           </div>
         </CardContent>
       </Card>
+
+      {showReminder && <CreateOpportunityReminderDialog opportunityId={opportunity.id} onClose={() => setShowReminder(false)} />}
 
       <LinkQuoteToOpportunityDialog
         open={showQuoteChoice}

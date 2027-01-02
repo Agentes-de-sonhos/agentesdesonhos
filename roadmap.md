@@ -143,3 +143,9 @@
 - [x] Aplicar metadados e indexação isolados; preservar páginas privadas e outras agências.
 - [x] Testar inventário, navegação e metadados no navegador com respostas simuladas, sem publicar ou enviar solicitações.
 - [ ] Publicar e acompanhar descoberta no Google: aguarda autorização e acesso ao Search Console.
+
+## Gestão de oportunidades
+- [x] Selecionar múltiplas cidades e permitir ida e volta, só ida ou só volta.
+- [x] Mostrar valor do orçamento vinculado mais recente e manter preenchimento opcional sem orçamento; valor manual preservado.
+- [x] Mover criação de lembrete para o cartão e padronizar nomes de lembretes e orçamento.
+- [x] Conferir regras (19 testes), telas desktop/mobile e envio de lembrete simulado; compilação OK, sem registros reais ou publicação.

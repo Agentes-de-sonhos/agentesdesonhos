@@ -26,6 +26,13 @@ vi.mock("./../components/crm/OpportunityRequestedServices", () => ({
   OpportunityRequestedServices: () => null,
 }));
 
+vi.mock("@/components/ui/PlacesAutocomplete", () => ({
+  PlacesAutocomplete: ({ value, onChange, onPlaceSelect, placeholder }: any) => <div>
+    <input placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
+    <button type="button" onClick={() => onPlaceSelect({ name: value, secondary: "Flórida, Estados Unidos" })}>selecionar cidade</button>
+  </div>,
+}));
+
 import { OpportunityForm } from "@/components/crm/OpportunityForm";
 
 const openPeriod = () => fireEvent.click(screen.getByLabelText("Período da viagem", { selector: "button" }));
@@ -66,6 +73,7 @@ describe("Oportunidade — Período da viagem", () => {
     render(<OpportunityForm onSuccess={() => {}} onCancel={() => {}} />);
     fireEvent.click(screen.getByText("escolher cliente"));
     fireEvent.change(screen.getByPlaceholderText("Paris, França"), { target: { value: "Orlando" } });
+    fireEvent.click(screen.getByText("selecionar cidade"));
     openPeriod();
     clickDay(10);
     clickDay(17);
@@ -81,6 +89,7 @@ describe("Oportunidade — Período da viagem", () => {
     render(<OpportunityForm onSuccess={() => {}} onCancel={() => {}} />);
     fireEvent.click(screen.getByText("escolher cliente"));
     fireEvent.change(screen.getByPlaceholderText("Paris, França"), { target: { value: "Orlando" } });
+    fireEvent.click(screen.getByText("selecionar cidade"));
     openPeriod();
     clickDay(12);
     clickDay(12);
@@ -94,11 +103,12 @@ describe("Oportunidade — Período da viagem", () => {
     render(<OpportunityForm onSuccess={() => {}} onCancel={() => {}} />);
     fireEvent.click(screen.getByText("escolher cliente"));
     fireEvent.change(screen.getByPlaceholderText("Paris, França"), { target: { value: "Orlando" } });
+    fireEvent.click(screen.getByText("selecionar cidade"));
     fireEvent.click(screen.getByRole("button", { name: "Criar" }));
     await waitFor(() => expect(createOpportunity).toHaveBeenCalled());
     const payload = (createOpportunity.mock.calls[0] as any[])[0];
-    expect(payload.start_date).toBeUndefined();
-    expect(payload.end_date).toBeUndefined();
+    expect(payload.start_date).toBeNull();
+    expect(payload.end_date).toBeNull();
   });
 
   it("edição carrega as duas datas existentes e permite limpar o período", async () => {
@@ -119,8 +129,8 @@ describe("Oportunidade — Período da viagem", () => {
     fireEvent.click(screen.getByRole("button", { name: "Limpar período" }));
     fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
     await waitFor(() => expect(updateOpportunity).toHaveBeenCalled());
-    expect((updateOpportunity.mock.calls[0] as any[])[0].start_date).toBeUndefined();
-    expect((updateOpportunity.mock.calls[0] as any[])[0].end_date).toBeUndefined();
+    expect((updateOpportunity.mock.calls[0] as any[])[0].start_date).toBeNull();
+    expect((updateOpportunity.mock.calls[0] as any[])[0].end_date).toBeNull();
   });
 
   it("edição com somente start_date mantém a ida e permite completar a volta", async () => {
@@ -144,5 +154,50 @@ describe("Oportunidade — Período da viagem", () => {
     const payload = (updateOpportunity.mock.calls[0] as any[])[0];
     expect(payload.start_date).toBe("2026-10-18");
     expect(payload.end_date).toBe("2026-10-25");
+  });
+
+  it.each(["Só ida", "Só volta"])("salva %s com a outra data vazia", async (mode) => {
+    render(<OpportunityForm onSuccess={() => {}} onCancel={() => {}} />);
+    fireEvent.click(screen.getByText("escolher cliente"));
+    fireEvent.change(screen.getByPlaceholderText("Paris, França"), { target: { value: "Orlando" } });
+    fireEvent.click(screen.getByText("selecionar cidade"));
+    fireEvent.click(screen.getByRole("button", { name: mode }));
+    openPeriod(); clickDay(10);
+    fireEvent.click(screen.getByRole("button", { name: "Criar" }));
+    await waitFor(() => expect(createOpportunity).toHaveBeenCalled());
+    const payload = createOpportunity.mock.calls[0][0];
+    expect(mode === "Só ida" ? payload.start_date : payload.end_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(mode === "Só ida" ? payload.end_date : payload.start_date).toBeNull();
+  });
+
+  it("não salva texto livre digitado como destino", async () => {
+    render(<OpportunityForm onSuccess={() => {}} onCancel={() => {}} />);
+    fireEvent.click(screen.getByText("escolher cliente"));
+    fireEvent.change(screen.getByPlaceholderText("Paris, França"), { target: { value: "cidade inventada" } });
+    fireEvent.click(screen.getByRole("button", { name: "Criar" }));
+    await screen.findByText("Destino é obrigatório");
+    expect(createOpportunity).not.toHaveBeenCalled();
+  });
+
+  it("salva várias cidades selecionadas e não cria lembretes na criação", async () => {
+    render(<OpportunityForm onSuccess={() => {}} onCancel={() => {}} />);
+    fireEvent.click(screen.getByText("escolher cliente"));
+    fireEvent.change(screen.getByPlaceholderText("Paris, França"), { target: { value: "Orlando" } });
+    fireEvent.click(screen.getByText("selecionar cidade"));
+    fireEvent.change(screen.getByPlaceholderText("Adicionar outra cidade"), { target: { value: "Miami" } });
+    fireEvent.click(screen.getByText("selecionar cidade"));
+    fireEvent.click(screen.getByRole("button", { name: "Criar" }));
+    await waitFor(() => expect(createOpportunity).toHaveBeenCalled());
+    expect(createOpportunity.mock.calls[0][0].destination).toBe("Orlando, Miami");
+    expect(syncFollowups).not.toHaveBeenCalled();
+    expect(createOpportunity.mock.calls[0][0].estimated_value).toBe(0);
+  });
+
+  it("não sobrescreve valor manual ao editar oportunidade com orçamento vinculado", async () => {
+    render(<OpportunityForm opportunity={{ id: "o3", client_id: "c1", destination: "Orlando", estimated_value: 20000, manual_estimated_value: 500, linked_quote_id: "q1" } as any} onSuccess={() => {}} onCancel={() => {}} />);
+    expect(screen.getByDisplayValue("20000")).toHaveAttribute("readonly");
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+    await waitFor(() => expect(updateOpportunity).toHaveBeenCalled());
+    expect(updateOpportunity.mock.calls[0][0]).not.toHaveProperty("estimated_value");
   });
 });

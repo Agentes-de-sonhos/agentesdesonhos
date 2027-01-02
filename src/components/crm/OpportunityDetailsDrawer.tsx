@@ -53,10 +53,10 @@ interface OpportunityDetailsDrawerProps {
   onEdit?: () => void;
 }
 
-function formatCurrency(value: number) {
+function formatCurrency(value: number, currency = "BRL") {
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",
-    currency: "BRL",
+    currency: /^[A-Z]{3}$/.test(currency) ? currency : "BRL",
   }).format(value || 0);
 }
 
@@ -308,11 +308,11 @@ export function OpportunityDetailsDrawer({
                   accent="bg-sky-500/10 text-sky-600"
                 />
               )}
-              {opportunity.estimated_value > 0 && (
+              {(opportunity.estimated_value > 0 || opportunity.linked_quote_id || opportunity.quote_value_unavailable) && (
                 <SummaryCard
                   icon={DollarSign}
-                  label="Valor estimado"
-                  value={formatCurrency(opportunity.estimated_value)}
+                  label="Valor do orçamento"
+                  value={opportunity.quote_value_unavailable ? "Valor indisponível" : formatCurrency(opportunity.estimated_value, opportunity.site_offer_currency ?? "BRL")}
                   accent="bg-amber-500/10 text-amber-600"
                 />
               )}
@@ -363,7 +363,7 @@ export function OpportunityDetailsDrawer({
                 )}
               {opportunity.follow_up_date && (
                 <InfoRow
-                  label="Próximo follow-up"
+                  label="Próximo lembrete"
                   value={
                     parseDateOnly(opportunity.follow_up_date)
                       ? format(
@@ -399,7 +399,7 @@ export function OpportunityDetailsDrawer({
           {/* SECTION 3 — Follow-ups */}
           <section>
             <SectionTitle icon={CalendarClock}>
-              Histórico de Follow-ups
+              Histórico de lembretes
               {sortedFollowups.length > 0 && (
                 <Badge variant="secondary" className="ml-2 text-[10px]">
                   {sortedFollowups.length}
@@ -408,7 +408,7 @@ export function OpportunityDetailsDrawer({
             </SectionTitle>
             {sortedFollowups.length === 0 ? (
               <p className="text-sm text-muted-foreground py-2">
-                Nenhum follow-up agendado para esta oportunidade.
+                Nenhum lembrete agendado para esta oportunidade.
               </p>
             ) : (
               <div className="relative pl-5 border-l-2 border-border space-y-3">
