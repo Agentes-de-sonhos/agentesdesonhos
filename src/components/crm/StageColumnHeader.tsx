@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { MoreHorizontal, ChevronsRightLeft, Pencil, Copy, Trash2, Palette, GripVertical, Check, X, Plus } from "lucide-react";
+import { MoreHorizontal, ChevronsRightLeft, Pencil, Copy, Trash2, Palette, GripVertical, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -34,7 +34,6 @@ interface Props {
   onChangeColor: (color: StageColor) => void | Promise<void>;
   onDuplicate: () => void | Promise<void>;
   onRequestDelete: () => void;
-  onQuickAdd?: () => void;
   isProtected?: boolean;
   canEdit?: boolean;
   onCollapse?: () => void;
@@ -51,7 +50,6 @@ export function StageColumnHeader({
   onChangeColor,
   onDuplicate,
   onRequestDelete,
-  onQuickAdd,
   isProtected,
   canEdit = true,
   onCollapse,
@@ -161,22 +159,6 @@ export function StageColumnHeader({
             <span className="px-1 text-sm font-medium tabular-nums text-muted-foreground" aria-label={`${count} cartões`}>
               {count}
             </span>
-            {onQuickAdd && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={onQuickAdd}
-                    className={cn("h-6 w-6", tokens.text)}
-                    aria-label="Nova oportunidade"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>Nova oportunidade</TooltipContent>
-              </Tooltip>
-            )}
             {overdueCount > 0 && (
               <Tooltip>
                 <TooltipTrigger asChild>

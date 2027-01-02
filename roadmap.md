@@ -149,3 +149,8 @@
 - [x] Mostrar valor do orçamento vinculado mais recente e manter preenchimento opcional sem orçamento; valor manual preservado.
 - [x] Mover criação de lembrete para o cartão e padronizar nomes de lembretes e orçamento.
 - [x] Conferir regras (19 testes), telas desktop/mobile e envio de lembrete simulado; compilação OK, sem registros reais ou publicação.
+
+## Nomes de etapas e atalhos do funil
+- [x] Atualizar nomes padrão para contas novas e 187 contas com CRM vazio; 426 etapas de funis utilizados/personalizados conferidas sem alteração.
+- [x] Retirar o + do título da primeira coluna; preservar os dois acessos de criação e o comando por voz.
+- [x] Conferir regras e Vendas arquivadas (20 testes) e atalhos no computador/celular, sem criar oportunidades nem publicar.

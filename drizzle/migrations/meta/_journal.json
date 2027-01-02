@@ -715,6 +715,13 @@
       "when": 1798043217489,
       "tag": "0101_submit_authenticated_trip_cart",
       "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1798920418909,
+      "tag": "0102_crm_new_account_stage_labels",
+      "breakpoints": true
     }
   ]
 }
