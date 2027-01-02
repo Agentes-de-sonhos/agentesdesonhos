@@ -7,8 +7,7 @@ import { titleForPath } from "./routeTitle";
  * Abre um caminho interno em uma NOVA JANELA DENTRO DO SISTEMA (aba do
  * workspace, até 10 janelas de conteúdo), mantendo a janela atual aberta.
  *
- * Quando o usuário não usa o workspace (preferência desligada ou plano sem o
- * recurso), navega normalmente na mesma janela — sem abrir aba do navegador.
+ * Quando o usuário não usa o workspace (preferência desligada), navega normalmente na mesma janela — sem abrir aba do navegador.
  */
 export function useOpenInternalWindow() {
   const workspace = useWorkspace();

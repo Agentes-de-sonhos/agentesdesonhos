@@ -1,6 +1,6 @@
 /**
  * Feature flag for the Workspace (MDI tabs).
- * Available to: admin role, "premium" plan and "fundador" plan.
+ * Available to every authenticated account regardless of role or plan.
  * Default when eligible: ON. The user can opt out in Minha Conta.
  *
  * WorkspaceGate now decides from the real loaded role/plan. The eligibility
@@ -56,8 +56,9 @@ export function getWorkspaceFlag(): boolean {
 }
 
 export function isWorkspaceEligible(
-  role: string | null | undefined,
-  plan: string | null | undefined,
+  _role: string | null | undefined,
+  _plan: string | null | undefined,
 ): boolean {
-  return role === "admin" || plan === "premium" || plan === "fundador" || plan === "promo_grupo_sc";
+  // Authentication and route permissions remain enforced by their own gates.
+  return true;
 }

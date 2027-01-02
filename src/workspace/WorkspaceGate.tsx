@@ -21,8 +21,8 @@ interface Props {
 
 /**
  * Chooses the app's router surface from the real authenticated role/plan, not
- * from the stale localStorage eligibility cache. This keeps admin, Premium and
- * Fundador on the exact same WorkspaceShell whenever the preference is enabled.
+ * from the stale localStorage eligibility cache. All authenticated accounts use the same WorkspaceShell when enabled;
+ * role, plan and permissions still govern the screens each account may access.
  */
 export function WorkspaceGate({ children }: Props) {
   const { user, loading: authLoading } = useAuth();

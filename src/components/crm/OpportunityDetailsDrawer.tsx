@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useOpenInternalWindow } from "@/workspace/useOpenInternalWindow";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
@@ -120,7 +120,7 @@ export function OpportunityDetailsDrawer({
   onOpenChange,
   onEdit,
 }: OpportunityDetailsDrawerProps) {
-  const navigate = useNavigate();
+  const openInternalWindow = useOpenInternalWindow();
   const nav = useAdminNav();
   const { byOpportunity } = useOpportunityLabelAssignments();
   const { followups } = useOpportunityFollowups(opportunity?.id);
@@ -146,7 +146,7 @@ export function OpportunityDetailsDrawer({
   const handleOpenClient = () => {
     if (!client?.id) return;
     onOpenChange(false);
-    navigate(`${nav.crm("clientes")}?client=${client.id}`);
+    openInternalWindow(`${nav.crm("clientes")}?client=${client.id}`, client.name || "Cliente");
   };
 
   const handleEdit = () => {
@@ -160,11 +160,11 @@ export function OpportunityDetailsDrawer({
     b.follow_up_date.localeCompare(a.follow_up_date)
   );
 
-  const nextReminder = [...followups].filter((fu) => fu.follow_up_date >= format(new Date(), "yyyy-MM-dd"))
-    .sort((a, b) => a.follow_up_date.localeCompare(b.follow_up_date))[0];
-  const reminderDate = opportunity.follow_up_date || nextReminder?.follow_up_date;
-  const reminderNote = followups.find((fu) => fu.follow_up_date === reminderDate)?.note;
-  const overdue = reminderDate && reminderDate < format(new Date(), "yyyy-MM-dd");
+  const summaryReminders = [...followups];
+  if (opportunity.follow_up_date && !summaryReminders.some((fu) => fu.follow_up_date === opportunity.follow_up_date)) {
+    summaryReminders.push({ id: "current-reminder", follow_up_date: opportunity.follow_up_date, note: null } as typeof followups[number]);
+  }
+  summaryReminders.sort((a, b) => a.follow_up_date.localeCompare(b.follow_up_date));
   const tabItems = [
     ["summary", "Resumo", FileText], ["information", "Informações", CalendarClock],
     ["reminders", "Lembretes", Calendar], ["notes", "Anotações", StickyNote],
@@ -173,9 +173,9 @@ export function OpportunityDetailsDrawer({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent hideClose className="flex h-[min(860px,calc(100dvh-2rem))] w-[calc(100%-2rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl bg-background p-0 shadow-xl">
+      <DialogContent hideClose className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl bg-background p-0 shadow-xl">
         <DialogClose asChild><Button aria-label="Fechar detalhes da oportunidade" variant="ghost" size="icon" className="absolute right-3 top-3 z-20 h-8 w-8 rounded-full"><X className="h-4 w-4" /></Button></DialogClose>
-        <Tabs key={opportunity.id} value={activeTab} onValueChange={setActiveTab} className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <Tabs key={opportunity.id} value={activeTab} onValueChange={setActiveTab} className="flex min-h-0 min-w-0 flex-col">
         {/* HEADER */}
         <div className="shrink-0 border-b border-border bg-background px-4 pt-5 sm:px-6">
           <DialogHeader className="space-y-3 pr-8 text-left">
@@ -247,7 +247,6 @@ export function OpportunityDetailsDrawer({
                   <Badge key={label.id} className="max-w-full break-words whitespace-normal border-transparent text-white" style={{ backgroundColor: label.color }}>{label.name}</Badge>
                 ))
               )}
-              <Button variant="ghost" size="sm" className="h-7 gap-1.5 text-xs" onClick={() => setActiveTab("labels")}><Tag className="h-3.5 w-3.5" /> Gerenciar etiquetas</Button>
             </div>
           </DialogHeader>
           <div className="-mx-4 mt-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
@@ -256,7 +255,7 @@ export function OpportunityDetailsDrawer({
             </TabsList>
           </div>
         </div>
-        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
+        <div className="min-h-0 min-w-0 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
         <TabsContent value="summary" className="m-0 space-y-5">
 
           {/* SECTION 1 — Resumo da Viagem */}
@@ -309,14 +308,15 @@ export function OpportunityDetailsDrawer({
 
           <div className="grid gap-4 md:grid-cols-2">
             <section className="rounded-xl border border-border p-4">
-              <SectionTitle icon={CalendarClock}>Próximo lembrete</SectionTitle>
-              {reminderDate ? <><p className={cn("text-sm font-semibold", overdue && "text-destructive")}>{overdue && "Lembrete atrasado! · "}{format(parseDateOnly(reminderDate)!, "dd/MM/yyyy", { locale: ptBR })}</p>{reminderNote && <p className="mt-2 line-clamp-3 break-words text-sm text-muted-foreground">{reminderNote}</p>}</> : <p className="text-sm text-muted-foreground">Nenhum lembrete agendado.</p>}
-              <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={() => setActiveTab("reminders")}>Ver lembretes</Button>{can("opportunities.edit") && <Button size="sm" onClick={() => setReminderOpen(true)}>Criar lembrete</Button>}</div>
+              <SectionTitle icon={CalendarClock}>Lembretes</SectionTitle>
+              {summaryReminders.length > 0 ? <div className="space-y-3 divide-y divide-border">{summaryReminders.map((fu) => {
+                const overdue = fu.follow_up_date < format(new Date(), "yyyy-MM-dd");
+                return <div key={fu.id} className="pt-2 first:pt-0"><p className={cn("text-sm font-semibold", overdue && "text-destructive")}>{overdue && "Lembrete atrasado! · "}{format(parseDateOnly(fu.follow_up_date)!, "dd/MM/yyyy", { locale: ptBR })}</p>{fu.note && <p className="mt-1 whitespace-pre-wrap break-words text-sm text-muted-foreground">{fu.note}</p>}</div>;
+              })}</div> : <p className="text-sm text-muted-foreground">Nenhum lembrete agendado.</p>}
             </section>
             <section className="rounded-xl border border-border p-4">
-              <SectionTitle icon={StickyNote}>Última anotação</SectionTitle>
-              <p className="line-clamp-3 whitespace-pre-wrap break-words text-sm text-muted-foreground">{notesLoading ? "Carregando anotações…" : notes[0]?.content || "Nenhuma anotação ainda."}</p>
-              <Button className="mt-3" size="sm" variant="outline" onClick={() => setActiveTab("notes")}>Adicionar anotação</Button>
+              <SectionTitle icon={StickyNote}>Anotações</SectionTitle>
+              {notesLoading ? <p className="text-sm text-muted-foreground">Carregando anotações…</p> : notes.length > 0 ? <div className="space-y-3 divide-y divide-border">{notes.map((note) => <div key={note.id} className="pt-2 first:pt-0">{note.created_at && <p className="mb-1 text-xs text-muted-foreground">{format(new Date(note.created_at), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}</p>}<p className="whitespace-pre-wrap break-words text-sm text-muted-foreground">{note.content}</p></div>)}</div> : <p className="text-sm text-muted-foreground">Nenhuma anotação ainda.</p>}
             </section>
           </div>
           <OpportunitySiteRequests opportunityId={opportunity.id} onNavigate={() => onOpenChange(false)} />
@@ -397,7 +397,6 @@ export function OpportunityDetailsDrawer({
 
         </TabsContent>
         <TabsContent value="reminders" className="m-0">
-          {can("opportunities.edit") && <div className="mb-4 flex justify-end"><Button size="sm" className="gap-2" onClick={() => setReminderOpen(true)}><CalendarClock className="h-4 w-4" />Criar lembrete</Button></div>}
           {/* SECTION 3 — Follow-ups */}
           <section>
             <SectionTitle icon={CalendarClock}>
@@ -455,6 +454,7 @@ export function OpportunityDetailsDrawer({
             )}
           </section>
 
+          {can("opportunities.edit") && <div className="mt-4 flex justify-start"><Button size="sm" className="gap-2" onClick={() => setReminderOpen(true)}><CalendarClock className="h-4 w-4" />Criar lembrete</Button></div>}
         </TabsContent>
         <TabsContent forceMount value="notes" className="m-0 data-[state=inactive]:hidden">
           {/* SECTION 4 — Anotações */}
@@ -469,7 +469,7 @@ export function OpportunityDetailsDrawer({
             <SectionTitle icon={Tag}>Etiquetas da oportunidade</SectionTitle>
             <p className="mb-4 text-sm text-muted-foreground">Selecione as etiquetas desta oportunidade. Em Gerenciar, crie ou edite as etiquetas disponíveis.</p>
             <div className="mb-4 flex flex-wrap gap-2">{appliedLabels.map((label) => <Badge key={label.id} className="border-transparent whitespace-normal break-words text-white" style={{ backgroundColor: label.color }}>{label.name}</Badge>)}{appliedLabels.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma etiqueta aplicada.</p>}</div>
-            <OpportunityLabelPicker opportunityId={opportunity.id} />
+            <OpportunityLabelPicker opportunityId={opportunity.id} externalManagement />
           </section>
         </TabsContent>
         <TabsContent value="reservation" className="m-0 min-w-0 space-y-6">

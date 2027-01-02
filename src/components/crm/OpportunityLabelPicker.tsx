@@ -14,13 +14,16 @@ interface OpportunityLabelPickerProps {
   opportunityId: string;
   /** Optional trigger element. Defaults to a small Tag button */
   trigger?: React.ReactNode;
+  /** Keep label management outside the selection popover in opportunity details. */
+  externalManagement?: boolean;
 }
 
-export function OpportunityLabelPicker({ opportunityId, trigger }: OpportunityLabelPickerProps) {
+export function OpportunityLabelPicker({ opportunityId, trigger, externalManagement = false }: OpportunityLabelPickerProps) {
   const { labels } = useOpportunityLabels();
   const { byOpportunity, assignLabel, unassignLabel } = useOpportunityLabelAssignments();
   const [search, setSearch] = useState("");
   const [view, setView] = useState<"select" | "manage">("select");
+  const [managerOpen, setManagerOpen] = useState(false);
 
   const appliedIds = new Set((byOpportunity[opportunityId] || []).map((l) => l.id));
   const filtered = labels.filter((l) =>
@@ -36,7 +39,8 @@ export function OpportunityLabelPicker({ opportunityId, trigger }: OpportunityLa
   };
 
   return (
-    <Popover>
+    <div className="flex flex-wrap items-center gap-2">
+    <Popover onOpenChange={(open) => { if (open) { setView("select"); setSearch(""); } }}>
       <PopoverTrigger asChild>
         {trigger || (
           <Button size="sm" variant="outline" className="h-7 gap-1.5">
@@ -54,7 +58,7 @@ export function OpportunityLabelPicker({ opportunityId, trigger }: OpportunityLa
           <span className="text-sm font-semibold">
             {view === "select" ? "Etiquetas" : "Gerenciar etiquetas"}
           </span>
-          <Button
+          {!externalManagement && <Button
             size="sm"
             variant="ghost"
             className="h-7 text-xs gap-1"
@@ -67,7 +71,7 @@ export function OpportunityLabelPicker({ opportunityId, trigger }: OpportunityLa
             ) : (
               "Voltar"
             )}
-          </Button>
+          </Button>}
         </div>
 
         {view === "select" ? (
@@ -121,5 +125,14 @@ export function OpportunityLabelPicker({ opportunityId, trigger }: OpportunityLa
         )}
       </PopoverContent>
     </Popover>
+    {externalManagement && <>
+      <Button size="sm" variant="outline" className="h-7 gap-1.5" onClick={() => setManagerOpen(true)}><Settings className="h-3.5 w-3.5" />Gerenciar etiquetas</Button>
+      {managerOpen && <section aria-label="Gerenciar etiquetas" className="w-full rounded-xl border border-border p-3">
+        <div className="mb-2 flex items-center justify-between gap-2"><h4 className="text-sm font-semibold">Gerenciar etiquetas</h4><Button size="sm" variant="ghost" onClick={() => setManagerOpen(false)}>Fechar gerenciamento</Button></div>
+        <p className="mb-2 text-sm text-muted-foreground">Crie e edite as etiquetas da agência. Para vincular à oportunidade, use o botão Etiquetas.</p>
+        <OpportunityLabelsManager />
+      </section>}
+    </>}
+    </div>
   );
 }

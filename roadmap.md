@@ -158,3 +158,8 @@
 ## Janela central de oportunidade
 - [x] Organizar seis abas, cabeçalho persistente e resumo com lembrete/anotação; manter pedidos do site nos dois locais e reservas intactas.
 - [x] Conferir abas, edição, etiquetas, lembretes e anotações no computador/celular com dados simulados, 12 testes aprovados; sem registros reais ou publicação.
+
+## Refinamento da janela e abas para todos
+- [x] Ajustar altura, resumo sem ações, lembretes, gestão de etiquetas e abertura do cliente em aba interna.
+- [x] Liberar dez abas para todas as contas, mantendo permissões e preferência.
+- [x] Conferir 38 testes e janela no computador/celular, sem registros reais nem publicação.
