@@ -219,7 +219,42 @@ export function useOpportunityFollowups(opportunityId?: string) {
     onError: () => toast.error("Não foi possível salvar o lembrete. Tente novamente."),
   });
 
+  // Mutate just one reminder; never replace the full history from a stale list.
+  const changeMutation = useMutation({
+    mutationFn: async (draft: { id: string; opportunity_id: string; original_date: string; follow_up_date?: string; note?: string; remove?: boolean }) => {
+      if (!user || !agencyOwnerId) throw new Error("Sessão indisponível");
+      const current = await supabase.from("opportunities").select("follow_up_date")
+        .eq("id", draft.opportunity_id).eq("user_id", agencyOwnerId).single();
+      if (current.error) throw current.error;
+      if (!draft.remove && !draft.follow_up_date) throw new Error("Informe a data do lembrete");
+      const table = supabase.from("opportunity_followups" as any);
+      const operation = draft.remove ? table.delete() : table.update({ follow_up_date: draft.follow_up_date, note: draft.note?.trim() || null });
+      const changed = await operation.eq("id", draft.id).eq("opportunity_id", draft.opportunity_id)
+        .eq("user_id", agencyOwnerId).select("id");
+      if (changed.error) throw changed.error;
+      if (!draft.remove && !(changed.data as any[])?.length) throw new Error("Lembrete não encontrado");
+      const earliest = await supabase.from("opportunity_followups" as any).select("follow_up_date")
+        .eq("opportunity_id", draft.opportunity_id).order("follow_up_date", { ascending: true }).limit(1).maybeSingle();
+      if (earliest.error) throw earliest.error;
+      // Retain a legacy standalone reminder, but not the old date of the changed row.
+      const standalone = current.data.follow_up_date === draft.original_date ? null : current.data.follow_up_date;
+      const next = [standalone, (earliest.data as any)?.follow_up_date].filter(Boolean).sort()[0] || null;
+      const updated = await supabase.from("opportunities").update({ follow_up_date: next })
+        .eq("id", draft.opportunity_id).eq("user_id", agencyOwnerId);
+      if (updated.error) throw updated.error;
+    },
+    onSettled: (_, __, draft) => {
+      for (const key of ["opportunity-followups", "all-followups", "agenda-followups", "agency-events", "opportunities"]) {
+        queryClient.invalidateQueries({ queryKey: key === "opportunity-followups" ? [key, draft.opportunity_id] : [key] });
+      }
+      triggerGoogleCalendarSync();
+    },
+    onError: () => toast.error("Não foi possível atualizar o lembrete. Tente novamente."),
+  });
+
   return {
+    changeFollowup: changeMutation.mutateAsync,
+    isChangingFollowup: changeMutation.isPending,
     createFollowup: createMutation.mutateAsync,
     isCreatingFollowup: createMutation.isPending,
     followups,

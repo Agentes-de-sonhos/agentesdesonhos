@@ -16,12 +16,15 @@ import {
   FileText,
   ClipboardList,
   Tag,
+  Trash2,
   X,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
+import { toast } from "sonner";
 import { usePipelineStages } from "@/hooks/usePipelineStages";
 import { usePermissions } from "@/hooks/usePermissions";
 import { OpportunityNotesTimeline } from "./OpportunityNotesTimeline";
@@ -33,7 +36,7 @@ import {
   useOpportunityLabelAssignments,
   useOpportunityNotes,
 } from "@/hooks/useOpportunityExtras";
-import { useOpportunityFollowups } from "@/hooks/useOpportunityFollowups";
+import { useOpportunityFollowups, type OpportunityFollowup } from "@/hooks/useOpportunityFollowups";
 import { STAGE_LABELS, STAGE_COLORS, type Opportunity } from "@/types/crm";
 import { cn } from "@/lib/utils";
 import { useAdminNav } from "@/lib/agencyAdminNav";
@@ -123,13 +126,15 @@ export function OpportunityDetailsDrawer({
   const openInternalWindow = useOpenInternalWindow();
   const nav = useAdminNav();
   const { byOpportunity } = useOpportunityLabelAssignments();
-  const { followups } = useOpportunityFollowups(opportunity?.id);
+  const { followups, changeFollowup, isChangingFollowup } = useOpportunityFollowups(opportunity?.id);
   const { can } = usePermissions();
   const { stages } = usePipelineStages();
   const [activeTab, setActiveTab] = useState("summary");
   const [reminderOpen, setReminderOpen] = useState(false);
+  const [editingReminder, setEditingReminder] = useState<OpportunityFollowup | null>(null);
+  const [deletingReminder, setDeletingReminder] = useState<OpportunityFollowup | null>(null);
   const { notes, isLoading: notesLoading } = useOpportunityNotes(open ? opportunity?.id : null);
-  useEffect(() => { if (open) setActiveTab("summary"); setReminderOpen(false); }, [open, opportunity?.id]);
+  useEffect(() => { if (open) setActiveTab("summary"); setReminderOpen(false); setEditingReminder(null); setDeletingReminder(null); }, [open, opportunity?.id]);
   const appliedLabels = opportunity ? byOpportunity[opportunity.id] || [] : [];
 
   if (!opportunity) return null;
@@ -173,7 +178,7 @@ export function OpportunityDetailsDrawer({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent hideClose className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl bg-background p-0 shadow-xl">
+      <DialogContent hideClose onInteractOutside={(event) => { if (reminderOpen || editingReminder || deletingReminder) event.preventDefault(); }} className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl bg-background p-0 shadow-xl">
         <DialogClose asChild><Button aria-label="Fechar detalhes da oportunidade" variant="ghost" size="icon" className="absolute right-3 top-3 z-20 h-8 w-8 rounded-full"><X className="h-4 w-4" /></Button></DialogClose>
         <Tabs key={opportunity.id} value={activeTab} onValueChange={setActiveTab} className="flex min-h-0 min-w-0 flex-col">
         {/* HEADER */}
@@ -446,6 +451,10 @@ export function OpportunityDetailsDrawer({
                             Sem descrição
                           </p>
                         )}
+                        {can("opportunities.edit") && <div className="mt-3 flex flex-wrap gap-2">
+                          <Button size="sm" variant="outline" className="h-8 gap-1.5" disabled={isChangingFollowup} onClick={() => setEditingReminder(fu)} aria-label={`Editar lembrete de ${d ? format(d, "dd/MM/yyyy") : fu.follow_up_date}`}><Pencil className="h-3.5 w-3.5" />Editar</Button>
+                          <Button size="sm" variant="ghost" className="h-8 gap-1.5 text-destructive" disabled={isChangingFollowup} onClick={() => setDeletingReminder(fu)} aria-label={`Excluir lembrete de ${d ? format(d, "dd/MM/yyyy") : fu.follow_up_date}`}><Trash2 className="h-3.5 w-3.5" />Excluir</Button>
+                        </div>}
                       </div>
                     </div>
                   );
@@ -486,6 +495,18 @@ export function OpportunityDetailsDrawer({
         </div>
         </Tabs>
         {reminderOpen && <CreateOpportunityReminderDialog opportunityId={opportunity.id} onClose={() => setReminderOpen(false)} />}
+        {editingReminder && <CreateOpportunityReminderDialog key={editingReminder.id} opportunityId={opportunity.id} reminder={editingReminder} onClose={() => setEditingReminder(null)} />}
+        <AlertDialog open={!!deletingReminder} onOpenChange={(value) => { if (!value && !isChangingFollowup) setDeletingReminder(null); }}>
+          <AlertDialogContent>
+            <AlertDialogHeader><AlertDialogTitle>Excluir lembrete?</AlertDialogTitle><AlertDialogDescription>Este lembrete será removido da oportunidade e da agenda. Os demais lembretes serão mantidos.{deletingReminder?.note && <span className="mt-2 block whitespace-pre-wrap break-words">{deletingReminder.note}</span>}</AlertDialogDescription></AlertDialogHeader>
+            <AlertDialogFooter><AlertDialogCancel disabled={isChangingFollowup}>Cancelar</AlertDialogCancel><AlertDialogAction disabled={isChangingFollowup} className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={async (event) => {
+              event.preventDefault();
+              if (!deletingReminder || isChangingFollowup) return;
+              try { await changeFollowup({ id: deletingReminder.id, opportunity_id: opportunity.id, original_date: deletingReminder.follow_up_date, remove: true }); toast.success("Lembrete excluído"); setDeletingReminder(null); }
+              catch { /* Shared mutation reports the error; keep confirmation for retry. */ }
+            }}>{isChangingFollowup ? "Excluindo…" : "Excluir lembrete"}</AlertDialogAction></AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </DialogContent>
     </Dialog>
   );

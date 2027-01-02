@@ -163,3 +163,7 @@
 - [x] Ajustar altura, resumo sem ações, lembretes, gestão de etiquetas e abertura do cliente em aba interna.
 - [x] Liberar dez abas para todas as contas, mantendo permissões e preferência.
 - [x] Conferir 38 testes e janela no computador/celular, sem registros reais nem publicação.
+
+## Edição e exclusão de lembretes
+- [x] Permitir corrigir data/descrição e excluir com confirmação na aba Lembretes, preservando os demais.
+- [x] Conferir sincronização de cartão/agenda (21 testes), edição e exclusão no computador/celular com dados simulados, sem registros reais.
