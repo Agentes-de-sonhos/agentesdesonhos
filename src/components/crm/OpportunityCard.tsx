@@ -415,7 +415,7 @@ export function OpportunityCard({
           setShowDetails(true);
         }}
         className={cn(
-          "cursor-grab active:cursor-grabbing transition-all hover:shadow-lg hover:-translate-y-0.5 bg-card border",
+          "cursor-pointer active:cursor-grabbing transition-all hover:shadow-lg hover:-translate-y-0.5 bg-card border",
           isOverdue && "ring-2 ring-inset ring-destructive/60 shadow-destructive/10"
         )}
       >

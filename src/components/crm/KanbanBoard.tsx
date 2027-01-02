@@ -789,7 +789,7 @@ export function KanbanBoard() {
 
         {/* Kanban container: arraste com o mouse + rolagem única (horizontal e vertical) */}
         <div className="relative flex min-h-0 flex-1 flex-col">
-          <KanbanScrollArea>
+          <KanbanScrollArea className="cursor-default">
             <DndContext
               sensors={sensors}
               collisionDetection={closestCenter}
