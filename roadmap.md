@@ -154,3 +154,7 @@
 - [x] Atualizar nomes padrão para contas novas e 187 contas com CRM vazio; 426 etapas de funis utilizados/personalizados conferidas sem alteração.
 - [x] Retirar o + do título da primeira coluna; preservar os dois acessos de criação e o comando por voz.
 - [x] Conferir regras e Vendas arquivadas (20 testes) e atalhos no computador/celular, sem criar oportunidades nem publicar.
+
+## Janela central de oportunidade
+- [x] Organizar seis abas, cabeçalho persistente e resumo com lembrete/anotação; manter pedidos do site nos dois locais e reservas intactas.
+- [x] Conferir abas, edição, etiquetas, lembretes e anotações no computador/celular com dados simulados, 12 testes aprovados; sem registros reais ou publicação.

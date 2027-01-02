@@ -1,3 +1,4 @@
+vi.mock("@/hooks/usePipelineStages", () => ({ usePipelineStages: () => ({ stages: [] }) }));
 // Foco: no fluxo unificado V2, o botão genérico "Avançar para Venda confirmada
 // / Em operação" NÃO pode existir no Andamento do processo — a confirmação de
 // venda acontece exclusivamente pelo CTA canônico "Confirmar venda e iniciar
@@ -13,6 +14,7 @@ import { OpportunityDetailsDrawer } from "@/components/crm/OpportunityDetailsDra
 
 vi.mock("@/hooks/useOpportunityExtras", () => ({
   useOpportunityLabelAssignments: () => ({ byOpportunity: {}, unassignLabel: vi.fn() }),
+  useOpportunityNotes: () => ({ notes: [], isLoading: false }),
 }));
 vi.mock("@/hooks/useOpportunityFollowups", () => ({
   useOpportunityFollowups: () => ({ followups: [] }),
@@ -298,21 +300,24 @@ describe("Solicitação de reserva dentro do funil", () => {
   it("abre a reserva vinculada no próprio pop-up e executa a mesma ação da Central", async () => {
     renderCardPopup(FILE.id);
     const dialog = within(await screen.findByRole("dialog"));
-    expect(dialog.getByRole("tab", { name: "Solicitação de reserva" })).toHaveAttribute("aria-selected", "true");
+    expect(dialog.getByRole("tab", { name: "Resumo" })).toHaveAttribute("aria-selected", "true");
+    fireEvent.mouseDown(dialog.getByRole("tab", { name: "Solicitação de reserva" }), { button: 0, ctrlKey: false });
     expect(await dialog.findByText("Processo de reserva nº 0000005")).toBeInTheDocument();
     expect(mocks.loadTravelFile).toHaveBeenCalledWith(FILE.id);
     expect(dialog.queryByRole("button", { name: "Reservas" })).not.toBeInTheDocument();
     fireEvent.click(dialog.getByRole("button", { name: /Avançar para Aguardando cliente/i }));
     expect(mocks.setStatus).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId("current-route")).toHaveTextContent("/crm");
-    fireEvent.focus(dialog.getByRole("tab", { name: "Oportunidade" }));
+    fireEvent.mouseDown(dialog.getByRole("tab", { name: "Resumo" }), { button: 0, ctrlKey: false });
     expect(dialog.getByText("Resumo da Viagem")).toBeInTheDocument();
   });
 
   it.each([false, true])("preserva o cartão comum quando não há acesso à aba (vínculo=%s)", (linked) => {
     mocks.mayViewReservation = !linked;
     renderCardPopup(linked ? FILE.id : null);
-    expect(screen.queryByRole("tab", { name: "Solicitação de reserva" })).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Solicitação de reserva" })).toBeInTheDocument();
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Solicitação de reserva" }), { button: 0, ctrlKey: false });
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Resumo" }), { button: 0, ctrlKey: false });
     expect(screen.getByText("Resumo da Viagem")).toBeInTheDocument();
     expect(mocks.loadTravelFile).not.toHaveBeenCalled();
   });

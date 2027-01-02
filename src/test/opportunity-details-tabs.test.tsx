@@ -1,0 +1,66 @@
+vi.mock("@/hooks/usePipelineStages", () => ({ usePipelineStages: () => ({ stages: [{ id: "stage-1", name: "Etapa personalizada" }] }) }));
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { cleanup, render, screen, fireEvent, within, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { OpportunityDetailsDrawer } from "@/components/crm/OpportunityDetailsDrawer";
+
+const state = vi.hoisted(() => ({ editAllowed: true }));
+vi.mock("@/hooks/usePermissions", () => ({ usePermissions: () => ({ can: () => state.editAllowed }) }));
+vi.mock("@/lib/agencyAdminNav", () => ({ useAdminNav: () => ({ crm: () => "/crm" }) }));
+vi.mock("@/hooks/useOpportunityExtras", () => ({
+  useOpportunityLabelAssignments: () => ({ byOpportunity: { "opp-1": [{ id: "tag-1", name: "Prioridade", color: "#225588" }] } }),
+  useOpportunityNotes: () => ({ notes: [{ id: "n1", content: "Cliente prefere hotel central" }], isLoading: false }),
+}));
+vi.mock("@/hooks/useOpportunityFollowups", () => ({ useOpportunityFollowups: () => ({ followups: [{ id: "f1", follow_up_date: "2099-01-10", note: "Confirmar hotel" }] }) }));
+vi.mock("@/components/crm/OpportunitySiteRequests", () => ({ OpportunitySiteRequests: () => <p>Pedido do site: hotel e seguro</p> }));
+vi.mock("@/components/crm/OpportunityBookingRequests", () => ({ OpportunityBookingRequests: () => <p>Reserva do orçamento preservada</p> }));
+vi.mock("@/components/crm/OpportunityLabelPicker", () => ({ OpportunityLabelPicker: () => <button>Selecionar etiquetas</button> }));
+vi.mock("@/components/crm/OpportunityNotesTimeline", () => ({ OpportunityNotesTimeline: () => <textarea aria-label="Nova anotação" /> }));
+vi.mock("@/components/crm/CreateOpportunityReminderDialog", () => ({ CreateOpportunityReminderDialog: ({ opportunityId, onClose }: any) => <div role="dialog" aria-label="Criar lembrete"><p>{opportunityId}</p><button onClick={onClose}>Cancelar lembrete</button></div> }));
+const opportunity = { id: "opp-1", client: { name: "Cliente Teste" }, destination: "Paris", stage: "new_contact", stage_id: "stage-1", estimated_value: 20000 } as any;
+function show(onEdit = vi.fn()) {
+  return render(<MemoryRouter><OpportunityDetailsDrawer opportunity={opportunity} open onOpenChange={vi.fn()} onEdit={onEdit} /></MemoryRouter>);
+}
+function tab(name: string) { fireEvent.mouseDown(screen.getByRole("tab", { name }), { button: 0, ctrlKey: false }); }
+afterEach(() => { cleanup(); state.editAllowed = true; });
+describe("Janela centralizada de oportunidade", () => {
+  it("abre no Resumo, exibe etiquetas, próxima data, anotação e seis abas", () => {
+    show();
+    expect(screen.getByRole("tab", { name: "Resumo" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByRole("tab")).toHaveLength(6);
+    expect(screen.getByText("Etapa personalizada")).toBeVisible();
+    expect(screen.getByText("10/01/2099")).toBeInTheDocument();
+    expect(screen.getByText("Cliente prefere hotel central")).toBeInTheDocument();
+    expect(screen.getAllByText("Prioridade").filter((node) => !node.closest('[data-state="inactive"]'))).toHaveLength(1);
+  });
+  it("mostra o mesmo pedido em Resumo e Solicitação de reserva sem duplicar o conteúdo ativo", () => {
+    show();
+    expect(screen.getAllByText("Pedido do site: hotel e seguro")).toHaveLength(1);
+    tab("Solicitação de reserva");
+    expect(screen.getAllByText("Pedido do site: hotel e seguro")).toHaveLength(1);
+    expect(screen.getByText("Reserva do orçamento preservada")).toBeVisible();
+  });
+  it("cria lembrete diretamente na aba e mantém o histórico ao cancelar", () => {
+    show(); tab("Lembretes 1");
+    fireEvent.click(screen.getByRole("button", { name: "Criar lembrete" }));
+    const reminder = screen.getByRole("dialog", { name: "Criar lembrete" });
+    expect(within(reminder).getByText("opp-1")).toBeInTheDocument();
+    fireEvent.click(within(reminder).getByRole("button", { name: "Cancelar lembrete" }));
+    expect(screen.getByText("Confirmar hotel")).toBeVisible();
+  });
+  it("mantém uma anotação em rascunho ao mudar de aba e permite acessar etiquetas pelo cabeçalho", () => {
+    show(); fireEvent.click(screen.getByRole("button", { name: "Adicionar anotação" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Nova anotação" }), { target: { value: "Rascunho não salvo" } });
+    tab("Resumo"); tab("Anotações");
+    expect(screen.getByRole("textbox", { name: "Nova anotação" })).toHaveValue("Rascunho não salvo");
+    fireEvent.click(screen.getByRole("button", { name: "Gerenciar etiquetas" }));
+    expect(screen.getByRole("button", { name: "Selecionar etiquetas" })).toBeVisible();
+  });
+  it("mantém o botão de edição e não oferece criar lembrete sem permissão", async () => {
+    state.editAllowed = false;
+    const edit = vi.fn(); show(edit);
+    expect(screen.queryByRole("button", { name: "Criar lembrete" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Editar Oportunidade" }));
+    await waitFor(() => expect(edit).toHaveBeenCalledTimes(1));
+  });
+});

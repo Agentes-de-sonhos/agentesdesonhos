@@ -1,10 +1,9 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
   MapPin,
-  MessageSquare,
   Calendar,
   Users,
   DollarSign,
@@ -16,22 +15,19 @@ import {
   CalendarClock,
   FileText,
   ClipboardList,
+  Tag,
+  X,
 } from "lucide-react";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { usePipelineStages } from "@/hooks/usePipelineStages";
 import { usePermissions } from "@/hooks/usePermissions";
-import { Separator } from "@/components/ui/separator";
 import { OpportunityNotesTimeline } from "./OpportunityNotesTimeline";
 import { OpportunityBookingRequests } from "./OpportunityBookingRequests";
 import { OpportunitySiteRequests } from "./OpportunitySiteRequests";
+import { CreateOpportunityReminderDialog } from "./CreateOpportunityReminderDialog";
 import { OpportunityLabelPicker } from "./OpportunityLabelPicker";
 import {
   useOpportunityLabelAssignments,
@@ -126,15 +122,21 @@ export function OpportunityDetailsDrawer({
 }: OpportunityDetailsDrawerProps) {
   const navigate = useNavigate();
   const nav = useAdminNav();
-  const { byOpportunity, unassignLabel } = useOpportunityLabelAssignments();
+  const { byOpportunity } = useOpportunityLabelAssignments();
   const { followups } = useOpportunityFollowups(opportunity?.id);
   const { can } = usePermissions();
+  const { stages } = usePipelineStages();
+  const [activeTab, setActiveTab] = useState("summary");
+  const [reminderOpen, setReminderOpen] = useState(false);
+  const { notes, isLoading: notesLoading } = useOpportunityNotes(open ? opportunity?.id : null);
+  useEffect(() => { if (open) setActiveTab("summary"); setReminderOpen(false); }, [open, opportunity?.id]);
   const appliedLabels = opportunity ? byOpportunity[opportunity.id] || [] : [];
 
   if (!opportunity) return null;
 
   const reservationId = can("reservations.view") ? opportunity.site_offer_booking_id : null;
   const client = opportunity.client;
+  const stageName = stages.find((stage) => stage.id === opportunity.stage_id)?.name || STAGE_LABELS[opportunity.stage] || "Etapa não informada";
   const start = parseDateOnly(opportunity.start_date);
   const end = parseDateOnly(opportunity.end_date);
   const adults = opportunity.adults_count ?? opportunity.passengers_count ?? 0;
@@ -149,7 +151,7 @@ export function OpportunityDetailsDrawer({
 
   const handleEdit = () => {
     onOpenChange(false);
-    // Defer to allow sheet to close before opening edit dialog
+    // Defer to allow dialog to close before opening edit dialog
     setTimeout(() => onEdit?.(), 50);
   };
 
@@ -158,24 +160,35 @@ export function OpportunityDetailsDrawer({
     b.follow_up_date.localeCompare(a.follow_up_date)
   );
 
+  const nextReminder = [...followups].filter((fu) => fu.follow_up_date >= format(new Date(), "yyyy-MM-dd"))
+    .sort((a, b) => a.follow_up_date.localeCompare(b.follow_up_date))[0];
+  const reminderDate = opportunity.follow_up_date || nextReminder?.follow_up_date;
+  const reminderNote = followups.find((fu) => fu.follow_up_date === reminderDate)?.note;
+  const overdue = reminderDate && reminderDate < format(new Date(), "yyyy-MM-dd");
+  const tabItems = [
+    ["summary", "Resumo", FileText], ["information", "Informações", CalendarClock],
+    ["reminders", "Lembretes", Calendar], ["notes", "Anotações", StickyNote],
+    ["labels", "Etiquetas", Tag], ["reservation", "Solicitação de reserva", ClipboardList],
+  ] as const;
+
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent
-        className="w-full max-w-none h-[100dvh] max-h-[100dvh] overflow-y-auto p-0 sm:max-w-3xl lg:max-w-4xl"
-      >
-        <Tabs key={`${opportunity.id}:${reservationId ?? "details"}`} defaultValue={reservationId ? "reservation" : "details"}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent hideClose className="flex h-[min(860px,calc(100dvh-2rem))] w-[calc(100%-2rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl bg-background p-0 shadow-xl">
+        <DialogClose asChild><Button aria-label="Fechar detalhes da oportunidade" variant="ghost" size="icon" className="absolute right-3 top-3 z-20 h-8 w-8 rounded-full"><X className="h-4 w-4" /></Button></DialogClose>
+        <Tabs key={opportunity.id} value={activeTab} onValueChange={setActiveTab} className="flex min-h-0 min-w-0 flex-1 flex-col">
         {/* HEADER */}
-        <div className="sticky top-0 z-10 bg-card/95 backdrop-blur border-b border-border px-6 pt-6 pb-4">
-          <SheetHeader className="space-y-3 pr-6 text-left">
-            <SheetDescription className="sr-only">
+        <div className="shrink-0 border-b border-border bg-background px-4 pt-5 sm:px-6">
+          <DialogHeader className="space-y-3 pr-8 text-left">
+            <div className="flex items-center gap-2 text-primary"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/15 bg-primary/5"><ClipboardList className="h-4 w-4" /></span><span className="text-xs font-semibold uppercase tracking-wide">Detalhes da oportunidade</span></div>
+            <DialogDescription className="sr-only">
               Detalhes da oportunidade e, quando vinculada, sua solicitação de reserva.
-            </SheetDescription>
-            <div className="flex items-start justify-between gap-3 flex-wrap">
-              <div className="min-w-0 flex-1">
+            </DialogDescription>
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
+              <div className="min-w-0 w-full sm:flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <SheetTitle className="text-xl leading-tight">
+                  <DialogTitle className="text-xl leading-tight break-words">
                     {client?.name || "Sem cliente"}
-                  </SheetTitle>
+                  </DialogTitle>
                   {client?.id && (
                     <Button
                       type="button"
@@ -202,16 +215,16 @@ export function OpportunityDetailsDrawer({
                   )}
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <Badge
                   className={cn(
-                    "text-white text-xs px-2.5 py-1",
+                    "text-white text-xs px-2.5 py-1 bg-primary",
                     STAGE_COLORS[opportunity.stage]
                   )}
                 >
-                  {STAGE_LABELS[opportunity.stage]}
+                  {stageName}
                 </Badge>
-                <Button
+                {onEdit && <Button
                   type="button"
                   size="sm"
                   onClick={handleEdit}
@@ -219,7 +232,7 @@ export function OpportunityDetailsDrawer({
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   Editar Oportunidade
-                </Button>
+                </Button>}
               </div>
             </div>
 
@@ -231,50 +244,25 @@ export function OpportunityDetailsDrawer({
                 </span>
               ) : (
                 appliedLabels.map((label) => (
-                  <button
-                    key={label.id}
-                    type="button"
-                    onClick={() =>
-                      unassignLabel({
-                        opportunityId: opportunity.id,
-                        labelId: label.id,
-                      })
-                    }
-                    className="group inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium text-white transition-opacity hover:opacity-80"
-                    style={{ backgroundColor: label.color }}
-                    title="Clique para remover"
-                  >
-                    {label.name}
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity">
-                      ×
-                    </span>
-                  </button>
+                  <Badge key={label.id} className="max-w-full break-words whitespace-normal border-transparent text-white" style={{ backgroundColor: label.color }}>{label.name}</Badge>
                 ))
               )}
-              <OpportunityLabelPicker opportunityId={opportunity.id} />
+              <Button variant="ghost" size="sm" className="h-7 gap-1.5 text-xs" onClick={() => setActiveTab("labels")}><Tag className="h-3.5 w-3.5" /> Gerenciar etiquetas</Button>
             </div>
-          </SheetHeader>
-          {reservationId && (
-            <TabsList aria-label="Detalhes do cartão" className="mt-3 h-auto w-full justify-start sm:w-auto">
-              <TabsTrigger value="reservation" className="min-w-0 whitespace-normal">Solicitação de reserva</TabsTrigger>
-              <TabsTrigger value="details" className="min-w-0 whitespace-normal">Oportunidade</TabsTrigger>
+          </DialogHeader>
+          <div className="-mx-4 mt-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
+            <TabsList aria-label="Detalhes do cartão" className="h-auto w-max min-w-full justify-start gap-1 rounded-none bg-transparent p-0">
+              {tabItems.map(([value, title, Icon]) => <TabsTrigger key={value} value={value} className="shrink-0 gap-2 rounded-t-lg rounded-b-none border-b-2 border-transparent px-3 py-3 text-xs sm:text-sm data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:text-primary data-[state=active]:shadow-none"><Icon className="h-4 w-4" />{title}{value === "reminders" && followups.length > 0 && <Badge variant="secondary" className="px-1.5 text-[10px]">{followups.length}</Badge>}</TabsTrigger>)}
             </TabsList>
-          )}
+          </div>
         </div>
+        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
+        <TabsContent value="summary" className="m-0 space-y-5">
 
-        {open && reservationId && (
-          <TabsContent value="reservation" className="m-0 min-w-0 px-4 py-5 sm:px-6">
-            <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">Carregando solicitação de reserva…</p>}>
-              <EmbeddedReservation key={reservationId} id={reservationId} embedded />
-            </Suspense>
-          </TabsContent>
-        )}
-        <TabsContent value="details" className="m-0 px-4 py-6 sm:px-6">
-        <div className="space-y-8">
           {/* SECTION 1 — Resumo da Viagem */}
           <section>
             <SectionTitle icon={FileText}>Resumo da Viagem</SectionTitle>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 gap-3">
               <SummaryCard
                 icon={MapPin}
                 label="Destino"
@@ -319,8 +307,21 @@ export function OpportunityDetailsDrawer({
             </div>
           </section>
 
-          <Separator />
-
+          <div className="grid gap-4 md:grid-cols-2">
+            <section className="rounded-xl border border-border p-4">
+              <SectionTitle icon={CalendarClock}>Próximo lembrete</SectionTitle>
+              {reminderDate ? <><p className={cn("text-sm font-semibold", overdue && "text-destructive")}>{overdue && "Lembrete atrasado! · "}{format(parseDateOnly(reminderDate)!, "dd/MM/yyyy", { locale: ptBR })}</p>{reminderNote && <p className="mt-2 line-clamp-3 break-words text-sm text-muted-foreground">{reminderNote}</p>}</> : <p className="text-sm text-muted-foreground">Nenhum lembrete agendado.</p>}
+              <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={() => setActiveTab("reminders")}>Ver lembretes</Button>{can("opportunities.edit") && <Button size="sm" onClick={() => setReminderOpen(true)}>Criar lembrete</Button>}</div>
+            </section>
+            <section className="rounded-xl border border-border p-4">
+              <SectionTitle icon={StickyNote}>Última anotação</SectionTitle>
+              <p className="line-clamp-3 whitespace-pre-wrap break-words text-sm text-muted-foreground">{notesLoading ? "Carregando anotações…" : notes[0]?.content || "Nenhuma anotação ainda."}</p>
+              <Button className="mt-3" size="sm" variant="outline" onClick={() => setActiveTab("notes")}>Adicionar anotação</Button>
+            </section>
+          </div>
+          <OpportunitySiteRequests opportunityId={opportunity.id} onNavigate={() => onOpenChange(false)} />
+        </TabsContent>
+        <TabsContent value="information" className="m-0">
           {/* SECTION 2 — Informações da Oportunidade */}
           <section>
             <SectionTitle icon={CalendarClock}>
@@ -329,7 +330,7 @@ export function OpportunityDetailsDrawer({
             <div className="rounded-xl border border-border bg-card divide-y divide-border">
               <InfoRow
                 label="Etapa"
-                value={STAGE_LABELS[opportunity.stage]}
+                value={stageName}
               />
               {opportunity.stage_entered_at && (
                 <InfoRow
@@ -394,12 +395,13 @@ export function OpportunityDetailsDrawer({
             </div>
           </section>
 
-          <Separator />
-
+        </TabsContent>
+        <TabsContent value="reminders" className="m-0">
+          {can("opportunities.edit") && <div className="mb-4 flex justify-end"><Button size="sm" className="gap-2" onClick={() => setReminderOpen(true)}><CalendarClock className="h-4 w-4" />Criar lembrete</Button></div>}
           {/* SECTION 3 — Follow-ups */}
           <section>
             <SectionTitle icon={CalendarClock}>
-              Histórico de lembretes
+              Lembretes
               {sortedFollowups.length > 0 && (
                 <Badge variant="secondary" className="ml-2 text-[10px]">
                   {sortedFollowups.length}
@@ -453,16 +455,25 @@ export function OpportunityDetailsDrawer({
             )}
           </section>
 
-          <Separator />
-
+        </TabsContent>
+        <TabsContent forceMount value="notes" className="m-0 data-[state=inactive]:hidden">
           {/* SECTION 4 — Anotações */}
           <section>
             <SectionTitle icon={StickyNote}>Anotações</SectionTitle>
             <OpportunityNotesTimeline opportunityId={opportunity.id} />
           </section>
 
-          <Separator />
-
+        </TabsContent>
+        <TabsContent forceMount value="labels" className="m-0 data-[state=inactive]:hidden">
+          <section className="rounded-xl border border-border p-4 sm:p-5">
+            <SectionTitle icon={Tag}>Etiquetas da oportunidade</SectionTitle>
+            <p className="mb-4 text-sm text-muted-foreground">Selecione as etiquetas desta oportunidade. Em Gerenciar, crie ou edite as etiquetas disponíveis.</p>
+            <div className="mb-4 flex flex-wrap gap-2">{appliedLabels.map((label) => <Badge key={label.id} className="border-transparent whitespace-normal break-words text-white" style={{ backgroundColor: label.color }}>{label.name}</Badge>)}{appliedLabels.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma etiqueta aplicada.</p>}</div>
+            <OpportunityLabelPicker opportunityId={opportunity.id} />
+          </section>
+        </TabsContent>
+        <TabsContent value="reservation" className="m-0 min-w-0 space-y-6">
+          {open && reservationId && <Suspense fallback={<p role="status" className="text-sm text-muted-foreground">Carregando solicitação de reserva…</p>}><EmbeddedReservation key={reservationId} id={reservationId} embedded /></Suspense>}
           {/* Pedidos recebidos pelo site (inclui a cesta "Minha Viagem") */}
           <OpportunitySiteRequests opportunityId={opportunity.id} onNavigate={() => onOpenChange(false)} />
 
@@ -471,11 +482,12 @@ export function OpportunityDetailsDrawer({
             <SectionTitle icon={ClipboardList}>Solicitação de reserva</SectionTitle>
             <OpportunityBookingRequests opportunityId={opportunity.id} />
           </section>
-        </div>
         </TabsContent>
+        </div>
         </Tabs>
-      </SheetContent>
-    </Sheet>
+        {reminderOpen && <CreateOpportunityReminderDialog opportunityId={opportunity.id} onClose={() => setReminderOpen(false)} />}
+      </DialogContent>
+    </Dialog>
   );
 }
 
